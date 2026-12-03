@@ -21,6 +21,7 @@ else
 fi
 python3 tools/github_plan.py --preview-file "$work/github-preview.md"
 python3 tools/check_gates.py
+python3 tools/update_layouts.py --profile s3-idf-ota-v1 --verify-idf ports/esp32s3/ota/partitions.csv
 
 for run in first second; do
     python3 xplat.py configure --out-dir "$work/$run/host"
