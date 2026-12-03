@@ -1,5 +1,6 @@
-"""Create a Host consumer project and inspect the toolchain/board catalogue."""
+"""Create a consumer project and inspect the toolchain and board catalogue."""
 import argparse
+from contextlib import suppress
 import json
 import os
 from pathlib import Path
@@ -38,13 +39,59 @@ def show_catalog(kind):
             print(board, rev, owner, ", ".join(targets), sep="\t")
 
 
-def init_project(directory, name):
-    template = xplat.ROOT / "examples/host.json"
-    project = json.loads(template.read_bytes(), object_pairs_hook=xplat.unique_keys)
+def init_component(directory, name):
+    from tools.composition import read_document, resolve
+    example = xplat.ROOT / "examples/composition"
+    project = read_document(example / "project.json")
+    project["name"] = name
+    if directory.exists() and any(directory.iterdir()):
+        raise ValueError("the component template needs a new or empty directory")
+    directory.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=directory.parent) as temp:
+        stage = Path(temp)
+        for entry in project["manifests"]:
+            if entry.startswith("@xplat/"):
+                continue
+            manifest = example / entry
+            module = read_document(manifest)
+            for path in [manifest, *(manifest.parent / file for file in module["sources"] + module["headers"])]:
+                dest = stage / path.resolve().relative_to(example)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, dest)
+        (stage / "project.json").write_bytes(xplat.encoded(project))
+        resolve(stage / "project.json", xplat.ROOT)
+        directory.mkdir(exist_ok=True)
+        # Publish the manifest last. Exclusive creation also protects other init processes.
+        created = []
+        try:
+            for entry in sorted(stage.rglob("*"), key=lambda path: (path == stage / "project.json", path)):
+                dest = directory / entry.relative_to(stage)
+                if entry.is_dir():
+                    dest.mkdir()
+                else:
+                    os.link(entry, dest)
+                created.append((entry, dest))
+        except OSError:
+            for entry, dest in reversed(created):
+                with suppress(OSError):
+                    if entry.is_dir():
+                        dest.rmdir()
+                    elif entry.samefile(dest):
+                        dest.unlink()
+            raise
+    print(f"Created {directory / 'project.json'}")
+
+
+def init_project(directory, name, template="host"):
     directory = directory.resolve()
     if name is None:
         inferred = re.sub(r"[^a-z0-9-]+", "-", directory.name.lower()).strip("-")
         name = inferred[:48] if inferred[:1].isalpha() else "host-project"
+    if not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", name):
+        raise ValueError("invalid project name")
+    if template == "component":
+        return init_component(directory, name)
+    project = json.loads((xplat.ROOT / "examples/host.json").read_bytes(), object_pairs_hook=xplat.unique_keys)
     project["name"] = name
     xplat.resolve(project, xplat.load_catalog(xplat.ROOT))
     directory.mkdir(parents=True, exist_ok=True)
@@ -105,9 +152,10 @@ def doctor(target):
 def main(argv):
     parser = argparse.ArgumentParser(prog="xplat")
     commands = parser.add_subparsers(dest="command", required=True)
-    init = commands.add_parser("init", help="create a Host project")
+    init = commands.add_parser("init", help="create an external project")
     init.add_argument("directory", nargs="?", type=Path, default=Path("."))
     init.add_argument("--name")
+    init.add_argument("--template", choices=("host", "component"), default="host")
     check = commands.add_parser("doctor", help="check build tools in the current environment")
     check.add_argument("--target", choices=(*TARGETS, "esp32s3"), default="host")
     for key in ("board", "target"):
@@ -117,7 +165,7 @@ def main(argv):
         if args.command == "doctor":
             return doctor(args.target)
         if args.command == "init":
-            init_project(args.directory, args.name)
+            init_project(args.directory, args.name, args.template)
         else:
             show_catalog(args.command)
     except (OSError, ValueError, subprocess.SubprocessError) as error:

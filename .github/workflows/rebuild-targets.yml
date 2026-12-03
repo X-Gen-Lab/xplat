@@ -3,7 +3,7 @@ on:
   workflow_call:
     outputs:
       inventory:
-        description: SHA-256 of the exact target locks and artifact inventory
+        description: SHA-256 of the reference and external composition inventories
         value: ${{ jobs.rebuild.outputs.inventory }}
 permissions:
   contents: read
@@ -34,10 +34,42 @@ jobs:
           SOURCES
           opts=(-o Acquire::https::CaInfo=/tmp/xplat-bootstrap-ca.pem -o Acquire::Retries=3)
           apt-get "${opts[@]}" update -qq
-          apt-get "${opts[@]}" install -y --no-install-recommends git ca-certificates make gcc libc6-dev python3 jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev
+          apt-get "${opts[@]}" install -y --no-install-recommends git ca-certificates make gcc libc6-dev python3 python3-yaml jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Link an external application against both CRC providers on all three composition targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cli="$GITHUB_WORKSPACE/xplat.py"
+          python3 "$cli" init "$RUNNER_TEMP/instrument" --template component
+          cd "$RUNNER_TEMP/instrument"
+          for provider in crc.bitwise crc.nibble; do
+            python3 -c 'import json,sys,yaml; p=json.load(open("project.json")); p["providers"]["checksum.crc16"]=sys.argv[1]; print(yaml.safe_dump(p))' "$provider" > product.yaml
+            for target in host avr g474-bare; do
+              profile=standard
+              if [[ "$target" == avr ]]; then
+                profile=tiny
+                [[ "$provider" != crc.bitwise ]] || profile=nano
+              fi
+              out="$RUNNER_TEMP/composed/$provider/$target"
+              args=(--project product.yaml --out-dir "$out" --target "$target" --profile "$profile")
+              python3 "$cli" configure "${args[@]}"
+              python3 "$cli" build "${args[@]}" --locked
+              case "$target" in
+                host) "$out/current/app.elf" ;;
+                avr) test -s "$out/current/app.hex" ;;
+                g474-bare) test -s "$out/current/app.bin" ;;
+              esac
+              (
+                cd "$out/current"
+                echo "$provider $target $profile"
+                sha256sum app.* link.map platform.lock composition.json manifest.json
+              ) >> "$RUNNER_TEMP/composed/inventory.txt"
+            done
+          done
+          cat "$RUNNER_TEMP/composed/inventory.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Rebuild all seven target configurations and compare restored files
         id: build
         shell: bash
@@ -46,5 +78,5 @@ jobs:
           python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
-          digest=$(sha256sum "$RUNNER_TEMP/evidence/replay.json" | cut -d' ' -f1)
+          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" | sha256sum | cut -d' ' -f1)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"

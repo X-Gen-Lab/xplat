@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "crc.bitwise",
+  "version": "1.0.0",
+  "sources": [
+    "crc16.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.crc16",
+    "foundation.crc16"
+  ],
+  "requires": {},
+  "provides": {
+    "checksum.crc16": 1
+  },
+  "uses": []
+}

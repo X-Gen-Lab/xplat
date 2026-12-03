@@ -1,0 +1,195 @@
+"""Build a resolved file closure and exercise publication and lock boundaries."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+from tools import composition_build as backend
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CompositionBuildTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="xplat compose ")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.out = self.root / "build with spaces"
+        self.project = self.root / "project.json"
+        self.project.write_text("{}")
+        self.main = self.root / "main.c"
+        self.main.write_text('#include "selected.h"\nint main(void) {return check();}\n')
+        self.header = self.root / "include" / "selected.h"
+        self.header.parent.mkdir()
+        self.header.write_text("int check(void);\n")
+        self.provider = self.root / "check.c"
+        self.provider.write_text("int check(void) {return 0;}\n")
+        self.paths = {"project/project.json": self.project, "project/main.c": self.main,
+                      "project/public/selected.h": self.header, "project/check.c": self.provider}
+        self.target = "host"
+
+    def resolved(self, project, platform_root, **overrides):
+        plan = {"name": "app-test", "target": overrides.get("target") or self.target,
+                "profile": overrides.get("profile") or "host", "modules": ["app", "test.check"],
+                "providers": {"test.check": "selected"}, "sources": ["project/main.c", "project/check.c"],
+                "headers": ["project/public/selected.h"],
+                "inputs": {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in self.paths.items()}}
+        return plan, self.paths
+
+    def invoke(self, command, *, locked=False, resolver=None, root=ROOT):
+        args = argparse.Namespace(command=command, out_dir=self.out, locked=locked,
+                                  target=None, profile=None)
+        with patch.object(backend, "resolve", side_effect=resolver or self.resolved):
+            backend.run(args, self.project, root)
+
+    def test_selected_objects_run_and_archives_are_reproducible(self):
+        (self.root / "alternative.c").write_text("#error unselected provider\n")
+        self.invoke("configure")
+        lock = (self.out / "platform.lock").read_bytes()
+        self.invoke("test", locked=True)
+        current = self.out / "current"
+        self.assertEqual(subprocess.run([current / "app.elf"]).returncode, 0)
+        self.assertIn("check", (current / "link.map").read_text())
+        self.assertEqual(lock, (current / "platform.lock").read_bytes())
+        self.invoke("package", locked=True)
+        artifact = current / "app-test.zip"
+        contents = artifact.read_bytes()
+        with zipfile.ZipFile(artifact) as archive:
+            self.assertEqual(archive.read("app.elf"), (current / "app.elf").read_bytes())
+            self.assertEqual(json.loads(archive.read("composition.json"))["modules"], ["app", "test.check"])
+        self.out = self.root / "second output"
+        self.invoke("package")
+        self.assertEqual(contents, (self.out / "current/app-test.zip").read_bytes())
+
+    def test_staged_sources_have_reproducible_timestamps(self):
+        self.provider.write_text('#include <string.h>\nint check(void) {'
+                                 'return strcmp(__TIMESTAMP__, "Tue Jan  1 00:00:00 1980");}\n')
+        self.invoke("test")
+
+    def test_locked_edits_and_failed_build_leave_last_success(self):
+        self.invoke("build")
+        current = (self.out / "current").resolve()
+        old_lock = (self.out / "platform.lock").read_bytes()
+        self.header.write_text("int check(void); /* changed */\n")
+        with self.assertRaisesRegex(ValueError, "lock"):
+            self.invoke("build", locked=True)
+        self.provider.write_text("int check(void) { return ; syntax error }\n")
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.invoke("build")
+        self.assertEqual(current, (self.out / "current").resolve())
+        self.assertEqual(old_lock, (self.out / "platform.lock").read_bytes())
+        self.provider.write_text("int check(void) { return 11; }\n")
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.invoke("test")
+        self.assertEqual(current, (self.out / "current").resolve())
+
+    def test_changed_input_or_unlisted_header_cannot_enter_build(self):
+        def race(*args, **kwargs):
+            resolved = self.resolved(*args, **kwargs)
+            self.provider.write_text("int check(void) {return 7;}\n")
+            return resolved
+
+        with self.assertRaisesRegex(ValueError, "changed|digest"):
+            self.invoke("build", resolver=race)
+        hidden = self.root / "hidden.h"
+        hidden.write_text("#define RET 0\n")
+        for spelling in ("hidden.h", str(hidden)):
+            self.provider.write_text(f'#include "{spelling}"\nint check(void) {{return RET;}}\n')
+            with self.assertRaises((subprocess.CalledProcessError, ValueError)):
+                self.invoke("build")
+        self.assertFalse((self.out / "current").exists())
+
+    def test_concurrent_package_and_failed_execution_preserve_complete_generation(self):
+        self.provider.write_text("int check(void) {return 9;}\n")
+        self.invoke("configure")
+        settings = dict(out_dir=self.out, locked=True, target=None, profile=None)
+        with patch.object(backend, "resolve", side_effect=self.resolved), ThreadPoolExecutor(max_workers=3) as pool:
+            jobs = {command: pool.submit(backend.run, argparse.Namespace(command=command, **settings),
+                                         self.project, ROOT)
+                    for command in ("test", "package")}
+            with self.assertRaises(subprocess.CalledProcessError):
+                jobs["test"].result()
+            jobs["package"].result()
+        current = self.out / "current"
+        with zipfile.ZipFile(current / "app-test.zip") as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(archive.read("app.elf"), (current / "app.elf").read_bytes())
+            self.assertEqual(archive.read("platform.lock"), (self.out / "platform.lock").read_bytes())
+
+    def test_backend_input_change_invalidates_lock(self):
+        files = ("xplat.py", "tools/composition_build.py", "tools/composition.py",
+                 "tools/locked_targets.py")
+        platform = self.root / "snapshot"
+        for name in files:
+            dest = platform / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, dest)
+        self.invoke("configure", root=platform)
+        (platform / "xplat.py").write_text("# changed backend\n")
+        with self.assertRaisesRegex(ValueError, "lock"):
+            self.invoke("build", locked=True, root=platform)
+
+    def test_registered_cross_toolchains_link_declared_application(self):
+        compilers = {"avr": os.getenv("AVR_CC", "avr-gcc"),
+                     "g474-bare": os.getenv("CROSS", "arm-none-eabi-") + "gcc"}
+        available = {target for target, cc in compilers.items() if shutil.which(cc)}
+        if not available:
+            self.skipTest("no registered cross compiler installed")
+        for target in sorted(available):
+            with self.subTest(target=target):
+                self.target = target
+                self.out = self.root / ("build-" + target)
+                self.invoke("configure")
+                self.invoke("build", locked=True)
+                image = self.out / "current"
+                elf = (image / "app.elf").read_bytes()
+                self.assertEqual(elf[:4], b"\x7fELF")
+                self.assertEqual(int.from_bytes(elf[18:20], "little"), 83 if target == "avr" else 40)
+                if target == "avr":
+                    self.assertTrue((image / "app.hex").read_bytes().startswith(b":"))
+                    self.assertIn("crtatmega328p", (image / "link.map").read_text())
+                else:
+                    vector = (image / "app.bin").read_bytes()[:8]
+                    self.assertEqual(int.from_bytes(vector[:4], "little"), 0x20004000)
+                    self.assertGreaterEqual(int.from_bytes(vector[4:8], "little"), 0x08000001)
+                    self.assertIn("Reset_Handler", (image / "link.map").read_text())
+
+    def test_locked_checks_g474_startup_and_linker_before_preprocessing(self):
+        if not shutil.which(os.getenv("CROSS", "arm-none-eabi-") + "gcc"):
+            self.skipTest("no G474 cross compiler installed")
+        self.target = "g474-bare"
+        platform = self.root / "board-files"
+        for name in (*backend.BACKEND, backend.STARTUP, backend.LINKER):
+            dest = platform / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, dest)
+        self.invoke("build", root=platform)
+        current = (self.out / "current").resolve()
+        for name in (backend.LINKER, backend.STARTUP):
+            with self.subTest(name=name):
+                path = platform / name
+                original = path.read_bytes()
+                path.write_bytes(b"#error stale board support\n")
+                with self.assertRaisesRegex(ValueError, "lock"):
+                    self.invoke("build", locked=True, root=platform)
+                path.write_bytes(original)
+                self.assertEqual(current, (self.out / "current").resolve())
+
+    def test_cross_test_requires_an_executor(self):
+        self.target = "avr"
+        with self.assertRaisesRegex(ValueError, "executor"):
+            self.invoke("test")
+        self.assertFalse((self.out / "current").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
