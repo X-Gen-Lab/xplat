@@ -5,12 +5,12 @@ robot 参考产品使用修订 `update-contract-v1`。历史 sample-0.1 使用 `
 | G474 区域 | 起始地址 | 大小 | 用途 |
 |---|---:|---:|---|
 | boot | 0x08000000 | 64 KiB | 独立 Boot，进入固定 App 或保留在恢复入口 |
-| app | 0x08010000 | 208 KiB | App 向量表和代码的固定链接地址 |
+| app | 0x08010000 | 208 KiB | UFI1 封套起点，预留 512 B 后放置应用向量表 |
 | staging | 0x08044000 | 208 KiB | 下载、完整验证和中断后继续复制所需的原件 |
 | meta-a / meta-b | 0x08078000 / 0x08078800 | 各 2 KiB | 分处两个擦除页，切换记录前保留上一次有效记录 |
 | reserve | 0x08079000 | 28 KiB | 保留；新用途需变更 ABI |
 
-G474RET6 工程假设为 512 KiB、双 Bank 模式、2 KiB 擦除页、64 位编程粒度。两 Bank 的页号和边界分别计算。取得第一块板后读取 DBANK 和器件信息，复核其 Flash 编程、读回及复位行为。签名元数据和载荷进入同一暂存槽时，以完整封套长度判断容量。生成应用时向量地址取 app.start，Boot 移交前除签名外还需校验初始 SP、Thumb 入口和映像边界。[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+G474RET6 工程假设为 512 KiB、双 Bank 模式、2 KiB 擦除页、64 位编程粒度。两 Bank 的页号和边界分别计算。取得第一块板后读取 DBANK 和器件信息，复核其 Flash 编程、读回及复位行为。签名元数据和载荷进入同一暂存槽时，以完整封套长度判断容量。UFI1 使用 512 B 封套，采用 P-256 / SHA-256，最大应用载荷为 212480 B。生成应用时向量和链接原点为 0x08010200。Boot 移交前除签名外还需校验初始 SP、Thumb 入口和映像边界。[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
 
 | ESP32-S3 区域 | 起始偏移 | 大小 |
 |---|---:|---:|

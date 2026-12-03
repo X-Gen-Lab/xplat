@@ -84,8 +84,11 @@ def validate(profile):
                 and app["start"] == 0x10000 and staging["start"] == 0x100000,
                 "IDF boot, otadata or app offsets differ from the ABI")
     require(app["size"] == staging["size"], "paired slots must have equal capacity")
-    return {"profile": key, "board": profile["board"], "revision": profile["revision"],
-            "app_start": app["start"], "slot_bytes": app["size"], "erase_bytes": erase}
+    report = {"profile": key, "board": profile["board"], "revision": profile["revision"],
+              "app_start": app["start"], "slot_bytes": app["size"], "erase_bytes": erase}
+    if key == G4:
+        report.update(header_bytes=512, vector_start=app["start"] + 512, max_payload_bytes=app["size"] - 512)
+    return report
 
 
 def check_image(profile, payload_bytes, envelope_bytes=0):

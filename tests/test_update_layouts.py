@@ -16,6 +16,8 @@ class UpdateLayoutTests(unittest.TestCase):
 
     def test_selected_layouts_and_image_overhead(self):
         self.assertEqual(layout.validate(self.g4)["app_start"], 0x08010000)
+        self.assertEqual(layout.validate(self.g4)["vector_start"], 0x08010200)
+        self.assertEqual(layout.validate(self.g4)["max_payload_bytes"], 212480)
         report = layout.validate(self.s3)
         self.assertEqual(report["app_start"], 0x10000)
         self.assertEqual(report["slot_bytes"], 0xf0000)
