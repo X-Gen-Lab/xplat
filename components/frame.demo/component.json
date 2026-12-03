@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "frame.demo",
+  "version": "0.1.0",
+  "requires": {"checksum.crc16": 1, "host.console": 1},
+  "exclusive_resources": ["stdio.stdout"]
+}
