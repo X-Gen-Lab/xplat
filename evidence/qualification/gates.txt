@@ -1,0 +1,15 @@
+Base commit: 34990373966b96fc2ed7886140e655a2960b1337
+RED: python3 -m unittest discover -s tests -p test_qualification.py
+Initial six behavioral tests called the missing check_gates.py entry point.
+Ran 6 tests in 0.190s
+FAILED (failures=6)
+GREEN: bash tools/check.sh (eight new qualification tests)
+software: PASS (plan and evidence consistency); 6 accepted XP tasks
+declared inputs: legacy=not_designed; bench=unavailable
+production: BLOCKED (unfinished: XP-007, XP-008, XP-009, XP-010, XP-011, XP-012, XP-013, XP-014, XP-015, XP-016, XP-017, XP-018, XP-019, XP-020, XP-021, XP-022, XP-023, XP-024, XP-025, XP-026, XP-027, XP-028)
+Ran 52 tests in 3.218s
+OK
+Ran 7 tests in 0.001s
+OK
+Explicit python3 tools/check_gates.py --production: exit 1 (expected).
+No physical board, production signing identity or historical product artifact was used.

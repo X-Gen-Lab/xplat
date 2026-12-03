@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "facts": {"legacy": "not_designed", "bench": "unavailable"},
+  "backlog_sha256": null,
+  "legacy_decision": null,
+  "bench_scope": null,
+  "runs": [],
+  "release": null
+}
