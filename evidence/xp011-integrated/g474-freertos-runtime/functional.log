@@ -1,0 +1,10 @@
+ELF 6691ad92ac900884e10187c76b620a0d6a8c3950ff01b8fcd10033eba4f4f5be
+vectors 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+PASS bad-empty-crc: echo=[] GPIOA5=0
+PASS empty: echo=[7e 00 e1 f0 7e] GPIOA5=1
+PASS escaped: echo=[7e 02 7d 5d 7d 5e 43 a0 7e] GPIOA5=0
+PASS bad-abc-crc: echo=[] GPIOA5=0
+PASS abc: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=1
+PASS stale-prefix: echo=[] GPIOA5=1
+PASS after-timeout: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=0
+PASS FreeRTOS IRQ/notification session, fragment timeout and recovery

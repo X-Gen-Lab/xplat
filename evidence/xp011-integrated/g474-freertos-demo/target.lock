@@ -1,0 +1,97 @@
+{
+  "artifacts": {
+    "app.bin": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601",
+    "app.elf": "35a444fe825d90825452810bdaec1920e75ceff5d32e5868aaec518772724051",
+    "link.map": "dddaf765a41416045e6b45a7cac60d1f6d2aef0d3ca616530d30c8838ed8c1fd"
+  },
+  "compiler_inputs": {
+    "external/include-0/_ansi.h": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d",
+    "external/include-0/_newlib_version.h": "93a397574a25b9c143cee7fcb86d8fc9a0c9ba418e4710a30d2d19ba1e4120db",
+    "external/include-0/alloca.h": "fdebd60de65105d933b55dcde1650f6c9b3cf6142c225397c5f956638208d4de",
+    "external/include-0/limits.h": "16b91bb4b4f7053ddfbbe6ec0925d901093499468151289d5c224d718ec25e44",
+    "external/include-0/machine/_default_types.h": "5d8f9f7ead7927e4b8b7ed00172e84f2ae82ea7f5f6ba3240ff813a9236771b3",
+    "external/include-0/machine/_types.h": "44544ecbbc10c8aa58ca2da6d0617ffeee5af847af24515ab108c8218d6d92c8",
+    "external/include-0/machine/ieeefp.h": "92e2d8e284bf07456ffa9b38ed6628b57d4dd1d64a85d20e252144c1cc80b238",
+    "external/include-0/machine/stdlib.h": "43552e520d412993325ba62cb496839cd03fd46b0df67149a5ccbe1b95c45fdd",
+    "external/include-0/newlib.h": "26572fe59c4cc7fcae18489fa581aacfd891a065f57a01a8e4c8f0ab79e4be3e",
+    "external/include-0/stdint.h": "99fe201684856075ccd92704f63b702f6fa882b9dab61bd7a9bcce2588275861",
+    "external/include-0/stdlib.h": "c9b59cff66dd5f523dae818c7268959c7c640461ce6723913fc2732acb01a962",
+    "external/include-0/string.h": "3dfccecfe9a38d9cb6d32c371c8269ca5c20e8103ea7f4547c82d38347220634",
+    "external/include-0/strings.h": "743121afb2f530045eb63bcfa3fdbc4ecf555131bd1cf7ce36a268f758bb4be5",
+    "external/include-0/sys/_intsup.h": "1af8abe244b43a3a5b5a85f6c834aa206930b6938e8109fbec430bc140b68df5",
+    "external/include-0/sys/_locale.h": "adc8e11513e5f83a0c73ac641c256815b0aa6cc8a09a43d2c97b1ee79db9f154",
+    "external/include-0/sys/_stdint.h": "49f8328943afa2a83ed4a35fcb808ed08b8c9fcb55373c786fb1b1d3a21952d7",
+    "external/include-0/sys/_types.h": "1bf0428859ddd602938cd25864ba4ebcb7bac003893c1a89d6ff1f11cd04752f",
+    "external/include-0/sys/cdefs.h": "d8db73988994274b0d28d8abddb8bc555a9687db55d1f54f680e0842e959d296",
+    "external/include-0/sys/config.h": "04eb2740ca84bfc67686e0650fb6ff449dc6c752e5c256709b22e07d0f9c06e4",
+    "external/include-0/sys/features.h": "92eead7ab3bf7ecb315fd81d0f1eaec250f6d8d7d8574e3cd5d7f80dc779e771",
+    "external/include-0/sys/lock.h": "f5cad9196ce745967fd2673e085b5c03df7887d4d11d7544aff05ff6679be6b8",
+    "external/include-0/sys/reent.h": "b2c7139f17213669456551b525f782427627d7e92cf18d6f1f6806e8d74e53b0",
+    "external/include-0/sys/string.h": "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589",
+    "external/include-0/sys/syslimits.h": "46bf581e256a121c62211ebdfcbd17feac1368c6e28052969ef81ce77472238f",
+    "toolchain/lib/gcc/arm-none-eabi/12.2.1/include-fixed/limits.h": "6408b6b30d9097dc8b43ec2aa461716b1c1f82385c8b44c4f29d8fc8dacf1f56",
+    "toolchain/lib/gcc/arm-none-eabi/12.2.1/include/stddef.h": "192c28ec66b877fbfdceb84b28aceda2577e5dd46e32370f0c27be10dc0291ad",
+    "toolchain/lib/gcc/arm-none-eabi/12.2.1/thumb/v7e-m+fp/softfp/libgcc.a": "d4436d8e7ecfcbc8e9f76e998049b659c2d0b20e55ca30087b3e245923aa44d5"
+  },
+  "compiler_target": "arm-none-eabi",
+  "configuration": {},
+  "format": "xplat-target-lock-v1",
+  "identity": {
+    "board": "nucleo-g474re",
+    "execution": "freertos",
+    "image": "app",
+    "revision": "contract-v1",
+    "target": "g474-freertos",
+    "variant": "demo"
+  },
+  "sources": {
+    "packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz": "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea",
+    "ports/g474/FreeRTOSConfig.h": "d16092896b63601ff70da2b92eb2416de407122155cfe27dffe24e6db2e5fbe5",
+    "ports/g474/Makefile": "1083ab7fa465b431b8fab2cb948812a63d85ce9434eb73d23ec5a7f9d7eefd70",
+    "ports/g474/app.c": "c4571720dbb2b90259edd9fc903cf8ca3a946eca9d260379673a7f375be0c9cd",
+    "ports/g474/freestanding.c": "b53bd46a2b2d38ba8e45db610e95acf68e5a68f1208d4a9e32e6f1904b993f3c",
+    "ports/g474/g474.ld": "4b8b50ff18e18a5109264a271742893fb74dd9ad8d7612e1cc9b256c0d406b64",
+    "ports/g474/startup.c": "e8663a74e385d0a5705635ca9846ea63060fd685de74cdc6f893a6bca8c292b4",
+    "sdk/Makefile": "365c51e3fdf5a6f0ebb1159eefebdbaab56fe275dc28875a00fc8d4a605e088a",
+    "sdk/examples/host_demo.c": "3866f1b6b2f51d70dd16f105b5b2da3f0fe5eb0a498146577f518319e6eaac2f",
+    "sdk/include/xplat_codec.h": "7dadbe78d6a182c227cc37484514dffbe36797d007f4249b9b02ed796090f5f4",
+    "sdk/include/xplat_crc16.h": "e5c8c328700e5c1c7379b8b30db6c7dcd8622ac3593e7f8a839c1218da204600",
+    "sdk/include/xplat_fsm.h": "042cd293bcba0852bd0672e7f0329fead3f25f6984b096752f34b06a443dff8b",
+    "sdk/include/xplat_link.h": "645bebf951968bf45bd3cfbe81978d4fb35475378f7981e7fb8c8beee0085c01",
+    "sdk/include/xplat_logger.h": "1d479d054f3fdb7e5dc2e261ccc336069e357f12038e808acc7e1bc6848161aa",
+    "sdk/include/xplat_ringbuffer.h": "0b60c77142c57fef9407c05e0314b2391f98c72a0b66f70f5970b82baeff0032",
+    "sdk/src/xplat_link.c": "2b3ca9a51cb53cf73444535de9ad08c8ca4014459c1061cc50a78f5be429322e",
+    "tools/locked_targets.py": "cba0c8f476dbd1dfb3907acc3fddb32817e982fd26705667e3f77656eb351e48",
+    "xplat.py": "f97817a79083e40f0c791901663ed27cc30c35e02bc597d20fc03f3a53113a08"
+  },
+  "tools": {
+    "as": {
+      "sha256": "efac4e9254a2f71dffcd20c5662e7cc99150c10abdfcc1718d0beafabe428c5c"
+    },
+    "cc1": {
+      "sha256": "565d3a8249a4ac06cd987b39bf0829b60a7eea24da88038b60ba9a26e6c099db"
+    },
+    "collect2": {
+      "sha256": "193d26026b1d17222f36e2a2771e52db7ec965e6dcfceb6bde871c42b868b891"
+    },
+    "gcc": {
+      "sha256": "85cbf58eb3ee58048b9d58befb369199eb44667d0610004dc0c87e90357cee9e",
+      "version": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205"
+    },
+    "ld": {
+      "sha256": "9e1ba75543784cf3013830b0084afc1f7fb5f6ebf51fd1655ecf0522348d4006"
+    },
+    "make": {
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "version": "GNU Make 4.4.1"
+    },
+    "objcopy": {
+      "sha256": "3f3063e63962570b014d19d780ee2c7fe8320c76c1821c30ed08a5322cbe5ab1",
+      "version": "GNU objcopy (2.40-2+18+b1) 2.40"
+    },
+    "size": {
+      "sha256": "3df2b0a57063ad396f68b3cd500611f5aa822c6494dbcb1369c6c667e76c30f9",
+      "version": "GNU size (2.40-2+18+b1) 2.40"
+    }
+  }
+}

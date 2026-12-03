@@ -1,0 +1,6 @@
+mkdir -p build
+xplat-gcc -save-temps=obj -Iexternal/include-0 -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=softfp -Os -std=gnu99 -ffreestanding -ffunction-sections -fdata-sections -I../../sdk/include -I. -DUSE_FREERTOS -Ikernel/include -Ikernel/portable/GCC/ARM_CM4F startup.c app.c ../../sdk/src/xplat_link.c kernel/tasks.c kernel/list.c kernel/portable/GCC/ARM_CM4F/port.c freestanding.c -nostdlib -Tg474.ld -Wl,--gc-sections,-Map,build/link.map -lgcc -o build/app.elf
+xplat-objcopy -O binary build/app.elf build/app.bin
+xplat-size build/app.elf
+   text	   data	    bss	    dec	    hex	filename
+   4066	      8	   1868	   5942	   1736	build/app.elf

@@ -244,10 +244,11 @@
         "明确实际编译器及目标板身份，工具失败阻断后续发布"
       ],
       "evidence": [
-        "三端锁、ELF/map 摘要、构建日志及烧写器参数"
+        "三端锁、ELF/map 摘要、构建日志及烧写器参数",
+        "evidence/xp011-integrated/replay.json：7 种目标和应用配置在第二源码树逐工件匹配，四个基础配置与三个运行时，19 个载荷。烧录计划与拒绝路径已测，物理烧录归 XP-008/013。"
       ],
       "role": "AI 工具工程师",
-      "state": "in_progress"
+      "state": "done"
     },
     {
       "id": "XP-012",
@@ -265,10 +266,11 @@
         "AVR 禁堆配置无动态申请"
       ],
       "evidence": [
-        "适配器源码、跨端契约日志、AVR 链接图"
+        "适配器源码、跨端契约日志、AVR 链接图",
+        "evidence/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；runtime/README.md 可重放。"
       ],
       "role": "AI BSP 工程师",
-      "state": "in_progress"
+      "state": "done"
     },
     {
       "id": "XP-013",
@@ -324,10 +326,11 @@
         "版本冲突和缓存摘要不符均中止，报告申请方与来源"
       ],
       "evidence": [
-        "索引快照、锁文件、离线及负向结果"
+        "索引快照、锁文件、离线及负向结果",
+        "evidence/registry/ 记录两个版本、真实无网络命名空间恢复及独立 C99 消费者；同一 CLI 可运行 registry publish/lock/restore。"
       ],
       "role": "AI 工具工程师",
-      "state": "in_progress"
+      "state": "done"
     },
     {
       "id": "XP-016",

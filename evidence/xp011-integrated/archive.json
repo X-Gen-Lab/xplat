@@ -1,0 +1,11 @@
+{
+  "archive": "xplat-locked-targets.zip",
+  "bytes": 86066,
+  "format": "zip",
+  "member_count": 28,
+  "payloads": 19,
+  "repeat_archive_byte_match": true,
+  "sha256": "791171544326f746ca0a7818a57ab30705e715ece4724a95e24464f12216d33f",
+  "source_commit": "f44b088",
+  "targets": 7
+}
