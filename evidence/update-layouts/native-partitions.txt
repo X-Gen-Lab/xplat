@@ -1,0 +1,23 @@
+8a793e84d9ab7f24e2543c52d8807996c39fdc98401e614d95936ecb54c49bff  hardware/update-layouts.json
+964b7f3b0563872acf179c4ca03eb7b478bfbb1018b11e87345576dbe9f21d55
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,20K,
+otadata,data,ota,0xe000,8K,
+ota_0,app,ota_0,0x10000,960K,
+ota_1,app,ota_1,0x100000,960K,
+[
+  {
+    "profile": "s3-idf-ota-v1",
+    "board": "esp32-s3-devkitc-1",
+    "revision": "update-contract-v1",
+    "app_start": 65536,
+    "slot_bytes": 983040,
+    "erase_bytes": 4096
+  }
+]
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
