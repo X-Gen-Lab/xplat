@@ -51,7 +51,8 @@ def package(sid, name, version, where=UNKNOWN, declared=UNKNOWN, details=""):
             "copyrightText": UNKNOWN, "sourceInfo": details}
 
 
-def new_document(repo, commit, assets, extra_manifest):
+def new_document(repo, commit, assets, extra_manifest, report_dir=REPORT):
+    report_dir = relative(report_dir)
     def git(*args):
         return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.DEVNULL)
 
@@ -95,14 +96,14 @@ def new_document(repo, commit, assets, extra_manifest):
         packages[sid] = p
         relations.add(("SPDXRef-DOCUMENT", "DESCRIBES", sid))
 
-    rows = json_data(blob(REPORT + "/replay.json"))
+    rows = json_data(blob(report_dir + "/replay.json"))
     require(isinstance(rows, list) and len(rows) == len(VARIANTS)
             and {r["variant"] for r in rows} == VARIANTS, "expected seven distinct target configurations")
     kernel = "SPDXRef-FreeRTOS-Kernel"
     for row in rows:
         name = row["variant"]
         lock_name = name + "/target.lock"
-        lock_bytes = blob(REPORT + "/" + lock_name)
+        lock_bytes = blob(report_dir + "/" + lock_name)
         expected(lock_bytes, row["lock_sha256"], "committed lock")
         expected(payload(lock_name), row["lock_sha256"], "delivered lock")
         lock = json_data(lock_bytes)
@@ -209,6 +210,7 @@ def main():
     parser.add_argument("--assets", type=Path, required=True, help="output directory from replay_targets.py")
     parser.add_argument("--document", type=Path, required=True)
     parser.add_argument("--extra-manifest", type=Path)
+    parser.add_argument("--report-dir", default=REPORT, help="replay evidence directory in the selected Git commit")
     args = parser.parse_args()
     try:
         destination = args.document.resolve()
@@ -219,7 +221,7 @@ def main():
             require(destination != args.extra_manifest.resolve() and not any(
                 destination == (asset_root / relative(e["file"])).resolve()
                 for e in json_data(args.extra_manifest.read_bytes())), "SBOM destination overlaps supplemental input")
-        result = new_document(args.repo, args.commit, args.assets.resolve(), args.extra_manifest)
+        result = new_document(args.repo, args.commit, args.assets.resolve(), args.extra_manifest, args.report_dir)
         if args.mode == "verify":
             require(result == args.document.read_bytes(), "SPDX document mismatch")
         else:

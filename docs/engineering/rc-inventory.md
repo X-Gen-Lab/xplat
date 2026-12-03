@@ -54,3 +54,5 @@ python3 tools/rc_inventory.py verify --assets build/rc-assets \
 ## 验证证据
 
 提交 `880a90953464da611b837fc826db03e1dd733e04` 的实物料样例含 31 个 SPDX 包、26 个文件和 97 条关系。已逐项核对 7 个目标的真实重建目录，并按官方 SPDX 2.3 JSON Schema 验证样例，schema SHA-256 为 `239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b`。执行 `python3 -m unittest discover -s tests -p test_rc_inventory.py -v` 可复验确定性、来源关系、元数据变更、损坏工件、错误锁与未固定提交等情形。[实际样例](../../evidence/xp026/xplat-880a909.spdx.json) · [SPDX 2.3 JSON Schema](https://github.com/spdx/spdx-spec/blob/v2.3/schemas/spdx-schema.json)
+
+旗舰工程预览的 `generate` 和 `verify` 均使用 `--report-dir evidence/preview-targets`。工具始终从指定提交读取对应来源和目标锁。早期 SDK 示例使用默认的 `evidence/xp011-integrated`。

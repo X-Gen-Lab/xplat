@@ -83,6 +83,13 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(len(edges), 2)
         self.assertEqual(self.git("rev-parse", "HEAD"), pkgs["XPlat sources"]["versionInfo"])
 
+    def test_committed_preview_evidence_can_be_selected(self):
+        self.git("mv", "evidence/xp011-integrated", "evidence/preview-targets")
+        self.git("commit", "-qm", "archive next engineering build")
+        self.invoke("generate", "--report-dir", "evidence/preview-targets")
+        self.invoke("verify", "--report-dir", "evidence/preview-targets")
+        self.assertIn("unsafe", self.invoke("verify", "--report-dir", "../preview-targets", expect=1))
+
     def test_changed_payload_or_lock_blocks_publication(self):
         for name in ("app.bin", "target.lock"):
             path = self.assets / "avr-demo" / name
