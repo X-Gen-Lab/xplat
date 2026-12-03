@@ -45,3 +45,7 @@ $(BUILD)/link-contracts.elf: contract_main.c contract_report.h $(BUILD)/link-con
 .PHONY: contract-sim
 contract-sim: $(BUILD)/link-contracts.elf $(BUILD)/uart-sim
 	"$(BUILD)/uart-sim" "$(BUILD)/link-contracts.elf" --contracts
+
+.PHONY: golden-sim
+golden-sim: $(BUILD)/uart-sim
+	python3 check_uart.py --sim "$(BUILD)/uart-sim"

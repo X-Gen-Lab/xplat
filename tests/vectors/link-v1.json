@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "vectors": [
+    {"id": "bad-empty-crc", "wire": "7e 00 e1 f1 7e", "payload": null},
+    {"id": "empty", "wire": "7e 00 e1 f0 7e", "payload": ""},
+    {"id": "escaped", "wire": "7e 02 7d 5d 7d 5e 43 a0 7e", "payload": "7d 7e"},
+    {"id": "bad-abc-crc", "wire": "7e 03 61 62 63 82 cb 7e", "payload": null},
+    {"id": "abc", "wire": "7e 03 61 62 63 82 ca 7e", "payload": "61 62 63"}
+  ]
+}
