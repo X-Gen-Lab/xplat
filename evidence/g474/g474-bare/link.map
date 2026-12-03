@@ -1,0 +1,114 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/ccEZyHCz.o
+ .data          0x00000000        0x0 /tmp/ccEZyHCz.o
+ .bss           0x00000000        0x0 /tmp/ccEZyHCz.o
+ .text          0x00000000        0x0 /tmp/ccvmJHxR.o
+ .data          0x00000000        0x0 /tmp/ccvmJHxR.o
+ .bss           0x00000000        0x0 /tmp/ccvmJHxR.o
+ .text          0x00000000        0x0 /tmp/ccwYy99e.o
+ .data          0x00000000        0x0 /tmp/ccwYy99e.o
+ .bss           0x00000000        0x0 /tmp/ccwYy99e.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00004000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccEZyHCz.o
+LOAD /tmp/ccvmJHxR.o
+LOAD /tmp/ccwYy99e.o
+LOAD /tmp/xplat-arm/root/usr/bin/../lib/gcc/arm-none-eabi/12.2.1/thumb/v7e-m+fp/softfp/libgcc.a
+                0x20004000                        _stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+
+.vectors        0x08000000      0x200
+ *(.vectors)
+ .vectors       0x08000000      0x200 /tmp/ccEZyHCz.o
+
+.text           0x08000200      0x302
+ *(.text*)
+ .text.halt     0x08000200        0x2 /tmp/ccEZyHCz.o
+ *fill*         0x08000202        0x2 
+ .text.Reset_Handler
+                0x08000204       0x54 /tmp/ccEZyHCz.o
+                0x08000204                Reset_Handler
+ .text.startup.main
+                0x08000258       0xa4 /tmp/ccvmJHxR.o
+                0x08000258                main
+ .text.crc_update
+                0x080002fc       0x1c /tmp/ccwYy99e.o
+ .text.put_octet
+                0x08000318       0x18 /tmp/ccwYy99e.o
+ .text.xplat_link_encode
+                0x08000330       0xc4 /tmp/ccwYy99e.o
+                0x08000330                xplat_link_encode
+ .text.xplat_link_init
+                0x080003f4       0x28 /tmp/ccwYy99e.o
+                0x080003f4                xplat_link_init
+ .text.xplat_link_feed
+                0x0800041c       0xe6 /tmp/ccwYy99e.o
+                0x0800041c                xplat_link_feed
+ *(.rodata*)
+
+.glue_7         0x08000504        0x0
+ .glue_7        0x08000504        0x0 linker stubs
+
+.glue_7t        0x08000504        0x0
+ .glue_7t       0x08000504        0x0 linker stubs
+
+.vfp11_veneer   0x08000504        0x0
+ .vfp11_veneer  0x08000504        0x0 linker stubs
+
+.v4_bx          0x08000504        0x0
+ .v4_bx         0x08000504        0x0 linker stubs
+
+.iplt           0x08000504        0x0
+ .iplt          0x08000504        0x0 /tmp/ccEZyHCz.o
+
+.rel.dyn        0x08000504        0x0
+ .rel.iplt      0x08000504        0x0 /tmp/ccEZyHCz.o
+
+.ARM.exidx
+ *(.ARM.exidx*)
+
+.data           0x20000000        0x0 load address 0x08000502
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x08000502                        _ldata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x08000502
+ .igot.plt      0x20000000        0x0 /tmp/ccEZyHCz.o
+
+.bss            0x20000000        0x0 load address 0x08000502
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+                0x00000001                        ASSERT (((_ebss + 0x400) <= _stack_top), RAM budget: reserve 1 KiB MSP)
+OUTPUT(/tmp/tmpo1wh6olk/app.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 /tmp/ccEZyHCz.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 /tmp/ccvmJHxR.o
+ .comment       0x00000026       0x27 /tmp/ccwYy99e.o
+
+.ARM.attributes
+                0x00000000       0x32
+ .ARM.attributes
+                0x00000000       0x32 /tmp/ccEZyHCz.o
+ .ARM.attributes
+                0x00000032       0x32 /tmp/ccvmJHxR.o
+ .ARM.attributes
+                0x00000064       0x32 /tmp/ccwYy99e.o

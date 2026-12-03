@@ -1,0 +1,21 @@
+test_board_revision (test_product.ProductTest.test_board_revision) ... ok
+test_cross_device_substitution (test_product.ProductTest.test_cross_device_substitution) ... ok
+test_digest_failure_keeps_previous_package (test_product.ProductTest.test_digest_failure_keeps_previous_package) ... ok
+test_hex_checksums_and_repeated_record (test_product.ProductTest.test_hex_checksums_and_repeated_record) ... ok
+test_idf_reserved_partition_mismatch (test_product.ProductTest.test_idf_reserved_partition_mismatch) ... ok
+test_incomplete_native_images (test_product.ProductTest.test_incomplete_native_images) ... ok
+test_incomplete_product (test_product.ProductTest.test_incomplete_product) ... ok
+test_relative_path (test_product.ProductTest.test_relative_path) ... ok
+test_role (test_product.ProductTest.test_role) ... ok
+test_slot_outside_flash (test_product.ProductTest.test_slot_outside_flash) ... ok
+test_slot_overlap (test_product.ProductTest.test_slot_overlap) ... ok
+test_three_boards_five_image_roles (test_product.ProductTest.test_three_boards_five_image_roles) ... ok
+test_truncated_partition (test_product.ProductTest.test_truncated_partition) ... ok
+test_verified_members_and_deterministic_order (test_product.ProductTest.test_verified_members_and_deterministic_order) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.023s
+
+OK
+PRODUCT evidence/product/robot-two-node.zip SHA256 5c8a3945f16a7d578a8cc0384f6445210b44b049815d1fb1362e993e0eff6d15
+PRODUCT evidence/product/robot-three-node.zip SHA256 1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039

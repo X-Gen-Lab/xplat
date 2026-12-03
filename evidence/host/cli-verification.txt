@@ -1,0 +1,34 @@
+configure OK: /workspace/xplat/build/host
+make: Entering directory '/workspace/xplat/sdk'
+/usr/bin/gcc  -Os -std=c99 -Wall -Wextra -Wpedantic -Werror -Iinclude src/xplat_link.c examples/host_demo.c  -o "/tmp/tmpy4iw_v6w/host-demo"
+make: Leaving directory '/workspace/xplat/sdk'
+build OK: /workspace/xplat/build/host
+make: Entering directory '/workspace/xplat/sdk'
+/usr/bin/gcc  -Os -std=c99 -Wall -Wextra -Wpedantic -Werror -Iinclude src/xplat_link.c examples/host_demo.c  -o "/tmp/tmp638kowmi/host-demo"
+make: Leaving directory '/workspace/xplat/sdk'
+make: Entering directory '/workspace/xplat/sdk'
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+make: Leaving directory '/workspace/xplat/sdk'
+host link loopback OK (3 payload octets, CRC verified)
+test OK: /workspace/xplat/build/host
+make: Entering directory '/workspace/xplat/sdk'
+/usr/bin/gcc  -Os -std=c99 -Wall -Wextra -Wpedantic -Werror -Iinclude src/xplat_link.c examples/host_demo.c  -o "/tmp/tmpzvser51l/host-demo"
+make: Leaving directory '/workspace/xplat/sdk'
+make: Entering directory '/workspace/xplat/sdk'
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+make: Leaving directory '/workspace/xplat/sdk'
+host link loopback OK (3 payload octets, CRC verified)
+PACKAGE /workspace/xplat/build/host/host-demo.zip SHA256 97d4d026b29714e83490645d91e7850bd7bad1610e6323c993efb5eb15c058f2
+package OK: /workspace/xplat/build/host
+test_conflict_explains_both_owners (test_cli.CliTest.test_conflict_explains_both_owners) ... ok
+test_lock_drift_preserves_original (test_cli.CliTest.test_lock_drift_preserves_original) ... ok
+test_package_evidence_and_determinism (test_cli.CliTest.test_package_evidence_and_determinism) ... ok
+test_reject_missing_capability (test_cli.CliTest.test_reject_missing_capability) ... ok
+test_reject_provider (test_cli.CliTest.test_reject_provider) ... ok
+test_reject_target (test_cli.CliTest.test_reject_target) ... ok
+test_reject_unknown_field (test_cli.CliTest.test_reject_unknown_field) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.009s
+
+OK

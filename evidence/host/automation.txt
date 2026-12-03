@@ -1,0 +1,31 @@
+test_conflict_explains_both_owners (test_cli.CliTest.test_conflict_explains_both_owners) ... ok
+test_lock_drift_preserves_original (test_cli.CliTest.test_lock_drift_preserves_original) ... ok
+test_package_evidence_and_determinism (test_cli.CliTest.test_package_evidence_and_determinism) ... ok
+test_reject_missing_capability (test_cli.CliTest.test_reject_missing_capability) ... ok
+test_reject_provider (test_cli.CliTest.test_reject_provider) ... ok
+test_reject_target (test_cli.CliTest.test_reject_target) ... ok
+test_reject_unknown_field (test_cli.CliTest.test_reject_unknown_field) ... ok
+test_board_revision (test_product.ProductTest.test_board_revision) ... ok
+test_cross_device_substitution (test_product.ProductTest.test_cross_device_substitution) ... ok
+test_digest_failure_keeps_previous_package (test_product.ProductTest.test_digest_failure_keeps_previous_package) ... ok
+test_hex_checksums_and_repeated_record (test_product.ProductTest.test_hex_checksums_and_repeated_record) ... ok
+test_idf_reserved_partition_mismatch (test_product.ProductTest.test_idf_reserved_partition_mismatch) ... ok
+test_incomplete_native_images (test_product.ProductTest.test_incomplete_native_images) ... ok
+test_incomplete_product (test_product.ProductTest.test_incomplete_product) ... ok
+test_relative_path (test_product.ProductTest.test_relative_path) ... ok
+test_role (test_product.ProductTest.test_role) ... ok
+test_slot_outside_flash (test_product.ProductTest.test_slot_outside_flash) ... ok
+test_slot_overlap (test_product.ProductTest.test_slot_overlap) ... ok
+test_three_boards_five_image_roles (test_product.ProductTest.test_three_boards_five_image_roles) ... ok
+test_truncated_partition (test_product.ProductTest.test_truncated_partition) ... ok
+test_verified_members_and_deterministic_order (test_product.ProductTest.test_verified_members_and_deterministic_order) ... ok
+test_changed_package_rejected (test_release_verify.ReleaseVerificationTests.test_changed_package_rejected) ... ok
+test_changed_signature_rejected (test_release_verify.ReleaseVerificationTests.test_changed_signature_rejected) ... ok
+test_pinned_key_accepts_release (test_release_verify.ReleaseVerificationTests.test_pinned_key_accepts_release) ... ok
+test_replacement_signer_and_key_fail_original_pin (test_release_verify.ReleaseVerificationTests.test_replacement_signer_and_key_fail_original_pin) ... ok
+test_wrong_key_rejected_even_with_its_own_pin (test_release_verify.ReleaseVerificationTests.test_wrong_key_rejected_even_with_its_own_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.624s
+
+OK

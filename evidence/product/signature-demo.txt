@@ -1,0 +1,3 @@
+1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039  evidence/product/robot-three-node.zip
+Verified Ed25519 signature using the pinned public key.
+One-use test identity; no production authority.

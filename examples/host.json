@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "host-demo",
+  "target": {"os": "linux", "arch": "x86_64", "toolchain": "gcc"},
+  "components": ["frame.demo"],
+  "requires": ["checksum.crc16", "host.console"],
+  "providers": {"checksum.crc16": "crc.bitwise"},
+  "claims": [{"resource": "stdio.stdout", "owner": "frame.demo"}]
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "product": "robot-two-node",
+  "version": "0.1.0",
+  "targets": [
+    {
+      "id": "sensor",
+      "board": "atmega328p-16mhz-ref",
+      "revision": "contract-v1",
+      "slots": [
+        {
+          "id": "app",
+          "start": 0,
+          "size": 32768
+        }
+      ],
+      "images": [
+        {
+          "role": "app",
+          "slot": "app",
+          "file": "evidence/avr/link-echo.hex",
+          "sha256": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
+        }
+      ]
+    },
+    {
+      "id": "controller",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "slots": [
+        {
+          "id": "app",
+          "start": 134217728,
+          "size": 524288
+        }
+      ],
+      "images": [
+        {
+          "role": "app",
+          "slot": "app",
+          "file": "evidence/g474/g474-freertos/app.bin",
+          "sha256": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# XPlat 旗舰版立项与工程样机 0.1
+
+本包交付中文立项方案、独立 C99 协议组件、主机工具、三款 MCU 的参考实现、实际镜像与验证记录。旗舰版 v1.0 对应四十八周执行基线。当前状态、未验证项与实板签收门槛分别记录如下。
+
+| 希望完成的工作 | 入口 |
+|---|---|
+| 决定投资、首发范围与首月授权 | [立项决策书](docs/立项决策书.md)、[执行计划](docs/执行计划.md) |
+| 查看已经验证到哪一步 | [验证摘要](docs/验证摘要.md)、[证据目录](evidence/) |
+| 评审接口、能力和硬件资源所有权 | [架构基线](docs/架构基线.md) |
+| 按统一判据签收、试产与移交 | [验收规范](docs/验收规范.md) |
+| 构建单板或组合多板工程包 | [工具用法](docs/工具用法.md)、[三板输入清单](examples/product-three-node.json) |
+| 了解样例线格式或独立使用组件 | [SDK 说明](sdk/README.md) |
+| 重放芯片仿真或准备实板测试 | [AVR](ports/avr/README.md)、[STM32G4](ports/g474/README.md)、[ESP32-S3](ports/esp32s3/README.md) |
+| 审查升级、主机端签名与信任边界 | [A/B 状态模型](simulation/README.md)、[发布验签](docs/发布验签.md) |
+
+## 从干净目录验收本包
+
+在 Linux x86-64 安装 Python 3.10+、OpenSSL 3、GCC 和 GNU Make。进入解包后的 xplat 目录，执行以下命令。首条核对归档字节；后续重新编译 Host 样例、运行各套测试并重建三板工程包。三板封包示例使用 evidence 中已有的交叉编译镜像，重新编译设备固件需要相应交叉工具链。
+
+```sh
+sha256sum -c SHA256SUMS
+python3 xplat.py configure
+python3 xplat.py package --locked
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s simulation -v
+python3 tools/product.py --manifest examples/product-three-node.json --out build/product/robot-three-node.zip
+cmp build/product/robot-three-node.zip evidence/product/robot-three-node.zip
+```
+
+三板包由 AVR 回显节点、G4 FreeRTOS 控制节点、S3 原生网关组成。样机各自回显，尚无真实三板联调记录。封包时采用工程配置修订，采购试产时应替换为真实 PCB 修订和模组料号。固件未获得生产授权。平台所有权、再分发许可与产品生产身份在 G0 逐项确认；原生归档保留上游来源与许可证。
+
+## 版本与依赖
+
+- C 核心与工程工具为本次样机代码，当前协议用于契约验证；正式 xgen-link 需导入其历史向量及兼容策略。
+- FreeRTOS V11.1.0 保留原始归档、固定提交和 SHA-256。G4 使用说明包含离线恢复步骤。
+- ESP-IDF v5.4.2 的原始构建配置、工具与 SBOM 在 evidence/esp32s3；工具链和 IDF 全套源码按目标说明取得。
+- AVR 与 MSP430 的工具记录分别在 evidence/avr、evidence/msp430。licenses 保存随包依赖的许可参考。
+- 顶层 SHA256SUMS 用于检测传输或解包差异。对外部发布包的身份验证需要独立配置的可信公钥及签名。

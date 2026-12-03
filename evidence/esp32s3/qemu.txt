@@ -1,0 +1,3 @@
+Adding SPI flash device
+qemu-system-xtensa: terminating on signal 15 from pid 6685 (python)
+esp32s3 QEMU reached app_main; bad CRC produced no echo; valid frame: 7e 03 61 62 63 82 ca 7e

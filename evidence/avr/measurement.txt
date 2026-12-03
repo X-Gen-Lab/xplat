@@ -1,0 +1,14 @@
+avr-gcc (GCC) 14.2.0
+   text	   data	    bss	    dec	    hex	filename
+    980	      0	     65	   1045	    415	evidence/avr/link-echo.elf
+Loaded 980 .text at address 0x0
+Loaded 0 .data
+Simulated 1135007 CPU cycles
+PASS USART0 CRC rejection, recovery and escaped binary echo
+Loaded 4332 .text at address 0x0
+Loaded 200 .data
+Simulated 14388136 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+6659413ad9a307f333be367781e126c190ad2c27bc1d8a57f05f5339eccec66c  evidence/avr/link-echo.elf
+7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c  evidence/avr/link-echo.hex
+648dddb1d6fd9055f88194279e548c6f00e1576357ddca2138705a9c6f3c2139  evidence/avr/link-contracts.elf

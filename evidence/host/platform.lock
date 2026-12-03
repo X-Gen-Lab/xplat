@@ -1,0 +1,61 @@
+{
+  "cli_sha256": "d1ce2d8de663a4430f229af5a6b2b7b22e608909d0d2f54ee0bf95e8c2719fb1",
+  "compiler_target": "x86_64-linux-gnu",
+  "configuration_sha256": "ffb7cf7646d142781d92d2d898603c5f8a240d3dacfcb66553307d0e6458a63c",
+  "format": 1,
+  "project": {
+    "claims": [
+      {
+        "owner": "frame.demo",
+        "resource": "stdio.stdout"
+      }
+    ],
+    "components": [
+      "frame.demo"
+    ],
+    "name": "host-demo",
+    "providers": {
+      "checksum.crc16": "crc.bitwise"
+    },
+    "requires": [
+      "checksum.crc16",
+      "host.console"
+    ],
+    "schema": 1,
+    "target": {
+      "arch": "x86_64",
+      "os": "linux",
+      "toolchain": "gcc"
+    }
+  },
+  "resolution": {
+    "owners": {
+      "stdio.stdout": "frame.demo"
+    },
+    "providers": {
+      "checksum.crc16": "crc.bitwise",
+      "host.console": "libc.stdio"
+    }
+  },
+  "sources": {
+    "sdk/Makefile": "6a6d85ac5ca6622dac0a21d9338faa3f9779b2dff92d715d7c20805c4ddb3e72",
+    "sdk/examples/host_demo.c": "3866f1b6b2f51d70dd16f105b5b2da3f0fe5eb0a498146577f518319e6eaac2f",
+    "sdk/include/xplat_link.h": "645bebf951968bf45bd3cfbe81978d4fb35475378f7981e7fb8c8beee0085c01",
+    "sdk/src/xplat_link.c": "60b916faf757721c91e9d09b3208ea6721d9b9fb98970a5c684a912447d72ef9",
+    "sdk/tests/link_contracts.c": "7c28baeba3fbf62a3f05cb94bbb928f555ea6fac551638b73a5c3b49abd8df12"
+  },
+  "tools": {
+    "gcc": {
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0"
+    },
+    "make": {
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "version": "GNU Make 4.4.1"
+    },
+    "python": {
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "version": "Python 3.12.14"
+    }
+  }
+}

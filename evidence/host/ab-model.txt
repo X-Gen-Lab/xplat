@@ -1,0 +1,12 @@
+test_cut_after_attempt_marker_recovers_confirmed (test_ab_update.UpdateTests.test_cut_after_attempt_marker_recovers_confirmed) ... ok
+test_cut_after_confirmation_persists_and_slots_can_reverse (test_ab_update.UpdateTests.test_cut_after_confirmation_persists_and_slots_can_reverse) ... ok
+test_cut_at_every_staging_boundary (test_ab_update.UpdateTests.test_cut_at_every_staging_boundary) ... ok
+test_cut_during_revert_is_idempotent (test_ab_update.UpdateTests.test_cut_during_revert_is_idempotent) ... ok
+test_invalid_input_preserves_storage (test_ab_update.UpdateTests.test_invalid_input_preserves_storage) ... ok
+test_pending_trial_protects_slots_and_confirmation (test_ab_update.UpdateTests.test_pending_trial_protects_slots_and_confirmation) ... ok
+test_readback_mismatch_leaves_old_image_bootable (test_ab_update.UpdateTests.test_readback_mismatch_leaves_old_image_bootable) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
