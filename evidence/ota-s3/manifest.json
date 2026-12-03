@@ -1,0 +1,23 @@
+{
+  "idf": "ESP-IDF v5.4.2",
+  "target": "esp32s3",
+  "flash_bytes": 2097152,
+  "rollback": true,
+  "signed_update": "RSA-3072 engineering",
+  "stages": {
+    "reject": {
+      "size": 266240,
+      "sha256": "b3e510a42cdec0f784e1de2657702597f118529fc68415584f8e8b2152818e2b"
+    },
+    "ready": {
+      "size": 528384,
+      "sha256": "f218ca85ce54734af269049f2b81ddb7fe9f2a2125634988ac9ca773561f48c4"
+    },
+    "base": {
+      "size": 790528,
+      "sha256": "d02a40398d0ca0b285c731ca68903a6c9e01f0fda2bec2034dee20484d916040"
+    }
+  },
+  "test_signer_spki_sha256": "42f5ecfa5f6bbd190df2ce24ae59e4d8e318596b3fa9543ce6822a43a2cb28e0",
+  "partition_table_sha256": "964b7f3b0563872acf179c4ca03eb7b478bfbb1018b11e87345576dbe9f21d55"
+}

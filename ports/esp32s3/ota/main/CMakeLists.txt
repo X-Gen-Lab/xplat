@@ -1,0 +1,7 @@
+idf_component_register(SRCS "main.c" INCLUDE_DIRS "." PRIV_REQUIRES app_update)
+if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE "XPLAT_STAGE_${XPLAT_STAGE}=1")
+    if(NOT XPLAT_STAGE STREQUAL "reject")
+        target_add_binary_data(${COMPONENT_LIB} "${XPLAT_CANDIDATE}" BINARY RENAME_TO next_image)
+    endif()
+endif()

@@ -1,0 +1,19 @@
+QEMU emulator version 9.2.2 (esp_develop_9.2.2_20261109)
+PASS generated native table, MD5, image sizes/identities and 2 MiB layout
+Adding SPI flash device
+qemu-system-xtensa: terminating on signal 15 from pid 55248 (python)
+Adding SPI flash device
+qemu-system-xtensa: terminating on signal 15 from pid 55248 (python)
+boot=base slot=ota_0 state=valid
+no-signature=ESP_ERR_OTA_VALIDATE_FAILED boot-slot=ota_0
+selected=ota_1 bytes=528384
+boot=ready slot=ota_1 state=pending
+confirmed=ota_1 state=valid
+selected=ota_0 bytes=266240
+boot=reject slot=ota_0 state=pending
+self-test=failed rollback=requested
+boot=ready slot=ota_1 state=valid
+settled=ota_1 state=valid rejected=ota_0 state=invalid
+otadata 0x0e000 seq=3 slot=ota_0 state=3 CRC=OK
+otadata 0x0f000 seq=2 slot=ota_1 state=2 CRC=OK
+PASS cold boot retained confirmed ota_1; rejected ota_0 stayed invalid
