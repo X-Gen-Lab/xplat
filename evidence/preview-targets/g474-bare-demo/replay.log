@@ -1,0 +1,4 @@
+configure g474-bare OK: /tmp/tmpug6ae4jp/g474-bare-demo/first/target.lock
+build g474-bare OK: /tmp/tmpug6ae4jp/g474-bare-demo/first/current
+restore g474-bare OK: /tmp/tmpug6ae4jp/g474-bare-demo/second build/current
+MATCH: both independent builds match the recorded artifact digests.

@@ -1,0 +1,4 @@
+configure g474-freertos OK: /tmp/tmpug6ae4jp/g474-freertos-runtime/first/target.lock
+build g474-freertos OK: /tmp/tmpug6ae4jp/g474-freertos-runtime/first/current
+restore g474-freertos OK: /tmp/tmpug6ae4jp/g474-freertos-runtime/second build/current
+MATCH: both independent builds match the recorded artifact digests.

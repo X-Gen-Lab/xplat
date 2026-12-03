@@ -1,0 +1,11 @@
+Loaded 1658 .text at address 0x0
+Loaded 0 .data
+PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+elf_sha256 54e9036a33792b20f03ae2dfa1554dca60be77f08980403e4eca5633be9113c2
+bad-empty-crc PASS 0 octets []
+empty PASS 5 octets [7e 00 e1 f0 7e]
+escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+bad-abc-crc PASS 0 octets []
+abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]
+continuous_session PASS
