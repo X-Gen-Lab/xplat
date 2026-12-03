@@ -1,0 +1,8 @@
+$ cc -std=c99 -Iruntime/common -Isdk/include runtime/tests/test_session.c runtime/common/session.c sdk/src/xplat_link.c
+runtime/tests/test_session.c:1:10: fatal error: session.h: No such file or directory
+    1 | #include "session.h"
+      |          ^~~~~~~~~~~
+compilation terminated.
+cc1: fatal error: runtime/common/session.c: No such file or directory
+compilation terminated.
+exit=1

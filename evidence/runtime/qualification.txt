@@ -1,0 +1,44 @@
+XP-012 | Linux x86-64 / ATmega328P / NUCLEO-G474RE FreeRTOS
+Common ABI inputs: xplat_link.c, xplat_link.h and tests/vectors/link-v1.json
+60b916faf757721c91e9d09b3208ea6721d9b9fb98970a5c684a912447d72ef9  sdk/src/xplat_link.c
+645bebf951968bf45bd3cfbe81978d4fb35475378f7981e7fb8c8beee0085c01  sdk/include/xplat_link.h
+884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec  tests/vectors/link-v1.json
+cc (Debian 14.2.0-19) 14.2.0
+avr-gcc (GCC) 14.2.0
+arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205
+Renode v1.17.1
+libsimavr 1.6
+PASS budget, rollover, timeout, independent instances, short writes, TX buffer lifetime, GPIO
+PASS Linux monotonic time, virtual GPIO, real pipe saturation/recovery and EOF
+PASS poll loop with nonblocking pipes: 5 vectors x 4000, 88000 output octets and clean EOF
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+elf_sha256 f362e381fb9b5074c115efa0e76ba7dfca57f93170cb7a7bf06d61c6a26b90e5
+bad-empty-crc PASS 0 octets []
+empty PASS 5 octets [7e 00 e1 f0 7e]
+escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+bad-abc-crc PASS 0 octets []
+abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]
+continuous_session PASS
+Loaded 1658 .text at address 0x0
+Loaded 0 .data
+PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered
+PASS AVR ELF contains no malloc/calloc/realloc/free, avr-libc heap state, or undefined symbols
+ELF 75e557f5b6487a5f591a7b04861cf0dfb4469ffd6f316dfba4abe5a72b4533a6
+vectors 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+PASS bad-empty-crc: echo=[] GPIOA5=0
+PASS empty: echo=[7e 00 e1 f0 7e] GPIOA5=1
+PASS escaped: echo=[7e 02 7d 5d 7d 5e 43 a0 7e] GPIOA5=0
+PASS bad-abc-crc: echo=[] GPIOA5=0
+PASS abc: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=1
+PASS stale-prefix: echo=[] GPIOA5=1
+PASS after-timeout: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=0
+PASS FreeRTOS IRQ/notification session, fragment timeout and recovery
+   text	   data	    bss	    dec	    hex	filename
+   1658	      0	     83	   1741	    6cd	avr.elf
+   text	   data	    bss	    dec	    hex	filename
+   4378	      8	   1868	   6254	   186e	g474.elf
+f362e381fb9b5074c115efa0e76ba7dfca57f93170cb7a7bf06d61c6a26b90e5  avr.elf
+75e557f5b6487a5f591a7b04861cf0dfb4469ffd6f316dfba4abe5a72b4533a6  g474.elf
+1a1b9cd7bd9de852bf0001ff4241793775e07bd2c72b05f45b6f2e8b50f94eca  g474.bin
+ec93d53c9e6fc0ede4b4431a6801ef7edc5d0dcc41ae99ff969ea9cffdf98934  avr.hex
+6cf70ff09001b4e43aad76cf909204f1b38c862b45fe72abc1c4f82f5dee648a  linux-event-loop

@@ -1,0 +1,60 @@
+BUILD ?= build
+HOST_CC ?= cc
+AVR_CC ?= avr-gcc
+ARM_CC ?= arm-none-eabi-gcc
+AVR_NM ?= avr-nm
+AVR_OBJCOPY ?= avr-objcopy
+ARM_OBJCOPY ?= arm-none-eabi-objcopy
+KERNEL ?= ../ports/g474/build/FreeRTOS-Kernel
+ARM_PORT := $(KERNEL)/portable/GCC/ARM_CM4F
+BASE := -Os -Wall -Wextra -ffunction-sections -fdata-sections -Icommon -I../sdk/include
+COMMON := common/session.c ../sdk/src/xplat_link.c
+LINUX := linux/main.c linux/port.c
+HEADERS := common/session.h $(wildcard ../sdk/include/xplat*.h)
+G4_BASE := ../ports/g474
+G4DEPS := $(KERNEL)/tasks.c $(KERNEL)/list.c $(ARM_PORT)/port.c $(G4_BASE)/startup.c $(G4_BASE)/freestanding.c
+NO_HEAP := -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free
+ARM_FLAGS := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=softfp -ffreestanding \
+    -std=gnu99 -DUSE_FREERTOS -I$(KERNEL)/include -I$(ARM_PORT) -I$(G4_BASE)
+
+.PHONY: host avr g474 test
+host: $(BUILD)/linux-event-loop
+avr: $(BUILD)/avr.hex
+g474: $(BUILD)/g474.bin
+test: $(BUILD)/contract $(BUILD)/linux-event-loop $(BUILD)/linux-port-test
+	$(BUILD)/linux-port-test
+	$(BUILD)/contract
+	python3 tests/linux_stream.py $(BUILD)/linux-event-loop
+
+$(BUILD):
+	mkdir -p "$@"
+$(BUILD)/linux-event-loop: $(LINUX) linux/port.h $(COMMON) $(HEADERS) Makefile | $(BUILD)
+	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror $(LINUX) $(COMMON) -Wl,-Map,"$(BUILD)/linux-event-loop.map" -o "$@"
+$(BUILD)/contract: tests/test_session.c $(COMMON) $(HEADERS) Makefile | $(BUILD)
+	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror tests/test_session.c $(COMMON) -o "$@"
+$(BUILD)/avr.elf: avr/main.c $(COMMON) $(HEADERS) Makefile | $(BUILD)
+	$(AVR_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 \
+	    avr/main.c $(COMMON) $(NO_HEAP) -Wl,--gc-sections,-Map,"$(BUILD)/avr.map" -o "$@"
+$(BUILD)/g474.elf: g474/main.c $(COMMON) $(G4DEPS) $(HEADERS) $(G4_BASE)/g474.ld $(G4_BASE)/FreeRTOSConfig.h $(wildcard $(KERNEL)/include/*.h $(ARM_PORT)/*.h) Makefile | $(BUILD)
+	$(ARM_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) $(ARM_FLAGS) g474/main.c $(COMMON) $(G4DEPS) \
+	    -nostdlib -T$(G4_BASE)/g474.ld -Wl,--gc-sections,-Map,"$(BUILD)/g474.map" -lgcc -o "$@"
+
+$(BUILD)/avr.hex: $(BUILD)/avr.elf
+	$(AVR_OBJCOPY) -O ihex -R .eeprom "$<" "$@"
+$(BUILD)/g474.bin: $(BUILD)/g474.elf
+	$(ARM_OBJCOPY) -O binary "$<" "$@"
+
+SIM_CFLAGS ?= -I/usr/include/simavr
+SIM_LIBS ?= -lsimavr
+.PHONY: avr-test
+avr-test: $(BUILD)/avr.elf $(BUILD)/avr-activity $(BUILD)/avr-replay
+	python3 tests/no_heap.py $(AVR_NM) $(BUILD)/avr.elf
+	$(BUILD)/avr-activity $(BUILD)/avr.elf
+	python3 ../ports/avr/check_uart.py --sim $(BUILD)/avr-replay --elf $(BUILD)/avr.elf
+$(BUILD)/avr-activity: tests/avr_activity.c | $(BUILD)
+	$(HOST_CC) -std=c99 -Wall -Wextra -Werror $(SIM_CFLAGS) "$<" $(SIM_LIBS) -o "$@"
+$(BUILD)/avr-replay: ../ports/avr/uart_sim.c | $(BUILD)
+	$(HOST_CC) -std=c99 -Wall -Wextra -Werror $(SIM_CFLAGS) "$<" $(SIM_LIBS) -o "$@"
+
+$(BUILD)/linux-port-test: tests/test_linux_port.c linux/port.c linux/port.h $(HEADERS) Makefile | $(BUILD)
+	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror -Ilinux tests/test_linux_port.c linux/port.c -o "$@"
