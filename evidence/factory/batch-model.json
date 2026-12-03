@@ -1,0 +1,146 @@
+{
+  "batch": "A",
+  "counts": {
+    "failed_now": 1,
+    "in_progress_now": 1,
+    "no_test_result_yet": 2,
+    "passed_now": 2,
+    "refused_attempts": 1,
+    "rework_attempts": 1,
+    "reworked_units": 1,
+    "rolled_back_now": 1,
+    "started_units": 5
+  },
+  "first_pass_yield": {
+    "measured_units": 3,
+    "passed_first_time": 1,
+    "ratio": 0.3333333333333333
+  },
+  "g0_thresholds": "not_verified",
+  "kind": "directory-model",
+  "orders": [
+    {
+      "batch": "A",
+      "board": "atmega328p-16mhz-ref",
+      "images": {
+        "app": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
+      },
+      "order_id": "A1",
+      "package_sha": "1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039",
+      "refused_attempts": 1,
+      "revision": "contract-v1",
+      "target": "sensor"
+    },
+    {
+      "batch": "A",
+      "board": "atmega328p-16mhz-ref",
+      "images": {
+        "app": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
+      },
+      "order_id": "A2",
+      "package_sha": "1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039",
+      "refused_attempts": 0,
+      "revision": "contract-v1",
+      "target": "sensor"
+    }
+  ],
+  "production_qualification": "directory_model_only",
+  "sample": {
+    "measured_units": 3,
+    "model_min_samples": 4,
+    "status": "insufficient"
+  },
+  "units": [
+    {
+      "accepted_images": null,
+      "device_id": "29776c576d8f4db5921f9fb2e68a5120",
+      "first_test": {
+        "result": "failed",
+        "uninterrupted": true,
+        "utc": "2026-12-03 03:09:48"
+      },
+      "last_event_utc": "2026-12-03 03:09:48",
+      "last_pass_utc": null,
+      "order_id": "A1",
+      "outcome": "failed",
+      "rework_attempts": 0,
+      "run_count": 1,
+      "serial": "failed",
+      "stage": "verified",
+      "started_utc": "2026-12-03 03:09:48",
+      "wall_seconds_to_current_pass": null
+    },
+    {
+      "accepted_images": {
+        "app": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
+      },
+      "device_id": "4f8d3d13821f4681935bd8a5a1db2cd0",
+      "first_test": {
+        "result": "passed",
+        "uninterrupted": true,
+        "utc": "2026-12-03 03:09:47"
+      },
+      "last_event_utc": "2026-12-03 03:09:47",
+      "last_pass_utc": "2026-12-03 03:09:47",
+      "order_id": "A1",
+      "outcome": "passed",
+      "rework_attempts": 0,
+      "run_count": 1,
+      "serial": "pass",
+      "stage": "passed",
+      "started_utc": "2026-12-03 03:09:47",
+      "wall_seconds_to_current_pass": 0
+    },
+    {
+      "accepted_images": null,
+      "device_id": "b081f240b3184f76a82dc4a30adc252c",
+      "first_test": null,
+      "last_event_utc": "2026-12-03 03:09:48",
+      "last_pass_utc": null,
+      "order_id": "A1",
+      "outcome": "reserved",
+      "rework_attempts": 0,
+      "run_count": 1,
+      "serial": "pending",
+      "stage": "reserved",
+      "started_utc": "2026-12-03 03:09:48",
+      "wall_seconds_to_current_pass": null
+    },
+    {
+      "accepted_images": {
+        "app": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
+      },
+      "device_id": "45eef06cdabf4770bde75337c800c25e",
+      "first_test": {
+        "result": "failed",
+        "uninterrupted": true,
+        "utc": "2026-12-03 03:09:48"
+      },
+      "last_event_utc": "2026-12-03 03:09:48",
+      "last_pass_utc": "2026-12-03 03:09:48",
+      "order_id": "A2",
+      "outcome": "passed",
+      "rework_attempts": 1,
+      "run_count": 2,
+      "serial": "repaired",
+      "stage": "passed",
+      "started_utc": "2026-12-03 03:09:48",
+      "wall_seconds_to_current_pass": 0
+    },
+    {
+      "accepted_images": null,
+      "device_id": "b0d5735034ce4ba3b1931a860b97c5d1",
+      "first_test": null,
+      "last_event_utc": "2026-12-03 03:09:48",
+      "last_pass_utc": null,
+      "order_id": "A1",
+      "outcome": "rolled_back",
+      "rework_attempts": 0,
+      "run_count": 1,
+      "serial": "restored",
+      "stage": "rolled_back",
+      "started_utc": "2026-12-03 03:09:48",
+      "wall_seconds_to_current_pass": null
+    }
+  ]
+}

@@ -42,3 +42,24 @@ python3 -m unittest discover -s tests -p test_factory.py -v
 ```
 
 覆盖两个前向中断点、回退中断、多个进程竞争、错板及序列号碰撞、功能失败、读回损坏和数据库中受损的镜像快照。共享 CI 的 tests 自动发现该套用例。
+
+## XP-025 批次报表
+
+```sh
+python3 tools/factory.py --db "$work/work.sqlite" report --batch MODEL-01
+python3 tools/factory.py --db "$work/work.sqlite" report --batch MODEL-01 --model-min-samples 4
+```
+
+`report` 使用只读 SQLite 连接，在同一快照中汇总该批次的所有工单、设备、事件及拒绝记录，可与运行中的工位并行查询。已有工单且尚未登记单元的批次返回 0 台及空良率；查不到批次会返回错误，避免把错误批次号解释成正常零产量。
+
+**首测与当前结果。** 分母 `measured_units` 为至少有一条 passed 或 failed 事件的去重设备。分子 `passed_first_time` 为第一个结果为 passed 且此前只运行过一次、未经返工的设备。已登记、部分写入、单纯回退而尚未产生测试结果的设备在 `no_test_result_yet` 单列。首次中断后恢复成功会计入已测分母，首过分子不增加。测试后又发现镜像损坏时，原始首测记录和历史通过时间可回查，当前合格数随实际状态减少。报表以事件自增号确定先后，相同秒内的事件也能排序。
+
+**阶段、返工与镜像。** 当前通过、失败、已回退和处理中四项合计等于已登记单元数。失败仍可能返工。返工单元数按序列号去重，返工次数统计显式 retry 事件；工位断电后正常续作可由 run_count 区分。拒绝计尝试次数，按工单归属批次，拒绝发生时设备可能尚未建档。每台记录绑定工单、模型设备 ID、当前/历史结果、首次入站/首测/最近事件/最近通过的 UTC 时间。工单列出冻结镜像及产品包摘要，只有当前合格单元的 accepted_images 填写已验收镜像。时长从首次登记到当前合格事件，包含停顿和返工，时间分辨率为 1 秒；时钟倒退或尚未合格时该字段为空。实际产线节拍应单独测量。
+
+**样本门槛。** `--model-min-samples` 是查询者设置的正整数，用已产生测试结果的台数比较，未提供时显示 minimum_unspecified，数量不足时显示 insufficient。达到模型设定数目时仅显示 model_minimum_observed。现有工位后端的资格为 directory_model_only，G0 样本、良率与节拍阈值的验证状态为 not_verified；两种模型比较结果都不能触发生产放行。
+
+**实际演练。** 两张同批工单使用归档 AVR 镜像登记五个模型单元，另有一个其他批次单元不参加统计。当前状态为 2 台通过、1 台失败、1 台写入中、1 台已回退。3 台已有首测结果，其中 1 台首次通过，首测良率为 1/3；1 台返工一次，另有 1 次错板拒绝。按查询者假设的 4 台模型样本下限，状态为 insufficient，G0 批准阈值仍待提供。演练使用随机模型设备 ID 和 SQLite 实际写入的时间戳。[批次原始 JSON](../../evidence/factory/batch-model.json)
+
+```sh
+python3 -m unittest discover -s tests -p test_factory_report.py -v
+```
