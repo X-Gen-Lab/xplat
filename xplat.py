@@ -352,6 +352,10 @@ def cross_build(args):
 
 
 def main():
+    workspace_commands = ("init", "doctor", "target", "board")
+    if len(sys.argv) > 1 and sys.argv[1] in workspace_commands:
+        from tools import workspace
+        return workspace.main(sys.argv[1:])
     if sys.argv[1:2] == ["resources"]:
         from tools import resources
         return resources.main(sys.argv[2:])
@@ -361,6 +365,9 @@ def main():
     targets = ("host", "avr", "g474-bare", "g474-freertos")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    for name in workspace_commands:
+        commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
+                                        "target": "list build targets", "board": "list supported boards"}[name])
     commands.add_parser("registry", help="manage the offline component registry")
     commands.add_parser("resources", help="validate the board resource plan")
     for command in ("configure", "build", "test", "package"):
@@ -402,6 +409,10 @@ def main():
         else:
             if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
                 raise ProjectError("board, revision and runtime selections require an explicit --target")
+            local = Path.cwd() / "project.json"
+            if args.project is None and local.is_file():
+                args.project = local
+                args.out_dir = args.out_dir or local.parent / "build/host"
             args.out_dir = args.out_dir or ROOT / "build/host"
             args.project = args.project or ROOT / "examples/host.json"
             run(args)

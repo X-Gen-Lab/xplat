@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "g474-copy-v1",
+      "board": "nucleo-g474re",
+      "revision": "update-contract-v1",
+      "flash_base": 134217728,
+      "flash_bytes": 524288,
+      "erase_bytes": 2048,
+      "program_bytes": 8,
+      "regions": [
+        {
+          "name": "boot",
+          "start": 134217728,
+          "size": 65536
+        },
+        {
+          "name": "app",
+          "start": 134283264,
+          "size": 212992
+        },
+        {
+          "name": "staging",
+          "start": 134496256,
+          "size": 212992
+        },
+        {
+          "name": "meta-a",
+          "start": 134709248,
+          "size": 2048
+        },
+        {
+          "name": "meta-b",
+          "start": 134711296,
+          "size": 2048
+        },
+        {
+          "name": "reserve",
+          "start": 134713344,
+          "size": 28672
+        }
+      ]
+    },
+    {
+      "id": "s3-idf-ota-v1",
+      "board": "esp32-s3-devkitc-1",
+      "revision": "update-contract-v1",
+      "flash_base": 0,
+      "flash_bytes": 2097152,
+      "erase_bytes": 4096,
+      "program_bytes": 1,
+      "regions": [
+        {
+          "name": "boot",
+          "start": 0,
+          "size": 32768
+        },
+        {
+          "name": "partition-table",
+          "start": 32768,
+          "size": 4096
+        },
+        {
+          "name": "nvs",
+          "start": 36864,
+          "size": 20480
+        },
+        {
+          "name": "otadata",
+          "start": 57344,
+          "size": 8192
+        },
+        {
+          "name": "ota-0",
+          "start": 65536,
+          "size": 983040
+        },
+        {
+          "name": "ota-1",
+          "start": 1048576,
+          "size": 983040
+        },
+        {
+          "name": "reserve",
+          "start": 2031616,
+          "size": 65536
+        }
+      ]
+    }
+  ]
+}

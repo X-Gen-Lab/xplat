@@ -1,0 +1,15 @@
+test_replay_from_cli (test_fleet_demo.FleetDemoTest.test_replay_from_cli) ... ok
+test_disconnect_in_middle_and_reconnect (test_fleet_nodes.FleetNodeTests.test_disconnect_in_middle_and_reconnect) ... ok
+test_fragmentation_crc_and_ack_loss (test_fleet_nodes.FleetNodeTests.test_fragmentation_crc_and_ack_loss) ... ok
+test_invalid_route_value_version_and_stale (test_fleet_nodes.FleetNodeTests.test_invalid_route_value_version_and_stale) ... ok
+test_payload_shape_and_legacy_send_window (test_fleet_nodes.FleetNodeTests.test_payload_shape_and_legacy_send_window) ... ok
+test_partial_restarts_and_final_confirmation (test_fleet_rollout.RolloutTests.test_partial_restarts_and_final_confirmation) ... ok
+test_rejects_corrupt_reordered_or_inconsistent_snapshot (test_fleet_rollout.RolloutTests.test_rejects_corrupt_reordered_or_inconsistent_snapshot) ... ok
+test_rejects_stale_future_wrong_or_unsolicited_ack_without_progress (test_fleet_rollout.RolloutTests.test_rejects_stale_future_wrong_or_unsolicited_ack_without_progress) ... ok
+test_required_roles_versions_and_transaction_range (test_fleet_rollout.RolloutTests.test_required_roles_versions_and_transaction_range) ... ok
+test_snapshot_and_inputs_are_detached (test_fleet_rollout.RolloutTests.test_snapshot_and_inputs_are_detached) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.477s
+
+OK

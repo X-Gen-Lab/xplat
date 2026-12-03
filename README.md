@@ -15,6 +15,8 @@
 
 ## 当前工程预览
 
+从 [28 项任务交接](docs/engineering/delivery-status.md) 查看每个阶段已经能重放的功能和下一项实物条件。[仓外建项与工具诊断](docs/engineering/workspace.md) · [三板协议联调](fleet/README.md) · [工位与单机追溯](docs/engineering/factory.md) · [首版更新布局](docs/engineering/update-layouts.md)
+
 使用统一 CLI 选择 Host、AVR 或 G474，再从目标锁恢复指定产物。仓库记录了四个基础配置和三个运行时配置的逐文件重建结果。开发者可以独立安装并使用五个基础组件，在离线缓存中恢复固定版本，在分配引脚、DMA 或定时器时追踪冲突申请者。[构建与烧录计划](docs/engineering/locked-targets.md) · [七组重放](evidence/xp011-integrated/replay.json) · [组件 SDK](sdk/foundation.md) · [离线注册表](docs/engineering/registry.md) · [板级资源](docs/engineering/board-resources.md)
 
 首版 robot 产品采用本仓冻结的线路协议。生产放行需要独立的物理板记录、签发身份和工厂接收证据。公开状态可用 `python3 tools/check_gates.py` 查询。[首版范围决定](docs/engineering/new-product-baseline.md) · [资格判定](docs/engineering/qualification.md)

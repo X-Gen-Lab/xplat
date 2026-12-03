@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "target": "avr",
+    "board": "atmega328p-16mhz-ref",
+    "revision": "contract-v1",
+    "execution": "bare",
+    "image": "app",
+    "variant": "runtime"
+  },
+  "cwd": "/tmp/tmpug6ae4jp/avr-runtime/second build/generations/da4d14f95282a6d27a56ea787e46dd5616bfac33b0c3500c54c3d727239a0cef",
+  "argv": [
+    "avrdude",
+    "-p",
+    "m328p",
+    "-c",
+    "atmelice_isp",
+    "-P",
+    "usb:TESTONLY",
+    "-U",
+    "flash:w:avr.hex:i"
+  ],
+  "sha256": "ec93d53c9e6fc0ede4b4431a6801ef7edc5d0dcc41ae99ff969ea9cffdf98934",
+  "execute": false
+}

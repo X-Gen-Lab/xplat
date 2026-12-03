@@ -1,0 +1,623 @@
+{
+  "format": 1,
+  "environment": "Linux Host instances",
+  "reference": {
+    "product": "robot-three-node",
+    "reference_version": "0.1.0",
+    "manifest_sha256": "3df708a37187d698b1011ac8aa731d29d7cab62f7f105f3e8e6bced33c58ccc2",
+    "roles": {
+      "remote": {
+        "product_node": "sensor",
+        "board": "atmega328p-16mhz-ref"
+      },
+      "chassis": {
+        "product_node": "controller",
+        "board": "nucleo-g474re"
+      },
+      "gateway": {
+        "product_node": "gateway",
+        "board": "esp32-s3-devkitc-1"
+      }
+    }
+  },
+  "telemetry": {
+    "remote_status": [
+      2,
+      271
+    ],
+    "chassis_applications": 2
+  },
+  "rollout": {
+    "transaction": 41,
+    "order": [
+      "gateway",
+      "chassis",
+      "remote"
+    ],
+    "partial_complete": false,
+    "complete": true,
+    "confirmed": {
+      "gateway": 2,
+      "chassis": 2,
+      "remote": 2
+    },
+    "mixed_wire_window": [
+      1,
+      1
+    ],
+    "final_wire_window": [
+      1,
+      2
+    ],
+    "final_status": [
+      4,
+      7
+    ]
+  },
+  "trace": [
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c010100020001017d5e000000007b0a7e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "bad-frame",
+      "node": "gateway"
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c010101020001017d5e000000007b0a7e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "chassis",
+      "hex": "7e0c010102030001017d5e0000000021e67e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "applied-to-model",
+      "node": "chassis",
+      "sequence": 1
+    },
+    {
+      "event": "dropped-reply",
+      "source": "chassis",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c010101020001017d5e000000007b0a7e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "chassis",
+      "hex": "7e0c010102030001017d5e0000000021e67e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "duplicate",
+      "node": "chassis",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "chassis",
+      "node": "gateway",
+      "hex": "7e0c010203020001017d5e00000000dd7a7e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "remote",
+      "hex": "7e0c010202010001017d5e000000009f7b7e",
+      "fragments": [
+        1,
+        3,
+        14
+      ]
+    },
+    {
+      "event": "telemetry",
+      "node": "remote",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c0101",
+      "fragments": [
+        1,
+        3
+      ]
+    },
+    {
+      "event": "disconnected",
+      "node": "gateway"
+    },
+    {
+      "event": "offline-drop",
+      "source": "remote",
+      "node": "gateway"
+    },
+    {
+      "event": "reconnected",
+      "node": "gateway"
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c010101020002010f00000000145f7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 2
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "chassis",
+      "hex": "7e0c010102030002010f000000004eb37e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "applied-to-model",
+      "node": "chassis",
+      "sequence": 2
+    },
+    {
+      "event": "wire",
+      "source": "chassis",
+      "node": "gateway",
+      "hex": "7e0c010203020002010f00000000b22f7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 2
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "remote",
+      "hex": "7e0c010202010002010f00000000f02e7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "telemetry",
+      "node": "remote",
+      "sequence": 2
+    },
+    {
+      "event": "wire",
+      "source": "manager",
+      "node": "gateway",
+      "hex": "7e0c010300020001000200000029d2ba7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmed-local",
+      "node": "gateway",
+      "sequence": 1
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "manager",
+      "hex": "7e0c010402000001000200000029e3ea7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmation-arrived",
+      "source": "gateway",
+      "transaction": 41,
+      "version": 2
+    },
+    {
+      "event": "credited",
+      "source": "gateway",
+      "transaction": 41,
+      "confirmed": {
+        "gateway": 2
+      },
+      "complete": false
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c01010102000301410000000072fe7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 3
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "chassis",
+      "hex": "7e0c01010203000301410000000028127e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "applied-to-model",
+      "node": "chassis",
+      "sequence": 3
+    },
+    {
+      "event": "wire",
+      "source": "chassis",
+      "node": "gateway",
+      "hex": "7e0c010203020003014100000000d48e7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 3
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "remote",
+      "hex": "7e0c010202010003014100000000968f7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "telemetry",
+      "node": "remote",
+      "sequence": 3
+    },
+    {
+      "event": "unsupported-send-major",
+      "node": "remote",
+      "major": 2
+    },
+    {
+      "event": "disconnected",
+      "node": "chassis"
+    },
+    {
+      "event": "offline-drop",
+      "source": "manager",
+      "node": "chassis"
+    },
+    {
+      "event": "manager-restored",
+      "snapshot": {
+        "schema": 1,
+        "transaction": 41,
+        "initial": {
+          "remote": 1,
+          "gateway": 1,
+          "chassis": 1
+        },
+        "target_version": 2,
+        "confirmed": [
+          "gateway"
+        ],
+        "issued": "chassis"
+      }
+    },
+    {
+      "event": "reconnected",
+      "node": "chassis"
+    },
+    {
+      "event": "wire",
+      "source": "manager",
+      "node": "chassis",
+      "hex": "7e0c010300030002000200000029e11b7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmed-local",
+      "node": "chassis",
+      "sequence": 2
+    },
+    {
+      "event": "wire",
+      "source": "chassis",
+      "node": "manager",
+      "hex": "7e0c010403000002000200000029542d7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmation-arrived",
+      "source": "chassis",
+      "transaction": 41,
+      "version": 2
+    },
+    {
+      "event": "credited",
+      "source": "chassis",
+      "transaction": 41,
+      "confirmed": {
+        "gateway": 2,
+        "chassis": 2
+      },
+      "complete": false
+    },
+    {
+      "event": "wire",
+      "source": "chassis",
+      "node": "manager",
+      "hex": "7e0c010403000002000200000029542d7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmation-arrived",
+      "source": "chassis",
+      "transaction": 41,
+      "version": 2
+    },
+    {
+      "event": "duplicate-confirmation",
+      "source": "chassis",
+      "transaction": 41,
+      "confirmed": {
+        "gateway": 2,
+        "chassis": 2
+      },
+      "complete": false
+    },
+    {
+      "event": "wire",
+      "source": "manager",
+      "node": "remote",
+      "hex": "7e0c0103000100030002000000299f1d7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmed-local",
+      "node": "remote",
+      "sequence": 3
+    },
+    {
+      "event": "dropped-confirmation",
+      "source": "remote",
+      "transaction": 41
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "manager",
+      "hex": "7e0c01040100000300020000002822e77e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmation-arrived",
+      "source": "remote",
+      "transaction": 40,
+      "version": 2
+    },
+    {
+      "event": "stale-confirmation-rejected",
+      "transaction": 40
+    },
+    {
+      "event": "wire",
+      "source": "manager",
+      "node": "remote",
+      "hex": "7e0c0103000100030002000000299f1d7e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmed-local",
+      "node": "remote",
+      "sequence": 3
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "manager",
+      "hex": "7e0c01040100000300020000002932c67e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "confirmation-arrived",
+      "source": "remote",
+      "transaction": 41,
+      "version": 2
+    },
+    {
+      "event": "credited",
+      "source": "remote",
+      "transaction": 41,
+      "confirmed": {
+        "gateway": 2,
+        "chassis": 2,
+        "remote": 2
+      },
+      "complete": true
+    },
+    {
+      "event": "wire",
+      "source": "remote",
+      "node": "gateway",
+      "hex": "7e0c020101020004000700000000f7687e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 4
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "chassis",
+      "hex": "7e0c020102030004000700000000ad847e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "applied-to-model",
+      "node": "chassis",
+      "sequence": 4
+    },
+    {
+      "event": "wire",
+      "source": "chassis",
+      "node": "gateway",
+      "hex": "7e0c02020302000400070000000051187e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "relay",
+      "node": "gateway",
+      "sequence": 4
+    },
+    {
+      "event": "wire",
+      "source": "gateway",
+      "node": "remote",
+      "hex": "7e0c02020201000400070000000013197e",
+      "fragments": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "event": "telemetry",
+      "node": "remote",
+      "sequence": 4
+    }
+  ]
+}

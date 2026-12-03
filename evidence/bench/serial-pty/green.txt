@@ -1,0 +1,14 @@
+test_concurrent_output_reservation_is_preserved (__main__.SerialCaptureTests.test_concurrent_output_reservation_is_preserved) ... ok
+test_erroneous_echo_of_bad_crc (__main__.SerialCaptureTests.test_erroneous_echo_of_bad_crc) ... ok
+test_existing_evidence_is_preserved (__main__.SerialCaptureTests.test_existing_evidence_is_preserved) ... ok
+test_flood_hits_explicit_byte_bound (__main__.SerialCaptureTests.test_flood_hits_explicit_byte_bound) ... ok
+test_physical_mode_rejects_pty (__main__.SerialCaptureTests.test_physical_mode_rejects_pty) ... ok
+test_preflight_hash_mismatch_writes_no_bytes (__main__.SerialCaptureTests.test_preflight_hash_mismatch_writes_no_bytes) ... ok
+test_real_c_peer (__main__.SerialCaptureTests.test_real_c_peer) ... ok
+test_silent_peer_expires (__main__.SerialCaptureTests.test_silent_peer_expires) ... ok
+test_unplug_saves_partial_journal (__main__.SerialCaptureTests.test_unplug_saves_partial_journal) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.384s
+
+OK

@@ -1,0 +1,50 @@
+name: Rebuild engineering target artifacts
+on:
+  workflow_call:
+    outputs:
+      inventory:
+        description: SHA-256 of the exact target locks and artifact inventory
+        value: ${{ jobs.rebuild.outputs.inventory }}
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+      volumes:
+        - /etc/ssl/certs/ca-certificates.crt:/tmp/xplat-bootstrap-ca.pem:ro
+    timeout-minutes: 15
+    outputs:
+      inventory: ${{ steps.build.outputs.digest }}
+    steps:
+      - name: Install the pinned Ubuntu snapshot toolchain
+        shell: bash
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          cat > /etc/apt/sources.list.d/ubuntu.sources <<'SOURCES'
+          Types: deb
+          URIs: https://snapshot.ubuntu.com/ubuntu/20261201T000000Z/
+          Suites: noble noble-updates noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Check-Valid-Until: no
+          SOURCES
+          opts=(-o Acquire::https::CaInfo=/tmp/xplat-bootstrap-ca.pem -o Acquire::Retries=3)
+          apt-get "${opts[@]}" update -qq
+          apt-get "${opts[@]}" install -y --no-install-recommends git ca-certificates make gcc libc6-dev python3 jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rebuild all seven target configurations and compare restored files
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
+          jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
+          digest=$(sha256sum "$RUNNER_TEMP/evidence/replay.json" | cut -d' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"

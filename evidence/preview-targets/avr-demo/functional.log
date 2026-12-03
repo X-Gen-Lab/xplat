@@ -1,0 +1,8 @@
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+elf_sha256 9038be688347373df91c742943ad06eda69a5c9995f18bb6bae1158d79bfda2e
+bad-empty-crc PASS 0 octets []
+empty PASS 5 octets [7e 00 e1 f0 7e]
+escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+bad-abc-crc PASS 0 octets []
+abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]
+continuous_session PASS

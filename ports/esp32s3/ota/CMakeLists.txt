@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+set(COMPONENTS main)
+if(NOT DEFINED XPLAT_STAGE OR NOT XPLAT_STAGE MATCHES "^(base|ready|reject)$")
+    message(FATAL_ERROR "Build this diagnostic with build.py")
+endif()
+set(PROJECT_VER "${XPLAT_STAGE}")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(xplat_s3_ota)

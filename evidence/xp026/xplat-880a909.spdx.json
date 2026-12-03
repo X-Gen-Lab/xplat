@@ -1,0 +1,1507 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "created": "2026-12-03T02:49:28Z",
+    "creators": [
+      "Tool: XPlat-rc-inventory-1"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://github.com/X-Gen-Lab/xplat/spdx/5095724fa7c986e47c91944ae8233a0c502ec546ed5a8f266801f4ad29aafce3",
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-01b3c108cf42d7a5d3b55bad",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6e64fedf50bd0cd012aecfb296c44dd4ad2318c6"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03cedd581ed6be3ce00f5165c9eabbf88ae578682f88cc86cd9d4336514ce086"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-runtime/g474.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-0465b3a13cb926aa820088b1",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "eda43b23554b0dee08d4c499ee356d0709cbb9e7"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "35a444fe825d90825452810bdaec1920e75ceff5d32e5868aaec518772724051"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-demo/app.elf",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-0d5edfa30f82d7fa9ee83a08",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a9b7f50e65bf84cf99bf4236016ea102ea7a0f35"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1a1b9cd7bd9de852bf0001ff4241793775e07bd2c72b05f45b6f2e8b50f94eca"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-runtime/g474.bin",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-16120b973ee14a2371d9fb8a",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9d3c1545ba55796fefdf6fe582125fcf68156e10"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3a46a68fa0232eacc57c73eaf19360ea0dd17a8b282c58aed2a8fc3d71a373f3"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-bare-demo/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-16c8b98e6f5c2178557fa677",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c4542f7f1ae22a6c73b4fd95157ac4fbf28db77a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3d714e2c97a95cfdc86ab05d30b135e24165169b459a083c51ce3b2505465c87"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./host-demo/host-demo",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-20535d73c429f06bbd7e08d2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3ec73c5111510f751176970f414c8e3bbef532ac"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6691ad92ac900884e10187c76b620a0d6a8c3950ff01b8fcd10033eba4f4f5be"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-runtime/g474.elf",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-2ce41c7f6eb93b4aede7a39f",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "de576f52d4ce00c1afdee3820ca94a7a6e6d8344"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ec93d53c9e6fc0ede4b4431a6801ef7edc5d0dcc41ae99ff969ea9cffdf98934"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-runtime/avr.hex",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-2dc4d215fa5cbf204a274059",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a8faebb433b528ad7dccb493f1d7ada97d64f35e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "326e676d823fe7a6281563f0f9515e8e1ea3f62e2d6bad0026747ff1869fc3dd"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./host-demo/host.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-344d502d1650e6084e0b5cd9",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1b14bc3c1fd52fa978a9e234cf5254e7cfab0006"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1a8fdbb6cbef23169537efb0ce7125059d51dd8e999a45dee48a6f5422bd3ff5"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./host-runtime/linux-event-loop.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-4d424b5a9860ce3d55b82675",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bd6e6d4e08132f84ac158141e409965eb2ee9e17"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "eb15c3ce8316808164d44ce21d6deed7912fb3517f62632dccefe48b7fc42c1d"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./host-demo/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-5b60bb66cf2201e0901fc79b",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "56a39a22512a1e800b09c15827fddb91f18ed414"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "df9aa3ee1b4c15be6f315c4351e4513f49c5d0e6f5f1f990e432ffa0bed6915a"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-demo/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-6fddc6481e6319f8e740aa45",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ffa0d8de0a39b079a2eb08a465fa6bdf4982f884"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-demo/link-echo.hex",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-730527252e1cf3deb5dc5e18",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "72c6ad01fbab39ae6b2ef2cf6cd0c6884cbce393"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "54e9036a33792b20f03ae2dfa1554dca60be77f08980403e4eca5633be9113c2"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-runtime/avr.elf",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-7fc9e3f81240471a99189f71",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e84f2950b8a5421fe4549b76493571bc814323ff"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-demo/app.bin",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-84afe90c569c2e9c15598d12",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "49b7f9a64b0c0c9e0e53ba17a24f1074b1e5941b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c6585957c9bfbab36d476108a1e12e698b35eb103a9384d5f34dee09e168216d"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-bare-demo/link.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-8d24cecf1e9a29ac22d07d63",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5e41c173b1a2bfd81b1a66f00851c08e193ad51b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "72294bc68914d4503122296f43901cd41636c8fe7a9eb379d808cf80ec9de2f0"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-demo/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-90637ae8f039ea4e65c7de5c",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3fc850be40ec07b94edaa495e67803bdac74f9c3"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "316a633bbab758d4683b951a1a1fac1df8cbd2c354bde6bc9525143363cb54c2"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./host-runtime/linux-event-loop",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-9726ecfa42256c3fd34f827f",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "067a8819dfb8f695ac219d5410dd361636f34c51"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "dddaf765a41416045e6b45a7cac60d1f6d2aef0d3ca616530d30c8838ed8c1fd"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-demo/link.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-a8292ba44bba8803de9fbb39",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "01482e09c2853f3df717e5378a7924e8360668e7"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a9aa40ad8e8212b167e137683b8a0a76b2a12d8874f0d0706f6fb8e52ee49d77"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-freertos-runtime/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-baf0239fa39d1121e6100aab",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "df94749aacb7843801644f3b1ff9104285f92a1e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "efb65eef3ee436157510fc44d01933f060cc30a9498a44cde3c183d00bcb16a4"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-runtime/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-bfe056a902bc0133f80cc203",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "18e2355ef24fcdfe0f370e711a57718399bdfa7d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "237668b30ac3e9b7eb4a38462f13b8e2b35e4e0c413667ec4e961dac76b0819e"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-runtime/avr.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-c21c5da36f7b38f2ad0e2f47",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "43a713cd9bae568c18ab914e55aff44bbd33a9dd"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9038be688347373df91c742943ad06eda69a5c9995f18bb6bae1158d79bfda2e"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-demo/link-echo.elf",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-cea2fc369b70ea8b91511f28",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2656b85db1af193abaf52c2c2eed04861a2d3b8d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "20571cf007d98f1177c61e4248705c2870abf49a71e988c9ea1038a043db2f4a"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-bare-demo/app.elf",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-d2d74c0707c3e8bb36529a9a",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2363018815e8243449c8a50acfc8d05a45c03217"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c904bb93edac9ab5959251cce75f5abee192ef4a1ee8a4046a2bd80291604d5f"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./host-runtime/target.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-dfe688d0d65944568f9b2754",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "eefa3db7708b7b3da5e420dd3349241831fc0ef7"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "31d37a7c77a88eb3fe4cf4c27901c0ce6b0ae8f14e0be5c580a75896a4aefa14"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./g474-bare-demo/app.bin",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-e4f1de0d53dfbbc889561241",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "75632c95201b93a0ce0f6aa01c359b6eccb8e536"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "91ee8a6c8ad1028533ce6137680ec331d19b3d96ff555f57973bd9bfc12e6a56"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "fileName": "./avr-demo/link-echo.map",
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ]
+    }
+  ],
+  "name": "XPlat engineering release inventory",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-AVR-Libc",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "avr-libc",
+      "sourceInfo": "AVR headers and link inputs identified in target.lock. Debian per-file licensing record licenses/avr-libc.txt SHA-256 3e825564b578ea42ae4f45bb72ae49034a05424e7b1cc501419f3c149867eeb9; upstream https://github.com/avrdudes/avr-libc. Individual file exceptions apply.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-028f7186ac03ea4f8e4dd67f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1cec74a7bdabd913d89f2728a7ee4b23b130499ef2d0d489c8ffa7daddd8c87f"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "ld",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-1e02e7682b25b80d9885733f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c240d1e44e255db58d720fc9778901695aa9419dbe32c327bac4a5b98681b5ca"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "cc1",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-2cd7e0ee6cc620522444d5e5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ee2a336f83ddeb92af9fd348f9b9d590320eda6d7cfe818d104d310d0ca8d8fc"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "objcopy",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "GNU objcopy (GNU Binutils) 2.43.90.20250122"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-2f6cb9f58a191e625eb306af",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0c71592592089c0cced8f7f31d56fbdec7d40e3ad1456d25edfb0d014d70e018"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "as",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-35cac8eacc494a130126c009",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "gcc",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-3616213244bcb56c763dc309",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "565d3a8249a4ac06cd987b39bf0829b60a7eea24da88038b60ba9a26e6c099db"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "cc1",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-50a28ed85f36e80e9b722717",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3df2b0a57063ad396f68b3cd500611f5aa822c6494dbcb1369c6c667e76c30f9"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "size",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "GNU size (2.40-2+18+b1) 2.40"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-645ddcf2090f916ac350fbfc",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "85cbf58eb3ee58048b9d58befb369199eb44667d0610004dc0c87e90357cee9e"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "gcc",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-7dc8817c4b20546a78cef596",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9e1ba75543784cf3013830b0084afc1f7fb5f6ebf51fd1655ecf0522348d4006"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "ld",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-9dae51cd559bfa63349ebb7f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c37cf6677e9540ff702f8a969f5a995ac449329189bf4e94c6e5433fc6bd8f16"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "collect2",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-9f224c478148992e052a168c",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "311363766aebdb0a08fbdbf098381df7d01aaafd174ccfa852ba4b0f4dbe2efa"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "gcc",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "avr-gcc (GCC) 14.2.0"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-a7e900455ed4caee7fd9b193",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3b0cae865570c8bc52cc63192175451fb08b8320e609355eae4116a0121cc33c"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "size",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "GNU size (GNU Binutils) 2.43.90.20250122"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-b255e879b7a4b91056018ff7",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ea31a4cebd9df1b6428c463428d461ccecfe66c897936409d5b2cde0b3af9e27"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "collect2",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-b7eb8dde617a0485a1dbf79f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "ld",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-c29f9679372f779e6fe31f8a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "cc1",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-c93378f0663111ffeeb87046",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "efac4e9254a2f71dffcd20c5662e7cc99150c10abdfcc1718d0beafabe428c5c"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "as",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "make",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "GNU Make 4.4.1"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-d5026f28b01c10b7238b15a4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "as",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-f9478037b4e80300345a947d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3f3063e63962570b014d19d780ee2c7fe8320c76c1821c30ed08a5322cbe5ab1"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "objcopy",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "GNU objcopy (2.40-2+18+b1) 2.40"
+    },
+    {
+      "SPDXID": "SPDXRef-BuildTool-f95c559695a9e5b7ce6dbfd4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "193d26026b1d17222f36e2a2771e52db7ec965e6dcfceb6bde871c42b868b891"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "collect2",
+      "sourceInfo": "Executable hash from target.lock; external toolchain input.",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-6f6e8918dd71628be1d8657f",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "git+https://github.com/X-Gen-Lab/xplat.git@880a90953464da611b837fc826db03e1dd733e04",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "frame.demo",
+      "sourceInfo": "components/frame.demo/component.json SHA-256 f7e41036ffc042947667cdeea8321de72caeb711705fc147b53ce31a71c14d5e",
+      "versionInfo": "0.1.0"
+    },
+    {
+      "SPDXID": "SPDXRef-FreeRTOS-Kernel",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea"
+        }
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://codeload.github.com/FreeRTOS/FreeRTOS-Kernel/tar.gz/dbf70559b27d39c1fdb68dfb9a32140b6a6777a0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "FreeRTOS-Kernel",
+      "sourceInfo": "Upstream commit dbf70559b27d39c1fdb68dfb9a32140b6a6777a0. Exact LICENSE.md matches licenses/FreeRTOS-Kernel.txt, SHA-256 508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+      "versionInfo": "V11.1.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-avr-demo",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "avr-demo",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "c3612f2d8685530b09ec9fa7bac351f49d4ac239"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for avr-demo",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-avr-runtime",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "avr-runtime",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "a29eb1e461e2eb73ccdb6ad37a8e31046bf580b8"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for avr-runtime",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-g474-bare-demo",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "g474-bare-demo",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "13df4f9705fcf032378ab95dfcbefa0b6a388282"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for g474-bare-demo",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-g474-freertos-demo",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "g474-freertos-demo",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "fc3e02c9a7d3f37538e84426d09da3cb3a6adfc9"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for g474-freertos-demo",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-g474-freertos-runtime",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "g474-freertos-runtime",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "43a7a7dd2ebfd6d50f3a38e74f11e03105f67238"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for g474-freertos-runtime",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-host-demo",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "host-demo",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "619a3010b406c0e72a1c46f0bea3e2c2c3864170"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for host-demo",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-Target-host-runtime",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "name": "host-runtime",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "f5d7772ccf929221ff9f1ea71aa1f19eac90b61c"
+      },
+      "sourceInfo": "Locked build artifacts and their target.lock for host-runtime",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    },
+    {
+      "SPDXID": "SPDXRef-XPlatSources",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "git+https://github.com/X-Gen-Lab/xplat.git@880a90953464da611b837fc826db03e1dd733e04",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "XPlat sources",
+      "sourceInfo": "Immutable Git snapshot used to check locked local source digests.",
+      "versionInfo": "880a90953464da611b837fc826db03e1dd733e04"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-028f7186ac03ea4f8e4dd67f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-028f7186ac03ea4f8e4dd67f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-1e02e7682b25b80d9885733f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-1e02e7682b25b80d9885733f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-2cd7e0ee6cc620522444d5e5"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-2cd7e0ee6cc620522444d5e5"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-2f6cb9f58a191e625eb306af"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-2f6cb9f58a191e625eb306af"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-35cac8eacc494a130126c009"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-35cac8eacc494a130126c009"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-3616213244bcb56c763dc309"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-3616213244bcb56c763dc309"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-3616213244bcb56c763dc309"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-50a28ed85f36e80e9b722717"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-50a28ed85f36e80e9b722717"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-50a28ed85f36e80e9b722717"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-645ddcf2090f916ac350fbfc"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-645ddcf2090f916ac350fbfc"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-645ddcf2090f916ac350fbfc"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-7dc8817c4b20546a78cef596"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-7dc8817c4b20546a78cef596"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-7dc8817c4b20546a78cef596"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-9dae51cd559bfa63349ebb7f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-9dae51cd559bfa63349ebb7f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-9f224c478148992e052a168c"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-9f224c478148992e052a168c"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-a7e900455ed4caee7fd9b193"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-a7e900455ed4caee7fd9b193"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-b255e879b7a4b91056018ff7"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-b255e879b7a4b91056018ff7"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-b7eb8dde617a0485a1dbf79f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-b7eb8dde617a0485a1dbf79f"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-c29f9679372f779e6fe31f8a"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-c29f9679372f779e6fe31f8a"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-c93378f0663111ffeeb87046"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-c93378f0663111ffeeb87046"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-c93378f0663111ffeeb87046"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d3c46f6cfc8b5dc43449c82e"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d5026f28b01c10b7238b15a4"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-d5026f28b01c10b7238b15a4"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-f9478037b4e80300345a947d"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-f9478037b4e80300345a947d"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-f9478037b4e80300345a947d"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-f95c559695a9e5b7ce6dbfd4"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-f95c559695a9e5b7ce6dbfd4"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "BUILD_TOOL_OF",
+      "spdxElementId": "SPDXRef-BuildTool-f95c559695a9e5b7ce6dbfd4"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-demo",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-avr-runtime",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-bare-demo",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-demo",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-g474-freertos-runtime",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-demo",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Target-host-runtime",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-5b60bb66cf2201e0901fc79b",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-6fddc6481e6319f8e740aa45",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-c21c5da36f7b38f2ad0e2f47",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-e4f1de0d53dfbbc889561241",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-AVR-Libc",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Target-avr-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-avr-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-2ce41c7f6eb93b4aede7a39f",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-730527252e1cf3deb5dc5e18",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-baf0239fa39d1121e6100aab",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-bfe056a902bc0133f80cc203",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-avr-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-AVR-Libc",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Target-avr-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-avr-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-16120b973ee14a2371d9fb8a",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-bare-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-84afe90c569c2e9c15598d12",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-bare-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-cea2fc369b70ea8b91511f28",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-bare-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-dfe688d0d65944568f9b2754",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-bare-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-g474-bare-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-0465b3a13cb926aa820088b1",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-7fc9e3f81240471a99189f71",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-8d24cecf1e9a29ac22d07d63",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-9726ecfa42256c3fd34f827f",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-FreeRTOS-Kernel",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-01b3c108cf42d7a5d3b55bad",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-0d5edfa30f82d7fa9ee83a08",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-20535d73c429f06bbd7e08d2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-a8292ba44bba8803de9fbb39",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-FreeRTOS-Kernel",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-g474-freertos-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-16c8b98e6f5c2178557fa677",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-host-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-2dc4d215fa5cbf204a274059",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-host-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-4d424b5a9860ce3d55b82675",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-host-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Component-6f6e8918dd71628be1d8657f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Target-host-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-host-demo"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-344d502d1650e6084e0b5cd9",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-host-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-90637ae8f039ea4e65c7de5c",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-host-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-d2d74c0707c3e8bb36529a9a",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Target-host-runtime"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-XPlatSources",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-Target-host-runtime"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

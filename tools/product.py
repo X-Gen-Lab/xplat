@@ -171,6 +171,23 @@ def collect_images(target, registry, slots, root, members):
     images.sort(key=lambda item: item["role"])
 
 
+def require_image_routes(report):
+    # These registered application images all bind the link transport to the
+    # board's UART route. Check its resolved resources, including individual
+    # claims that are equivalent to the route shorthand.
+    catalog, digest = resources.read_document(resources.CATALOG)
+    require(digest == report["catalog_sha256"], "board catalog changed during resource validation")
+    boards = resources.indexed_catalog(catalog)
+    for node, instance in report["instances"].items():
+        _, _, routes = boards[instance["board"], instance["revision"]]
+        require("link" in routes, f"{node}: reference image requires board route.link")
+        for resource in routes["link"]:
+            owner = instance["resources"].get(resource, {}).get("owner")
+            require(owner == "transport",
+                    f"{node}: reference image requires route.link resource {resource} "
+                    f"with owner transport, found {owner!r}")
+
+
 def package(manifest, root, output, resource_plan=None):
     product = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=keys)
     fields(product, "format product version targets")
@@ -208,6 +225,7 @@ def package(manifest, root, output, resource_plan=None):
         planned = {node: (item["board"], item["revision"]) for node, item in report["instances"].items()}
         requested = {item["id"]: (item["board"], item["revision"]) for item in targets}
         require(planned == requested, "resource plan identities differ from product targets")
+        require_image_routes(report)
         member = "provenance/resources.json"
         data = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
         members[member] = data

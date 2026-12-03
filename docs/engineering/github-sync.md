@@ -37,3 +37,9 @@ python3 tools/github_plan.py --apply --repo OWNER/REPO
 | 清单里的任务后来被移除 | 远端对象保留；是否关闭、复核或转派由维护者决定 |
 
 同一仓库安排一个同步写入者。GitHub 的 Issue 标题允许重复，多个独立作业并发创建时服务端无法保证唯一性。仓库工作流若启用此同步，应按目的仓库串行执行。网络中断或限流时，等本次进程退出且 GitHub 返回可用后重跑同一指令。每次均重新读取远端实际状态，已成功创建的对象可被后续运行采用。人工变动后的需求、验收文字或依赖如需同步到既有 Issue，应通过评论或人工评审更新。
+
+## 主线规则与仓库权限
+
+`planning/main-ruleset.json` 定义 main 的 GitHub 规则集，禁止删除和非快进改写，采用保留提交历史的 PR 合并，要求 GitHub Actions 的 `Host contracts and product package` 与 `Compare independent firmware locks and bytes` 两项通过。AI 复核按确切提交在 PR 留档。
+
+2026-12-03 实查仓库为 public，`main.protected=false`，仓库规则集列表为空。本次集成提交规则集时 GitHub 返回 HTTP 403 `Resource not accessible by integration`。有 Administration 写权限的管理员可以在 Settings → Rules → Rulesets 导入该 JSON。也可在确认尚无同名规则时执行 `gh api --method POST repos/X-Gen-Lab/xplat/rulesets --input planning/main-ruleset.json`，再读回规则及启用状态。[拟应用规则](../../planning/main-ruleset.json) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)

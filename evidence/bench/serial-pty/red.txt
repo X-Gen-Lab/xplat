@@ -1,0 +1,61 @@
+test_erroneous_echo_of_bad_crc (test_serial_capture.SerialCaptureTests.test_erroneous_echo_of_bad_crc) ... FAIL
+test_existing_evidence_is_preserved (test_serial_capture.SerialCaptureTests.test_existing_evidence_is_preserved) ... ok
+test_physical_mode_rejects_pty (test_serial_capture.SerialCaptureTests.test_physical_mode_rejects_pty) ... FAIL
+test_preflight_hash_mismatch_writes_no_bytes (test_serial_capture.SerialCaptureTests.test_preflight_hash_mismatch_writes_no_bytes) ... FAIL
+test_real_c_peer (test_serial_capture.SerialCaptureTests.test_real_c_peer) ... FAIL
+test_silent_peer_expires (test_serial_capture.SerialCaptureTests.test_silent_peer_expires) ... FAIL
+test_unplug_saves_partial_journal (test_serial_capture.SerialCaptureTests.test_unplug_saves_partial_journal) ... FAIL
+
+======================================================================
+FAIL: test_erroneous_echo_of_bad_crc (test_serial_capture.SerialCaptureTests.test_erroneous_echo_of_bad_crc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-hil-worktree/tests/test_serial_capture.py", line 82, in test_erroneous_echo_of_bad_crc
+    self.assertEqual(result.returncode, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_physical_mode_rejects_pty (test_serial_capture.SerialCaptureTests.test_physical_mode_rejects_pty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-hil-worktree/tests/test_serial_capture.py", line 116, in test_physical_mode_rejects_pty
+    self.assertEqual(result.returncode, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_preflight_hash_mismatch_writes_no_bytes (test_serial_capture.SerialCaptureTests.test_preflight_hash_mismatch_writes_no_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-hil-worktree/tests/test_serial_capture.py", line 107, in test_preflight_hash_mismatch_writes_no_bytes
+    self.assertEqual(result.returncode, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_real_c_peer (test_serial_capture.SerialCaptureTests.test_real_c_peer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-hil-worktree/tests/test_serial_capture.py", line 67, in test_real_c_peer
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/tmp/xplat-hil-worktree/tools/serial_capture.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_silent_peer_expires (test_serial_capture.SerialCaptureTests.test_silent_peer_expires)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-hil-worktree/tests/test_serial_capture.py", line 99, in test_silent_peer_expires
+    self.assertEqual(result.returncode, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_unplug_saves_partial_journal (test_serial_capture.SerialCaptureTests.test_unplug_saves_partial_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-hil-worktree/tests/test_serial_capture.py", line 91, in test_unplug_saves_partial_journal
+    self.assertEqual(result.returncode, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.271s
+
+FAILED (failures=6)

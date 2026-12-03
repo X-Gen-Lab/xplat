@@ -1,0 +1,18 @@
+stage=base
+espsecure.py v4.14.0
+Signature block 0 is valid (RSA).
+Signature block 0 verification successful using the supplied key (RSA).
+Signature block 1 invalid. Skipping.
+Signature block 2 invalid. Skipping.
+stage=ready
+espsecure.py v4.14.0
+Signature block 0 is valid (RSA).
+Signature block 0 verification successful using the supplied key (RSA).
+Signature block 1 invalid. Skipping.
+Signature block 2 invalid. Skipping.
+stage=reject
+espsecure.py v4.14.0
+Signature block 0 is valid (RSA).
+Signature block 0 verification successful using the supplied key (RSA).
+Signature block 1 invalid. Skipping.
+Signature block 2 invalid. Skipping.

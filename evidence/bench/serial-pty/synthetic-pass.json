@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "synthetic-pty",
+  "hil_qualified": false,
+  "status": "passed",
+  "started_utc": "2026-12-03T02:53:08.871307+00:00",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "collector_sha256": "a837892918d7c455a45cce3b4637af768de0c731c72c2dd731936adfe5248e64",
+  "identity_helper_sha256": "3811fcf05c403d6bbd1eec1b90df5d02d6bb0014d9d0ce588c9030c1b3a2c4c4",
+  "window_ms": 120,
+  "settle_ms": 5,
+  "startup": {
+    "rx_hex": "",
+    "events": []
+  },
+  "cases": [
+    {
+      "id": "bad-empty-crc",
+      "request_hex": "7e00e1f17e",
+      "expected_rx_hex": "",
+      "tx_hex": "7e00e1f17e",
+      "rx_hex": "",
+      "events": [
+        {
+          "us": 8542,
+          "tx_hex": "7e00e1f17e"
+        }
+      ],
+      "status": "passed",
+      "started_us": 8524,
+      "finished_us": 128783
+    },
+    {
+      "id": "empty",
+      "request_hex": "7e00e1f07e",
+      "expected_rx_hex": "7e00e1f07e",
+      "tx_hex": "7e00e1f07e",
+      "rx_hex": "7e00e1f07e",
+      "events": [
+        {
+          "us": 128834,
+          "tx_hex": "7e00e1f07e"
+        },
+        {
+          "us": 128939,
+          "rx_hex": "7e00e1f07e"
+        }
+      ],
+      "status": "passed",
+      "started_us": 128792,
+      "finished_us": 249048
+    },
+    {
+      "id": "escaped",
+      "request_hex": "7e027d5d7d5e43a07e",
+      "expected_rx_hex": "7e027d5d7d5e43a07e",
+      "tx_hex": "7e027d5d7d5e43a07e",
+      "rx_hex": "7e027d5d7d5e43a07e",
+      "events": [
+        {
+          "us": 249091,
+          "tx_hex": "7e027d5d7d5e43a07e"
+        },
+        {
+          "us": 249230,
+          "rx_hex": "7e027d5d7d5e43a07e"
+        }
+      ],
+      "status": "passed",
+      "started_us": 249056,
+      "finished_us": 369322
+    },
+    {
+      "id": "bad-abc-crc",
+      "request_hex": "7e0361626382cb7e",
+      "expected_rx_hex": "",
+      "tx_hex": "7e0361626382cb7e",
+      "rx_hex": "",
+      "events": [
+        {
+          "us": 369390,
+          "tx_hex": "7e0361626382cb7e"
+        }
+      ],
+      "status": "passed",
+      "started_us": 369330,
+      "finished_us": 489609
+    },
+    {
+      "id": "abc",
+      "request_hex": "7e0361626382ca7e",
+      "expected_rx_hex": "7e0361626382ca7e",
+      "tx_hex": "7e0361626382ca7e",
+      "rx_hex": "7e0361626382ca7e",
+      "events": [
+        {
+          "us": 489704,
+          "tx_hex": "7e0361626382ca7e"
+        },
+        {
+          "us": 489832,
+          "rx_hex": "7e0361626382ca7e"
+        }
+      ],
+      "status": "passed",
+      "started_us": 489635,
+      "finished_us": 609917
+    }
+  ],
+  "vectors_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+  "fixture_sha256": "f2b703a386c470082ba255c43538508de67143f891dd4cb47a302ebaee684695",
+  "declarations": {
+    "device": "/dev/pts/0",
+    "fixture": "synthetic-local",
+    "probe": "synthetic-pty",
+    "revision": "synthetic-rev",
+    "serial": "synthetic-board",
+    "target": "linux-pty",
+    "usb": null
+  },
+  "firmware": {
+    "file": "/tmp/tmpx60133tp/linux-event-loop",
+    "sha256": "316a633bbab758d4683b951a1a1fac1df8cbd2c354bde6bc9525143363cb54c2",
+    "expected_sha256": "316a633bbab758d4683b951a1a1fac1df8cbd2c354bde6bc9525143363cb54c2",
+    "bytes": 16872
+  },
+  "port": {
+    "opened_tty": "/dev/pts/0",
+    "major": 136,
+    "minor": 0,
+    "baud": 115200,
+    "framing": "8N1",
+    "flow_control": "none"
+  },
+  "finished_utc": "2026-12-03T02:53:09.481363+00:00",
+  "elapsed_us": 610080
+}

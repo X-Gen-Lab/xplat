@@ -32,9 +32,16 @@ $(BUILD)/linux-event-loop: $(LINUX) linux/port.h $(COMMON) $(HEADERS) Makefile |
 	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror $(LINUX) $(COMMON) -Wl,-Map,"$(BUILD)/linux-event-loop.map" -o "$@"
 $(BUILD)/contract: tests/test_session.c $(COMMON) $(HEADERS) Makefile | $(BUILD)
 	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror tests/test_session.c $(COMMON) -o "$@"
-$(BUILD)/avr.elf: avr/main.c $(COMMON) $(HEADERS) Makefile | $(BUILD)
-	$(AVR_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 \
-	    avr/main.c $(COMMON) $(NO_HEAP) -Wl,--gc-sections,-Map,"$(BUILD)/avr.map" -o "$@"
+AVR_FLAGS := -std=c99 -Werror -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600
+AVR_OBJECTS := $(BUILD)/avr-main.o $(BUILD)/avr-session.o $(BUILD)/avr-link.o
+$(BUILD)/avr-main.o: avr/main.c $(HEADERS) Makefile | $(BUILD)
+$(BUILD)/avr-session.o: common/session.c $(HEADERS) Makefile | $(BUILD)
+$(BUILD)/avr-link.o: ../sdk/src/xplat_link.c $(HEADERS) Makefile | $(BUILD)
+$(AVR_OBJECTS):
+	$(AVR_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) $(AVR_FLAGS) -c "$<" -o "$@"
+
+$(BUILD)/avr.elf: $(AVR_OBJECTS)
+	$(AVR_CC) $(AVR_FLAGS) $(EXTRA_CFLAGS) $(AVR_OBJECTS) $(NO_HEAP) -Wl,--gc-sections,-Map,"$(BUILD)/avr.map" -o "$@"
 $(BUILD)/g474.elf: g474/main.c $(COMMON) $(G4DEPS) $(HEADERS) $(G4_BASE)/g474.ld $(G4_BASE)/FreeRTOSConfig.h $(wildcard $(KERNEL)/include/*.h $(ARM_PORT)/*.h) Makefile | $(BUILD)
 	$(ARM_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) $(ARM_FLAGS) g474/main.c $(COMMON) $(G4DEPS) \
 	    -nostdlib -T$(G4_BASE)/g474.ld -Wl,--gc-sections,-Map,"$(BUILD)/g474.map" -lgcc -o "$@"

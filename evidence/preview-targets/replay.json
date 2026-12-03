@@ -1,0 +1,119 @@
+[
+  {
+    "artifacts": {
+      "host-demo": "3d714e2c97a95cfdc86ab05d30b135e24165169b459a083c51ce3b2505465c87",
+      "host.map": "326e676d823fe7a6281563f0f9515e8e1ea3f62e2d6bad0026747ff1869fc3dd"
+    },
+    "identity": {
+      "board": "linux-x86-64",
+      "execution": "posix",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "host",
+      "variant": "demo"
+    },
+    "lock_sha256": "a6a42faa5baf2194e513db0f32102606473b737f781ad4d3e3f0cd4b08bc54c4",
+    "variant": "host-demo"
+  },
+  {
+    "artifacts": {
+      "linux-event-loop": "316a633bbab758d4683b951a1a1fac1df8cbd2c354bde6bc9525143363cb54c2",
+      "linux-event-loop.map": "1a8fdbb6cbef23169537efb0ce7125059d51dd8e999a45dee48a6f5422bd3ff5"
+    },
+    "identity": {
+      "board": "linux-x86-64",
+      "execution": "posix",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "host",
+      "variant": "runtime"
+    },
+    "lock_sha256": "26eab10b2dce8e09ea291cb02c1e0abed05891c135bf2955d08e5d6c53f9ac80",
+    "variant": "host-runtime"
+  },
+  {
+    "artifacts": {
+      "link-echo.elf": "9038be688347373df91c742943ad06eda69a5c9995f18bb6bae1158d79bfda2e",
+      "link-echo.hex": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c",
+      "link-echo.map": "85a1a51c08add2f3ae106d3caf4c87e89ba2da0892126f13f6ddcfe0ee650deb"
+    },
+    "identity": {
+      "board": "atmega328p-16mhz-ref",
+      "execution": "bare",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "avr",
+      "variant": "demo"
+    },
+    "lock_sha256": "ea43ebaf0f6fb68c50fe3d802c09f106e33c651169f81a3a8f09d24d489c8804",
+    "variant": "avr-demo"
+  },
+  {
+    "artifacts": {
+      "avr.elf": "54e9036a33792b20f03ae2dfa1554dca60be77f08980403e4eca5633be9113c2",
+      "avr.hex": "ec93d53c9e6fc0ede4b4431a6801ef7edc5d0dcc41ae99ff969ea9cffdf98934",
+      "avr.map": "51749079da6805f0f87dca5f357cf39abcdd2e531391181e46f56438bf73e2cf"
+    },
+    "identity": {
+      "board": "atmega328p-16mhz-ref",
+      "execution": "bare",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "avr",
+      "variant": "runtime"
+    },
+    "lock_sha256": "da4d14f95282a6d27a56ea787e46dd5616bfac33b0c3500c54c3d727239a0cef",
+    "variant": "avr-runtime"
+  },
+  {
+    "artifacts": {
+      "app.bin": "31d37a7c77a88eb3fe4cf4c27901c0ce6b0ae8f14e0be5c580a75896a4aefa14",
+      "app.elf": "20571cf007d98f1177c61e4248705c2870abf49a71e988c9ea1038a043db2f4a",
+      "link.map": "c6585957c9bfbab36d476108a1e12e698b35eb103a9384d5f34dee09e168216d"
+    },
+    "identity": {
+      "board": "nucleo-g474re",
+      "execution": "bare",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "g474-bare",
+      "variant": "demo"
+    },
+    "lock_sha256": "7f4339eb06d5c988d7beb1120b0f46d3574b389f28bc69734ed919d1f59c4631",
+    "variant": "g474-bare-demo"
+  },
+  {
+    "artifacts": {
+      "app.bin": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601",
+      "app.elf": "35a444fe825d90825452810bdaec1920e75ceff5d32e5868aaec518772724051",
+      "link.map": "dddaf765a41416045e6b45a7cac60d1f6d2aef0d3ca616530d30c8838ed8c1fd"
+    },
+    "identity": {
+      "board": "nucleo-g474re",
+      "execution": "freertos",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "g474-freertos",
+      "variant": "demo"
+    },
+    "lock_sha256": "e2622d3ee900baa901be9f6e3aee8171a5f9bf9d040b683c0ef874505a218d5e",
+    "variant": "g474-freertos-demo"
+  },
+  {
+    "artifacts": {
+      "g474.bin": "1a1b9cd7bd9de852bf0001ff4241793775e07bd2c72b05f45b6f2e8b50f94eca",
+      "g474.elf": "6691ad92ac900884e10187c76b620a0d6a8c3950ff01b8fcd10033eba4f4f5be",
+      "g474.map": "03cedd581ed6be3ce00f5165c9eabbf88ae578682f88cc86cd9d4336514ce086"
+    },
+    "identity": {
+      "board": "nucleo-g474re",
+      "execution": "freertos",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "g474-freertos",
+      "variant": "runtime"
+    },
+    "lock_sha256": "7b52c05ddf2cfa7307389e53020fd682fc8e227a09c77c05de99f3a406e0a488",
+    "variant": "g474-freertos-runtime"
+  }
+]

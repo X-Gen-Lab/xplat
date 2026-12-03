@@ -1,0 +1,2 @@
+mkdir -p "build"
+xplat-gcc  -Os -Wall -Wextra -ffunction-sections -fdata-sections -Icommon -I../sdk/include -save-temps=obj -std=c99 -Werror linux/main.c linux/port.c common/session.c ../sdk/src/xplat_link.c -Wl,-Map,"build/linux-event-loop.map" -o "build/linux-event-loop"
