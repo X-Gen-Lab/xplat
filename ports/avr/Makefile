@@ -18,8 +18,8 @@ all: $(HEX) size
 $(BUILD):
 	mkdir -p "$@"
 
-$(ELF): main.c $(SDK)/src/xplat_link.c $(SDK)/include/xplat_link.h Makefile | $(BUILD)
-	$(AVR_CC) $(FLAGS) -I$(SDK)/include main.c $(SDK)/src/xplat_link.c \
+$(ELF): main.c $(SDK)/src/xplat_link.c $(SDK)/include/xplat_link.h $(SDK)/include/xplat_crc16.h Makefile | $(BUILD)
+	$(AVR_CC) $(FLAGS) $(EXTRA_CFLAGS) -I$(SDK)/include main.c $(SDK)/src/xplat_link.c \
 	    -Wl,--gc-sections,-Map,"$(BUILD)/link-echo.map" -o "$@"
 
 $(HEX): $(ELF)
@@ -38,7 +38,7 @@ $(BUILD)/link-contracts.o: $(SDK)/tests/link_contracts.c $(SDK)/include/xplat_li
 	$(AVR_CC) $(FLAGS) -I$(SDK)/include -include contract_report.h \
 	    -Dmain=xplat_contracts_main -c $< -o "$@"
 
-$(BUILD)/link-contracts.elf: contract_main.c contract_report.h $(BUILD)/link-contracts.o $(SDK)/src/xplat_link.c
+$(BUILD)/link-contracts.elf: contract_main.c contract_report.h $(BUILD)/link-contracts.o $(SDK)/src/xplat_link.c $(SDK)/include/xplat_crc16.h
 	$(AVR_CC) $(FLAGS) -I$(SDK)/include contract_main.c "$(BUILD)/link-contracts.o" \
 	    $(SDK)/src/xplat_link.c -Wl,--gc-sections -o "$@"
 

@@ -162,10 +162,11 @@
       ],
       "evidence": [
         "资产清单、产品方授权引用与历史向量或范围决议",
-        "planning/upstream-assets.json 与 docs/engineering/reuse.md（已到位，历史样本及授权仍待补齐）"
+        "planning/upstream-assets.json 与 docs/engineering/reuse.md（已到位，历史样本及授权仍待补齐）",
+        "发起人确认历史协议与 Boot 尚未设计；受委托的负责人在 docs/engineering/new-product-baseline.md 定义首版范围与上游再分发边界"
       ],
       "role": "AI 发布工程师",
-      "state": "blocked"
+      "state": "done"
     },
     {
       "id": "XP-008",
@@ -182,7 +183,8 @@
       ],
       "evidence": [
         "板号、接线、工具版本、串口抓取、刷写日志",
-        "产品约束和分区评审记录"
+        "产品约束和分区评审记录",
+        "发起人确认当前没有实物台架；板号、实测约束、烧录回读和物理串口记录待取得。"
       ],
       "role": "AI BSP 工程师",
       "state": "blocked"
@@ -221,10 +223,11 @@
         "持久协议兼容声明引用 XP-007 资产"
       ],
       "evidence": [
-        "组件清单、独立构建日志、协议与边界测试"
+        "组件清单、独立构建日志、协议与边界测试",
+        "sdk/foundation.md 与 evidence/g1/xp010 记录五个组件、双实例、仓外安装及五端线向量；持久互操作范围见 XP-007 决定"
       ],
       "role": "AI SDK 工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-011",
@@ -241,10 +244,11 @@
         "明确实际编译器及目标板身份，工具失败阻断后续发布"
       ],
       "evidence": [
-        "三端锁、ELF/map 摘要、构建日志及烧写器参数"
+        "三端锁、ELF/map 摘要、构建日志及烧写器参数",
+        "evidence/xp011-integrated/replay.json：7 种目标和应用配置在第二源码树逐工件匹配，四个基础配置与三个运行时，19 个载荷。烧录计划与拒绝路径已测，物理烧录归 XP-008/013。"
       ],
       "role": "AI 工具工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-012",
@@ -262,10 +266,11 @@
         "AVR 禁堆配置无动态申请"
       ],
       "evidence": [
-        "适配器源码、跨端契约日志、AVR 链接图"
+        "适配器源码、跨端契约日志、AVR 链接图",
+        "evidence/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；runtime/README.md 可重放。"
       ],
       "role": "AI BSP 工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-013",
@@ -321,10 +326,11 @@
         "版本冲突和缓存摘要不符均中止，报告申请方与来源"
       ],
       "evidence": [
-        "索引快照、锁文件、离线及负向结果"
+        "索引快照、锁文件、离线及负向结果",
+        "evidence/registry/ 记录两个版本、真实无网络命名空间恢复及独立 C99 消费者；同一 CLI 可运行 registry publish/lock/restore。"
       ],
       "role": "AI 工具工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-016",
@@ -345,7 +351,7 @@
         "硬件来源/修订表、所有权图、正负实例与诊断"
       ],
       "role": "AI 架构工程师",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": "XP-017",
@@ -404,7 +410,7 @@
         "两个板的分区表、容量核算、状态表与签名策略"
       ],
       "role": "AI 更新工程师",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": "XP-020",
@@ -424,7 +430,7 @@
         "独立 ELF/map、状态日志、拒绝向量与恢复镜像"
       ],
       "role": "AI 更新工程师",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": "XP-021",
@@ -443,7 +449,7 @@
         "S3 OTA 配置、板号、实板重启与回滚记录"
       ],
       "role": "AI BSP 工程师",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": "XP-022",
@@ -483,7 +489,7 @@
         "三板接线及抓取、版本矩阵、产品清单和事务日志"
       ],
       "role": "AI 集成工程师",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": "XP-024",
@@ -502,7 +508,7 @@
         "工位脚本版本、工位模拟测试、读回与重试记录样本"
       ],
       "role": "AI 工厂集成工程师",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": "XP-025",

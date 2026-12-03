@@ -1,0 +1,12 @@
+Base 3499037. First tests executed before tools/registry.py existed.
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.158s
+
+FAILED (failures=7)
+The negative path test also encountered the missing CLI; the final run exercised it with a valid registry executable.
+After initial implementation, 8 tests passed. Two new regressions then exposed protected-input overwrite and incomplete snapshot error context.
+FAIL: test_lock_cannot_overwrite_authoritative_inputs (test_registry.RegistryTests.test_lock_cannot_overwrite_authoritative_inputs)
+FAIL: test_tampered_snapshot_refused_before_destination_creation (test_registry.RegistryTests.test_tampered_snapshot_refused_before_destination_creation)
+FAILED (failures=2)
+Final network-isolated execution in offline-check.txt.

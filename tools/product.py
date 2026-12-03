@@ -10,6 +10,10 @@ import sys
 import tempfile
 import zipfile
 
+if __package__:
+    from . import resources
+else:
+    import resources
 
 ROOT = Path(__file__).resolve().parents[1]
 # Entries describe the registered engineering builds, including their actual link origins.
@@ -167,7 +171,7 @@ def collect_images(target, registry, slots, root, members):
     images.sort(key=lambda item: item["role"])
 
 
-def package(manifest, root, output):
+def package(manifest, root, output, resource_plan=None):
     product = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=keys)
     fields(product, "format product version targets")
     require(type(product["format"]) is int and product["format"] == 1, "unsupported product format")
@@ -199,6 +203,15 @@ def package(manifest, root, output):
         target["slots"].sort(key=lambda item: item["id"])
     require(boards == PRODUCTS.get(product["product"]), "incomplete or unknown reference product")
     targets.sort(key=lambda item: item["id"])
+    if resource_plan is not None:
+        report = resources.resolve(resource_plan)
+        planned = {node: (item["board"], item["revision"]) for node, item in report["instances"].items()}
+        requested = {item["id"]: (item["board"], item["revision"]) for item in targets}
+        require(planned == requested, "resource plan identities differ from product targets")
+        member = "provenance/resources.json"
+        data = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
+        members[member] = data
+        product["resource_report"] = {"file": member, "sha256": hashlib.sha256(data).hexdigest()}
     product["purpose"] = "engineering-reference"
     members["product.json"] = (json.dumps(product, indent=2, sort_keys=True) + "\n").encode()
     require(output.suffix == ".zip", "expected a .zip output filename")
@@ -220,9 +233,10 @@ def main():
     parser.add_argument("--manifest", type=Path, default=ROOT / "examples/product.json")
     parser.add_argument("--root", type=Path, default=ROOT, help="base directory for image input paths")
     parser.add_argument("--out", type=Path, default=ROOT / "build/product/robot-two-node.zip")
+    parser.add_argument("--resource-plan", type=Path, help="validate and include board resource assignments")
     args = parser.parse_args()
     try:
-        digest = package(args.manifest, args.root, args.out)
+        digest = package(args.manifest, args.root, args.out, resource_plan=args.resource_plan)
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

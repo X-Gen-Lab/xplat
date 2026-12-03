@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "avr.elf": "54e9036a33792b20f03ae2dfa1554dca60be77f08980403e4eca5633be9113c2",
+    "avr.hex": "ec93d53c9e6fc0ede4b4431a6801ef7edc5d0dcc41ae99ff969ea9cffdf98934",
+    "avr.map": "237668b30ac3e9b7eb4a38462f13b8e2b35e4e0c413667ec4e961dac76b0819e"
+  },
+  "compiler_inputs": {
+    "toolchain/lib/avr/include/avr/common.h": "0f164cf1217d9d8c3359de30bb57677ef98af25b2129e7d4b0c63749c3bcb5d8",
+    "toolchain/lib/avr/include/avr/fuse.h": "77ff64ca00bccc7ad7edc67b58f615c42dba4ef193c9c148f5036d51cc8c5942",
+    "toolchain/lib/avr/include/avr/interrupt.h": "baeb450d26789fd7b759ff88e6bbdab455a358c335fc3e207ea3c3ef8343ef76",
+    "toolchain/lib/avr/include/avr/io.h": "4138425a135e82a54008df58943794e54860e9643c77d4cb400dcd6d13ddc70c",
+    "toolchain/lib/avr/include/avr/iom328p.h": "287b1436e2d187483212ea33984ee257e6f8146c5d635e22ba65f02f1b769371",
+    "toolchain/lib/avr/include/avr/lock.h": "413763c7e8e2e284d6305498e243ffce1dcf5d0c6f20f803de698261c0652e5b",
+    "toolchain/lib/avr/include/avr/portpins.h": "fe68db55c60eff33f91b86bcad41f7c8a181d27c36300d737ddf958125eec5b9",
+    "toolchain/lib/avr/include/avr/sfr_defs.h": "a08f38bd1d1d0c6dc9d7d4f5c5da92e7bd7fad51372b13e3cb5def0fad00ca4b",
+    "toolchain/lib/avr/include/avr/version.h": "90ab251899effc573d4f6c568760b02cd558791a9a47203cea0042526836f6df",
+    "toolchain/lib/avr/include/inttypes.h": "75c3cf5ce7cb0d90081bb606df7ae14bb8930dc26ce664d3582a7a409bc0c810",
+    "toolchain/lib/avr/include/stdint.h": "89828cebabc12d13fb0f737eebd2779d9758f74f811f39fc9432d9f4666bf77b",
+    "toolchain/lib/avr/include/util/atomic.h": "a2b6bc64b5b423e488d7cf0121a988da9d0ebf06c40b543726e8744b8730ede4",
+    "toolchain/lib/avr/include/util/setbaud.h": "058f15a12da7ae5ee732eceeeef9985d5b3f1f3bcaf69430096ba37ddb043f8c",
+    "toolchain/lib/avr/lib/avr5/crtatmega328p.o": "387062228c8a25195c02f4e2bde786051a015102ab30521f2432692f0c045abb",
+    "toolchain/lib/avr/lib/avr5/libatmega328p.a": "5d4eb2d2fcd0d987605d1413e379f16ac6c325dcd1c668cf539ed2670b8efa40",
+    "toolchain/lib/avr/lib/avr5/libc.a": "408b6e92849c6704238205a2e6e66a94059d691b4441a331945f5bbc54cd0b3d",
+    "toolchain/lib/avr/lib/avr5/libm.a": "7ec78d883e4119ea062c87263dfebdd55636879c27cd73a8f88e49eafa023763",
+    "toolchain/lib/gcc/avr/14.2.0/avr5/libgcc.a": "0e9f0345ec42c589358330b330a6302e8008561947cd877588a95013d26977dd",
+    "toolchain/lib/gcc/avr/14.2.0/include/limits.h": "91b75b5dc1fa336ac78ede173c70d51741389f787481511ba42ae79d1db2dae0",
+    "toolchain/lib/gcc/avr/14.2.0/include/stddef.h": "c93f57f1538121cdbc27b59a47f1ed82b078d40e404b46481c83bafadd5deada",
+    "toolchain/lib/gcc/avr/14.2.0/include/stdint.h": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911"
+  },
+  "compiler_target": "avr",
+  "configuration": {},
+  "format": "xplat-target-lock-v1",
+  "identity": {
+    "board": "atmega328p-16mhz-ref",
+    "execution": "bare",
+    "image": "app",
+    "revision": "contract-v1",
+    "target": "avr",
+    "variant": "runtime"
+  },
+  "sources": {
+    "ports/avr/Makefile": "0008d13cb2c3ec0d24a18b0deb9981384f3797ead9b52daed10f7bbda1a15ccd",
+    "ports/avr/contract_main.c": "02f14178a158138d73357d676e7b7017d943d01976129fa82d250a3eab84cefb",
+    "ports/avr/contract_report.h": "5e55dc02c4e2f3d97594214a0e497b1fb3dc01dc827d2e5b9a3c0c30cb4c6002",
+    "ports/avr/main.c": "9971f03c66e758eb6ea5ce6c6090c8fe799c6f3ad3fb2a901f15c6092898f5bb",
+    "ports/avr/uart_sim.c": "12519e212b23c7fec808bd153d30cb393cbd01cb5f13dd5c824bb9071f5196b8",
+    "runtime/Makefile": "82c04c228b123e1f722d3a4f55e134f02ff006c3d4b030fd09b06cdecccea179",
+    "runtime/avr/main.c": "4165c57104415ecbfa5198b075f0f9d0304de62cc4ff0dc75f52c61d24376ecb",
+    "runtime/common/session.c": "5c8b16456dba1cbf05b3ad5ddd7f6d5816921b46a4a964fdc6a6632ed0f73f60",
+    "runtime/common/session.h": "29d347695c50be9663d16c314899145eccc47ddba47011aba72a15ca23c49f1f",
+    "sdk/Makefile": "365c51e3fdf5a6f0ebb1159eefebdbaab56fe275dc28875a00fc8d4a605e088a",
+    "sdk/examples/host_demo.c": "3866f1b6b2f51d70dd16f105b5b2da3f0fe5eb0a498146577f518319e6eaac2f",
+    "sdk/include/xplat_codec.h": "7dadbe78d6a182c227cc37484514dffbe36797d007f4249b9b02ed796090f5f4",
+    "sdk/include/xplat_crc16.h": "e5c8c328700e5c1c7379b8b30db6c7dcd8622ac3593e7f8a839c1218da204600",
+    "sdk/include/xplat_fsm.h": "042cd293bcba0852bd0672e7f0329fead3f25f6984b096752f34b06a443dff8b",
+    "sdk/include/xplat_link.h": "645bebf951968bf45bd3cfbe81978d4fb35475378f7981e7fb8c8beee0085c01",
+    "sdk/include/xplat_logger.h": "1d479d054f3fdb7e5dc2e261ccc336069e357f12038e808acc7e1bc6848161aa",
+    "sdk/include/xplat_ringbuffer.h": "0b60c77142c57fef9407c05e0314b2391f98c72a0b66f70f5970b82baeff0032",
+    "sdk/src/xplat_link.c": "2b3ca9a51cb53cf73444535de9ad08c8ca4014459c1061cc50a78f5be429322e",
+    "tools/locked_targets.py": "cba0c8f476dbd1dfb3907acc3fddb32817e982fd26705667e3f77656eb351e48",
+    "xplat.py": "f97817a79083e40f0c791901663ed27cc30c35e02bc597d20fc03f3a53113a08"
+  },
+  "tools": {
+    "as": {
+      "sha256": "0c71592592089c0cced8f7f31d56fbdec7d40e3ad1456d25edfb0d014d70e018"
+    },
+    "cc1": {
+      "sha256": "c240d1e44e255db58d720fc9778901695aa9419dbe32c327bac4a5b98681b5ca"
+    },
+    "collect2": {
+      "sha256": "c37cf6677e9540ff702f8a969f5a995ac449329189bf4e94c6e5433fc6bd8f16"
+    },
+    "gcc": {
+      "sha256": "311363766aebdb0a08fbdbf098381df7d01aaafd174ccfa852ba4b0f4dbe2efa",
+      "version": "avr-gcc (GCC) 14.2.0"
+    },
+    "ld": {
+      "sha256": "1cec74a7bdabd913d89f2728a7ee4b23b130499ef2d0d489c8ffa7daddd8c87f"
+    },
+    "make": {
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "version": "GNU Make 4.4.1"
+    },
+    "objcopy": {
+      "sha256": "ee2a336f83ddeb92af9fd348f9b9d590320eda6d7cfe818d104d310d0ca8d8fc",
+      "version": "GNU objcopy (GNU Binutils) 2.43.90.20250122"
+    },
+    "size": {
+      "sha256": "3b0cae865570c8bc52cc63192175451fb08b8320e609355eae4116a0121cc33c",
+      "version": "GNU size (GNU Binutils) 2.43.90.20250122"
+    }
+  }
+}

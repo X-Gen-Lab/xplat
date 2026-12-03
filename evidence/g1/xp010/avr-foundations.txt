@@ -1,0 +1,111 @@
+Reproduction script (run from the tested checkout):
+#!/usr/bin/env bash
+# Run from the XP-010 repository root. Existing uart-sim --contracts watches
+# UART0 for 0xa5 (return 0) or 0xf1 (failure); its PASS label is hard-coded.
+set -eu
+export PATH=/tmp/xplat-avr/root/usr/bin:$PATH
+export LD_LIBRARY_PATH=/tmp/xplat-avr/root/usr/lib/x86_64-linux-gnu
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cat >"$work/assert.h" <<'END_H'
+#ifndef XP010_AVR_ASSERT_H
+#define XP010_AVR_ASSERT_H
+void avr_contract_fail(void);
+#define assert(expression) do { if (!(expression)) avr_contract_fail(); } while (0)
+#endif
+END_H
+cat >"$work/silent_stdio.h" <<'END_H'
+#include <stdio.h>
+/* The tests only print constants, source lines or sizeof data for diagnostics.
+ * The CHECK condition and the return on failure still run. */
+#define printf(...) ((void)0)
+#define fprintf(...) ((void)0)
+END_H
+flags=(-mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 -O0 -std=c99 -Wall -Wextra -Werror)
+avr-gcc --version | head -1
+sha256sum /tmp/xp010-avr/uart-sim
+for module in crc16 codec ringbuffer fsm logger-on logger-off; do
+    source=sdk/tests/${module%-*}_test.c
+    defines=()
+    case "$module" in
+        logger-on) defines=(-DXPLAT_LOG_ENABLED=1);;
+        logger-off) defines=(-DXPLAT_LOG_ENABLED=0);;
+    esac
+    echo "Executing $module using $source"
+    sha256sum "$source"
+    avr-gcc "${flags[@]}" "${defines[@]}" -Isdk/include -I"$work" -include "$work/silent_stdio.h" -Dmain=xplat_contracts_main -c "$source" -o "$work/test.o"
+    avr-gcc "${flags[@]}" ports/avr/contract_main.c "$work/test.o" -o "$work/test.elf"
+    avr-size "$work/test.elf"
+    /tmp/xp010-avr/uart-sim "$work/test.elf" --contracts
+    echo "PASS $module (0xa5 observed by uart-sim)"
+done
+# Sanity check the opposite path of the same adapter/observer.
+printf '#include <assert.h>\nint xplat_contracts_main(void) {assert(0); return 0;}\n' > "$work/negative.c"
+avr-gcc "${flags[@]}" -I"$work" ports/avr/contract_main.c "$work/negative.c" -o "$work/negative.elf"
+if /tmp/xp010-avr/uart-sim "$work/negative.elf" --contracts; then
+    echo "Unexpected pass for failing assertion" >&2
+    exit 1
+fi
+echo "Negative control rejected as expected"
+Observed run:
+avr-gcc (GCC) 14.2.0
+82c5ee5c71a54d6aced0697487356a7e42467ca3229c7107128a9ae6739086b0  /tmp/xp010-avr/uart-sim
+Executing crc16 using sdk/tests/crc16_test.c
+ac59fa8d8ce8c29db26300891f7eecb9402e7eb15b37ecab9abf78a2d998b15c  sdk/tests/crc16_test.c
+   text	   data	    bss	    dec	    hex	filename
+    920	     24	      6	    950	    3b6	/tmp/tmp.qWV7YrDz1p/test.elf
+Loaded 920 .text at address 0x0
+Loaded 24 .data
+Simulated 10000 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+PASS crc16 (0xa5 observed by uart-sim)
+Executing codec using sdk/tests/codec_test.c
+8c17cccb424123f8b512a0bc8733aa4c297037808e3016b27185ca1e48c7094a  sdk/tests/codec_test.c
+   text	   data	    bss	    dec	    hex	filename
+   1884	     20	      6	   1910	    776	/tmp/tmp.qWV7YrDz1p/test.elf
+Loaded 1884 .text at address 0x0
+Loaded 20 .data
+Simulated 6001 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+PASS codec (0xa5 observed by uart-sim)
+Executing ringbuffer using sdk/tests/ringbuffer_test.c
+2fa11106342896ea746952fc97c3780bc3d1d96ef1f9ae2ff9dee4b5cc2f3c50  sdk/tests/ringbuffer_test.c
+   text	   data	    bss	    dec	    hex	filename
+   1744	     20	      6	   1770	    6ea	/tmp/tmp.qWV7YrDz1p/test.elf
+Loaded 1744 .text at address 0x0
+Loaded 20 .data
+Simulated 448104 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+PASS ringbuffer (0xa5 observed by uart-sim)
+Executing fsm using sdk/tests/fsm_test.c
+ddfbed0543f1dc7bad78e9102dba8f0a8725d6e372cc1cc8757194f201d8a051  sdk/tests/fsm_test.c
+   text	   data	    bss	    dec	    hex	filename
+   1400	     22	      6	   1428	    594	/tmp/tmp.qWV7YrDz1p/test.elf
+Loaded 1400 .text at address 0x0
+Loaded 22 .data
+Simulated 4001 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+PASS fsm (0xa5 observed by uart-sim)
+Executing logger-on using sdk/tests/logger_test.c
+4ae7f691fd085852f6e33f2c75d68619fbb10dbf70df84855b53aad76e9df848  sdk/tests/logger_test.c
+   text	   data	    bss	    dec	    hex	filename
+    946	     14	      6	    966	    3c6	/tmp/tmp.qWV7YrDz1p/test.elf
+Loaded 946 .text at address 0x0
+Loaded 14 .data
+Simulated 2000 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+PASS logger-on (0xa5 observed by uart-sim)
+Executing logger-off using sdk/tests/logger_test.c
+4ae7f691fd085852f6e33f2c75d68619fbb10dbf70df84855b53aad76e9df848  sdk/tests/logger_test.c
+   text	   data	    bss	    dec	    hex	filename
+    390	     14	      6	    410	    19a	/tmp/tmp.qWV7YrDz1p/test.elf
+Loaded 390 .text at address 0x0
+Loaded 14 .data
+Simulated 2001 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+PASS logger-off (0xa5 observed by uart-sim)
+Loaded 372 .text at address 0x0
+Loaded 14 .data
+Simulated 2000 CPU cycles
+FAIL target contracts
+Negative control rejected as expected

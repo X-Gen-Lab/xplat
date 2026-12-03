@@ -13,6 +13,12 @@
 | 重放芯片仿真或准备实板测试 | [AVR](ports/avr/README.md)、[STM32G4](ports/g474/README.md)、[ESP32-S3](ports/esp32s3/README.md) |
 | 审查升级、主机端签名与信任边界 | [A/B 状态模型](simulation/README.md)、[发布验签](docs/发布验签.md) |
 
+## 当前工程预览
+
+使用统一 CLI 选择 Host、AVR 或 G474，再从目标锁恢复指定产物。仓库记录了四个基础配置和三个运行时配置的逐文件重建结果。开发者可以独立安装并使用五个基础组件，在离线缓存中恢复固定版本，在分配引脚、DMA 或定时器时追踪冲突申请者。[构建与烧录计划](docs/engineering/locked-targets.md) · [七组重放](evidence/xp011-integrated/replay.json) · [组件 SDK](sdk/foundation.md) · [离线注册表](docs/engineering/registry.md) · [板级资源](docs/engineering/board-resources.md)
+
+首版 robot 产品采用本仓冻结的线路协议。生产放行需要独立的物理板记录、签发身份和工厂接收证据。公开状态可用 `python3 tools/check_gates.py` 查询。[首版范围决定](docs/engineering/new-product-baseline.md) · [资格判定](docs/engineering/qualification.md)
+
 ## AI 项目管理与开发入口
 
 使用 [工程路线图](docs/engineering/roadmap.md) 和 [28 项任务清单](planning/backlog.json) 推进 G0–G5。系统与目录演进见[系统设计](docs/engineering/system-design.md)。工程约定基于组织的[固定 Nexus 提交对照表](docs/engineering/nexus-alignment.md)。首轮已将 Host 能力和 Provider 移入版本化目录，见[契约格式与旧锁迁移](docs/engineering/catalog.md)。
@@ -39,7 +45,7 @@ cmp build/product/robot-three-node.zip evidence/product/robot-three-node.zip
 
 ## 版本与依赖
 
-- C 核心与工程工具为本次样机代码，当前协议用于契约验证；正式 xgen-link 需导入其历史向量及兼容策略。
+- C 核心与工程工具为本次样机代码，首版工程基线使用 link-v1。如后续承诺第三方 xgen-link 互通，将按其适用版本、权限和对端向量单独验证。
 - FreeRTOS V11.1.0 保留原始归档、固定提交和 SHA-256。G4 使用说明包含离线恢复步骤。
 - ESP-IDF v5.4.2 的原始构建配置、工具与 SBOM 在 evidence/esp32s3；工具链和 IDF 全套源码按目标说明取得。
 - AVR 与 MSP430 的工具记录分别在 evidence/avr、evidence/msp430。licenses 保存随包依赖的许可参考。

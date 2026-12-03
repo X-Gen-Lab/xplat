@@ -1,0 +1,4 @@
+configure host OK: /tmp/tmpzhdjcsdr/host-demo/first/target.lock
+build host OK: /tmp/tmpzhdjcsdr/host-demo/first/current
+restore host OK: /tmp/tmpzhdjcsdr/host-demo/second build/current
+MATCH: both independent builds match the recorded artifact digests.

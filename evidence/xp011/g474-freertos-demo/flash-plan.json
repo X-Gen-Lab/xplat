@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "target": "g474-freertos",
+    "board": "nucleo-g474re",
+    "revision": "contract-v1",
+    "execution": "freertos",
+    "image": "app",
+    "variant": "demo"
+  },
+  "cwd": "/tmp/tmpzhdjcsdr/g474-freertos-demo/second build/generations/7944c1b723f491a05b3c1a213934bfdc2c45696e5b0e66915c0f998f6563b49d",
+  "argv": [
+    "openocd",
+    "-f",
+    "interface/stlink.cfg",
+    "-c",
+    "adapter serial 000000000000000000000001",
+    "-f",
+    "target/stm32g4x.cfg",
+    "-c",
+    "program app.elf verify reset exit"
+  ],
+  "sha256": "8fdf2f76f72e2b895470870531fa4ca19bfc5b089d1c1210ff4c49e07d0d8dc8",
+  "execute": false
+}

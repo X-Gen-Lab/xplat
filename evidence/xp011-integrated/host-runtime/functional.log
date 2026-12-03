@@ -1,0 +1,1 @@
+PASS poll loop with nonblocking pipes: 5 vectors x 4000, 88000 output octets and clean EOF

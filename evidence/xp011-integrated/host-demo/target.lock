@@ -1,0 +1,149 @@
+{
+  "artifacts": {
+    "host-demo": "3d714e2c97a95cfdc86ab05d30b135e24165169b459a083c51ce3b2505465c87",
+    "host.map": "326e676d823fe7a6281563f0f9515e8e1ea3f62e2d6bad0026747ff1869fc3dd"
+  },
+  "compiler_inputs": {
+    "toolchain/include/features-time64.h": "89036fa88ac19881ddfb07d4e65beb620a083d770cbf1c925f148c9ea1ce5a63",
+    "toolchain/include/features.h": "20c5358da5ab2353b26bda1b36e66400290fbd2b16d30a6a21dc16f4f22ab280",
+    "toolchain/include/limits.h": "59dccd0e0f84037a0be75a01efe840b7b1ebe8502cdfb49742697c49290ce18f",
+    "toolchain/include/stdc-predef.h": "82975831ea2d1f95b60225f37ddd6130225f0c3de2318674cb178fea661ad87b",
+    "toolchain/include/stdint.h": "38751c3803361248b73bba3d8b48aa7015ccb94c2c31f247f587b157c4ee344a",
+    "toolchain/include/stdio.h": "e5094b40bd7ab3bea3a4e80a4071069882c2e9a4488ff2b1b03174352a0db0b1",
+    "toolchain/include/string.h": "2829e08094d8e97155e863a0aa5ea37cf09d4ffcd6ce86e572571276c2e21a8a",
+    "toolchain/include/x86_64-linux-gnu/bits/floatn-common.h": "a8a1a20b3e3c9811b348f9f7c4a3825d0eae6b27615991d1ca50dd1338e32a00",
+    "toolchain/include/x86_64-linux-gnu/bits/floatn.h": "959a6fafb663ca665daa89066124c126291603e14d727d8a1d59823e9fd92451",
+    "toolchain/include/x86_64-linux-gnu/bits/libc-header-start.h": "06256b79e2535489e5dce8c21854d3b0bd72d5479a3d013170f09261defc0a4f",
+    "toolchain/include/x86_64-linux-gnu/bits/long-double.h": "30f74e9207fbbbe7fafb7b5e3e54124997abc44549506c514f2adae054ee3d56",
+    "toolchain/include/x86_64-linux-gnu/bits/stdint-intn.h": "88f639a4e588077b6edfad36b3bb045f0cc052b5f9d194f8e706ee27cd846f67",
+    "toolchain/include/x86_64-linux-gnu/bits/stdint-least.h": "f2f6cc431ef00e9182f7367cd06fb1130740c41a1f4dd1c61f146a1e761a4474",
+    "toolchain/include/x86_64-linux-gnu/bits/stdint-uintn.h": "8ce3858074e8073db1eed4d25d69b3c14d41e826fa2351c5fc5246bb546161f8",
+    "toolchain/include/x86_64-linux-gnu/bits/stdio_lim.h": "436ad57abe906d460631967c822c0622dc100da1e1bd3e0fa8879b6f7f2c6654",
+    "toolchain/include/x86_64-linux-gnu/bits/time64.h": "b0c5f25ce84037dda2c42408543a4616e129d70d6ebf10bd3ecc8b756466582a",
+    "toolchain/include/x86_64-linux-gnu/bits/timesize.h": "d949eed9646ca5916b338e1f02ffaf31a4c62907738805aba4ffa329a365f8f2",
+    "toolchain/include/x86_64-linux-gnu/bits/types.h": "74d92766725404961cc2908de587aeaf24a5a8ef49a0103c5d3fb9f9fe9dead0",
+    "toolchain/include/x86_64-linux-gnu/bits/types/FILE.h": "37515f78be386f2edad4746f2947c928f480728c56d9a94e25302ebbdaef3c96",
+    "toolchain/include/x86_64-linux-gnu/bits/types/__FILE.h": "26c909942e8a6bc82725e9c402f393aed9e32d94190257ddf71e1b5f819b4e5e",
+    "toolchain/include/x86_64-linux-gnu/bits/types/__fpos64_t.h": "8afae3abf006beb39fd9d4d4bae38745cdf08a91e6217ddf25833c8d4b04751b",
+    "toolchain/include/x86_64-linux-gnu/bits/types/__fpos_t.h": "603e58ab31ed75b7e0ab09a2ca94e99955f7fbc63310466321ce27c906227eb4",
+    "toolchain/include/x86_64-linux-gnu/bits/types/__mbstate_t.h": "c561df72d5b987ccbd022059fdb1bcb6899c3e94b403997a0576ef3e1afb0f94",
+    "toolchain/include/x86_64-linux-gnu/bits/types/struct_FILE.h": "5b1e0312496e150398e71409ffd203e00cdff92365772ffa6aa4a198c3b8ea53",
+    "toolchain/include/x86_64-linux-gnu/bits/typesizes.h": "49656ffcee2a7091ae16f8ad737c63c1d3e06ecdb84c3fa1c6f65b0b6784262a",
+    "toolchain/include/x86_64-linux-gnu/bits/wchar.h": "169453a3eb0c5e504b513fb3bad0bda7780bb84c7139c501e3deeb75ac731f35",
+    "toolchain/include/x86_64-linux-gnu/bits/wordsize.h": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb",
+    "toolchain/include/x86_64-linux-gnu/gnu/stubs-64.h": "0b6ab3e2ed3ba79b30fe6ba81a68fc41f57965b8d56662763633431b703c9289",
+    "toolchain/include/x86_64-linux-gnu/gnu/stubs.h": "ef444295a0a9e8f5c40918399a00cc91ba0bd79774110cdf6e652baa6cfadb2e",
+    "toolchain/include/x86_64-linux-gnu/sys/cdefs.h": "69a3c3625bac01b58ab781d02c7800592b5082c4ea962a456260dcf288216f68",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o": "37af2040527c75078f900a29ea4a71b22576aa5c26f1f29af7b5935cebbe571e",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/crtendS.o": "8981687575c10a2e2146947bce387769cbd118f5b8c5dda489f514dc7d2ed4c7",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/include/limits.h": "bc572350077d8caa24f82d5439119aa2dc184e72cc4ea325b4cd0137db51580f",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/include/stdarg.h": "7ead4a2428691baf94bec3fd2db8984dbb1c5f597edf0f9bc3068fb43dad22f7",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/include/stddef.h": "c93f57f1538121cdbc27b59a47f1ed82b078d40e404b46481c83bafadd5deada",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/include/stdint.h": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/include/syslimits.h": "22dd0ab81baadd5a8d455b445855f341d419c7b0267beca235de00b7ec78e529",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/libgcc.a": "c53c33f587ceaf0fc9a4b6bb5c5437082068f64ac70eb3b7a0d899e7ac5ffd3d",
+    "toolchain/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+    "toolchain/lib/x86_64-linux-gnu/Scrt1.o": "4ca31259aee8415b60fe566c00cecfa5858f1103296b8043f175ccf2489f00ec",
+    "toolchain/lib/x86_64-linux-gnu/crti.o": "78acef26a7007f5320c98633376f2903e33895e694fbc2b91d189b38addbca8a",
+    "toolchain/lib/x86_64-linux-gnu/crtn.o": "121f2a5f12b13471dd8c7dabe3ff334df08540c270564d1a2b3c47ecbd8d3101",
+    "toolchain/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+    "toolchain/lib/x86_64-linux-gnu/libc.so": "fe2a4ce2930fc6b3966aa987fae808375446c8d3823b8c21792e991aad9c75df",
+    "toolchain/lib/x86_64-linux-gnu/libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+    "toolchain/lib/x86_64-linux-gnu/libc_nonshared.a": "22a836e3aff767b559a703d42bde40fdb0e550297dbd99dd565f6a68b3ae8dda",
+    "toolchain/lib/x86_64-linux-gnu/libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+  },
+  "compiler_target": "x86_64-linux-gnu",
+  "configuration": {
+    "project": {
+      "claims": [
+        {
+          "owner": "frame.demo",
+          "resource": "stdio.stdout"
+        }
+      ],
+      "components": [
+        "frame.demo"
+      ],
+      "name": "host-demo",
+      "providers": {
+        "checksum.crc16": "crc.bitwise"
+      },
+      "requires": [
+        "checksum.crc16",
+        "host.console"
+      ],
+      "schema": 1,
+      "target": {
+        "arch": "x86_64",
+        "os": "linux",
+        "toolchain": "gcc"
+      }
+    },
+    "resolution": {
+      "components": {
+        "frame.demo": "0.1.0"
+      },
+      "contract_majors": {
+        "checksum.crc16": 1,
+        "host.console": 1
+      },
+      "owners": {
+        "stdio.stdout": "frame.demo"
+      },
+      "provider_versions": {
+        "crc.bitwise": "1.0.0",
+        "libc.stdio": "1.0.0"
+      },
+      "providers": {
+        "checksum.crc16": "crc.bitwise",
+        "host.console": "libc.stdio"
+      }
+    }
+  },
+  "format": "xplat-target-lock-v1",
+  "identity": {
+    "board": "linux-x86-64",
+    "execution": "posix",
+    "image": "app",
+    "revision": "contract-v1",
+    "target": "host",
+    "variant": "demo"
+  },
+  "sources": {
+    "components/frame.demo/component.json": "f7e41036ffc042947667cdeea8321de72caeb711705fc147b53ce31a71c14d5e",
+    "contracts/host-v1.json": "0272f643d88a66843492f8f3d271cb80cabac4df2368dcbf6a1a8fe622f44098",
+    "sdk/Makefile": "365c51e3fdf5a6f0ebb1159eefebdbaab56fe275dc28875a00fc8d4a605e088a",
+    "sdk/examples/host_demo.c": "3866f1b6b2f51d70dd16f105b5b2da3f0fe5eb0a498146577f518319e6eaac2f",
+    "sdk/include/xplat_codec.h": "7dadbe78d6a182c227cc37484514dffbe36797d007f4249b9b02ed796090f5f4",
+    "sdk/include/xplat_crc16.h": "e5c8c328700e5c1c7379b8b30db6c7dcd8622ac3593e7f8a839c1218da204600",
+    "sdk/include/xplat_fsm.h": "042cd293bcba0852bd0672e7f0329fead3f25f6984b096752f34b06a443dff8b",
+    "sdk/include/xplat_link.h": "645bebf951968bf45bd3cfbe81978d4fb35475378f7981e7fb8c8beee0085c01",
+    "sdk/include/xplat_logger.h": "1d479d054f3fdb7e5dc2e261ccc336069e357f12038e808acc7e1bc6848161aa",
+    "sdk/include/xplat_ringbuffer.h": "0b60c77142c57fef9407c05e0314b2391f98c72a0b66f70f5970b82baeff0032",
+    "sdk/src/xplat_link.c": "2b3ca9a51cb53cf73444535de9ad08c8ca4014459c1061cc50a78f5be429322e",
+    "tools/locked_targets.py": "cba0c8f476dbd1dfb3907acc3fddb32817e982fd26705667e3f77656eb351e48",
+    "xplat.py": "f97817a79083e40f0c791901663ed27cc30c35e02bc597d20fc03f3a53113a08"
+  },
+  "tools": {
+    "as": {
+      "sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9"
+    },
+    "cc1": {
+      "sha256": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291"
+    },
+    "collect2": {
+      "sha256": "ea31a4cebd9df1b6428c463428d461ccecfe66c897936409d5b2cde0b3af9e27"
+    },
+    "gcc": {
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0"
+    },
+    "ld": {
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b"
+    },
+    "make": {
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "version": "GNU Make 4.4.1"
+    }
+  }
+}

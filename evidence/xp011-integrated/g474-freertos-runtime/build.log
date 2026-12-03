@@ -1,0 +1,8 @@
+mkdir -p "build"
+xplat-gcc -Iexternal/include-0 -Os -Wall -Wextra -ffunction-sections -fdata-sections -Icommon -I../sdk/include -save-temps=obj -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=softfp -ffreestanding -std=gnu99 -DUSE_FREERTOS -Ikernel/include -Ikernel/portable/GCC/ARM_CM4F -I../ports/g474 g474/main.c common/session.c ../sdk/src/xplat_link.c kernel/tasks.c kernel/list.c kernel/portable/GCC/ARM_CM4F/port.c ../ports/g474/startup.c ../ports/g474/freestanding.c \
+    -nostdlib -T../ports/g474/g474.ld -Wl,--gc-sections,-Map,"build/g474.map" -lgcc -o "build/g474.elf"
+kernel/portable/GCC/ARM_CM4F/port.c: In function 'xPortStartScheduler':
+kernel/portable/GCC/ARM_CM4F/port.c:328:33: warning: unused variable 'pxVectorTable' [-Wunused-variable]
+  328 |         const portISR_t * const pxVectorTable = portSCB_VTOR_REG;
+      |                                 ^~~~~~~~~~~~~
+xplat-objcopy -O binary "build/g474.elf" "build/g474.bin"

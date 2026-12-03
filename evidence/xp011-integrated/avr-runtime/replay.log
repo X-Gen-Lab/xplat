@@ -1,0 +1,4 @@
+configure avr OK: /tmp/tmp52qy8o81/avr-runtime/first/target.lock
+build avr OK: /tmp/tmp52qy8o81/avr-runtime/first/current
+restore avr OK: /tmp/tmp52qy8o81/avr-runtime/second build/current
+MATCH: both independent builds match the recorded artifact digests.

@@ -1,0 +1,7 @@
+mkdir -p "build"
+xplat-gcc -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 -Os -std=c99 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -save-temps=obj -I../../sdk/include main.c ../../sdk/src/xplat_link.c \
+    -Wl,--gc-sections,-Map,"build/link-echo.map" -o "build/link-echo.elf"
+xplat-objcopy -O ihex -R .eeprom "build/link-echo.elf" "build/link-echo.hex"
+xplat-size "build/link-echo.elf"
+   text	   data	    bss	    dec	    hex	filename
+    980	      0	     65	   1045	    415	build/link-echo.elf

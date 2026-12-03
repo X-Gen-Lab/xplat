@@ -1,0 +1,4 @@
+mkdir -p "build"
+xplat-gcc  -Os -Wall -Wextra -ffunction-sections -fdata-sections -Icommon -I../sdk/include -save-temps=obj -std=c99 -Werror -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 \
+    avr/main.c common/session.c ../sdk/src/xplat_link.c -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free -Wl,--gc-sections,-Map,"build/avr.map" -o "build/avr.elf"
+xplat-objcopy -O ihex -R .eeprom "build/avr.elf" "build/avr.hex"

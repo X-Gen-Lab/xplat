@@ -1,6 +1,6 @@
 # 静态协议组件样例
 
-`include/xplat_link.h` 和 `src/xplat_link.c` 构成一个可独立使用的 C99 组件。它提供流式成帧和 CRC 校验，供立项阶段验证跨后端的行为契约。线上格式为本样例自定义，正式 xgen-link 的兼容性需要以其规范、版本和测试向量另行验证。
+`include/xplat_link.h` 和 `src/xplat_link.c` 提供 C99 流式成帧接口。实现通过 `include/xplat_crc16.h` 复用逐位 CRC 组件。当前线格式为样例 link-v1。历史 xgen-link 的资产授权、版本和互操作向量由 XP-007 追踪。[独立组件、安装与验证](foundation.md)
 
 ## 运行
 
