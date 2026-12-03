@@ -1,0 +1,28 @@
+name: Independent firmware rebuild
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  first:
+    uses: ./.github/workflows/rebuild-targets.yml
+  second:
+    uses: ./.github/workflows/rebuild-targets.yml
+  compare:
+    name: Compare independent firmware locks and bytes
+    needs: [first, second]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require identical target inventories from both runners
+        shell: bash
+        env:
+          FIRST: ${{ needs.first.outputs.inventory }}
+          SECOND: ${{ needs.second.outputs.inventory }}
+        run: |
+          set -euo pipefail
+          [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
+          echo "Both isolated builders reproduced seven target locks and nineteen artifacts: $FIRST" >> "$GITHUB_STEP_SUMMARY"

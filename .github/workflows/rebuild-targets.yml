@@ -1,0 +1,33 @@
+name: Rebuild engineering target artifacts
+on:
+  workflow_call:
+    outputs:
+      inventory:
+        description: SHA-256 of the exact target locks and artifact inventory
+        value: ${{ jobs.rebuild.outputs.inventory }}
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      inventory: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install AVR and Arm GNU tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev
+      - name: Rebuild all seven target configurations and compare restored files
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
+          jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
+          cat "$RUNNER_TEMP/evidence/replay.json" >> "$GITHUB_STEP_SUMMARY"
+          digest=$(sha256sum "$RUNNER_TEMP/evidence/replay.json" | cut -d' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
