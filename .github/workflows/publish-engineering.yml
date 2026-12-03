@@ -1,0 +1,36 @@
+name: Publish verified engineering preview
+on:
+  push:
+    branches: ['delivery/v0.2.0-preview.1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact tag, history and asset bytes
+        working-directory: release-files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 'v0.2.0-preview.1^{commit}')" = eb84c9567d6860cfe307f2ce32d70328ef2cbc21
+          git merge-base --is-ancestor eb84c9567d6860cfe307f2ce32d70328ef2cbc21 HEAD
+          git bundle verify xplat-history.bundle
+          sha256sum --strict -c SHA256SUMS
+      - name: Publish the engineering files on GitHub Releases
+        working-directory: release-files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.2.0-preview.1 --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --latest=false --title "XPlat 0.2.0 工程预览 1" \
+            --notes-file release-notes.md \
+            xplat-locked-targets.zip xplat-g474-update.zip xplat-s3-native-ota.zip \
+            xplat-history.bundle xplat-preview.spdx.json xplat-supplements.json SHA256SUMS

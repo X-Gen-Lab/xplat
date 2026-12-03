@@ -1,0 +1,18 @@
+[
+  {
+    "name": "G474 staging-copy boot, application and recovery",
+    "file": "extra/xplat-g474-update.zip",
+    "sha256": "39721bdb1d17f8548c75b22b3fc1e42baa2ec5a0d5626e4c54bf10af52c27a55",
+    "source_repository": "https://github.com/X-Gen-Lab/xplat",
+    "source_commit": "48778f905df570e0a3f8324427e86622bc170dad",
+    "source_path": "ports/g474boot"
+  },
+  {
+    "name": "ESP32-S3 signed native OTA and rollback",
+    "file": "extra/xplat-s3-native-ota.zip",
+    "sha256": "af29908fb773970ec942d21e869cf5cbde928459d82a2313bebdc8345d71a5fe",
+    "source_repository": "https://github.com/X-Gen-Lab/xplat",
+    "source_commit": "051fa72168817c7ce1e237a9213f49556bb57b36",
+    "source_path": "ports/esp32s3/ota"
+  }
+]
