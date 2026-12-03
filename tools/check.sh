@@ -20,6 +20,7 @@ else
     echo "Source archive without Git metadata; staged style check unavailable."
 fi
 python3 tools/github_plan.py --preview-file "$work/github-preview.md"
+python3 tools/check_gates.py
 
 for run in first second; do
     python3 xplat.py configure --out-dir "$work/$run/host"
