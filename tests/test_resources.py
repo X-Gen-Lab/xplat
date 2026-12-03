@@ -82,6 +82,24 @@ class BoardResourceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "frequency_hz"):
                 self.resolve()
 
+    def test_reference_images_require_link_route_owned_by_transport(self):
+        product = ROOT / "examples/product-three-node.json"
+        output = self.directory / "product.zip"
+        self.add_claim("dma.DMA1_CH1", "adc")
+        package(product, ROOT, output, resource_plan=self.write_plan())
+        previous = output.read_bytes()
+        for node in self.plan["instances"]:
+            with self.subTest(node=node["id"]):
+                link = node["claims"][0]
+                link["owner"] = "display"
+                with self.assertRaisesRegex(ValueError, f"{node['id']}.*route.link.*transport"):
+                    package(product, ROOT, output, resource_plan=self.write_plan())
+                link["owner"] = "transport"
+        self.g4["claims"] = [{"resource": "gpio.PA2", "owner": "display"}]
+        with self.assertRaisesRegex(ValueError, "controller.*route.link.*transport"):
+            package(product, ROOT, output, resource_plan=self.write_plan())
+        self.assertEqual(output.read_bytes(), previous)
+
     def test_product_accepts_matching_scope_and_preserves_last_good_archive_on_error(self):
         product = ROOT / "examples/product-three-node.json"
         output = self.directory / "product.zip"
