@@ -1,0 +1,22 @@
++ python3 -m unittest discover -s tests -p test_fleet_rollout.py -v
+test_fleet_rollout (unittest.loader._FailedTest.test_fleet_rollout) ... ERROR
+
+======================================================================
+ERROR: test_fleet_rollout (unittest.loader._FailedTest.test_fleet_rollout)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fleet_rollout
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/tmp/xplat-g4-fleet/tests/test_fleet_rollout.py", line 6, in <module>
+    from fleet.rollout import Rollout, RolloutError
+ModuleNotFoundError: No module named 'fleet.rollout'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
