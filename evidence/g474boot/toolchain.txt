@@ -1,0 +1,10 @@
+Development build, Linux x86-64; no physical G474 attached.
+Cross compiler: Debian arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205
+Flags: -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -Os -ffreestanding, section GC
+Verification build and host tests ran under unshare -Urn (separate network namespace).
+SDK dependencies and independent image tooling: ports/g474boot/sources.lock.json
+   text	   data	    bss	    dec	    hex	filename
+  28104	      0	   5236	  33340	   823c	boot.elf
+  22232	      0	    700	  22932	   5994	app.elf
+  22240	      0	    700	  22940	   599c	recovery.elf
+A second clean network-isolated build with the archived public point produced byte-identical boot.bin and both exact payloads embedded in the UFI1 envelopes.
