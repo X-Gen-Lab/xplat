@@ -91,11 +91,14 @@ def validate(profile):
     return report
 
 
-def check_image(profile, payload_bytes, envelope_bytes=0):
+def check_image(profile, payload_bytes, envelope_bytes=None):
     report = validate(profile)
-    require(type(payload_bytes) is int and payload_bytes > 0 and type(envelope_bytes) is int
-            and envelope_bytes >= 0, "invalid payload or envelope size")
-    total = payload_bytes + envelope_bytes
+    require(type(payload_bytes) is int and payload_bytes > 0, "invalid payload size")
+    if envelope_bytes is not None:
+        require(type(envelope_bytes) is int and envelope_bytes >= 0, "invalid envelope size")
+        if profile["id"] == G4:
+            require(envelope_bytes == report["header_bytes"], "raw G474 payload requires the 512-byte UFI1 envelope")
+    total = payload_bytes + (envelope_bytes or 0)
     require(total <= report["slot_bytes"], "signed image exceeds slot capacity")
     return total
 
@@ -138,11 +141,11 @@ def main(argv=None):
     parser.add_argument("--idf-csv", action="store_true", help="emit the native ESP-IDF CSV")
     parser.add_argument("--verify-idf", type=Path, help="compare a CSV from the native build")
     parser.add_argument("--image", type=Path, help="measure a firmware payload")
-    parser.add_argument("--envelope-bytes", type=int, default=0, help="additional signed overhead for a raw payload")
+    parser.add_argument("--envelope-bytes", type=int, help="additional signed overhead for a raw payload")
     args = parser.parse_args(argv)
     try:
         require(args.profile or not (args.image or args.verify_idf or args.idf_csv), "select a profile")
-        require(args.image or not args.envelope_bytes, "select an image")
+        require(args.image or args.envelope_bytes is None, "select an image")
         reports = []
         for profile in load()["profiles"]:
             if args.profile and profile["id"] != args.profile:

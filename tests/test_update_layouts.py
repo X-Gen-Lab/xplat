@@ -22,9 +22,9 @@ class UpdateLayoutTests(unittest.TestCase):
         self.assertEqual(report["app_start"], 0x10000)
         self.assertEqual(report["slot_bytes"], 0xf0000)
         self.assertEqual(self.region(self.g4, "meta-b")["start"], 0x08078800)
-        self.assertEqual(layout.check_image(self.g4, 0x34000, 0), 0x34000)
-        self.assertEqual(layout.check_image(self.g4, 0x33f00, 256), 0x34000)
-        for size, extra in ((0, 0), (0x34000, 1), (1, -1), (True, 3)):
+        self.assertEqual(layout.check_image(self.g4, 0x34000), 0x34000)
+        self.assertEqual(layout.check_image(self.g4, 0x33e00, 512), 0x34000)
+        for size, extra in ((0, 0), (0x34000, 1), (1, -1), (True, 3), (0x33f00, 256), (0x33e01, 512), (1024, 0)):
             with self.assertRaises(ValueError):
                 layout.check_image(self.g4, size, extra)
 
