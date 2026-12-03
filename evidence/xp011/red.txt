@@ -1,0 +1,32 @@
+test_clean_host_restore_from_detached_lock (test_locked_targets.LockedTargetTests.test_clean_host_restore_from_detached_lock) ... FAIL
+test_drift_preserves_current (test_locked_targets.LockedTargetTests.test_drift_preserves_current) ... FAIL
+test_incompatible_board_rejected (test_locked_targets.LockedTargetTests.test_incompatible_board_rejected) ... ok
+
+======================================================================
+FAIL: test_clean_host_restore_from_detached_lock (test_locked_targets.LockedTargetTests.test_clean_host_restore_from_detached_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-g1-cli/tests/test_locked_targets.py", line 33, in test_clean_host_restore_from_detached_lock
+    self.configure()
+  File "/tmp/xplat-g1-cli/tests/test_locked_targets.py", line 29, in configure
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: xplat.py [-h] {configure,build,test,package,cross-build} ...
+xplat.py: error: unrecognized arguments: --target host
+
+
+======================================================================
+FAIL: test_drift_preserves_current (test_locked_targets.LockedTargetTests.test_drift_preserves_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-g1-cli/tests/test_locked_targets.py", line 48, in test_drift_preserves_current
+    self.configure()
+  File "/tmp/xplat-g1-cli/tests/test_locked_targets.py", line 29, in configure
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: xplat.py [-h] {configure,build,test,package,cross-build} ...
+xplat.py: error: unrecognized arguments: --target host
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.160s
+
+FAILED (failures=2)

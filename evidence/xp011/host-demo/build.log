@@ -1,0 +1,1 @@
+xplat-gcc  -Os -save-temps=obj -std=c99 -Wall -Wextra -Wpedantic -Werror -Iinclude src/xplat_link.c examples/host_demo.c -Wl,-Map,build/host.map -o "build/host-demo"

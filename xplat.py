@@ -352,21 +352,58 @@ def cross_build(args):
 
 
 def main():
+    if sys.argv[1:2] == ["resources"]:
+        from tools import resources
+        return resources.main(sys.argv[2:])
+    if sys.argv[1:2] == ["registry"]:
+        from tools import registry
+        return registry.main(sys.argv[2:])
+    targets = ("host", "avr", "g474-bare", "g474-freertos")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("registry", help="manage the offline component registry")
+    commands.add_parser("resources", help="validate the board resource plan")
     for command in ("configure", "build", "test", "package"):
         host = commands.add_parser(command)
-        host.add_argument("--project", type=Path, default=ROOT / "examples/host.json")
-        host.add_argument("--out-dir", type=Path, default=ROOT / "build/host")
+        host.add_argument("--project", type=Path)
+        host.add_argument("--out-dir", type=Path)
         host.add_argument("--locked", action="store_true", help="require exact match with platform.lock")
+        if command in ("configure", "build"):
+            host.add_argument("--target", choices=targets, help="use a registered target lock")
+            host.add_argument("--runtime", action="store_true", help="select the streaming runtime application")
+            host.add_argument("--board", help="require this board identity")
+            host.add_argument("--revision", help="require this board contract revision")
+    restore = commands.add_parser("restore", help="build from a detached target.lock")
+    restore.add_argument("--lock", type=Path, required=True)
+    restore.add_argument("--out-dir", type=Path)
+    restore.add_argument("--target", choices=targets, help="require this build target")
+    flash = commands.add_parser("flash", help="plan or execute a registered target flash")
+    flash.add_argument("--target", required=True, choices=("avr", "g474-bare", "g474-freertos"))
+    flash.add_argument("--runtime", action="store_true", help="require a streaming runtime application")
+    flash.add_argument("--board", required=True)
+    flash.add_argument("--revision", required=True)
+    flash.add_argument("--from-dir", type=Path, required=True, help="output directory containing current/")
+    flash.add_argument("--programmer", required=True)
+    flash.add_argument("--device", required=True, help="explicit programmer selector")
+    flash.add_argument("--execute", action="store_true", help="run the verified flash plan on the selected programmer")
     cross = commands.add_parser("cross-build", help="build an MCU reference image")
     cross.add_argument("target", choices=["avr", "g474-bare", "g474-freertos"])
     cross.add_argument("--out-dir", type=Path)
     args = parser.parse_args()
     try:
-        if args.command == "cross-build":
+        if args.command == "flash":
+            from tools.locked_targets import flash_action
+            flash_action(args)
+        elif args.command == "restore" or (args.command in ("configure", "build") and args.target):
+            from tools.locked_targets import locked_action
+            locked_action(args)
+        elif args.command == "cross-build":
             cross_build(args)
         else:
+            if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
+                raise ProjectError("board, revision and runtime selections require an explicit --target")
+            args.out_dir = args.out_dir or ROOT / "build/host"
+            args.project = args.project or ROOT / "examples/host.json"
             run(args)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
