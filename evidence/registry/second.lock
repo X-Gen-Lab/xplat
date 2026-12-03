@@ -1,0 +1,18 @@
+{
+  "packages": {
+    "sample.saturate": {
+      "release_sha256": "48c0dd2e8b59a6710d7fae724db627276e5327113be9ba3c47e8431a7c7abf14",
+      "source": "xplat:docs/engineering/registry-example/1.1.0",
+      "version": "1.1.0"
+    }
+  },
+  "request": {
+    "dependencies": {
+      "sample.saturate": "^1.0.0"
+    },
+    "name": "reference.app",
+    "schema": 1
+  },
+  "schema": 1,
+  "snapshot_sha256": "521c957bc75f863359384f9d5868f6b89ac0c3f8731c0e70d5ce9a0cd4ad01cc"
+}

@@ -1,0 +1,16 @@
+{
+  "packages": {
+    "sample.saturate": {
+      "1.0.0": {
+        "dependencies": {},
+        "files": {
+          "component.json": "4ba6c17e4b0ffdbfafb03dbaa11867ebf4b22a9284b37d58665af3a2f03d98d2",
+          "include/saturate.h": "9b7184d93dee9e9bbaccb664c665719856094c3e9dfb2fb55dfbc6e6c975d6da"
+        },
+        "license": "LicenseRef-XPlat-Internal",
+        "source": "xplat:docs/engineering/registry-example/1.0.0"
+      }
+    }
+  },
+  "schema": 1
+}

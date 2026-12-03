@@ -1,0 +1,25 @@
+{
+  "packages": {
+    "sample.saturate": {
+      "1.0.0": {
+        "dependencies": {},
+        "files": {
+          "component.json": "4ba6c17e4b0ffdbfafb03dbaa11867ebf4b22a9284b37d58665af3a2f03d98d2",
+          "include/saturate.h": "9b7184d93dee9e9bbaccb664c665719856094c3e9dfb2fb55dfbc6e6c975d6da"
+        },
+        "license": "LicenseRef-XPlat-Internal",
+        "source": "xplat:docs/engineering/registry-example/1.0.0"
+      },
+      "1.1.0": {
+        "dependencies": {},
+        "files": {
+          "component.json": "37c453c1bf0fe9f2e1d60f1b5712477f1bba60dc07ba6fb3d68329d22ac1576c",
+          "include/saturate.h": "f0b1695cdd5829bb195fff02833a1428fc3ede97591a1b1a6321d7add48c5dfa"
+        },
+        "license": "LicenseRef-XPlat-Internal",
+        "source": "xplat:docs/engineering/registry-example/1.1.0"
+      }
+    }
+  },
+  "schema": 1
+}
