@@ -1,0 +1,9 @@
+mode=directory-model; reference package SHA-256=1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039
+after-first-write exit=75 stage=reserved files=fw-app.bin
+after-readback exit=75 stage=written
+final outcome=passed batch=SIM-PILOT target=gateway
+readback app SHA-256=e0bda1e11afa5128e0170ee4a19418011d654fa4ad22811146475601a2d42c0b
+readback bootloader SHA-256=fb26709cb9f11198c0f4918750c38a5e1ee83c965bfa1c5f61de12f6b07e51c6
+readback partition-table SHA-256=7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820
+events=reserved,run,run,written,run,verified,passed
+repeated successful run returned identical trace
