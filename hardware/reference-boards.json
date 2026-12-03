@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "parts": {
+    "atmega328p": {
+      "resources": ["gpio.PD0", "gpio.PD1", "gpio.PB5", "uart.USART0"],
+      "timers": {"TC1": ["A", "B"]}
+    },
+    "stm32g474ret6": {
+      "resources": ["gpio.PA2", "gpio.PA3", "gpio.PA5", "uart.USART2", "dma.DMA1_CH1", "dma.DMA1_CH2"],
+      "timers": {"TIM1": ["CH1", "CH2", "CH3", "CH4"]}
+    },
+    "esp32s3": {
+      "resources": ["gpio.GPIO17", "gpio.GPIO18", "uart.UART1"],
+      "timers": {}
+    }
+  },
+  "boards": [
+    {"id": "atmega328p-16mhz-ref", "revision": "contract-v1", "part": "atmega328p",
+     "routes": {"link": ["uart.USART0", "gpio.PD0", "gpio.PD1"]}},
+    {"id": "nucleo-g474re", "revision": "contract-v1", "part": "stm32g474ret6",
+     "routes": {"link": ["uart.USART2", "gpio.PA2", "gpio.PA3"]}},
+    {"id": "esp32-s3-devkitc-1", "revision": "contract-v1", "part": "esp32s3",
+     "routes": {"link": ["uart.UART1", "gpio.GPIO17", "gpio.GPIO18"]}}
+  ]
+}

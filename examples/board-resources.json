@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "instances": [
+    {"id": "sensor", "board": "atmega328p-16mhz-ref", "revision": "contract-v1",
+     "claims": [{"resource": "route.link", "owner": "transport"}]},
+    {"id": "controller", "board": "nucleo-g474re", "revision": "contract-v1",
+     "claims": [{"resource": "route.link", "owner": "transport"}]},
+    {"id": "gateway", "board": "esp32-s3-devkitc-1", "revision": "contract-v1",
+     "claims": [{"resource": "route.link", "owner": "transport"}]}
+  ]
+}
