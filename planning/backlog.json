@@ -66,7 +66,7 @@
         "CI 脚本"
       ],
       "role": "AI 工具工程师",
-      "state": "ready"
+      "state": "done"
     },
     {
       "id": "XP-003",
@@ -85,7 +85,7 @@
         "主机端正负用例日志"
       ],
       "role": "AI SDK 工程师",
-      "state": "ready"
+      "state": "done"
     },
     {
       "id": "XP-004",
@@ -105,7 +105,7 @@
         "配置校验结果"
       ],
       "role": "AI 项目负责人",
-      "state": "ready"
+      "state": "done"
     },
     {
       "id": "XP-005",
@@ -146,7 +146,7 @@
         "按目标的验收表与已知限制"
       ],
       "role": "AI 独立验证工程师",
-      "state": "ready"
+      "state": "done"
     },
     {
       "id": "XP-007",
@@ -161,7 +161,8 @@
         "记录历史互操作目标与禁止再分发部分"
       ],
       "evidence": [
-        "资产清单、产品方授权引用与历史向量或范围决议"
+        "资产清单、产品方授权引用与历史向量或范围决议",
+        "planning/upstream-assets.json 与 docs/engineering/reuse.md（已到位，历史样本及授权仍待补齐）"
       ],
       "role": "AI 发布工程师",
       "state": "blocked"

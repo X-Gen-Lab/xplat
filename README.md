@@ -1,4 +1,4 @@
-# XPlat 旗舰版立项与工程样机 0.1
+# XPlat 通用嵌入式开发平台
 
 本包交付中文立项方案、独立 C99 协议组件、主机工具、三款 MCU 的参考实现、实际镜像与验证记录。旗舰版 v1.0 对应四十八周执行基线。当前状态、未验证项与实板签收门槛分别记录如下。
 
@@ -13,12 +13,20 @@
 | 重放芯片仿真或准备实板测试 | [AVR](ports/avr/README.md)、[STM32G4](ports/g474/README.md)、[ESP32-S3](ports/esp32s3/README.md) |
 | 审查升级、主机端签名与信任边界 | [A/B 状态模型](simulation/README.md)、[发布验签](docs/发布验签.md) |
 
+## AI 项目管理与开发入口
+
+使用 [工程路线图](docs/engineering/roadmap.md) 和 [28 项任务清单](planning/backlog.json) 推进 G0–G5。系统与目录演进见[系统设计](docs/engineering/system-design.md)。工程约定基于组织的[固定 Nexus 提交对照表](docs/engineering/nexus-alignment.md)。首轮已将 Host 能力和 Provider 移入版本化目录，见[契约格式与旧锁迁移](docs/engineering/catalog.md)。
+
+在新的 Linux 检出中，运行 `bash tools/check.sh`；贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，AI 角色的执行顺序见[工作流](docs/engineering/ai-workflow.md)，远端管理见[GitHub 同步说明](docs/engineering/github-sync.md)。既有工程样机标记为 `sample-0.1`，下面的旧版物料摘要在该标签下验收。
+
 ## 从干净目录验收本包
 
 在 Linux x86-64 安装 Python 3.10+、OpenSSL 3、GCC 和 GNU Make。进入解包后的 xplat 目录，执行以下命令。首条核对归档字节；后续重新编译 Host 样例、运行各套测试并重建三板工程包。三板封包示例使用 evidence 中已有的交叉编译镜像，重新编译设备固件需要相应交叉工具链。
 
 ```sh
-sha256sum -c SHA256SUMS
+baseline_dir=$(mktemp -d)
+git archive sample-0.1 | tar -x -C "$baseline_dir"
+(cd "$baseline_dir" && sha256sum -c SHA256SUMS)
 python3 xplat.py configure
 python3 xplat.py package --locked
 python3 -m unittest discover -s tests -v

@@ -1,0 +1,10 @@
+dispatch root empty tree | base verified | formatter required = true
+new push root empty tree | base verified | formatter required = true
+initial push tagged sample | base verified | formatter required = false
+normal push docs only | base verified | formatter required = false
+pull request docs only | base verified | formatter required = false
+manual dispatch parent fallback | base verified | formatter required = false
+manual dispatch feature branch | base verified | formatter required = true
+new push feature branch | base verified | formatter required = true
+permissions: {'contents': 'read'}
+runner: ubuntu-24.04 | checkout: {'fetch-depth': '0', 'persist-credentials': 'false'} | job: Host contracts and product package

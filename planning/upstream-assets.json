@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "work_item": "XP-007",
+  "review_date_utc": "2026-12-03",
+  "scope": "公开快照和资产索引；不含产品历史实物材料",
+  "assets": [
+    {
+      "repository": "X-Gen-Lab/xgen-link",
+      "commit": "a1ce1dfa72107274345722fa8aaafaf9fa8e0da4",
+      "source_version": "0.0.1",
+      "role": "wire_protocol",
+      "formats": "A5 5A / Wire v1 / 24 字节小端基本头 / TLV / 载荷 / 可选认证标签 / 帧 CRC16 MODBUS",
+      "license": {
+        "spdx": null,
+        "finding": "固定树未找到项目级授权；GitHub license 为 null。两个辅助脚本各自标注 MIT。",
+        "redistribution": "pending_rightsholder_for_protocol_source_tests_and_docs"
+      },
+      "references": [
+        {
+          "role": "version",
+          "path": "cmake/XglVersion.cmake",
+          "git_blob": "2e96351575cd4fa0691cbd3b19f52e27a03b4036",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/cmake/XglVersion.cmake",
+          "sha256": "f6847983a2ccc4c32a2d03539745126192b01d77662fb4d82b04f816bc7b611a"
+        },
+        {
+          "role": "wire",
+          "path": "docs/zh/reference/protocol/v1/wire-format.md",
+          "git_blob": "7ab22e505dfa5d69415614004a2b85b807a2dae2",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/docs/zh/reference/protocol/v1/wire-format.md",
+          "sha256": "0472a90c31bc60677660c92f9b9d11a0d0bcacf31976b119c7ed8621e0a8e947"
+        },
+        {
+          "role": "migration",
+          "path": "docs/zh/guides/migration.md",
+          "git_blob": "3e588e7e1c7d3d9e467901ef278fda52d44baefb",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/docs/zh/guides/migration.md",
+          "sha256": "3d39f03a038630ab77a4fbf3ac153234c2c21ad8c7a442327794f633648454e6"
+        },
+        {
+          "role": "compatibility",
+          "path": "docs/zh/reference/protocol/v1/interoperability.md",
+          "git_blob": "0bfa4244bc54be0cb37cc875d815ce88111bed11",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/docs/zh/reference/protocol/v1/interoperability.md",
+          "sha256": "ea9c066c62c9826529a63042ed55bd114e5b28c2fb4dd1d0c0317a61d7516d1a"
+        },
+        {
+          "role": "reference_driver",
+          "path": "test/interop/test_wire_interop.py",
+          "git_blob": "ef56d7acd4816bd47d67734794e4dfff55744869",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/test/interop/test_wire_interop.py",
+          "sha256": "c96d54dff3a52c3ce180f9c302213315f381adc72751497eb013ced5faeaec9c"
+        },
+        {
+          "role": "positive_reference",
+          "path": "test/interop/interop_peer.c",
+          "git_blob": "7a86fae70bcf5749f6d8e4a986b2bccf09136efb",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/test/interop/interop_peer.c",
+          "sha256": "89b1257926ffc143403abb0f183bbdc15276a6ffde0059583f54592103d0d789"
+        },
+        {
+          "role": "crc",
+          "path": "src/wire/xgl_crc16.c",
+          "git_blob": "4f044fde6338f3d9ef2b339d35480b68b82bde30",
+          "url": "https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/src/wire/xgl_crc16.c",
+          "sha256": "fb9c97161e777450d66ee1b7f7a8f7da6c81915eef9d098969eacdeab825518f"
+        }
+      ]
+    },
+    {
+      "repository": "X-Gen-Lab/universal-boot",
+      "commit": "80816ea110b42855a0f8d4f79ba28f0a16803562",
+      "source_version": "1.0.0-rc.1",
+      "role": "device_lifecycle",
+      "formats": "UFI1 v1；UFF1 请求/响应；设备持久化、签名验证与试启动确认",
+      "license": {
+        "spdx": "MIT",
+        "finding": "根 LICENSE 授权随附版权和许可声明的原作；第三方依赖按各自来源核对。",
+        "redistribution": "retain_notice_for_copies_and_substantial_portions"
+      },
+      "references": [
+        {
+          "role": "version",
+          "path": "VERSION",
+          "git_blob": "9c218192d17986deaae8bc0282631166cebaea34",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/VERSION",
+          "sha256": "8e3ccfbe492191dbb919be7b4ef3d93bd88f92b1d99532b25ba19c5ad9f1f722"
+        },
+        {
+          "role": "image_format",
+          "path": "src/image/README.md",
+          "git_blob": "e0919469ef33a86a4933081c6d2796e8c33536a5",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/src/image/README.md",
+          "sha256": "cd2a6e24ba169e6f78b29f6f970eec04e4f14714f53ed8037240fc917b56f77f"
+        },
+        {
+          "role": "service_wire",
+          "path": "src/protocol/README.md",
+          "git_blob": "af6106e18806b0c5bc169de066700393b5c7369e",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/src/protocol/README.md",
+          "sha256": "c6065bb73d3f0bee1139535d76a22edad6b4678e33e5b38447a885da8211c1f5"
+        },
+        {
+          "role": "fleet_format",
+          "path": "docs/reference/release.md",
+          "git_blob": "457e16aef6d1d35cc1ce58de7539deccbd87108e",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/docs/reference/release.md",
+          "sha256": "095b2521b9cf5d902f237440a930e26541cd5d971c6300e6ceaca044c5d551da"
+        },
+        {
+          "role": "public_test_vector",
+          "path": "tests/behavior/image_vector.h",
+          "git_blob": "4c449e4949ceed460bc97085dceb9e2e5219d4a1",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/tests/behavior/image_vector.h",
+          "sha256": "5e996f8ee8cce4cc5acc1fdc44eb870342b64bac561e22f13e802ed60ead5e35"
+        },
+        {
+          "role": "vector_consumer",
+          "path": "tests/behavior/image_test.cpp",
+          "git_blob": "ee677b8d8b4d0b6db0b94d47a3e900a707f8810a",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/tests/behavior/image_test.cpp"
+        },
+        {
+          "role": "cross_language_frame",
+          "path": "tests/behavior/protocol_test.cpp",
+          "git_blob": "f949286d453e0aecc3601d5cb047d7e6287a5620",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/tests/behavior/protocol_test.cpp"
+        },
+        {
+          "role": "submodule_sources",
+          "path": ".gitmodules",
+          "git_blob": "bc61f7b390465f380422320a269b63b8c6bebb48",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/.gitmodules",
+          "sha256": "60454e4892fb72f0e7b121f948976acbc67481292fb45757567d424b409a8b00"
+        },
+        {
+          "role": "license",
+          "path": "LICENSE",
+          "git_blob": "2fc4b798618744340e167579871c264cb2a2b07d",
+          "url": "https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/LICENSE",
+          "sha256": "520bdc4e06a0f283521b77dc34811baed052ae31f717a3bb62e742d3c93336e6"
+        }
+      ],
+      "gitlinks": {
+        "tools/image": "7ba214cfd89ef5e867381e737cdb1c948faf4b9e",
+        "tools/update": "de0c8ee024708287259ca5df3ac19eb99d1413b2",
+        "ext/bearssl": "8ef7680081c61b486622f2d983c0d3d21e83caad",
+        "ext/googletest": "52eb8108c5bdec04579160ae17225d66034bd723"
+      }
+    },
+    {
+      "repository": "X-Gen-Lab/universal-boot-tools",
+      "commit": "bfc284e86504d622b1dd57a3ebeae82936fca24b",
+      "source_version": "1.0.0-rc.1",
+      "role": "offline_artifacts",
+      "formats": "UFI1 单组件签名镜像；UFR1 整机发布包，一次发布可含多个成员",
+      "license": {
+        "spdx": "MIT",
+        "finding": "根 LICENSE 授权随附版权和许可声明的原作；第三方依赖按各自来源核对。",
+        "redistribution": "retain_notice_for_copies_and_substantial_portions"
+      },
+      "references": [
+        {
+          "role": "version",
+          "path": "VERSION",
+          "git_blob": "9c218192d17986deaae8bc0282631166cebaea34",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-tools/blob/bfc284e86504d622b1dd57a3ebeae82936fca24b/VERSION",
+          "sha256": "8e3ccfbe492191dbb919be7b4ef3d93bd88f92b1d99532b25ba19c5ad9f1f722"
+        },
+        {
+          "role": "image_interop",
+          "path": "tests/test_image.py",
+          "git_blob": "e0c7692639ce61d551c0c6660fa8fe324e1d6339",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-tools/blob/bfc284e86504d622b1dd57a3ebeae82936fca24b/tests/test_image.py",
+          "sha256": "4b3d6a00f176f2a8a9fc1fc5844afbea3b67d50b902c25f35abca692bed79ad4"
+        },
+        {
+          "role": "fleet_artifacts",
+          "path": "tests/test_release.py",
+          "git_blob": "3150f9faf086328f8667e5489b8f359591353178",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-tools/blob/bfc284e86504d622b1dd57a3ebeae82936fca24b/tests/test_release.py",
+          "sha256": "e9271161c9cfc05a29ed8f17257946d5783fe0af440ccb20905bd4452ecd947e"
+        },
+        {
+          "role": "codec",
+          "path": "tests/test_codec.py",
+          "git_blob": "b9c704c3090d7bc047e0d6d10fdfbedd0fb42785",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-tools/blob/bfc284e86504d622b1dd57a3ebeae82936fca24b/tests/test_codec.py",
+          "sha256": "4eadf208dff13a01070db827dabc816d13eede3e2411060be0dd8601282b42c7"
+        },
+        {
+          "role": "cli_examples",
+          "path": "README.md",
+          "git_blob": "4fff9fc69bc244c9a16ab49a45dc0e3f59fbf59c",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-tools/blob/bfc284e86504d622b1dd57a3ebeae82936fca24b/README.md",
+          "sha256": "0e6977428a0ed3af21423247fd4f1c0d519a0c4acdbe5903e32a95127c26274b"
+        },
+        {
+          "role": "license",
+          "path": "LICENSE",
+          "git_blob": "2fc4b798618744340e167579871c264cb2a2b07d",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-tools/blob/bfc284e86504d622b1dd57a3ebeae82936fca24b/LICENSE",
+          "sha256": "520bdc4e06a0f283521b77dc34811baed052ae31f717a3bb62e742d3c93336e6"
+        }
+      ]
+    },
+    {
+      "repository": "X-Gen-Lab/universal-boot-host",
+      "commit": "de0c8ee024708287259ca5df3ac19eb99d1413b2",
+      "source_version": "1.0.0-rc.1",
+      "role": "online_update",
+      "formats": "UFF1 逻辑升级帧；使用 UFR1 与 UFI1 协调多设备部署",
+      "license": {
+        "spdx": "MIT",
+        "finding": "根 LICENSE 授权随附版权和许可声明的原作；第三方依赖按各自来源核对。",
+        "redistribution": "retain_notice_for_copies_and_substantial_portions"
+      },
+      "references": [
+        {
+          "role": "version",
+          "path": "VERSION",
+          "git_blob": "9c218192d17986deaae8bc0282631166cebaea34",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-host/blob/de0c8ee024708287259ca5df3ac19eb99d1413b2/VERSION",
+          "sha256": "8e3ccfbe492191dbb919be7b4ef3d93bd88f92b1d99532b25ba19c5ad9f1f722"
+        },
+        {
+          "role": "cross_language_frame",
+          "path": "tests/test_update.py",
+          "git_blob": "ed4a1e5deeb32a2f7385f02dbf37029dc3e99a56",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-host/blob/de0c8ee024708287259ca5df3ac19eb99d1413b2/tests/test_update.py",
+          "sha256": "6dcf239f1a6557111486ab79614b50d404b6a5f68ad656853e4096438905539e"
+        },
+        {
+          "role": "fleet_resume",
+          "path": "tests/test_fleet.py",
+          "git_blob": "613e20fba01017893252fdff6f60a6bf6c060c60",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-host/blob/de0c8ee024708287259ca5df3ac19eb99d1413b2/tests/test_fleet.py",
+          "sha256": "e9501fa19a8a82d8e116d22b8c1986b3964ffe72fdf43c2eebccf0c3595ee576"
+        },
+        {
+          "role": "ble_transport",
+          "path": "tests/test_ble.py",
+          "git_blob": "fb27a9e915fd3aa6309201ae6d4e46d1b7c6eff2",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-host/blob/de0c8ee024708287259ca5df3ac19eb99d1413b2/tests/test_ble.py",
+          "sha256": "646548cecf01d3da52b96c5193ef2d765186401553761cdece9a2dafaa4bac1b"
+        },
+        {
+          "role": "cli_examples",
+          "path": "README.md",
+          "git_blob": "9ee559a42abc0d8855d43370c409574de5a64e55",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-host/blob/de0c8ee024708287259ca5df3ac19eb99d1413b2/README.md",
+          "sha256": "c408b249b87e72c23f61fd5cb97812af6e7769a872c50383eab7ad3b82e35c16"
+        },
+        {
+          "role": "license",
+          "path": "LICENSE",
+          "git_blob": "2fc4b798618744340e167579871c264cb2a2b07d",
+          "url": "https://github.com/X-Gen-Lab/universal-boot-host/blob/de0c8ee024708287259ca5df3ac19eb99d1413b2/LICENSE",
+          "sha256": "520bdc4e06a0f283521b77dc34811baed052ae31f717a3bb62e742d3c93336e6"
+        }
+      ]
+    }
+  ],
+  "observed_tests": [
+    {
+      "source": "X-Gen-Lab/universal-boot-tools",
+      "commit": "7ba214cfd89ef5e867381e737cdb1c948faf4b9e",
+      "cwd": "tests",
+      "method": "test_image.HostImage.test_independent_wire_layout_and_signed_scope",
+      "command": "python -m unittest -v test_image.HostImage.test_independent_wire_layout_and_signed_scope",
+      "exit_code": 0,
+      "output": [
+        "test_independent_wire_layout_and_signed_scope (test_image.HostImage.test_independent_wire_layout_and_signed_scope) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 1 test in 0.067s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "source": "X-Gen-Lab/universal-boot-tools",
+      "commit": "7ba214cfd89ef5e867381e737cdb1c948faf4b9e",
+      "cwd": "tests",
+      "method": "test_release.AuthenticatedReleaseTests.test_two_signed_members_are_restored_and_verified",
+      "command": "python -m unittest -v test_release.AuthenticatedReleaseTests.test_two_signed_members_are_restored_and_verified",
+      "exit_code": 0,
+      "output": [
+        "test_two_signed_members_are_restored_and_verified (test_release.AuthenticatedReleaseTests.test_two_signed_members_are_restored_and_verified) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 1 test in 0.086s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "source": "X-Gen-Lab/universal-boot-host",
+      "commit": "de0c8ee024708287259ca5df3ac19eb99d1413b2",
+      "cwd": "tests",
+      "method": "test_update.WireTest.test_cross_language_vector_and_crc_rejection",
+      "command": "python -m unittest -v test_update.WireTest.test_cross_language_vector_and_crc_rejection",
+      "exit_code": 0,
+      "output": [
+        "test_cross_language_vector_and_crc_rejection (test_update.WireTest.test_cross_language_vector_and_crc_rejection) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 1 test in 0.000s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "source": "X-Gen-Lab/universal-boot-host",
+      "commit": "de0c8ee024708287259ca5df3ac19eb99d1413b2",
+      "cwd": "tests",
+      "method": "test_fleet.ReconciliationTests.test_prepare_and_activate_ack_loss_resume_same_device_transaction",
+      "command": "python -m unittest -v test_fleet.ReconciliationTests.test_prepare_and_activate_ack_loss_resume_same_device_transaction",
+      "exit_code": 0,
+      "output": [
+        "test_prepare_and_activate_ack_loss_resume_same_device_transaction (test_fleet.ReconciliationTests.test_prepare_and_activate_ack_loss_resume_same_device_transaction) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 1 test in 0.015s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "test_scope": "Host 上的独立签名格式、发布包成员、跨语言帧和模拟对端事务；无产品旧设备或私有签名参与。",
+  "tool_versions": {
+    "python": "Python 3.12.14",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)"
+  },
+  "product_intake": {
+    "status": "blocked",
+    "responsible_parties": [
+      "产品维护人",
+      "协议权利人",
+      "发布负责人"
+    ],
+    "missing": [
+      "已部署的节点、中继、Boot/工装版本及适用硬件范围",
+      "获准使用的历史双向帧、旧镜像与发布记录，或权利人批准的替代基线",
+      "逐资产用途、可再分发范围及限制的授权引用"
+    ],
+    "public_package_exclusions": [
+      "生产私钥及个体化设备种子",
+      "未授权的旧固件、客户抓包、工位数据库和未脱敏设备标识",
+      "无项目级许可的 xgen-link 协议源码和测试正文"
+    ]
+  },
+  "recommended_backlog_state": "blocked"
+}
