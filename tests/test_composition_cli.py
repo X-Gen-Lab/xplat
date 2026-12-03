@@ -37,6 +37,27 @@ class CompositionCLITests(unittest.TestCase):
             refusal = self.invoke(folder, "configure", "--profile", "nano", success=False)
             self.assertIn("lookup_table", refusal.stderr)
 
+    def test_user_defined_capability_and_provider_compile_without_sdk_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            module = dict(schema=2, version="1.0.0", dependencies=[], requires={}, provides={}, uses=[])
+            app = dict(module, id="weather.console", kind="component", sources=["main.c"], headers=[],
+                       requires={"sensor.temperature": 1})
+            device = dict(module, id="weather.sensor", kind="provider", sources=["sensor.c"],
+                          headers=["sensor.h"], provides={"sensor.temperature": 1})
+            project = dict(schema=2, name="weather", target="host", profile="nano",
+                           application="weather.console", providers={}, manifests=["app.json", "sensor.json"])
+            for filename, value in [("project.json", project), ("app.json", app), ("sensor.json", device)]:
+                (root / filename).write_text(json.dumps(value))
+            (root / "main.c").write_text('#include "sensor.h"\nint main(void) { return celsius() != 24; }\n')
+            (root / "sensor.h").write_text("int celsius(void);\n")
+            (root / "sensor.c").write_text('#include "sensor.h"\nint celsius(void) { return 24; }\n')
+            self.invoke(root, "configure")
+            self.invoke(root, "test", "--locked")
+            plan = json.loads((root / "build/host/current/composition.json").read_bytes())
+            self.assertEqual(plan["providers"], {"sensor.temperature": "weather.sensor"})
+            self.assertEqual(plan["modules"], ["weather.sensor", "weather.console"])
+
     def test_template_preserves_existing_files_and_validates_name(self):
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
