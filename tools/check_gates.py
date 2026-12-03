@@ -149,7 +149,9 @@ def check(args):
 
     require("XP-028" not in done or BASELINE <= done, "XP-028 requires all baseline XP tasks done")
     require("XP-028" not in done or release is not None, "XP-028 missing release approval")
-    signed_claim = done & (REQUIRED_TARGETS.keys() | {"XP-007", "XP-028"})
+    signed_claim = done & (REQUIRED_TARGETS.keys() | {"XP-028"})
+    if "XP-007" in done and legacy["kind"] == "historical":
+        signed_claim.add("XP-007")
     if record["backlog_sha256"] is not None:
         require(record["backlog_sha256"] == hashlib.sha256(backlog_data).hexdigest(), "signed backlog digest mismatch")
     if signed_claim or args.signature:

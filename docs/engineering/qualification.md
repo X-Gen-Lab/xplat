@@ -31,6 +31,8 @@ python3 tools/check_gates.py --production \
   --artifact /handover/product.zip
 ```
 
-受保护的验收环境也可注入 `XPLAT_GATE_RECORD`、`XPLAT_GATE_EVIDENCE_ROOT`、`XPLAT_GATE_SIGNATURE`、`XPLAT_GATE_TRUSTED_KEY`、`XPLAT_GATE_KEY_SHA256`。批准机构和公钥指纹均需从独立渠道核验；能够修改资格 JSON 的贡献者无需持有签发权。进入涉及历史范围、实物或正式发布的已完成状态时，日常检查也会核验受控签名。公开 CI 无权读取受限材料时，应以受控 runner 的独立检查和经批准可发布的证据摘要完成签收安排。
+受保护的验收环境也可注入 `XPLAT_GATE_RECORD`、`XPLAT_GATE_EVIDENCE_ROOT`、`XPLAT_GATE_SIGNATURE`、`XPLAT_GATE_TRUSTED_KEY`、`XPLAT_GATE_KEY_SHA256`。批准机构和公钥指纹均需从独立渠道核验；能够修改资格 JSON 的贡献者无需持有签发权。登记已部署产品历史互通、实物或正式发布的已完成状态时，日常检查也会核验受控签名。公开 CI 无权读取受限材料时，应以受控 runner 的独立检查和经批准可发布的证据摘要完成签收安排。
 
 目前预览允许继续软件开发，生产检查预期失败。自动化测试中的完整签名样例在临时目录用测试密钥产生，验的是签名、内容绑定和拒绝逻辑，实际产品资格仍以受控环境和现场资料为准。
+
+从零启动产品时，项目负责人用经 PR 复核的范围文书冻结工程基线，门禁核对文书摘要。历史兼容声明及生产资格按上方签发流程核验。[首版范围](new-product-baseline.md)

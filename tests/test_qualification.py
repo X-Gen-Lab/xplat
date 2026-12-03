@@ -23,6 +23,8 @@ class QualificationTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.directory = Path(scratch.name)
         self.backlog = json.loads((ROOT / "planning/backlog.json").read_text())
+        for task in self.backlog["tasks"]:
+            task["state"] = "done" if int(task["id"][3:]) <= 6 else "planned"
         self.record = {"schema": 1, "facts": {"legacy": "not_designed", "bench": "unavailable"},
                        "backlog_sha256": None, "legacy_decision": None, "bench_scope": None, "runs": [], "release": None}
         self.extra = []
@@ -64,6 +66,20 @@ class QualificationTests(unittest.TestCase):
         status, text = self.check()
         self.assertNotEqual(status, 0)
         self.assertIn("XP-009 requires XP-007", text)
+
+    def test_new_product_scope_is_an_engineering_decision(self):
+        self.state("XP-007", "done")
+        decision = self.file("scope.md", b"New product, reference v1, no legacy peers.")
+        self.record["legacy_decision"] = {"kind": "new_design", "scope": "robot v1",
+                                          "authority": "project lead", "decision": decision}
+        status, text = self.check()
+        self.assertEqual(status, 0, text)
+        self.assertIn("production: BLOCKED", text)
+        self.record["facts"]["legacy"] = "identified"
+        self.record["legacy_decision"]["kind"] = "historical"
+        status, text = self.check()
+        self.assertNotEqual(status, 0)
+        self.assertIn("signature", text)
 
     def run_record(self, xp, target, firmware, report):
         return {"task": xp, "target": target, "kind": "physical", "serial": "unit-" + target.split("-")[0],
