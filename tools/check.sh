@@ -28,6 +28,7 @@ for run in first second; do
 done
 cmp "$work/first/host/host-demo.zip" "$work/second/host/host-demo.zip"
 
+make -C runtime BUILD="$work/runtime" test
 python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s simulation -v
 
