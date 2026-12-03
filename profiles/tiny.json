@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "tiny",
+  "allows": [
+    "lookup_table"
+  ]
+}

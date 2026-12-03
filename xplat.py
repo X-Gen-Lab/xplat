@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Configure, build, verify and package the Linux host reference target."""
+"""Configure, build, test and package XPlat projects and registered reference targets."""
 import argparse
 from dataclasses import dataclass
 import hashlib
@@ -269,8 +269,9 @@ def make_sdk(target, *assignments):
                     *assignments], env=build_env(), check=True)
 
 
-def run(args):
-    project = json.loads(args.project.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+def run(args, project=None):
+    if project is None:
+        project = json.loads(args.project.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
     catalog = load_catalog(ROOT)
     selection = resolve(project, catalog)
     lock = encoded(lock_data(project, selection, catalog.digests))
@@ -351,6 +352,46 @@ def cross_build(args):
     print(f"cross-build {args.target} OK: {out}")
 
 
+def project_action(args):
+    project = None
+    path = args.project
+    if path is None:
+        candidates = [Path.cwd() / name for name in ("project.json", "project.yaml", "project.yml")
+                      if (Path.cwd() / name).is_file()]
+        if len(candidates) > 1:
+            raise ProjectError("multiple project manifests found; choose one with --project")
+        path = next(iter(candidates), None)
+    if path is not None:
+        if path.suffix.lower() in (".yaml", ".yml"):
+            from tools.composition import read_document
+            project = read_document(path)
+        else:
+            project = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
+        if isinstance(project, dict) and project.get("schema") == 2:
+            if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
+                raise ProjectError("composition targets do not accept --board, --revision or --runtime")
+            from tools import composition_build
+            composition_build.run(args, path.resolve(), ROOT)
+            return
+        if path.suffix.lower() in (".yaml", ".yml"):
+            raise ProjectError("YAML projects require composition schema 2")
+    if args.profile:
+        raise ProjectError("--profile requires a schema 2 project")
+    if args.target:
+        if args.command not in ("configure", "build"):
+            raise ProjectError("this action accepts --target only for schema 2 projects")
+        from tools.locked_targets import locked_action
+        locked_action(args)
+        return
+    if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
+        raise ProjectError("board, revision and runtime selections require an explicit --target")
+    if args.project is None and path is not None:
+        args.out_dir = args.out_dir or path.parent / "build/host"
+    args.project = path or ROOT / "examples/host.json"
+    args.out_dir = args.out_dir or ROOT / "build/host"
+    run(args, project)
+
+
 def main():
     workspace_commands = ("init", "doctor", "target", "board")
     if len(sys.argv) > 1 and sys.argv[1] in workspace_commands:
@@ -375,8 +416,10 @@ def main():
         host.add_argument("--project", type=Path)
         host.add_argument("--out-dir", type=Path)
         host.add_argument("--locked", action="store_true", help="require exact match with platform.lock")
+        host.add_argument("--target", choices=targets, help="select the build target")
+        host.add_argument("--profile", choices=("nano", "tiny", "standard", "advanced", "host"),
+                          help="override the resource profile in a schema 2 project")
         if command in ("configure", "build"):
-            host.add_argument("--target", choices=targets, help="use a registered target lock")
             host.add_argument("--runtime", action="store_true", help="select the streaming runtime application")
             host.add_argument("--board", help="require this board identity")
             host.add_argument("--revision", help="require this board contract revision")
@@ -401,21 +444,13 @@ def main():
         if args.command == "flash":
             from tools.locked_targets import flash_action
             flash_action(args)
-        elif args.command == "restore" or (args.command in ("configure", "build") and args.target):
+        elif args.command == "restore":
             from tools.locked_targets import locked_action
             locked_action(args)
         elif args.command == "cross-build":
             cross_build(args)
         else:
-            if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
-                raise ProjectError("board, revision and runtime selections require an explicit --target")
-            local = Path.cwd() / "project.json"
-            if args.project is None and local.is_file():
-                args.project = local
-                args.out_dir = args.out_dir or local.parent / "build/host"
-            args.out_dir = args.out_dir or ROOT / "build/host"
-            args.project = args.project or ROOT / "examples/host.json"
-            run(args)
+            project_action(args)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

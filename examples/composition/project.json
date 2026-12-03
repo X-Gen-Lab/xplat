@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "name": "telemetry-reader",
+  "target": "host",
+  "profile": "host",
+  "application": "example.telemetry",
+  "manifests": [
+    "app/component.json",
+    "telemetry/component.json",
+    "@xplat/contracts/service/crc16/component.json",
+    "@xplat/sdk/include/crc16-component.json",
+    "@xplat/providers/checksum/bitwise/provider.json",
+    "@xplat/providers/checksum/nibble/provider.json"
+  ],
+  "providers": {
+    "checksum.crc16": "crc.bitwise"
+  }
+}

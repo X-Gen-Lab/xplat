@@ -609,6 +609,85 @@
       ],
       "role": "AI 项目负责人",
       "state": "blocked"
+    },
+    {
+      "id": "XP-029",
+      "title": "让仓外应用按能力选择实现并生成静态固件",
+      "milestone": "G2",
+      "area": "build",
+      "depends_on": [
+        "XP-003",
+        "XP-010",
+        "XP-011"
+      ],
+      "acceptance": [
+        "仓外应用可在清单中添加组件，无需修改平台源码或 Makefile。",
+        "同一应用可选择两个 CRC-16/IBM-3740 实现，在 Host 通过同一组向量，链接产物只含选中后端。",
+        "同一组应用源码通过统一 CLI 为 ATmega328P 和 STM32G474 裸机分别交叉链接；锁定输入变更、缺失能力、依赖环和配置禁止的实现产生明确错误。"
+      ],
+      "evidence": [
+        "docs/engineering/platform-blueprint.md 与 examples/composition/ 给出仓外建项与复跑方法。",
+        "evidence/xp029-composition/README.md 给出六个 ELF 的摘要、Host 与两个芯片模型的执行观测和 AVR 静态内存差额。",
+        "tests/test_composition*.py 与双构建器工作流核验能力选择、拒绝路径、锁定输入、静态链接与可复现产物。"
+      ],
+      "role": "AI 平台构建负责人",
+      "state": "done"
+    },
+    {
+      "id": "XP-030",
+      "title": "把同源 Link 和 G4 FreeRTOS 接入仓外组合工程",
+      "milestone": "G1",
+      "area": "sdk",
+      "depends_on": [
+        "XP-006",
+        "XP-011",
+        "XP-029"
+      ],
+      "acceptance": [
+        "同一产品组件声明 stream 和 monotonic 需求，Host、AVR 裸机和 G474 FreeRTOS 三个目标通过统一 CLI 选择执行器及传输后端。",
+        "在 Host、simavr、G4 模型回放已冻结的 link-v1 向量和超时用例，比较输出、锁、符号与段大小；实物结果归 XP-013。"
+      ],
+      "evidence": [
+        "仓外工程清单、三组 ELF/map、逐向量模型执行记录和失败诊断。"
+      ],
+      "role": "AI SDK 与运行时工程师",
+      "state": "planned"
+    },
+    {
+      "id": "XP-031",
+      "title": "在静态组合时检查板级实例、能力参数与资源冲突",
+      "milestone": "G2",
+      "area": "build",
+      "depends_on": [
+        "XP-029"
+      ],
+      "acceptance": [
+        "将已维护的板卡、引脚、定时器与 DMA 资源模型接入 configure，解析产品实例请求并把选择写入锁。",
+        "同计数器频率不兼容、独占通道冲突或触发链无法满足时，诊断指出板卡修订和申请者；合法共享有正向用例。"
+      ],
+      "evidence": [
+        "正反例产品清单、可复跑的 configure 检查、来源可追溯的目标资源记录。"
+      ],
+      "role": "AI 硬件描述与解析器工程师",
+      "state": "planned"
+    },
+    {
+      "id": "XP-032",
+      "title": "以 8051 和 SDCC 验证分离地址空间与受限 C 接口",
+      "milestone": "G2",
+      "area": "bsp",
+      "depends_on": [
+        "XP-029"
+      ],
+      "acceptance": [
+        "一个明确的 8051 型号与 SDCC 内存模型通过同一入口交叉构建，ROM 常量读取经过显式接口。",
+        "在该目标的指令模拟器回放已知向量，并用链接报告区分 CODE、DATA 与 XDATA；无法支持的能力在配置时有诊断。"
+      ],
+      "evidence": [
+        "芯片和编译器版本、工程清单、map、指令模型向量输出与兼容矩阵更新。"
+      ],
+      "role": "AI BSP 与编译器工程师",
+      "state": "planned"
     }
   ]
 }

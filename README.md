@@ -5,6 +5,7 @@
 | 希望完成的工作 | 入口 |
 |---|---|
 | 决定投资、首发范围与首月授权 | [立项决策书](docs/立项决策书.md)、[执行计划](docs/执行计划.md) |
+| 把原始五阶段与现有代码对照，建立仓外组件工程 | [平台蓝图与可执行验收](docs/engineering/platform-blueprint.md)、[静态组合示例](examples/composition/README.md) |
 | 查看已经验证到哪一步 | [验证摘要](docs/验证摘要.md)、[证据目录](evidence/) |
 | 评审接口、能力和硬件资源所有权 | [架构基线](docs/架构基线.md) |
 | 按统一判据签收、试产与移交 | [验收规范](docs/验收规范.md) |
@@ -23,7 +24,7 @@
 
 ## AI 项目管理与开发入口
 
-使用 [工程路线图](docs/engineering/roadmap.md) 和 [28 项任务清单](planning/backlog.json) 推进 G0–G5。系统与目录演进见[系统设计](docs/engineering/system-design.md)。工程约定基于组织的[固定 Nexus 提交对照表](docs/engineering/nexus-alignment.md)。首轮已将 Host 能力和 Provider 移入版本化目录，见[契约格式与旧锁迁移](docs/engineering/catalog.md)。
+使用 [工程路线图](docs/engineering/roadmap.md) 和 [工程任务清单](planning/backlog.json) 推进 G0–G5。系统与目录演进见[系统设计](docs/engineering/system-design.md)。工程约定基于组织的[固定 Nexus 提交对照表](docs/engineering/nexus-alignment.md)。首轮已将 Host 能力和 Provider 移入版本化目录，见[契约格式与旧锁迁移](docs/engineering/catalog.md)。
 
 在新的 Linux 检出中，运行 `bash tools/check.sh`；贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，AI 角色的执行顺序见[工作流](docs/engineering/ai-workflow.md)，远端管理见[GitHub 同步说明](docs/engineering/github-sync.md)。既有工程样机标记为 `sample-0.1`，下面的旧版物料摘要在该标签下验收。
 

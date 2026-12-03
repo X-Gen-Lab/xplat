@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "foundation.crc16",
+  "version": "0.1.0",
+  "sources": [],
+  "headers": [
+    "xplat_crc16.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

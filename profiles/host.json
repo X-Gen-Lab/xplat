@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "host",
+  "allows": [
+    "lookup_table",
+    "threads",
+    "heap",
+    "dynamic_registry"
+  ]
+}

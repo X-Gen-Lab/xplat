@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "example.telemetry",
+  "version": "1.0.0",
+  "sources": [
+    "main.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "telemetry.reading"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}
