@@ -1,0 +1,5 @@
+PASS wrong board/key/floor, signed invalid vectors, unauthorized service; factory image preserved
+PASS receive restart at 10240/11392; interrupted primary copy after 24 bytes; authenticated copy resumed
+PASS durable trial debit, explicit confirmation and floor=6
+PASS trial exhaustion -> recovery; COPY has no previous primary to restore
+PASS oversized signed length rejected; unauthorized recovery BEGIN denied; authorized signed recovery installed, confirmed, floor=7

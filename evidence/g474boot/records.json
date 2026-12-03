@@ -1,0 +1,24 @@
+{
+  "board": "nucleo-g474re",
+  "device": "stm32g474ret6",
+  "public_key_usage": "test only",
+  "strategy": "copy",
+  "envelope_bytes": 512,
+  "primary_payload_address": 134283776,
+  "max_trial_boots": 2,
+  "physical_hil": "not_executed",
+  "arm_gcc": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+  "sha256": {
+    "app.elf.gz": "fda5a8859c5b59da3f35d25b65b9f53671a851f2d8e302da5e529bc719ef7f34",
+    "app.map.gz": "584eb68a0caf74ac92cb5c43e61fb686777cfa1df03dde47bb15e625271d53c6",
+    "app.ufi": "86f813dfa8d922df5e5e3259a49a72cac49b1a9145da63eab1202932f5600d00",
+    "boot.bin": "b24c16505f9074196c86748e102bf54f28de50ad093d768e82ff3d6782a7efff",
+    "boot.elf.gz": "e493a7a0110855d73bcbb3bfd928d65a1738a1171ced62a7fdd1eebbb8bf0c14",
+    "boot.map.gz": "e85ecfab2b08fc72a8955ea0edf962398f1a7f7784ebb49316ac52db583ad0ce",
+    "model.txt": "451baf7db7089691fd753d8314509a31e3ad25a4b979d1876c8b79ecfe5485cb",
+    "recovery.elf.gz": "076b1279c38e8d0ab9f1f8137b624c0201788f504b2f8dfadd13db408e26ccc7",
+    "recovery.map.gz": "faa1aea2c51ded347c64e22dd29900fb6ebadd429a284da2bc5c153e046bd2e3",
+    "recovery.ufi": "734936dbd516b8f9aeec91087cbe1c7f715462cc0f2a2671f4227ebcf0f9f111",
+    "test-public.sec1": "6040eb6bb8f8861f831a0dc5bcfaf26f08e746f620118554c82bcc02ae724b22"
+  }
+}

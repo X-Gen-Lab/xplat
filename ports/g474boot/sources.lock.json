@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "archive_sha256": "ea9b94d3197174b3b1a64748554a29aba075aec47b5cc94fab066ece42849314",
+  "upstream": [
+    {
+      "repository": "https://github.com/X-Gen-Lab/universal-boot",
+      "commit": "80816ea110b42855a0f8d4f79ba28f0a16803562",
+      "version": "1.0.0-rc.1",
+      "license": "MIT"
+    },
+    {
+      "repository": "https://www.bearssl.org/git/BearSSL",
+      "commit": "8ef7680081c61b486622f2d983c0d3d21e83caad",
+      "license": "MIT"
+    },
+    {
+      "repository": "https://github.com/X-Gen-Lab/universal-boot-tools",
+      "commit": "7ba214cfd89ef5e867381e737cdb1c948faf4b9e",
+      "version": "1.0.0-rc.1",
+      "license": "MIT"
+    }
+  ]
+}
