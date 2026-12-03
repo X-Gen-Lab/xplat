@@ -1,0 +1,33 @@
+gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/crc16_test.c
+sdk/tests/crc16_test.c:1:10: fatal error: xplat_crc16.h: No such file or directory
+    1 | #include "xplat_crc16.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+exit=1
+gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/codec_test.c
+sdk/tests/codec_test.c:1:10: fatal error: xplat_codec.h: No such file or directory
+    1 | #include "xplat_codec.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+exit=1
+gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/logger_test.c
+sdk/tests/logger_test.c:1:10: fatal error: xplat_logger.h: No such file or directory
+    1 | #include "xplat_logger.h"
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+exit=1
+make -C sdk install DESTDIR=/tmp/xp010-baseline PREFIX=/usr
+make: Entering directory '/tmp/xplat-g1-sdk/sdk'
+make: *** No rule to make target 'install'.  Stop.
+make: Leaving directory '/tmp/xplat-g1-sdk/sdk'
+exit=2
++ gcc -std=c99 -Wall -Wextra -Wpedantic -Werror -Isdk/include sdk/tests/ringbuffer_test.c -o /tmp/xp010-ring-test
+sdk/tests/ringbuffer_test.c:2:10: fatal error: xplat_ringbuffer.h: No such file or directory
+    2 | #include "xplat_ringbuffer.h"
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
++ gcc -std=c99 -Wall -Wextra -Wpedantic -Werror -Isdk/include sdk/tests/fsm_test.c -o /tmp/xp010-fsm-test
+sdk/tests/fsm_test.c:2:10: fatal error: xplat_fsm.h: No such file or directory
+    2 | #include "xplat_fsm.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.

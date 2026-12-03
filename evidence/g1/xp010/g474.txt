@@ -1,0 +1,30 @@
+make: Entering directory '/tmp/xplat-g1-sdk/ports/g474'
+mkdir -p /tmp/xp010-arm/g474-bare
+arm-none-eabi-gcc -I/tmp/xplat-arm/root/usr/include/newlib -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=softfp -Os -std=gnu99 -ffreestanding -ffunction-sections -fdata-sections -I../../sdk/include -I. startup.c app.c ../../sdk/src/xplat_link.c -nostdlib -Tg474.ld -Wl,--gc-sections,-Map,/tmp/xp010-arm/g474-bare/link.map -lgcc -o /tmp/xp010-arm/g474-bare/app.elf
+arm-none-eabi-objcopy -O binary /tmp/xp010-arm/g474-bare/app.elf /tmp/xp010-arm/g474-bare/app.bin
+arm-none-eabi-size /tmp/xp010-arm/g474-bare/app.elf
+   text	   data	    bss	    dec	    hex	filename
+   1282	      0	      0	   1282	    502	/tmp/xp010-arm/g474-bare/app.elf
+make: Leaving directory '/tmp/xplat-g1-sdk/ports/g474'
+make: Entering directory '/tmp/xplat-g1-sdk/ports/g474'
+mkdir -p /tmp/xp010-arm/g474-freertos
+arm-none-eabi-gcc -I/tmp/xplat-arm/root/usr/include/newlib -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=softfp -Os -std=gnu99 -ffreestanding -ffunction-sections -fdata-sections -I../../sdk/include -I. -DUSE_FREERTOS -I/tmp/xplat-freertos/include -I/tmp/xplat-freertos/portable/GCC/ARM_CM4F startup.c app.c ../../sdk/src/xplat_link.c /tmp/xplat-freertos/tasks.c /tmp/xplat-freertos/list.c /tmp/xplat-freertos/portable/GCC/ARM_CM4F/port.c freestanding.c -nostdlib -Tg474.ld -Wl,--gc-sections,-Map,/tmp/xp010-arm/g474-freertos/link.map -lgcc -o /tmp/xp010-arm/g474-freertos/app.elf
+arm-none-eabi-objcopy -O binary /tmp/xp010-arm/g474-freertos/app.elf /tmp/xp010-arm/g474-freertos/app.bin
+arm-none-eabi-size /tmp/xp010-arm/g474-freertos/app.elf
+   text	   data	    bss	    dec	    hex	filename
+   4066	      8	   1868	   5942	   1736	/tmp/xp010-arm/g474-freertos/app.elf
+make: Leaving directory '/tmp/xplat-g1-sdk/ports/g474'
+bare 20571cf007d98f1177c61e4248705c2870abf49a71e988c9ea1038a043db2f4a
+  bad-empty-crc: 0 octets []
+  empty: 5 octets [7e 00 e1 f0 7e]
+  escaped: 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+  bad-abc-crc: 0 octets []
+  abc: 8 octets [7e 03 61 62 63 82 ca 7e]
+PASS
+freertos 35a444fe825d90825452810bdaec1920e75ceff5d32e5868aaec518772724051
+  bad-empty-crc: 0 octets []
+  empty: 5 octets [7e 00 e1 f0 7e]
+  escaped: 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+  bad-abc-crc: 0 octets []
+  abc: 8 octets [7e 03 61 62 63 82 ca 7e]
+PASS

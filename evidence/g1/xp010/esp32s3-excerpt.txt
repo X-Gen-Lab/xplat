@@ -1,0 +1,26 @@
+Executing action: reconfigure
+Running cmake in directory /tmp/xp010-s3-out
+Executing "cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/tmp/xplat-s3-python/env/bin/python -DESP_PLATFORM=1 -DSDKCONFIG=/tmp/xp010-s3-config -DIDF_TARGET=esp32s3 -DCCACHE_ENABLE=0 /tmp/xplat-g1-sdk/ports/esp32s3"...
+-- Found Git: /usr/local/bin/git (found version "2.56.1")
+-- The C compiler identification is GNU 14.2.0
+[514/516] Linking CXX executable xplat_s3_gateway.elf
+[515/516] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated /tmp/xp010-s3-out/xplat_s3_gateway.bin
+[516/516] cd /tmp/xp010-s3-out/esp-idf/esptool_py && /tmp/xplat-s3-python/env/bin/python /tmp/xplat-s3-build/release/esp-idf-v5.4.2/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /tmp/xp010-s3-out/partition_table/partition-table.bin /tmp/xp010-s3-out/xplat_s3_gateway.bin
+xplat_s3_gateway.bin binary size 0x32530 bytes. Smallest app partition is 0x100000 bytes. 0xcdad0 bytes (80%) free.
+vectors link-v1.json sha256=884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+Adding SPI flash device
+qemu-system-xtensa: terminating on signal 15 from pid 23850 (python)
+bad-empty-crc PASS no echo (400 ms)
+empty PASS echo 7e 00 e1 f0 7e
+escaped PASS echo 7e 02 7d 5d 7d 5e 43 a0 7e
+bad-abc-crc PASS no echo (400 ms)
+abc PASS echo 7e 03 61 62 63 82 ca 7e
+esp32s3 QEMU reached app_main; UART1 replay passed
+1fce4a0a40046b9525b2929fc77e8854029e5010079fe80df151eec430cfd71a  /tmp/xp010-s3-out/bootloader/bootloader.bin
+7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820  /tmp/xp010-s3-out/partition_table/partition-table.bin
+7b8d600564866914ecfb1bc53dc7d7b59aef2f521bc6dfaae160bd391d8850ff  /tmp/xp010-s3-out/xplat_s3_gateway.bin
