@@ -1,0 +1,32 @@
+make: Entering directory '/tmp/xplat-g1-sdk/ports/avr'
+mkdir -p "/tmp/xp010-avr"
+avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 -Os -std=c99 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -I../../sdk/include main.c ../../sdk/src/xplat_link.c \
+    -Wl,--gc-sections,-Map,"/tmp/xp010-avr/link-echo.map" -o "/tmp/xp010-avr/link-echo.elf"
+avr-objcopy -O ihex -R .eeprom "/tmp/xp010-avr/link-echo.elf" "/tmp/xp010-avr/link-echo.hex"
+avr-size "/tmp/xp010-avr/link-echo.elf"
+   text	   data	    bss	    dec	    hex	filename
+    980	      0	     65	   1045	    415	/tmp/xp010-avr/link-echo.elf
+cc -std=c99 -O2 -Wall -Wextra -Werror -I/tmp/xplat-avr/root/usr/include/simavr uart_sim.c -L/tmp/xplat-avr/root/usr/lib/x86_64-linux-gnu -lsimavr -o "/tmp/xp010-avr/uart-sim"
+"/tmp/xp010-avr/uart-sim" "/tmp/xp010-avr/link-echo.elf"
+Loaded 980 .text at address 0x0
+Loaded 0 .data
+Simulated 1135007 CPU cycles
+PASS USART0 CRC rejection, recovery and escaped binary echo
+avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 -Os -std=c99 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -I../../sdk/include -include contract_report.h \
+    -Dmain=xplat_contracts_main -c ../../sdk/tests/link_contracts.c -o "/tmp/xp010-avr/link-contracts.o"
+avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -DBAUD=9600 -Os -std=c99 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -I../../sdk/include contract_main.c "/tmp/xp010-avr/link-contracts.o" \
+    ../../sdk/src/xplat_link.c -Wl,--gc-sections -o "/tmp/xp010-avr/link-contracts.elf"
+"/tmp/xp010-avr/uart-sim" "/tmp/xp010-avr/link-contracts.elf" --contracts
+Loaded 4332 .text at address 0x0
+Loaded 200 .data
+Simulated 14388136 CPU cycles
+PASS shared sdk/tests/link_contracts.c on ATmega328P
+make: Leaving directory '/tmp/xplat-g1-sdk/ports/avr'
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+elf_sha256 9038be688347373df91c742943ad06eda69a5c9995f18bb6bae1158d79bfda2e
+bad-empty-crc PASS 0 octets []
+empty PASS 5 octets [7e 00 e1 f0 7e]
+escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+bad-abc-crc PASS 0 octets []
+abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]
+continuous_session PASS

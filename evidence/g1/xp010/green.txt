@@ -1,0 +1,63 @@
++ for c in crc16 codec logger ringbuffer fsm
++ gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/crc16_test.c -o /tmp/xp010-crc16-green
++ /tmp/xp010-crc16-green
++ for c in crc16 codec logger ringbuffer fsm
++ gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/codec_test.c -o /tmp/xp010-codec-green
++ /tmp/xp010-codec-green
++ for c in crc16 codec logger ringbuffer fsm
++ gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/logger_test.c -o /tmp/xp010-logger-green
++ /tmp/xp010-logger-green
++ for c in crc16 codec logger ringbuffer fsm
++ gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/ringbuffer_test.c -o /tmp/xp010-ringbuffer-green
++ /tmp/xp010-ringbuffer-green
+PASS ringbuffer boundaries, wrap and isolation; context 32 C bytes
++ for c in crc16 codec logger ringbuffer fsm
++ gcc -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/fsm_test.c -o /tmp/xp010-fsm-green
++ /tmp/xp010-fsm-green
+PASS FSM transitions, boundaries and isolation; context 16 C bytes
++ gcc -DXPLAT_LOG_ENABLED=1 -std=c99 -Wall -Wextra -Werror -Isdk/include sdk/tests/logger_test.c -o /tmp/xp010-logger-on
++ /tmp/xp010-logger-on
++ python3 tests/test_foundation.py -v
+test_standalone_consumers (__main__.FoundationInstallTest.test_standalone_consumers) ... make: Entering directory '/tmp/xplat-g1-sdk/sdk'
+make: Leaving directory '/tmp/xplat-g1-sdk/sdk'
+PASS ringbuffer boundaries, wrap and isolation; context 32 C bytes
+PASS FSM transitions, boundaries and isolation; context 16 C bytes
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.355s
+
+OK
++ python3 tests/test_link_vectors.py -v
+test_host_vectors (__main__.LinkGoldenVectors.test_host_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.089s
+
+OK
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+bad-empty-crc PASS BAD_FRAME
+empty PASS FRAME  7e00e1f07e
+escaped PASS FRAME 7d7e 7e027d5d7d5e43a07e
+bad-abc-crc PASS BAD_FRAME
+abc PASS FRAME 616263 7e0361626382ca7e
+continuous_stream PASS
++ make -C sdk test 'CFLAGS=-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all'
+make: Entering directory '/tmp/xplat-g1-sdk/sdk'
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+PASS ringbuffer boundaries, wrap and isolation; context 32 C bytes
+PASS FSM transitions, boundaries and isolation; context 16 C bytes
+make: Leaving directory '/tmp/xplat-g1-sdk/sdk'
+test_disabled_logging_emits_no_sink_or_argument_references (__main__.FoundationInstallTest.test_disabled_logging_emits_no_sink_or_argument_references) ... ok
+test_standalone_consumers (__main__.FoundationInstallTest.test_standalone_consumers) ... make: Entering directory '/tmp/xplat-g1-sdk/sdk'
+make: Leaving directory '/tmp/xplat-g1-sdk/sdk'
+PASS ringbuffer boundaries, wrap and isolation; context 32 C bytes
+PASS FSM transitions, boundaries and isolation; context 16 C bytes
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.450s
+
+OK

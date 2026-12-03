@@ -1,0 +1,30 @@
+#include "xplat_crc16.h"
+#include "xplat_fsm.h"
+#include "xplat_logger.h"
+#include "xplat_link.h"
+#include "xplat_ringbuffer.h"
+char crc_state[sizeof(uint16_t)];
+char fifo_state[sizeof(xplat_ringbuffer)];
+char fsm_state[sizeof(xplat_fsm)];
+char logger_state[sizeof(xplat_logger)];
+char link_state[sizeof(xplat_link_rx)];
++ gcc -std=c99 -Os -Isdk/include -c /tmp/xp010-sizes.c -o /tmp/xp010-host-sizes.o
++ nm -S -t d /tmp/xp010-host-sizes.o
+0000000000000096 0000000000000002 B crc_state
+0000000000000064 0000000000000032 B fifo_state
+0000000000000048 0000000000000016 B fsm_state
+0000000000000000 0000000000000016 B link_state
+0000000000000016 0000000000000024 B logger_state
++ /tmp/xplat-avr/root/usr/bin/avr-gcc -mmcu=atmega328p -std=c99 -Os -Isdk/include -c /tmp/xp010-sizes.c -o /tmp/xp010-avr-sizes.o
++ /tmp/xplat-avr/root/usr/bin/avr-nm -S -t d /tmp/xp010-avr-sizes.o
+00000062 a __SP_H__
+00000061 a __SP_L__
+00000063 a __SREG__
+         U __do_clear_bss
+00000000 a __tmp_reg__
+00000001 a __zero_reg__
+00000027 00000002 B crc_state
+00000019 00000008 B fifo_state
+00000015 00000004 B fsm_state
+00000000 00000009 B link_state
+00000009 00000006 B logger_state
