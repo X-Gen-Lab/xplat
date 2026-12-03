@@ -1,0 +1,22 @@
++ python3 -m unittest discover -s tests -p test_serial_identity.py -v
+test_serial_identity (unittest.loader._FailedTest.test_serial_identity) ... ERROR
+
+======================================================================
+ERROR: test_serial_identity (unittest.loader._FailedTest.test_serial_identity)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_serial_identity
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/tmp/xplat-hil-worktree/tests/test_serial_identity.py", line 10, in <module>
+    from tools.serial_identity import detect_usb, verify_usb
+ModuleNotFoundError: No module named 'tools.serial_identity'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

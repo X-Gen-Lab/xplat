@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "target": null,
+  "serial": null,
+  "revision": null,
+  "probe": null,
+  "fixture": null,
+  "device": null,
+  "usb": {
+    "vendor_id": null,
+    "product_id": null,
+    "serial": null,
+    "interface": null
+  },
+  "firmware": {
+    "file": null,
+    "sha256": null
+  }
+}

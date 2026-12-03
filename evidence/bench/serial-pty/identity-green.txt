@@ -1,0 +1,12 @@
++ python3 -m unittest discover -s tests -p test_serial_identity.py -v
+test_climb_tty_class_interface_and_usb_device (test_serial_identity.SerialIdentityTests.test_climb_tty_class_interface_and_usb_device) ... ok
+test_missing_or_wrong_usb_interface_is_rejected (test_serial_identity.SerialIdentityTests.test_missing_or_wrong_usb_interface_is_rejected) ... ok
+test_missing_serial_does_not_borrow_parent_hub_serial (test_serial_identity.SerialIdentityTests.test_missing_serial_does_not_borrow_parent_hub_serial) ... ok
+test_rejects_real_pty_and_regular_file (test_serial_identity.SerialIdentityTests.test_rejects_real_pty_and_regular_file) ... ok
+test_rejects_stale_tty_mapping_and_malformed_interface (test_serial_identity.SerialIdentityTests.test_rejects_stale_tty_mapping_and_malformed_interface) ... ok
+test_wrong_identity_fields_and_underspecified_pin (test_serial_identity.SerialIdentityTests.test_wrong_identity_fields_and_underspecified_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+OK
