@@ -1,0 +1,13 @@
+test_host_vectors (__main__.LinkGoldenVectors.test_host_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.094s
+
+OK
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+bad-empty-crc PASS BAD_FRAME
+empty PASS FRAME  7e00e1f07e
+escaped PASS FRAME 7d7e 7e027d5d7d5e43a07e
+bad-abc-crc PASS BAD_FRAME
+abc PASS FRAME 616263 7e0361626382ca7e
+continuous_stream PASS

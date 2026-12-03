@@ -1,0 +1,5 @@
+6659413ad9a307f333be367781e126c190ad2c27bc1d8a57f05f5339eccec66c  evidence/avr/link-echo.elf
+Loaded 980 .text at address 0x0
+Loaded 0 .data
+Simulated 1135007 CPU cycles
+PASS USART0 CRC rejection, recovery and escaped binary echo

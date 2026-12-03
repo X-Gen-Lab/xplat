@@ -1,0 +1,24 @@
+name: 新能力或板级支持
+description: 定义使用者、契约、资源预算和验证路径
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: 使用场景和所需行为
+      description: 写明调用者、能力参数、上下文、时限或缓冲区所有权。
+    validations:
+      required: true
+  - type: textarea
+    id: ownership
+    attributes:
+      label: 目标范围及职责
+      description: 标明消费组件、Provider、板卡/修订、原生 SDK、工具链及裸机/RTOS 模式。指出产品层拥有的资源或策略。
+    validations:
+      required: true
+  - type: textarea
+    id: qualification
+    attributes:
+      label: 验收方法、预算和可取得的证据
+      description: 为目标列出可执行的用例、负向场景、资源上限及可用台架，标明待测项。
+    validations:
+      required: true

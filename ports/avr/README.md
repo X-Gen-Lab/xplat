@@ -36,3 +36,7 @@ make -C ports/avr contract-sim
 | 编码输出缓冲 | 40 | avr-nm -S |
 
 Flash 装载量为 .text + .data，共 980 B；启动时静态 RAM 为 .data + .bss，共 65 B。栈峰值、中断延迟、电气波形和上板运行情况仍待实测。固件从地址 0 启动，量产中若使用 Boot 分区，须先验证分区预算、起始向量与链接脚本。
+
+## 五目标共同向量
+
+`make -C ports/avr golden-sim` 用宿主 C 编译器和 libsimavr 构建夹具，直接加载发行证据中的 AVR 回显 ELF。Python 驱动读取 `tests/vectors/link-v1.json`，在同一次模拟启动中依次送入五帧，每帧发送完额外观察 250000 个 CPU 周期，比较 USART0 的完整输出。两次 CRC 错帧均无回包，其余三帧回包分别为 5、9、8 个 octet。该目标仅需 Python 3.9+、宿主编译器与前述 simavr 开发库。[共同向量](../../tests/vectors/link-v1.json) · [ELF、向量摘要与逐帧记录](../../evidence/avr/simavr-golden.txt)

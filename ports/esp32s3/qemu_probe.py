@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Boot archived ESP32-S3 flash images and exercise UART1 in Espressif QEMU."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import socket
@@ -25,9 +26,18 @@ def flash_image(evidence):
     return image
 
 
-def probe(qemu, evidence):
+def probe(qemu, evidence, vector_file=None):
     good = bytes.fromhex("7e 03 61 62 63 82 ca 7e")
     bad = bytes.fromhex("7e 03 61 62 63 82 cb 7e")
+    vectors = [{"id": "bad-abc-crc", "wire": bad.hex(), "payload": None},
+               {"id": "abc", "wire": good.hex(), "payload": "616263"}]
+    if vector_file:
+        raw = vector_file.read_bytes()
+        suite = json.loads(raw)
+        print(f"vectors {vector_file.name} sha256={hashlib.sha256(raw).hexdigest()}", flush=True)
+        if suite["schema"] != 1 or not suite["vectors"]:
+            raise ValueError("expected nonempty protocol vector set v1")
+        vectors = suite["vectors"]
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         flash, console, uart = (folder / name for name in ("flash.bin", "uart0.log", "uart1.sock"))
@@ -48,25 +58,36 @@ def probe(qemu, evidence):
                 with socket.socket(socket.AF_UNIX) as stream:
                     stream.settimeout(3)
                     stream.connect(str(uart))
-                    stream.sendall(bad)
+                    for vector in vectors:
+                        wire = bytes.fromhex(vector["wire"])
+                        stream.sendall(wire)
+                        if vector["payload"] is None:
+                            stream.settimeout(0.4)
+                            try:
+                                unexpected = stream.recv(16)
+                            except TimeoutError:
+                                print(f"{vector['id']} PASS no echo (400 ms)")
+                            else:
+                                raise RuntimeError(f"{vector['id']}: unexpected data or EOF {unexpected!r}")
+                        else:
+                            stream.settimeout(3)
+                            got = bytearray()
+                            while len(got) < len(wire):
+                                part = stream.recv(len(wire) - len(got))
+                                if not part:
+                                    raise RuntimeError("UART socket closed")
+                                got.extend(part)
+                            if got != wire:
+                                raise RuntimeError(f"{vector['id']}: unexpected echo {got.hex()}")
+                            print(f"{vector['id']} PASS echo {got.hex(' ')}")
                     stream.settimeout(0.4)
                     try:
-                        unexpected = stream.recv(16)
+                        extra = stream.recv(1)
                     except TimeoutError:
                         pass
                     else:
-                        raise RuntimeError(f"bad CRC generated output {unexpected.hex()}")
-                    stream.sendall(good)
-                    stream.settimeout(3)
-                    got = bytearray()
-                    while len(got) < len(good):
-                        part = stream.recv(len(good) - len(got))
-                        if not part:
-                            raise RuntimeError("UART socket closed")
-                        got.extend(part)
-                    if got != good:
-                        raise RuntimeError(f"unexpected echo: {got.hex()}")
-                print("esp32s3 QEMU reached app_main; bad CRC produced no echo; valid frame:", got.hex(" "))
+                        raise RuntimeError(f"unexpected trailing data or EOF {extra!r}")
+                print("esp32s3 QEMU reached app_main; UART1 replay passed")
             finally:
                 process.terminate()
                 try:
@@ -80,5 +101,6 @@ if __name__ == "__main__":
     parser.add_argument("--qemu", default="qemu-system-xtensa")
     parser.add_argument("--evidence", type=Path,
                         default=Path(__file__).resolve().parents[2] / "evidence/esp32s3")
+    parser.add_argument("--vectors", type=Path, help="replay an external protocol vector set v1")
     options = parser.parse_args()
-    probe(options.qemu, options.evidence)
+    probe(options.qemu, options.evidence, options.vectors)

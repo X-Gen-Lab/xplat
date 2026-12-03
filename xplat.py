@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Configure, build, verify and package the Linux host reference target."""
 import argparse
+from dataclasses import dataclass
 import hashlib
 import json
 import os
@@ -16,8 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 SDK = ROOT / "sdk"
 TARGET = {"os": "linux", "arch": "x86_64", "toolchain": "gcc"}
-DEMO_CAPS = {"checksum.crc16", "host.console"}
-HOST_PROVIDERS = {"checksum.crc16": ["crc.bitwise"], "host.console": ["libc.stdio"]}
+HOST_CATALOG = Path("contracts/host-v1.json")
 
 
 class ProjectError(ValueError):
@@ -50,7 +50,111 @@ def strings(value, place):
     return set(value)
 
 
-def resolve(project):
+def catalog_id(value, place):
+    if not isinstance(value, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*", value):
+        raise ProjectError(f"invalid {place}: {value!r}")
+
+
+def release_version(value, place):
+    number = r"(?:0|[1-9][0-9]*)"
+    if not isinstance(value, str) or not re.fullmatch(rf"{number}\.{number}\.{number}", value):
+        raise ProjectError(f"{place} must be a stable major.minor.patch version")
+
+
+def contract_major(value, place):
+    if type(value) is not int or value < 1:
+        raise ProjectError(f"{place} must be a positive integer contract major")
+
+
+def read_manifest(root, relative, digests):
+    raw = (root / relative).read_bytes()
+    digests[relative.as_posix()] = sha(raw)
+    try:
+        data = json.loads(raw, object_pairs_hook=unique_keys)
+    except (ValueError, UnicodeDecodeError) as error:
+        raise ProjectError(f"{relative}: {error}") from error
+    if not isinstance(data, dict) or type(data.get("schema")) is not int or data["schema"] != 1:
+        raise ProjectError(f"unsupported manifest schema in {relative}")
+    return data
+
+
+@dataclass
+class HostCatalog:
+    host: dict
+    component: dict
+    bindings: dict
+    digests: dict
+
+
+def validate_host_catalog(root, host):
+    fields(host, {"schema", "target", "application", "exclusive_resources",
+                  "capabilities", "providers"}, "host catalog")
+    if host["target"] != TARGET:
+        raise ProjectError("catalog target does not match Linux x86_64 GCC backend")
+    resources = strings(host["exclusive_resources"], "host exclusive_resources")
+    for resource in resources:
+        catalog_id(resource, "resource id")
+    capabilities = host["capabilities"]
+    if not isinstance(capabilities, dict) or not isinstance(host["providers"], dict):
+        raise ProjectError("capabilities and providers must be objects")
+    for cap, definition in capabilities.items():
+        catalog_id(cap, "capability id")
+        fields(definition, {"major", "contract"}, cap)
+        contract_major(definition["major"], cap)
+        if not isinstance(definition["contract"], str) or not definition["contract"].strip():
+            raise ProjectError(f"empty capability contract: {cap}")
+
+    bindings = {}
+    for provider, definition in host["providers"].items():
+        catalog_id(provider, "provider id")
+        fields(definition, {"version", "provides", "contract_major", "binding_source"}, provider)
+        release_version(definition["version"], provider)
+        cap = definition["provides"]
+        catalog_id(cap, "provided capability")
+        contract_major(definition["contract_major"], provider)
+        if cap not in capabilities or capabilities[cap]["major"] != definition["contract_major"]:
+            raise ProjectError(f"incompatible provider contract: {provider} for {cap}")
+        if cap in bindings:
+            raise ProjectError(f"multiple build-time providers for {cap}: {bindings[cap]}, {provider}")
+        source = definition["binding_source"]
+        if not isinstance(source, str) or not source:
+            raise ProjectError(f"invalid binding_source for {provider}")
+        path = (root / source).resolve()
+        if (not path.is_relative_to((root / "sdk").resolve()) or path.suffix != ".c"
+                or path.relative_to(root).as_posix() != source or not path.is_file()):
+            raise ProjectError(f"missing or noncanonical SDK binding_source for {provider}: {source}")
+        bindings[cap] = provider
+
+    return bindings
+
+
+def load_catalog(root):
+    root = root.resolve()
+    digests = {}
+    host = read_manifest(root, HOST_CATALOG, digests)
+    bindings = validate_host_catalog(root, host)
+    application = host["application"]
+    capabilities = host["capabilities"]
+    catalog_id(application, "application id")
+    component = read_manifest(root, Path("components") / application / "component.json", digests)
+    fields(component, {"schema", "id", "version", "requires", "exclusive_resources"}, application)
+    if component["id"] != application:
+        raise ProjectError(f"component id must match catalog application {application}")
+    release_version(component["version"], application)
+    if not isinstance(component["requires"], dict):
+        raise ProjectError(f"{application}.requires must map capability ids to contract majors")
+    for cap, major in component["requires"].items():
+        catalog_id(cap, "required capability")
+        contract_major(major, cap)
+        if cap not in capabilities or capabilities[cap]["major"] != major:
+            raise ProjectError(f"incompatible required contract: {application} requires {cap} v{major}")
+    claimed = strings(component["exclusive_resources"], "component exclusive_resources")
+    if claimed.difference(host["exclusive_resources"]):
+        raise ProjectError(f"{application} claims an unknown exclusive resource")
+    return HostCatalog(host, component, bindings, digests)
+
+
+def resolve(project, catalog):
     fields(project, {"schema", "name", "target", "components", "requires",
                      "providers", "claims"}, "project")
     if type(project["schema"]) is not int or project["schema"] != 1:
@@ -60,15 +164,17 @@ def resolve(project):
         raise ProjectError("invalid project name")
     if project["target"] != TARGET:
         raise ProjectError(f"unsupported target: {project['target']}. Supported: {TARGET}")
-    if strings(project["components"], "components") != {"frame.demo"}:
-        raise ProjectError("unsupported component selection; expected frame.demo")
-    required = DEMO_CAPS | strings(project["requires"], "requires")
+    host, component = catalog.host, catalog.component
+    application = component["id"]
+    if strings(project["components"], "components") != {application}:
+        raise ProjectError(f"unsupported component selection; expected {application}")
+    required = component["requires"].keys() | strings(project["requires"], "requires")
     choices = project["providers"]
     if not isinstance(choices, dict) or choices.keys() - required:
         raise ProjectError("providers must map required capabilities to implementations")
     selected = {}
     for cap in sorted(required):
-        available = HOST_PROVIDERS.get(cap, [])
+        available = [catalog.bindings[cap]] if cap in catalog.bindings else []
         if not available:
             raise ProjectError(f"unsatisfied capability: {cap} for target linux/x86_64")
         chosen = choices.get(cap, available[0])
@@ -82,14 +188,18 @@ def resolve(project):
     for claim in claims:
         fields(claim, {"resource", "owner"}, "claim")
         resource, owner = claim["resource"], claim["owner"]
-        if resource != "stdio.stdout" or not isinstance(owner, str) or not owner.strip():
+        if resource not in host["exclusive_resources"] or not isinstance(owner, str) or not owner.strip():
             raise ProjectError(f"invalid resource claim: {claim}")
         if resource in owners:
             raise ProjectError(f"exclusive resource conflict: {resource}: {owners[resource]} / {owner}")
         owners[resource] = owner
-    if owners.get("stdio.stdout") != "frame.demo":
-        raise ProjectError("frame.demo requires an exclusive claim on stdio.stdout")
-    return {"providers": selected, "owners": owners}
+    for resource in component["exclusive_resources"]:
+        if owners.get(resource) != application:
+            raise ProjectError(f"{application} requires an exclusive claim on {resource}")
+    return {"providers": selected, "owners": owners,
+            "components": {application: component["version"]},
+            "provider_versions": {p: host["providers"][p]["version"] for p in selected.values()},
+            "contract_majors": {cap: host["capabilities"][cap]["major"] for cap in selected}}
 
 
 def encoded(value):
@@ -122,7 +232,7 @@ def build_env():
             "SOURCE_DATE_EPOCH": "315532800"}
 
 
-def lock_data(project, result):
+def lock_data(project, result, metadata):
     if sys.platform != "linux" or platform.machine() != "x86_64":
         raise ProjectError("this backend requires a Linux x86_64 build host")
     gcc, make = shutil.which("gcc"), shutil.which("make")
@@ -136,7 +246,8 @@ def lock_data(project, result):
     if SDK / "Makefile" not in files:
         raise ProjectError("SDK Makefile is missing")
     sources = {str(p.relative_to(ROOT)): file_hash(p) for p in files}
-    return {"format": 1, "project": project, "configuration_sha256": sha(encoded(project)),
+    return {"format": 2, "project": project, "configuration_sha256": sha(encoded(project)),
+            "metadata_sha256": metadata,
             "resolution": result, "tools": tools, "compiler_target": triple,
             "sources": sources, "cli_sha256": file_hash(Path(__file__))}
 
@@ -160,8 +271,9 @@ def make_sdk(target, *assignments):
 
 def run(args):
     project = json.loads(args.project.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-    selection = resolve(project)
-    lock = encoded(lock_data(project, selection))
+    catalog = load_catalog(ROOT)
+    selection = resolve(project, catalog)
+    lock = encoded(lock_data(project, selection, catalog.digests))
     out = args.out_dir.resolve()
     if out == SDK or SDK in out.parents:
         raise ProjectError("choose an output directory outside sdk/")

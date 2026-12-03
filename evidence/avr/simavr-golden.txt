@@ -1,0 +1,10 @@
+XP-006 | ATmega328P | 16 MHz | USART0 9600 8N1 | simavr 1.6
+Replay: make -C ports/avr golden-sim
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+elf_sha256 6659413ad9a307f333be367781e126c190ad2c27bc1d8a57f05f5339eccec66c
+bad-empty-crc PASS 0 octets []
+empty PASS 5 octets [7e 00 e1 f0 7e]
+escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+bad-abc-crc PASS 0 octets []
+abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]
+continuous_session PASS

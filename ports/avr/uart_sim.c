@@ -1,9 +1,9 @@
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
 #include <avr_uart.h>
 #include <sim_avr.h>
 #include <sim_elf.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
 
 typedef struct {
     uint8_t bytes[64];
@@ -11,9 +11,8 @@ typedef struct {
     uint8_t latest;
 } recording;
 
-static void on_byte(struct avr_irq_t *irq, uint32_t value, void *context)
-{
-    recording *out = context;
+static void on_byte(struct avr_irq_t* irq, uint32_t value, void* context) {
+    recording* out = context;
     (void)irq;
     out->latest = (uint8_t)value;
     if (out->count < sizeof out->bytes) {
@@ -22,8 +21,7 @@ static void on_byte(struct avr_irq_t *irq, uint32_t value, void *context)
     ++out->count;
 }
 
-static int advance(avr_t *avr, avr_cycle_count_t delta)
-{
+static int advance(avr_t* avr, avr_cycle_count_t delta) {
     avr_cycle_count_t end = avr->cycle + delta;
     while (avr->cycle < end) {
         int state = avr_run(avr);
@@ -34,9 +32,8 @@ static int advance(avr_t *avr, avr_cycle_count_t delta)
     return 1;
 }
 
-static int exchange(avr_t *avr, avr_irq_t *input, recording *out,
-                    const uint8_t *frame, size_t length, int expect_echo)
-{
+static int capture(avr_t* avr, avr_irq_t* input, recording* out,
+                   const uint8_t* frame, size_t length) {
     size_t i;
     out->count = 0;
     for (i = 0; i < length; ++i) {
@@ -45,7 +42,12 @@ static int exchange(avr_t *avr, avr_irq_t *input, recording *out,
             return 0;
         }
     }
-    if (!advance(avr, 250000)) {
+    return advance(avr, 250000) && out->count <= sizeof out->bytes;
+}
+
+static int exchange(avr_t* avr, avr_irq_t* input, recording* out,
+                    const uint8_t* frame, size_t length, int expect_echo) {
+    if (!capture(avr, input, out, frame, length)) {
         return 0;
     }
     if (expect_echo) {
@@ -54,20 +56,50 @@ static int exchange(avr_t *avr, avr_irq_t *input, recording *out,
     return out->count == 0;
 }
 
-int main(int argc, char **argv)
-{
+/* Each input record has a big-endian 16-bit wire length followed by octets. */
+static int replay(avr_t* avr, avr_irq_t* input, recording* out) {
+    uint8_t wire[518]; /* Maximum encoded v1 frame, including delimiters. */
+    int first;
+    int seen = 0;
+    while ((first = getchar()) != EOF) {
+        int second = getchar();
+        size_t length;
+        size_t i;
+        if (second == EOF) {
+            return 0;
+        }
+        length = ((size_t)first << 8) | (unsigned)second;
+        if (length == 0 || length > sizeof wire ||
+            fread(wire, 1, length, stdin) != length ||
+            !capture(avr, input, out, wire, length)) {
+            return 0;
+        }
+        fputs("capture ", stdout);
+        for (i = 0; i < out->count; ++i) {
+            printf("%02x", (unsigned)out->bytes[i]);
+        }
+        putchar('\n');
+        seen = 1;
+    }
+    return seen && !ferror(stdin);
+}
+
+int main(int argc, char** argv) {
     static const uint8_t corrupt[] = {0x7e, 0x00, 0xe1, 0xf1, 0x7e};
     static const uint8_t empty[] = {0x7e, 0x00, 0xe1, 0xf0, 0x7e};
-    static const uint8_t escaped[] = {0x7e, 0x02, 0x7d, 0x5d, 0x7d, 0x5e, 0x43, 0xa0, 0x7e};
+    static const uint8_t escaped[] = {0x7e, 0x02, 0x7d, 0x5d, 0x7d,
+                                      0x5e, 0x43, 0xa0, 0x7e};
     elf_firmware_t fw = {0};
     recording out = {0};
     int contracts = argc == 3 && strcmp(argv[2], "--contracts") == 0;
+    int replay_mode = argc == 3 && strcmp(argv[2], "--replay") == 0;
     uint32_t flags = 0;
     int ok = 0;
-    avr_t *avr;
-    avr_irq_t *input;
-    avr_irq_t *output;
-    if ((argc != 2 && !contracts) || elf_read_firmware(argv[1], &fw) != 0) {
+    avr_t* avr;
+    avr_irq_t* input;
+    avr_irq_t* output;
+    if ((argc != 2 && !contracts && !replay_mode) ||
+        elf_read_firmware(argv[1], &fw) != 0) {
         return 1;
     }
     avr = avr_make_mcu_by_name("atmega328p");
@@ -82,22 +114,29 @@ int main(int argc, char **argv)
     if (input && output) {
         avr_irq_register_notify(output, on_byte, &out);
         if (contracts) {
-            while (avr->cycle < 100000000 && out.latest != 0xa5 && out.latest != 0xf1) {
+            while (avr->cycle < 100000000 && out.latest != 0xa5 &&
+                   out.latest != 0xf1) {
                 if (!advance(avr, 2000)) {
                     break;
                 }
             }
             ok = out.latest == 0xa5;
+        } else if (replay_mode) {
+            ok = advance(avr, 5000) && replay(avr, input, &out);
         } else {
-            ok = advance(avr, 5000) && exchange(avr, input, &out, corrupt, sizeof corrupt, 0)
-                && exchange(avr, input, &out, empty, sizeof empty, 1)
-                && exchange(avr, input, &out, escaped, sizeof escaped, 1);
+            ok = advance(avr, 5000) &&
+                 exchange(avr, input, &out, corrupt, sizeof corrupt, 0) &&
+                 exchange(avr, input, &out, empty, sizeof empty, 1) &&
+                 exchange(avr, input, &out, escaped, sizeof escaped, 1);
         }
     }
     printf("Simulated %llu CPU cycles\n", (unsigned long long)avr->cycle);
     avr_terminate(avr);
     if (contracts) {
-        puts(ok ? "PASS shared sdk/tests/link_contracts.c on ATmega328P" : "FAIL target contracts");
+        puts(ok ? "PASS shared sdk/tests/link_contracts.c on ATmega328P"
+                : "FAIL target contracts");
+    } else if (replay_mode) {
+        puts(ok ? "Completed USART0 replay" : "Failed USART0 replay");
     } else {
         puts(ok ? "PASS USART0 CRC rejection, recovery and escaped binary echo"
                 : "FAIL USART0 response");

@@ -1,0 +1,16 @@
+vectors link-v1.json sha256=884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+Renode v1.17.1
+bare eb5a6db82cb00080f0be5528cd941c71366744b5d905866d057dc7dccaf01457
+  bad-empty-crc: 0 octets []
+  empty: 5 octets [7e 00 e1 f0 7e]
+  escaped: 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+  bad-abc-crc: 0 octets []
+  abc: 8 octets [7e 03 61 62 63 82 ca 7e]
+PASS
+freertos 8fdf2f76f72e2b895470870531fa4ca19bfc5b089d1c1210ff4c49e07d0d8dc8
+  bad-empty-crc: 0 octets []
+  empty: 5 octets [7e 00 e1 f0 7e]
+  escaped: 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]
+  bad-abc-crc: 0 octets []
+  abc: 8 octets [7e 03 61 62 63 82 ca 7e]
+PASS

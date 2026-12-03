@@ -1,0 +1,63 @@
+name: XPlat host and product checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: Host contracts and product package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the committed style comparison
+        id: baseline
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          base=""
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            base=$(git rev-parse --verify "$PR_BASE^{commit}")
+          elif [[ -n "$PUSH_BEFORE" ]] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            base=$PUSH_BEFORE
+          else
+            # New refs, manual runs and rewritten history may lack a push base.
+            upstream=$(git merge-base "refs/remotes/origin/$DEFAULT_BRANCH" HEAD 2>/dev/null || true)
+            if [[ -n "$upstream" && "$upstream" != "$(git rev-parse HEAD)" ]]; then
+              base=$upstream
+            elif git merge-base --is-ancestor refs/tags/sample-0.1 HEAD 2>/dev/null; then
+              base=$(git rev-parse 'refs/tags/sample-0.1^{commit}')
+            elif git rev-parse --verify --quiet HEAD^ >/dev/null; then
+              base=$(git rev-parse HEAD^)
+            else
+              base=$(git mktree </dev/null)
+            fi
+          fi
+          echo "XPLAT_STYLE_BASE=$base" >> "$GITHUB_ENV"
+          if git diff --quiet --diff-filter=ACMRT "$base" HEAD -- '*.c' '*.h' \
+              ':(exclude)evidence/**' ':(exclude)packages/**' ':(exclude)licenses/**' ':(exclude)vendors/**'; then
+            echo 'format=false' >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            [[ "$status" == 1 ]] || exit "$status"
+            echo 'format=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install clang-format 14 for changed C sources
+        if: steps.baseline.outputs.format == 'true'
+        run: |
+          if ! command -v clang-format-14 >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends clang-format-14
+          fi
+      - name: Check style, plan, SDK, model and packages
+        run: bash tools/check.sh

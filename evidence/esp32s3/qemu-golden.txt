@@ -1,0 +1,9 @@
+vectors link-v1.json sha256=884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+Adding SPI flash device
+qemu-system-xtensa: terminating on signal 15 from pid 13522 (python3)
+bad-empty-crc PASS no echo (400 ms)
+empty PASS echo 7e 00 e1 f0 7e
+escaped PASS echo 7e 02 7d 5d 7d 5e 43 a0 7e
+bad-abc-crc PASS no echo (400 ms)
+abc PASS echo 7e 03 61 62 63 82 ca 7e
+esp32s3 QEMU reached app_main; UART1 replay passed

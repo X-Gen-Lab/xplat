@@ -1,0 +1,102 @@
+Python 3.12.14
+x86_64-linux-gnu
+14.2.0
+GNU Make 4.4.1
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+configure OK: /tmp/tmp.5dZhvQrZwZ/first/host
+make: Entering directory '/workspace/xplat/sdk'
+/usr/bin/gcc  -Os -std=c99 -Wall -Wextra -Wpedantic -Werror -Iinclude src/xplat_link.c examples/host_demo.c  -o "/tmp/tmpm29bdwqi/host-demo"
+make: Leaving directory '/workspace/xplat/sdk'
+make: Entering directory '/workspace/xplat/sdk'
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+make: Leaving directory '/workspace/xplat/sdk'
+host link loopback OK (3 payload octets, CRC verified)
+PACKAGE /tmp/tmp.5dZhvQrZwZ/first/host/host-demo.zip SHA256 21450603564ac5e02fe652d0641b8237e2b512e95e1855db6fc7fb7ed4c7463f
+package OK: /tmp/tmp.5dZhvQrZwZ/first/host
+configure OK: /tmp/tmp.5dZhvQrZwZ/second/host
+make: Entering directory '/workspace/xplat/sdk'
+/usr/bin/gcc  -Os -std=c99 -Wall -Wextra -Wpedantic -Werror -Iinclude src/xplat_link.c examples/host_demo.c  -o "/tmp/tmp_59_nq_i/host-demo"
+make: Leaving directory '/workspace/xplat/sdk'
+make: Entering directory '/workspace/xplat/sdk'
+PASS link contracts: wire vectors, split points, CRC, resync, bounds, 256 lengths, instance isolation (context=16 C bytes)
+make: Leaving directory '/workspace/xplat/sdk'
+host link loopback OK (3 payload octets, CRC verified)
+PACKAGE /tmp/tmp.5dZhvQrZwZ/second/host/host-demo.zip SHA256 21450603564ac5e02fe652d0641b8237e2b512e95e1855db6fc7fb7ed4c7463f
+package OK: /tmp/tmp.5dZhvQrZwZ/second/host
+test_ambiguous_compiled_provider (test_catalog.HostCatalogTests.test_ambiguous_compiled_provider) ... ok
+test_component_resource_must_exist (test_catalog.HostCatalogTests.test_component_resource_must_exist) ... ok
+test_duplicate_json_key_in_manifest (test_catalog.HostCatalogTests.test_duplicate_json_key_in_manifest) ... ok
+test_implicit_dependencies_and_versions (test_catalog.HostCatalogTests.test_implicit_dependencies_and_versions) ... ok
+test_incompatible_component_contract (test_catalog.HostCatalogTests.test_incompatible_component_contract) ... ok
+test_missing_binding_source (test_catalog.HostCatalogTests.test_missing_binding_source) ... ok
+test_missing_compiled_provider (test_catalog.HostCatalogTests.test_missing_compiled_provider) ... ok
+test_provider_major_mismatch (test_catalog.HostCatalogTests.test_provider_major_mismatch) ... ok
+test_raw_metadata_drift_preserves_lock (test_catalog.HostCatalogTests.test_raw_metadata_drift_preserves_lock) ... ok
+test_reject_unversioned_component (test_catalog.HostCatalogTests.test_reject_unversioned_component) ... ok
+test_schema_revision_mismatch (test_catalog.HostCatalogTests.test_schema_revision_mismatch) ... ok
+test_conflict_explains_both_owners (test_cli.CliTest.test_conflict_explains_both_owners) ... ok
+test_lock_drift_preserves_original (test_cli.CliTest.test_lock_drift_preserves_original) ... ok
+test_package_evidence_and_determinism (test_cli.CliTest.test_package_evidence_and_determinism) ... ok
+test_reject_missing_capability (test_cli.CliTest.test_reject_missing_capability) ... ok
+test_reject_provider (test_cli.CliTest.test_reject_provider) ... ok
+test_reject_target (test_cli.CliTest.test_reject_target) ... ok
+test_reject_unknown_field (test_cli.CliTest.test_reject_unknown_field) ... ok
+test_adopt_and_preserve_human_metadata_ignore_pr (test_github_plan.GithubPlanTests.test_adopt_and_preserve_human_metadata_ignore_pr) ... ok
+test_all_pages_fetched (test_github_plan.GithubPlanTests.test_all_pages_fetched) ... ok
+test_ambiguous_match_blocks_before_writes (test_github_plan.GithubPlanTests.test_ambiguous_match_blocks_before_writes) ... ok
+test_offline_and_explicit_write_target (test_github_plan.GithubPlanTests.test_offline_and_explicit_write_target) ... ok
+test_synced_twice_and_dependency_issue_links (test_github_plan.GithubPlanTests.test_synced_twice_and_dependency_issue_links) ... ok
+test_validation_and_topological_order (test_github_plan.GithubPlanTests.test_validation_and_topological_order) ... ok
+test_host_vectors (test_link_vectors.LinkGoldenVectors.test_host_vectors) ... ok
+test_board_revision (test_product.ProductTest.test_board_revision) ... ok
+test_cross_device_substitution (test_product.ProductTest.test_cross_device_substitution) ... ok
+test_digest_failure_keeps_previous_package (test_product.ProductTest.test_digest_failure_keeps_previous_package) ... ok
+test_hex_checksums_and_repeated_record (test_product.ProductTest.test_hex_checksums_and_repeated_record) ... ok
+test_idf_reserved_partition_mismatch (test_product.ProductTest.test_idf_reserved_partition_mismatch) ... ok
+test_incomplete_native_images (test_product.ProductTest.test_incomplete_native_images) ... ok
+test_incomplete_product (test_product.ProductTest.test_incomplete_product) ... ok
+test_relative_path (test_product.ProductTest.test_relative_path) ... ok
+test_role (test_product.ProductTest.test_role) ... ok
+test_slot_outside_flash (test_product.ProductTest.test_slot_outside_flash) ... ok
+test_slot_overlap (test_product.ProductTest.test_slot_overlap) ... ok
+test_three_boards_five_image_roles (test_product.ProductTest.test_three_boards_five_image_roles) ... ok
+test_truncated_partition (test_product.ProductTest.test_truncated_partition) ... ok
+test_verified_members_and_deterministic_order (test_product.ProductTest.test_verified_members_and_deterministic_order) ... ok
+test_changed_package_rejected (test_release_verify.ReleaseVerificationTests.test_changed_package_rejected) ... ok
+test_changed_signature_rejected (test_release_verify.ReleaseVerificationTests.test_changed_signature_rejected) ... ok
+test_pinned_key_accepts_release (test_release_verify.ReleaseVerificationTests.test_pinned_key_accepts_release) ... ok
+test_replacement_signer_and_key_fail_original_pin (test_release_verify.ReleaseVerificationTests.test_replacement_signer_and_key_fail_original_pin) ... ok
+test_wrong_key_rejected_even_with_its_own_pin (test_release_verify.ReleaseVerificationTests.test_wrong_key_rejected_even_with_its_own_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 2.436s
+
+OK
+vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec
+bad-empty-crc PASS BAD_FRAME
+empty PASS FRAME  7e00e1f07e
+escaped PASS FRAME 7d7e 7e027d5d7d5e43a07e
+bad-abc-crc PASS BAD_FRAME
+abc PASS FRAME 616263 7e0361626382ca7e
+continuous_stream PASS
+test_cut_after_attempt_marker_recovers_confirmed (test_ab_update.UpdateTests.test_cut_after_attempt_marker_recovers_confirmed) ... ok
+test_cut_after_confirmation_persists_and_slots_can_reverse (test_ab_update.UpdateTests.test_cut_after_confirmation_persists_and_slots_can_reverse) ... ok
+test_cut_at_every_staging_boundary (test_ab_update.UpdateTests.test_cut_at_every_staging_boundary) ... ok
+test_cut_during_revert_is_idempotent (test_ab_update.UpdateTests.test_cut_during_revert_is_idempotent) ... ok
+test_invalid_input_preserves_storage (test_ab_update.UpdateTests.test_invalid_input_preserves_storage) ... ok
+test_pending_trial_protects_slots_and_confirmation (test_ab_update.UpdateTests.test_pending_trial_protects_slots_and_confirmation) ... ok
+test_readback_mismatch_leaves_old_image_bootable (test_ab_update.UpdateTests.test_readback_mismatch_leaves_old_image_bootable) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+PRODUCT /tmp/tmp.5dZhvQrZwZ/first/three-board.zip SHA256 1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039
+PRODUCT /tmp/tmp.5dZhvQrZwZ/second/three-board.zip SHA256 1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039
+21450603564ac5e02fe652d0641b8237e2b512e95e1855db6fc7fb7ed4c7463f  /tmp/tmp.5dZhvQrZwZ/first/host/host-demo.zip
+1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039  /tmp/tmp.5dZhvQrZwZ/first/three-board.zip
