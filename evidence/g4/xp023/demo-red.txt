@@ -1,0 +1,20 @@
+test_replay_from_cli (test_fleet_demo.FleetDemoTest.test_replay_from_cli) ... FAIL
+
+======================================================================
+FAIL: test_replay_from_cli (test_fleet_demo.FleetDemoTest.test_replay_from_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xplat-g4-fleet/tests/test_fleet_demo.py", line 19, in test_replay_from_cli
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/xplat-g4-fleet/fleet/__main__.py", line 8, in <module>
+    from .scenarios import run_rollout, run_telemetry
+ImportError: cannot import name 'run_rollout' from 'fleet.scenarios' (/tmp/xplat-g4-fleet/fleet/scenarios.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (failures=1)
