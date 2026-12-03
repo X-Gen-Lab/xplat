@@ -1,0 +1,26 @@
+[(1, 'lo')]
+Python 3.12.14
+x86_64-linux-gnu
+14.2.0
+test_backtracks_if_preferred_release_has_missing_dependency (test_registry.RegistryTests.test_backtracks_if_preferred_release_has_missing_dependency) ... ok
+test_corrupt_or_missing_blob_preserves_output_and_lock (test_registry.RegistryTests.test_corrupt_or_missing_blob_preserves_output_and_lock) ... ok
+test_cycle_and_zero_major_caret_rejected (test_registry.RegistryTests.test_cycle_and_zero_major_caret_rejected) ... ok
+test_lock_cannot_overwrite_authoritative_inputs (test_registry.RegistryTests.test_lock_cannot_overwrite_authoritative_inputs) ... ok
+test_lock_tamper_and_restore_to_nonempty_are_atomic (test_registry.RegistryTests.test_lock_tamper_and_restore_to_nonempty_are_atomic) ... ok
+test_missing_and_conflicting_dependencies_report_both_requesters (test_registry.RegistryTests.test_missing_and_conflicting_dependencies_report_both_requesters) ... ok
+test_publication_is_immutable_and_concurrent (test_registry.RegistryTests.test_publication_is_immutable_and_concurrent) ... ok
+test_source_escape_symlink_and_package_name_escape_rejected (test_registry.RegistryTests.test_source_escape_symlink_and_package_name_escape_rejected) ... ok
+test_tampered_snapshot_refused_before_destination_creation (test_registry.RegistryTests.test_tampered_snapshot_refused_before_destination_creation) ... ok
+test_two_releases_restore_and_compile_without_sources_or_live_index (test_registry.RegistryTests.test_two_releases_restore_and_compile_without_sources_or_live_index) ... ok
+test_publish_lock_restore_and_compile_each_release (test_registry_example.OfflineConsumer.test_publish_lock_restore_and_compile_each_release) ... publish OK, snapshot SHA-256 a992370e3253e6f7c751ef49a02fcb28d25823de4a19c088f4b9551ca5e3166e
+lock OK, snapshot SHA-256 a992370e3253e6f7c751ef49a02fcb28d25823de4a19c088f4b9551ca5e3166e
+publish OK, snapshot SHA-256 521c957bc75f863359384f9d5868f6b89ac0c3f8731c0e70d5ce9a0cd4ad01cc
+lock OK, snapshot SHA-256 521c957bc75f863359384f9d5868f6b89ac0c3f8731c0e70d5ce9a0cd4ad01cc
+restore OK, snapshot SHA-256 a992370e3253e6f7c751ef49a02fcb28d25823de4a19c088f4b9551ca5e3166e
+restore OK, snapshot SHA-256 521c957bc75f863359384f9d5868f6b89ac0c3f8731c0e70d5ce9a0cd4ad01cc
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.384s
+
+OK

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "sample.saturate",
+  "version": "1.0.0",
+  "requires": {},
+  "exclusive_resources": []
+}

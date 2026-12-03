@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "reference.app",
+  "dependencies": {
+    "sample.saturate": "^1.0.0"
+  }
+}

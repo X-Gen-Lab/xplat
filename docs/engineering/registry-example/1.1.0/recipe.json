@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "source": "xplat:docs/engineering/registry-example/1.1.0",
+  "license": "LicenseRef-XPlat-Internal",
+  "manifest": "component.json",
+  "dependencies": {},
+  "files": {
+    "include/saturate.h": "saturate.h"
+  }
+}
