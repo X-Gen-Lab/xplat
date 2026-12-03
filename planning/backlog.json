@@ -122,12 +122,12 @@
         "同一任务重跑无重复条目"
       ],
       "evidence": [
-        "目标 owner/repo",
-        "issue/PR URL、run ID、提交 SHA 与检查结果",
-        "缺权限时记录受限操作"
+        "公开仓库 https://github.com/X-Gen-Lab/xplat，6 个里程碑和 28 个 Issue 复跑编号一致",
+        "https://github.com/X-Gen-Lab/xplat/issues/5 与 https://github.com/X-Gen-Lab/xplat/pull/27",
+        "提交 101fbb404fd7d515df1aa08fe254ba61d0eb87fa 的 PR 检查成功 https://github.com/X-Gen-Lab/xplat/actions/runs/47013840041"
       ],
       "role": "AI 交付工程师",
-      "state": "blocked"
+      "state": "done"
     },
     {
       "id": "XP-006",

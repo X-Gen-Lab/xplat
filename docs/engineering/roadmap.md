@@ -25,9 +25,9 @@ AI 项目负责人维护范围、任务依赖和验收表，自动选择可做�
 | D1–D10 或待权利人提供 | XP-007 盘点存量协议和 Boot；XP-008 接入首台真板 | 发布、BSP → 独立验证 | 资产授权或替代范围有记录；真板修订、工具、刷写、抓取和实测资源预算可复核 |
 | 待条件齐备 | XP-009 G0 评审与授权记录 | 项目负责人 → 发起人及接收方 | 能从每项门槛定位真实证据、未决事项、成本与范围决议 |
 
-本轮已核对原包并建立本地 main 基线 b70b8a9、标签 sample-0.1，XP-001 已完成。本轮本地检查及复核已完成 XP-002、003、004 与 006；证据见 evidence/governance 和 docs/engineering/protocol-evidence.md。XP-007 的公开资产盘点已完成，历史产品与许可缺口见 docs/engineering/reuse.md。组织建仓 API 返回 HTTP 403，XP-005 目前为 blocked，远端项目、PR 和 CI 运行仅在有可核验链接后记为完成。
+公开仓库已接收 main、标签 sample-0.1 和实施分支的完整历史。首轮同步建立了 6 个里程碑和 28 个 Issue，复跑保留了原有编号且未创建重复条目。PR #27 的首次提交 101fbb404fd7d515df1aa08fe254ba61d0eb87fa 通过了推送和 PR 两类 GitHub Actions 检查，共通过 44 项工程测试和 7 项升级模型测试。XP-005 已达到远端接入验收条件。[公开仓库](https://github.com/X-Gen-Lab/xplat) · [XP-005](https://github.com/X-Gen-Lab/xplat/issues/5) · [首个 PR](https://github.com/X-Gen-Lab/xplat/pull/27) · [推送检查](https://github.com/X-Gen-Lab/xplat/actions/runs/47013723342) · [PR 检查](https://github.com/X-Gen-Lab/xplat/actions/runs/47013840041)
 
-远端已启动时，首轮优先把 XP-002、003、004 分开评审，遇到依赖使用已有稳定基线或按依赖顺序合并。未连接远端时，保存本地提交及验证结果。XP-005 按权限继续排队；本地通过的结果可以推进 G1 的开发性工作。跟踪状态字段中，ready 已具备进入实施的条件，planned 已排程，blocked 需要外部条件，done 表示该条任务自身验收完成。Milestone 的交付状态由阶段门记录确定。
+XP-001 的样机基线见 sample-0.1。XP-002、003、004 与 006 的实现与验收记录在 PR #27 中按提交追踪。XP-007 已完成公开资产盘点，历史产品与许可缺口仍在对应 Issue 中跟踪。后续变更按任务依赖评审和合并。台账中 ready 表示可实施，planned 表示已排程，blocked 表示需要外部条件，done 表示该任务的验收条件已满足。[实施 PR](https://github.com/X-Gen-Lab/xplat/pull/27) · [资产盘点](reuse.md) · [五组运行证据](protocol-evidence.md)
 
 ## G0–G5 交付门与关键路径
 
