@@ -1,0 +1,42 @@
+name: 缺陷、构建或测试失败
+description: 提供可复现的输入、实际结果和受影响组合
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期行为与实际结果
+      description: 附相关契约、错误码或产品清单项。
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: 提交或交付包版本
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: 执行环境与准确目标
+      description: Host 填系统、架构及工具版本。MCU 填精确料号、板卡及修订、编译器、SDK、OS 或裸机模式。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最短复现步骤与证据
+      description: 给出命令、输入、失败输出、锁文件或镜像摘要。实板故障另附复位原因、硬件接线及仪器条件。
+    validations:
+      required: true
+  - type: dropdown
+    id: observed
+    attributes:
+      label: 直接观察到此现象的环境
+      options:
+        - Host 与构建工具
+        - Host 或芯片仿真模型
+        - 交叉编译与链接
+        - 实板
+        - 多板或量产工位
+    validations:
+      required: true
