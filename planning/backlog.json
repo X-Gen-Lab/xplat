@@ -395,10 +395,11 @@
       ],
       "evidence": [
         "G2 决议、CLI 会话、锁及运行证据索引",
-        "docs/engineering/workspace.md 实现仓外建项、工具诊断以及原生构建所有者；全矩阵真实安装/调试和现场数据待验。"
+        "docs/engineering/workspace.md 实现仓外建项、工具诊断以及原生构建所有者；全矩阵真实安装/调试和现场数据待验。",
+        "独立 Ubuntu runner 对七配置、十九个工件进行跨机器复核；工具文档、板清单和调试准备可重放。五行正式签收仍需 XP-014/017。"
       ],
       "role": "AI 独立验证工程师",
-      "state": "in_progress"
+      "state": "blocked"
     },
     {
       "id": "XP-019",
@@ -435,10 +436,11 @@
         "错板、错签及低于门限版本被拒，恢复时仍按产品策略授权"
       ],
       "evidence": [
-        "独立 ELF/map、状态日志、拒绝向量与恢复镜像"
+        "独立 ELF/map、状态日志、拒绝向量与恢复镜像",
+        "ports/g474boot/ 独立构建 Boot、App、Recovery 和 UFI1 封套；真实 NOR 驱动的实板写入及电源故障试验等待工位。"
       ],
       "role": "AI 更新工程师",
-      "state": "in_progress"
+      "state": "blocked"
     },
     {
       "id": "XP-021",
@@ -454,10 +456,11 @@
         "平台记录原生状态，与所签产品策略一致"
       ],
       "evidence": [
-        "S3 OTA 配置、板号、实板重启与回滚记录"
+        "S3 OTA 配置、板号、实板重启与回滚记录",
+        "ports/esp32s3/ota/、evidence/ota-s3/ 记录 IDF 原生 RSA/PSS 真镜像、QEMU 试运行、自检拒绝、回退及重新冷启动。实际模组和生产信任配置待验。"
       ],
       "role": "AI BSP 工程师",
-      "state": "in_progress"
+      "state": "blocked"
     },
     {
       "id": "XP-022",
@@ -537,10 +540,11 @@
       ],
       "evidence": [
         "G4 决议、L6 报告、小批履历、实测速率与成本回测",
-        "SQLite 工位已支持每台单独追溯，获准批次、实物产线节拍和首测良率待提供。"
+        "SQLite 工位已支持每台单独追溯，获准批次、实物产线节拍和首测良率待提供。",
+        "factory.py report 与 evidence/factory/batch-model.json 已演练五个目录工位单元、部分未完成和首测分母；现场样本、批准阈值与工厂接收待提供。"
       ],
       "role": "AI 独立验证工程师",
-      "state": "in_progress"
+      "state": "blocked"
     },
     {
       "id": "XP-026",
@@ -559,10 +563,11 @@
       ],
       "evidence": [
         "RC 提交、镜像摘要对照表、SBOM 与离线还原记录",
-        "独立双 runner 重建、7 份锁、19 份载荷、SPDX 2.3 检查已提供；正式 RC 需完成五行产品资格。"
+        "独立双 runner 重建、7 份锁、19 份载荷、SPDX 2.3 检查已提供；正式 RC 需完成五行产品资格。",
+        "工程预览清单和独立运行器重建均可复验；正式候选仍受 XP-018/025 验收约束。"
       ],
       "role": "AI 发布工程师",
-      "state": "in_progress"
+      "state": "blocked"
     },
     {
       "id": "XP-027",
