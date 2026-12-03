@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "target": "g474-bare",
+    "board": "nucleo-g474re",
+    "revision": "contract-v1",
+    "execution": "bare",
+    "image": "app",
+    "variant": "demo"
+  },
+  "cwd": "/tmp/tmpzhdjcsdr/g474-bare-demo/second build/generations/e53cb7608bf964e3f8b90d9e7dc2ecc3f62464f2fa586ff2028b4160cdc9643b",
+  "argv": [
+    "openocd",
+    "-f",
+    "interface/stlink.cfg",
+    "-c",
+    "adapter serial 000000000000000000000001",
+    "-f",
+    "target/stm32g4x.cfg",
+    "-c",
+    "program app.elf verify reset exit"
+  ],
+  "sha256": "eb5a6db82cb00080f0be5528cd941c71366744b5d905866d057dc7dccaf01457",
+  "execute": false
+}

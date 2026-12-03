@@ -1,0 +1,12 @@
+test_board_flash_dry_run_and_recorder (test_locked_targets.LockedTargetTests.test_board_flash_dry_run_and_recorder) ... ok
+test_changed_source_in_another_checkout_is_rejected (test_locked_targets.LockedTargetTests.test_changed_source_in_another_checkout_is_rejected) ... ok
+test_clean_host_restore_from_detached_lock (test_locked_targets.LockedTargetTests.test_clean_host_restore_from_detached_lock) ... ok
+test_concurrent_publishers_reuse_complete_generation (test_locked_targets.LockedTargetTests.test_concurrent_publishers_reuse_complete_generation) ... ok
+test_drift_preserves_current (test_locked_targets.LockedTargetTests.test_drift_preserves_current) ... ok
+test_failed_backend_keeps_last_complete_generation (test_locked_targets.LockedTargetTests.test_failed_backend_keeps_last_complete_generation) ... ok
+test_incompatible_board_rejected (test_locked_targets.LockedTargetTests.test_incompatible_board_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.566s
+
+OK

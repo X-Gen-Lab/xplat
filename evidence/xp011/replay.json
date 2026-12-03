@@ -1,0 +1,69 @@
+[
+  {
+    "artifacts": {
+      "host-demo": "818fa72ba47e4571d3dedec4965a42e9f03f889ee1f78c93902abc0f44d6d6b3",
+      "host.map": "326e676d823fe7a6281563f0f9515e8e1ea3f62e2d6bad0026747ff1869fc3dd"
+    },
+    "identity": {
+      "board": "linux-x86-64",
+      "execution": "posix",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "host",
+      "variant": "demo"
+    },
+    "lock_sha256": "22038e3cc07cd8fca064a9350d707233df07d4456efd5f73b522fedd1e23769c",
+    "variant": "host-demo"
+  },
+  {
+    "artifacts": {
+      "link-echo.elf": "6659413ad9a307f333be367781e126c190ad2c27bc1d8a57f05f5339eccec66c",
+      "link-echo.hex": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c",
+      "link-echo.map": "bb35d908fb5047d1ab66b7188e27b9738bfea9a918e3152699b6f7aabb6fb0e8"
+    },
+    "identity": {
+      "board": "atmega328p-16mhz-ref",
+      "execution": "bare",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "avr",
+      "variant": "demo"
+    },
+    "lock_sha256": "6e9a9fea08bc13852b2a57a954841cd3ef362bfe2ea7c757aeeb08bc1dc8c4c9",
+    "variant": "avr-demo"
+  },
+  {
+    "artifacts": {
+      "app.bin": "31d37a7c77a88eb3fe4cf4c27901c0ce6b0ae8f14e0be5c580a75896a4aefa14",
+      "app.elf": "eb5a6db82cb00080f0be5528cd941c71366744b5d905866d057dc7dccaf01457",
+      "link.map": "e4d5926a54eb16bda474665b16bb799a1dafb324571d565956da5030bd19f64c"
+    },
+    "identity": {
+      "board": "nucleo-g474re",
+      "execution": "bare",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "g474-bare",
+      "variant": "demo"
+    },
+    "lock_sha256": "e53cb7608bf964e3f8b90d9e7dc2ecc3f62464f2fa586ff2028b4160cdc9643b",
+    "variant": "g474-bare-demo"
+  },
+  {
+    "artifacts": {
+      "app.bin": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601",
+      "app.elf": "8fdf2f76f72e2b895470870531fa4ca19bfc5b089d1c1210ff4c49e07d0d8dc8",
+      "link.map": "abe973cf1003b69ab2db444b82ddc271c0d0391d2174ea339745dce890670d0c"
+    },
+    "identity": {
+      "board": "nucleo-g474re",
+      "execution": "freertos",
+      "image": "app",
+      "revision": "contract-v1",
+      "target": "g474-freertos",
+      "variant": "demo"
+    },
+    "lock_sha256": "7944c1b723f491a05b3c1a213934bfdc2c45696e5b0e66915c0f998f6563b49d",
+    "variant": "g474-freertos-demo"
+  }
+]

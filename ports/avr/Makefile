@@ -19,7 +19,7 @@ $(BUILD):
 	mkdir -p "$@"
 
 $(ELF): main.c $(SDK)/src/xplat_link.c $(SDK)/include/xplat_link.h $(SDK)/include/xplat_crc16.h Makefile | $(BUILD)
-	$(AVR_CC) $(FLAGS) -I$(SDK)/include main.c $(SDK)/src/xplat_link.c \
+	$(AVR_CC) $(FLAGS) $(EXTRA_CFLAGS) -I$(SDK)/include main.c $(SDK)/src/xplat_link.c \
 	    -Wl,--gc-sections,-Map,"$(BUILD)/link-echo.map" -o "$@"
 
 $(HEX): $(ELF)
