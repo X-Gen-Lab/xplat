@@ -3,6 +3,7 @@
 import argparse
 import binascii
 from contextlib import closing
+from datetime import datetime
 import fcntl
 import hashlib
 import json
@@ -274,10 +275,94 @@ def process(db, args, directory):
     return trace(db, args.serial)
 
 
+def elapsed(start, end):
+    if start is None or end is None:
+        return None
+    seconds = (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()
+    return int(seconds) if seconds >= 0 else None
+
+
+def batch_report(db, batch, minimum):
+    require(minimum is None or minimum > 0, "model minimum must be positive")
+    db.execute("BEGIN")  # One snapshot across orders, units, image identities and events.
+    orders = {}
+    for row in db.execute("SELECT * FROM orders WHERE batch=? ORDER BY id", (label(batch),)):
+        order = dict(row)
+        order["order_id"] = order.pop("id")
+        order["images"] = {}
+        order["refused_attempts"] = 0
+        orders[order["order_id"]] = order
+    require(orders, "unknown batch")
+    for order, role, digest in db.execute("""
+        SELECT i.order_id,i.role,i.sha FROM images i JOIN orders o ON o.id=i.order_id
+        WHERE o.batch=? ORDER BY i.order_id,i.role""", (batch,)):
+        orders[order]["images"][role] = digest
+    for order, count in db.execute("""
+        SELECT r.order_id,COUNT(*) FROM refusals r JOIN orders o ON o.id=r.order_id
+        WHERE o.batch=? GROUP BY r.order_id""", (batch,)):
+        orders[order]["refused_attempts"] = count
+
+    units = {}
+    for row in db.execute("""
+        SELECT u.serial,u.order_id,u.device_id,u.stage,u.failed FROM units u
+        JOIN orders o ON o.id=u.order_id WHERE o.batch=? ORDER BY u.serial""", (batch,)):
+        outcome = "failed" if row["failed"] else row["stage"]
+        units[row["serial"]] = {
+            "serial": row["serial"], "device_id": row["device_id"], "order_id": row["order_id"],
+            "stage": row["stage"], "outcome": outcome, "started_utc": None, "last_event_utc": None,
+            "first_test": None, "last_pass_utc": None, "run_count": 0, "rework_attempts": 0,
+            "accepted_images": orders[row["order_id"]]["images"] if outcome == "passed" else None,
+        }
+    for serial, event, utc in db.execute("""
+        SELECT e.serial,e.event,e.utc FROM events e JOIN units u ON u.serial=e.serial
+        JOIN orders o ON o.id=u.order_id WHERE o.batch=? ORDER BY e.id""", (batch,)):
+        u = units[serial]
+        if event == "reserved":
+            u["started_utc"] = utc
+        elif event == "run":
+            u["run_count"] += 1
+        elif event == "retry":
+            u["rework_attempts"] += 1
+        if event in ("passed", "failed") and u["first_test"] is None:
+            # A resumed incomplete run can produce a measured pass, but required a second invocation.
+            u["first_test"] = {"result": event, "utc": utc,
+                               "uninterrupted": u["run_count"] == 1 and u["rework_attempts"] == 0}
+        if event == "passed":
+            u["last_pass_utc"] = utc
+        u["last_event_utc"] = utc
+
+    counts = dict(started_units=len(units), passed_now=0, failed_now=0, rolled_back_now=0, in_progress_now=0,
+                  no_test_result_yet=0, reworked_units=0, rework_attempts=0,
+                  refused_attempts=sum(o["refused_attempts"] for o in orders.values()))
+    first_pass = 0
+    for u in units.values():
+        outcome = u["outcome"]
+        counts[{"passed": "passed_now", "failed": "failed_now", "rolled_back": "rolled_back_now"}
+               .get(outcome, "in_progress_now")] += 1
+        first = u["first_test"]
+        if first is None:
+            counts["no_test_result_yet"] += 1
+        elif first["result"] == "passed" and first["uninterrupted"]:
+            first_pass += 1
+        counts["reworked_units"] += int(u["rework_attempts"] > 0)
+        counts["rework_attempts"] += u["rework_attempts"]
+        u["wall_seconds_to_current_pass"] = elapsed(u["started_utc"], u["last_pass_utc"]) if outcome == "passed" else None
+    measured = len(units) - counts["no_test_result_yet"]
+    status = "minimum_unspecified"
+    if minimum is not None:
+        status = "model_minimum_observed" if measured >= minimum else "insufficient"
+    return {"kind": "directory-model", "batch": batch, "counts": counts,
+            "first_pass_yield": {"passed_first_time": first_pass, "measured_units": measured,
+                                 "ratio": first_pass / measured if measured else None},
+            "sample": {"status": status, "model_min_samples": minimum, "measured_units": measured},
+            "g0_thresholds": "not_verified", "production_qualification": "directory_model_only",
+            "orders": list(orders.values()), "units": list(units.values())}
+
+
 def execute(args):
     if args.command == "device-init":
         return init_device(args)
-    mode = {"order": "rwc", "run": "rw", "rollback": "rw", "status": "ro", "refusals": "ro"}[args.command]
+    mode = {"order": "rwc", "run": "rw", "rollback": "rw", "status": "ro", "refusals": "ro", "report": "ro"}[args.command]
     uri = args.db.resolve().as_uri() + "?mode=" + mode
     with closing(sqlite3.connect(uri, uri=True, timeout=10)) as db:
         db.row_factory = sqlite3.Row
@@ -287,6 +372,8 @@ def execute(args):
         require(version == 1 or (version == 0 and args.command == "order"), "unsupported factory database schema")
         if args.command == "order":
             return work_order(db, args)
+        if args.command == "report":
+            return batch_report(db, args.batch, args.model_min_samples)
         if args.command == "status":
             db.execute("BEGIN")
             return trace(db, args.serial)
@@ -327,6 +414,9 @@ def main():
     restore.add_argument("--serial", required=True)
     restore.add_argument("--device", required=True, type=Path)
     restore.add_argument("--power-cut", choices=("during-rollback",))
+    report = cmd.add_parser("report", help="summarize a model batch without changing its state")
+    report.add_argument("--batch", required=True)
+    report.add_argument("--model-min-samples", type=int, help="planning comparison for measured units only")
     cmd.add_parser("refusals").add_argument("--order", required=True)
     cmd.add_parser("status").add_argument("--serial", required=True)
     try:
