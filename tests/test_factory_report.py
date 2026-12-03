@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -97,3 +98,42 @@ class BatchReports(unittest.TestCase):
         self.assertEqual(r["first_pass_yield"]["ratio"], 0)
         self.assertEqual(r["units"][0]["first_test"]["result"], "passed")
         self.assertFalse(r["units"][0]["first_test"]["uninterrupted"])
+
+    def test_reservation_power_cut_is_a_durable_attempt(self):
+        args = self.unit("at-reservation")
+        self.call("run", *args, "--power-cut", "after-reservation", status=75)
+        state = self.call("status", "--serial", "at-reservation")
+        self.assertEqual([e["event"] for e in state["events"]], ["reserved", "run"])
+        self.assertFalse((self.work / "at-reservation/fw-app.bin").exists())
+        self.call("run", *args)
+        report = self.report()
+        unit = report["units"][0]
+        self.assertEqual((unit["run_count"], unit["minimum_resumes"]), (2, 1))
+        self.assertFalse(unit["first_test"]["uninterrupted"])
+        self.assertEqual(report["first_pass_yield"]["ratio"], 0)
+
+    def test_dangling_old_reservation_is_recovered_without_guessing_a_timestamp(self):
+        args = self.unit("old-gap")
+        self.call("run", *args, "--power-cut", "after-reservation", status=75)
+        # The old writer had committed the reservation alone at this boundary.
+        with sqlite3.connect(self.db) as db:
+            db.execute("DELETE FROM events WHERE event='run' AND serial='old-gap'")
+        self.call("run", *args)
+        state = self.call("status", "--serial", "old-gap")
+        self.assertEqual([e["event"] for e in state["events"]][:3],
+                         ["reserved", "legacy_attempt_gap", "run"])
+        report = self.report()
+        self.assertEqual(report["units"][0]["minimum_resumes"], 1)
+        self.assertEqual(report["first_pass_yield"]["ratio"], 0)
+
+    def test_legacy_completed_pass_has_only_a_yield_interval(self):
+        self.call("run", *self.unit("old-complete"))
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE events SET detail='starting at reserved' WHERE event='run' AND serial='old-complete'")
+        self.call("run", *self.unit("new-complete"))
+        r = self.report()
+        self.assertIsNone(r["first_pass_yield"]["ratio"])
+        self.assertEqual(r["first_pass_yield_bounds"], {"legacy_indeterminate": 1, "minimum": 0.5, "maximum": 1.0})
+        old = next(u for u in r["units"] if u["serial"] == "old-complete")
+        self.assertIsNone(old["first_test"]["uninterrupted"])
+        self.assertEqual(old["outcome"], "passed")

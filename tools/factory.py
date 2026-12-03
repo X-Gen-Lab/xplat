@@ -19,6 +19,9 @@ import zipfile
 from product import ROOT, package
 
 
+ATOMIC_RUN = "atomically admitted at "
+
+
 SCHEMA = """
 BEGIN IMMEDIATE;
 CREATE TABLE IF NOT EXISTS orders (
@@ -141,6 +144,7 @@ def reserve(db, args, identity, directory):
         # A new serial, a cloned device ID and a renamed order all have distinct outcomes.
         matches = db.execute("SELECT * FROM units WHERE serial=? OR device_id=? OR directory=?",
                              (serial, uid, directory)).fetchall()
+        stage = "reserved"
         if not matches:
             db.execute("INSERT INTO units VALUES(?,?,?,?,'reserved',0)", (serial, uid, directory, args.order))
             for image in db.execute("SELECT role FROM images WHERE order_id=?", (args.order,)):
@@ -153,11 +157,22 @@ def reserve(db, args, identity, directory):
             u = matches[0]
             require(len(matches) == 1 and (u["serial"], u["device_id"], u["directory"], u["order_id"]) ==
                     (serial, uid, directory, args.order), "identity already bound to a different unit, location or order")
-            require(u["stage"] != "rolling_back", "interrupted rollback must finish before retry")
+            stage = u["stage"]
+            require(stage != "rolling_back", "interrupted rollback must finish before retry")
             if u["failed"] or u["stage"] == "rolled_back":
                 require(args.retry, "failed operation requires explicit --retry")
                 db.execute("UPDATE units SET stage='reserved', failed=0 WHERE serial=?", (serial,))
                 add_event(db, serial, "retry", "reprogram original immutable payload")
+                stage = "reserved"
+            elif stage == "reserved":
+                last = db.execute("SELECT event FROM events WHERE serial=? ORDER BY id DESC LIMIT 1",
+                                  (serial,)).fetchone()
+                if last is not None and last["event"] in ("reserved", "retry"):
+                    # Old schema-v1 writers could exit after a committed admission without a run event.
+                    add_event(db, serial, "legacy_attempt_gap", "previous admission found without its run marker")
+        if stage != "passed":
+            add_event(db, serial, "run", ATOMIC_RUN + stage)
+    return stage
 
 
 def advance(db, serial, stage, detail=""):
@@ -239,16 +254,14 @@ def process(db, args, directory):
     if args.command == "rollback":
         return rollback(db, args, identity, directory)
     try:
-        reserve(db, args, identity, str(directory))
+        stage = reserve(db, args, identity, str(directory))
     except ValueError as error:
         with db:
             db.execute("INSERT INTO refusals(order_id,serial,reason) VALUES(?,?,?)",
                        (args.order, args.serial, str(error)))
         raise
-    stage = db.execute("SELECT stage FROM units WHERE serial=?", (args.serial,)).fetchone()[0]
-    if stage != "passed":
-        with db:
-            add_event(db, args.serial, "run", "starting at " + stage)
+    if stage != "passed" and args.power_cut == "after-reservation":
+        os._exit(75)
     images = db.execute("SELECT role,sha,data FROM images WHERE order_id=? ORDER BY role", (args.order,)).fetchall()
     try:
         require(images and all(sha(i["data"]) == i["sha"] for i in images), "order image snapshot digest mismatch")
@@ -313,20 +326,26 @@ def batch_report(db, batch, minimum):
             "first_test": None, "last_pass_utc": None, "run_count": 0, "rework_attempts": 0,
             "accepted_images": orders[row["order_id"]]["images"] if outcome == "passed" else None,
         }
-    for serial, event, utc in db.execute("""
-        SELECT e.serial,e.event,e.utc FROM events e JOIN units u ON u.serial=e.serial
+    first_admission_atomic = set()
+    for serial, event, utc, detail in db.execute("""
+        SELECT e.serial,e.event,e.utc,e.detail FROM events e JOIN units u ON u.serial=e.serial
         JOIN orders o ON o.id=u.order_id WHERE o.batch=? ORDER BY e.id""", (batch,)):
         u = units[serial]
         if event == "reserved":
             u["started_utc"] = utc
-        elif event == "run":
+        elif event in ("run", "legacy_attempt_gap"):
             u["run_count"] += 1
+            if u["run_count"] == 1 and event == "run" and detail.startswith(ATOMIC_RUN):
+                first_admission_atomic.add(serial)
         elif event == "retry":
             u["rework_attempts"] += 1
         if event in ("passed", "failed") and u["first_test"] is None:
             # A resumed incomplete run can produce a measured pass, but required a second invocation.
-            u["first_test"] = {"result": event, "utc": utc,
-                               "uninterrupted": u["run_count"] == 1 and u["rework_attempts"] == 0}
+            uninterrupted = False
+            if u["run_count"] <= 1 and u["rework_attempts"] == 0:
+                # A legacy pass can have the same persisted history with or without an admission-time crash.
+                uninterrupted = True if serial in first_admission_atomic else None
+            u["first_test"] = {"result": event, "utc": utc, "uninterrupted": uninterrupted}
         if event == "passed":
             u["last_pass_utc"] = utc
         u["last_event_utc"] = utc
@@ -335,6 +354,7 @@ def batch_report(db, batch, minimum):
                   no_test_result_yet=0, reworked_units=0, rework_attempts=0,
                   refused_attempts=sum(o["refused_attempts"] for o in orders.values()))
     first_pass = 0
+    indeterminate = 0
     for u in units.values():
         outcome = u["outcome"]
         counts[{"passed": "passed_now", "failed": "failed_now", "rolled_back": "rolled_back_now"}
@@ -342,8 +362,12 @@ def batch_report(db, batch, minimum):
         first = u["first_test"]
         if first is None:
             counts["no_test_result_yet"] += 1
-        elif first["result"] == "passed" and first["uninterrupted"]:
-            first_pass += 1
+        elif first["result"] == "passed":
+            if first["uninterrupted"] is None:
+                indeterminate += 1
+            elif first["uninterrupted"]:
+                first_pass += 1
+        u["minimum_resumes"] = max(0, u["run_count"] - u["rework_attempts"] - 1)
         counts["reworked_units"] += int(u["rework_attempts"] > 0)
         counts["rework_attempts"] += u["rework_attempts"]
         u["wall_seconds_to_current_pass"] = elapsed(u["started_utc"], u["last_pass_utc"]) if outcome == "passed" else None
@@ -353,7 +377,10 @@ def batch_report(db, batch, minimum):
         status = "model_minimum_observed" if measured >= minimum else "insufficient"
     return {"kind": "directory-model", "batch": batch, "counts": counts,
             "first_pass_yield": {"passed_first_time": first_pass, "measured_units": measured,
-                                 "ratio": first_pass / measured if measured else None},
+                                 "ratio": first_pass / measured if measured and not indeterminate else None},
+            "first_pass_yield_bounds": {"legacy_indeterminate": indeterminate,
+                                        "minimum": first_pass / measured if measured else None,
+                                        "maximum": (first_pass + indeterminate) / measured if measured else None},
             "sample": {"status": status, "model_min_samples": minimum, "measured_units": measured},
             "g0_thresholds": "not_verified", "production_qualification": "directory_model_only",
             "orders": list(orders.values()), "units": list(units.values())}
@@ -408,7 +435,7 @@ def main():
     run.add_argument("--serial", required=True)
     run.add_argument("--device", required=True, type=Path)
     run.add_argument("--retry", action="store_true")
-    run.add_argument("--power-cut", choices=("after-first-write", "after-readback"))
+    run.add_argument("--power-cut", choices=("after-reservation", "after-first-write", "after-readback"))
     restore = cmd.add_parser("rollback")
     restore.add_argument("--order", required=True)
     restore.add_argument("--serial", required=True)
