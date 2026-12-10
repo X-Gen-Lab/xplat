@@ -43,6 +43,11 @@
         ".eeprom"
       ]
     },
+    "bfd_offsets": {
+      "code": 0,
+      "data": 8388608,
+      "eeprom": 8454144
+    },
     "memory_regions": {
       "flash": [
         "text"
@@ -63,5 +68,8 @@
     "transport.stream": "runtime.avr",
     "time.monotonic": "runtime.avr",
     "gpio.activity": "runtime.avr"
+  },
+  "abi": {
+    "architecture_id": "avr5"
   }
 }

@@ -84,6 +84,18 @@
         "min": 16,
         "max": 65535,
         "tolerance_ppm": 30000
+      },
+      "pinmux": {
+        "tx": {
+          "gpio.PA9": [
+            7
+          ]
+        },
+        "rx": {
+          "gpio.PA10": [
+            7
+          ]
+        }
       }
     },
     "uart.USART2": {
@@ -111,6 +123,18 @@
         "min": 16,
         "max": 65535,
         "tolerance_ppm": 30000
+      },
+      "pinmux": {
+        "tx": {
+          "gpio.PA2": [
+            7
+          ]
+        },
+        "rx": {
+          "gpio.PA3": [
+            7
+          ]
+        }
       }
     }
   },

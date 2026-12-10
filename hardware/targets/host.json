@@ -42,5 +42,8 @@
     "transport.stream": "runtime.posix",
     "time.monotonic": "runtime.posix",
     "gpio.activity": "runtime.posix"
+  },
+  "abi": {
+    "architecture_id": "x86-64"
   }
 }
