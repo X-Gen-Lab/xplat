@@ -62,5 +62,14 @@
       "code",
       "data"
     ]
+  },
+  "manifests": [
+    "@xplat/providers/runtime/avr/provider.json"
+  ],
+  "providers": {
+    "execution.work": "runtime.avr",
+    "transport.stream": "runtime.avr",
+    "time.monotonic": "runtime.avr",
+    "gpio.activity": "runtime.avr"
   }
 }

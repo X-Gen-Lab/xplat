@@ -18,5 +18,8 @@
   "provides": {
     "wire.link-v1.packet": 1
   },
-  "uses": []
+  "uses": [],
+  "abi": {
+    "c_byte_bits": 8
+  }
 }

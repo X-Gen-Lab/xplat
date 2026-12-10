@@ -7,7 +7,7 @@
 ```sh
 cli="$PWD/xplat.py"
 consumer=$(mktemp -d)
-cp -R examples/communication/. "$consumer"
+python3 "$cli" init "$consumer" --template link
 cd "$consumer"
 python3 "$cli" configure --target host
 python3 "$cli" build --target host --locked

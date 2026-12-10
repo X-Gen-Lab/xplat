@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,7 +23,7 @@ def check():
     shared = ["project/app/main.c", "platform/runtime/common/session.c", "platform/sdk/src/xplat_link.c"]
     with tempfile.TemporaryDirectory() as tmp:
         product = Path(tmp) / "consumer"
-        shutil.copytree(Path(__file__).parent, product, ignore=shutil.ignore_patterns("build", "__pycache__"))
+        subprocess.run([sys.executable, ROOT / "xplat.py", "init", product, "--template", "link"], check=True)
         for target, (profile, nm) in TARGETS.items():
             out = Path(tmp) / target
             options = ["--project", product / "project.json", "--target", target, "--profile", profile, "--out-dir", out]

@@ -1,7 +1,6 @@
 """Exercise the production entry point using an external streaming application."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,8 +15,8 @@ class CommunicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             project = root / "sensor"
-            shutil.copytree(ROOT / "examples/communication", project)
             cli = [sys.executable, str(ROOT / "xplat.py")]
+            subprocess.run([*cli, "init", project, "--template", "link"], cwd=root, check=True, capture_output=True)
             out = root / "out"
             for command in ("configure", "build", "test"):
                 args = [*cli, command, "--project", str(project / "project.json"),
@@ -29,6 +28,7 @@ class CommunicationTests(unittest.TestCase):
             graph = json.loads((out / "current/composition.json").read_bytes())
             for capability in ("execution.work", "transport.stream", "time.monotonic", "gpio.activity"):
                 self.assertEqual(graph["providers"][capability], "runtime.posix")
+            self.assertEqual(graph["providers"]["wire.link-v1.packet"], "link.codec")
             self.assertIn("after-timeout", result.stdout)
             self.assertIn("bad-empty-crc", result.stdout)
 

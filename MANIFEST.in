@@ -15,4 +15,5 @@ graft schemas
 graft sdk
 graft simulation
 graft tools
+graft tests/vectors
 global-exclude *.py[cod] *.o

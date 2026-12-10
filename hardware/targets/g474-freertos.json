@@ -109,5 +109,12 @@
         "portable/GCC/ARM_CM4F/portmacro.h"
       ]
     }
-  ]
+  ],
+  "abi": {
+    "c_byte_bits": 8,
+    "endianness": "little",
+    "address_spaces": [
+      "unified"
+    ]
+  }
 }

@@ -52,9 +52,12 @@ def show_catalog(kind, project=None):
             print(board, rev, owner, ", ".join(targets), sep="\t")
 
 
-def init_component(directory, name):
+COMPOSITION_TEMPLATES = {"component": "composition", "link": "communication"}
+
+
+def init_component(directory, name, template):
     from tools.composition import read_document, resolve
-    example = xplat.ROOT / "examples/composition"
+    example = xplat.ROOT / "examples" / COMPOSITION_TEMPLATES[template]
     project = read_document(example / "project.json")
     project["name"] = name
     if directory.exists() and any(directory.iterdir()):
@@ -102,8 +105,8 @@ def init_project(directory, name, template="host"):
         name = inferred[:48] if inferred[:1].isalpha() else "host-project"
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", name):
         raise ValueError("invalid project name")
-    if template == "component":
-        return init_component(directory, name)
+    if template in COMPOSITION_TEMPLATES:
+        return init_component(directory, name, template)
     project = json.loads((xplat.ROOT / "examples/host.json").read_bytes(), object_pairs_hook=xplat.unique_keys)
     project["name"] = name
     xplat.resolve(project, xplat.load_catalog(xplat.ROOT))
@@ -194,8 +197,8 @@ def main(argv, *, default_template="host"):
     init = commands.add_parser("init", help="create an external project")
     init.add_argument("directory", nargs="?", type=Path, default=Path("."))
     init.add_argument("--name")
-    init.add_argument("--template", choices=("host", "component"), default=default_template,
-                      help="project template (default: %(default)s)")
+    init.add_argument("--template", choices=("host", *COMPOSITION_TEMPLATES), default=default_template,
+                      help=f"project template (default: {default_template})")
     check = commands.add_parser("doctor", help="check build tools in the current environment")
     check.add_argument("--target", default="host")
     check.add_argument("--project", type=Path)
