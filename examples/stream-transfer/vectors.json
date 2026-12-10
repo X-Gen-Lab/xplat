@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "steps": [
+    {"input": "007e", "wait_ms": 40, "output": ""},
+    {"input": "ff80", "wait_ms": 80, "output": "007eff80"},
+    {"input": "4142007f", "wait_ms": 80, "output": "4142007f"},
+    {"input": "bb", "wait_ms": 400, "output": ""},
+    {"input": "11223344", "wait_ms": 80, "output": "11223344"}
+  ]
+}

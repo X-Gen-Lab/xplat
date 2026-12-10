@@ -62,7 +62,7 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 
 使用系统现有的内存与 ABI 分层。该组件要求 8 位 C 字节、32 位无符号计数器、可寻址的普通数据缓冲和同步单字符流。长度为目标的 `size_t`，无分配器、线程或全局注册表。组件可按源代码移植，链接不同语言的消费者使用兼容的 C ABI。MCS-51 独立 CODE 访问使用专用 [ROM 契约](../../contracts/memory/8051/xp_mcs51_rom.h)。该数据缓冲接口没有声明 CODE、DMA、异步取消或 ISR 可用性。
 
-[仓外回显示例](../../examples/stream-transfer/app/main.c) 等待第一个字节后开始 250 ms 接收窗口，收到剩余三字节再进入 250 ms 发送窗口。接收端空闲时可无限等待。业务每次步进最多尝试两次传输。POSIX 使用管道，AVR 使用 USART0，FreeRTOS 使用 G474 的 USART2。这个固定四字节样例是普通数据流的消费者，已发布的 Link 协议保留其原有编码与测试向量。
+[仓外回显示例](../../examples/stream-transfer/app/main.c) 等待第一个字节后开始 250 ms 接收窗口，收到剩余三字节再进入 250 ms 发送窗口。接收超时丢弃残缺记录并等待新的首字节，发送超时终止业务以报告截断的输出。接收端空闲时可无限等待。业务每次步进最多尝试两次传输。POSIX 使用管道，AVR 使用 USART0，FreeRTOS 使用 G474 的 USART2。这个固定四字节样例是普通数据流的消费者，已发布的 Link 协议保留其原有编码与测试向量。
 
 ## 可执行验收
 
@@ -73,6 +73,15 @@ make -C components/stream-transfer test
 make -C runtime sdk-sanitize HOST_CC=gcc
 python3 -m unittest discover -v -s tests -p test_sdk_extensions.py
 ```
+
+仓外客户也可在有锁定平台的环境中直接执行完整产品测试。例如 `examples/stream-transfer` 的副本可用下面的命令复测 G474。另两个目标使用 `host`、`avr`。在 `examples/hardware/pin-output` 的副本运行同样的 `avr` 命令，即可观测 PORTB 与 DDRB。
+
+```sh
+xplat configure --target g474-freertos
+xplat test --locked --target g474-freertos
+```
+
+流向量每步声明输入十六进制串、观察窗口 `wait_ms` 以及该窗口的预期输出。每步限于 1 至 64 个输入字节、最多 64 个输出字节与 1 至 2,000 ms，整个语料限于 32 步、累计 5,000 ms。Host 使用墙钟与 POSIX 管道，模型推进模拟时间。示例送入残缺记录后等待 400 ms，再送入一条新记录，验证 250 ms 期限后实际恢复。成功的 `current/test-result.json` 记录证据级别、语料摘要和每步实际输出。读取、格式校验、结果比对或模型运行失败会终止此次发布，先前成功的执行证据可继续核查。[跨目标测试向量](../../examples/stream-transfer/vectors.json)
 
 | 测试 | 检查方法 |
 | --- | --- |

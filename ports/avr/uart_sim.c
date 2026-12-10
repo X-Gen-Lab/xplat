@@ -33,7 +33,8 @@ static int advance(avr_t* avr, avr_cycle_count_t delta) {
 }
 
 static int capture(avr_t* avr, avr_irq_t* input, recording* out,
-                   const uint8_t* frame, size_t length) {
+                   const uint8_t* frame, size_t length,
+                   avr_cycle_count_t settle) {
     size_t i;
     out->count = 0;
     for (i = 0; i < length; ++i) {
@@ -42,12 +43,12 @@ static int capture(avr_t* avr, avr_irq_t* input, recording* out,
             return 0;
         }
     }
-    return advance(avr, 250000) && out->count <= sizeof out->bytes;
+    return advance(avr, settle) && out->count <= sizeof out->bytes;
 }
 
 static int exchange(avr_t* avr, avr_irq_t* input, recording* out,
                     const uint8_t* frame, size_t length, int expect_echo) {
-    if (!capture(avr, input, out, frame, length)) {
+    if (!capture(avr, input, out, frame, length, 250000)) {
         return 0;
     }
     if (expect_echo) {
@@ -56,8 +57,9 @@ static int exchange(avr_t* avr, avr_irq_t* input, recording* out,
     return out->count == 0;
 }
 
-/* Each input record has a big-endian 16-bit wire length followed by octets. */
-static int replay(avr_t* avr, avr_irq_t* input, recording* out) {
+/* Each record has a big-endian length and payload. Timed replay prefixes
+ * the length with a big-endian settling interval in milliseconds. */
+static int replay(avr_t* avr, avr_irq_t* input, recording* out, int timed) {
     uint8_t wire[518]; /* Maximum encoded v1 frame, including delimiters. */
     int first;
     int seen = 0;
@@ -65,13 +67,27 @@ static int replay(avr_t* avr, avr_irq_t* input, recording* out) {
         int second = getchar();
         size_t length;
         size_t i;
+        avr_cycle_count_t settle = 250000;
+        if (timed) {
+            unsigned milliseconds;
+            if (second == EOF)
+                return 0;
+            milliseconds = ((unsigned)first << 8) | (unsigned)second;
+            if (milliseconds == 0 || milliseconds > 2000)
+                return 0;
+            settle = (avr_cycle_count_t)milliseconds * 16000u;
+            first = getchar();
+            second = getchar();
+            if (first == EOF)
+                return 0;
+        }
         if (second == EOF) {
             return 0;
         }
         length = ((size_t)first << 8) | (unsigned)second;
         if (length == 0 || length > sizeof wire ||
             fread(wire, 1, length, stdin) != length ||
-            !capture(avr, input, out, wire, length)) {
+            !capture(avr, input, out, wire, length, settle)) {
             return 0;
         }
         fputs("capture ", stdout);
@@ -92,7 +108,8 @@ int main(int argc, char** argv) {
     elf_firmware_t fw = {0};
     recording out = {0};
     int contracts = argc == 3 && strcmp(argv[2], "--contracts") == 0;
-    int replay_mode = argc == 3 && strcmp(argv[2], "--replay") == 0;
+    int timed = argc == 3 && strcmp(argv[2], "--timed-replay") == 0;
+    int replay_mode = argc == 3 && (timed || strcmp(argv[2], "--replay") == 0);
     uint32_t flags = 0;
     int ok = 0;
     avr_t* avr;
@@ -122,7 +139,7 @@ int main(int argc, char** argv) {
             }
             ok = out.latest == 0xa5;
         } else if (replay_mode) {
-            ok = advance(avr, 5000) && replay(avr, input, &out);
+            ok = advance(avr, 5000) && replay(avr, input, &out, timed);
         } else {
             ok = advance(avr, 5000) &&
                  exchange(avr, input, &out, corrupt, sizeof corrupt, 0) &&
