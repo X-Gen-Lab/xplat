@@ -1,11 +1,14 @@
 """Walk the generated local site and compare its displayed CLI help to an installed wheel."""
 import argparse
+from functools import partial
 from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+from threading import Thread
 from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
@@ -55,13 +58,28 @@ def check(site, cli, browser):
     result = internal_links(site)
     env = {key: value for key, value in os.environ.items() if key not in {"PYTHONPATH", "XPLAT_ROOT"}}
     env["PYTHONNOUSERSITE"] = "1"
-    with sync_playwright() as runtime:
+    class LocalFiles(SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    handler = partial(LocalFiles, directory=site)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as runtime:
+        origin = f"http://127.0.0.1:{server.server_port}"
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
         chromium = runtime.chromium.launch(executable_path=browser, headless=True)
-        context = chromium.new_context(offline=True)
+        context = chromium.new_context()
         page = context.new_page()
         outbound = []
-        page.on("request", lambda req: outbound.append(req.url) if req.url.startswith(("http://", "https://")) else None)
-        page.goto((site / "index.html").as_uri())
+        def local_only(route):
+            if route.request.url.startswith(origin + "/"):
+                route.continue_()
+            else:
+                outbound.append(route.request.url)
+                route.abort()
+
+        context.route("**/*", local_only)
+        page.goto(origin + "/index.html")
         docs = page.locator("main a[href='docs/index.html']")
         require(docs.count() > 0, "documentation hub is missing from the public homepage")
         docs.first.click()
@@ -74,13 +92,13 @@ def check(site, cli, browser):
         require(0 < matches.count() <= 20, "search returned no possible entry or exceeded display limit")
         href = matches.first.get_attribute("href")
         matches.first.click()
-        require(page.url.startswith("file:") and page.locator("main h1").count() > 0, "search result did not open offline")
+        require(page.url.startswith(origin + "/") and page.locator("main h1").count() > 0, "search result did not open offline")
         page.locator("#query").fill("zzzz-no-field-meter-match-62348")
         require(page.locator("#results a").count() == 0 and page.locator("#results").inner_text().strip(),
                 "empty-result feedback missing")
         page.locator("#query").fill("")
         require(page.locator("#results li").count() == 0, "clear search kept a stale entry")
-        page.goto((site / "docs/specifications/cli.html").as_uri())
+        page.goto(origin + "/docs/specifications/cli.html")
         samples = page.locator("main h3").all()
         verified = []
         for heading in samples:
@@ -98,6 +116,8 @@ def check(site, cli, browser):
         result.update(search_destination=href, help_commands=verified, outbound_requests=len(outbound))
         context.close()
         chromium.close()
+        server.shutdown()
+        worker.join()
     return result
 
 
