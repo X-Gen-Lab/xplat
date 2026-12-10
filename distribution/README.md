@@ -1,0 +1,27 @@
+# XPlat Python 发行包
+
+`distribution/files.txt` 逐行列出 Host Engine 模块和随包 SDK 的仓库相对路径。发行文件包括 wheel 和 PEP 517 源码包。GitHub 指定提交的源码归档也包含这份文件。构建两种发行文件时均从该清单复制输入到新目录，开发者自己的工程、缓存和编译产物留在开发目录。
+
+在已安装 Python 3.10+、setuptools 64+、wheel、pip 的离线环境中，将源码归档解开并在该目录执行以下命令。安装已经构建好的 wheel 只需要 Python 和 pip。
+
+```sh
+python -m pip wheel --no-index --no-deps --no-build-isolation . -w dist
+python -m pip install --no-index --no-deps dist/xplat_engine-*.whl
+```
+
+wheel 的 `xplat_engine/_platform/` 保留 SDK 相对路径，含工具、契约、板卡、Provider、已登记包、工程和测试向量。Python 模块在 `xplat_engine/`。使用以下命令查看本机安装的文件、第三方许可及每个发行文件的摘要。第一条命令输出的路径下有 `distribution/files.txt` 和 `licenses/`。wheel 的 `RECORD` 记录文件的 SHA-256、长度和安装路径。
+
+```sh
+python -c "from importlib.resources import files; print(files('xplat_engine') / '_platform')"
+python -c "from importlib.metadata import distribution; print(distribution('xplat-engine').read_text('RECORD'))"
+```
+
+| 实物或引用 | 交付方式 | 来源与适用范围 |
+| --- | --- | --- |
+| FreeRTOS-Kernel 与 G474 Boot 的源码归档 | `packages/cache/` 内两份冻结的归档 | 归档内保留原始 Notices，含 FreeRTOS、Universal Boot、BearSSL。 |
+| AVR 工具链运行库 | 由产品构建机提供，已链接对象随相应固件交付 | `licenses/avr-libc.txt` 和 GCC 条款适用于相应组件。每镜像的锁和链接图记录使用情况。 |
+| SDCC 8051 运行库 | 构建机提供；XP-032 参考镜像链接八个库对象 | `licenses/SDCC-MCS51-runtime.json` 记录两版 Debian 包、SHA-256、对象、来源文件和许可文本路径。 |
+| M5 外部组件 | 通过固定提交和文件摘要在消费者工作区恢复 | `components/adapters/upstream.lock.json` 记录 Nexus、XLink、Universal Boot 的原始来源与许可状态。XLink 已登记为 `NOASSERTION`，本发行闭包只收录本仓适配器与引用。 |
+| 上游交付件与证据 | 通过发布资产或固定提交的仓库查阅 | `evidence/` 下的二进制与记录位于原仓。ESP-IDF 原生后端需要的工具版本清单随 SDK 安装。生态复验脚本从原仓 `evidence/g474boot/` 读取 `app.ufi`、`recovery.ufi` 和 `test-public.sec1`。 |
+
+新增 SDK 或 Host 模块时，先将应发布的文件加入 Git 索引，运行 `python xplat_dist.py --update` 并一同评审清单变更。运行 `python xplat_dist.py` 检查登记情况。源码归档使用已经评审的清单，构建全过程可在没有 Git 的机器上运行。调试用的 editable 安装按 Python 惯例指向开发者工作目录。

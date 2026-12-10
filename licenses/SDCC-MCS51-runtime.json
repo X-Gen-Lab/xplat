@@ -1,0 +1,118 @@
+{
+  "license": "LicenseRef-SDCC-MCS51-runtime",
+  "license_texts": {
+    "GPL-2.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "SDCC-MCS51-runtime.txt": "085e37cd5747621211d06b23c2a3c2c2f789ac2d637ce503f93f531e033a6980"
+  },
+  "package": "sdcc-libraries",
+  "profile": "nano",
+  "schema": 1,
+  "source_project": "examples/8051/project.json",
+  "target": "at89s52",
+  "versions": [
+    {
+      "libraries": {
+        "libsdcc.lib": "7b23f14c0e0f6e0095a6cf921a64ed5e3347b61edb7549818f7db2d1a2438408",
+        "mcs51.lib": "47d5a638d52abf017b530d4474e6ba0a759135efa72aefb24d583bd5288070e8"
+      },
+      "map_sha256": "6be143932eb54e069e0330a563fb976132a3ad2c4b9a2c00775879fac790a7c0",
+      "objects": {
+        "_gptrget.rel": {
+          "library": "libsdcc.lib",
+          "source": "usr/share/sdcc/lib/src/_gptrget.c",
+          "source_sha256": "077d5fced5139c2c71508a08e68403ecbc1a9b01e2ac393f35fae1b054bf651b"
+        },
+        "_gptrput.rel": {
+          "library": "libsdcc.lib",
+          "source": "usr/share/sdcc/lib/src/_gptrput.c",
+          "source_sha256": "af1a7d592d0130b5d4785781119b4df774d8603a0d4c0cbad9bb27609dd9c868"
+        },
+        "_startup.rel": {
+          "library": "libsdcc.lib",
+          "source": "usr/share/sdcc/lib/src/_startup.c",
+          "source_sha256": "1194a0af213d4a1bb91d2ae8c3796f7de4652d77af91221e02cf93205097b490"
+        },
+        "crtclear.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtclear.asm",
+          "source_sha256": "e004c796668caaa68ddeef4e1ee7bf848c4f404a5257608efc2012f2c6db5215"
+        },
+        "crtpagesfr.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtpagesfr.asm",
+          "source_sha256": "0a6a09512d03e73e1d360d75ffc143ff8eb1667bdc63de5d12d7f8385e0c9545"
+        },
+        "crtstart.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtstart.asm",
+          "source_sha256": "dd354fbf910cf1e9636570927b6bded49b28139083cd6e4c5f8841446e526f17"
+        },
+        "crtxclear.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtxclear.asm",
+          "source_sha256": "b57515c4be992e6a7865b7864fa140ca7ae70c2c65ae8986cf7bf86dbc204f07"
+        },
+        "crtxinit.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtxinit.asm",
+          "source_sha256": "8b1065fbf795bfccb6d41911238d5e852fc57c78f9bf199bfc482eca0d036277"
+        }
+      },
+      "package_sha256": "981d07abbc0a5203af88c915062790f698bca3f322193c23df9c7c68eca8accd",
+      "package_url": "https://deb.debian.org/debian/pool/main/s/sdcc/sdcc-libraries_4.2.0+dfsg-1_all.deb",
+      "version": "4.2.0+dfsg-1"
+    },
+    {
+      "libraries": {
+        "libsdcc.lib": "13c7111c6f6e81c1d21a8a345bb3f15658c1dc5ac47e1be9f37509bb8b623f16",
+        "mcs51.lib": "a557b568454266f971e7f35ab6475350c954a8a2ab72c4d092e7f848fa35ef35"
+      },
+      "map_sha256": "d659949308504a7e18b57544d48afdba9f5c11914305118e4ca5aee95c21f918",
+      "objects": {
+        "_gptrget.rel": {
+          "library": "libsdcc.lib",
+          "source": "usr/share/sdcc/lib/src/_gptrget.c",
+          "source_sha256": "c02c86c251a26a1ee5fe20013494983c62225af6bc1f199146aee7e46d76bc61"
+        },
+        "_gptrput.rel": {
+          "library": "libsdcc.lib",
+          "source": "usr/share/sdcc/lib/src/_gptrput.c",
+          "source_sha256": "9d807aecbb1d226b25f74559b69f5bfc61d14ef8dadf60a3b2de2b42ddb71067"
+        },
+        "_startup.rel": {
+          "library": "libsdcc.lib",
+          "source": "usr/share/sdcc/lib/src/_startup.c",
+          "source_sha256": "0bb445ed5f26e06735dab10d831cda78c9d226b1c1406bca463be5edf3fe8289"
+        },
+        "crtclear.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtclear.asm",
+          "source_sha256": "e004c796668caaa68ddeef4e1ee7bf848c4f404a5257608efc2012f2c6db5215"
+        },
+        "crtpagesfr.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtpagesfr.asm",
+          "source_sha256": "0a6a09512d03e73e1d360d75ffc143ff8eb1667bdc63de5d12d7f8385e0c9545"
+        },
+        "crtstart.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtstart.asm",
+          "source_sha256": "63ee8eace974ae883dcd3504ad6c5b8f0c3165bc988ea3f9b95135f4cdace6b2"
+        },
+        "crtxclear.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtxclear.asm",
+          "source_sha256": "b57515c4be992e6a7865b7864fa140ca7ae70c2c65ae8986cf7bf86dbc204f07"
+        },
+        "crtxinit.rel": {
+          "library": "mcs51.lib",
+          "source": "usr/share/sdcc/lib/src/mcs51/crtxinit.asm",
+          "source_sha256": "8b1065fbf795bfccb6d41911238d5e852fc57c78f9bf199bfc482eca0d036277"
+        }
+      },
+      "package_sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "package_url": "https://deb.debian.org/debian/pool/main/s/sdcc/sdcc-libraries_4.5.0+dfsg-1_all.deb",
+      "version": "4.5.0+dfsg-1"
+    }
+  ]
+}
