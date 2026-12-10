@@ -1,0 +1,466 @@
+{
+  "review": "XPlat M6 independent installed-wheel review",
+  "worktree_commit": "6e6c723300718e042da3e3c7d43bd2f1605fdc43",
+  "wheel": {
+    "name": "xplat_engine-0.3.0-py3-none-any.whl",
+    "artifact_sha256": "70a15c196f51e9730bf3dfb0457905ab89f0557c75a5d2ddced6958c6af77a80"
+  },
+  "host": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.14"
+  },
+  "scope": "Linux Host processes and target CPU/peripheral models. The two source and output paths for each product used the same host tools. No physical HIL was available.",
+  "replay_commands": [
+    "python -m pip wheel . --no-deps --no-build-isolation -w <dist>",
+    "python -m venv <venv>",
+    "<venv>/bin/python -m pip install --no-deps <wheel>",
+    "xplat init <consumer> --template robot --name robot-lab",
+    "xplat configure --product <consumer>/product.json --out-dir <out>",
+    "xplat test --product <consumer>/product.json --out-dir <out> --locked",
+    "xplat package --product <consumer>/product.json --out-dir <out> --locked",
+    "xplat verify --product <consumer>/product.json --archive <archive> --out-dir <out>",
+    "xplat verify --product <extracted-product-json> --archive <archive> --sha256 <independent-digest>"
+  ],
+  "products": [
+    {
+      "id": "robot-lab",
+      "version": "0.3.0",
+      "archive_sha256": "baaf9438e4679d70a7a2e99d321a5414bf34e5554e224d426cc1afeacc9cb75e",
+      "product_lock_sha256": "17791c7466f016782b8bbb7f3b2a4bd0e618978455784ec2b3ad06b49320a835",
+      "different_project_and_output_roots": true,
+      "same_product_lock": true,
+      "byte_identical_archives": true,
+      "members": {
+        "remote-app": {
+          "node": "remote",
+          "target": "avr",
+          "board": "atmega328p-16mhz-ref",
+          "revision": "contract-v1",
+          "depends_on": [],
+          "level": "model",
+          "executor": "link_avr",
+          "ir_sha256": "e4d59f7063ec5e9f237646a57ef8bd6b776bc607f904b043d2324673a6dfe250",
+          "image_lock_sha256": "0b163f8b210de027012eae7b6bb6648b55178fcea1a43cf23461f719326a3d10",
+          "payload_sha256": {
+            "app.elf": "0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+            "app.hex": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c"
+          },
+          "observation_sha256": "0df1422277add4b6be4d749f56c257dbf57404aa454941d17686381170e19afb",
+          "compiler": "avr-gcc (GCC) 14.2.0",
+          "observation": {
+            "model": "simavr-atmega328p"
+          }
+        },
+        "controller-app": {
+          "node": "controller",
+          "target": "g474-freertos",
+          "board": "nucleo-g474re",
+          "revision": "contract-v1",
+          "depends_on": [
+            "remote-app"
+          ],
+          "level": "model",
+          "executor": "link_renode",
+          "ir_sha256": "b8c96ca7aa24a0e58ac39a98da5ffef1232049010a168264ebb866008003701b",
+          "image_lock_sha256": "4c347336489021e19aafe66ab4eea6ade8ad3a7eb3877f4064acc82e9976edd6",
+          "payload_sha256": {
+            "app.bin": "37057945c8d86f05b4619351500b136d69bc93769a47563f30d3f6bdbdd0adc2",
+            "app.elf": "dea0e34663b4a10217d366f859df9e5af8743518700fd01aae77b4df04ff24e1"
+          },
+          "observation_sha256": "8b107039209c7840f9914b404609eba22a2d98d9035b31470c6865c5c32d4676",
+          "compiler": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+          "observation": {
+            "model": "renode-nucleo-g474re",
+            "model_version": "Renode v1.17.1"
+          }
+        },
+        "sensor-check": {
+          "node": "sensor",
+          "target": "at89s52",
+          "board": "at89s52-xram-ref",
+          "revision": "contract-v1",
+          "depends_on": [],
+          "level": "model",
+          "executor": "ucsim",
+          "ir_sha256": "c88cf720320d49eb1f9d389dcb62c32053cd9f340254485435b3a42073426b00",
+          "image_lock_sha256": "ea641b111e01d4443032f4199173de98a2699ef6f6572262814173f7f779c946",
+          "payload_sha256": {
+            "app.ihx": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732"
+          },
+          "observation_sha256": "4b00f04f8a41e87b5f432fa3d31ca32f95bb8f418becc0137582bd98640aac5e",
+          "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+          "observation": {
+            "cpu": "C52",
+            "version": "0.8.15"
+          }
+        },
+        "io-app": {
+          "node": "power-io",
+          "target": "g474-bare",
+          "board": "nucleo-g474re",
+          "revision": "contract-v1",
+          "depends_on": [],
+          "level": "model",
+          "executor": "dual-uart-renode",
+          "ir_sha256": "b991202da39d475b1a9931601b0571b69f44fef208c59176110719d780d576fa",
+          "image_lock_sha256": "6a773875ed94ac5be8078bff527fab16c1ef7e88be817c8f3db9ffe592090d9b",
+          "payload_sha256": {
+            "app.bin": "f99e58f31511c0267d014d1609a053695f4feb5b08fd078f8fd7aba5fda1e2a9",
+            "app.elf": "e0808b8c4f85351abb121b3986adc8e45a9adaca96237aab4ea27aa35ff45d4b"
+          },
+          "observation_sha256": "9220a25a943910047f1e274bf79243faeb05cd5f00fc846ba28f4538e0c45472",
+          "compiler": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+          "observation": {
+            "model": "renode-nucleo-g474re",
+            "model_version": "Renode v1.17.1",
+            "uart1": {
+              "divisor": 278,
+              "octet": 77
+            },
+            "uart2": {
+              "divisor": 139,
+              "octet": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "field-monitor",
+      "version": "1.2.0",
+      "archive_sha256": "2edd032aa834e47ae47d6e415d9878c73ee1b4314e83b324a5b41feed3770487",
+      "product_lock_sha256": "676874f816bda580342c38e26220572a775f97ea3a8ad9b9097783d7cbd344c0",
+      "different_project_and_output_roots": true,
+      "same_product_lock": true,
+      "byte_identical_archives": true,
+      "members": {
+        "display": {
+          "node": "display",
+          "target": "host",
+          "board": "linux-x86-64",
+          "revision": "contract-v1",
+          "depends_on": [
+            "reader"
+          ],
+          "level": "host",
+          "executor": "host",
+          "ir_sha256": "4ec855b08f03ee4068557c139f60ce2c4a9b3756fab06d7309965c77d533ca0f",
+          "image_lock_sha256": "3623d9c0cfd40c824ae1661fcca9fffdbd60662b3c467ff2a182a0df8afdb7dc",
+          "payload_sha256": {
+            "app.elf": "ae241909786f7c619569b02094f51b601f94ca55df8e4879f4aff271217dfdb3"
+          },
+          "observation_sha256": "aee96edd9e5bcd68a657794539e2e574a1a7cf1866feb86c4f68668fea478b4d",
+          "compiler": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+          "observation": {
+            "exit_code": 0
+          }
+        },
+        "reader": {
+          "node": "reader",
+          "target": "host",
+          "board": "linux-x86-64",
+          "revision": "contract-v1",
+          "depends_on": [],
+          "level": "host",
+          "executor": "host",
+          "ir_sha256": "feaec9081124dafe5d0e84ac8eda535c36ebec7ddde825c98e3eb160e92b60ad",
+          "image_lock_sha256": "2d66791c2a05d9b796e430697c07f0124e3b553564a4b5aa289315e98579aafc",
+          "payload_sha256": {
+            "app.elf": "a5a94add9b78d10dea605d9487a73984c4fbad06f461bb97cc3eb84f838579dd"
+          },
+          "observation_sha256": "aee96edd9e5bcd68a657794539e2e574a1a7cf1866feb86c4f68668fea478b4d",
+          "compiler": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+          "observation": {
+            "exit_code": 0
+          }
+        }
+      }
+    }
+  ],
+  "independent_sources": {
+    "reader": "e7ec03a05bd5eea1f9707b6f54329bab392721bce27019d87b6ad048c04b0045",
+    "display": "5f5eaa3ef29aa64264809fdcf62db731ffe5f985bac29bc16bf4c38d08f6f712"
+  },
+  "checks": [
+    {
+      "case": "valid installed CLI, receipt",
+      "command": "verify --product --archive --out-dir",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "observation": "Verified published archive with its local build receipt.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/robot-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/robot-output-a",
+        "--archive",
+        "$WORK/robot-output-a/robot-lab-0.3.0.zip"
+      ]
+    },
+    {
+      "case": "valid detached installed CLI",
+      "command": "verify --product --archive --sha256",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "observation": "Separate directory held only the archive and product descriptor.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/independent-receiver/product.json",
+        "--out-dir",
+        "$WORK/independent-receiver/absent",
+        "--archive",
+        "$WORK/independent-receiver/field-monitor-1.2.0.zip",
+        "--sha256",
+        "0ec374c898dd5c483a78e9eca535c9abec76b65ed49dfcac2296f2a40a7f79c1"
+      ]
+    },
+    {
+      "case": "verify original after failed candidate",
+      "command": "verify --product --archive --out-dir",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "observation": "After candidate inputs and lock changed and testing failed, the published SHA and receipt were unchanged.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/gates-consumer/product.json",
+        "--out-dir",
+        "$WORK/gates-output",
+        "--archive",
+        "$WORK/gates-output/field-monitor-1.2.0.zip"
+      ]
+    },
+    {
+      "case": "canonical descriptor from shipped archive",
+      "command": "verify --product <extracted product.json> --archive --sha256",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "observation": "The original project and its members were absent.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/detached-robot/product.json",
+        "--out-dir",
+        "$WORK/detached-robot/missing",
+        "--archive",
+        "$WORK/detached-robot/robot-lab-0.3.0.zip",
+        "--sha256",
+        "baaf9438e4679d70a7a2e99d321a5414bf34e5554e224d426cc1afeacc9cb75e"
+      ]
+    },
+    {
+      "case": "same-bytes failed retest",
+      "command": "test --product --locked",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Same firmware later received a changed external input and returned status 7.",
+      "argv": [
+        "test",
+        "--product",
+        "$WORK/gates-consumer/product.json",
+        "--out-dir",
+        "$WORK/gates-output",
+        "--locked"
+      ]
+    },
+    {
+      "case": "prevent reuse of stale success",
+      "command": "package --product --locked",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Subsequent package rejected stale observations and retained the published generation.",
+      "argv": [
+        "package",
+        "--product",
+        "$WORK/gates-consumer/product.json",
+        "--out-dir",
+        "$WORK/gates-output",
+        "--locked"
+      ]
+    },
+    {
+      "case": "new image fails functional check",
+      "command": "test --product --locked",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "After configure of new program bytes, its second member returned status 7.",
+      "argv": [
+        "test",
+        "--product",
+        "$WORK/gates-consumer/product.json",
+        "--out-dir",
+        "$WORK/gates-output",
+        "--locked"
+      ]
+    },
+    {
+      "case": "no publication without fresh proof",
+      "command": "package --product --locked",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "New member had no passing execution receipt. Prior ZIP and receipt hashes were unchanged.",
+      "argv": [
+        "package",
+        "--product",
+        "$WORK/gates-consumer/product.json",
+        "--out-dir",
+        "$WORK/gates-output",
+        "--locked"
+      ]
+    },
+    {
+      "case": "board revision mismatch",
+      "command": "configure --product",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Requested revision v94 for a contract-v1 board.",
+      "argv": [
+        "configure",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a"
+      ]
+    },
+    {
+      "case": "dependency cycle",
+      "command": "configure --product",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Reader and display depended on each other.",
+      "argv": [
+        "configure",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a"
+      ]
+    },
+    {
+      "case": "duplicate member identity",
+      "command": "configure --product",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Two members claimed the same node/image identity.",
+      "argv": [
+        "configure",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a"
+      ]
+    },
+    {
+      "case": "source drift",
+      "command": "package --product --locked",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "An input changed after its lock.",
+      "argv": [
+        "package",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a",
+        "--locked"
+      ]
+    },
+    {
+      "case": "compile failure on second member",
+      "command": "package --product --locked",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "C compiler rejected an incomplete declaration. Existing publication and receipt were unchanged.",
+      "argv": [
+        "package",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a",
+        "--locked"
+      ]
+    },
+    {
+      "case": "modified ELF in ZIP",
+      "command": "verify --product --archive",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Modified member did not match its measured digest.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a",
+        "--archive",
+        "$WORK/audit-changed.zip"
+      ]
+    },
+    {
+      "case": "additional ZIP member",
+      "command": "verify --product --archive",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Closed file set rejected the extra member.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a",
+        "--archive",
+        "$WORK/audit-extra.zip"
+      ]
+    },
+    {
+      "case": "duplicate ZIP member",
+      "command": "verify --product --archive",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Duplicate member rejected.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a",
+        "--archive",
+        "$WORK/audit-duplicate.zip"
+      ]
+    },
+    {
+      "case": "wrong independent SHA",
+      "command": "verify --product --archive --sha256",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "observation": "Independent digest mismatch rejected.",
+      "argv": [
+        "verify",
+        "--product",
+        "$WORK/external-consumer-a/product.json",
+        "--out-dir",
+        "$WORK/external-output-a",
+        "--archive",
+        "$WORK/external-output-a/field-monitor-1.2.0.zip",
+        "--sha256",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    }
+  ],
+  "field_monitor_fixture": {
+    "display/component.json": "{\n  \"schema\": 2,\n  \"kind\": \"component\",\n  \"id\": \"independent.display\",\n  \"version\": \"1.0.0\",\n  \"sources\": [\n    \"main.c\"\n  ],\n  \"headers\": [],\n  \"dependencies\": [],\n  \"requires\": {},\n  \"provides\": {},\n  \"uses\": []\n}\n",
+    "display/main.c": "volatile unsigned display_units=64;\nunsigned to_percent(unsigned used, unsigned capacity) { return (used * 100) / capacity; }\nint main(void) { return to_percent(16,display_units) == 25 ? 0 : 7; }\n",
+    "display/project.json": "{\n  \"schema\": 2,\n  \"name\": \"standalone-display\",\n  \"target\": \"host\",\n  \"profile\": \"host\",\n  \"application\": \"independent.display\",\n  \"manifests\": [\n    \"component.json\"\n  ],\n  \"providers\": {}\n}\n",
+    "product.json": "{\n  \"schema\": 1,\n  \"kind\": \"product\",\n  \"id\": \"field-monitor\",\n  \"version\": \"1.2.0\",\n  \"images\": [\n    {\n      \"id\": \"display\",\n      \"node\": \"display\",\n      \"image\": \"app\",\n      \"target\": \"host\",\n      \"profile\": \"host\",\n      \"board\": \"linux-x86-64\",\n      \"revision\": \"contract-v1\",\n      \"project\": \"display/project.json\",\n      \"depends_on\": [\n        \"reader\"\n      ]\n    },\n    {\n      \"id\": \"reader\",\n      \"node\": \"reader\",\n      \"image\": \"app\",\n      \"target\": \"host\",\n      \"profile\": \"host\",\n      \"board\": \"linux-x86-64\",\n      \"revision\": \"contract-v1\",\n      \"project\": \"reader/project.json\",\n      \"depends_on\": []\n    }\n  ]\n}\n",
+    "reader/component.json": "{\n  \"schema\": 2,\n  \"kind\": \"component\",\n  \"id\": \"independent.reader\",\n  \"version\": \"1.0.0\",\n  \"sources\": [\n    \"main.c\"\n  ],\n  \"headers\": [],\n  \"dependencies\": [],\n  \"requires\": {},\n  \"provides\": {},\n  \"uses\": []\n}\n",
+    "reader/main.c": "volatile unsigned field_offset=1;\nunsigned sample_sum(const unsigned *a, unsigned n) { unsigned t=0; while(n) t += a[--n]; return t; }\nint main(void) { const unsigned a[]={2,3,5}; return sample_sum(a,3) + field_offset == 11 ? 0 : 3; }\n",
+    "reader/project.json": "{\n  \"schema\": 2,\n  \"name\": \"standalone-reader\",\n  \"target\": \"host\",\n  \"profile\": \"host\",\n  \"application\": \"independent.reader\",\n  \"manifests\": [\n    \"component.json\"\n  ],\n  \"providers\": {}\n}\n"
+  },
+  "model_capture": {
+    "correction": "Integrated commit 6e6c723 writes each Renode GPIO reading to a dedicated file. Both robot roots completed all four model executors on their first attempts.",
+    "independent_stress": "Three concurrent Renode instances observed the same UART frames and GPIO sequence against the G474 application."
+  }
+}

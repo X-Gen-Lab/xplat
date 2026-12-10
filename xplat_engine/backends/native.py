@@ -149,7 +149,8 @@ def prepare(plan, stage, tools, env):
     stage_map = cmake_string(f"-ffile-prefix-map={stage}=/XPLAT")
     if idf:
         top = ('set(COMPONENTS main)\ninclude("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
-        args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"])])
+        args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
+                     "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"]])
         if conf:
             args.append("-DSDKCONFIG_DEFAULTS=" + str(stage / conf))
         requires = " ".join(config["requires"])
@@ -166,13 +167,19 @@ def prepare(plan, stage, tools, env):
                f'target_compile_options(native_simulator INTERFACE {prefix_maps})\n'
                f'target_sources(app PRIVATE {source_list})\ntarget_include_directories(app PRIVATE {include_list})\n')
         args.extend(["-DBOARD=" + config["board"], "-DPython3_EXECUTABLE=" + str(tools["python"]),
+                     "-DBUILD_VERSION=" + config["sdk_commit"][:12],
                      "-DZEPHYR_MODULES=", "-DZEPHYR_EXTRA_MODULES="])
         (project / "prj.conf").write_bytes((stage / conf).read_bytes() if conf else b"")
     (project / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.20)\n" + top)
     subprocess.run(args, check=True, env=native)
     units = project_units(stage, build_dir, plan["sources"], tools["cc"])
     config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
-    return (build_dir, native, units), {"configuration": xplat.file_hash(config_file), "source_units": sorted(units.values())}
+    inputs = {"configuration": xplat.file_hash(config_file), "source_units": sorted(units.values())}
+    if idf:
+        # The IDF embeds its own Git description and an optional Kconfig product version.
+        manifest = json.loads((build_dir / "project_description.json").read_bytes())
+        inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"])
+    return (build_dir, native, units), inputs
 
 
 def audit_includes(plan, stage, tools, build_dir, units, env):
@@ -198,10 +205,18 @@ def audit_includes(plan, stage, tools, build_dir, units, env):
                     f"undeclared native compiler input: {path}")
 
 
+def copy_link_map(source, destination, stage, tools):
+    contents = source.read_bytes()
+    roots = [(stage, b"/XPLAT"), (tools["sdk"], b"/XPLAT_SDK"),
+             (tools["cc"].resolve().parent.parent, b"/XPLAT_TOOLCHAIN")]
+    for root, label in sorted(roots, key=lambda entry: len(str(entry[0])), reverse=True):
+        contents = contents.replace(os.fsencode(root) + b"/", label + b"/")
+    destination.write_bytes(contents)
+
+
 def idf_images(build_dir, image):
     args = json.loads((build_dir / "flasher_args.json").read_bytes())
-    for source, dest in [("xplat_native.elf", "app.elf"), ("xplat_native.map", "link.map")]:
-        shutil.copy2(build_dir / source, image / dest)
+    shutil.copy2(build_dir / "xplat_native.elf", image / "app.elf")
     flat = {}
     names = {"xplat_native.bin": "app.bin", "bootloader/bootloader.bin": "bootloader.bin",
              "partition_table/partition-table.bin": "partition-table.bin"}
@@ -222,9 +237,11 @@ def build(plan, stage, prepared, tools, env):
     image.mkdir()
     if native_config(plan)["framework"] == "esp-idf":
         idf_images(build_dir, image)
+        map_file = build_dir / "xplat_native.map"
     else:
         shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
-        shutil.copy2(build_dir / "zephyr/zephyr.map", image / "link.map")
+        map_file = build_dir / "zephyr/zephyr.map"
+    copy_link_map(map_file, image / "link.map", stage, tools)
     return image
 
 

@@ -65,6 +65,15 @@ jobs:
           set -euo pipefail
           source "$RUNNER_TEMP/xplat-sdk/environment"
           for generation in first second; do
+            if [[ "$generation" == second && "$EXAMPLE" == esp32s3 ]]; then
+              cp -al "$IDF_PATH" "$RUNNER_TEMP/idf-relocated"
+              export IDF_PATH="$RUNNER_TEMP/idf-relocated"
+            elif [[ "$generation" == second ]]; then
+              cp -al "$ZEPHYR_BASE" "$RUNNER_TEMP/zephyr-relocated"
+              export ZEPHYR_BASE="$RUNNER_TEMP/zephyr-relocated"
+              git -C "$ZEPHYR_BASE" fetch --depth=1 https://github.com/zephyrproject-rtos/zephyr.git tag v4.2.0
+              test "$(git -C "$ZEPHYR_BASE" rev-parse 'v4.2.0^{commit}')" = "$(git -C "$ZEPHYR_BASE" rev-parse HEAD)"
+            fi
             work="$RUNNER_TEMP/xplat-native-$generation"
             cp -R "examples/native/$EXAMPLE" "$work"
             python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
