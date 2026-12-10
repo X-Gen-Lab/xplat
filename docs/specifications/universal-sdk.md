@@ -16,7 +16,9 @@
 
 ## 设备类型由 Provider 发布
 
-把 [pin-output](../../examples/hardware/pin-output/project.json) 整个目录复制到产品仓库即可使用。它携带该例需要的 SoC 引脚及路由、板级连线和两个逻辑输出。SoC 引用 SDK 的 AVR 核心和架构，ABI 按实际 ATmega328P 检查。
+把 [pin-output](../../examples/hardware/pin-output/project.json) 整个目录复制到产品仓库即可使用。产品使用已登记的 ATmega328P 板卡、原始 SoC 和内存图。`hardware.extensions` 引用仓外 [outputs.json](../../examples/hardware/pin-output/outputs.json)，只补充原包尚未登记的 PB1、两个数字输出能力和相应接线。PB5、内存容量、CPU 时钟、架构与 ABI 均沿用被选硬件包。
+
+`board-extension` schema 1 必须指定 `id`、`board`、`revision` 和 `soc`。可增加 `pins`、`peripherals`、`routes` 三张表的条目。相同资源 ID 即使值相同也只允许一个来源。解析器先合并扩展，再应用 Part 引脚与外设白名单、检查引脚复用及选择器唯一性。扩展的源文件进入锁，IR 的 `hardware.extensions` 保存其 ID 到输入路径的映射。
 
 Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `portb.h`。实例绑定的声明如下。
 

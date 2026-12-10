@@ -35,6 +35,10 @@ class ExternalDeviceTests(unittest.TestCase):
         self.assertEqual(plan["initialization"], ["power", "status"])
         self.assertEqual(plan["resource_assignments"]["gpio.PB1"]["owner"], "power")
         self.assertNotIn("uart", generated)
+        self.assertIn("uart.USART0", plan["hardware"]["soc"]["peripherals"])
+        self.assertEqual(plan["hardware"]["extensions"], {"portb-outputs": "project/outputs.json"})
+        self.assertIn("platform/hardware/socs/atmega328p.json", plan["inputs"])
+        self.assertIn("project/outputs.json", plan["inputs"])
 
     def test_refuses_malformed_and_unconsumed_static_inputs(self):
         provider = self.consumer / "portb/provider.json"
@@ -58,7 +62,7 @@ class ExternalDeviceTests(unittest.TestCase):
                     resolve(self.project, ROOT)
 
     def test_numeric_limits_and_missing_product_parameter(self):
-        soc_path = self.consumer / "soc.json"
+        soc_path = self.consumer / "outputs.json"
         soc = json.loads(soc_path.read_bytes())
         product = json.loads(self.project.read_bytes())
         for bad in [-1, 2**32, "low"]:
@@ -97,6 +101,14 @@ class ExternalDeviceTests(unittest.TestCase):
             self.assertNotEqual(previous, image)
             observation = subprocess.check_output([probe, elf, "high" if high else "low"], text=True, timeout=10)
             self.assertIn("DDRB=22 PORTB=" + ("22" if high else "02"), observation)
+            extension = self.consumer / "outputs.json"
+            baseline = extension.read_bytes()
+            extension.write_bytes(baseline + b"\n")
+            refusal = subprocess.run([*cmd, "build", "--locked"], cwd=self.consumer, capture_output=True, text=True)
+            self.assertNotEqual(refusal.returncode, 0)
+            self.assertIn("outputs.json", refusal.stderr)
+            self.assertEqual(elf.read_bytes(), image)
+            extension.write_bytes(baseline)
             previous = image
 
     def test_binding_header_cannot_be_shadowed_by_another_module(self):
@@ -129,6 +141,65 @@ class ExternalDeviceTests(unittest.TestCase):
             cmd = [sys.executable, str(ROOT / "xplat.py")]
             subprocess.run([*cmd, "configure"], cwd=self.consumer, check=True, capture_output=True)
             subprocess.run([*cmd, "build", "--locked"], cwd=self.consumer, check=True, capture_output=True)
+
+
+    def test_extensions_cannot_override_existing_facts_or_target_identity(self):
+        path = self.consumer / "outputs.json"
+        original = json.loads(path.read_bytes())
+        for update, error in [
+                ({"board": "other-board"}, "board/SoC identity"),
+                ({"revision": "other-rev"}, "board/SoC identity"),
+                ({"soc": "other-soc"}, "board/SoC identity"),
+                ({"pins": {"gpio.PB5": 13}}, "gpio.PB5.*atmega328p"),
+                ({"peripherals": {"uart.USART0": {}}}, "uart.USART0.*atmega328p"),
+                ({"routes": {"link": {}}}, "link.*atmega328p-16mhz"),
+                ({"pins": {}, "peripherals": {}, "routes": {}}, "no additional resources"),
+                ({"memory": {}}, "unknown.*memory")]:
+            with self.subTest(update=update):
+                path.write_text(json.dumps({**original, **update}))
+                with self.assertRaisesRegex(ValueError, error):
+                    resolve(self.project, ROOT)
+        project = json.loads(self.project.read_bytes())
+        project["hardware"]["extensions"].append("second.json")
+        self.project.write_text(json.dumps(project))
+        path.write_text(json.dumps(original))
+        second = self.consumer / "second.json"
+        second.write_text(json.dumps(original))
+        with self.assertRaisesRegex(ValueError, "duplicate extension.*portb-outputs"):
+            resolve(self.project, ROOT)
+        second.write_text(json.dumps({**original, "id": "other"}))
+        with self.assertRaisesRegex(ValueError, "gpio.PB1.*portb-outputs"):
+            resolve(self.project, ROOT)
+
+    def test_additions_share_canonical_selectors_and_follow_package_filters(self):
+        pack = self.consumer / "outputs.json"
+        original = json.loads(pack.read_bytes())
+        pins = original.pop("pins")
+        pack.write_text(json.dumps(original))
+        second = {key: original[key] for key in ("schema", "kind", "board", "revision", "soc")}
+        second.update(id="extra-pads", pins=pins)
+        pads = self.consumer / "pads.json"
+        pads.write_text(json.dumps(second))
+        project = json.loads(self.project.read_bytes())
+        project["hardware"]["extensions"].append("pads.json")
+        self.project.write_text(json.dumps(project))
+        self.assertEqual(resolve(self.project, ROOT)[0]["hardware"]["soc"]["pins"]["gpio.PB1"], 9)
+        second["pins"]["gpio.PB1"] = 13
+        pads.write_text(json.dumps(second))
+        with self.assertRaisesRegex(ValueError, "duplicate pin selector"):
+            resolve(self.project, ROOT)
+
+        consumer = self.root / "g4"
+        shutil.copytree(ROOT / "examples/hardware/dual-uart", consumer)
+        project_path = consumer / "project.json"
+        project = json.loads(project_path.read_bytes())
+        project["hardware"]["extensions"] = ["pads.json"]
+        project_path.write_text(json.dumps(project))
+        second.update(board="nucleo-g474re", soc="stm32g474", pins={"gpio.PZ99": 999},
+                      routes={"unbonded": {"instance": "uart.USART2", "pins": {"tx": "gpio.PZ99"}, "function": 7}})
+        (consumer / "pads.json").write_text(json.dumps(second))
+        with self.assertRaisesRegex(ValueError, "invalid or repeated pins in unbonded"):
+            resolve(project_path, ROOT)
 
 
 class StreamTransferTests(unittest.TestCase):
