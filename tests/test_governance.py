@@ -178,6 +178,24 @@ class PromotionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "OBS"):
             self.gate("validate")
 
+    def test_stage_can_finish_before_unrelated_tasks_are_reviewed(self):
+        task = next(t for t in self.backlog["tasks"] if t["id"] == "XP-040")
+        for role in ("review", "qa"):
+            rec = self.receipt(role, self.source)
+            rec["checks"] = [r for r in rec["checks"] if task["id"] in self.plan["criteria"][r["criterion"]]["tasks"]]
+            self.write(gate.stage_receipt_path(self.plan, task["id"], role), rec)
+        task["state"] = "DONE"
+        self.write("planning/backlog.json", self.backlog)
+        self.write("unrelated.c", b"int later_stage;")
+        self.commit()
+        self.assertEqual(self.gate("status")["accepted"], [task["id"]])
+        with self.assertRaisesRegex(ValueError, "review.json"):
+            self.gate("candidate")
+        self.write(task["evidence"][0], b"scope changed after signoff")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "stage evidence changed"):
+            self.gate("status")
+
     def test_assets_require_correct_revision_scope_inventory_and_two_builds(self):
         revision = self.approve()
         assets = self.root / "assets"

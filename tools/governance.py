@@ -161,16 +161,40 @@ def policy(tree, previous):
     return plan, tasks, all_tasks
 
 
-def receipt(role, tree, plan, get_tree):
-    doc = tree.data(receipt_path(plan, role))
+def stage_receipt_path(plan, task, role):
+    return str(PurePosixPath(receipt_path(plan, role)).parent / "stages" / task / (role + ".json"))
+
+
+def stage_inputs(source, tree, plan, task):
+    git(tree.root, "merge-base", "--is-ancestor", source.revision, tree.revision)
+    old_plan = source.data(PLAN)
+    for field in ("schema", "version", "milestone", "baseline", "roles", "authorities", "qualification_scope"):
+        require(old_plan[field] == plan[field], f"reviewed stage policy changed: {field}")
+    def applicable(snapshot):
+        return {k: v for k, v in snapshot["criteria"].items() if task["id"] in v["tasks"]}
+    require(applicable(old_plan) == applicable(plan), "reviewed stage criteria changed")
+    old_task = next((t for t in source.data(BACKLOG)["tasks"] if t["id"] == task["id"]), None)
+    require(old_task and old_task["state"] in {"REVIEW", "DONE"} and dict(old_task, state="DONE") == task,
+            f"reviewed stage definition changed: {task['id']}")
+    for name in task["evidence"]:
+        require(source.read(name) == tree.read(name), f"reviewed stage evidence changed: {name}")
+
+
+def receipt(role, tree, plan, get_tree, task=None):
+    path = stage_receipt_path(plan, task["id"], role) if task else receipt_path(plan, role)
+    doc = tree.data(path)
     require(set(doc) == {"schema", "role", "actor", "source_revision", "outcome", "checks"} and doc["schema"] == 1
             and doc["role"] == role and doc["outcome"] == "PASS", f"invalid {role} receipt")
     require(doc["actor"] == plan["roles"][EVALUATORS[role]], f"wrong {role} actor")
     require(COMMIT.fullmatch(doc["source_revision"]), f"invalid {role} source revision")
     source = get_tree(doc["source_revision"])
-    same_reviewed_content(source, tree, plan)
+    if task:
+        stage_inputs(source, tree, plan, task)
+    else:
+        same_reviewed_content(source, tree, plan)
     expected = ({"review", "qa"} if role == "release" else
-                {k for k, row in plan["criteria"].items() if row["evaluator"] == role})
+                {k for k, row in plan["criteria"].items() if row["evaluator"] == role
+                 and (not task or task["id"] in row["tasks"])})
     seen = set()
     for row in doc["checks"]:
         key = row["criterion"]
@@ -182,7 +206,7 @@ def receipt(role, tree, plan, get_tree):
             require(name == receipt_path(plan, key) and tree.read(name) == source.read(name),
                     f"reviewed {key} receipt changed")
         else:
-            require(name.startswith("evidence/") and name not in {receipt_path(plan, r) for r in EVALUATORS},
+            require(name.startswith("evidence/") and not name.startswith("evidence/governance/"),
                     f"independent evidence path required: {name}")
         body = source.read(name)
         require(body.strip(), f"empty independent evidence: {key} ({name})")
@@ -201,7 +225,15 @@ def check(root, revision, action):
     open_blockers = [d["id"] for d in plan["defects"] if d["state"] == "OPEN" and d["severity"] in ("P0", "P1")]
     blocked_done = [d["id"] for d in plan["defects"] if d["id"] in open_blockers and d["task"] in done]
     require(not blocked_done, f"completed tasks have open blockers: {blocked_done}")
-    roles = {row["evaluator"] for row in plan["criteria"].values() if set(row["tasks"]).intersection(done)}
+    roles = set()
+    if action in {"status", "validate"}:
+        for key in done:
+            applicable = {row["evaluator"] for row in plan["criteria"].values() if key in row["tasks"]}
+            for role in sorted(applicable, key=tuple(EVALUATORS).index):
+                if len(done) < len(tasks) and stage_receipt_path(plan, key, role) in tree.files:
+                    receipt(role, tree, plan, at, tasks[key])
+                else:
+                    roles.add(role)
     if action in {"candidate", "release"}:
         require(not open_blockers, f"open software blockers: {open_blockers}")
         required = {"REVIEW", "DONE"} if action == "candidate" else {"DONE"}
