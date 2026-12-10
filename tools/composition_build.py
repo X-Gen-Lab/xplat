@@ -49,7 +49,7 @@ def stage_plan(plan, paths, roots, stage, epoch):
             require(path == paths[key].resolve(), f"resolved path does not match input key: {key}")
         require(path.is_file(), f"missing lock input: {key}")
         data = path.read_bytes()
-        require(xplat.sha(data) == expected, f"lock input digest changed: {key}")
+        require(xplat.sha(data) == expected, f"lock input digest changed: {key}; run configure to accept this input")
         if key in needed:
             dest = stage / key
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -162,6 +162,11 @@ def read_frozen(out, args, project_root, project_path):
 
 
 def check_budget(plan, usage):
+    for check in plan.get("checks", []):
+        require(check == "no_heap", f"unknown postlink check: {check}")
+        symbols = usage.get("heap_symbols")
+        require(isinstance(symbols, list), "backend cannot verify the required no_heap policy")
+        require(not symbols, f"no_heap: linked heap symbols: {', '.join(symbols)}")
     for key, limit in plan.get("budget", {}).items():
         require(key in {"flash_bytes", "static_ram_bytes"} and type(limit) is int and limit >= 0,
                 f"invalid resource budget: {key}")
@@ -220,7 +225,7 @@ def run(args, project_path, platform_root):
     with (out / ".xplat-build.lock").open("a") as gate, tempfile.TemporaryDirectory(dir=out) as scratch:
         fcntl.flock(gate, fcntl.LOCK_EX)
         stage = Path(scratch)
-        if args.locked:
+        if args.locked or (command != "configure" and (out / "platform.lock").exists()):
             plan, prior = read_frozen(out, args, roots["project"], project_path)
             paths = None
         else:

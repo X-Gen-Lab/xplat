@@ -170,8 +170,8 @@ def inspect(plan, image, tools, env):
     raw = subprocess.check_output([tools["objdump"], "-h", "-w", "app.elf"], cwd=image, env=env, text=True)
     sections = []
     totals = {"static_ram_bytes": 0, "load_bytes": 0}
-    if regions:
-        totals["flash_bytes"] = 0
+    # Region high-water marks include inter-section alignment and a fixed image offset.
+    extents = {role: [0] * len(intervals) for role, intervals in regions.items()}
     for line in raw.splitlines():
         cols = line.strip().split(None, 7)
         if len(cols) != 8 or not cols[0].isdigit():
@@ -184,12 +184,27 @@ def inspect(plan, image, tools, env):
         if "LOAD" in flags:
             totals["load_bytes"] += size
         if regions:
-            if any(origin <= vma and vma + size <= origin + length for origin, length in regions["ram"]):
-                totals["static_ram_bytes"] += size
-            if "LOAD" in flags and any(origin <= lma and lma + size <= origin + length
-                                       for origin, length in regions["flash"]):
-                totals["flash_bytes"] += size
+            for role, intervals in regions.items():
+                address = vma if role == "ram" else lma
+                if role == "flash" and "LOAD" not in flags:
+                    continue
+                for idx, (origin, length) in enumerate(intervals):
+                    if address < origin + length and address + size > origin:
+                        require(origin <= address and address + size <= origin + length,
+                                f"ELF section {name} crosses linker region boundary")
+                        extents[role][idx] = max(extents[role][idx], address + size - origin)
         elif "READONLY" not in flags:
             totals["static_ram_bytes"] += size
     require(sections, "could not inspect allocated ELF sections")
-    return {**totals, "sections": sections}
+    if regions:
+        totals.update(flash_bytes=sum(extents["flash"]), static_ram_bytes=sum(extents["ram"]))
+    symbols = subprocess.check_output([tools["objdump"], "-t", "app.elf"], cwd=image, env=env, text=True)
+    heap = {"malloc", "calloc", "realloc", "free", "aligned_alloc", "pvPortMalloc", "vPortFree",
+            "_malloc_r", "_calloc_r", "_realloc_r", "_free_r", "__brkval", "__flp"}
+    linked = set()
+    for line in symbols.splitlines():
+        if line.split() and re.match(r"^[0-9a-fA-F]+\s", line):
+            symbol = line.split()[-1].split("@")[0].removeprefix("__wrap_")
+            if symbol in heap:
+                linked.add(symbol)
+    return {**totals, "sections": sections, "heap_symbols": sorted(linked)}

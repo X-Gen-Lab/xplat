@@ -83,6 +83,7 @@ class RegisteredBackendTests(unittest.TestCase):
             prior = image.resolve()
             product["budget"] = {"flash_bytes": data["flash_bytes"] - 1}
             config.write_text(json.dumps(product))
+            self.command(project, "configure")
             error = self.command(project, "build", ok=False)
             self.assertIn("flash_bytes", error.stderr)
             self.assertEqual(image.resolve(), prior)

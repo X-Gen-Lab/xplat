@@ -106,11 +106,17 @@ class CompositionBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lock"):
             self.invoke("build", locked=True)
         self.provider.write_text("int check(void) { return ; syntax error }\n")
+        with self.assertRaisesRegex(ValueError, "configure"):
+            self.invoke("build")
+        self.assertEqual(old_lock, (self.out / "platform.lock").read_bytes())
+        self.invoke("configure")
+        configured = (self.out / "platform.lock").read_bytes()
         with self.assertRaises(subprocess.CalledProcessError):
             self.invoke("build")
         self.assertEqual(current, (self.out / "current").resolve())
-        self.assertEqual(old_lock, (self.out / "platform.lock").read_bytes())
+        self.assertEqual(configured, (self.out / "platform.lock").read_bytes())
         self.provider.write_text("int check(void) { return 11; }\n")
+        self.invoke("configure")
         with self.assertRaises(subprocess.CalledProcessError):
             self.invoke("test")
         self.assertEqual(current, (self.out / "current").resolve())
@@ -166,6 +172,7 @@ class CompositionBuildTests(unittest.TestCase):
         def forbidden(*args, **kwargs):
             self.fail("a locked build must execute the frozen IR")
         self.invoke("build", locked=True, resolver=forbidden)
+        self.invoke("build", resolver=forbidden)
         self.assertEqual((self.out / "build-ir.json").read_bytes(),
                          (self.out / "current/build-ir.json").read_bytes())
         self.assertEqual(backend.inspect_bundle(self.out / "current")["ir"]["name"], "app-test")
@@ -173,14 +180,25 @@ class CompositionBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest"):
             backend.inspect_bundle(self.out / "current")
 
+    def test_postlink_heap_policy_catches_undeclared_allocations(self):
+        self.provider.write_text("#include <stdlib.h>\nvoid *volatile keep;\n"
+                                 "int check(void) { keep = malloc(8); return keep == 0; }\n")
+        def constrained(*args, **kwargs):
+            plan, paths = self.resolved(*args, **kwargs)
+            return {**plan, "checks": ["no_heap"]}, paths
+        with self.assertRaisesRegex(ValueError, "no_heap.*malloc"):
+            self.invoke("build", resolver=constrained)
+        self.assertFalse((self.out / "current").exists())
+
     def test_corrupt_ir_and_over_budget_do_not_publish(self):
         self.invoke("build")
         current = (self.out / "current").resolve()
         def constrained(*args, **kwargs):
             plan, paths = self.resolved(*args, **kwargs)
             return {**plan, "budget": {"static_ram_bytes": 0}}, paths
+        self.invoke("configure", resolver=constrained)
         with self.assertRaisesRegex(ValueError, "static_ram_bytes"):
-            self.invoke("build", resolver=constrained)
+            self.invoke("build")
         self.assertEqual(current, (self.out / "current").resolve())
         (self.out / "build-ir.json").write_text("{}")
         with self.assertRaisesRegex(ValueError, "lock"):
