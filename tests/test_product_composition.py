@@ -46,8 +46,12 @@ class ProductCompositionTests(unittest.TestCase):
         self.write()
         self.act("configure")
         self.act("build", locked=True)
+        self.act("test", locked=True)
         archive = self.act("package", locked=True)
         self.act("verify", archive=archive)
+        with zipfile.ZipFile(archive) as verified:
+            proof = json.loads(verified.read("inventory.json"))["verification"]
+            self.assertEqual({k: v["level"] for k, v in proof.items()}, {"console": "host", "sensor": "host"})
         before = archive.read_bytes()
         detached = self.root / "no-build"
         action("verify", self.product, ROOT, detached, archive=archive, expected_sha256=hashlib.sha256(before).hexdigest())

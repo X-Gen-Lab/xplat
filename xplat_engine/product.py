@@ -127,6 +127,11 @@ def _file_inventory(directory):
     return {p.name: _digest(p.read_bytes()) for p in sorted(directory.iterdir()) if p.is_file()}
 
 
+def _image_identity(files):
+    return _digest(_encoded({name: value for name, value in files.items()
+                             if name not in {"manifest.json", "test-result.json"}}))
+
+
 def _zip_file(archive, name, data):
     info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
     info.create_system = 3
@@ -151,6 +156,10 @@ def _verify(archive_path, raw_lock, canonical_product, rows, reference):
             for row, config in zip(rows, configs):
                 key = row["id"]
                 files = receipt["images"][key]
+                observation = receipt.get("verification", {}).get(key)
+                if observation is not None:
+                    _require(observation["inputs"] == _image_identity(files) and
+                             observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 _require(files.get("build-ir.json") == config["ir_sha256"] and
                          files.get("platform.lock") == config["lock_sha256"], f"{key}: image lock differs")
                 _identity(json.loads(archive.read(f"images/{key}/build-ir.json")), row)
@@ -243,15 +252,31 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
             _require(reference.is_file(), "missing product build receipt")
             _verify(Path(archive or result), raw, canonical, rows, reference.read_bytes())
             return Path(archive or result)
-        images = {}
+        images, observations = {}, {}
+        proof_file = store / "product-tests.json"
         configured = {c["id"]: c for c in config["images"]}
         for row in rows:
             image_dir = store / row["id"]
             _run(row, path, root, image_dir, "test" if command == "test" else "build")
             actual = _configuration(row, image_dir / "current")
             _require(actual == configured[row["id"]], f"{row['id']}: built unexpected image")
-            images[row["id"]] = _file_inventory(image_dir / "current")
-        receipt = _encoded({"format": "xplat-product-build-v1", "lock_sha256": _digest(raw), "images": images})
+            files = _file_inventory(image_dir / "current")
+            images[row["id"]] = files
+            if command == "test":
+                report = json.loads((image_dir / "current/test-result.json").read_bytes())
+                _require(report.get("level") in {"host", "model", "physical"}, f"{row['id']}: missing execution level")
+                observations[row["id"]] = {"level": report["level"], "report": report,
+                                           "inputs": _image_identity(files)}
+        if command == "test":
+            _atomic(proof_file, _encoded(observations))
+        verified = {}
+        if proof_file.is_file():
+            previous = json.loads(proof_file.read_bytes())
+            for key, files in images.items():
+                observation = previous.get(key)
+                if observation and observation["inputs"] == _image_identity(files):
+                    verified[key] = observation
+        receipt = _encoded({"format": "xplat-product-build-v1", "lock_sha256": _digest(raw), "images": images, "verification": verified})
         if command == "package":
             with tempfile.TemporaryDirectory(dir=out) as temp:
                 draft = Path(temp) / "product.zip"
