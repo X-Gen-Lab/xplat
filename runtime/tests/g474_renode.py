@@ -2,8 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
@@ -29,8 +29,12 @@ def main():
         path = Path(tmp)
         shutil.copyfile(MODEL, path / "board.repl")
         shutil.copyfile(args.elf, path / "app.elf")
-        commands = ["mach create", "machine LoadPlatformDescription @board.repl",
-                    "sysbus LoadELF @app.elf", 'emulation RunFor "0.01"']
+        # Renode logs and the interactive monitor can interleave inside a printed register value.
+        commands = [
+            'python "gpio_dir = System.Environment.GetEnvironmentVariable(\'XPLAT_RENODE_CAPTURE\')"',
+            'mach create', 'machine LoadPlatformDescription @board.repl',
+            'sysbus LoadELF @app.elf', 'emulation RunFor "0.01"',
+        ]
         for index, (_, fragments, _) in enumerate(cases):
             output = path / f"{index}.bin"
             commands.append(f"usart2 CreateFileBackend @{output} true")
@@ -39,21 +43,25 @@ def main():
                     commands.append('emulation RunFor "0.15"')
                 for octet in fragment:
                     commands.extend([f"usart2 WriteChar {octet}", 'emulation RunFor "0.001"'])
-            commands.extend(['emulation RunFor "0.002"', f"usart2 CloseFileBackend @{output}",
-                             "sysbus ReadDoubleWord 0x48000014"])
+            commands.extend([
+                'emulation RunFor "0.002"', f"usart2 CloseFileBackend @{output}",
+                f"python \"gpio_file = System.IO.Path.Combine(gpio_dir, 'gpio-{index}.txt')\"",
+                "python \"System.IO.File.WriteAllText(gpio_file, str(self.Machine['sysbus'].ReadDoubleWord(0x48000014)))\"",
+            ])
         commands.append("quit")
         (path / "test.resc").write_text("\n".join(commands) + "\n")
         result = subprocess.run([args.renode, "--disable-gui", "--console", "-p", "test.resc"],
-                                cwd=path, capture_output=True, text=True, timeout=75, check=True)
-        levels = re.findall(r"^0x([0-9A-Fa-f]+)\s*$", result.stdout, re.M)
-        if len(levels) != len(cases):
+                                cwd=path, env=dict(os.environ, XPLAT_RENODE_CAPTURE=str(path)),
+                                capture_output=True, text=True, timeout=75, check=True)
+        gpio_readings = [path / f"gpio-{index}.txt" for index in range(len(cases))]
+        if not all(reading.is_file() for reading in gpio_readings):
             raise RuntimeError("missing GPIO observations: " + result.stdout)
         level = 0
         for index, (name, fragments, accepted) in enumerate(cases):
             got = (path / f"{index}.bin").read_bytes()
             expected = b"".join(fragments) if accepted else b""
             level ^= int(accepted)
-            gpio = (int(levels[index], 16) >> 5) & 1
+            gpio = (int(gpio_readings[index].read_text()) >> 5) & 1
             if got != expected or gpio != level:
                 raise RuntimeError(f"{name}: got [{got.hex()}], GPIO={gpio}, "
                                    f"expected [{expected.hex()}], GPIO={level}")

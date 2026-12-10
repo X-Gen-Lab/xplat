@@ -33,7 +33,13 @@ jobs:
           Check-Valid-Until: no
           SOURCES
           opts=(-o Acquire::https::CaInfo=/tmp/xplat-bootstrap-ca.pem -o Acquire::Retries=3)
-          apt-get "${opts[@]}" update -qq
+          # A transient HTTP 503 can make update exit zero with empty package indexes.
+          # Retry the same signed snapshot. Never resolve packages from a newer archive.
+          for delay in 0 3 8 15; do
+            sleep "$delay"
+            if apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update -qq; then break; fi
+            if [[ "$delay" == 15 ]]; then exit 1; fi
+          done
           packages=(git ca-certificates make gcc libc6-dev python3 python3-yaml python3-coverage jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev gcc-riscv64-unknown-elf sdcc sdcc-libraries sdcc-ucsim libsimavr-dev libelf-dev curl libicu74 libglib2.0-0t64 libfontconfig1)
           # The signed snapshot chooses each package and SHA-256. Fetch its exact bytes concurrently.
           apt-get "${opts[@]}" -o Acquire::ForceHash=SHA256 --print-uris -qq -y --no-install-recommends install "${packages[@]}" > /tmp/xplat-apt-uris

@@ -1,5 +1,13 @@
 /* CH32V203C8T6 polling startup. The selected image uses the reset flash alias.
  */
+#if !defined(__riscv) || __riscv_xlen != 32 || !defined(__riscv_atomic) ||     \
+    !defined(__riscv_muldiv) || !defined(__riscv_compressed) ||                \
+    !defined(__riscv_float_abi_soft) || __SIZEOF_INT__ != 4 ||                 \
+    __SIZEOF_LONG__ != 4 || __SIZEOF_POINTER__ != 4 || __CHAR_BIT__ != 8 ||    \
+    __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
+#error "CH32V203 reference requires little-endian RV32IMAC with the ILP32 ABI"
+#endif
+
 extern unsigned char __data_load[];
 extern unsigned char __data_start[];
 extern unsigned char __data_end[];

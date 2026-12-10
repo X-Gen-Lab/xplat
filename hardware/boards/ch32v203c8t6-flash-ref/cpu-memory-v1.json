@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "ch32v203c8t6-flash-ref",
+  "revision": "cpu-memory-v1",
+  "part": "../../parts/ch32v203c8t6.json",
+  "clocks": {},
+  "routes": {}
+}

@@ -1,7 +1,7 @@
 {
   "format": "xplat-native-model-replay-v1",
   "level": "software-model",
-  "comparison": "Two empty output directories on one Linux x86-64 host, each configured, compiled and executed with its own locked plan. Every member of the two published image directories was compared byte-for-byte.",
+  "comparison": "Wheel installed into a fresh environment. For each framework its own bootstrap environment was provisioned, then two separately copied external projects were configured, compiled and executed on one Linux x86-64 host. Every member of the two published image directories was compared byte-for-byte.",
   "model_runs": [
     {
       "framework": "esp-idf",
@@ -12,7 +12,7 @@
         "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0"
       },
       "cmake": {
-        "sha256": "b37df65363c85d23ce3091a1001a22841f280603968442577091947d220b3ef6",
+        "sha256": "576c050dab1e1418b6703b5cfb523330567683dad0c60a5ff9cc23128143812e",
         "version": "cmake version 3.31.10"
       },
       "resolved_configuration_sha256": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
@@ -69,7 +69,7 @@
         "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       "cmake": {
-        "sha256": "b37df65363c85d23ce3091a1001a22841f280603968442577091947d220b3ef6",
+        "sha256": "576c050dab1e1418b6703b5cfb523330567683dad0c60a5ff9cc23128143812e",
         "version": "cmake version 3.31.10"
       },
       "resolved_configuration_sha256": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
@@ -83,7 +83,7 @@
         "scope": "Zephyr native-sim process"
       },
       "selected_artifacts": {
-        "app.elf": "edbbea22896e4034008e52787e724ade692a73a5bd87872e8906eaeb49f37cab"
+        "app.elf": "6a432c399a2767377a57eee9bce9b8b5d99af896cdbbcae4aa6c02838d05be68"
       },
       "test_result": {
         "exit_code": 0,
