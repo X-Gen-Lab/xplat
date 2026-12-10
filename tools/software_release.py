@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from release_layout import Layout, build_sdk, sdk_members, summaries, unpack_sdk
+from release_layout import build_sdk, sdk_members, summaries, unpack_sdk
 from release_matrix import encoded
 from release_sbom import Source, generate
 
@@ -95,65 +95,77 @@ def release(revision, destination, native):
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".xplat-release-") as temp:
         work = Path(temp)
-        src, assets, evidence = work / "checkout", work / "assets", work / "proof"
-        assets.mkdir()
-        evidence.mkdir()
+        src = work / "checkout"
         run(["git", "clone", "-q", "--no-local", "--no-checkout", ROOT, src], work, env)
         run(["git", "checkout", "-q", "--detach", rev], src, env)
-        names = Layout.read(lambda name: (src / name).read_bytes())
-        run([sys.executable, "-m", "build", "--no-isolation", "--sdist", "--outdir", assets], src, env)
-        sdist, = assets.glob("*.tar.gz")
-        run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--no-index",
-             "--no-cache-dir", "--wheel-dir", assets, sdist], work, env)
-        wheel, = assets.glob("*.whl")
-        venv = work / "venv"
-        run([sys.executable, "-m", "venv", "--without-pip", venv], work, env)
-        run([sys.executable, "-m", "pip", "--python", venv / "bin/python", "install", "--no-index",
-             "--no-deps", wheel], work, env)
-        consumer_env = {k: v for k, v in env.items() if k not in {"XPLAT_ROOT", "PYTHONPATH"}}
-        cli, product, product_out = venv / "bin/xplat", work / names.product_id / "product.json", work / "robot-out"
-        run([cli, "init", product.parent, "--template", "robot"], work, consumer_env)
-        for operation in ("configure", "build", "test", "package"):
-            args = [cli, operation, "--product", product, "--out-dir", product_out]
-            if operation != "configure":
-                args.append("--locked")
-            run(args, work, consumer_env)
-        product_asset = assets / names.product
-        shutil.copyfile(product_out / product_asset.name, product_asset)
-        shipped = work / "delivered-product.json"
-        with ZipFile(product_asset) as package:
-            shipped.write_bytes(package.read("product.json"))
-        run([cli, "verify", "--product", shipped, "--archive", product_asset, "--sha256",
-             sha256(product_asset.read_bytes()).hexdigest()], work, consumer_env)
-        run([sys.executable, "tools/release_matrix.py", "--out", evidence / "matrix", "--with-ch32",
-             "--native-evidence", native], src, env)
-        run([sys.executable, "tools/v03_coverage.py", "--output", evidence / "core-coverage.json"], src, env)
-        shutil.copytree(src / "licenses", evidence / "licenses")
-        sdk_receipt = exercise_sdk(src, assets, names, work, consumer_env, epoch)
-        images = json.loads(shipped.read_bytes())["images"]
-        product_receipt = {"archive_sha256": sha256(product_asset.read_bytes()).hexdigest(), "images": len(images),
-                           "verified_from_installed_wheel": True}
-        (evidence / "distribution-toolchain.json").write_bytes(encoded({
-            "source_date_epoch": epoch, "wheel_umask": "022", "python": sys.version.split()[0],
-            "packages": {pkg: version(pkg) for pkg in ("build", "pip", "setuptools", "wheel")}}))
-        (evidence / "sdk-consumer.json").write_bytes(encoded(sdk_receipt))
-        (evidence / "product-consumer.json").write_bytes(encoded(product_receipt))
-        (evidence / "revision.json").write_bytes(encoded({"revision": rev, "version": names.version,
-            "physical_runs": 0, "scope": "software engineering release"}))
-        inventory = json.loads((evidence / "matrix/inventory.json").read_bytes())
-        coverage = json.loads((evidence / "core-coverage.json").read_bytes())
-        reports = {t: json.loads((evidence / "matrix" / t / "test-result.json").read_bytes()) for t in inventory["targets"]}
-        matrix, qualification = summaries(names.version, rev, inventory, reports, coverage, sdk_receipt, product_receipt)
-        (assets / "support-matrix.json").write_bytes(encoded(matrix))
-        (assets / "qualification.json").write_bytes(encoded(qualification))
-        shutil.copyfile(src / names.notes, assets / "release-notes.md")
-        archive_evidence(evidence, assets / names.proof)
-        run([sys.executable, "tools/release_sbom.py", "--revision", rev, "--assets", assets,
-             "--output", assets / names.spdx], src, env)
-        sums = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(assets.iterdir()))
-        (assets / "SHA256SUMS").write_text(sums)
-        assets.rename(destination)
-        print(f"Candidate {names.version} at {rev} written to {destination}")
+        # Load the assembler, SDK rules and receipt schemas from the requested revision;
+        # changes in the caller's checkout cannot change the qualified inputs.
+        runner = ("import sys; from pathlib import Path; from tools.software_release import assemble; "
+                  "assemble(Path(sys.argv[1]), Path(sys.argv[2]))")
+        run([sys.executable, "-c", runner, work, native], src, env)
+        (work / "assets").rename(destination)
+        print(f"Candidate at {rev} written to {destination}")
+
+
+def assemble(work, native):
+    src = Path.cwd()
+    source = Source("HEAD")
+    rev, names, epoch = source.commit, source.layout, source.epoch
+    env = dict(os.environ)
+    assets, evidence = work / "assets", work / "proof"
+    assets.mkdir()
+    evidence.mkdir()
+    run([sys.executable, "-m", "build", "--no-isolation", "--sdist", "--outdir", assets], src, env)
+    sdist, = assets.glob("*.tar.gz")
+    run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--no-index",
+         "--no-cache-dir", "--wheel-dir", assets, sdist], work, env)
+    wheel, = assets.glob("*.whl")
+    venv = work / "venv"
+    run([sys.executable, "-m", "venv", "--without-pip", venv], work, env)
+    run([sys.executable, "-m", "pip", "--python", venv / "bin/python", "install", "--no-index",
+         "--no-deps", wheel], work, env)
+    consumer_env = {k: v for k, v in env.items() if k not in {"XPLAT_ROOT", "PYTHONPATH"}}
+    cli, product, product_out = venv / "bin/xplat", work / names.product_id / "product.json", work / "robot-out"
+    run([cli, "init", product.parent, "--template", "robot"], work, consumer_env)
+    for operation in ("configure", "build", "test", "package"):
+        args = [cli, operation, "--product", product, "--out-dir", product_out]
+        if operation != "configure":
+            args.append("--locked")
+        run(args, work, consumer_env)
+    product_asset = assets / names.product
+    shutil.copyfile(product_out / product_asset.name, product_asset)
+    shipped = work / "delivered-product.json"
+    with ZipFile(product_asset) as package:
+        shipped.write_bytes(package.read("product.json"))
+    run([cli, "verify", "--product", shipped, "--archive", product_asset, "--sha256",
+         sha256(product_asset.read_bytes()).hexdigest()], work, consumer_env)
+    run([sys.executable, "tools/release_matrix.py", "--out", evidence / "matrix", "--with-ch32",
+         "--native-evidence", native], src, env)
+    run([sys.executable, "tools/v03_coverage.py", "--output", evidence / "core-coverage.json"], src, env)
+    shutil.copytree(src / "licenses", evidence / "licenses")
+    sdk_receipt = exercise_sdk(src, assets, names, work, consumer_env, epoch)
+    images = json.loads(shipped.read_bytes())["images"]
+    product_receipt = {"archive_sha256": sha256(product_asset.read_bytes()).hexdigest(), "images": len(images),
+                       "verified_from_installed_wheel": True}
+    (evidence / "distribution-toolchain.json").write_bytes(encoded({
+        "source_date_epoch": epoch, "wheel_umask": "022", "python": sys.version.split()[0],
+        "packages": {pkg: version(pkg) for pkg in ("build", "pip", "setuptools", "wheel")}}))
+    (evidence / "sdk-consumer.json").write_bytes(encoded(sdk_receipt))
+    (evidence / "product-consumer.json").write_bytes(encoded(product_receipt))
+    (evidence / "revision.json").write_bytes(encoded({"revision": rev, "version": names.version,
+        "physical_runs": 0, "scope": "software engineering release"}))
+    inventory = json.loads((evidence / "matrix/inventory.json").read_bytes())
+    coverage = json.loads((evidence / "core-coverage.json").read_bytes())
+    reports = {t: json.loads((evidence / "matrix" / t / "test-result.json").read_bytes()) for t in inventory["targets"]}
+    matrix, qualification = summaries(names.version, rev, inventory, reports, coverage, sdk_receipt, product_receipt)
+    (assets / "support-matrix.json").write_bytes(encoded(matrix))
+    (assets / "qualification.json").write_bytes(encoded(qualification))
+    shutil.copyfile(src / names.notes, assets / "release-notes.md")
+    archive_evidence(evidence, assets / names.proof)
+    run([sys.executable, "tools/release_sbom.py", "--revision", rev, "--assets", assets,
+         "--output", assets / names.spdx], src, env)
+    sums = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(assets.iterdir()))
+    (assets / "SHA256SUMS").write_text(sums)
 
 
 if __name__ == "__main__":
