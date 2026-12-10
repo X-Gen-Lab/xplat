@@ -7,8 +7,8 @@ import shutil
 import subprocess
 import sys
 
-from xplat_engine.sdk import xplat
-from xplat_engine.sdk.tools.locked_targets import fingerprint, require
+from xplat_engine.common import file_hash, require, sha
+from xplat_engine.toolchain import fingerprint
 
 
 def validate(plan):
@@ -71,13 +71,13 @@ def probe(plan, env):
     require(fnmatchcase(triple, config["triple"]), f"compiler target mismatch for {plan['target']}: {triple}")
     records = fingerprint(dict(tools, python=Path(sys.executable)), env)
     records["compiler_target"] = triple
-    records["gcc_specs_sha256"] = xplat.sha(subprocess.check_output([gcc, "-dumpspecs"], env=env))
+    records["gcc_specs_sha256"] = sha(subprocess.check_output([gcc, "-dumpspecs"], env=env))
     records["runtime_files"] = {}
     for lib in config["runtime_files"]:
         path = Path(subprocess.check_output([gcc, *config["abi"], "-print-file-name=" + lib],
                                             text=True, env=env).strip())
         require(path.is_absolute() and path.is_file(), f"missing compiler runtime input: {lib}")
-        records["runtime_files"][lib] = xplat.file_hash(path)
+        records["runtime_files"][lib] = file_hash(path)
     return tools, records
 
 
@@ -124,7 +124,7 @@ def prepare(plan, stage, tools, env):
                 if exported.is_relative_to(base):
                     key = f"system/{number}/{exported.relative_to(base).as_posix()}"
                     if key not in headers:
-                        headers[key] = xplat.file_hash(path)
+                        headers[key] = file_hash(path)
                     break
             else:
                 raise ValueError(f"undeclared compiler input: {name}")
