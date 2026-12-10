@@ -36,7 +36,13 @@ class RegisteredBackendTests(unittest.TestCase):
                                "    return dict(gnu_inspect(plan, image, tools, env), probe='outside-sdk')\n")
             (metadata / "METADATA").write_text("Metadata-Version: 2.1\nName: weather-backend\nVersion: 1.0\n")
             (metadata / "entry_points.txt").write_text("[xplat.backends]\nweather-test = weather_backend\n")
-            (metadata / "RECORD").write_text("weather_backend.py,,\n")
+            installer = metadata / "direct_url.json"
+            installer.write_text(json.dumps({"url": (root / "first.whl").as_uri()}))
+            record = metadata / "RECORD"
+            record.write_text("weather_backend.py,,\nweather_backend-1.0.dist-info/METADATA,,\n"
+                              "weather_backend-1.0.dist-info/entry_points.txt,,\n"
+                              "weather_backend-1.0.dist-info/direct_url.json,,\n"
+                              "weather_backend-1.0.dist-info/RECORD,,\n")
             env = dict(os.environ, PYTHONPATH=str(installed))
             target = json.loads((ROOT / "hardware/targets/host.json").read_bytes())
             target.update(id="desktop-lab", board="desk-v1", backend="weather-test")
@@ -54,6 +60,10 @@ class RegisteredBackendTests(unittest.TestCase):
             self.assertEqual(ir["build"]["backend"], "weather-test")
             self.assertIn("project/target.json", ir["inputs"])
             self.assertEqual(json.loads((image / "resources.json").read_bytes())["probe"], "outside-sdk")
+            # pip writes the source wheel path and new RECORD even for identical wheel bytes.
+            installer.write_text(json.dumps({"url": (root / "elsewhere/second.whl").as_uri()}))
+            record.write_text(record.read_text().replace("direct_url.json,,", "direct_url.json,,17"))
+            self.command(project, "build", "--locked", env=env)
             # A changed plugin helper invalidates the existing frozen configuration.
             old_sha = hashlib.sha256((image / "app.elf").read_bytes()).digest()
             package.write_text(package.read_text() + "\n# rebuilt independently\n")

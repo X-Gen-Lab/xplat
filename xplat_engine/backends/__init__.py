@@ -1,6 +1,7 @@
 """Build plugins consume a closed IR and a fresh, hash-verified staging tree."""
 from importlib import import_module, metadata
 import inspect
+import json
 from pathlib import Path
 import re
 from typing import Protocol
@@ -41,9 +42,15 @@ def plugin(group, name):
         return obj, {"module": module_name, "sha256": xplat.file_hash(Path(inspect.getfile(module)))}
     entry = installed[0]
     dist = entry.dist
+    origin = json.loads(dist.read_text("direct_url.json") or "{}")
+    if origin.get("dir_info", {}).get("editable"):
+        raise ValueError(f"{name}: install a wheel to lock all plugin source files")
     files = {}
     for member in dist.files or ():
-        if ".." in member.parts or member.suffix in {".pyc", ".pyo"}:
+        # pip regenerates these records with the source URI, local paths and installer details.
+        installer_file = (len(member.parts) == 2 and member.parts[0].endswith(".dist-info")
+                          and member.name in {"direct_url.json", "RECORD", "INSTALLER", "REQUESTED"})
+        if installer_file or ".." in member.parts or member.suffix in {".pyc", ".pyo"}:
             continue
         path = dist.locate_file(member)
         if path.is_file():
