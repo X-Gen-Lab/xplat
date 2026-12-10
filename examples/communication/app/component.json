@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "product.link",
+  "version": "1.0.0",
+  "sources": [
+    "main.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "link.session"
+  ],
+  "requires": {
+    "execution.work": 1
+  },
+  "provides": {},
+  "uses": []
+}

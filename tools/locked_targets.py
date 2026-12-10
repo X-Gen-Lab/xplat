@@ -100,6 +100,8 @@ def stage_inputs(target, stage, runtime):
         files.extend(p for p in port.iterdir() if p.name == "Makefile" or p.suffix in {".c", ".h", ".ld", ".mk"})
     if runtime:
         files.append(root / "runtime/Makefile")
+        for contract in ("core", "time", "io", "device", "execution"):
+            files.extend((root / "contracts" / contract).glob("*.h"))
         backend = {"host": "linux", "avr": "avr", "g474-freertos": "g474"}[target]
         for directory in ("common", backend):
             files.extend(p for p in (root / "runtime" / directory).glob("*") if p.suffix in {".c", ".h"})

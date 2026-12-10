@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.io",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "rt_stream.h",
+    "rt_packet.h"
+  ],
+  "dependencies": [
+    "contract.core"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

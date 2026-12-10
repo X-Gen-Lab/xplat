@@ -654,10 +654,11 @@
         "在 Host、simavr、G4 模型回放已冻结的 link-v1 向量和超时用例，比较输出、锁、符号与段大小；实物结果归 XP-013。"
       ],
       "evidence": [
-        "仓外工程清单、三组 ELF/map、逐向量模型执行记录和失败诊断。"
+        "examples/communication/README.md 与 evidence/xp030-link/results.json。",
+        "同一仓外应用在 POSIX、simavr ATmega328P 与 Renode STM32G474 FreeRTOS 的实际 I/O、超时和恢复结果；物理 HIL 另行验收。"
       ],
       "role": "AI SDK 与运行时工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-031",

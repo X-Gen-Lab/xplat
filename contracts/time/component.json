@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.time",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "rt_time.h"
+  ],
+  "dependencies": [
+    "contract.core"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

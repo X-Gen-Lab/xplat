@@ -2,16 +2,9 @@
 #define XPLAT_RUNTIME_SESSION_H
 #include "xplat_link.h"
 
-/* A port is exclusively owned by one application executor. Its static binding
- * provides one nonblocking read/write attempt, an output latch and a wrapping
- * millisecond clock. RT_LOST denotes a dropped or invalid received character.
- */
-typedef struct rt_port rt_port;
-typedef enum { RT_OK, RT_WAIT, RT_LOST, RT_END, RT_FAULT } rt_io;
-rt_io rt_read(rt_port* port, uint8_t* octet);
-rt_io rt_write(rt_port* port, uint8_t octet);
-void rt_gpio_write(rt_port* port, int level);
-uint32_t rt_now_ms(rt_port* port);
+#include "rt_gpio.h"
+#include "rt_stream.h"
+#include "rt_time.h"
 
 enum { RT_IDLE_MS = 100 };
 typedef struct {

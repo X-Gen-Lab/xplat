@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.device",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "rt_gpio.h",
+    "rt_uart.h"
+  ],
+  "dependencies": [
+    "contract.core"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

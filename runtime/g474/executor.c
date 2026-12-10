@@ -1,5 +1,9 @@
 #include "FreeRTOS.h"
-#include "session.h"
+#include "rt_execution.h"
+#include "rt_gpio.h"
+#include "rt_stream.h"
+#include "rt_time.h"
+#include "rt_uart.h"
 #include "task.h"
 
 #define R32(a)      (*(volatile uint32_t*)(a))
@@ -16,6 +20,12 @@ struct rt_port {
     uint8_t unused;
 };
 static TaskHandle_t worker;
+
+typedef struct {
+    rt_work_fn work;
+    void* context;
+    uint16_t idle_ms;
+} rt_job;
 
 #if configTICK_RATE_HZ != 1000U
 #error This target uses one millisecond per FreeRTOS tick.
@@ -56,44 +66,63 @@ void USART2_IRQHandler(void) {
 }
 static void run(void* arg) {
     rt_port p = {0};
-    rt_session s;
-    uint8_t rx[32], tx[72];
-    (void)arg;
-    rt_session_init(&s, rx, sizeof rx, tx, sizeof tx);
+    rt_job* job = arg;
     worker = xTaskGetCurrentTaskHandle();
     *(volatile uint8_t*)(0xe000e400u + 38u) = 0x60u;
     R32(0xe000e104u) = 1u << 6;
     for (;;) {
-        if (rt_step(&s, &p, 16) == RT_WAIT) {
+        rt_interest next = job->work(job->context, &p);
+        if (next == RT_WORK_DONE || next == RT_WORK_FAILED) {
+            for (;;)
+                vTaskSuspend(NULL);
+        }
+        if (next == RT_WORK_WAIT_RX || next == RT_WORK_WAIT_TX) {
             /* RXNE and TXE are level-triggered. Arm and select the direction
              * atomically against the ISR. A notification before take is
              * retained. */
             taskENTER_CRITICAL();
             USART2_CR1 = (USART2_CR1 & ~(uint32_t)(RX_READY | TX_READY)) |
-                         (s.tx_left ? TX_READY : RX_READY);
+                         (next == RT_WORK_WAIT_TX ? TX_READY : RX_READY);
             taskEXIT_CRITICAL();
-            (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(RT_IDLE_MS));
+            (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(job->idle_ms));
         }
     }
 }
-int main(void) {
-    static StaticTask_t control;
-    static StackType_t stack[256];
+rt_uart_status rt_uart_configure(rt_port* port, const rt_uart_line* line) {
+    if (!port || !line)
+        return RT_UART_INVALID;
+    if (line->baud != 115200u || line->data_bits != 8 ||
+        line->parity != RT_PARITY_NONE || line->stop_bits != 1)
+        return RT_UART_UNSUPPORTED;
     R32(0x4002104cu) |= 1u;
     (void)R32(0x4002104cu);
     R32(0x40021058u) |= 1u << 17;
     (void)R32(0x40021058u);
-    /* PA2/3 use USART2 AF7; PA5 is the board LED. */
+    /* USART2 TX/RX are PA2/PA3 AF7 at HSI16. */
     GPIOA_AFRL = (GPIOA_AFRL & ~(255u << 8)) | (0x77u << 8);
-    GPIOA_MODER =
-        (GPIOA_MODER & ~((15u << 4) | (3u << 10))) | (10u << 4) | (1u << 10);
-    GPIOA_BSRR = 1u << 21;
+    GPIOA_MODER = (GPIOA_MODER & ~(15u << 4)) | (10u << 4);
     R32(0x4000440cu) = 139u;
     USART2_CR1 = (1u << 3) | (1u << 2) | 1u;
-    if (xTaskCreateStatic(run, "link", 256, NULL, tskIDLE_PRIORITY + 1, stack,
+    return RT_UART_APPLIED;
+}
+int rt_execute(rt_work_fn work, void* context, uint16_t idle_ms) {
+    rt_port port = {0};
+    const rt_uart_line line = {115200u, 8, RT_PARITY_NONE, 1};
+    static rt_job job;
+    static StaticTask_t control;
+    static StackType_t stack[256];
+    if (!work || !idle_ms || idle_ms > 32767 || job.work)
+        return 1;
+    if (rt_uart_configure(&port, &line) != RT_UART_APPLIED)
+        return 1;
+    job.work = work;
+    job.context = context;
+    job.idle_ms = idle_ms;
+    GPIOA_MODER = (GPIOA_MODER & ~(3u << 10)) | (1u << 10);
+    GPIOA_BSRR = 1u << 21;
+    if (xTaskCreateStatic(run, "link", 256, &job, tskIDLE_PRIORITY + 1, stack,
                           &control)) {
         vTaskStartScheduler();
     }
-    for (;;) {
-    }
+    return 1;
 }

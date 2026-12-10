@@ -40,5 +40,14 @@
     "address_spaces": [
       "unified"
     ]
+  },
+  "manifests": [
+    "@xplat/providers/runtime/posix/provider.json"
+  ],
+  "providers": {
+    "execution.work": "runtime.posix",
+    "transport.stream": "runtime.posix",
+    "time.monotonic": "runtime.posix",
+    "gpio.activity": "runtime.posix"
   }
 }

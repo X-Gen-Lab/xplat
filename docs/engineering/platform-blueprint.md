@@ -31,7 +31,7 @@ G0–G5 是第一款三板参考产品的发布资格门，覆盖单板、协议
 | 范围 | 可复核的实现 | 尚需交付 |
 |---|---|---|
 | 工程预览 v0.2.0-preview.1 | C99 帧编解码和五个基础组件、Linux/AVR/G4 工程、G4 的裸机与 FreeRTOS 路径、ESP32-S3 原生工程、离线工具与资源冲突检查、G4 Boot/App、S3 OTA 参考实现 | 原 Host 配置只接受预设应用。AVR、G4 有固定配方。引用一个新组件不会自动改变这些工程的链接输入 |
-| XP-029 的静态组合 | 仓外项目拥有应用和组件清单，Resolver 遍历声明依赖，按契约主版本、资源策略及显式 Provider 选择 C 源码，生成可查看的图与锁。相同的遥测组件可在 Linux、ATmega328P 裸机、G474 裸机换用逐位或四位查表 CRC | 新路径接入原 Link 和 G4 FreeRTOS、实例级硬件绑定、参数化约束及自动初始化排序。现有支持矩阵另记物理结果 |
+| XP-029 的静态组合 | 仓外项目拥有应用和组件清单，Resolver 遍历声明依赖，按契约主版本、资源策略及显式 Provider 选择 C 源码，生成可查看的图与锁。相同的遥测组件可在 Linux、ATmega328P 裸机、G474 裸机换用逐位或四位查表 CRC | XP-030 已接入原 Link 与 G4 FreeRTOS。实例级硬件绑定、参数化约束及自动初始化排序由 XP-031 跟踪。现有支持矩阵另记物理结果 |
 | 后续平台范围 | 工程预览已有资源文件、参考板、原生端口和故障模型可复用 | 8051/CH32/Zephyr 的通用端口、多架构内存模型、完整 PAL/OSAL、硬件描述导入、领域 SDK 和生产验收 |
 
 原预览的 Host Resolver 对应用名单的限制可在旧提交中复核，Makefile 的输入也固定。XP-029 的验收从仓外新建应用开始，经两个真实实现的链接结果检查，再到 MCU 固件。[预览版本的 Resolver](https://github.com/X-Gen-Lab/xplat/blob/eb84c9567d6860cfe307f2ce32d70328ef2cbc21/xplat.py#L157) · [预览版本的构建输入](https://github.com/X-Gen-Lab/xplat/blob/eb84c9567d6860cfe307f2ce32d70328ef2cbc21/sdk/Makefile) · [XP-029](https://github.com/X-Gen-Lab/xplat/issues/32)
@@ -57,4 +57,4 @@ python3 "$XPLAT" build --target g474-bare --profile standard
 
 清单中的路径以声明文件所在目录为基准。选中模块导出的头文件目录加入编译器搜索路径，来自不同文件的同名公共头会在配置时报出双方路径。可以使用带组件前缀的头文件名。多个候选满足同一主版本和自身 Profile 声明时，产品指定 Provider；选中项的依赖随即单独验证。编译器和目标文件约束、跨模块查找及依赖环由 Resolver/构建器检查。[清单 JSON Schema](../../schemas/composition.schema.json) · [实测记录](../../evidence/xp029-composition/)
 
-下一项软件验收是将已有 Link、传输和时钟实现通过新入口接入 Host、AVR 和 G4 FreeRTOS，重放团队冻结的向量。板级实例参数和 8051 地址空间也有独立的 GitHub 任务。这三项的开发均可在当前无实板的情况下推进。[XP-030 同源协议与 FreeRTOS](https://github.com/X-Gen-Lab/xplat/issues/33) · [XP-031 板级资源组合](https://github.com/X-Gen-Lab/xplat/issues/34) · [XP-032 8051 与 SDCC](https://github.com/X-Gen-Lab/xplat/issues/35)
+XP-030 已将同一仓外 Link 产品的传输、时钟和执行器接入 Host、AVR 裸机与 G4 FreeRTOS。三端经统一 CLI 回放冻结向量、部分帧超时与恢复。两颗 MCU 的 UART 与 GPIO 观测来自指令模型，实板检查在 XP-013 单独登记。[三端执行记录](../../evidence/xp030-link/README.md) · [XP-030](https://github.com/X-Gen-Lab/xplat/issues/33) · [XP-031 板级资源组合](https://github.com/X-Gen-Lab/xplat/issues/34) · [XP-032 8051 与 SDCC](https://github.com/X-Gen-Lab/xplat/issues/35)

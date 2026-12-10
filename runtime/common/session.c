@@ -1,4 +1,5 @@
 #include "session.h"
+#include "rt_packet.h"
 
 int rt_session_init(rt_session* s, uint8_t* rx, size_t rx_size, uint8_t* tx,
                     size_t tx_size) {
@@ -21,7 +22,7 @@ static void reset_input(rt_session* s) {
 
 rt_io rt_step(rt_session* s, rt_port* port, unsigned budget) {
     uint32_t now = rt_now_ms(port);
-    if (s->armed && (uint32_t)(now - s->last_rx) >= RT_IDLE_MS) {
+    if (s->armed && rt_elapsed(now, s->last_rx, RT_IDLE_MS)) {
         reset_input(s);
     }
     while (budget--) {
@@ -46,10 +47,10 @@ rt_io rt_step(rt_session* s, rt_port* port, unsigned budget) {
         s->armed = 1;
         s->last_rx = now;
         if (xplat_link_feed(&s->parser, octet, &len) == XPLAT_LINK_FRAME) {
+            rt_packet_view packet = {s->parser.buffer, len};
+            rt_buffer output = {s->tx, s->tx_capacity};
             s->tx_pos = 0;
-            s->tx_left =
-                xplat_link_encode(s->parser.buffer, len, s->tx, s->tx_capacity);
-            if (!s->tx_left)
+            if (rt_packet_encode(packet, output, &s->tx_left) != RT_PACKET_OK)
                 return RT_FAULT;
             s->level ^= 1;
             rt_gpio_write(port, s->level);
