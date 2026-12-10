@@ -71,6 +71,40 @@ class ConsumerTests(unittest.TestCase):
             self.assertIn("example.rom.check", refused.stderr)
             self.assertIn("c_byte_bits", refused.stderr)
 
+    @unittest.skipUnless(SDCC, "requires SDCC to compare manifest and compiler ABIs")
+    def test_external_target_cannot_advertise_unsupported_compiler_features(self):
+        with tempfile.TemporaryDirectory() as work:
+            project = Path(work) / "consumer"
+            shutil.copytree(ROOT / "examples/8051", project)
+            path = project / "project.json"
+            config = json.loads(path.read_bytes())
+            config["target"] = "external-mcs51"
+            config["target_manifests"] = ["target.json"]
+            config["tests"][config["target"]] = config["tests"].pop("at89s52")
+            path.write_text(json.dumps(config))
+            target = json.loads((ROOT / "hardware/targets/at89s52.json").read_bytes())
+            target["id"] = config["target"]
+            module_path = project / "component.json"
+            module = json.loads(module_path.read_bytes())
+            for section, key, value in (("abi", "generic_pointer_bits", 32),
+                                        ("abi", "endianness", "big"),
+                                        ("abi", "code_pointer_bits", 8),
+                                        ("abi", "float_abi", "hardware"),
+                                        ("config", "float_abi", "hardware")):
+                with self.subTest(section=section, key=key):
+                    declared = dict(target, **{section: dict(target[section], **{key: value})})
+                    (project / "target.json").write_text(json.dumps(declared))
+                    requirements = dict(module["abi"])
+                    if section == "abi":
+                        requirements[key] = value
+                    module_path.write_text(json.dumps(dict(module, abi=requirements)))
+                    dest = Path(work) / "out"
+                    failure = self.invoke(path, dest, "configure", success=False)
+                    self.assertIn(key, failure.stderr)
+                    self.assertIn("SDCC", failure.stderr)
+                    self.assertFalse((dest / "platform.lock").exists())
+                    self.assertFalse((dest / "current").exists())
+
     @unittest.skipUnless(SDCC and SIM, "requires SDCC and uCsim's 8052 instruction engine")
     def test_replay_relocation_and_last_good_image(self):
         with tempfile.TemporaryDirectory() as work:
