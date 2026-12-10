@@ -153,13 +153,14 @@ def _verify(archive_path, raw_lock, canonical_product, rows, reference):
             configs = json.loads(raw_lock)["images"]
             keys = [row["id"] for row in rows]
             _require([c["id"] for c in configs] == keys and set(receipt["images"]) == set(keys), "product image identity mismatch")
+            _require(set(receipt.get("verification", {})) == set(keys), "every image needs a successful execution test")
             for row, config in zip(rows, configs):
                 key = row["id"]
                 files = receipt["images"][key]
                 observation = receipt.get("verification", {}).get(key)
-                if observation is not None:
-                    _require(observation["inputs"] == _image_identity(files) and
-                             observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
+                _require(isinstance(observation, dict) and observation["inputs"] == _image_identity(files) and
+                         observation["level"] in {"host", "model", "physical"} and
+                         observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 _require(files.get("build-ir.json") == config["ir_sha256"] and
                          files.get("platform.lock") == config["lock_sha256"], f"{key}: image lock differs")
                 _identity(json.loads(archive.read(f"images/{key}/build-ir.json")), row)
@@ -234,6 +235,18 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
     lock_file, receipt_file = out / "product.lock", out / "product-build.json"
     with (out / ".xplat-product.lock").open("a") as gate:
         fcntl.flock(gate, fcntl.LOCK_EX)
+        if command == "verify":
+            published = out / "packages" / name / "receipt.json"
+            _require(published.is_file(), "missing published product receipt")
+            archive_path = Path(archive or out / (name + ".zip"))
+            try:
+                with ZipFile(archive_path) as bundle:
+                    published_lock = bundle.read("product.lock")
+            except (KeyError, BadZipFile) as error:
+                raise ValueError(f"invalid product archive: {error}") from error
+            _require(json.loads(published_lock).get("product_sha256") == _digest(spec), "different product descriptor")
+            _verify(archive_path, published_lock, canonical, rows, published.read_bytes())
+            return archive_path
         if not locked and command != "verify":
             _configure(path, root, out, _digest(spec), rows)
         _require(lock_file.is_file(), "product lock missing; configure the product first")
@@ -246,14 +259,11 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
         result = out / (name + ".zip")
         if command == "configure":
             return lock_file
-        if command == "verify":
-            published = out / "packages" / name / "receipt.json"
-            reference = published if published.is_file() else receipt_file
-            _require(reference.is_file(), "missing product build receipt")
-            _verify(Path(archive or result), raw, canonical, rows, reference.read_bytes())
-            return Path(archive or result)
         images, observations = {}, {}
         proof_file = store / "product-tests.json"
+        if command == "test":
+            # Revoke this candidate's previous proof even if a later member cannot run.
+            proof_file.unlink(missing_ok=True)
         configured = {c["id"]: c for c in config["images"]}
         for row in rows:
             image_dir = store / row["id"]
@@ -278,6 +288,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                     verified[key] = observation
         receipt = _encoded({"format": "xplat-product-build-v1", "lock_sha256": _digest(raw), "images": images, "verification": verified})
         if command == "package":
+            _require(verified.keys() == images.keys(), "every image needs a successful current test before packaging")
             with tempfile.TemporaryDirectory(dir=out) as temp:
                 draft = Path(temp) / "product.zip"
                 with ZipFile(draft, "w") as bundle:

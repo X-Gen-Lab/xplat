@@ -130,14 +130,11 @@ def _component_inventory(root):
 
 
 def product_action(args, root):
-    try:
-        from .product import action
-    except ModuleNotFoundError as error:
-        if error.name != "xplat_engine.product":
-            raise
-        raise ProjectError("this platform installation has no product build driver") from error
-    return action(args.command, args.product.resolve(), root, args.out_dir, locked=args.locked,
-                  archive=getattr(args, "archive", None), expected_sha256=getattr(args, "sha256", None))
+    from .product import action
+    result = action(args.command, args.product.resolve(), root, args.out_dir, locked=args.locked,
+                    archive=getattr(args, "archive", None), expected_sha256=getattr(args, "sha256", None))
+    print(result)
+    return 0
 
 
 def read_command(command, argv, root):

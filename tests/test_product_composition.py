@@ -1,6 +1,9 @@
 """An external product consumes frozen target builds and verifies the published package."""
 import hashlib
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -73,3 +76,39 @@ class ProductCompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "board"):
             self.act("configure")
         self.assertEqual(before, archive.read_bytes())
+
+    def test_packaging_requires_latest_success_and_keeps_previous_release_verifiable(self):
+        project = self.root / "consumer"
+        shutil.copytree(ROOT / "examples/composition", project)
+        for row in self.spec["images"]:
+            row["project"] = "consumer/project.json"
+        self.write()
+        flag = self.root / "fail"
+        source = project / "app/main.c"
+        source.write_text('#include <stdio.h>\nint main(void) { return fopen("' + flag.as_posix() +
+                          '", "r") ? 7 : 0; }\n')
+        self.act("configure")
+        with self.assertRaisesRegex(ValueError, "successful.*test"):
+            self.act("package", locked=True)
+        self.act("test", locked=True)
+        archive = self.act("package", locked=True)
+        old = archive.read_bytes()
+        flag.touch()
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.act("test", locked=True)
+        with self.assertRaisesRegex(ValueError, "successful.*test"):
+            self.act("package", locked=True)
+        self.assertEqual(archive.read_bytes(), old)
+        self.act("verify", archive=archive)
+        source.write_text('int main(void) { return 7; }\n')
+        self.act("configure")
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.act("test", locked=True)
+        with self.assertRaisesRegex(ValueError, "successful.*test"):
+            self.act("package", locked=True)
+        self.assertEqual(archive.read_bytes(), old)
+        self.act("verify", archive=archive)
+        for options in (["--out-dir", str(self.out)], ["--sha256", hashlib.sha256(old).hexdigest()]):
+            cli = subprocess.run([sys.executable, "-m", "xplat_engine", "verify", "--product", str(self.product),
+                                  "--archive", str(archive), *options], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(cli.returncode, 0, cli.stderr)
