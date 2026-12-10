@@ -63,3 +63,9 @@ xplat test --target lab-sensor --locked
 在平台或普通目录下，`xplat component list` 列出装在 SDK 内的 schema 2 组件和 Provider，并检查列出的源文件、头文件在发布包内可读。在产品目录或指定 `--project` 时，该命令列出已选组件及其实际输入。头文件组件可以独立导出实现。`xplat hardware list` 提供架构、内核、SoC、Part、板卡的清单位置和已注册的构建目标。`xplat target list --project project.json` 同时列出消费者随工程提供的目标，`xplat doctor --project project.json --target ID` 会加载该目标配置并探测真实工具链。
 
 `xplat flash` 适用于旧参考构建目标和已记录的板卡修订。默认只输出烧录计划。真正操作需要明确选择该 API 支持的探针和设备、给出产物目录与 `--execute`。v0.3 静态组合产物的调试入口依目标使用调试器、探针和 ELF；G474 的 ST-LINK/OpenOCD 与 GDB 操作见工程指南。当前 CLI 提供模型执行 `simulate`，尚无统一 `debug` 命令。硬件工位的真实烧录、时序和 HIL 结果按独立记录签收。[既有烧录规范](../engineering/locked-targets.md) · [调试命令和连线](../engineering/workspace.md)
+
+### GNU 链接地址与硬件容量
+
+有物理存储定义的 GNU 目标会逐段检查已链接 ELF。每个已分配段的运行地址（VMA）和每个可加载段的装载地址（LMA）都须落在选中的 SoC、Part 或板载存储区内。相邻且用途与地址空间相同的存储区可连续使用。该检查可拒绝链接脚本位置正确但板卡容量不足的镜像，也可以定位总量未超预算、装载地址却落在空洞的段。栈峰值与动态分配另行测量。[链接后检查](../../xplat_engine/backends/gnu.py) · [仓外工程回归](../../tests/test_gnu_physical_memory.py)
+
+使用多个地址空间的 GNU 目标在后端配置的 `bfd_offsets` 中为每个物理地址空间声明 ELF/BFD 编址偏移。ATmega328P 的代码空间使用零偏移，数据与 EEPROM 空间分别使用 `0x800000`、`0x810000`。芯片的地址起点与容量取自硬件包。单一地址空间默认使用零偏移。[AVR 工具链配置](../../hardware/targets/avr.json) · [AVR 硬件容量](../../hardware/socs/atmega328p.json)
