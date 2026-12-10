@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "role": "release",
+  "actor": "release04",
+  "source_revision": "3e6ab07edf4e90dd52562ada3ededdc0fa413e22",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "review",
+      "command": "git diff --name-only ce4ede8dc28e281d28bf8aaa837326a7c0caa373 3e6ab07edf4e90dd52562ada3ededdc0fa413e22 && python3 tools/governance.py candidate --revision 3e6ab07edf4e90dd52562ada3ededdc0fa413e22",
+      "observed": "我在独立克隆中将 Review 回执的九个条件逐一对应到迭代准则，读取受审核 Git 对象并重算所引证据的 SHA-256。review04 和 qa04 审核同一冻结提交；受审树与 R1 的差异只有他们的两份回执。Host/Device 边界、包内构建、39 个模块的依赖审查以及静态绑定均有观察。冻结内容上的 38 项治理、签收及分发专项全部通过。",
+      "evidence": "evidence/governance/v0.4/review.json",
+      "sha256": "b3d5750fe8ea170662cbf489b1847327cf2b279b623bcef2001ce7a7b1767e92"
+    },
+    {
+      "criterion": "qa",
+      "command": "git show 3e6ab07edf4e90dd52562ada3ededdc0fa413e22:evidence/governance/v0.4/qa.json | sha256sum; python3 tools/release_sbom.py --revision ce4ede8dc28e281d28bf8aaa837326a7c0caa373 --assets \"$FROZEN_ASSETS\" --output \"$OUT/spdx.json\"; cmp \"$OUT/spdx.json\" \"$FROZEN_ASSETS/xplat-v0.4.0.spdx.json\"",
+      "observed": "我复查 QA 的七项签收和引用摘要，重新核对 8 个 Host/模型执行报告、4 个产品镜像与独立 C SDK。QA 的两份重建和 DevOps 独立重建的 10 个发行对象逐件相同，清单摘要 c04f5ca56a9135368d18c8bffdbcdfc9731b56e4cda9925403c7bb66caaf9e39。我从冻结源码和实际归档再生成的 SPDX 与交付件逐字节一致。软件内容具备晋级条件；正式发布另验 main 同修订的四个工作流、两个构建器和 GitHub 工件。物理 HIL 和生产资格处于 BLOCKED，登记的物理运行数为零。",
+      "evidence": "evidence/governance/v0.4/qa.json",
+      "sha256": "fd360d23aa3752cb9585952b6486cf8318778ab2f2c35902a47800da3c6c37ce"
+    }
+  ]
+}
