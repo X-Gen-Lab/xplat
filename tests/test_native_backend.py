@@ -78,6 +78,16 @@ class NativeBackendTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "dirty"):
                 native.sdk_identity(root, commit)
 
+    def test_map_preserves_symbols_and_similar_paths_when_normalizing_roots(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            tools = {"sdk": root / "sdk", "cc": root / "toolchain/bin/cc"}
+            src, dest = root / "input.map", root / "output.map"
+            src.write_text(f"0x15 symbol {root}/sdk/lib.a\n{root}/sdk-old/source {root}/toolchain/bin/../lib\n")
+            native.copy_link_map(src, dest, root / "stage", tools)
+            self.assertEqual(dest.read_text(),
+                             f"0x15 symbol /XPLAT_SDK/lib.a\n{root}/sdk-old/source /XPLAT_TOOLCHAIN/bin/../lib\n")
+
     def test_native_paths_are_literal_and_ambiguous_flags_rejected(self):
         self.assertEqual(native.cmake_string('ab${c}'), '[=[ab${c}]=]')
         with self.assertRaisesRegex(ValueError, "CMake path"):
