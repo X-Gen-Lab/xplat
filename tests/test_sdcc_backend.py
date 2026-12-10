@@ -96,3 +96,27 @@ class ConsumerTests(unittest.TestCase):
             observed = self.invoke(config, first, "test", "--locked", success=False)
             self.assertIn("xp_test_status was 0xa5, expected 0x63", observed.stderr)
             self.assertEqual(image.resolve(), saved)
+
+    @unittest.skipUnless(SDCC, "requires SDCC to inspect linked allocator definitions")
+    def test_linked_allocator_obeys_nano_policy(self):
+        with tempfile.TemporaryDirectory() as work:
+            project = Path(work) / "consumer"
+            shutil.copytree(ROOT / "examples/8051", project)
+            source = project / "check.c"
+            code = source.read_text().replace('#include "xp_mcs51_rom.h"',
+                '#include <stdlib.h>\n#include "xp_mcs51_rom.h"\n'
+                '__xdata char __sdcc_heap[48];\nconst unsigned int __sdcc_heap_size = 48;')
+            code = code.replace("    xp_test_ready();",
+                "    xp_test_ready();\n    if (malloc(xp_packet[0])) { xp_test_status = 2; }")
+            source.write_text(code)
+            config = project / "project.json"
+            output = Path(work) / "out"
+            self.invoke(config, output, "build", "--profile", "tiny")
+            usage = json.loads((output / "current/resources.json").read_bytes())
+            self.assertIn("_malloc", usage["heap_symbols"])
+            prior = (output / "current").resolve()
+            self.invoke(config, output, "configure", "--profile", "nano")
+            denied = self.invoke(config, output, "build", "--profile", "nano", "--locked", success=False)
+            self.assertIn("no_heap", denied.stderr)
+            self.assertIn("_malloc", denied.stderr)
+            self.assertEqual((output / "current").resolve(), prior)
