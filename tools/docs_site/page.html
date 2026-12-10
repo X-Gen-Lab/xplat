@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title · XPlat</title>
+<style>
+:root { color-scheme: light dark; font: 1rem/1.65 system-ui,sans-serif; }
+body { max-width: 66rem; margin: 1.5rem auto; padding: 0 1rem 4rem; }
+nav { padding-bottom: .5rem; border-bottom: 1px solid grey; }
+input { min-width: 14rem; font: inherit; } table { border-collapse: collapse; display: block; overflow-x: auto; }
+th,td { padding: .3rem .7rem; border: 1px solid grey; text-align: left; } pre { overflow-x: auto; padding: .75rem; border: 1px solid grey; }
+svg { max-width: 100%; height: auto; background: white; } a { text-underline-offset: .15rem; }
+</style>
+<body data-root="$root"><nav><a href="$root/index.html">XPlat 首页</a>　<label for="query">全文搜索</label>
+<input id="query" type="search" placeholder="输入关键词"><ul id="results" aria-live="polite"></ul></nav>
+<main>$content</main><script src="$root/search-index.js"></script><script src="$root/search.js"></script></body></html>

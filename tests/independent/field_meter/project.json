@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "name": "field-meter",
+  "target": "meter-lab",
+  "target_manifests": ["target.json"],
+  "profile": "host",
+  "application": "field.reader",
+  "manifests": ["app/component.json", "provider/provider.json"],
+  "providers": {"device.counter": "field.counter"},
+  "hardware": {
+    "board": "board/rev-a.json",
+    "devices": {
+      "lifetime": {"route": "total", "params": {"scale": 3}},
+      "shift": {"route": "fine", "params": {"scale": 11}, "after": ["lifetime"]}
+    },
+    "bindings": {"field.reader": {"first": "lifetime", "second": "shift"}}
+  }
+}
