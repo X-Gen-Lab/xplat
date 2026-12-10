@@ -3,7 +3,22 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'xplat.py'
+      - 'xplat_engine/*.py'
+      - 'xplat_engine/backends/__init__.py'
       - 'xplat_engine/backends/native.py'
+      - 'xplat_engine/executors/__init__.py'
+      - 'tools/composition*.py'
+      - 'components/adapters/link-v1/**'
+      - 'contracts/**'
+      - 'ports/esp32s3/main/**'
+      - 'ports/esp32s3/qemu_probe.py'
+      - 'runtime/common/link_packet.c'
+      - 'sdk/include/**'
+      - 'sdk/src/xplat_link.c'
+      - 'evidence/esp32s3/tools.json'
+      - 'tests/vectors/link-v1.json'
+      - 'tests/test_native_backend.py'
       - 'xplat_engine/executors/esp32s3_qemu.py'
       - 'xplat_engine/executors/zephyr_native.py'
       - 'hardware/targets/esp32s3-idf.json'
@@ -30,12 +45,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - name: Install ESP32-S3 model runtime libraries
         if: matrix.framework == 'esp-idf'
-        run: sudo apt-get install -y libslirp0 libsdl2-2.0-0
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libslirp0 libsdl2-2.0-0
       - name: Install pinned native SDK and model environment
         env:
           FRAMEWORK: ${{ matrix.framework }}
