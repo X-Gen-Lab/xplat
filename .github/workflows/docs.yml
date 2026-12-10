@@ -28,4 +28,6 @@ jobs:
         with:
           name: xplat-docs-${{ github.sha }}
           path: build/docs
+          # The generated site includes the indexed PR template under .github/.
+          include-hidden-files: true
           if-no-files-found: error
