@@ -6,7 +6,7 @@
 | 项目最终要解决什么问题？ | [愿景](vision.md)说明产品和用户，[原则](principles.md)给出遇到取舍时的判据。 |
 | 在哪一处实现一个变化？ | [总体架构](architecture/overview.md)标出六个子系统的输入输出和代码位置，[决策记录](adr/README.md)解释理由。 |
 | API、Schema、命令、支持声明以什么为准？ | [技术规范](specifications/README.md)链接到发布的公共头、输入模型、命令及资格记录。 |
-| 接下来做什么，谁能签收？ | [长期路线图](roadmap.md)给出版本顺序，[工程入口](../AGENTS.md)通向当前工作包和发布门。 |
+| 接下来做什么，谁能签收？ | [长期路线图](roadmap.md)给出版本顺序，[工程总指令](development/master-engineering-prompt.md)和[治理与发布门](development/governance.md)定义可接受的证据与分工。 |
 | 如何离线阅读、搜索、贡献文档？ | 从 Git 检出运行本页下面的构建命令。[贡献规范](../CONTRIBUTING.md) |
 
 ## 本地知识库
@@ -22,6 +22,9 @@ python3 -m unittest discover -s tests -p test_docs.py -v
 
 ## 版本与历史资料
 
+- [v0.4 工程交付报告](v0.4/delivery.md)汇集迁移、实际八目标、资源证据与公开发行的复核方式。
+
+- [v0.4 软件变更与迁移](releases/0.4.0.md)解释消费者影响及候选工件；软件是否已正式发布以对应公开发行记录为准。[GitHub 发行](https://github.com/X-Gen-Lab/xplat/releases)
 - [v0.3 架构与迁移](v0.3/architecture.md)、[发布验收](v0.3/acceptance.md)、[覆盖测量](v0.3/coverage.md)记录该次可组合平台交付的具体输入和范围。
 - [立项决策书](立项决策书.md)、[原始架构基线](架构基线.md)、[初始执行计划](执行计划.md)、[验收规范](验收规范.md)、[样机验证摘要](验证摘要.md)保留最初约定和测试边界。
 - [上一阶段工程交接](engineering/delivery-status.md)、[工程路线与资格门](engineering/roadmap.md)、[样机工具用法](工具用法.md)、[发布验签](发布验签.md)可用于重放已有交付。[Nexus 对照](engineering/nexus-alignment.md)记录对特定上游提交的查阅。

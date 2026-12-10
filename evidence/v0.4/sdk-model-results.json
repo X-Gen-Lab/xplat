@@ -1,0 +1,111 @@
+{
+  "kind": "implementation-verification",
+  "revision": "6074ba8f5ba248b8a074c907701fa9572ff0a0cb",
+  "targets": {
+    "pin-output/avr": {
+      "application_source_sha256": "af665082c48824ec433499b07e649dc1e4829b3063d1d24b77b926f6ea143019",
+      "artifacts": {
+        "app.elf": "7088a088f650248fa39e2f47bd2192377ef94c1c6afa6944f8c4fb8454e1385c",
+        "build-ir.json": "ecd6b72ee7a689fb51dad91efd57171207e80765efd5960c56e4c12ef3fa2370",
+        "platform.lock": "426c3372ddca4428faae77898dfc1284e6417175652c864a152f6abffb4c8a38",
+        "resources.json": "0b5333c25d3478a189d10a6c648f3efcd54c67b81619cb7cdf829d85dd079bce",
+        "test-result.json": "3eeab3444f0ac082df6e2b6ec1e733b7e803883c364a335c0f627d63b700e3fc"
+      },
+      "observed": {
+        "cycles": 10001,
+        "level": "model",
+        "model": "simavr-atmega328p",
+        "observed": {
+          "ddr": 34,
+          "port": "B",
+          "value": 34
+        }
+      },
+      "resources": {
+        "flash_bytes": 354,
+        "load_bytes": 354,
+        "static_ram_bytes": 8
+      }
+    },
+    "raw-record-echo/avr": {
+      "application_source_sha256": "c20a6aa372b1bd78fa909fa5004cd6d0751da695f99b883a2764ff4ed1c851f8",
+      "artifacts": {
+        "app.elf": "411d3389f17529891aadfb0157b310f8a416749073a481928f11ea03502c349e",
+        "build-ir.json": "641bccbb64f4b1ca274c2e09e015cd813c4dd13a46aa9b096870e7c26d97f2db",
+        "platform.lock": "d5d713b3ec2c06584a4cf47c21d8678adbc43bf5bdae31ea651f288ad696a447",
+        "resources.json": "ab1e26f1e23bfabe7fdfddc74de44be800068dfd60b40872baace8a8ea6c1c41",
+        "test-result.json": "951c96cd792a6dd1dc9c4a4cf0d225672dd2f6ebd4f23af6dd46080701b39346"
+      },
+      "observed": {
+        "captures": [
+          "",
+          "007eff80",
+          "4142007f",
+          "",
+          "11223344"
+        ],
+        "level": "model",
+        "runner": "simavr",
+        "vectors_sha256": "5975c7cdf880593460d699cce003f789105993448c3ebc9e7fbb7d3957dd4fff"
+      },
+      "resources": {
+        "flash_bytes": 1550,
+        "load_bytes": 1550,
+        "static_ram_bytes": 35
+      }
+    },
+    "raw-record-echo/g474-freertos": {
+      "application_source_sha256": "c20a6aa372b1bd78fa909fa5004cd6d0751da695f99b883a2764ff4ed1c851f8",
+      "artifacts": {
+        "app.elf": "c40f53c1947a34eec924bba201d325b86bc45260c5bb356174226bd557d9c59f",
+        "build-ir.json": "e2b4676f1403d13b7bc5dd38646a179f60e47c4721b7eaf48bdebe95b5ad7d32",
+        "platform.lock": "5d70e45f2dd31bf430447eec9239162e6c5c249b4af65f92e7e5a491acfa2bd3",
+        "resources.json": "765f5f785b00e31f44e719b33ddad0672b1c990f3df42886851a1ad764caba61",
+        "test-result.json": "d30826788642684ca0afbfc77372adebeb0a818a0414f1dd8921c14ad926d80d"
+      },
+      "observed": {
+        "captures": [
+          "",
+          "007eff80",
+          "4142007f",
+          "",
+          "11223344"
+        ],
+        "level": "model",
+        "runner": "renode",
+        "vectors_sha256": "5975c7cdf880593460d699cce003f789105993448c3ebc9e7fbb7d3957dd4fff"
+      },
+      "resources": {
+        "flash_bytes": 4405,
+        "load_bytes": 4405,
+        "static_ram_bytes": 1920
+      }
+    },
+    "raw-record-echo/host": {
+      "application_source_sha256": "c20a6aa372b1bd78fa909fa5004cd6d0751da695f99b883a2764ff4ed1c851f8",
+      "artifacts": {
+        "app.elf": "cd199603fea0f1ec151c3e510a7b4e500ac5c5b8de0422a4e3725dfe80372e52",
+        "build-ir.json": "efd17f1d2be9448ec30e390d487fc23c6b5efce2a9294f7c074112b8930ec458",
+        "platform.lock": "50b160efb408c9d89ad024463c96967845d0e22226de3a5b9a82e02520d00f45",
+        "resources.json": "53e2f3e4830122d5b7329f1fc25495f652377df11cfbc304b78100b524279a51",
+        "test-result.json": "a76328a37e6ffd2000500160ce3d800c860bdab86302e98443b55f227d4ad1d1"
+      },
+      "observed": {
+        "captures": [
+          "",
+          "007eff80",
+          "4142007f",
+          "",
+          "11223344"
+        ],
+        "level": "host",
+        "runner": "posix",
+        "vectors_sha256": "5975c7cdf880593460d699cce003f789105993448c3ebc9e7fbb7d3957dd4fff"
+      },
+      "resources": {
+        "load_bytes": 3832,
+        "static_ram_bytes": 664
+      }
+    }
+  }
+}

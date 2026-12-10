@@ -14,6 +14,6 @@
 
 ## 当前迭代
 
-v0.4 的活动工作项是 XP-040–XP-049。M0 冻结治理、M1 建知识库、M2 建正式规范；M3 整理 Host、Device 与目录边界。M4 验证 Core，M5 验证硬件，M6 验证设备，M7 验证执行，M8 验证组件；M9 由独立角色重建、评审和裁定软件发布。各项的精确前置条件、验收项和阻塞状态只在任务图维护。[工作包与依赖](../planning/backlog.json) · [GitHub 实施记录](https://github.com/X-Gen-Lab/xplat/issues)
+v0.4 的活动工作项是 XP-040–XP-049。M0 冻结治理、M1 建知识库、M2 建正式规范；M3 整理 Host、Device 与目录边界。M4 验证 Core，M5 验证硬件，M6 验证设备，M7 验证执行，M8 验证组件；M9 由独立角色重建、评审和裁定软件发布。各项的精确前置条件、验收项和阻塞状态只在任务图维护。[工作包与依赖](../planning/backlog.json) · [验收与职责映射](../planning/iteration.json) · [GitHub 实施记录](https://github.com/X-Gen-Lab/xplat/issues)
 
 已有的上游接入、历史镜像和产品资格记录按原版本保留。当前没有授权的物理工位。拿到板卡、精确修订和测试范围后，HIL 由该产品的工位单独安排。[资格验收](engineering/qualification.md)

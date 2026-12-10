@@ -1,0 +1,451 @@
+{
+  "actor": "qa04",
+  "board_extension": {
+    "elf_sha256": "90ececbe511ea8626777be35a04aa1438d101c5c46927e474a8ac7bb83447579",
+    "extension_digest": "a4700741b6b08b4fbefa4e4cf7934016f26dcde404258e1253faddee1f77e42d",
+    "observation": "meter first=15 second=55",
+    "refused_pin_redefinition": "ERROR: project/counter-adapter.json inspection-daughterboard: pins gpio.PULSE_A already defined by counter-host",
+    "refused_revision": "ERROR: project/counter-adapter.json: extension board/SoC identity differs from meter-bench@rev-a / counter-host",
+    "revision": "2274486a2b7d6e85f6b002a848293a678a9b9e32",
+    "setup": "Second counter pin, peripheral and logical route are supplied by one project-owned board-extension on the independent field-meter fixture; both instances run. The first pin and the board revision remain owned by the original package."
+  },
+  "date_utc": "2026-12-10",
+  "field_meter": {
+    "command": "python3 tests/independent/field_meter_qa.py --wheel \"$wheel\" --out \"$work/consumer.json\"",
+    "elf_sha256": "90ececbe511ea8626777be35a04aa1438d101c5c46927e474a8ac7bb83447579",
+    "hardware": "External meter-bench@rev-a + counter-host, device.counter@1, two instances, packaged external GNU Backend meter-gnu. Linux file-backed device.",
+    "observed_stdout": [
+      "meter first=15 second=55",
+      "meter first=35 second=55"
+    ],
+    "physical_runs": 0,
+    "rejections": {
+      "bad-scale": "ERROR: meter-bench@rev-a shift: counter.FINE does not support scale=33",
+      "init-cycle": "ERROR: meter-bench@rev-a: initialization cycle lifetime -> shift -> lifetime",
+      "missing-abi": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+      "missing-capability": "ERROR: field.reader: unsatisfied sensor.unavailable@1: no provider declared",
+      "pin-ownership": "ERROR: meter-bench@rev-a gpio.PULSE_B: shift conflicts with inspection",
+      "stale-provider": "ERROR: lock input digest changed: project/provider/counter.c; run configure to accept this input"
+    },
+    "relocated_identical": [
+      "app.elf",
+      "build-ir.json",
+      "platform.lock",
+      "resources.json",
+      "link.map",
+      "manifest.json",
+      "field-meter.zip"
+    ],
+    "verification": "host/T4",
+    "wheel_sha256": "a9a4bd2c278847c7038d068928baba2edae613678c8ec8853c12b6413bc45dee"
+  },
+  "firmware": {
+    "at89s52": {
+      "board": "at89s52-xram-ref",
+      "domain": "bare-metal",
+      "level": "model",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "flash_bytes": 829,
+        "iram_bytes": 26,
+        "pdata_bytes": 0,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20
+      },
+      "observations_sha256": "fdbc3e2729609a2f7c7511360b46be44be19003da7a17a3e8a83d3807b7ed76b",
+      "payload_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732",
+      "profile": "nano",
+      "revision": "contract-v1",
+      "runtime_observation": {
+        "cases": [
+          {
+            "id": "standard",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 41,
+              "xp_vector_low": 177
+            }
+          },
+          {
+            "id": "empty",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 255,
+              "xp_vector_low": 255
+            }
+          },
+          {
+            "id": "binary",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 14,
+              "xp_vector_low": 239
+            }
+          },
+          {
+            "id": "bad-check",
+            "observations": {
+              "xp_test_status": 90,
+              "xp_vector_high": 41,
+              "xp_vector_low": 177
+            }
+          },
+          {
+            "id": "length-exceeded",
+            "observations": {
+              "xp_test_status": 225
+            }
+          }
+        ],
+        "cpu": "C52",
+        "executable_sha256": "90916688bfadbf42446a73d31ce91383d46045963544ac02085e1caa4a1f8ce1",
+        "executor": "ucsim",
+        "level": "model",
+        "version": "0.8.15"
+      }
+    },
+    "avr": {
+      "board": "atmega328p-16mhz-ref",
+      "domain": "bare",
+      "level": "model",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "flash_bytes": 2226,
+        "load_bytes": 2226,
+        "static_ram_bytes": 101
+      },
+      "observations_sha256": "12bff2019ef6641de3df1dd5e99d6742de63fd47c642f8f47cb9708df20e1ad1",
+      "payload_sha256": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c",
+      "profile": "tiny",
+      "revision": "contract-v1",
+      "runtime_observation": {
+        "activity_result": "PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered",
+        "level": "model",
+        "model": "simavr-atmega328p",
+        "vector_results": [
+          "vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+          "elf_sha256 0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+          "bad-empty-crc PASS 0 octets []",
+          "empty PASS 5 octets [7e 00 e1 f0 7e]",
+          "escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]",
+          "bad-abc-crc PASS 0 octets []",
+          "abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]",
+          "continuous_session PASS"
+        ]
+      }
+    },
+    "ch32v203": {
+      "board": "ch32v203c8t6-flash-ref",
+      "domain": "bare",
+      "level": "model",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "flash_bytes": 282,
+        "load_bytes": 282,
+        "static_ram_bytes": 4
+      },
+      "observations_sha256": "68ab1299ce450c83294eb8228ba3bc665f43f18ae3a5a2672457aa7ed7bbec5c",
+      "payload_sha256": "fe4f22a7be23a471ce62b228c04f612252accd711bc88aa71a274323f7e0e5ae",
+      "profile": "tiny",
+      "revision": "cpu-memory-v1",
+      "runtime_observation": {
+        "executor": "Renode v1.17.1",
+        "level": "model",
+        "scope": "RV32IMAC CPU and memory",
+        "symbols": {
+          "xplat_example_complete": 1,
+          "xplat_example_crc": 58291
+        }
+      }
+    },
+    "esp32s3-idf": {
+      "board": "esp32-s3-devkitc-1",
+      "domain": "native-owned",
+      "level": "model",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "flash_bytes": 206080
+      },
+      "observations_sha256": "7c7c3b6b4d404a15f0d8dd4c4012cfe7a4de08038e8d2cc1cb80cd5a56ef3bbf",
+      "payload_sha256": "31ed1922c95b610228c7bf2bb771d7aa1afbabdb115c83ada7ce1435eee8f595",
+      "profile": "standard",
+      "revision": "native-v1",
+      "runtime_observation": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "qemu_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      }
+    },
+    "g474-bare": {
+      "board": "nucleo-g474re",
+      "domain": "bare",
+      "level": "model",
+      "limits_declared": {
+        "flash_bytes": 2048,
+        "static_ram_bytes": 16
+      },
+      "measured_link_or_image_bytes": {
+        "flash_bytes": 988,
+        "load_bytes": 988,
+        "static_ram_bytes": 0
+      },
+      "observations_sha256": "446c15b8e4b9839fd18585fd522f88e0d11f6f61317213bbabba9521ccab6bd4",
+      "payload_sha256": "f99e58f31511c0267d014d1609a053695f4feb5b08fd078f8fd7aba5fda1e2a9",
+      "profile": "standard",
+      "revision": "contract-v1",
+      "runtime_observation": {
+        "capture": "USART1/USART2 ['4d', '44'] BRR [278, 139]",
+        "level": "model",
+        "model": "renode-nucleo-g474re",
+        "model_version": "Renode v1.17.1",
+        "uart1": {
+          "divisor": 278,
+          "octet": 77
+        },
+        "uart2": {
+          "divisor": 139,
+          "octet": 68
+        }
+      }
+    },
+    "g474-freertos": {
+      "board": "nucleo-g474re",
+      "domain": "freertos",
+      "level": "model",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "flash_bytes": 4997,
+        "load_bytes": 4997,
+        "static_ram_bytes": 1984
+      },
+      "observations_sha256": "0c6fc752487195ebb8027e870bab0910a940495a64bac09b62f55d6d92bcea90",
+      "payload_sha256": "37057945c8d86f05b4619351500b136d69bc93769a47563f30d3f6bdbdd0adc2",
+      "profile": "standard",
+      "revision": "contract-v1",
+      "runtime_observation": {
+        "level": "model",
+        "model": "renode-nucleo-g474re",
+        "model_version": "Renode v1.17.1",
+        "vector_results": [
+          "ELF dea0e34663b4a10217d366f859df9e5af8743518700fd01aae77b4df04ff24e1",
+          "vectors 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+          "PASS bad-empty-crc: echo=[] GPIOA5=0",
+          "PASS empty: echo=[7e 00 e1 f0 7e] GPIOA5=1",
+          "PASS escaped: echo=[7e 02 7d 5d 7d 5e 43 a0 7e] GPIOA5=0",
+          "PASS bad-abc-crc: echo=[] GPIOA5=0",
+          "PASS abc: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=1",
+          "PASS stale-prefix: echo=[] GPIOA5=1",
+          "PASS after-timeout: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=0",
+          "PASS FreeRTOS IRQ/notification session, fragment timeout and recovery"
+        ]
+      }
+    },
+    "host": {
+      "board": "linux-x86-64",
+      "domain": "posix",
+      "level": "host",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "load_bytes": 4715,
+        "static_ram_bytes": 744
+      },
+      "observations_sha256": "a7b657b473430f8104b969594689131f3c1c552facdd2bf7ec3f8bb5d45e91d0",
+      "payload_sha256": "dee0ab5bdfa2e200a71ebc6b8b03309266c8a0b4ae2cc6c18a6b6978226f34e9",
+      "profile": "host",
+      "revision": "contract-v1",
+      "runtime_observation": {
+        "level": "host",
+        "model": "linux-posix",
+        "observations": [
+          {
+            "case": "bad-empty-crc",
+            "echo": ""
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": ""
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          },
+          {
+            "case": "stale-prefix",
+            "echo": ""
+          },
+          {
+            "case": "after-timeout",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "vectors_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      }
+    },
+    "zephyr-native": {
+      "board": "native-sim-64",
+      "domain": "native-owned",
+      "level": "model",
+      "limits_declared": {},
+      "measured_link_or_image_bytes": {
+        "executable_bytes": 385008
+      },
+      "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+      "payload_sha256": "6a432c399a2767377a57eee9bce9b8b5d99af896cdbbcae4aa6c02838d05be68",
+      "profile": "standard",
+      "revision": "native-v1",
+      "runtime_observation": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "zephyr-native-sim",
+        "observed": "XPlat native received abc"
+      }
+    }
+  },
+  "firmware_commands": [
+    "python3 tests/independent/installed_matrix.py --suite firmware --wheel \"$wheel\" --out \"$work/firmware\"",
+    "python3 tests/independent/installed_matrix.py --suite zephyr --wheel \"$wheel\" --out \"$work/zephyr\"",
+    "python3 tests/independent/installed_matrix.py --suite esp-idf --wheel \"$wheel\" --out \"$work/esp-idf\""
+  ],
+  "guide_examples": {
+    "external_provider_id": "lab.crc16",
+    "external_rev_a_g474": {
+      "capture": "USART1/USART2 ['44', '4d'] BRR [139, 278]",
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "model_version": "Renode v1.17.1",
+      "uart1": {
+        "divisor": 139,
+        "octet": 68
+      },
+      "uart2": {
+        "divisor": 278,
+        "octet": 77
+      }
+    },
+    "linked_provider_source": "project/lab-crc/crc16.c",
+    "quickstart_exit": 0,
+    "source": "docs/guides/developer.md, steps 2/5, 6 and 7; shell blocks executed from new project directories with installed xplat"
+  },
+  "independent_rebuild": {
+    "builder_actors": [
+      "qa04",
+      "devops04"
+    ],
+    "byte_identical_files": [
+      "SHA256SUMS",
+      "qualification.json",
+      "release-notes.md",
+      "robot-lab-0.3.0.zip",
+      "support-matrix.json",
+      "xplat-sdk-0.4.0.tar.gz",
+      "xplat-v0.4.0-verification.zip",
+      "xplat-v0.4.0.spdx.json",
+      "xplat_engine-0.4.0-py3-none-any.whl",
+      "xplat_engine-0.4.0.tar.gz"
+    ],
+    "command": "python3 tools/software_release.py --revision HEAD --native-evidence \"$work/native\" --out \"$work/assets\"",
+    "individual_sha256": {
+      "SHA256SUMS": "44823afed207a920c31b7554eb95441803fc11429f912e8a33803eee4a0ebb48",
+      "qualification.json": "2e3340b738dd6b7aa7cd845b4904a7a99c9e3730eb308af46dfcaac710eef26a",
+      "release-notes.md": "68fb0c0516801f319d3c8c03a3656c05edba246766bbbaf90e1eee15bf361ac3",
+      "robot-lab-0.3.0.zip": "bbe4a49463398c7f4d248df754666c383cad1bcf3dbf88e5615aea68240a00e4",
+      "support-matrix.json": "1376819a1ef7780e15b81df058cd3c23ce379c8f16526e8361694228871b46e0",
+      "xplat-sdk-0.4.0.tar.gz": "cba95ca9fbf02d058884b467a92120f3cf2de742cdf08235d385c3d68a5b3110",
+      "xplat-v0.4.0-verification.zip": "647788ede49596cfe45307cc73e880976323b2376cb1eb1b70ecfe3628d40f15",
+      "xplat-v0.4.0.spdx.json": "7904d9db4f294e0f8663763c2f5ea7913345a066d2377e8dc40d02b5f013935d",
+      "xplat_engine-0.4.0-py3-none-any.whl": "0935ff5d9aef92555b1395b0effe9b06723c1af04aa8e32c4b0b192771458a1f",
+      "xplat_engine-0.4.0.tar.gz": "411497aeb0b5d2177e0f382d6c4f1af254bbde6121bdb5c3055b07f25b8dc014"
+    },
+    "sha256sums_each": [
+      "44823afed207a920c31b7554eb95441803fc11429f912e8a33803eee4a0ebb48",
+      "44823afed207a920c31b7554eb95441803fc11429f912e8a33803eee4a0ebb48"
+    ],
+    "source_revision": "9e20b57b31e0c1db840afa87f0988356aaf55ae1"
+  },
+  "navigation": {
+    "command": "python3 tools/build_docs.py --out \"$work/site\" && python3 tests/independent/offline_docs.py --site \"$work/site\" --cli \"$work/venv/bin/xplat\"",
+    "environment": "Chromium 156.0.8078.79, Playwright 1.62.0, loopback-only, Chromium file scheme restricted by test workstation",
+    "help_commands": [
+      "xplat --help",
+      "xplat init --help",
+      "xplat resolve --help",
+      "xplat configure --help",
+      "xplat build --help",
+      "xplat test --help",
+      "xplat simulate --help",
+      "xplat inspect --help",
+      "xplat package --help",
+      "xplat verify --help"
+    ],
+    "html_pages": 193,
+    "local_hrefs_and_assets": 1507,
+    "outbound_requests": 0,
+    "search_destination": "../../docs/adr/0006-authority-and-boundaries.html"
+  },
+  "packaging_umasks": {
+    "commands": [
+      "(umask 022; python3 tools/software_release.py --revision HEAD --out \"$work/release-022\" --native-evidence \"$work/native\")",
+      "(umask 077; python3 tools/software_release.py --revision HEAD --out \"$work/release-077\" --native-evidence \"$work/native\")",
+      "diff -qr \"$work/release-022\" \"$work/release-077\""
+    ],
+    "identical_assets": 10,
+    "inputs": [
+      "022",
+      "077"
+    ],
+    "revision": "1f479d09231efb13150ad4b9d7647726b49030a7",
+    "separate_clean_checkouts": 2,
+    "sha256sums_each": [
+      "cd20f21bcab5ec9ff637452bc6baa1ef18094430cd48a4499e8aa85669f7f844",
+      "cd20f21bcab5ec9ff637452bc6baa1ef18094430cd48a4499e8aa85669f7f844"
+    ]
+  },
+  "platform": "Linux x86-64, Python 3.12, empty venv, SDK root and PYTHONPATH unset",
+  "qualification": {
+    "S3_to_S5": "no signed board or product evidence",
+    "T6": "BLOCKED",
+    "T7_product_qualification": "BLOCKED",
+    "cross_compiled_execution": "T5",
+    "host": "T4",
+    "physical_runs": 0,
+    "zephyr_native_sim": "host-simulated Zephyr native/64, model evidence only"
+  },
+  "refusals": {
+    "command": "python3 tests/independent/promotion_refusals.py --repo . --revision \"$source_revision\"",
+    "scenarios": {
+      "empty_asset_directory": "Release failed: published asset set is incomplete or unexpected",
+      "missing_authority": "Rejected: missing evidence or authority at 6ff64225025c758deb623f55a2bdb53a6236b103: docs/missing-master.md",
+      "open_blocker": "Rejected: open software blockers: ['GOV-01', 'ENG-01', 'DEV-01', 'QA-FIXTURE']",
+      "physical_prerequisites": "production: BLOCKED (unfinished: XP-008, XP-009, XP-013, XP-014, XP-016, XP-017, XP-018, XP-019, XP-020, XP-021, XP-022, XP-023, XP-024, XP-025, XP-026, XP-027, XP-028)",
+      "same_actor": "Rejected: independent actors must be distinct",
+      "unapproved_candidate": "Rejected: open software blockers: ['GOV-01', 'ENG-01', 'DEV-01']",
+      "unmeasured_hil": "Rejected: invalid qualification scope"
+    }
+  },
+  "schema": 1,
+  "source_regression": {
+    "command": "bash tools/check.sh",
+    "exit_code": 0,
+    "python_tests": 277,
+    "revision": "1f479d09231efb13150ad4b9d7647726b49030a7",
+    "simulation_tests": 7,
+    "skips": 0
+  },
+  "source_revision": "1f479d09231efb13150ad4b9d7647726b49030a7",
+  "stage": "pre-freeze independent QA observations; final signatures identify the nominated source separately",
+  "superseded_integration_gate": {
+    "entry": "governance.py release with intact matching artifacts and pending approvals",
+    "observed": "Legacy governance/verification subcommands reinvoked each other; the QA process group was explicitly stopped. Fix 032d00b replaces recursion with in-process promotion checks; a complete matching artifact set must be used for candidate retest.",
+    "revision": "1f479d09231efb13150ad4b9d7647726b49030a7"
+  }
+}

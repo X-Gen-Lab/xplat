@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from test_engine_ir import ProductFixture
-from tools.v03_coverage import measured
+from tools.release_coverage import measured
 from xplat_engine.resolver import resolve
 
 ROOT = Path(__file__).resolve().parents[1]

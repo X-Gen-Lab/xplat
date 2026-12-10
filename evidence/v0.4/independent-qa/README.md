@@ -2,6 +2,8 @@
 
 签收对象是冻结的软件提交。QA 使用公开用户入口和独立临时目录，记录输入版本、退出状态、目标观测及工件摘要。项目检查生成的报告可以作线索；签收要求在目标树上重跑。正式状态及依赖由 [迭代计划](../../../planning/iteration.json) 管理。
 
+[冻结前的独立实测](observations.json)记录试验提交、构建者、设备执行结果、声明预算与链接测量、文档行为、拒绝诊断及双构建原始摘要。正式签收由治理回执绑定最终源提交。
+
 ## 迁移前复验
 
 在公开的 v0.3.0 提交 `b67d67e173bce9e3c405d719e8b451ebb0a4be75` 上，重新取得全部六个 Release 资产，核对 GitHub 资产摘要与 SHA256SUMS。公开 wheel 在空环境安装后，仓外 Host 项目成功构建、执行，产品归档经独立提供的摘要验证。使用该提交时间、Python 3.12、setuptools 68.1.2、wheel 0.42.0 及 umask 022 从公开 sdist 离线重建，产出的 wheel 与公开资产逐字节相同。改用 umask 077，ZIP 成员的 Unix 权限变化，说明复建时需要固定打包环境。[实测摘要、链接资源和目标观测](baseline.json)
@@ -59,11 +61,19 @@ python3 tests/independent/installed_matrix.py --suite esp-idf --wheel "$wheel" -
 
 ### 离线文档与安装行为
 
-有 Chromium、Python Playwright、Pandoc 和 Graphviz 的验收主机可运行以下命令。浏览器从文件系统打开站点并断网，跟随实际读者入口，分别输入多词、无匹配和空查询。最后把网页中的每一段 CLI 帮助与空环境里安装的 xplat 实际输出逐字比对。检查器还遍历站点内部的文件及锚点。[浏览器验收](../../../tests/independent/offline_docs.py)
+有 Chromium、Python Playwright、Pandoc 和 Graphviz 的验收主机可运行以下命令。站点由本地回环地址提供，浏览器只允许读取本地构建内容，跟随实际读者入口，分别输入多词、无匹配和空查询。最后把网页中的每一段 CLI 帮助与空环境里安装的 xplat 实际输出逐字比对。检查器还遍历站点内部的文件及锚点。[浏览器验收](../../../tests/independent/offline_docs.py)
 
 ```sh
 python3 tools/build_docs.py --out "$work/site"
 python3 tests/independent/offline_docs.py --site "$work/site" --cli "$work/venv/bin/xplat" --out "$work/docs-result.json"
+```
+
+### 资格与晋级拒绝
+
+在新的临时 Git 克隆中，验收者依次引入重复签收角色、缺权威源、P1 和超范围证据声明，然后用公开入口尝试晋级。该操作只改本机临时 Git 对象。用冻结前的待签收提交和该提交的完整资产可同时复验真实签收缺失的拒绝路径；未提交的测试草稿或历史资产不适合作为输入。[拒绝测试](../../../tests/independent/promotion_refusals.py)
+
+```sh
+python3 tests/independent/promotion_refusals.py --repo . --revision "$source_revision" --assets "$work/assets" --out "$work/refusals.json"
 ```
 
 ## T 与 S 的证据读法

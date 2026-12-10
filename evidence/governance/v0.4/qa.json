@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa04",
+  "source_revision": "ce4ede8dc28e281d28bf8aaa837326a7c0caa373",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "external_device",
+      "command": "python3 tests/independent/field_meter_qa.py --wheel \"$wheel\" --out \"$work/field-meter.json\" && python3 -m unittest discover -s tests -p test_sdk_extensions.py -v",
+      "observed": "仓外 meter-bench@rev-a、meter-lab Target、wheel 安装的 meter-gnu Backend 和 device.counter@1 两实例实际生成并链接。独立 ELF 在两处工作区实报 15/55；仅修改实例 scale 后实报 35/55。把第二实例的 pin、外设与 route 独立供给为 board-extension 后仍读到 15/55，错误板修订与覆盖 gpio.PULSE_A 的请求均被点名拒绝。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    },
+    {
+      "criterion": "navigation",
+      "command": "python3 tools/build_docs.py --out \"$work/site\" && python3 tests/independent/offline_docs.py --site \"$work/site\" --cli \"$venv/bin/xplat\" --out \"$work/docs.json\"",
+      "observed": "在 Chromium 156 的本地回环源核对 208 个 HTML 页面及 1598 个本地文件、脚本与锚点引用。实际点击首页、知识入口、开发指南及“仓外 组件”多词查询结果，验证无结果和清空状态。外部请求 0。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    },
+    {
+      "criterion": "docs_behavior",
+      "command": "python3 tests/independent/offline_docs.py --site \"$work/site\" --cli \"$venv/bin/xplat\" && xplat verify --product \"$product_dir/product.json\" --out-dir \"$product_dir/out\" --archive \"$product_dir/out/field-robot-0.3.0.zip\"",
+      "observed": "安装 CLI 的全部 10 组帮助与生成页面逐字相同。在新目录执行开发指南及机器人示例的 shell 块：初始工程成功；仓外 G474 换线后 Renode 观察 USART1 0x44/139、USART2 0x4d/278；仓外 lab.crc16 契约和 Host 程序通过；仓外 field-robot 四镜像经过 configure、build、test、package、verify。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    },
+    {
+      "criterion": "target_regression",
+      "command": "bash tools/check.sh && python3 tests/independent/installed_matrix.py --suite firmware --wheel \"$wheel\" --out \"$work/firmware\" && ( . \"$zephyr_env\" && \"$qa_python\" tests/independent/installed_matrix.py --suite zephyr --wheel \"$wheel\" --out \"$work/zephyr\" ) && ( . \"$idf_env\" && \"$qa_python\" tests/independent/installed_matrix.py --suite esp-idf --wheel \"$wheel\" --out \"$work/esp-idf\" )",
+      "observed": "286 项仓库回归与 7 项系统模拟通过，无跳过。wheel 实际运行 Host、AVR、G474 裸机与 FreeRTOS、AT89S52、CH32、Zephyr native_sim、ESP32-S3 QEMU 共 8 个配置；逐项重算 214 个输入哈希。SDCC 4.2/4.5 的 Flash 分别 811/829 字节、静态 RAM 都为 46 字节，模型同样读出 0xa5/0xa5/0xa5/0x5a/0xe1。QA 自选流在 POSIX、simavr、Renode 的捕获为“空、1c80fe00、f102ffff、空、deadc0de”；另测 AVR DDRB=0x22、PORTB=0x22→0x02。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    },
+    {
+      "criterion": "external_consumer",
+      "command": "python3 tests/independent/field_meter_qa.py --wheel \"$wheel\" --out \"$work/consumer.json\"",
+      "observed": "空 venv 单独 PEP 517 安装 Backend 与 XPlat，复制外部 C 应用、Provider、Target 和硬件包。实际 ELF 的独立测量通过；两次构建的 ELF、IR、锁、资源、链接图、清单及 ZIP 字节完全一致。六种能力、参数、引脚、初始化环、ABI 和源码漂移拒绝均保留旧镜像。逐字节相同的 sdist 产出 wheel SHA-256 9ac03707053f848e85bd0177bd4fa716d27ce169907d3fa6e9ba81992d0c3ecc。直接解包独立 C SDK 并安装后，另写的外部 C 程序证实 FIFO 环绕、CRC=0x29b1、4 字节转义帧往返及短缓冲保持 0xaa。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    },
+    {
+      "criterion": "evidence_levels",
+      "command": "python3 tests/independent/promotion_refusals.py --repo . --revision ce4ede8dc28e281d28bf8aaa837326a7c0caa373 --assets \"$assets\" --out \"$work/refusals.json\"",
+      "observed": "完整 10 资产在待签收 REVIEW 状态被晋级入口以 tasks outside required states [DONE] 拒绝；候选状态指出缺 review.json。篡改 support-matrix.json 的 physical_runs 在语义校验即遭拒绝。重复角色、虚报 HIL、缺权威文件、P1、空资产及生产资格也分别被拒绝，合计 9 项。受测范围是 Host 与模型，物理运行 0，HIL/生产仍为 BLOCKED。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    },
+    {
+      "criterion": "reproducible",
+      "command": "(umask 022 && python3 tools/software_release.py --revision ce4ede8dc28e281d28bf8aaa837326a7c0caa373 --native-evidence \"$native_a\" --out \"$assets_a\") && (umask 077 && python3 tools/software_release.py --revision ce4ede8dc28e281d28bf8aaa837326a7c0caa373 --native-evidence \"$native_b\" --out \"$assets_b\") && diff -qr \"$assets_a\" \"$assets_b\"",
+      "observed": "两个干净构建分别从同一冻结提交重建，独立编译及运行原生 Zephyr/ESP-IDF，在 umask 022、077 下生成的十个资产逐字节相同。另与 devops04 独立重建的十件全部 cmp 相同。三份 SHA256(SHA256SUMS) 均为 c04f5ca56a9135368d18c8bffdbcdfc9731b56e4cda9925403c7bb66caaf9e39。两套 SHA256SUMS 全部通过，SPDX SHA-256 0713f78363ca511e8352fb26dcf8798687871f35c9d6228bd169a123366dffca。",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
+      "sha256": "fbad80e321ea2affa850384320e8922069b2bc5a56a2b1066450c36e15c12a7d"
+    }
+  ]
+}

@@ -7,11 +7,15 @@ on:
 permissions:
   contents: read
 jobs:
+  native:
+    uses: ./.github/workflows/native-adapters.yml
   first:
+    needs: native
     uses: ./.github/workflows/rebuild-targets.yml
     with:
       publish_bundle: true
   second:
+    needs: native
     uses: ./.github/workflows/rebuild-targets.yml
   compare:
     name: Compare independent firmware locks and bytes
@@ -24,7 +28,22 @@ jobs:
         env:
           FIRST: ${{ needs.first.outputs.inventory }}
           SECOND: ${{ needs.second.outputs.inventory }}
+          SUMS_FIRST: ${{ needs.first.outputs.sums_digest }}
+          SUMS_SECOND: ${{ needs.second.outputs.sums_digest }}
         run: |
           set -euo pipefail
           [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
-          echo "Both isolated builders reproduced the seven reference configurations and six external component builds and all v0.3 software release assets: $FIRST" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$SUMS_FIRST" =~ ^[a-f0-9]{64}$ && "$SUMS_FIRST" == "$SUMS_SECOND" ]]
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg revision "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            --arg first "$FIRST" --arg second "$SECOND" --arg a "$SUMS_FIRST" --arg b "$SUMS_SECOND" \
+            '{format:"xplat-independent-rebuild-v1",repository:$repo,source_revision:$revision,workflow_run_id:$run,
+              builders:{first:{sha256sums_sha256:$a,inventory_sha256:$first},second:{sha256sums_sha256:$b,inventory_sha256:$second}}}' \
+            > "$RUNNER_TEMP/builders.json"
+          echo "Independent builders reproduced all candidate assets. SHA256SUMS digest: $SUMS_FIRST" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve both independent inventory digests
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: xplat-independent-rebuild
+          path: ${{ runner.temp }}/builders.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,32 +1,7 @@
 name: Native SDK model replay
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'xplat.py'
-      - 'xplat_engine/*.py'
-      - 'xplat_engine/backends/__init__.py'
-      - 'xplat_engine/backends/native.py'
-      - 'xplat_engine/executors/__init__.py'
-      - 'tools/composition*.py'
-      - 'components/adapters/link-v1/**'
-      - 'contracts/**'
-      - 'ports/esp32s3/main/**'
-      - 'ports/esp32s3/qemu_probe.py'
-      - 'runtime/common/link_packet.c'
-      - 'sdk/include/**'
-      - 'sdk/src/xplat_link.c'
-      - 'evidence/esp32s3/tools.json'
-      - 'tests/vectors/link-v1.json'
-      - 'tests/test_native_backend.py'
-      - 'xplat_engine/executors/esp32s3_qemu.py'
-      - 'xplat_engine/executors/zephyr_native.py'
-      - 'hardware/targets/esp32s3-idf.json'
-      - 'hardware/targets/zephyr-native.json'
-      - 'examples/native/**'
-      - 'providers/native/**'
-      - 'tools/ci/native-environment.sh'
-      - '.github/workflows/native-adapters.yml'
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -37,8 +12,10 @@ jobs:
         include:
           - framework: zephyr
             example: zephyr
+            target: zephyr-native
           - framework: esp-idf
             example: esp32s3
+            target: esp32s3-idf
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -61,6 +38,7 @@ jobs:
         shell: bash
         env:
           EXAMPLE: ${{ matrix.example }}
+          TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/xplat-sdk/environment"
@@ -81,6 +59,14 @@ jobs:
           done
           diff -rq "$RUNNER_TEMP/xplat-native-first/out/current/" "$RUNNER_TEMP/xplat-native-second/out/current/"
           cat "$work/out/current/test-result.json" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/release_matrix.py --capture-native "$TARGET" --current "$work/out/current" --out "$RUNNER_TEMP/native-receipt"
+      - name: Preserve the revision-bound native model receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-${{ matrix.target }}
+          path: ${{ runner.temp }}/native-receipt/
+          if-no-files-found: error
+          retention-days: 14
       - name: Reject a compiled header outside the resolved input set
         if: matrix.framework == 'zephyr'
         shell: bash

@@ -159,42 +159,91 @@
     {
       "id": "GOV-01",
       "severity": "P1",
-      "state": "OPEN",
+      "state": "CLOSED",
       "task": "XP-049",
-      "evidence": "evidence/v0.4/baseline.md",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
       "problem": "原计划一致性检查接受缺少软件证据的 DONE，无法独立判定晋级。"
     },
     {
       "id": "ENG-01",
       "severity": "P1",
-      "state": "OPEN",
+      "state": "CLOSED",
       "task": "XP-043",
-      "evidence": "evidence/v0.4/baseline.md",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
       "problem": "正常安装入口回调仓库根 CLI，冻结计划执行器位于脚本层。"
     },
     {
       "id": "DEV-01",
       "severity": "P1",
-      "state": "OPEN",
+      "state": "CLOSED",
       "task": "XP-045",
-      "evidence": "evidence/v0.4/baseline.md",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
       "problem": "静态代码生成硬编码 UART 类型，仓外新设备契约无法接入。"
     },
     {
       "id": "DOC-01",
       "severity": "P2",
-      "state": "OPEN",
+      "state": "CLOSED",
       "task": "XP-041",
-      "evidence": "evidence/v0.4/baseline.md",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
       "problem": "缺少单一治理与离线文档入口，设计与历史资料混用。"
     },
     {
       "id": "DIST-01",
       "severity": "P2",
-      "state": "OPEN",
+      "state": "CLOSED",
       "task": "XP-049",
-      "evidence": "evidence/v0.4/baseline.md",
+      "evidence": "evidence/v0.4/independent-qa/observations.json",
       "problem": "原发行工具混用平台及示例产品版本，无法独立交付新平台。"
+    },
+    {
+      "id": "DEV-02",
+      "severity": "P2",
+      "state": "CLOSED",
+      "task": "XP-046",
+      "problem": "仓外嵌套公开头名称与编译器实际 include 搜索路径不一致。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md"
+    },
+    {
+      "id": "REL-02",
+      "severity": "P1",
+      "state": "CLOSED",
+      "task": "XP-049",
+      "problem": "初版在同一作业中给候选验证代码写权限。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md"
+    },
+    {
+      "id": "GOV-02",
+      "severity": "P1",
+      "state": "CLOSED",
+      "task": "XP-049",
+      "problem": "独立回执曾接受空证据，以及带空格的重复角色 ID。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md"
+    },
+    {
+      "id": "GOV-03",
+      "severity": "P1",
+      "state": "CLOSED",
+      "task": "XP-049",
+      "problem": "单项有未结 P1 或缺少回执时，早期状态报告仍可能显示已接受。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md"
+    },
+    {
+      "id": "REL-03",
+      "severity": "P1",
+      "state": "CLOSED",
+      "task": "XP-049",
+      "problem": "初版草稿晋级只核对双构建，遗漏同修订 Host、文档和上游 CI。",
+      "evidence": "evidence/v0.4/independent-release/README.md"
+    },
+    {
+      "id": "REL-04",
+      "severity": "P2",
+      "state": "CLOSED",
+      "task": "XP-049",
+      "problem": "双构建回执只在临时 CI 工件中保留，长期验收缺少持久复验入口。",
+      "evidence": "tests/test_release_staging.py",
+      "disposition": "草稿写入前后均将 Release 正文内永久回执与该次 CI 原始字节复核。最终发布另由发行经理在 GitHub 渠道独立读回。"
     }
   ],
   "qualification_scope": {

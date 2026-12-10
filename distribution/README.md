@@ -30,3 +30,5 @@ python -c "from importlib.metadata import distribution; print(distribution('xpla
 仓库当前尚未声明 XPlat 自有源码的发行许可，供应链报告使用 `NOASSERTION`。表中列出的第三方许可适用于对应上游材料。
 
 新增 SDK 或 Host 模块时，先将应发布的文件加入 Git 索引，运行 `python xplat_dist.py --update` 并一同评审清单变更。运行 `python xplat_dist.py` 检查登记情况。源码归档使用已经评审的清单，构建全过程可在没有 Git 的机器上运行。调试用的 editable 安装按 Python 惯例指向开发者工作目录。
+
+平台版本由根目录的 `VERSION` 决定，产品版本取自产品描述。独立 C 源码包依据已审阅的发行清单选出 `sdk`、公共契约及 stream-transfer 的源文件。每份归档和两个安装后消费者都对应独立 SHA-256。[C SDK 消费方式](sdk-README.md) · [v0.4 迁移与发行资产](../docs/releases/0.4.0.md)

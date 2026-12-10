@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "review04",
+  "source_revision": "ce4ede8dc28e281d28bf8aaa837326a7c0caa373",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "vision",
+      "command": "cat docs/vision.md docs/roadmap.md docs/v0.4/delivery.md && python3 tools/check_gates.py --production",
+      "observed": "愿景给出固件、板级和产品团队各自可观测的成果。路线图把本版交付定义为工程治理和可独立消费的 SDK。四元组实测包括 Linux、裸机和 FreeRTOS，生产门以预期退出码 1 报告仍有 17 个产品资格前置项。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
+      "sha256": "f7723a618015607b822990f7442d759567b825846a691524c19e6eddf2f6fd3f"
+    },
+    {
+      "criterion": "terminology",
+      "command": "cat docs/specifications/terminology.md docs/development/governance.md && python3 evidence/v0.4/independent-review/probe_governance.py",
+      "observed": "对照术语表、任务图和构建输出，Target、Image、Device、Resource、IR、Lock 和证据等级分别对应明确定义。13 个临时 Git 状态对照中，单项独立签收可解锁后继，缺签、虚构 DONE、开放 P1 和签后漂移均按范围被拒绝。",
+      "evidence": "evidence/v0.4/independent-review/probe_governance.py",
+      "sha256": "6aa07a2b811f97357b1603f6fa2f5e4a3793180ceaa81ff77725b39afcd1fc51"
+    },
+    {
+      "criterion": "boundaries",
+      "command": "cat docs/architecture/overview.md docs/adr/README.md && python3 evidence/v0.4/independent-review/probe_staging.py",
+      "observed": "架构把 Host 解析和工程工具、静态设备与 Provider、产品身份和签发边界分别落实到实际文件。6 个构建或测试工作流只有读取权。草稿写作业在独立只读核验之后上传，离线重放实际比对代码，缺失、变更或重复的构建凭据均被拒绝。",
+      "evidence": "evidence/v0.4/independent-review/probe_staging.py",
+      "sha256": "57fc2791601fe4eac7f0272d696e641a873f6a837d0fc9c1b2faee1e7e5c0eb1"
+    },
+    {
+      "criterion": "single_engine",
+      "command": "python3 -m pip wheel --no-deps --no-index --no-build-isolation --no-cache-dir --wheel-dir /tmp/xplat-review-wheel . && python3 evidence/v0.4/independent-review/probe_engine.py --wheel /tmp/xplat-review-wheel/xplat_engine-0.4.0-py3-none-any.whl",
+      "observed": "在全新 venv 中，以随包资料和移除 Python 的外部资料目录分别完成创建、解析、配置、锁定构建、测试、打包与核验。两条消费者路径均调用安装的引擎，构建锁含 xplat_engine/build.py；导入观察未触发资料根或维护入口。",
+      "evidence": "evidence/v0.4/independent-review/probe_engine.py",
+      "sha256": "788a037087bb9b56ee9de0426da516b84c0071e0636ff77beaf827a857817ecc"
+    },
+    {
+      "criterion": "dependency_cycles",
+      "command": "python3 evidence/v0.4/independent-review/probe_engine.py && python3 -m unittest discover -s tests -p test_registry.py -k zero_major -v",
+      "observed": "扫描完整 Host Python 包得到 39 个模块和 67 条内部静态导入边，拓扑排序完成。实际注册表回归同时覆盖软件依赖环和 0.x 版本约束。",
+      "evidence": "evidence/v0.4/independent-review/probe_engine.py",
+      "sha256": "788a037087bb9b56ee9de0426da516b84c0071e0636ff77beaf827a857817ecc"
+    },
+    {
+      "criterion": "authority",
+      "command": "python3 tools/build_docs.py --out /tmp/xplat-review-site && python3 -m unittest discover -s tests -p test_docs.py -v && python3 tools/governance.py validate --revision HEAD",
+      "observed": "11 个权威入口均是受控、可读取的不同路径。离线站生成 89 篇正文、119 个源预览；搜索索引包含指定的全部 Markdown 权威入口。4 项文档回归涵盖源码引用、真实 CLI 帮助及失效链接。ADR-0006/0007 的状态与审查决定一致。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
+      "sha256": "f7723a618015607b822990f7442d759567b825846a691524c19e6eddf2f6fd3f"
+    },
+    {
+      "criterion": "standards",
+      "command": "cat docs/specifications/standards.md contracts/time/rt_time.h components/stream-transfer/xp_transfer.h && make -C components/stream-transfer CC=gcc BUILD=/tmp/xplat-stream-review test sanitize",
+      "observed": "公共头定义借用期、单一所有者、工作预算、取消和模 2^32 的截止时间。GCC 14.2.0 的 C99 契约程序与 ASan/UBSan 程序均退出 0。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
+      "sha256": "f7723a618015607b822990f7442d759567b825846a691524c19e6eddf2f6fd3f"
+    },
+    {
+      "criterion": "versions",
+      "command": "cat VERSION pyproject.toml docs/specifications/standards.md examples/robot/product.json && python3 -m unittest discover -s tests -p test_registry.py -k zero_major -v",
+      "observed": "平台 VERSION、wheel 元数据、工作图匹配 0.4.0，参考产品独立保留 0.3.0。对照九类版本身份，实际版本匹配接受 ^0.2.3 的 0.2.4、拒绝 0.3.0，对 ^0.0.3 拒绝 0.0.4。硬件修订、镜像格式、IR 与锁各有兼容或重配规则。",
+      "evidence": "evidence/v0.4/independent-review/rounds.md",
+      "sha256": "f7723a618015607b822990f7442d759567b825846a691524c19e6eddf2f6fd3f"
+    },
+    {
+      "criterion": "packages",
+      "command": "python3 -m unittest discover -s tests -p test_sdk_extensions.py -v && python3 -m unittest discover -s tests -p test_registered_backend.py -v",
+      "observed": "额外从本候选 wheel 将 pin-output 与 stream-transfer 复制到仓外，逐项执行 configure 与 test --locked。simavr 读得 GPIO DDRB=0x22、PORTB=0x22；POSIX、simavr、G474 FreeRTOS/Renode 得到相同五段流输出。G474 初次在多项模型并行时达到 60 秒时限，同一冻结输入再次执行成功。四个当前 test-result.json 的内容和原始 SHA-256 分别复现已登记的模型或宿主观测。外部目标和安装的后端创建测试通过。",
+      "evidence": "evidence/v0.4/sdk-model-results.json",
+      "sha256": "5ae12dfe88771b146e6a463bfd2f3763834e5f1e56dcab20be82d64439f92f21"
+    }
+  ]
+}

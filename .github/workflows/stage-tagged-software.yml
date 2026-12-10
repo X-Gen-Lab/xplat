@@ -1,0 +1,145 @@
+name: Stage qualified software release assets
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing annotated release tag and draft for a qualified main commit
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: stage-software-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.gate.outputs.tag }}
+      commit: ${{ steps.gate.outputs.commit }}
+      run: ${{ steps.gate.outputs.run }}
+      checksums: ${{ steps.gate.outputs.checksums }}
+      builders: ${{ steps.gate.outputs.builders }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the source, candidate, two builders and release decision
+        id: gate
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(git cat-file -t "refs/tags/$TAG")" == tag ]]
+          commit=$(git rev-parse "$TAG^{commit}")
+          git merge-base --is-ancestor "$commit" origin/main
+          git checkout --quiet --detach "$commit"
+          [[ "v$(cat VERSION)" == "$TAG" ]]
+          run=$(python3 tools/release_checks.py --repository "$GITHUB_REPOSITORY" --revision "$commit")
+          [[ "$run" =~ ^[0-9]+$ ]]
+          bundle="$RUNNER_TEMP/release-assets"
+          gh run download "$run" --name xplat-software-release --dir "$bundle"
+          gh run download "$run" --name xplat-independent-rebuild --dir "$RUNNER_TEMP/rebuild"
+          export XPLAT_REBUILD_RUN_ID="$run" XPLAT_REBUILD_RECEIPT="$RUNNER_TEMP/rebuild/builders.json"
+          python3 tools/software_release.py --revision "$commit" --verify "$bundle"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "builders=$(sha256sum "$XPLAT_REBUILD_RECEIPT" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "checksums=$(sha256sum "$bundle/SHA256SUMS" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+  stage:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - name: Upload only the verified bytes to the existing draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.verify.outputs.tag }}
+          COMMIT: ${{ needs.verify.outputs.commit }}
+          RUN: ${{ needs.verify.outputs.run }}
+          CHECKSUMS: ${{ needs.verify.outputs.checksums }}
+          BUILDERS: ${{ needs.verify.outputs.builders }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/release-assets"
+          gh run download "$RUN" --name xplat-software-release --dir "$bundle"
+          gh run download "$RUN" --name xplat-independent-rebuild --dir "$RUNNER_TEMP/rebuild"
+          proof="$RUNNER_TEMP/rebuild/builders.json"
+          echo "$BUILDERS  $proof" | sha256sum --strict -c -
+          echo "$CHECKSUMS  $bundle/SHA256SUMS" | sha256sum --strict -c -
+          (cd "$bundle" && sha256sum --strict -c SHA256SUMS)
+          release=$(gh api "repos/$GH_REPO/releases?per_page=100" |
+            jq -er --arg tag "$TAG" --arg commit "$COMMIT" '.[] | select(.draft and .tag_name == $tag and .target_commitish == $commit) | .id')
+          [[ "$release" =~ ^[0-9]+$ ]]
+          api="repos/$GH_REPO/releases/$release"
+          for phase in stage final; do
+            gh api "$api" > "$RUNNER_TEMP/draft.json"
+            python3 - "$bundle" "$RUNNER_TEMP/draft.json" "$phase" "$TAG" "$COMMIT" "$proof" > "$RUNNER_TEMP/missing" <<'PY'
+          import hashlib, json, re, sys
+          from pathlib import Path
+          bundle = Path(sys.argv[1])
+          draft = json.loads(Path(sys.argv[2]).read_bytes())
+          if not draft["draft"] or draft["tag_name"] != sys.argv[4] or draft["target_commitish"] != sys.argv[5]:
+              raise SystemExit("draft identity changed during staging")
+          def unique_pairs(pairs):
+              result = dict(pairs)
+              if len(result) != len(pairs):
+                  raise SystemExit("duplicate key in builders.json")
+              return result
+          def normalized(raw):
+              return json.dumps(json.loads(raw, object_pairs_hook=unique_pairs), sort_keys=True, allow_nan=False)
+          # Only visible fenced Markdown counts. Ignore examples embedded in other fences.
+          blocks, fence, payload = [], None, None
+          for line in (draft["body"] or "").splitlines():
+              if fence is None:
+                  start = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", line)
+                  if start:
+                      fence = start[1]
+                      payload = [] if start[2].strip().lower() == "json" else None
+              elif re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}[ \t]*", line):
+                  if payload is not None:
+                      blocks.append("\n".join(payload))
+                  fence, payload = None, None
+              elif payload is not None:
+                  payload.append(line)
+          try:
+              matched = len(blocks) == 1 and payload is None and normalized(blocks[0]) == normalized(Path(sys.argv[6]).read_bytes())
+          except (ValueError, TypeError):
+              matched = False
+          if not matched:
+              raise SystemExit("draft must retain exactly one complete builders.json from the qualified run")
+          expected = {"SHA256SUMS": hashlib.sha256((bundle/"SHA256SUMS").read_bytes()).hexdigest()}
+          for line in (bundle/"SHA256SUMS").read_text("ascii").splitlines():
+              match = re.fullmatch(r"([a-f0-9]{64})  ([A-Za-z0-9_.-]+)", line)
+              if not match or match[2] in expected:
+                  raise SystemExit("invalid asset checksum inventory")
+              expected[match[2]] = match[1]
+          if {p.name for p in bundle.iterdir()} != expected.keys():
+              raise SystemExit("unexpected downloaded asset set")
+          existing = {item["name"]: item["digest"] for item in draft["assets"]}
+          if any(k not in expected or v != "sha256:" + expected[k] for k, v in existing.items()):
+              raise SystemExit("draft asset differs from qualified bytes")
+          missing = sorted(expected.keys() - existing.keys())
+          if sys.argv[3] == "final" and missing:
+              raise SystemExit("incomplete staged draft")
+          for name in missing:
+              print(name)
+          PY
+            while IFS= read -r file; do
+              gh release upload "$TAG" "$bundle/$file"
+            done < "$RUNNER_TEMP/missing"
+          done
+          echo "Staged the verified assets for $TAG from Actions run $RUN." >> "$GITHUB_STEP_SUMMARY"
