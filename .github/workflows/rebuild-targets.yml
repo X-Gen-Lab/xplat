@@ -110,7 +110,13 @@ jobs:
           set -euo pipefail
           python3 tools/v03_coverage.py --output "$RUNNER_TEMP/core-coverage.json"
           python3 tools/v03_matrix.py --out "$RUNNER_TEMP/v03" --with-ch32
-          jq '.targets | map_values({board,revision,execution})' "$RUNNER_TEMP/v03/inventory.json" >> "$GITHUB_STEP_SUMMARY"
+          robot=(--product examples/robot/product.json --out-dir "$RUNNER_TEMP/robot-v03")
+          python3 xplat.py configure "${robot[@]}"
+          python3 xplat.py test "${robot[@]}" --locked
+          python3 xplat.py package "${robot[@]}" --locked
+          python3 xplat.py verify "${robot[@]}" --archive "$RUNNER_TEMP/robot-v03/robot-lab-0.3.0.zip"
+          sha256sum < "$RUNNER_TEMP/robot-v03/robot-lab-0.3.0.zip" > "$RUNNER_TEMP/v03-product.sha256"
+          jq '.targets | map_values({board,revision,execution})'  "$RUNNER_TEMP/v03/inventory.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Rebuild all seven target configurations and compare restored files
         id: build
         shell: bash
@@ -119,5 +125,5 @@ jobs:
           python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
-          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/v03/inventory.json" | sha256sum | cut -d' ' -f1)
+          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/v03/inventory.json" "$RUNNER_TEMP/v03-product.sha256" | sha256sum | cut -d' ' -f1)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
