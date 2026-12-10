@@ -28,7 +28,7 @@ xplat inspect --target host --memory
 | 查接口、配置格式、术语与命名 | [技术规范和参考](docs/specifications/README.md) |
 | 选择已验证的目标与执行器 | [v0.3 软件验收与目标矩阵](docs/v0.3/acceptance.md) · [当前目标描述](hardware/targets/) · [资格记录](planning/qualification.json) |
 | 组装实例或多板产品 | [双 UART](examples/hardware/dual-uart/README.md) · [同源通信服务](examples/communication/README.md) · [四板参考产品](examples/robot/README.md) |
-| 查找现行文档、版本记录与早期资料 | [知识库入口](docs/README.md) |
+| 查找现行文档、版本记录与早期资料 | [知识库入口](docs/README.md) · [v0.4 迁移与发行范围](docs/releases/0.4.0.md) |
 | 参与开发或复核证据 | [维护入口](AGENTS.md) · [贡献指南](CONTRIBUTING.md) · [GitHub Issues](https://github.com/X-Gen-Lab/xplat/issues) |
 
 物理 HIL 和生产资格按产品、板修订与工位单独验收。源码和第三方材料的许可状态见发行范围说明。[验证边界](docs/engineering/qualification.md) · [分发与许可](distribution/README.md)
