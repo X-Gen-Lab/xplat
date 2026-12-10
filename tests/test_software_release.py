@@ -55,14 +55,19 @@ class ReleaseTests(unittest.TestCase):
         receipt = "b" * 64
         matrix = {"targets": {"board": {"execution": "model", "board": "fixture", "revision": "A", "image": "app",
                                         "artifact_sha256": {"test-result.json": receipt}}}}
-        reports = {"board": {"level": "model", "model": "test CPU"}}
+        reports = {"board": {"observation": {"level": "model", "model": "test CPU"},
+                             "plan": {"abi": {"c_byte_bits": 8}, "domain": "bare", "profile": "tiny",
+                                      "build": {"backend": "gnu"}},
+                             "resources": {"flash_bytes": 987}, "tools": {"gcc": {"version": "test GCC"}}}}
         args = ("4.2.1", revision, matrix, reports, {"passed": True, "files": ["measured"]}, {}, {})
         support, qualification = summaries(*args)
         self.assertEqual(support["targets"][0]["receipt_sha256"], receipt)
         self.assertEqual(support["targets"][0]["support_level"], "S2")
         self.assertEqual(qualification["source_revision"], revision)
         self.assertEqual(qualification["physical_hil"], "BLOCKED")
-        reports["board"]["level"] = "physical"
+        self.assertEqual(support["targets"][0]["compiler"], "test GCC")
+        self.assertEqual(support["targets"][0]["resources"], {"flash_bytes": 987})
+        reports["board"]["observation"]["level"] = "physical"
         with self.assertRaisesRegex(ValueError, "execution level"):
             summaries(*args)
 
