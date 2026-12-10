@@ -58,6 +58,10 @@ class ProductCompositionTests(unittest.TestCase):
         before = archive.read_bytes()
         detached = self.root / "no-build"
         action("verify", self.product, ROOT, detached, archive=archive, expected_sha256=hashlib.sha256(before).hexdigest())
+        with zipfile.ZipFile(archive) as built:
+            embedded = self.root / "offline-product.json"
+            embedded.write_bytes(built.read("product.json"))
+        action("verify", embedded, ROOT, detached, archive=archive, expected_sha256=hashlib.sha256(before).hexdigest())
         self.assertFalse(detached.exists())
         with self.assertRaisesRegex(ValueError, "digest"):
             action("verify", self.product, ROOT, detached, archive=archive, expected_sha256="0"*64)

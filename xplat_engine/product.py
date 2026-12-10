@@ -103,7 +103,7 @@ def _configuration(row, directory):
     return {"id": row["id"], "ir_sha256": _digest(ir), "lock_sha256": _digest((directory / "platform.lock").read_bytes())}
 
 
-def _configure(path, root, out, product_hash, rows):
+def _configure(path, root, out, product_hash, canonical, rows):
     store = out / "configurations"
     store.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as work:
@@ -114,7 +114,8 @@ def _configure(path, root, out, product_hash, rows):
             image_dir = stage / row["id"]
             _run(row, path, root, image_dir, "configure")
             images.append(_configuration(row, image_dir))
-        raw = _encoded({"format": "xplat-product-lock-v1", "product_sha256": product_hash, "images": images})
+        raw = _encoded({"format": "xplat-product-lock-v1", "product_sha256": product_hash,
+                        "descriptor_sha256": _digest(canonical), "images": images})
         dest = store / _digest(raw)
         if dest.exists():
             _require(images == [_configuration(row, dest / row["id"]) for row in rows], "damaged product configuration")
@@ -204,14 +205,14 @@ def _publish_package(out, name, draft, receipt):
     return result
 
 
-def _verify_detached(path, expected, digest, canonical, rows):
+def _verify_detached(path, expected, canonical, rows):
     _require(isinstance(expected, str) and re.fullmatch(r"[a-fA-F0-9]{64}", expected), "invalid SHA-256")
     _require(_digest(path.read_bytes()) == expected.lower(), "archive digest mismatch")
     try:
         with ZipFile(path) as bundle:
             raw, receipt = bundle.read("product.lock"), bundle.read("inventory.json")
         config = json.loads(raw)
-        _require(config.get("format") == "xplat-product-lock-v1" and config.get("product_sha256") == digest,
+        _require(config.get("format") == "xplat-product-lock-v1" and config.get("descriptor_sha256") == _digest(canonical),
                  "product descriptor or lock mismatch")
         _verify(path, raw, canonical, rows, receipt)
     except (KeyError, BadZipFile) as error:
@@ -228,7 +229,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
     name = product["id"] + "-" + product["version"]
     if command == "verify" and expected_sha256 is not None:
         _require(archive is not None, "detached verification needs --archive")
-        return _verify_detached(Path(archive), expected_sha256, _digest(spec), canonical, rows)
+        return _verify_detached(Path(archive), expected_sha256, canonical, rows)
     out = Path(out_dir or path.parent / "build" / product["id"]).resolve()
     out.mkdir(parents=True, exist_ok=True)
     _require(command in {"configure", "build", "test", "package", "verify"}, f"unsupported product action {command}")
@@ -244,11 +245,11 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                     published_lock = bundle.read("product.lock")
             except (KeyError, BadZipFile) as error:
                 raise ValueError(f"invalid product archive: {error}") from error
-            _require(json.loads(published_lock).get("product_sha256") == _digest(spec), "different product descriptor")
+            _require(json.loads(published_lock).get("descriptor_sha256") == _digest(canonical), "different product descriptor")
             _verify(archive_path, published_lock, canonical, rows, published.read_bytes())
             return archive_path
         if not locked and command != "verify":
-            _configure(path, root, out, _digest(spec), rows)
+            _configure(path, root, out, _digest(spec), canonical, rows)
         _require(lock_file.is_file(), "product lock missing; configure the product first")
         raw = lock_file.read_bytes()
         config = json.loads(raw)

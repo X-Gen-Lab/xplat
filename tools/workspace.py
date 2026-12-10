@@ -108,11 +108,19 @@ def init_project(directory, name, template="host"):
         raise ValueError("invalid project name")
     if template in COMPOSITION_TEMPLATES:
         return init_component(directory, name, template)
-    project = json.loads((xplat.ROOT / "examples/host.json").read_bytes(), object_pairs_hook=xplat.unique_keys)
-    project["name"] = name
-    xplat.resolve(project, xplat.load_catalog(xplat.ROOT))
+    if template == "robot":
+        from xplat_engine.product import load_product
+        product = xplat.ROOT / "examples/robot/product.json"
+        project, _ = load_product(product, xplat.ROOT)
+        project["id"] = name
+        filename = "product.json"
+    else:
+        project = json.loads((xplat.ROOT / "examples/host.json").read_bytes(), object_pairs_hook=xplat.unique_keys)
+        project["name"] = name
+        xplat.resolve(project, xplat.load_catalog(xplat.ROOT))
+        filename = "project.json"
     directory.mkdir(parents=True, exist_ok=True)
-    output = directory / "project.json"
+    output = directory / filename
     with tempfile.NamedTemporaryFile(dir=directory, delete=False) as draft:
         source = Path(draft.name)
         try:
@@ -198,7 +206,7 @@ def main(argv, *, default_template="host"):
     init = commands.add_parser("init", help="create an external project")
     init.add_argument("directory", nargs="?", type=Path, default=Path("."))
     init.add_argument("--name")
-    init.add_argument("--template", choices=("host", *COMPOSITION_TEMPLATES), default=default_template,
+    init.add_argument("--template", choices=("host", "robot", *COMPOSITION_TEMPLATES), default=default_template,
                       help=f"project template (default: {default_template})")
     check = commands.add_parser("doctor", help="check build tools in the current environment")
     check.add_argument("--target", default="host")
