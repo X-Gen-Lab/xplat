@@ -9,14 +9,18 @@ import tempfile
 
 
 INVENTORY = "distribution/files.txt"
-BUILD_FILES = ("pyproject.toml", "setup.py", "README.md", "xplat_dist.py", INVENTORY, "distribution/README.md")
+WHEEL_METADATA_INPUTS = ("VERSION", INVENTORY, "distribution/README.md", "distribution/sdk-README.md")
+BUILD_FILES = ("pyproject.toml", "setup.py", "README.md", "xplat_dist.py", *WHEEL_METADATA_INPUTS)
 SDK_ROOTS = (
     "xplat.py", "xplat_engine", "components", "contracts", "examples", "fleet", "hardware", "licenses",
     "packages", "planning", "ports", "profiles", "providers", "runtime", "schemas", "sdk",
     "simulation", "tests/vectors", "tools", "evidence/esp32s3/tools.json",
 )
-CHECKOUT_TOOLS = {"tools/governance.py", "tools/build_docs.py", "tools/v03_coverage.py", "tools/v03_matrix.py",
-                  "tools/v03_release.py", "tools/v03_sbom.py"}
+CHECKOUT_TOOLS = {
+    "tools/build_docs.py", "tools/governance.py", "tools/release_layout.py", "tools/release_matrix.py",
+    "tools/release_sbom.py", "tools/software_release.py", "tools/v03_coverage.py", "tools/v03_matrix.py",
+    "tools/v03_release.py", "tools/v03_sbom.py",
+}
 
 
 def members(root):
@@ -32,7 +36,7 @@ def members(root):
 
 def tracked(root):
     listed = subprocess.check_output(["git", "ls-files", "-z", "--", *SDK_ROOTS], cwd=root).decode().split("\0")
-    return sorted(name for name in listed if name and name not in CHECKOUT_TOOLS and not name.startswith("tools/docs_site/"))
+    return sorted(name for name in listed if name and name not in CHECKOUT_TOOLS)
 
 
 @contextmanager
@@ -63,8 +67,14 @@ def _build(method, output, settings, metadata=None):
     args = [output, settings]
     if metadata is not None:
         args.append(str(Path(metadata).resolve()))
-    with release_tree():
-        return getattr(build_meta, method)(*args)
+    # setuptools records filesystem permissions in wheel ZIP metadata. PEP 517 calls this
+    # backend in a build subprocess. Restore the parent policy for embedded callers.
+    previous_umask = os.umask(0o022)
+    try:
+        with release_tree():
+            return getattr(build_meta, method)(*args)
+    finally:
+        os.umask(previous_umask)
 
 
 def build_sdist(sdist_directory, config_settings=None):

@@ -76,8 +76,8 @@ class DistributionTests(unittest.TestCase):
             env.update(PATH=str(work) + os.pathsep + env["PATH"], PIP_NO_CACHE_DIR="1", PIP_NO_INDEX="1",
                        PIP_DISABLE_PIP_VERSION_CHECK="1", SOURCE_DATE_EPOCH="315532800", XPLAT_GIT_PROBE=str(probe))
 
-            def run(args, cwd=work):
-                res = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True)
+            def run(args, cwd=work, mask=-1):
+                res = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True, umask=mask)
                 self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
                 return res.stdout
 
@@ -98,8 +98,9 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(payload, set(names) | set(xplat_dist.BUILD_FILES) | {"PKG-INFO", "setup.cfg"})
 
             wheels = []
-            for path, out in ((source, work / "direct"), (tarball, work / "rebuilt")):
-                run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "-w", out, path])
+            for path, out, mask in ((source, work / "direct", 0o077), (tarball, work / "rebuilt", 0o022)):
+                run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "-w", out, path],
+                    mask=mask if os.name == "posix" else -1)
                 wheel, = out.glob("*.whl")
                 wheels.append(wheel)
             self.assertEqual(wheels[0].read_bytes(), wheels[1].read_bytes())
@@ -107,7 +108,7 @@ class DistributionTests(unittest.TestCase):
 
             prefix = "xplat_engine/_platform/"
             payload = {name if name.startswith("xplat_engine/") else prefix + name: name
-                       for name in [*names, xplat_dist.INVENTORY, "distribution/README.md"]}
+                       for name in [*names, *xplat_dist.WHEEL_METADATA_INPUTS]}
             with zipfile.ZipFile(wheels[1]) as pkg:
                 self.assertEqual(set(payload), {name for name in pkg.namelist() if ".dist-info/" not in name})
                 record, = (name for name in pkg.namelist() if name.endswith(".dist-info/RECORD"))
