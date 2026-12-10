@@ -1,0 +1,106 @@
+{
+  "format": "xplat-native-model-replay-v1",
+  "level": "software-model",
+  "comparison": "Two empty output directories on one Linux x86-64 host, each configured, compiled and executed with its own locked plan. Every member of the two published image directories was compared byte-for-byte.",
+  "model_runs": [
+    {
+      "framework": "esp-idf",
+      "target": "esp32s3-idf",
+      "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "compiler": {
+        "sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+        "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+      },
+      "cmake": {
+        "sha256": "b37df65363c85d23ce3091a1001a22841f280603968442577091947d220b3ef6",
+        "version": "cmake version 3.31.10"
+      },
+      "resolved_configuration_sha256": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+      "compiled_application_units": [
+        "platform/ports/esp32s3/main/gateway.c",
+        "platform/runtime/common/link_packet.c",
+        "platform/sdk/src/xplat_link.c"
+      ],
+      "measurements": {
+        "flash_bytes": 206080,
+        "scope": "ESP-IDF application binary"
+      },
+      "selected_artifacts": {
+        "app.elf": "0cc63727b4faf7ca0bc7e689a7d74e9c8faba34f91fc40d11e7badfc37c2f904",
+        "app.bin": "dc6a4039a9c304167c2c270f1910c836c8ccef9568a2f65c1246e94a1594b3e4",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      },
+      "test_result": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "qemu_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "matched_files": [
+        "app.bin",
+        "app.elf",
+        "bootloader.bin",
+        "build-ir.json",
+        "composition.json",
+        "flasher_args.json",
+        "link.map",
+        "manifest.json",
+        "partition-table.bin",
+        "platform.lock",
+        "resources.json",
+        "test-result.json"
+      ],
+      "vectors": [
+        "bad-empty-crc",
+        "empty",
+        "escaped",
+        "bad-abc-crc",
+        "abc"
+      ]
+    },
+    {
+      "framework": "zephyr",
+      "target": "zephyr-native",
+      "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "compiler": {
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "version": "gcc (Debian 14.2.0-19) 14.2.0"
+      },
+      "cmake": {
+        "sha256": "b37df65363c85d23ce3091a1001a22841f280603968442577091947d220b3ef6",
+        "version": "cmake version 3.31.10"
+      },
+      "resolved_configuration_sha256": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+      "compiled_application_units": [
+        "platform/runtime/common/link_packet.c",
+        "platform/sdk/src/xplat_link.c",
+        "project/application.c"
+      ],
+      "measurements": {
+        "executable_bytes": 385008,
+        "scope": "Zephyr native-sim process"
+      },
+      "selected_artifacts": {
+        "app.elf": "edbbea22896e4034008e52787e724ade692a73a5bd87872e8906eaeb49f37cab"
+      },
+      "test_result": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "zephyr-native-sim",
+        "observed": "XPlat native received abc"
+      },
+      "matched_files": [
+        "app.elf",
+        "build-ir.json",
+        "composition.json",
+        "link.map",
+        "manifest.json",
+        "platform.lock",
+        "resources.json",
+        "test-result.json"
+      ]
+    }
+  ]
+}

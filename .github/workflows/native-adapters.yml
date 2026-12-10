@@ -47,8 +47,27 @@ jobs:
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/xplat-sdk/environment"
-          work="$RUNNER_TEMP/xplat-native-project"
-          cp -R "examples/native/$EXAMPLE" "$work"
-          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
-          python3 xplat.py simulate --locked --project "$work/project.json" --out-dir "$work/out"
+          for generation in first second; do
+            work="$RUNNER_TEMP/xplat-native-$generation"
+            cp -R "examples/native/$EXAMPLE" "$work"
+            python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
+            python3 xplat.py simulate --locked --project "$work/project.json" --out-dir "$work/out"
+          done
+          diff -rq "$RUNNER_TEMP/xplat-native-first/out/current/" "$RUNNER_TEMP/xplat-native-second/out/current/"
           cat "$work/out/current/test-result.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Reject a compiled header outside the resolved input set
+        if: matrix.framework == 'zephyr'
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/xplat-sdk/environment"
+          work="$RUNNER_TEMP/xplat-negative"
+          cp -R examples/native/zephyr "$work"
+          touch "$RUNNER_TEMP/foreign.h"
+          sed -i "1i#include \"$RUNNER_TEMP/foreign.h\"" "$work/application.c"
+          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
+          if python3 xplat.py build --locked --project "$work/project.json" --out-dir "$work/out" > "$work/build.log" 2>&1; then
+            exit 1
+          fi
+          grep -F "undeclared native compiler input:" "$work/build.log"
+          test ! -e "$work/out/current"

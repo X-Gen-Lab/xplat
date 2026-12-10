@@ -132,6 +132,7 @@ def prepare(plan, stage, tools, env):
     args = [tools["cmake"], "-S", project, "-B", build_dir, "-GNinja", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
             "-DCMAKE_MAKE_PROGRAM=" + str(tools["ninja"])]
     conf = plan["build"]["files"].get("kconfig")
+    stage_map = cmake_string(f"-ffile-prefix-map={stage}=/XPLAT")
     if idf:
         top = ('set(COMPONENTS main)\ninclude("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
         args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"])])
@@ -139,9 +140,16 @@ def prepare(plan, stage, tools, env):
             args.append("-DSDKCONFIG_DEFAULTS=" + str(stage / conf))
         requires = " ".join(config["requires"])
         (source_dir / "CMakeLists.txt").write_text(
-            f"idf_component_register(SRCS {source_list} INCLUDE_DIRS {include_list} PRIV_REQUIRES {requires})\n")
+            f"idf_component_register(SRCS {source_list} INCLUDE_DIRS {include_list} PRIV_REQUIRES {requires})\n"
+            f"target_compile_options(${{COMPONENT_LIB}} PRIVATE {stage_map})\n")
     else:
+        # The simulator's final process is built by a separate Make invocation.
+        # Apply the prefix mapping to both Zephyr's kernel and its native runner.
+        sdk_map = cmake_string("-ffile-prefix-map=" + str(tools["sdk"]) + "=/ZEPHYR")
+        prefix_maps = f"{stage_map} {sdk_map}"
         top = ('find_package(Zephyr REQUIRED HINTS "$ENV{ZEPHYR_BASE}")\nproject(xplat_native)\n'
+               f'zephyr_compile_options({prefix_maps})\n'
+               f'target_compile_options(native_simulator INTERFACE {prefix_maps})\n'
                f'target_sources(app PRIVATE {source_list})\ntarget_include_directories(app PRIVATE {include_list})\n')
         args.extend(["-DBOARD=" + config["board"], "-DPython3_EXECUTABLE=" + str(tools["python"]),
                      "-DZEPHYR_MODULES=", "-DZEPHYR_EXTRA_MODULES="])

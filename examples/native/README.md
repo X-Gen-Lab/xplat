@@ -24,6 +24,6 @@ python3 xplat.py simulate --locked --project "$work/consumer/project.json" --out
 cat "$work/result/current/test-result.json"
 ```
 
-在新 shell 中将准备命令的参数换成 `esp-idf`，示例目录换成 `examples/native/esp32s3`，即可运行 ESP32-S3。CI 把这两项作为独立作业。各次产物中的 `platform.lock`、`build-ir.json`、`resources.json`、`test-result.json` 和 `manifest.json` 可用于核对输入、结果和镜像摘要。ESP32-S3 的工件还包含 `app.bin`、`bootloader.bin`、`partition-table.bin` 及其烧写偏移。
+在新 shell 中将准备命令的参数换成 `esp-idf`，示例目录换成 `examples/native/esp32s3`，即可运行 ESP32-S3。CI 在两个独立目录为每种 SDK 各构建和执行两次，并逐文件比较完整输出。Zephyr 还实际编译一个引用外部未声明头文件的应用，检查发布入口拒绝该产物。各次产物中的 `platform.lock`、`build-ir.json`、`resources.json`、`test-result.json` 和 `manifest.json` 可用于核对输入、结果和镜像摘要。ESP32-S3 的工件还包含 `app.bin`、`bootloader.bin`、`partition-table.bin` 及其烧写偏移。
 
 首次引入的源码必须声明在组件或目标中。ESP-IDF 本例的 `sdkconfig.defaults` 固定可复现构建选项，直接依赖的原生组件由 `config.requires` 指定。Zephyr 由应用的 Kconfig 和目标 board 选择内核功能。平台级接入边界及测试输入可查阅 [ESP32-S3 目标](../../hardware/targets/esp32s3-idf.json) 与 [Zephyr 目标](../../hardware/targets/zephyr-native.json)。
