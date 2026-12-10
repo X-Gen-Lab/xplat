@@ -1,0 +1,59 @@
+name: Stage qualified software release assets
+on:
+  push:
+    branches: ['release/v*']
+    paths: ['.github/workflows/stage-tagged-software.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: stage-software-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage the asset set from a verified main build into its existing draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^release/(v[0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          tag=${BASH_REMATCH[1]}
+          [[ "$(git cat-file -t "refs/tags/$tag")" == tag ]]
+          commit=$(git rev-parse "$tag^{commit}")
+          git merge-base --is-ancestor "$commit" origin/main
+          run=$(gh run list --workflow reproducibility.yml --branch main --event push --commit "$commit" \
+            --status success --json databaseId --jq '.[0].databaseId')
+          [[ "$run" =~ ^[0-9]+$ ]]
+          bundle="$RUNNER_TEMP/release-assets"
+          gh run download "$run" --name v03-software-release --dir "$bundle"
+          (cd "$bundle" && sha256sum --strict -c SHA256SUMS)
+          python3 tools/v03_sbom.py --revision "$commit" --assets "$bundle" --output "$RUNNER_TEMP/checked.spdx.json"
+          cmp "$RUNNER_TEMP/checked.spdx.json" "$bundle/xplat-$tag.spdx.json"
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -er --arg tag "$tag" --arg commit "$commit" '.[] | select(.draft and .tag_name == $tag and .target_commitish == $commit) | .id')
+          [[ "$release" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/$release" > "$RUNNER_TEMP/draft.json"
+          python3 - "$bundle" "$RUNNER_TEMP/draft.json" > "$RUNNER_TEMP/missing" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          directory, draft = map(Path, sys.argv[1:])
+          expected = {p.name: "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()}
+          existing = {a["name"]: a["digest"] for a in json.loads(draft.read_text())["assets"]}
+          if len(expected) != 6 or any(expected.get(k) != v for k, v in existing.items()):
+              raise SystemExit("draft asset differs from the qualified build")
+          for name in sorted(expected.keys() - existing.keys()):
+              print(name)
+          PY
+          while IFS= read -r file; do
+            gh release upload "$tag" "$bundle/$file"
+          done < "$RUNNER_TEMP/missing"
+          echo "Staged the verified assets for $tag from Actions run $run." >> "$GITHUB_STEP_SUMMARY"
