@@ -1,0 +1,64 @@
+{
+  "consumer_elf": "c93f8a776a83cab2b4b7713fdb0dbe802d2fd2d423bbd1a55269000e2f9b3599",
+  "execution": "Linux x86-64",
+  "method": "tools/replay_ecosystem.py --registry CACHE with the committed examples/ecosystem/components.lock",
+  "negative": "Single-bit payload modification rejected by upstream with payload digest mismatch; previous receipt preserved",
+  "receipts": {
+    "app": {
+      "authenticated": true,
+      "format": "xplat-universal-boot-receipt-v1",
+      "image_sha256": "86f813dfa8d922df5e5e3259a49a72cac49b1a9145da63eab1202932f5600d00",
+      "manifest": {
+        "component_id": 1,
+        "envelope_size": 512,
+        "hardware_max": 1,
+        "hardware_min": 1,
+        "key_id": 1,
+        "kind": 1,
+        "link_address": 134283776,
+        "manifest_digest": "6d69d8fd48db91ac4a25977335bd4c646dc71f1ebc4d668a6fda4f09f4967126",
+        "minimum_boot": "1.0.0-rc.1",
+        "payload_digest": "f8de7280a66977adfe686874f10b4b5c03c61f221a2ba09dcb98abeff36e863d",
+        "payload_size": 22272,
+        "product_id": 1140,
+        "security_counter": 6,
+        "vendor_id": 1481657428,
+        "version": "1.1.0"
+      },
+      "public_key_sha256": "6040eb6bb8f8861f831a0dc5bcfaf26f08e746f620118554c82bcc02ae724b22",
+      "tools_commit": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b"
+    },
+    "recovery": {
+      "authenticated": true,
+      "format": "xplat-universal-boot-receipt-v1",
+      "image_sha256": "734936dbd516b8f9aeec91087cbe1c7f715462cc0f2a2671f4227ebcf0f9f111",
+      "manifest": {
+        "component_id": 1,
+        "envelope_size": 512,
+        "hardware_max": 1,
+        "hardware_min": 1,
+        "key_id": 1,
+        "kind": 1,
+        "link_address": 134283776,
+        "manifest_digest": "48113d1e00e46f31436c6b0547d04c4f7dfd330bcc2a37abe87a74fd82c38c77",
+        "minimum_boot": "1.0.0-rc.1",
+        "payload_digest": "651758599e58e2333be2796827db4716b7c90d8a55fd7f88e355c5be1ec4eb57",
+        "payload_size": 22280,
+        "product_id": 1140,
+        "security_counter": 7,
+        "vendor_id": 1481657428,
+        "version": "1.1.1"
+      },
+      "public_key_sha256": "6040eb6bb8f8861f831a0dc5bcfaf26f08e746f620118554c82bcc02ae724b22",
+      "tools_commit": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b"
+    }
+  },
+  "schema": 1,
+  "source_snapshot": "7a7830520eb443f5b75af9001fa510c26482276453d944013ebda8eb3af04d7f",
+  "symbols": [
+    "nx_crc_update",
+    "xlink_compact_encode",
+    "xplat_checksum_crc16_update",
+    "xplat_velocity_decode"
+  ]
+}
