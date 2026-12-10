@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Create the public v0.3 software release from an immutable Git revision."""
 import argparse
-import gzip
 from hashlib import sha256
 import json
 import os
@@ -9,7 +8,6 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -19,22 +17,6 @@ VERSION = "0.3.0"
 
 def run(args, directory, env):
     subprocess.run(list(map(str, args)), cwd=directory, env=env, check=True)
-
-
-def normalize_sdist(path, epoch):
-    """Use the same gzip header, member identities and times on independent builders."""
-    normalized = path.with_suffix(".partial")
-    with tarfile.open(path, "r:gz") as src, normalized.open("wb") as raw:
-        with gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=epoch) as gz:
-            with tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as dst:
-                for member in sorted(src, key=lambda item: item.name):
-                    if not (member.isdir() or member.isfile()):
-                        raise ValueError(f"unexpected sdist member {member.name}")
-                    member.mtime, member.uid, member.gid = epoch, 0, 0
-                    member.uname = member.gname = ""
-                    member.pax_headers = {}
-                    dst.addfile(member, src.extractfile(member) if member.isfile() else None)
-    normalized.replace(path)
 
 
 def archive_evidence(base, path):
@@ -65,7 +47,6 @@ def release(revision, destination):
         run(["git", "checkout", "-q", "--detach", rev], src, env)
         run([sys.executable, "-m", "build", "--no-isolation", "--sdist", "--outdir", assets], src, env)
         sdist, = assets.glob("*.tar.gz")
-        normalize_sdist(sdist, epoch)
         run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--no-index",
              "--no-cache-dir", "--wheel-dir", assets, sdist], work, env)
         wheel, = assets.glob("*.whl")
@@ -91,7 +72,8 @@ def release(revision, destination):
         run([sys.executable, "tools/v03_matrix.py", "--out", evidence / "matrix", "--with-ch32"], src, env)
         run([sys.executable, "tools/v03_coverage.py", "--output", evidence / "core-coverage.json"], src, env)
         for path in ("evidence/v03-native/models.json", "evidence/v03-ecosystem/consumer.json",
-                     "evidence/v0.3/xp032/record.json", "docs/v0.3/acceptance.md"):
+                     "evidence/v0.3/xp032/record.json", "evidence/v0.3/independent-hardware/README.md",
+                     "evidence/v03-product/independent.json", "docs/v0.3/acceptance.md"):
             target = evidence / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src / path, target)
