@@ -1,6 +1,7 @@
 """Exercise ordinary release and evidence errors on isolated Git snapshots of the v0.4 candidate."""
 import argparse
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -46,6 +47,16 @@ def assess(source, revision, candidate_assets):
             if "evidence" not in refusal and "tasks outside" not in refusal and "software blocker" not in refusal:
                 raise ValueError(f"release did not reach the unsigned governance gate: {refusal}")
             report["unapproved_release_assets"] = refusal.splitlines()[-1]
+            changed = shutil.copytree(candidate_assets, root / "changed-asset")
+            matrix_path = changed / "support-matrix.json"
+            matrix = json.loads(matrix_path.read_bytes())
+            matrix["physical_runs"] = 1
+            matrix_path.write_text(json.dumps(matrix) + "\n")
+            tampered = invoke(checkout, [sys.executable, "tools/software_release.py", "--revision",
+                                         selected, "--verify", str(changed)], ["Release failed:"])
+            if tampered == refusal:
+                raise ValueError("changed support matrix reached the same governance gate as intact artifacts")
+            report["changed_support_matrix"] = tampered.splitlines()[-1]
         report["empty_asset_directory"] = invoke(checkout, [sys.executable, "tools/software_release.py", "--revision",
                                                              selected, "--verify", str(assets)],
                                                 ["incomplete or unexpected"]).splitlines()[-1]
