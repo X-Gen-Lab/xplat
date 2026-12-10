@@ -61,13 +61,26 @@ class EngineIRTests(ProductFixture):
         self.assertEqual(cli.returncode, 0, cli.stderr)
         self.assertEqual(json.loads(cli.stdout)["target"], "ambient-lab")
 
+    def test_nan_and_yaml_dates_cannot_enter_a_lock(self):
+        from xplat_engine.manifest import read_document
+        write(self.product / "numeric.json", '{"ratio":NaN}')
+        with self.assertRaisesRegex(ValueError, "non-finite"):
+            read_document(self.product / "numeric.json")
+        try:
+            import yaml
+        except ImportError:
+            return
+        write(self.product / "numeric.yaml", "timestamp: 2026-12-10\n")
+        with self.assertRaisesRegex(ValueError, "JSON-compatible"):
+            read_document(self.product / "numeric.yaml")
+
     def test_abi_mismatch_rejected_before_compilation(self):
         self.module["abi"] = {"address_spaces":["xdata"]}
         write(self.product / "recorder/component.json", self.module)
         with self.assertRaisesRegex(ValueError, "recorder.*address_spaces.*xdata"):
             resolve(self.path, self.sdk)
 
-    def test_duplicate_target_rejected_and_unselected_target_source_not_locked(self):
+    def test_duplicate_target_rejected(self):
         write(self.sdk / "hardware/targets/ambient-lab.json", self.target)
         with self.assertRaisesRegex(ValueError, "duplicate.*ambient-lab"):
             resolve(self.path, self.sdk)
@@ -99,6 +112,8 @@ class TargetValidationTests(ProductFixture):
             expected = effective_abi({"endianness":order,"model":"small","atomic_8":True}, hw, "sdcc")
             self.assertEqual(expected["endianness"], order)
             self.assertEqual(expected["model"], "small")
+        hw = {"architecture":{"address_spaces":["code","xdata"]}, "core":core}
+        self.assertEqual(effective_abi({"address_spaces":["code"]}, hw, "small")["address_spaces"], ["code"])
         hw = {"architecture":{"endianness":"big"}, "core":core}
         with self.assertRaisesRegex(ValueError, "endianness.*disagrees"):
             effective_abi({"endianness":"little"}, hw, "sdcc")

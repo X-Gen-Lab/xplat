@@ -1,5 +1,8 @@
 {
   "schema": 1,
   "id": "nano",
-  "allows": []
+  "allows": [],
+  "checks": [
+    "no_heap"
+  ]
 }

@@ -246,6 +246,13 @@
         },
         "budget": {
           "$ref": "#/$defs/budget"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "const": "no_heap"
+          },
+          "uniqueItems": true
         }
       }
     },

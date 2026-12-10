@@ -81,10 +81,13 @@ def _budget(profile, target, product):
 def _read_profile(inputs, profile):
     key, path = inputs.locate("platform", inputs.roots["platform"], f"profiles/{profile}.json", profile)
     data = inputs.document(key, path)
-    schema(data, {"schema", "id", "allows"}, 1, key, {"budget"})
+    schema(data, {"schema", "id", "allows"}, 1, key, {"budget", "checks"})
     if data["id"] != profile:
         raise ProjectError(f"{key}: expected profile id {profile}")
     identifiers(data["allows"], f"{key} allows")
+    unknown = strings(data.get("checks", []), f"{key} checks") - {"no_heap"}
+    if unknown:
+        raise ProjectError(f"{key}: unsupported post-link checks {sorted(unknown)}")
     return data
 
 
@@ -245,6 +248,8 @@ def effective_abi(declared, hardware, owner):
             abi[key] = value
         elif incompatible_abi({key: value}, abi):
             raise ProjectError(f"{owner}: declared ABI {key} disagrees with hardware")
+        else:
+            abi[key] = value
     return abi
 
 
@@ -326,7 +331,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "owner": target_spec.get("owner", "platform-owned"),
             "board": target_spec["board"], "revision": target_spec.get("revision"), "domain": target_spec["domain"],
             "image": target_spec["image"], "test": test,
-            "abi": abi, "budget": _budget(policy, target_spec, project),
+            "abi": abi, "budget": _budget(policy, target_spec, project), "checks": sorted(policy.get("checks", [])),
             "build": {"backend": target_spec["backend"], "config": target_spec["config"], "files": support},
             "modules": order, "module_graph": graph, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,

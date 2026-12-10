@@ -3,3 +3,5 @@ __pycache__/
 *.py[cod]
 .xplat-build.lock
 .venv/
+*.egg-info/
+dist/

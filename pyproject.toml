@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xplat-engine"
+version = "0.3.0"
+description = "Resolve, build and verify statically composed embedded products"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "X-Gen-Lab"}]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6"]
+
+[project.scripts]
+xplat = "xplat_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xplat_engine", "xplat_engine.*"]
+exclude = ["xplat_engine._platform*"]

@@ -46,10 +46,14 @@ def release_version(version, owner):
         raise ProjectError(f"{owner}: expected a stable major.minor.patch version")
 
 
+def _invalid_number(value):
+    raise ProjectError(f"non-finite number {value} is not a manifest value")
+
+
 def _parse_document(raw, suffix, owner):
     try:
         if suffix == ".json":
-            return json.loads(raw, object_pairs_hook=unique_keys)
+            return json.loads(raw, object_pairs_hook=unique_keys, parse_constant=_invalid_number)
         if suffix not in (".yaml", ".yml"):
             raise ProjectError("expected a .json, .yaml or .yml document")
         try:
@@ -72,7 +76,13 @@ def _parse_document(raw, suffix, owner):
                 return result
 
         try:
-            return yaml.load(raw, Loader=Loader)
+            value = yaml.load(raw, Loader=Loader)
+            # JSON and YAML share the same finite data model in the IR and lock.
+            try:
+                json.dumps(value, allow_nan=False)
+            except (TypeError, ValueError) as error:
+                raise ProjectError(f"expected JSON-compatible YAML values: {error}") from error
+            return value
         except yaml.YAMLError as error:
             raise ProjectError(str(error)) from error
     except (ValueError, UnicodeError) as error:

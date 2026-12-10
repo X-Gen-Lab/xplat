@@ -1,5 +1,6 @@
 """Installed CLI bootstrap and read-only host engineering commands."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -73,18 +74,40 @@ def _bundle(args, path):
         raise ProjectError("specify --out-dir or select a project")
     from tools.composition_build import inspect_bundle
     result = inspect_bundle(out / "current")
-    if path is not None and result["ir"]["project_file"] != "project/" + path.name:
-        raise ProjectError("the selected output belongs to another project document")
+    if path is not None:
+        key = "project/" + path.name
+        if (result["ir"]["project_file"] != key or
+                result["ir"]["inputs"].get(key) != hashlib.sha256(path.read_bytes()).hexdigest()):
+            raise ProjectError("the selected output belongs to another project document")
     if args.target is not None and result["ir"]["target"] != args.target:
         raise ProjectError("the selected output belongs to another target")
     return result
 
 
-def _list_hardware(root, path):
+def list_targets(root, path):
     data = read_document(path) if path else {}
     catalog = TargetCatalog(Inputs(path.parent if path else root, root), data)
-    return [{key: target.data.get(key) for key in ("id", "board", "revision", "domain", "image", "backend")}
-            for target in (catalog.get(name) for name in catalog.names())]
+    rows = []
+    for name in catalog.names():
+        data = catalog.get(name).data
+        row = {key: data.get(key) for key in ("id", "board", "revision", "domain", "image", "backend")}
+        rows.append(dict(row, owner=data.get("owner", "platform-owned")))
+    return rows
+
+
+def _hardware_inventory(root, project_path):
+    packages = {}
+    for category in ("architectures", "cores", "socs", "boards"):
+        entries = []
+        for path in sorted((root / "hardware" / category).rglob("*.json")):
+            data = read_document(path)
+            if isinstance(data, dict) and "id" in data:
+                entry = {"id": data["id"], "manifest": path.relative_to(root).as_posix()}
+                if "revision" in data:
+                    entry["revision"] = data["revision"]
+                entries.append(entry)
+        packages[category] = entries
+    return dict(packages, targets=list_targets(root, project_path))
 
 
 def product_action(args, root):
@@ -95,7 +118,7 @@ def product_action(args, root):
             raise
         raise ProjectError("this platform installation has no product build driver") from error
     return action(args.command, args.product.resolve(), root, args.out_dir, locked=args.locked,
-                  archive=getattr(args, "archive", None))
+                  archive=getattr(args, "archive", None), expected_sha256=getattr(args, "sha256", None))
 
 
 def read_command(command, argv, root):
@@ -117,6 +140,7 @@ def read_command(command, argv, root):
     if command == "verify":
         parser.add_argument("--product", type=Path)
         parser.add_argument("--archive", type=Path)
+        parser.add_argument("--sha256", help="independently pinned product archive SHA-256")
         parser.set_defaults(command=command, locked=True)
     args = parser.parse_args(argv)
     try:
@@ -124,11 +148,14 @@ def read_command(command, argv, root):
             if args.project or args.target or not args.archive:
                 raise ProjectError("verify --product requires --archive and accepts no single-target selection")
             return product_action(args, root)
-        if command == "verify" and args.archive:
-            raise ProjectError("--archive requires a product manifest")
-        path = find_project(args.project)
+        if command == "verify" and (args.archive or args.sha256):
+            raise ProjectError("--archive and --sha256 require a product manifest")
+        if command in ("inspect", "verify") and args.out_dir is not None and args.project is None:
+            path = None
+        else:
+            path = find_project(args.project)
         if command == "hardware":
-            _emit(_list_hardware(root, path))
+            _emit(_hardware_inventory(root, path))
         elif command in ("inspect", "verify"):
             result = _bundle(args, path)
             if command == "verify":
@@ -138,7 +165,9 @@ def read_command(command, argv, root):
         else:
             if path is None:
                 raise ProjectError("no project manifest; choose one with --project")
-            plan, _ = resolve(path, root, target=args.target, profile=args.profile)
+            plan, inputs = resolve(path, root, target=args.target, profile=args.profile)
+            if getattr(args, "output", None) and args.output.resolve() in inputs.values():
+                raise ProjectError("choose an output outside the resolved input files")
             if command == "resolve":
                 _emit(plan, args.output)
             elif command == "graph":
