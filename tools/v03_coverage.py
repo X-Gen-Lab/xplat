@@ -16,7 +16,7 @@ MIN_PERCENT = 90
 PYTHON_MODULES = tuple("xplat_engine/" + name + ".py" for name in (
     "resolver", "devices", "hardware", "resource_claims"))
 PYTHON_TESTS = ("test_composition.py", "test_engine_ir.py", "test_hardware_composition.py",
-                "test_v03_coverage_cases.py")
+                "test_v03_coverage_cases.py", "test_sdk_extensions.py")
 C_SOURCES = ("sdk/src/xplat_link.c", "runtime/common/session.c",
              "runtime/common/link_packet.c", "runtime/common/link_work.c")
 C_CONTRACTS = {

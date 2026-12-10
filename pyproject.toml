@@ -5,7 +5,7 @@ backend-path = ["."]
 
 [project]
 name = "xplat-engine"
-version = "0.3.0"
+dynamic = ["version"]
 description = "Resolve, build and verify statically composed embedded products"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,6 +16,9 @@ yaml = ["PyYAML>=6"]
 
 [project.scripts]
 xplat = "xplat_engine.cli:main"
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
 
 [tool.setuptools.packages.find]
 include = ["xplat_engine", "xplat_engine.*"]

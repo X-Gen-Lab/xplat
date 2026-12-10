@@ -11,7 +11,7 @@ from setuptools import setup
 from setuptools.command.build_py import build_py
 from setuptools.command.sdist import sdist
 
-from xplat_dist import BUILD_FILES, INVENTORY, members
+from xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, members
 
 
 class BuildPlatform(build_py):
@@ -19,7 +19,7 @@ class BuildPlatform(build_py):
         super().run()
         root = Path.cwd()
         dest = Path(self.build_lib) / "xplat_engine/_platform"
-        for name in [*members(root), INVENTORY, "distribution/README.md"]:
+        for name in [*members(root), *WHEEL_METADATA_INPUTS]:
             if name.startswith("xplat_engine/"):
                 continue
             target = dest / name
