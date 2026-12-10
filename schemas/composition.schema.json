@@ -10,6 +10,9 @@
     },
     {
       "$ref": "#/$defs/profile"
+    },
+    {
+      "$ref": "#/$defs/targetManifest"
     }
   ],
   "$defs": {
@@ -62,11 +65,7 @@
           "pattern": "^[a-z][a-z0-9-]{0,47}$"
         },
         "target": {
-          "enum": [
-            "host",
-            "avr",
-            "g474-bare"
-          ]
+          "$ref": "#/$defs/id"
         },
         "profile": {
           "$ref": "#/$defs/profileId"
@@ -96,6 +95,35 @@
           "additionalProperties": {
             "$ref": "#/$defs/id"
           }
+        },
+        "target_manifests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.(json|ya?ml)$"
+              }
+            ]
+          }
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "tests": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/executor"
+          }
+        },
+        "hardware": {
+          "type": "object"
         }
       }
     },
@@ -178,6 +206,19 @@
           "items": {
             "$ref": "#/$defs/id"
           }
+        },
+        "abi": {
+          "$ref": "#/$defs/abi"
+        },
+        "include_dirs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "device_requires": {
+          "type": "object"
         }
       }
     },
@@ -202,8 +243,206 @@
           "items": {
             "$ref": "#/$defs/id"
           }
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
         }
       }
+    },
+    "abi": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "flash_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "static_ram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "executor": {
+      "type": "object",
+      "required": [
+        "executor"
+      ],
+      "properties": {
+        "executor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        }
+      }
+    },
+    "targetManifest": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "board",
+        "domain",
+        "image",
+        "backend",
+        "config",
+        "test"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "target"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "board": {
+          "$ref": "#/$defs/id"
+        },
+        "domain": {
+          "$ref": "#/$defs/id"
+        },
+        "image": {
+          "$ref": "#/$defs/id"
+        },
+        "backend": {
+          "$ref": "#/$defs/id"
+        },
+        "config": {
+          "type": "object"
+        },
+        "test": {
+          "$ref": "#/$defs/executor"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "hardware": {
+          "$ref": "#/$defs/path"
+        },
+        "abi": {
+          "$ref": "#/$defs/abi"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "manifests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.(json|ya?ml)$"
+              }
+            ]
+          }
+        },
+        "providers": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.c$"
+              }
+            ]
+          }
+        },
+        "headers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.h$"
+              }
+            ]
+          }
+        },
+        "include_dirs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        },
+        "archives": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

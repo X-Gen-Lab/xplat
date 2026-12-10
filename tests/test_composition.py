@@ -21,6 +21,11 @@ class CompositionTests(unittest.TestCase):
         self.write(self.platform / "profiles/tiny.json", dict(schema=1, id="tiny", allows=[]))
         self.write(self.platform / "profiles/host.json", dict(schema=1, id="host", allows=["heap"]))
 
+        for target in ("host", "avr", "g474-bare"):
+            self.write(self.platform / f"hardware/targets/{target}.json",
+                       dict(schema=1, kind="target", id=target, board="test-board", domain="test",
+                            image="app", backend="gnu", config={}, test={"executor": None}))
+
     @staticmethod
     def write(path, value):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +71,7 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(set(plan["headers"]), {key[:-1] + "h" for key in plan["sources"]})
         self.assertEqual(set(paths), set(plan["inputs"]))
         self.assertEqual(set(paths), set(plan["sources"]) | set(plan["headers"]) | {
-            "project/project.json", "platform/profiles/tiny.json", "project/app/module.json",
+            "project/project.json", "platform/hardware/targets/host.json", "platform/profiles/tiny.json", "project/app/module.json",
             "platform/service/module.json", "platform/crc/module.json", "platform/codec/module.json",
             "project/unused/module.json"})
         for key, path in paths.items():

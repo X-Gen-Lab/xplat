@@ -353,6 +353,11 @@ def cross_build(args):
 
 
 def project_action(args):
+    if args.product:
+        if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
+            raise ProjectError("--product accepts no single-target or project overrides")
+        from xplat_engine.cli import product_action
+        return product_action(args, ROOT)
     project = None
     path = args.project
     if path is None:
@@ -375,6 +380,8 @@ def project_action(args):
             return
         if path.suffix.lower() in (".yaml", ".yml"):
             raise ProjectError("YAML projects require composition schema 2")
+    if args.command == "simulate":
+        raise ProjectError("simulate requires a composition project")
     if args.profile:
         raise ProjectError("--profile requires a schema 2 project")
     if args.target:
@@ -393,6 +400,10 @@ def project_action(args):
 
 
 def main():
+    engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
+    if sys.argv[1:2] and sys.argv[1] in engineering:
+        from xplat_engine.cli import read_command
+        return read_command(sys.argv[1], sys.argv[2:], ROOT)
     workspace_commands = ("init", "doctor", "target", "board")
     if len(sys.argv) > 1 and sys.argv[1] in workspace_commands:
         from tools import workspace
@@ -406,17 +417,23 @@ def main():
     targets = ("host", "avr", "g474-bare", "g474-freertos")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    for name in engineering:
+        commands.add_parser(name)
     for name in workspace_commands:
         commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
                                         "target": "list build targets", "board": "list supported boards"}[name])
     commands.add_parser("registry", help="manage the offline component registry")
     commands.add_parser("resources", help="validate the board resource plan")
-    for command in ("configure", "build", "test", "package"):
+    for command in ("configure", "build", "test", "simulate", "package"):
         host = commands.add_parser(command)
         host.add_argument("--project", type=Path)
+        if command != "simulate":
+            host.add_argument("--product", type=Path)
+        else:
+            host.set_defaults(product=None)
         host.add_argument("--out-dir", type=Path)
         host.add_argument("--locked", action="store_true", help="require exact match with platform.lock")
-        host.add_argument("--target", choices=targets, help="select the build target")
+        host.add_argument("--target", help="select a registered build target")
         host.add_argument("--profile", choices=("nano", "tiny", "standard", "advanced", "host"),
                           help="override the resource profile in a schema 2 project")
         if command in ("configure", "build"):
