@@ -36,6 +36,8 @@ flowchart LR
 
 发行中的 `support-matrix.json` 按上述八个元组列出板修订、域、编译器、SDK 来源、静态资源与测试记录。镜像及静态 RAM 数值来自该构建的链接产物；函数路径覆盖来自 GCC/gcov 和 Python coverage。复跑命令为 `python3 tools/release_coverage.py --output /tmp/xplat-core-coverage.json`。运行时栈峰值、最坏中断延迟、板级电气时序、断电及长期可靠性须在具体工位测量。[矩阵实现和原始字段](../../tools/release_matrix.py) · [独立 QA](../../evidence/v0.4/independent-qa/README.md) · [物理资格](../engineering/qualification.md)
 
+在同一 stream-transfer 业务源、五步输入向量和给定工具链下，AVR 裸机完整示例的 Flash 为 1550 B、静态 SRAM 为 35 B；G474 FreeRTOS 完整示例为 4405 B 和 1920 B。两者均有真实编译、链接、芯片模型输出及锁摘要，数值不含运行栈。GPIO 示例在 simavr 的第 10001 个模拟周期读取寄存器。用于复核各次开发观测的原始 Git 修订由 `evidence/v0.4-preflight` 分支保留。[SDK 实测输入与结果](../../evidence/v0.4/sdk-model-results.json)
+
 ## 安装、复建及交接
 
 下载签收版本的 wheel、SDK 或产品包，以及同一发行的 SHA256SUMS，按发行说明在仓外安装并执行 configure、build、test、package、verify。SDK 源包含独立的 Make 测试和安装入口。发行共十件，含源分发、验证包、支持矩阵、资格声明、SPDX 和迁移说明。形式化的软件验收使用 Git 历史、两次重建回执和本次资产。公开 Release 正文保留构建器回执和原 CI 链接，供 Actions 工件到期后继续核验。[安装与迁移命令](../releases/0.4.0.md) · [从零建项](../guides/developer.md) · [独立发布渠道核验](../../evidence/v0.4/independent-release/README.md)
