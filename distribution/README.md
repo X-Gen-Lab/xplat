@@ -5,9 +5,12 @@
 在已安装 Python 3.10+、setuptools 64+、wheel、pip 的离线环境中，将源码归档解开并在该目录执行以下命令。安装已经构建好的 wheel 只需要 Python 和 pip。
 
 ```sh
+export SOURCE_DATE_EPOCH=315532800
 python -m pip wheel --no-index --no-deps --no-build-isolation . -w dist
 python -m pip install --no-index --no-deps dist/xplat_engine-*.whl
 ```
+
+使用相同的 Python、setuptools、wheel 版本与 `SOURCE_DATE_EPOCH`，可重建相同字节的 wheel 和 sdist。源码包的文件所有者、权限、tar 与 gzip 时间在打包时规范化。
 
 wheel 的 `xplat_engine/_platform/` 保留 SDK 相对路径，含工具、契约、板卡、Provider、已登记包、工程和测试向量。Python 模块在 `xplat_engine/`。使用以下命令查看本机安装的文件、第三方许可及每个发行文件的摘要。第一条命令输出的路径下有 `distribution/files.txt` 和 `licenses/`。wheel 的 `RECORD` 记录文件的 SHA-256、长度和安装路径。
 
@@ -23,5 +26,7 @@ python -c "from importlib.metadata import distribution; print(distribution('xpla
 | SDCC 8051 运行库 | 构建机提供；XP-032 参考镜像链接八个库对象 | `licenses/SDCC-MCS51-runtime.json` 记录两版 Debian 包、SHA-256、对象、来源文件和许可文本路径。 |
 | M5 外部组件 | 通过固定提交和文件摘要在消费者工作区恢复 | `components/adapters/upstream.lock.json` 记录 Nexus、XLink、Universal Boot 的原始来源与许可状态。XLink 已登记为 `NOASSERTION`，本发行闭包只收录本仓适配器与引用。 |
 | 上游交付件与证据 | 通过发布资产或固定提交的仓库查阅 | `evidence/` 下的二进制与记录位于原仓。ESP-IDF 原生后端需要的工具版本清单随 SDK 安装。生态复验脚本从原仓 `evidence/g474boot/` 读取 `app.ufi`、`recovery.ufi` 和 `test-public.sec1`。 |
+
+仓库当前尚未声明 XPlat 自有源码的发行许可，供应链报告使用 `NOASSERTION`。表中列出的第三方许可适用于对应上游材料。
 
 新增 SDK 或 Host 模块时，先将应发布的文件加入 Git 索引，运行 `python xplat_dist.py --update` 并一同评审清单变更。运行 `python xplat_dist.py` 检查登记情况。源码归档使用已经评审的清单，构建全过程可在没有 Git 的机器上运行。调试用的 editable 安装按 Python 惯例指向开发者工作目录。

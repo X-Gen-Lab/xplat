@@ -1,5 +1,8 @@
 """Install the Host Engine with the SDK files selected by the release inventory."""
+import gzip
+import os
 from pathlib import Path
+import tarfile
 
 from setuptools import setup
 from setuptools.command.build_py import build_py
@@ -26,6 +29,29 @@ class SourceDistribution(sdist):
         # The sdist carries the same inputs, in checkout layout, and the build
         # metadata needed to reproduce the wheel with Git unavailable.
         super().make_release_tree(base_dir, [*BUILD_FILES, *members(Path.cwd())])
+
+    def make_archive(self, base_name, format, root_dir=None, base_dir=None, owner=None, group=None):
+        if format != "gztar":
+            return super().make_archive(base_name, format, root_dir, base_dir, owner, group)
+        epoch = int(os.environ.get("SOURCE_DATE_EPOCH", "315532800"))
+        if not 0 <= epoch < 2**32:
+            raise ValueError("SOURCE_DATE_EPOCH is outside the gzip timestamp range")
+
+        def portable(member):
+            member.uid = member.gid = 0
+            member.uname = member.gname = ""
+            member.mtime = epoch
+            member.mode = 0o755 if member.isdir() or member.mode & 0o111 else 0o644
+            member.pax_headers = {}
+            return member
+
+        target = Path(str(base_name) + ".tar.gz")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source = Path(root_dir or ".") / base_dir
+        with target.open("wb") as stream, gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=epoch) as gz:
+            with tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as archive:
+                archive.add(source, arcname=base_dir, filter=portable)
+        return str(target)
 
 
 setup(cmdclass={"build_py": BuildPlatform, "sdist": SourceDistribution})

@@ -7,8 +7,8 @@ import shutil
 import subprocess
 import sys
 
-import xplat
-from tools.locked_targets import fingerprint, require
+from xplat_engine.sdk import xplat
+from xplat_engine.sdk.tools.locked_targets import fingerprint, require
 
 
 def validate(plan):

@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 
-import xplat
+from xplat_engine.sdk import xplat
 
 
 def execute(plan, image, platform_root, env):

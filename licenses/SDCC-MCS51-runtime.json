@@ -2,7 +2,7 @@
   "license": "LicenseRef-SDCC-MCS51-runtime",
   "license_texts": {
     "GPL-2.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
-    "SDCC-MCS51-runtime.txt": "085e37cd5747621211d06b23c2a3c2c2f789ac2d637ce503f93f531e033a6980"
+    "SDCC-MCS51-runtime.txt": "1c8a177d5c40b6b3febb025efc26213068ecfccd987b299be5d066174c4f8d1c"
   },
   "package": "sdcc-libraries",
   "profile": "nano",

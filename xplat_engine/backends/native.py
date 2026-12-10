@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-import xplat
+from xplat_engine.sdk import xplat
 
 
 def require(ok, message):

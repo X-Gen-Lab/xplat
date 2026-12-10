@@ -75,6 +75,7 @@ examples/product-three-node.json
 examples/product.json
 examples/riscv/README.md
 examples/riscv/project.json
+examples/robot/README.md
 examples/robot/product.json
 fleet/README.md
 fleet/__init__.py
@@ -87,10 +88,12 @@ fleet/wire.py
 hardware/architectures/armv7e-m.json
 hardware/architectures/avr5.json
 hardware/architectures/mcs51.json
+hardware/architectures/rv32imac.json
 hardware/architectures/x86-64.json
 hardware/architectures/xtensa-lx7.json
 hardware/boards/at89s52-xram-ref/contract-v1.json
 hardware/boards/atmega328p-16mhz-ref/contract-v1.json
+hardware/boards/ch32v203c8t6-flash-ref/cpu-memory-v1.json
 hardware/boards/esp32-s3-devkitc-1/contract-v1.json
 hardware/boards/linux-x86-64/contract-v1.json
 hardware/boards/nucleo-g474re/contract-v1.json
@@ -98,11 +101,14 @@ hardware/cores/8052.json
 hardware/cores/atmega-avr.json
 hardware/cores/cortex-m4f.json
 hardware/cores/esp32s3-lx7.json
+hardware/cores/qingke-v4b.json
 hardware/cores/x86-64-host.json
+hardware/parts/ch32v203c8t6.json
 hardware/parts/stm32g474ret6.json
 hardware/reference-boards.json
 hardware/socs/at89s52.json
 hardware/socs/atmega328p.json
+hardware/socs/ch32v203.json
 hardware/socs/esp32s3.json
 hardware/socs/linux-x86-64.json
 hardware/socs/stm32g474.json
@@ -222,6 +228,7 @@ runtime/tests/test_packet_api.c
 runtime/tests/test_session.c
 schemas/composition.schema.json
 schemas/hardware.schema.json
+schemas/product.schema.json
 sdk/Makefile
 sdk/README.md
 sdk/examples/host_demo.c
@@ -291,4 +298,5 @@ xplat_engine/manifest.py
 xplat_engine/product.py
 xplat_engine/resolver.py
 xplat_engine/resource_claims.py
+xplat_engine/sdk/__init__.py
 xplat_engine/targets.py
