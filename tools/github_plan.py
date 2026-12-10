@@ -78,6 +78,14 @@ def topological(tasks):
     return order
 
 
+WORK_STATES = {"TODO", "DESIGN", "IMPLEMENTING", "TESTING", "REVIEW", "DONE", "BLOCKED"}
+LEGACY_STATES = {"ready", "planned", "blocked", "in_progress", "done"}
+
+
+def completed(task):
+    return task["state"] in {"DONE", "done"}
+
+
 def validate(data):
     fail_unless(isinstance(data, dict) and set(data) == {"milestones", "tasks"}, "invalid backlog fields")
     milestones = records(data["milestones"], "id title description", "milestone")
@@ -94,7 +102,8 @@ def validate(data):
         for field in ("area", "role", "state"):
             nonempty(task[field], f"{key}.{field}", line=True)
         fail_unless(re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", task["area"]), f"invalid area: {key}")
-        fail_unless(task["state"] in {"ready", "planned", "blocked", "in_progress", "done"}, f"unknown planning state: {key}")
+        states = WORK_STATES if task["milestone"] == "V04" else LEGACY_STATES | WORK_STATES
+        fail_unless(task["state"] in states, f"unknown planning state: {key}")
         for field in ("acceptance", "evidence"):
             values = task[field]
             fail_unless(isinstance(values, list) and values, f"missing {key}.{field} list")

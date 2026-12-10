@@ -34,6 +34,11 @@
       "id": "V03",
       "title": "v0.3.0 可组合平台软件交付",
       "description": "M0–M7 跟踪软件装配和可复现验收；原有 G0–G5 继续跟踪产品实物和生产资格。"
+    },
+    {
+      "id": "V04",
+      "title": "v0.4.0 系统治理与通用 SDK 基础",
+      "description": "独立平台架构、工程规范、可组合设备与可核验的软件交付。实物和生产仍按产品资格台账验收。"
     }
   ],
   "tasks": [
@@ -802,6 +807,199 @@
       ],
       "role": "AI 发布负责人",
       "state": "done"
+    },
+    {
+      "id": "XP-040",
+      "title": "M0 冻结愿景、基线、责任边界和任务图",
+      "milestone": "V04",
+      "area": "architecture",
+      "depends_on": [
+        "XP-038"
+      ],
+      "acceptance": [
+        "实际仓库、发布、宿主和模型证据分级；可从任务图恢复剩余工作并追踪真实 Issue。"
+      ],
+      "evidence": [
+        "docs/vision.md",
+        "planning/iteration.json",
+        "evidence/v0.4/baseline.md"
+      ],
+      "role": "Chief Architect",
+      "state": "DESIGN"
+    },
+    {
+      "id": "XP-041",
+      "title": "M1 建立可离线构建和搜索的知识系统",
+      "milestone": "V04",
+      "area": "docs",
+      "depends_on": [
+        "XP-040"
+      ],
+      "acceptance": [
+        "新开发者可按正式导航完成九条工程路径；链接、参考来源和站点构建可检查。"
+      ],
+      "evidence": [
+        "docs/roadmap.md",
+        "tools/build_docs.py"
+      ],
+      "role": "Documentation Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-042",
+      "title": "M2 冻结技术栈、公开契约与版本变更规则",
+      "milestone": "V04",
+      "area": "standards",
+      "depends_on": [
+        "XP-040"
+      ],
+      "acceptance": [
+        "设备、Host、硬件和软件包的责任、命名、ABI、数据格式和演进方式有唯一来源。"
+      ],
+      "evidence": [
+        "docs/principles.md",
+        "docs/specifications/README.md"
+      ],
+      "role": "Chief Architect",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-043",
+      "title": "M3 将正常构建路径收敛到 Host Engine",
+      "milestone": "V04",
+      "area": "build",
+      "depends_on": [
+        "XP-040",
+        "XP-042"
+      ],
+      "acceptance": [
+        "安装 CLI 及仓外消费者使用同一核心，不再反向依赖根启动脚本，历史工程及黄金件继续复现。"
+      ],
+      "evidence": [
+        "docs/development/host-migration.md",
+        "xplat_engine/cli.py"
+      ],
+      "role": "Host Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-044",
+      "title": "M4 验证可移植 Core 的内存、时间和状态契约",
+      "milestone": "V04",
+      "area": "sdk",
+      "depends_on": [
+        "XP-042"
+      ],
+      "acceptance": [
+        "用实际不同执行元组测试有效、边界和错误行为；调用者的缓冲和时间回绕正确。"
+      ],
+      "evidence": [
+        "docs/specifications/universal-sdk.md",
+        "contracts/core/rt_memory.h"
+      ],
+      "role": "Embedded Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-045",
+      "title": "M5 开放硬件和设备类型声明",
+      "milestone": "V04",
+      "area": "bsp",
+      "depends_on": [
+        "XP-042",
+        "XP-043"
+      ],
+      "acceptance": [
+        "从仓外声明新设备类型和 Provider，所需硬件和能力接受显式校验；冲突/缺失明确失败。"
+      ],
+      "evidence": [
+        "xplat_engine/devices.py",
+        "tests/test_sdk_extensions.py"
+      ],
+      "role": "Hardware Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-046",
+      "title": "M6 验证静态实例绑定和真实设备输入",
+      "milestone": "V04",
+      "area": "sdk",
+      "depends_on": [
+        "XP-044",
+        "XP-045"
+      ],
+      "acceptance": [
+        "实际编译并运行生成的静态绑定，不支持的绑定或不合法资源在构建前被拒绝。"
+      ],
+      "evidence": [
+        "tests/test_sdk_extensions.py",
+        "docs/specifications/universal-sdk.md"
+      ],
+      "role": "Hardware Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-047",
+      "title": "M7 验证按预算执行的可移植运行契约",
+      "milestone": "V04",
+      "area": "runtime",
+      "depends_on": [
+        "XP-042",
+        "XP-044"
+      ],
+      "acceptance": [
+        "不依赖堆或线程的同源状态机在正式宿主与 MCU 元组实跑；覆盖部分 IO、截止和恢复。"
+      ],
+      "evidence": [
+        "docs/specifications/universal-sdk.md",
+        "runtime/Makefile"
+      ],
+      "role": "Embedded Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-048",
+      "title": "M8 独立消费组件与通用 SDK",
+      "milestone": "V04",
+      "area": "component",
+      "depends_on": [
+        "XP-044",
+        "XP-046",
+        "XP-047"
+      ],
+      "acceptance": [
+        "仓外正负消费者可构建执行，SDK、组件及已选择 Provider 实际进入编译/链接。"
+      ],
+      "evidence": [
+        "docs/specifications/universal-sdk.md",
+        "tests/test_sdk_extensions.py"
+      ],
+      "role": "Component Engineer",
+      "state": "TODO"
+    },
+    {
+      "id": "XP-049",
+      "title": "M9 通过独立审查、QA 和发行门交付软件版本",
+      "milestone": "V04",
+      "area": "release",
+      "depends_on": [
+        "XP-041",
+        "XP-043",
+        "XP-045",
+        "XP-046",
+        "XP-047",
+        "XP-048"
+      ],
+      "acceptance": [
+        "精确候选重新验证，16 条标准有证据；双机独立重建，逐件校验所发布 SDK/包、回执与供应链。"
+      ],
+      "evidence": [
+        "docs/development/governance.md",
+        "tools/governance.py",
+        "tools/software_release.py"
+      ],
+      "role": "Release Manager",
+      "state": "TODO"
     }
   ]
 }
