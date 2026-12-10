@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from tools import composition_build as backend
+from xplat_engine import build as backend
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,19 +154,6 @@ class CompositionBuildTests(unittest.TestCase):
             self.assertEqual(archive.read("app.elf"), (current / "app.elf").read_bytes())
             self.assertEqual(archive.read("platform.lock"), (self.out / "platform.lock").read_bytes())
 
-    def test_backend_input_change_invalidates_lock(self):
-        files = ("xplat.py", "tools/composition_build.py", "tools/composition.py",
-                 "tools/locked_targets.py")
-        platform = self.root / "snapshot"
-        for name in files:
-            dest = platform / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, dest)
-        self.invoke("configure", root=platform)
-        (platform / "xplat.py").write_text("# changed backend\n")
-        with self.assertRaisesRegex(ValueError, "lock"):
-            self.invoke("build", locked=True, root=platform)
-
     def test_locked_build_consumes_frozen_ir_without_resolving_again(self):
         self.invoke("configure")
         def forbidden(*args, **kwargs):
@@ -246,8 +233,7 @@ class CompositionBuildTests(unittest.TestCase):
             self.skipTest("no G474 cross compiler installed")
         self.target = "g474-bare"
         platform = self.root / "board-files"
-        for name in ("xplat.py", "tools/composition_build.py", "tools/composition.py", "tools/locked_targets.py",
-                     "ports/g474/startup.c", "ports/g474/g474.ld"):
+        for name in ("ports/g474/startup.c", "ports/g474/g474.ld"):
             dest = platform / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)

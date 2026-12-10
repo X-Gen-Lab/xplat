@@ -9,7 +9,8 @@ import subprocess
 import sys
 import tempfile
 
-from xplat_engine.sdk import xplat
+from xplat_engine.common import encoded, file_hash, sha
+from xplat_engine.manifest import fields
 
 
 def require(ok, message):
@@ -38,7 +39,7 @@ def sdk_identity(sdk, commit):
 
 def native_config(plan):
     config = plan["build"]["config"]
-    xplat.fields(config, {"framework", "sdk_commit", "board", "requires"}, "native backend config")
+    fields(config, {"framework", "sdk_commit", "board", "requires"}, "native backend config")
     require(config["framework"] in ("esp-idf", "zephyr"), "native framework must be esp-idf or zephyr")
     require(isinstance(config["sdk_commit"], str) and re.fullmatch(r"[a-f0-9]{40}", config["sdk_commit"]),
             "native SDK needs a full Git commit")
@@ -81,12 +82,12 @@ def probe(plan, env):
         require(binary, f"missing native {role}: {name}")
         # Keep the interpreter's venv symlink when invoking it.
         tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
-        record[role] = {"sha256": xplat.file_hash(tools[role]), "version": subprocess.check_output(
+        record[role] = {"sha256": file_hash(tools[role]), "version": subprocess.check_output(
             [tools[role], "--version"], text=True, env=env).splitlines()[0]}
     script = ("import importlib.metadata as m,json; print(json.dumps(sorted((p.metadata['Name'],p.version)"
               " for p in m.distributions() if p.metadata['Name'])))")
     packages = subprocess.check_output([tools["python"], "-I", "-c", script], text=True, env=env)
-    record["python_packages_sha256"] = xplat.sha(xplat.encoded(json.loads(packages)))
+    record["python_packages_sha256"] = sha(encoded(json.loads(packages)))
     return tools, record
 
 
@@ -174,7 +175,7 @@ def prepare(plan, stage, tools, env):
     subprocess.run(args, check=True, env=native)
     units = project_units(stage, build_dir, plan["sources"], tools["cc"])
     config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
-    inputs = {"configuration": xplat.file_hash(config_file), "source_units": sorted(units.values())}
+    inputs = {"configuration": file_hash(config_file), "source_units": sorted(units.values())}
     if idf:
         # The IDF embeds its own Git description and an optional Kconfig product version.
         manifest = json.loads((build_dir / "project_description.json").read_bytes())
@@ -226,7 +227,7 @@ def idf_images(build_dir, image):
         shutil.copy2(build_dir / source, image / dest)
         flat[offset] = dest
     require(set(flat.values()) == set(names.values()), "incomplete ESP-IDF flash outputs")
-    (image / "flasher_args.json").write_bytes(xplat.encoded({"flash_settings": args["flash_settings"], "flash_files": flat}))
+    (image / "flasher_args.json").write_bytes(encoded({"flash_settings": args["flash_settings"], "flash_files": flat}))
 
 
 def build(plan, stage, prepared, tools, env):

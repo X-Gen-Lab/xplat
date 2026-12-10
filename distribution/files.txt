@@ -298,7 +298,9 @@ xplat_engine/backends/__init__.py
 xplat_engine/backends/gnu.py
 xplat_engine/backends/native.py
 xplat_engine/backends/sdcc.py
+xplat_engine/build.py
 xplat_engine/cli.py
+xplat_engine/common.py
 xplat_engine/device_binding.py
 xplat_engine/devices.py
 xplat_engine/executors/__init__.py
@@ -312,10 +314,17 @@ xplat_engine/executors/renode_rv32.py
 xplat_engine/executors/ucsim.py
 xplat_engine/executors/zephyr_native.py
 xplat_engine/hardware.py
+xplat_engine/legacy.py
 xplat_engine/link_probes.py
 xplat_engine/manifest.py
+xplat_engine/paths.py
 xplat_engine/product.py
+xplat_engine/reference.py
+xplat_engine/reference_resources.py
+xplat_engine/registry.py
 xplat_engine/resolver.py
 xplat_engine/resource_claims.py
 xplat_engine/sdk/__init__.py
 xplat_engine/targets.py
+xplat_engine/toolchain.py
+xplat_engine/workspace.py
