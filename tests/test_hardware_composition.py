@@ -417,15 +417,18 @@ class HardwareCLITests(unittest.TestCase):
             folder = Path(temp) / "consumer"
             shutil.copytree(ROOT / "examples/composition", folder)
             project = read(folder / "project.json")
-            project.update(target="g474-bare", hardware={"board": "board.json"})
-            (folder / "project.json").write_text(json.dumps(project))
-            board = read(ROOT / "hardware/boards/atmega328p-16mhz-ref/contract-v1.json")
-            board.update(id="nucleo-g474re", soc="@xplat/hardware/socs/atmega328p.json")
+            project["hardware"] = {"board": "board.json"}
+            board = read(ROOT / "hardware/boards/linux-x86-64/contract-v1.json")
+            board.update(id="nucleo-g474re", soc="@xplat/hardware/socs/linux-x86-64.json")
             (folder / "board.json").write_text(json.dumps(board))
-            result = subprocess.run([sys.executable, str(ROOT / "xplat.py"), "resolve"], cwd=folder,
-                                    capture_output=True, text=True)
-            self.assertNotEqual(result.returncode,0)
-            self.assertIn("architecture_id",result.stderr)
+            for target in ("g474-bare", "g474-freertos"):
+                with self.subTest(target=target):
+                    project["target"] = target
+                    (folder / "project.json").write_text(json.dumps(project))
+                    result = subprocess.run([sys.executable, str(ROOT / "xplat.py"), "resolve"],
+                                            cwd=folder, capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("architecture_id", result.stderr)
 
     def test_mmio_provider_rejected_for_other_soc_before_linking(self):
         with tempfile.TemporaryDirectory() as temp:
