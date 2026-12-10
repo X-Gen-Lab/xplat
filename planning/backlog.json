@@ -825,7 +825,7 @@
         "evidence/v0.4/baseline.md"
       ],
       "role": "Chief Architect",
-      "state": "DESIGN"
+      "state": "REVIEW"
     },
     {
       "id": "XP-041",
@@ -843,7 +843,7 @@
         "tools/build_docs.py"
       ],
       "role": "Documentation Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-042",
@@ -861,7 +861,7 @@
         "docs/specifications/README.md"
       ],
       "role": "Chief Architect",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-043",
@@ -880,7 +880,7 @@
         "xplat_engine/cli.py"
       ],
       "role": "Host Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-044",
@@ -898,7 +898,7 @@
         "contracts/core/rt_memory.h"
       ],
       "role": "Embedded Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-045",
@@ -917,7 +917,7 @@
         "tests/test_sdk_extensions.py"
       ],
       "role": "Hardware Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-046",
@@ -936,7 +936,7 @@
         "docs/specifications/universal-sdk.md"
       ],
       "role": "Hardware Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-047",
@@ -955,7 +955,7 @@
         "runtime/Makefile"
       ],
       "role": "Embedded Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-048",
@@ -975,7 +975,7 @@
         "tests/test_sdk_extensions.py"
       ],
       "role": "Component Engineer",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "XP-049",
@@ -999,7 +999,7 @@
         "tools/software_release.py"
       ],
       "role": "Release Manager",
-      "state": "TODO"
+      "state": "REVIEW"
     }
   ]
 }
