@@ -1,162 +1,86 @@
-"""Compile the selected schema-2 sources and publish one complete generation."""
+"""Freeze resolved inputs, execute a registered backend and publish an image atomically."""
 import fcntl
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
-import shutil
-import subprocess
-import sys
 import tempfile
 import zipfile
 
 import xplat
-from tools.composition import resolve
-from tools.locked_targets import fingerprint, identity, require
+from tools.composition import read_document, resolve
+from tools.locked_targets import require
+from xplat_engine.backends import plugin
 
 
-BACKEND = ("xplat.py", "tools/composition.py", "tools/composition_build.py", "tools/locked_targets.py")
-STARTUP = "ports/g474/startup.c"
-LINKER = "ports/g474/g474.ld"
-ABI = {"host": [], "avr": ["-mmcu=atmega328p"],
-       "g474-bare": ["-mcpu=cortex-m4", "-mthumb", "-mfpu=fpv4-sp-d16", "-mfloat-abi=softfp"]}
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
+LOCK_FORMAT = "xplat-build-lock-v2"
+IMAGE_FORMAT = "xplat-build-image-v2"
 
 
-def toolchain(target, env):
-    names = {"gcc": "gcc"}
-    if target == "avr":
-        names = {"gcc": os.getenv("AVR_CC", "avr-gcc"), "objcopy": os.getenv("AVR_OBJCOPY", "avr-objcopy")}
-    elif target == "g474-bare":
-        prefix = os.getenv("CROSS", "arm-none-eabi-")
-        names = {"gcc": prefix + "gcc", "objcopy": prefix + "objcopy"}
-    tools = {}
-    for key, name in names.items():
-        found = shutil.which(name, path=env["PATH"])
-        require(found, f"missing {key} executable: {name}")
-        tools[key] = Path(found).resolve()
-
-    gcc = tools["gcc"]
-    triple = subprocess.check_output([gcc, "-dumpmachine"], text=True, env=env).strip()
-    valid = {"host": triple.startswith("x86_64-") and "linux" in triple, "avr": triple == "avr",
-             "g474-bare": triple == "arm-none-eabi"}
-    require(valid[target], f"compiler target mismatch for {target}: {triple}")
-    records = fingerprint(dict(tools, python=Path(sys.executable)), env)
-    records["compiler_target"] = triple
-    records["gcc_specs_sha256"] = xplat.sha(subprocess.check_output([gcc, "-dumpspecs"], env=env))
-    libs = {"host": ["libgcc.a", "crt1.o", "crti.o", "crtbegin.o", "crtend.o", "crtn.o", "libc.so"],
-            "avr": ["libgcc.a", "device-specs/specs-atmega328p", "crtatmega328p.o", "ldscripts/avr5.x",
-                    "libatmega328p.a", "libc.a", "libm.a"], "g474-bare": ["libgcc.a"]}
-    records["runtime_files"] = {}
-    for lib in libs[target]:
-        path = Path(subprocess.check_output([gcc, *ABI[target], "-print-file-name=" + lib],
-                                            text=True, env=env).strip())
-        require(path.is_absolute() and path.is_file(), f"missing compiler runtime input: {lib}")
-        records["runtime_files"][lib] = xplat.file_hash(path)
-    return tools, records
+def read_json(path):
+    value = json.loads(path.read_bytes(), object_pairs_hook=xplat.unique_keys)
+    require(isinstance(value, dict), f"expected an object in {path.name}")
+    return value
 
 
-def stage_plan(plan, paths, stage, root, epoch):
+def input_path(key, roots):
+    require(isinstance(key, str), "invalid IR input key")
+    path = PurePosixPath(key)
+    require(len(path.parts) >= 2 and path.parts[0] in roots and
+            ".." not in path.parts and key == path.as_posix() and "\\" not in key,
+            f"invalid IR input key: {key}")
+    root = roots[path.parts[0]]
+    resolved = root.joinpath(*path.parts[1:]).resolve()
+    require(resolved.is_relative_to(root), f"lock input escapes its root: {key}")
+    return resolved
+
+
+def stage_plan(plan, paths, roots, stage, epoch):
     compile_files = set(plan["sources"]) | set(plan["headers"])
-    require(compile_files <= plan["inputs"].keys(), "source or header missing from resolved inputs")
+    needed = compile_files | set(plan["build"]["files"].values()) | set(plan["test"].get("files", {}).values())
+    archives = plan.get("archives")
+    if archives:
+        from xplat_engine.archive_inputs import archive_files, stage_archives
+        needed.update(archive_files(plan))
     for key, expected in plan["inputs"].items():
-        relative = Path(key)
-        require(not relative.is_absolute() and ".." not in relative.parts and
-                relative.parts[0] in {"project", "platform"}, f"invalid resolved path: {key}")
-        data = paths[key].read_bytes()
-        require(xplat.sha(data) == expected, f"resolved input changed: {key}")
-        if key in compile_files:
-            dest = stage / relative
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
-            os.utime(dest, (epoch, epoch))
-    sources = list(plan["sources"])
-    support = {}
-    if plan["target"] == "g474-bare":
-        for name in (STARTUP, LINKER):
-            data = (root / name).read_bytes()
-            support[name] = xplat.sha(data)
-            key = "platform/" + name
-            if key in plan["inputs"]:
-                require(plan["inputs"][key] == support[name], f"board input changed: {name}")
+        path = input_path(key, roots)
+        if paths is not None:
+            require(path == paths[key].resolve(), f"resolved path does not match input key: {key}")
+        require(path.is_file(), f"missing lock input: {key}")
+        data = path.read_bytes()
+        require(xplat.sha(data) == expected, f"lock input digest changed: {key}")
+        if key in needed:
             dest = stage / key
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
             os.utime(dest, (epoch, epoch))
-        if "platform/" + STARTUP not in sources:
-            sources.append("platform/" + STARTUP)
-    return sources, support
+    if archives:
+        stage_archives(plan, stage)
+    for key, content in plan.get("generated", {}).items():
+        require(key in compile_files and isinstance(content, str), f"unused or invalid generated input: {key}")
+        dest = input_path(key, {"generated": stage / "generated"})
+        require(dest.suffix in {".c", ".h"} and not dest.exists(), f"invalid generated input: {key}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(content.encode("utf-8"))
+    staged_roots = {name: stage / name for name in ("project", "platform", "generated", "archive")}
+    for key in sorted(needed):
+        dest = input_path(key, staged_roots)
+        require(dest.is_file(), f"missing staged IR input: {key}")
+        os.utime(dest, (epoch, epoch))
 
 
-def system_includes(gcc, flags, env, stage):
-    probe = subprocess.run([gcc, *flags, "-E", "-v", "-x", "c", "-"], input="", cwd=stage,
-                           text=True, capture_output=True, env=env, check=True)
-    starts = "#include <...> search starts here:"
-    ends = "End of search list."
-    _, found, after = probe.stderr.partition(starts)
-    require(found and ends in after, "cannot determine compiler system include roots")
-    return [Path(line.strip()).resolve() for line in after.split(ends)[0].splitlines() if line.strip()]
-
-
-def preprocess(stage, plan, sources, gcc, env):
-    target = plan["target"]
-    flags = [*ABI[target], "-std=c99", "-Os", "-ffunction-sections", "-fdata-sections"]
-    if target == "avr":
-        flags += ["-DF_CPU=16000000UL"]
-    if target == "g474-bare":
-        flags += ["-ffreestanding"]
-        newlib = gcc.parent.parent / "include/newlib"
-        if newlib.is_dir():
-            flags += ["-isystem", str(newlib)]
-    system = system_includes(gcc, flags, env, stage)
-    public = sorted({str(Path(key).parent) for key in plan["headers"]})
-    includes = ["-I" + name for name in public]
-    allowed = {(stage / key).resolve() for key in [*sources, *plan["headers"]]}
-    (stage / "obj").mkdir()
-    headers = {}
-    for index, source in enumerate(sources):
-        dep = Path("obj") / f"{index}.d"
-        argv = [gcc, *flags, *includes, "-E", "-MD", "-MT", "unit", "-MF", dep,
-                source, "-o", f"obj/{index}.i"]
-        subprocess.run(argv, cwd=stage, env=env, check=True)
-        body = (stage / dep).read_text().replace("\\\n", " ").removeprefix("unit:")
-        # GCC quotes spaces and hashes for Make and spells a literal dollar as $$.
-        for token in re.findall(r"(?:\\.|[^\s\\])+", body):
-            name = re.sub(r"\\([\s#])", r"\1", token).replace("$$", "$")
-            path = (stage / name).resolve()
-            if path in allowed:
-                continue
-            for number, base in enumerate(system):
-                if path.is_relative_to(base):
-                    key = f"system/{number}/{path.relative_to(base).as_posix()}"
-                    if key not in headers:
-                        headers[key] = xplat.file_hash(path)
-                    break
-            else:
-                raise ValueError(f"undeclared compiler input: {name}")
-    return flags, headers
-
-
-def link_image(stage, target, sources, flags, tools, env):
-    gcc = tools["gcc"]
-    output = stage / "image"
-    output.mkdir()
-    objects = []
-    for index in range(len(sources)):
-        obj = f"obj/{index}.o"
-        subprocess.run([gcc, *flags, "-c", f"obj/{index}.i", "-o", obj], cwd=stage, env=env, check=True)
-        objects.append(obj)
-    link = {"host": ["-no-pie"], "avr": [], "g474-bare": ["-nostdlib", "-Tplatform/" + LINKER]}[target]
-    tail = ["-lgcc"] if target == "g474-bare" else []
-    subprocess.run([gcc, *ABI[target], *link, *objects, "-Wl,--gc-sections,-Map,image/link.map",
-                    *tail, "-o", "image/app.elf"], cwd=stage, env=env, check=True)
-    if target == "avr":
-        subprocess.run([tools["objcopy"], "-O", "ihex", "-R", ".eeprom", "app.elf", "app.hex"],
-                       cwd=output, env=env, check=True)
-    elif target == "g474-bare":
-        subprocess.run([tools["objcopy"], "-O", "binary", "app.elf", "app.bin"],
-                       cwd=output, env=env, check=True)
-    return output
+def engine_fingerprint(root):
+    files = ("xplat.py", "tools/composition.py", "tools/composition_build.py", "tools/locked_targets.py")
+    hashes = {key: xplat.file_hash(root / key) for key in files}
+    # A console installation and a checkout can execute identical tool code from different paths.
+    import xplat_engine.backends
+    package = Path(xplat_engine.backends.__file__).resolve().parents[1]
+    for path in sorted(package.rglob("*.py")):
+        relative = path.relative_to(package)
+        if "_platform" not in relative.parts:
+            hashes["xplat_engine/" + relative.as_posix()] = xplat.file_hash(path)
+    return hashes
 
 
 def inventory(directory):
@@ -181,7 +105,8 @@ def publish(out, stage, plan, lock, image):
     store.mkdir(exist_ok=True)
     state = stage / "state"
     state.mkdir()
-    (state / "composition.json").write_bytes(plan)
+    (state / "build-ir.json").write_bytes(plan)
+    (state / "composition.json").symlink_to("build-ir.json")
     (state / "platform.lock").write_bytes(lock)
     previous = out / ".composition-state/current"
     bundle = previous.resolve() if previous.exists() else None
@@ -203,7 +128,7 @@ def publish(out, stage, plan, lock, image):
                 "published composition state is damaged")
     else:
         state.rename(dest)
-    for name in ("platform.lock", "composition.json", "current"):
+    for name in ("platform.lock", "build-ir.json", "composition.json", "current"):
         alias = out / name
         target = Path(".composition-state") / name
         if not os.path.lexists(alias):
@@ -216,47 +141,135 @@ def publish(out, stage, plan, lock, image):
     os.replace(pointer, out / ".composition-state")
 
 
+def read_frozen(out, args, project_root, project_path):
+    lock = out / "platform.lock"
+    ir = out / "build-ir.json"
+    require(lock.is_file(), "missing composition lock: configure this output first")
+    recorded = read_json(lock)
+    require(recorded.get("format") == LOCK_FORMAT and ir.is_file(),
+            "unsupported composition lock: run configure to migrate to Build IR v1")
+    raw = ir.read_bytes()
+    require(xplat.sha(raw) == recorded.get("plan_sha256"), "lock mismatch: frozen build IR digest")
+    plan = json.loads(raw, object_pairs_hook=xplat.unique_keys)
+    require(isinstance(plan, dict) and plan.get("format") == "xplat-build-ir-v1",
+            "invalid frozen build IR")
+    require(input_path(plan["project_file"], {"project": project_root}) == project_path.resolve(),
+            "lock mismatch: requested project manifest")
+    for key in ("target", "profile"):
+        selected = getattr(args, key, None)
+        require(selected is None or selected == plan[key], f"lock mismatch: requested {key}")
+    return plan, recorded
+
+
+def check_budget(plan, usage):
+    for key, limit in plan.get("budget", {}).items():
+        require(key in {"flash_bytes", "static_ram_bytes"} and type(limit) is int and limit >= 0,
+                f"invalid resource budget: {key}")
+        measured = usage.get(key)
+        require(type(measured) is int and measured >= 0, f"backend cannot measure required budget {key}")
+        require(measured <= limit,
+                f"{plan['target']} {key}: measured {measured} bytes exceeds budget {limit}")
+
+
+def inspect_bundle(path):
+    """Verify the selected image, its frozen IR, lock and resource report before reporting them."""
+    manifest = read_json(path / "manifest.json")
+    require(manifest.get("format") == IMAGE_FORMAT and isinstance(manifest.get("files"), dict),
+            "unrecognized composition image inventory")
+    files = manifest["files"]
+    require({"platform.lock", "build-ir.json", "composition.json", "resources.json"} <= files.keys(),
+            "incomplete composition image inventory")
+    for name, digest in files.items():
+        require(isinstance(name, str) and Path(name).name == name and name != "manifest.json"
+                and not (path / name).is_symlink() and (path / name).is_file(),
+                f"missing or invalid image member: {name}")
+        require(xplat.file_hash(path / name) == digest, f"image member digest mismatch: {name}")
+    ir = read_json(path / "build-ir.json")
+    lock = read_json(path / "platform.lock")
+    require(ir.get("format") == "xplat-build-ir-v1" and lock.get("format") == LOCK_FORMAT and
+            lock.get("plan_sha256") == files["build-ir.json"] == files["composition.json"] and
+            lock.get("inputs") == ir.get("inputs"), "image lock or IR digest mismatch")
+    expected = set(files) | {"manifest.json"}
+    extras = {p.name for p in path.iterdir()} - expected
+    if extras:
+        name = ir["name"] + ".zip"
+        require(extras == {name} and not (path / name).is_symlink(), "untracked files in composition image")
+        with zipfile.ZipFile(path / name) as package_file:
+            require(sorted(package_file.namelist()) == sorted(expected), "composition ZIP member mismatch")
+            for member in expected:
+                require(xplat.sha(package_file.read(member)) == xplat.file_hash(path / member),
+                        f"composition ZIP digest mismatch: {member}")
+    usage = read_json(path / "resources.json")
+    check_budget(ir, usage)
+    return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock}
+
+
 def run(args, project_path, platform_root):
-    plan, paths = resolve(project_path, platform_root, target=getattr(args, "target", None),
-                          profile=getattr(args, "profile", None))
-    target = plan["target"]
-    require(target in ABI, f"unsupported composition target: {target}")
-    command = args.command
-    require(command in {"configure", "build", "test", "package"}, f"unknown composition action: {command}")
-    require(command != "test" or target == "host", f"no composition test executor for {target}")
-    out = (args.out_dir or project_path.parent / "build" / target).resolve()
+    project_path = Path(project_path)
+    roots = {"project": project_path.parent.resolve(), "platform": Path(platform_root).resolve()}
+    out = args.out_dir
+    if out is None:
+        selected = getattr(args, "target", None) or read_document(project_path).get("target")
+        require(isinstance(selected, str) and re.fullmatch(r"[a-z][a-z0-9._-]*", selected),
+                "invalid default output target")
+        out = roots["project"] / "build" / selected
+    out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    command = args.command
+    require(command in {"configure", "build", "test", "simulate", "package"}, f"unknown composition action: {command}")
     with (out / ".xplat-build.lock").open("a") as gate, tempfile.TemporaryDirectory(dir=out) as scratch:
         fcntl.flock(gate, fcntl.LOCK_EX)
         stage = Path(scratch)
-        env = dict(xplat.build_env(), TZ="UTC")
-        sources, board_files = stage_plan(plan, paths, stage, platform_root, int(env["SOURCE_DATE_EPOCH"]))
-        tools, records = toolchain(target, env)
-        plan_bytes = xplat.encoded(plan)
-        metadata = {"format": "xplat-composition-lock-v1", "plan_sha256": xplat.sha(plan_bytes),
-                    "inputs": plan["inputs"], "board": identity(target)["board"], "board_support": board_files,
-                    "tools": records, "backend": {key: xplat.file_hash(platform_root / key) for key in BACKEND}}
-        prior = None
         if args.locked:
-            locked = out / "platform.lock"
-            require(locked.is_file(), "missing composition lock: configure this output first")
-            prior = locked.read_bytes()
-            recorded = json.loads(prior, object_pairs_hook=xplat.unique_keys)
-            for key, value in metadata.items():
-                require(isinstance(recorded, dict) and recorded.get(key) == value, f"composition lock mismatch: {key}")
-        flags, metadata["compiler_headers"] = preprocess(stage, plan, sources, tools["gcc"], env)
-        lock = xplat.encoded(metadata)
-        require(prior is None or prior == lock, "composition lock mismatch: compiler headers or lock contents")
+            plan, prior = read_frozen(out, args, roots["project"], project_path)
+            paths = None
+        else:
+            plan, paths = resolve(project_path, roots["platform"], target=getattr(args, "target", None),
+                                  profile=getattr(args, "profile", None))
+            prior = None
+        require(plan.get("format") == "xplat-build-ir-v1", "backend requires a resolved Build IR v1")
+        target = plan["target"]
+        backend, backend_id = plugin("backends", plan["build"]["backend"])
+        executor_name = plan["test"]["executor"]
+        execute = command in {"test", "simulate"}
+        require(not execute or executor_name, f"no composition test executor for {target}")
+        identities = {"build": backend_id}
+        if executor_name:
+            executor, identities["test"] = plugin("executors", executor_name)
+        env = dict(xplat.build_env(), TZ="UTC")
+        ir_bytes = xplat.encoded(plan)
+        header = {"format": LOCK_FORMAT, "plan_sha256": xplat.sha(ir_bytes), "inputs": plan["inputs"],
+                  "engine": engine_fingerprint(roots["platform"]), "plugins": identities}
+        if prior is not None:
+            for key, value in header.items():
+                require(prior.get(key) == value, f"composition lock mismatch: {key}")
+        stage_plan(plan, paths, roots, stage, int(env["SOURCE_DATE_EPOCH"]))
+        tools, header["tools"] = backend.probe(plan, env)
+        if prior is not None:
+            require(prior.get("tools") == header["tools"], "composition lock mismatch: tools")
+        prepared, header["compiler_headers"] = backend.prepare(plan, stage, tools, env)
+        lock = xplat.encoded(header)
+        require(prior is None or xplat.encoded(prior) == lock,
+                "composition lock mismatch: compiler headers or lock contents")
         image = None
         if command != "configure":
-            image = link_image(stage, target, sources, flags, tools, env)
-            if command == "test":
-                subprocess.run([image / "app.elf"], cwd=stage, env=env, check=True)
+            image = backend.build(plan, stage, prepared, tools, env)
+            require(image == stage / "image" and image.is_dir() and not image.is_symlink() and
+                    all(p.is_file() and not p.is_symlink() for p in image.iterdir()),
+                    "backend must publish regular files in stage/image")
+            usage = backend.inspect(plan, image, tools, env)
+            check_budget(plan, usage)
+            (image / "resources.json").write_bytes(xplat.encoded(usage))
+            if execute:
+                result = getattr(executor, "execute", executor)(plan, image, roots["platform"], env)
+                if result is not None:
+                    require(isinstance(result, dict), "executor must return a JSON object")
+                    (image / "test-result.json").write_bytes(xplat.encoded(result))
             (image / "platform.lock").write_bytes(lock)
-            (image / "composition.json").write_bytes(plan_bytes)
-            (image / "manifest.json").write_bytes(xplat.encoded({"format": "xplat-composition-image-v1",
-                                                                "files": inventory(image)}))
+            (image / "build-ir.json").write_bytes(ir_bytes)
+            (image / "composition.json").write_bytes(ir_bytes)
+            (image / "manifest.json").write_bytes(xplat.encoded({"format": IMAGE_FORMAT, "files": inventory(image)}))
             if command == "package":
                 package(image, plan["name"])
-        publish(out, stage, plan_bytes, lock, image)
+        publish(out, stage, ir_bytes, lock, image)
     print(f"{command} {target} OK: {out / ('platform.lock' if command == 'configure' else 'current')}")

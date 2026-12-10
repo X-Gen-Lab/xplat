@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "host",
+  "board": "linux-x86-64",
+  "revision": "contract-v1",
+  "domain": "posix",
+  "image": "app",
+  "backend": "gnu",
+  "config": {
+    "tools": {
+      "gcc": "gcc",
+      "objdump": "objdump"
+    },
+    "triple": "x86_64*linux*",
+    "abi": [],
+    "cflags": [],
+    "ldflags": [
+      "-no-pie"
+    ],
+    "libs": [],
+    "runtime_files": [
+      "libgcc.a",
+      "crt1.o",
+      "crti.o",
+      "crtbegin.o",
+      "crtend.o",
+      "crtn.o",
+      "libc.so"
+    ],
+    "outputs": {},
+    "memory_regions": {}
+  },
+  "test": {
+    "executor": "host"
+  },
+  "abi": {
+    "c_byte_bits": 8,
+    "endianness": "little",
+    "address_spaces": [
+      "unified"
+    ]
+  }
+}

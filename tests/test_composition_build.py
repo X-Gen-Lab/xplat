@@ -28,7 +28,7 @@ class CompositionBuildTests(unittest.TestCase):
         self.project.write_text("{}")
         self.main = self.root / "main.c"
         self.main.write_text('#include "selected.h"\nint main(void) {return check();}\n')
-        self.header = self.root / "include" / "selected.h"
+        self.header = self.root / "public" / "selected.h"
         self.header.parent.mkdir()
         self.header.write_text("int check(void);\n")
         self.provider = self.root / "check.c"
@@ -38,12 +38,28 @@ class CompositionBuildTests(unittest.TestCase):
         self.target = "host"
 
     def resolved(self, project, platform_root, **overrides):
-        plan = {"name": "app-test", "target": overrides.get("target") or self.target,
+        target = overrides.get("target") or self.target
+        descriptor = ROOT / "hardware/targets" / (target + ".json")
+        data = json.loads(descriptor.read_bytes())
+        paths = self.paths.copy()
+        sources = ["project/main.c", "project/check.c"]
+        support = {}
+        for reference in data.get("sources", ()):
+            key = (descriptor.parent / reference).resolve().relative_to(ROOT).as_posix()
+            sources.append("platform/" + key)
+            paths["platform/" + key] = platform_root / key
+        for role, reference in data.get("files", {}).items():
+            key = (descriptor.parent / reference).resolve().relative_to(ROOT).as_posix()
+            support[role] = "platform/" + key
+            paths["platform/" + key] = platform_root / key
+        plan = {"format": "xplat-build-ir-v1", "project_file": "project/project.json",
+                "name": "app-test", "target": target, "board": data["board"], "test": data["test"],
                 "profile": overrides.get("profile") or "host", "modules": ["app", "test.check"],
-                "providers": {"test.check": "selected"}, "sources": ["project/main.c", "project/check.c"],
-                "headers": ["project/public/selected.h"],
-                "inputs": {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in self.paths.items()}}
-        return plan, self.paths
+                "providers": {"test.check": "selected"}, "sources": sources,
+                "build": {"backend": "gnu", "config": data["config"], "files": support},
+                "headers": ["project/public/selected.h"], "include_dirs": ["project/public"],
+                "inputs": {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in paths.items()}}
+        return plan, paths
 
     def invoke(self, command, *, locked=False, resolver=None, root=ROOT):
         args = argparse.Namespace(command=command, out_dir=self.out, locked=locked,
@@ -138,6 +154,31 @@ class CompositionBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lock"):
             self.invoke("build", locked=True, root=platform)
 
+    def test_locked_build_consumes_frozen_ir_without_resolving_again(self):
+        self.invoke("configure")
+        def forbidden(*args, **kwargs):
+            self.fail("a locked build must execute the frozen IR")
+        self.invoke("build", locked=True, resolver=forbidden)
+        self.assertEqual((self.out / "build-ir.json").read_bytes(),
+                         (self.out / "current/build-ir.json").read_bytes())
+        self.assertEqual(backend.inspect_bundle(self.out / "current")["ir"]["name"], "app-test")
+        (self.out / "current/app.elf").write_bytes(b"changed image")
+        with self.assertRaisesRegex(ValueError, "digest"):
+            backend.inspect_bundle(self.out / "current")
+
+    def test_corrupt_ir_and_over_budget_do_not_publish(self):
+        self.invoke("build")
+        current = (self.out / "current").resolve()
+        def constrained(*args, **kwargs):
+            plan, paths = self.resolved(*args, **kwargs)
+            return {**plan, "budget": {"static_ram_bytes": 0}}, paths
+        with self.assertRaisesRegex(ValueError, "static_ram_bytes"):
+            self.invoke("build", resolver=constrained)
+        self.assertEqual(current, (self.out / "current").resolve())
+        (self.out / "build-ir.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "lock"):
+            self.invoke("test", locked=True)
+
     def test_registered_cross_toolchains_link_declared_application(self):
         compilers = {"avr": os.getenv("AVR_CC", "avr-gcc"),
                      "g474-bare": os.getenv("CROSS", "arm-none-eabi-") + "gcc"}
@@ -168,13 +209,14 @@ class CompositionBuildTests(unittest.TestCase):
             self.skipTest("no G474 cross compiler installed")
         self.target = "g474-bare"
         platform = self.root / "board-files"
-        for name in (*backend.BACKEND, backend.STARTUP, backend.LINKER):
+        for name in ("xplat.py", "tools/composition_build.py", "tools/composition.py", "tools/locked_targets.py",
+                     "ports/g474/startup.c", "ports/g474/g474.ld"):
             dest = platform / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)
         self.invoke("build", root=platform)
         current = (self.out / "current").resolve()
-        for name in (backend.LINKER, backend.STARTUP):
+        for name in ("ports/g474/g474.ld", "ports/g474/startup.c"):
             with self.subTest(name=name):
                 path = platform / name
                 original = path.read_bytes()
