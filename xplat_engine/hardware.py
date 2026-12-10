@@ -88,7 +88,7 @@ def indexed(table, prefix, where):
     return table
 
 
-def check_soc(soc, board, where):
+def check_soc(soc, board, where, die_pins, die_peripherals):
     clocks = obj(soc["clocks"], where + " clocks")
     for clock, limits in clocks.items():
         name(clock, where)
@@ -100,9 +100,18 @@ def check_soc(soc, board, where):
     for pin, selector in indexed(soc["pins"], "gpio", where).items():
         integer(selector, 0, 65535, where + " " + pin)
     require(len(set(soc["pins"].values())) == len(soc["pins"]), f"{where}: duplicate pin selector")
+    timer_ids = {"timer." + key for key in obj(soc["timers"], where + " timers")}
     for channel, route in indexed(soc["dma"], "dma", where).items():
         fields(route, ("requests",), (), where + " " + channel)
-        tokens(route["requests"], where + " " + channel)
+        requests = tokens(route["requests"], where + " " + channel)
+        active = []
+        for request in requests:
+            endpoint, dot, signal = request.rpartition(".")
+            require(dot and re.fullmatch(r"[A-Za-z0-9_]+", signal) and endpoint in die_peripherals | timer_ids,
+                    f"{where} {channel}: unknown DMA request {request}")
+            if endpoint in soc["peripherals"] or endpoint in timer_ids:
+                active.append(request)
+        route["requests"] = active
     for timer, spec in obj(soc["timers"], where).items():
         require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
         fields(spec, ("channels", "clock", "parameters", "prescalers"), ("complementary",), where + " " + timer)
@@ -120,14 +129,25 @@ def check_soc(soc, board, where):
                     and presc == sorted(set(presc)), f"{where}: invalid prescalers for {timer}")
         else:
             integer(presc, 1, 65536, where + " prescalers")
+    selectors = {}
     for peripheral, spec in obj(soc["peripherals"], where).items():
         require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", peripheral), f"{where}: invalid peripheral")
-        fields(spec, ("contract", "selector", "clock", "parameters"), ("provider", "baud_divider"), where + " " + peripheral)
+        fields(spec, ("contract", "selector", "clock", "parameters", "pinmux"), ("provider", "baud_divider"), where + " " + peripheral)
         require(isinstance(spec["contract"], str) and re.fullmatch(r"[a-z][a-z0-9_.-]*@[1-9][0-9]*", spec["contract"])
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid contract or clock for {peripheral}")
         integer(spec["selector"], 0, 65535, where + " " + peripheral)
         if "provider" in spec:
             name(spec["provider"], where)
+            key = (spec["provider"], spec["contract"], spec["selector"])
+            previous = selectors.get(key)
+            require(previous is None, f"{where}: {key[0]} selector {key[2]} aliases {previous} and {peripheral}")
+            selectors[key] = peripheral
+        for signal, options in obj(spec["pinmux"], where + " " + peripheral + " pinmux").items():
+            name(signal, where)
+            for pin, functions in obj(options, where + " " + signal).items():
+                require(pin in die_pins and isinstance(functions, list) and functions and
+                        all(type(f) is int and 0 <= f <= 65535 for f in functions) and
+                        len(functions) == len(set(functions)), f"{where}: invalid pinmux {peripheral}.{signal} {pin}")
         if "baud_divider" in spec:
             limits = spec["baud_divider"]
             fields(limits, ("min", "max", "tolerance_ppm"), (), where)
@@ -149,12 +169,18 @@ def check_soc(soc, board, where):
         pins = obj(route["pins"], where + " route " + key)
         require(pins and all(isinstance(p, str) and p in soc["pins"] for p in pins.values())
                 and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}")
-        integer(route["function"], 0, 65535, where + " route " + key)
+        function = integer(route["function"], 0, 65535, where + " route " + key)
+        mux = soc["peripherals"][route["instance"]]["pinmux"]
+        for signal, pin in pins.items():
+            require(function in mux.get(signal, {}).get(pin, []),
+                    f"{where} route {key}: {route['instance']}.{signal} cannot use {pin} AF{function}")
 
 
 def load_hardware(product_hw, target, inputs):
     """Follow board → SoC → core → architecture, recording each original document."""
     fields(product_hw, (), ("board", "devices", "bindings", "claims"), "project hardware")
+    name(target.get("board"), "hardware target board")
+    name(target.get("revision"), "hardware target board revision")
     ref = product_hw.get("board", target.get("hardware"))
     if ref is None:
         ref = f"@xplat/hardware/boards/{target['board']}/{target['revision']}.json"
@@ -186,6 +212,8 @@ def load_hardware(product_hw, target, inputs):
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))
     model = {"board": board, "soc": soc, "core": core, "architecture": arch}
+    die_pins = set(obj(soc["pins"], where + " pins"))
+    die_peripherals = set(obj(soc["peripherals"], where + " peripherals"))
     if part is not None:
         model["part"] = part
         for key in ("pins", "peripherals"):
@@ -202,5 +230,5 @@ def load_hardware(product_hw, target, inputs):
                 f"{where}: invalid architecture or core capability")
     model["memory"] = memory_map(soc, board, arch, where, part)
     model["clocks"] = board["clocks"]
-    check_soc(soc, board, where)
+    check_soc(soc, board, where, die_pins, die_peripherals)
     return model

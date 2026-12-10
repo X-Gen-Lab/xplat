@@ -31,6 +31,8 @@ cat build/g474-bare/current/test-result.json
 
 `build-ir.json` 的 `device_bindings` 和 `resource_assignments` 分别列出组件端口绑定和引脚、外设、时钟的申请者。`initialization` 与 `generated` 给出实际初始化顺序、编入 ELF 的 C 和头文件。重复实例、重名 C 标识符、缺失或环状初始化依赖均会在解析时报告。
 
+SoC 包按外设信号登记可选引脚与 AF，Board 从这些候选中选择。求解器会拒绝同一驱动登记的两个物理名使用相同 selector，以及将已从 Part 排除的外设接入 DMA。一个 DMA 请求在当前所有权契约下仅由一个通道消费。
+
 产品也可以显式保留 DMA 请求路由、定时器通道及 ADC 触发源。定时器检查共享计数器频率和可产生该频率的实际预分频与计数周期。触发源须出现在该 SoC 的可达边上并有已分配的定时器。该范围提供配置和所有权检查。PWM 输出、ADC 采样和 DMA 传输需要各自的驱动实现及运行证据。[正反例数据](../../../tests/fixtures/hardware/control-reservations.json) · [资源与实例测试](../../../tests/test_hardware_composition.py)
 
 本演示的 `contract-v1` 使用工程连线约定。Renode 的寄存器和字节结果用于功能验证。真实线速、电气复用、跳线、时序和实物修订留给 HIL 测量。板级事实依据包括既有 G474 端口、ST 的定时器/ADC/DMAMUX 路由和该具体封装的复用表。[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) · [STM32G474RE 数据手册](https://www.st.com/resource/en/datasheet/stm32g474re.pdf) · [现有板级模型](../../../ports/g474/simulation/nucleo-g474re.repl)

@@ -113,6 +113,7 @@ def allocate_claims(claims, model, where, allocations, bases):
     soc = model["soc"]
     require(isinstance(claims, list), f"{where}: expected resource claims list")
     triggers = {}
+    dma_requests = {}
     for claim in claims:
         obj(claim, where + " claim")
         owner = name(claim.get("owner"), where)
@@ -153,6 +154,13 @@ def allocate_claims(claims, model, where, allocations, bases):
             request = claim["request"]
             require(isinstance(request, str) and request in soc["dma"][resource]["requests"],
                     f"{at}: unroutable DMA request {request!r}")
+            # A peripheral request has a single transfer owner even when
+            # the DMAMUX can route it to multiple eligible DMA channels.
+            previous = dma_requests.get(request)
+            if previous is not None and previous[1] != resource:
+                raise ValueError(f"{where} {request}: {previous[0]} on {previous[1]} conflicts with "
+                                 f"{owner} on {resource}")
+            dma_requests[request] = owner, resource
             extra["request"] = request
         elif resource in soc["triggers"]:
             fields(claim, ("owner", "resource", "source"), (), at)

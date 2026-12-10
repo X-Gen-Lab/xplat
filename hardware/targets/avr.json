@@ -63,5 +63,8 @@
     "transport.stream": "runtime.avr",
     "time.monotonic": "runtime.avr",
     "gpio.activity": "runtime.avr"
+  },
+  "abi": {
+    "architecture_id": "avr5"
   }
 }

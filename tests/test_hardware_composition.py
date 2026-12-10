@@ -170,6 +170,60 @@ class DevicePlanTests(unittest.TestCase):
                     self.resolve()
                 path.write_bytes(original)
 
+    def test_soc_checks_signal_and_alternate_function_against_board_route(self):
+        self.inputs = Inputs(self.root, self.root)
+        shutil.copytree(ROOT / "hardware", self.root / "hardware")
+        path = self.root / "hardware/boards/nucleo-g474re/contract-v1.json"
+        baseline = read(path)
+        for edit, pattern in [("pad", "gpio.PA9"), ("function", "AF6"), ("signal", "cts")]:
+            with self.subTest(edit=edit):
+                board = copy.deepcopy(baseline)
+                route = board["routes"]["link"]
+                if edit == "pad":
+                    route["pins"]["tx"] = "gpio.PA9"
+                elif edit == "function":
+                    route["function"] = 6
+                else:
+                    route["pins"]["cts"] = route["pins"].pop("rx")
+                path.write_text(json.dumps(board))
+                with self.assertRaisesRegex(ValueError, "contract-v1.*link.*USART2.*" + pattern):
+                    load_hardware(self.product,TARGET,self.inputs)
+
+    def test_duplicate_provider_selectors_and_part_excluded_dma_source(self):
+        self.inputs = Inputs(self.root, self.root)
+        shutil.copytree(ROOT / "hardware", self.root / "hardware")
+        root = self.root / "hardware"
+        soc = root / "socs/stm32g474.json"
+        original = soc.read_bytes()
+        data = json.loads(original)
+        data["peripherals"]["uart.USART2"]["selector"] = 1
+        soc.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "contract-v1.*selector 1.*USART1.*USART2"):
+            self.resolve()
+        soc.write_bytes(original)
+        part = root / "parts/stm32g474ret6.json"
+        data = read(part)
+        data["peripherals"] = ["uart.USART2"]
+        part.write_text(json.dumps(data))
+        board = root / "boards/nucleo-g474re/contract-v1.json"
+        data = read(board)
+        del data["routes"]["extension"]
+        board.write_text(json.dumps(data))
+        del self.product["devices"]["drive"]
+        self.product["bindings"]["product.diagnostics"]["motor"] = "console"
+        self.product["claims"] = [{"resource":"dma.DMA1_CH1","owner":"sample","request":"uart.USART1.rx"}]
+        with self.assertRaisesRegex(ValueError, "sample.*DMA1_CH1.*USART1.rx"):
+            self.resolve()
+        self.product["claims"][0]["request"] = "uart.USART2.rx"
+        self.assertEqual(self.resolve()["resource_assignments"]["dma.DMA1_CH1"]["owner"], "sample")
+
+    def test_single_dma_request_owner_across_channels(self):
+        self.product["claims"].append({"owner":"logger","resource":"dma.DMA1_CH2","request":"uart.USART2.tx"})
+        with self.assertRaisesRegex(ValueError, "uart.USART2.tx.*uart-buffer.*DMA1_CH1.*logger.*DMA1_CH2"):
+            self.resolve()
+        self.product["claims"][-1]["request"] = "uart.USART2.rx"
+        self.assertEqual(self.resolve()["resource_assignments"]["dma.DMA1_CH2"]["owner"],"logger")
+
     def test_hardware_fact_wrong_kind_or_fields(self):
         self.inputs = Inputs(self.root, self.root)
         shutil.copytree(ROOT / "hardware", self.root / "hardware")
@@ -357,6 +411,21 @@ class HardwareCLITests(unittest.TestCase):
             result = subprocess.run(command,cwd=temp,capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0)
             self.assertRegex(result.stderr,"TIM1.*control-pwm.*servo-stage")
+
+    def test_compiler_tuple_rejects_a_board_of_another_architecture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "consumer"
+            shutil.copytree(ROOT / "examples/composition", folder)
+            project = read(folder / "project.json")
+            project.update(target="g474-bare", hardware={"board": "board.json"})
+            (folder / "project.json").write_text(json.dumps(project))
+            board = read(ROOT / "hardware/boards/atmega328p-16mhz-ref/contract-v1.json")
+            board.update(id="nucleo-g474re", soc="@xplat/hardware/socs/atmega328p.json")
+            (folder / "board.json").write_text(json.dumps(board))
+            result = subprocess.run([sys.executable, str(ROOT / "xplat.py"), "resolve"], cwd=folder,
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn("architecture_id",result.stderr)
 
     def test_mmio_provider_rejected_for_other_soc_before_linking(self):
         with tempfile.TemporaryDirectory() as temp:
