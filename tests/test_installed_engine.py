@@ -38,10 +38,18 @@ class InstalledEngineTests(unittest.TestCase):
             run([sys.executable, "-m", "pip", "--python", destination / "bin/python",
                  "install", "--no-deps", wheel])
             cli = destination / "bin/xplat"
+            entries = json.loads(run([cli, "component", "list"]))
+            selected = next(item for item in entries if item["id"] == "crc.nibble")
+            self.assertIn("platform/providers/checksum/nibble/crc16.c", selected["sources"])
+            registry = json.loads(run([cli, "hardware", "list"]))
+            self.assertIn("avr", {row["id"] for row in registry["targets"]})
+            self.assertIn("g474-bare", run([cli, "target", "list"]))
             run([cli, "init", "consumer", "--template", "component"])
             consumer = work / "consumer"
             ir = json.loads(run([cli, "resolve"], consumer))
             self.assertEqual(ir["format"], "xplat-build-ir-v1")
+            chosen = json.loads(run([cli, "component", "list"], consumer))
+            self.assertEqual([row["id"] for row in chosen], ir["modules"])
             self.assertEqual(ir, json.loads(run([sys.executable, ROOT / "xplat.py", "resolve"], consumer)))
             run([cli, "configure"], consumer)
             run([cli, "test", "--locked"], consumer)

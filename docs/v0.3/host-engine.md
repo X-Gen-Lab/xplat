@@ -13,6 +13,7 @@ cd /tmp
 xplat init instrument --template component
 cd instrument
 xplat hardware list
+xplat component list
 xplat resolve --output resolved.json
 xplat graph
 xplat configure
@@ -53,3 +54,10 @@ xplat test --target lab-sensor --locked
 目标通过 ID 选择受信任的构建与测试插件。随平台提供的实现位于 `xplat_engine.backends` 和 `xplat_engine.executors`。独立 wheel 可用 Python 入口组 `xplat.backends` 或 `xplat.executors` 注册。目标文件的 `config` 由选中插件按自身字段验证。GNU 插件按 IR 的目标三元组、编译及链接参数、输出类型和文件角色实际执行。已安装插件的身份进入工程锁。[后端接口](../../xplat_engine/backends/__init__.py) · [外部插件与预算回归](../../tests/test_registered_backend.py)
 
 目标和产品都能声明候选组件、Provider 选择及测试。产品显式 Provider 选择优先，目标仅为可达能力提供默认实现。模块 `abi` 要求可以表达字节位宽、固定端序或地址空间集合，硬件和具体编译器须能共同满足它。模块可通过 `include_dirs` 导出有命名空间的头，如 `weather/status.h` 和 `bus/status.h` 可共存，重复导出同一逻辑名的不同头会报错。声明的 `flash_bytes`、`static_ram_bytes` 预算取 Profile、目标和产品各层上限的最小值。编译后超预算会拒绝发布本次镜像。[清单 Schema](../../schemas/composition.schema.json) · [隔离安装测试](../../tests/test_installed_engine.py)
+
+
+## 查询、烧录和调试
+
+在平台或普通目录下，`xplat component list` 列出装在 SDK 内的 schema 2 组件和 Provider，并检查列出的源文件、头文件在发布包内可读。在产品目录或指定 `--project` 时，该命令列出已选组件及其实际输入。头文件组件可以独立导出实现。`xplat hardware list` 提供架构、内核、SoC、Part、板卡的清单位置和已注册的构建目标。`xplat target list --project project.json` 同时列出消费者随工程提供的目标，`xplat doctor --project project.json --target ID` 会加载该目标配置并探测真实工具链。
+
+`xplat flash` 适用于旧参考构建目标和已记录的板卡修订。默认只输出烧录计划。真正操作需要明确选择该 API 支持的探针和设备、给出产物目录与 `--execute`。v0.3 静态组合产物的调试入口依目标使用调试器、探针和 ELF；G474 的 ST-LINK/OpenOCD 与 GDB 操作见工程指南。当前 CLI 提供模型执行 `simulate`，尚无统一 `debug` 命令。硬件工位的真实烧录、时序和 HIL 结果按独立记录签收。[既有烧录规范](../engineering/locked-targets.md) · [调试命令和连线](../engineering/workspace.md)

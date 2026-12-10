@@ -97,7 +97,7 @@ def list_targets(root, path):
 
 def _hardware_inventory(root, project_path):
     packages = {}
-    for category in ("architectures", "cores", "socs", "boards"):
+    for category in ("architectures", "cores", "socs", "parts", "boards"):
         entries = []
         for path in sorted((root / "hardware" / category).rglob("*.json")):
             data = read_document(path)
@@ -108,6 +108,25 @@ def _hardware_inventory(root, project_path):
                 entries.append(entry)
         packages[category] = entries
     return dict(packages, targets=list_targets(root, project_path))
+
+
+def _component_inventory(root):
+    rows = []
+    inputs = Inputs(root, root)
+    for directory in ("components", "contracts", "providers", "runtime", "sdk"):
+        for path in sorted((root / directory).rglob("*.json")):
+            data = read_document(path)
+            if (not isinstance(data, dict) or data.get("schema") != 2
+                    or data.get("kind") not in ("component", "provider")):
+                continue
+            row = {key: data[key] for key in ("id", "kind", "version")}
+            row["manifest"] = "platform/" + path.relative_to(root).as_posix()
+            for field in ("sources", "headers"):
+                row[field] = [inputs.reference(name, "platform", path.parent, row["manifest"])[1]
+                              for name in data[field]]
+            if row["sources"] or row["headers"]:
+                rows.append(row)
+    return sorted(rows, key=lambda row: (row["id"], row["manifest"]))
 
 
 def product_action(args, root):
@@ -156,6 +175,10 @@ def read_command(command, argv, root):
             path = find_project(args.project)
         if command == "hardware":
             _emit(_hardware_inventory(root, path))
+        elif command == "component" and path is None:
+            if args.target or args.profile:
+                raise ProjectError("select a project to filter its components by target or profile")
+            _emit(_component_inventory(root))
         elif command in ("inspect", "verify"):
             result = _bundle(args, path)
             if command == "verify":
@@ -175,7 +198,7 @@ def read_command(command, argv, root):
                         else ("application", "module_graph", "providers"))
                 _emit({key: plan[key] for key in keys}, args.output)
             else:
-                _emit(plan["modules"])
+                _emit([dict(id=name, **plan["packages"][name]) for name in plan["modules"]])
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

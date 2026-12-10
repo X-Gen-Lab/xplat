@@ -185,7 +185,10 @@ def _file_inputs(modules, inputs):
     origins = {"sources": {}, "headers": {}}
     search = set()
     exports = {}
+    by_manifest = {}
     for module in modules:
+        owners_files = {"sources": [], "headers": []}
+        by_manifest[module.key] = owners_files
         data, owner = module.data, module.data["id"]
         dirs = {}
         for directory in data.get("include_dirs", []):
@@ -197,6 +200,7 @@ def _file_inputs(modules, inputs):
                 _, key, path = inputs.reference(reference, module.origin, module.path.parent, owner)
                 if path.suffix != suffix:
                     raise ProjectError(f"{owner}: expected {suffix} in {field}, got {reference!r}")
+                owners_files[field].append(key)
                 if field == "headers":
                     roots = dirs or {path.parent: str(PurePosixPath(key).parent)}
                     names = [path.relative_to(base).as_posix() for base in roots if path.is_relative_to(base)]
@@ -216,7 +220,7 @@ def _file_inputs(modules, inputs):
                 origins[field][path] = (owner, key)
                 inputs.record(key, path)
                 files[field].append(key)
-    return files, search
+    return files, search, by_manifest
 
 
 def _hardware(project, target, inputs):
@@ -287,7 +291,9 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     catalog = _catalog(project_doc, desc, inputs)
     order, bindings, graph = _select(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
-    files, search = _file_inputs([*modules, desc], inputs)
+    files, search, by_manifest = _file_inputs([*modules, desc], inputs)
+    packages = {m.data["id"]: {"kind": m.data["kind"], "version": m.data["version"],
+                               "manifest": m.key, **by_manifest[m.key]} for m in modules}
     support = {}
     for role, ref in sorted(target_spec.get("files", {}).items()):
         _, key, source = inputs.reference(ref, desc.origin, desc.path.parent, desc.key)
@@ -333,7 +339,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "image": target_spec["image"], "test": test,
             "abi": abi, "budget": _budget(policy, target_spec, project), "checks": sorted(policy.get("checks", [])),
             "build": {"backend": target_spec["backend"], "config": target_spec["config"], "files": support},
-            "modules": order, "module_graph": graph, "providers": bindings, "archives": archives,
+            "modules": order, "module_graph": graph, "packages": packages, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}
     return plan, inputs.paths
