@@ -113,7 +113,7 @@ xplat test --target host --locked
 
 ## 8. 开发多板产品
 
-`xplat init field-robot --template robot` 创建四个成员。进入目录，按 `product.json` 的 `images` 定义节点、镜像、修订和依赖。用 `xplat configure --product product.json --out-dir out` 生成候选锁。依次 build、test、package 时传同一个 `--product product.json --out-dir out --locked`。最后用 `xplat verify --product product.json --archive <实际生成的 ZIP>` 核对成员。脱离源树核验时同时传入可信渠道的 `--sha256`。各节点单独的模型回执和跨板联调结果分别归档。[可复制命令与依赖项](../../examples/robot/README.md) · [产品格式](../../schemas/product.schema.json)
+`xplat init field-robot --template robot` 创建四个成员。进入目录，按 `product.json` 的 `images` 定义节点、镜像、修订和依赖。用 `xplat configure --product product.json --out-dir out` 生成候选锁。依次 build、test、package 时传同一个 `--product product.json --out-dir out --locked`。在原工程用 `xplat verify --product product.json --out-dir out --archive out/field-robot-0.3.0.zip` 读取该输出目录的发布回执并核对成员。其他产品使用实际 ZIP 文件名。交付后可从 ZIP 导出 product.json，再凭可信渠道的 `--sha256` 在另一目录独立核验。各节点单独的模型回执和跨板联调结果分别归档。[可复制命令与依赖项](../../examples/robot/README.md) · [产品格式](../../schemas/product.schema.json)
 
 ## 9. 参与开发与复核
 
