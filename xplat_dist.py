@@ -36,7 +36,7 @@ def members(root):
 
 def tracked(root):
     listed = subprocess.check_output(["git", "ls-files", "-z", "--", *SDK_ROOTS], cwd=root).decode().split("\0")
-    return sorted(name for name in listed if name and name not in CHECKOUT_TOOLS)
+    return sorted(name for name in listed if name and name not in CHECKOUT_TOOLS and not name.startswith("tools/docs_site/"))
 
 
 @contextmanager
