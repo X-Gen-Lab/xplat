@@ -1,7 +1,7 @@
 """Check software-configured divisors and separately capture both G474 UARTs in Renode."""
 import argparse
+import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
@@ -22,19 +22,32 @@ def main():
         root = Path(temp)
         shutil.copyfile(args.elf, root / "app.elf")
         shutil.copyfile(args.board, root / "board.repl")
-        script = ['mach create', 'machine LoadPlatformDescription @board.repl', 'sysbus LoadELF @app.elf',
+        script = ['python "capture_dir = System.Environment.GetEnvironmentVariable(\'XPLAT_RENODE_CAPTURE\')"',
+                  'mach create', 'machine LoadPlatformDescription @board.repl', 'sysbus LoadELF @app.elf',
                   f'usart1 CreateFileBackend @{root}/uart1.bin true', f'usart2 CreateFileBackend @{root}/uart2.bin true',
-                  'emulation RunFor "0.005"', 'sysbus ReadDoubleWord 0x4001380c',
-                  'sysbus ReadDoubleWord 0x4000440c', 'quit']
+                  'emulation RunFor "0.005"']
+        # Console logs can interleave within a monitor value. Record each BRR on a separate channel.
+        registers = []
+        for port, address in enumerate((0x4001380c, 0x4000440c), start=1):
+            reading = root / f"uart{port}.brr"
+            registers.append(reading)
+            script.extend([
+                f"python \"brr_file = System.IO.Path.Combine(capture_dir, '{reading.name}')\"",
+                f"python \"brr = self.Machine['sysbus'].ReadDoubleWord({address})\"",
+                'python "System.IO.File.WriteAllText(brr_file, str(brr))"',
+            ])
+        script.append('quit')
         (root / "probe.resc").write_text("\n".join(script) + "\n")
         result = subprocess.run([program, "--disable-gui", "--console", "-p", "probe.resc"],
-                                cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                cwd=root, env=dict(os.environ, XPLAT_RENODE_CAPTURE=str(root)),
+                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True, timeout=60)
-        divisors = [int(s, 16) for s in re.findall(r"^0x([0-9a-fA-F]+)\s*$", result.stdout, re.M)]
         expected = (args.expected_divisors, [bytes([value]) for value in args.expected_bytes])
         captures = [root / f"uart{i}.bin" for i in (1, 2)]
-        if result.returncode or not all(path.is_file() for path in captures):
-            raise SystemExit("Renode failed to produce UART captures\n" + result.stdout)
+        missing = [path.name for path in captures + registers if not path.is_file()]
+        if result.returncode or missing:
+            raise SystemExit(f"Renode capture failure (exit {result.returncode}, missing {missing})\n" + result.stdout)
+        divisors = [int(path.read_text(encoding="ascii"), 10) for path in registers]
         payloads = [path.read_bytes() for path in captures]
         if (divisors, payloads) != expected:
             raise SystemExit(f"unexpected {divisors=} {payloads=}\n" + result.stdout)
