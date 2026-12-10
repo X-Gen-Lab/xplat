@@ -100,21 +100,43 @@ def unpack_sdk(data, root):
     return files
 
 
+def target_evidence(targets, read):
+    reports = {}
+    for target in targets:
+        def load(name):
+            return json.loads(read(f"matrix/{target}/{name}"))
+        reports[target] = {"observation": load("test-result.json"), "plan": load("build-ir.json"),
+                           "resources": load("resources.json"), "tools": load("platform.lock")["tools"]}
+    return reports
+
+
 def summaries(version, revision, matrix, reports, coverage, sdk, product):
     """Build consumer-facing status exclusively from this candidate's execution receipts."""
     if coverage.get("passed") is not True or not coverage.get("files"):
         raise ValueError("missing passing coverage report")
     targets = []
     for target, row in sorted(matrix["targets"].items()):
-        obs = reports[target]
+        measurement = reports[target]
+        obs, plan, tools = measurement["observation"], measurement["plan"], measurement["tools"]
         if row["execution"] != obs["level"] or obs["level"] not in ("host", "model"):
             raise ValueError(f"execution level mismatch for {target}")
-        targets.append({"target": target, "board": row["board"], "revision": row["revision"],
+        cc = tools.get("gcc", tools.get("cc", {})).get("version", tools.get("version"))
+        if not cc:
+            raise ValueError(f"missing observed compiler version for {target}")
+        resources = {k: v for k, v in measurement["resources"].items() if k.endswith("_bytes") or k == "scope"}
+        entry = {"target": target, "board": row["board"], "revision": row["revision"],
                         "image": row["image"], "evidence_level": obs["level"],
                         "support_level": "host-executed" if obs["level"] == "host" else "S2",
                         "executor": obs.get("model", obs.get("executor")),
                         "receipt": f"matrix/{target}/test-result.json",
-                        "receipt_sha256": row["artifact_sha256"]["test-result.json"]})
+                        "receipt_sha256": row["artifact_sha256"]["test-result.json"],
+                        "abi": {k: v for k, v in plan["abi"].items()
+                                if k in {"architecture_id", "core_id", "c_byte_bits", "endianness", "address_spaces"}},
+                        "execution_domain": plan["domain"], "profile": plan["profile"],
+                        "build_backend": plan["build"]["backend"], "compiler": cc, "resources": resources}
+        if "sdk" in tools:
+            entry["native_sdk"] = {"framework": plan["build"]["config"]["framework"], "commit": tools["sdk"]["commit"]}
+        targets.append(entry)
     matrix_report = {"format": "xplat-support-matrix-v1", "version": version, "source_revision": revision,
                      "targets": targets, "physical_runs": 0, "physical_hil": "BLOCKED", "production": "BLOCKED"}
     qualification = {"format": "xplat-software-qualification-v1", "version": version, "source_revision": revision,

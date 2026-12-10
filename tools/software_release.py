@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from release_layout import build_sdk, sdk_members, summaries, unpack_sdk
+from release_layout import build_sdk, sdk_members, summaries, target_evidence, unpack_sdk
 from release_matrix import encoded
 from release_sbom import Source, generate
 
@@ -159,7 +159,7 @@ def assemble(work, native):
         "physical_runs": 0, "scope": "software engineering release"}))
     inventory = json.loads((evidence / "matrix/inventory.json").read_bytes())
     coverage = json.loads((evidence / "core-coverage.json").read_bytes())
-    reports = {t: json.loads((evidence / "matrix" / t / "test-result.json").read_bytes()) for t in inventory["targets"]}
+    reports = target_evidence(inventory["targets"], lambda name: (evidence / name).read_bytes())
     matrix, qualification = summaries(names.version, rev, inventory, reports, coverage, sdk_receipt, product_receipt)
     (assets / "support-matrix.json").write_bytes(encoded(matrix))
     (assets / "qualification.json").write_bytes(encoded(qualification))

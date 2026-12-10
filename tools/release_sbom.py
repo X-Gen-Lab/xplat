@@ -26,7 +26,7 @@ from rc_inventory import KERNEL, KERNEL_COMMIT, KERNEL_HASH, REPO_URL, UNKNOWN, 
 from xplat_engine.archive_inputs import _read
 from xplat_engine.product import _encoded, _verify, load_product
 
-from release_layout import Layout, sdk_members, summaries, unpack_sdk
+from release_layout import Layout, sdk_members, summaries, target_evidence, unpack_sdk
 from release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded
 from xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS
 
@@ -416,10 +416,13 @@ def generate(revision, assets, destination):
     sdk = json_data(proof["sdk-consumer.json"])
     product = json_data(proof["product-consumer.json"])
     require(sdk["archive_sha256"] == sha(snapshots[names.sdk]) and sdk["executed"] is True and
-            sdk["link_demo_stdout_sha256"] == sdk["installed_demo_stdout_sha256"], "invalid C SDK consumer receipt")
+            re.fullmatch("[a-f0-9]{64}", sdk["link_demo_stdout_sha256"]) and
+            sdk["link_demo_stdout_sha256"] == sdk["installed_demo_stdout_sha256"] and
+            sdk["suites"] == ["sdk/test", "components/stream-transfer/test", "installed-static-library"],
+            "invalid C SDK consumer receipt")
     require(product == {"archive_sha256": sha(snapshots[names.product]), "images": 4,
                         "verified_from_installed_wheel": True}, "invalid product consumer receipt")
-    reports = {t: json_data(proof[f"matrix/{t}/test-result.json"]) for t in matrix}
+    reports = target_evidence(matrix, proof.__getitem__)
     summary = summaries(names.version, src.commit, json_data(proof["matrix/inventory.json"]), reports,
                         json_data(proof["core-coverage.json"]), sdk, product)
     for filename, report in zip(("support-matrix.json", "qualification.json"), summary):
