@@ -1,6 +1,7 @@
 include xplat.py
 graft components
 graft contracts
+include evidence/esp32s3/tools.json
 graft examples
 graft fleet
 graft hardware
