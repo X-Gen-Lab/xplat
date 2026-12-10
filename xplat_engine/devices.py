@@ -2,6 +2,7 @@
 from graphlib import CycleError, TopologicalSorter
 import re
 
+from .device_binding import static_initializer, uart_initializer
 from .hardware import check_rule, fields, integer, load_hardware, name, obj, require, scalar, tokens
 from .resource_claims import reserve
 
@@ -23,6 +24,20 @@ def match_requirements(actual, requested, where):
             require(scalar(wanted), f"{where}: expected scalar or range for {key}")
             ok = type(wanted) is type(actual[key]) and wanted == actual[key]
         require(ok, f"{where}: {key} needs {wanted!r}, offers {actual[key]!r}")
+
+
+def uart_divisor(params, route, spec, hz, clock, owner):
+    require(set(params) == {"baudrate", "data_bits", "parity"} and type(params["baudrate"]) is int
+            and params["baudrate"] > 0 and params["data_bits"] == 8 and params["parity"] == "none",
+            f"{owner}: expected UART baudrate, data_bits=8 and parity=none")
+    require(set(route["pins"]) == {"tx", "rx"}, f"{owner}: UART route needs TX and RX")
+    baud = params["baudrate"]
+    divider = (hz + baud // 2) // baud
+    limits = spec.get("baud_divider", {})
+    require(limits and limits["min"] <= divider <= limits["max"]
+            and abs(hz - baud * divider) * 1000000 <= limits["tolerance_ppm"] * baud * divider,
+            f"{owner}: {clock} at {hz} Hz cannot supply {baud} baud within the declared tolerance")
+    return divider
 
 
 def resolve_devices(product, model, modules, where, allocations, timers):
@@ -49,24 +64,17 @@ def resolve_devices(product, model, modules, where, allocations, timers):
         for key, value in params.items():
             require(key in spec["parameters"] and matches(value, spec["parameters"][key]),
                     f"{owner}: {instance} does not support {key}={value!r}")
-        # The initial generated binding ABI implements synchronous UART 8-N-1.
-        require(contract == "device.uart@1", f"{owner}: no static binding ABI for {contract}")
-        require(set(params) == {"baudrate", "data_bits", "parity"} and type(params["baudrate"]) is int
-                and params["baudrate"] > 0 and params["data_bits"] == 8 and params["parity"] == "none",
-                f"{owner}: expected UART baudrate, data_bits=8 and parity=none")
-        require(set(route["pins"]) == {"tx", "rx"}, f"{owner}: UART route needs TX and RX")
-        baud = params["baudrate"]
-        divider = (hz + baud // 2) // baud
-        limits = spec.get("baud_divider", {})
-        require(limits and limits["min"] <= divider <= limits["max"]
-                and abs(hz - baud * divider) * 1000000 <= limits["tolerance_ppm"] * baud * divider,
-                f"{owner}: {clock} at {hz} Hz cannot supply {baud} baud within the declared tolerance")
         for resource in (instance, *route["pins"].values()):
             reserve(where, resource, logical, None, allocations, timers)
-        devices[logical] = dict(contract=contract, provider=provider, instance=instance, route=route_id,
-                                selector=spec["selector"], pins={k: soc["pins"][v] for k, v in route["pins"].items()},
-                                function=route["function"], clock=clock, clock_hz=hz, divisor=divider, params=params,
-                                after=sorted(tokens(request.get("after", []), owner + " after")))
+        device = dict(contract=contract, provider=provider, instance=instance, route=route_id,
+                      selector=spec["selector"], pins={k: soc["pins"][v] for k, v in route["pins"].items()},
+                      function=route["function"], clock=clock, clock_hz=hz, params=params,
+                      after=sorted(tokens(request.get("after", []), owner + " after")))
+        if contract == "device.uart@1":
+            device["divisor"] = uart_divisor(params, route, spec, hz, clock, owner)
+        else:
+            device["binding"] = static_initializer(modules[provider], device, spec, owner)
+        devices[logical] = device
     return devices
 
 
@@ -189,17 +197,20 @@ def symbol(value):
 def generate(devices, bindings, order, where):
     if not devices:
         return {}
-    header = ['#ifndef XP_GENERATED_DEVICES_H', '#define XP_GENERATED_DEVICES_H', '#include "xp_uart_binding.h"']
+    initializers = {key: (device["binding"] if "binding" in device else uart_initializer(device))
+                    for key, device in devices.items()}
+    includes = sorted({abi["header"] for abi in initializers.values()})
+    header = ["#ifndef XP_GENERATED_DEVICES_H", "#define XP_GENERATED_DEVICES_H",
+              *(f'#include "{filename}"' for filename in includes)]
     source = ['#include "xp_devices.h"']
     identifiers = set()
-    for key, device in sorted(devices.items()):
+    for key, abi in sorted(initializers.items()):
         ident = "xp_device_" + symbol(key)
         require(ident not in identifiers, f"{where}: colliding generated C name {ident}")
         identifiers.add(ident)
-        header.append(f"extern const xp_uart_binding {ident};")
-        values = (device["selector"], device["pins"]["tx"], device["pins"]["rx"], device["function"],
-                  device["clock_hz"], device["params"]["baudrate"], device["divisor"])
-        source.append(f"const xp_uart_binding {ident} = {{" + ", ".join(f"{v}UL" for v in values) + "};")
+        header.append(f"extern const {abi['type']} {ident};")
+        values = ", ".join(f"{v}UL" for v in abi["values"])
+        source.append(f"const {abi['type']} {ident} = {{{values}}};")
     for module, aliases in sorted(bindings.items()):
         for alias, logical in sorted(aliases.items()):
             ident = "xp_port_" + symbol(module) + "_" + symbol(alias)
@@ -209,7 +220,7 @@ def generate(devices, bindings, order, where):
     header.extend(["int xp_devices_init(void);", "#endif", ""])
     source.append("int xp_devices_init(void) {")
     for logical in order:
-        source.append(f"    if (!xp_uart_configure(&xp_device_{symbol(logical)})) return 0;")
+        source.append(f"    if (!{initializers[logical]['init']}(&xp_device_{symbol(logical)})) return 0;")
     source.extend(["    return 1;", "}", ""])
     return {"generated/xp_devices.h": "\n".join(header), "generated/xp_devices.c": "\n".join(source)}
 
