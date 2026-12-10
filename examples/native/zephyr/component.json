@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "product.zephyr",
+  "version": "0.3.0",
+  "sources": [
+    "application.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "link.codec"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Install the two v0.3 optional native replay environments into a dedicated directory.
+set -euo pipefail
+framework=${1:?choose zephyr or esp-idf}
+root=$(realpath -m "${2:?set a dedicated SDK/tool directory}")
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+case "$framework" in zephyr|esp-idf) ;; *) echo "expected zephyr or esp-idf" >&2; exit 2 ;; esac
+mkdir -p "$root"
+python3 -m venv "$root/venv"
+venv="$root/venv"
+
+fetch() {
+    local url=$1 path=$2 digest=$3
+    if [[ ! -f "$path" ]]; then
+        curl -fsSL --retry 3 "$url" -o "$path.partial"
+        echo "$digest  $path.partial" | sha256sum --check --status
+        mv "$path.partial" "$path"
+    fi
+    echo "$digest  $path" | sha256sum --check --status
+}
+
+if [[ "$framework" == zephyr ]]; then
+    sdk="$root/zephyr"
+    commit=413b789deb391d3a37d06b463288a5fe765ee57e
+    if [[ ! -e "$sdk" ]]; then
+        draft=$(mktemp -d "$root/zephyr.XXXXXX")
+        git -C "$draft" init -q
+        git -C "$draft" fetch --depth=1 https://github.com/zephyrproject-rtos/zephyr.git "$commit"
+        git -C "$draft" checkout -q --detach FETCH_HEAD
+        mv "$draft" "$sdk"
+    fi
+    [[ "$(git -C "$sdk" rev-parse HEAD)" == "$commit" ]]
+    "$venv/bin/pip" install --disable-pip-version-check -q -r "$sdk/scripts/requirements-base.txt" \
+        cmake==3.31.10 ninja==1.13.2 west==1.5.0
+    {
+        printf 'export ZEPHYR_BASE=%q\n' "$sdk"
+        printf 'export PATH=%q:"$PATH"\n' "$venv/bin"
+    } > "$root/environment"
+else
+    zip="$root/esp-idf-v5.4.2.zip"
+    sdk="$root/esp-idf-v5.4.2"
+    fetch https://github.com/espressif/esp-idf/releases/download/v5.4.2/esp-idf-v5.4.2.zip "$zip" \
+        5fd4eb083a8a5007af4ea28bd04f0d595c9d310b86ad4321d9dd72fbaac2bcd2
+    if [[ ! -e "$sdk" ]]; then
+        draft=$(mktemp -d "$root/idf.XXXXXX")
+        unzip -q "$zip" -d "$draft"
+        mv "$draft/esp-idf-v5.4.2" "$sdk"
+        rmdir "$draft"
+    fi
+    [[ "$(git -C "$sdk" rev-parse HEAD)" == f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0 ]]
+    tools="$root/tools"
+    mkdir -p "$tools"
+    constraints="$tools/espidf.constraints.v5.4.txt"
+    fetch https://dl.espressif.com/dl/esp-idf/espidf.constraints.v5.4.txt "$constraints" \
+        967336ab795c9a0acd638788edd851436cdcf5135d35dad49cadb3f4f53a5880
+    "$venv/bin/pip" install --disable-pip-version-check -q -r "$sdk/tools/requirements/requirements.core.txt" \
+        -c "$constraints" cmake==3.31.10 ninja==1.13.2
+    for key in xtensa-esp-elf qemu-xtensa; do
+        read -r url digest < <(python3 - "$repo/evidence/esp32s3/tools.json" "$key" <<'PY'
+import json, sys
+from pathlib import Path
+tool = json.loads(Path(sys.argv[1]).read_bytes())[sys.argv[2]]
+print(tool["url"], tool["sha256"])
+PY
+        )
+        archive="$root/${url##*/}"
+        fetch "$url" "$archive" "$digest"
+        if [[ ! -e "$root/$key" ]]; then
+            draft=$(mktemp -d "$root/$key.XXXXXX")
+            tar -xf "$archive" -C "$draft" --strip-components=1
+            mv "$draft" "$root/$key"
+        fi
+    done
+    {
+        printf 'export IDF_PATH=%q\n' "$sdk"
+        printf 'export IDF_TOOLS_PATH=%q\n' "$tools"
+        printf 'export PATH=%q:"$PATH"\n' "$venv/bin:$root/xtensa-esp-elf/bin:$root/qemu-xtensa/bin"
+    } > "$root/environment"
+fi
+printf 'export XPLAT_NATIVE_PYTHON=%q\n' "$venv/bin/python" >> "$root/environment"
+printf 'Environment written to %s\n' "$root/environment"

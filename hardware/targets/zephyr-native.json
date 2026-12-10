@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "zephyr-native",
+  "board": "native-sim-64",
+  "revision": "native-v1",
+  "domain": "native-owned",
+  "image": "app",
+  "backend": "native",
+  "config": {
+    "framework": "zephyr",
+    "board": "native_sim/native/64",
+    "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+    "requires": []
+  },
+  "files": {},
+  "test": {
+    "executor": "zephyr-native",
+    "success_line": "XPlat native received abc"
+  },
+  "abi": {
+    "c_byte_bits": 8,
+    "endianness": "little",
+    "address_spaces": [
+      "unified"
+    ]
+  }
+}

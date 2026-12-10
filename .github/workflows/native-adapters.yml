@@ -1,0 +1,54 @@
+name: Native SDK model replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'xplat_engine/backends/native.py'
+      - 'xplat_engine/executors/esp32s3_qemu.py'
+      - 'xplat_engine/executors/zephyr_native.py'
+      - 'hardware/targets/esp32s3-idf.json'
+      - 'hardware/targets/zephyr-native.json'
+      - 'examples/native/**'
+      - 'providers/native/**'
+      - 'tools/ci/native-environment.sh'
+      - '.github/workflows/native-adapters.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - framework: zephyr
+            example: zephyr
+          - framework: esp-idf
+            example: esp32s3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Install ESP32-S3 model runtime libraries
+        if: matrix.framework == 'esp-idf'
+        run: sudo apt-get install -y libslirp0 libsdl2-2.0-0
+      - name: Install pinned native SDK and model environment
+        env:
+          FRAMEWORK: ${{ matrix.framework }}
+        run: bash tools/ci/native-environment.sh "$FRAMEWORK" "$RUNNER_TEMP/xplat-sdk"
+      - name: Replay a separately copied consumer in its native execution environment
+        shell: bash
+        env:
+          EXAMPLE: ${{ matrix.example }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/xplat-sdk/environment"
+          work="$RUNNER_TEMP/xplat-native-project"
+          cp -R "examples/native/$EXAMPLE" "$work"
+          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
+          python3 xplat.py simulate --locked --project "$work/project.json" --out-dir "$work/out"
+          cat "$work/out/current/test-result.json" >> "$GITHUB_STEP_SUMMARY"

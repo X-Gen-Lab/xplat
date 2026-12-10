@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "product.gateway",
+  "version": "0.3.0",
+  "sources": [
+    "../../../ports/esp32s3/main/gateway.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "link.codec"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}
