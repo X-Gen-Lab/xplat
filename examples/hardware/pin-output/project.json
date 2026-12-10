@@ -10,7 +10,9 @@
   ],
   "providers": {},
   "hardware": {
-    "board": "board.json",
+    "extensions": [
+      "outputs.json"
+    ],
     "devices": {
       "power": {
         "route": "standby",

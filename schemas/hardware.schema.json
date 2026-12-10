@@ -16,6 +16,9 @@
     },
     {
       "$ref": "#/$defs/part"
+    },
+    {
+      "$ref": "#/$defs/boardExtension"
     }
   ],
   "$defs": {
@@ -719,6 +722,13 @@
             "$ref": "#/$defs/claim"
           },
           "uniqueItems": true
+        },
+        "extensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/path"
+          }
         }
       },
       "additionalProperties": false
@@ -773,6 +783,79 @@
             "$ref": "#/$defs/resource"
           },
           "uniqueItems": true
+        }
+      }
+    },
+    "boardExtension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "board",
+        "revision",
+        "soc"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "pins"
+          ],
+          "properties": {
+            "pins": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "peripherals"
+          ],
+          "properties": {
+            "peripherals": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "routes"
+          ],
+          "properties": {
+            "routes": {
+              "minProperties": 1
+            }
+          }
+        }
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "board-extension"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "board": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "soc": {
+          "$ref": "#/$defs/id"
+        },
+        "pins": {
+          "$ref": "#/$defs/soc/properties/pins"
+        },
+        "peripherals": {
+          "$ref": "#/$defs/soc/properties/peripherals"
+        },
+        "routes": {
+          "$ref": "#/$defs/board/properties/routes"
         }
       }
     }
