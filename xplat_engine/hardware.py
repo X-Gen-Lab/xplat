@@ -176,9 +176,34 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
                     f"{where} route {key}: {route['instance']}.{signal} cannot use {pin} AF{function}")
 
 
+def apply_extensions(references, inputs, board, soc):
+    """Add resources to this exact board revision before applying package pin filters."""
+    provenance = {}
+    contributors = {}
+    for ref in sorted(tokens(references, "hardware.extensions")):
+        _, key, path = inputs.reference(ref, "project", inputs.roots["project"], "hardware extension")
+        extra = inputs.document(key, path)
+        definition(extra, "board-extension", ("board", "revision", "soc"), ("pins", "peripherals", "routes"), key)
+        require((extra["board"], extra["revision"], extra["soc"]) == (board["id"], board["revision"], soc["id"]),
+                f"{key}: extension board/SoC identity differs from {board['id']}@{board['revision']} / {soc['id']}")
+        owner = extra["id"]
+        require(owner not in provenance, f"{key}: duplicate extension {owner}")
+        require(any(extra.get(table) for table in ("pins", "peripherals", "routes")),
+                f"{key}: no additional resources")
+        provenance[owner] = key
+        for table, base in (("pins", soc), ("peripherals", soc), ("routes", board)):
+            known = obj(base[table], f"{base['id']} {table}")
+            for resource, fact in obj(extra.get(table, {}), f"{key} {table}").items():
+                source = contributors.get((table, resource), base["id"])
+                require(resource not in known, f"{key} {owner}: {table} {resource} already defined by {source}")
+                contributors[table, resource] = owner
+                known[resource] = fact
+    return provenance
+
+
 def load_hardware(product_hw, target, inputs):
     """Follow board → SoC → core → architecture, recording each original document."""
-    fields(product_hw, (), ("board", "devices", "bindings", "claims"), "project hardware")
+    fields(product_hw, (), ("board", "devices", "bindings", "claims", "extensions"), "project hardware")
     name(target.get("board"), "hardware target board")
     name(target.get("revision"), "hardware target board revision")
     ref = product_hw.get("board", target.get("hardware"))
@@ -212,6 +237,8 @@ def load_hardware(product_hw, target, inputs):
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))
     model = {"board": board, "soc": soc, "core": core, "architecture": arch}
+    if "extensions" in product_hw:
+        model["extensions"] = apply_extensions(product_hw["extensions"], inputs, board, soc)
     die_pins = set(obj(soc["pins"], where + " pins"))
     die_peripherals = set(obj(soc["peripherals"], where + " peripherals"))
     if part is not None:

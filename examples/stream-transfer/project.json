@@ -1,0 +1,42 @@
+{
+  "schema": 2,
+  "name": "raw-record-echo",
+  "target": "host",
+  "profile": "standard",
+  "application": "product.record-echo",
+  "manifests": [
+    "app/component.json",
+    "@xplat/components/stream-transfer/component.json",
+    "@xplat/contracts/core/component.json",
+    "@xplat/contracts/io/component.json",
+    "@xplat/contracts/time/component.json",
+    "@xplat/contracts/device/component.json",
+    "@xplat/contracts/execution/component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "host": {
+      "executor": "stream-vectors",
+      "runner": "posix",
+      "files": {
+        "vectors": "vectors.json"
+      }
+    },
+    "avr": {
+      "executor": "stream-vectors",
+      "runner": "simavr",
+      "files": {
+        "vectors": "vectors.json",
+        "probe": "@xplat/ports/avr/uart_sim.c"
+      }
+    },
+    "g474-freertos": {
+      "executor": "stream-vectors",
+      "runner": "renode",
+      "files": {
+        "vectors": "vectors.json",
+        "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl"
+      }
+    }
+  }
+}

@@ -219,6 +219,45 @@
         },
         "device_requires": {
           "type": "object"
+        },
+        "device_bindings": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_.-]*@[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "header",
+              "type",
+              "init",
+              "fields"
+            ],
+            "properties": {
+              "header": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z][A-Za-z0-9_-]*\\.h$"
+              },
+              "type": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "init": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(selector|function|clock_hz|(pin|param)\\.[a-z][a-z0-9]*([._-][a-z0-9]+)*)$"
+                }
+              }
+            }
+          }
         }
       }
     },
