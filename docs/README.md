@@ -1,0 +1,28 @@
+# XPlat 文档
+
+| 读者的问题 | 从哪里开始 |
+|---|---|
+| 第一次使用，怎样得到工作镜像？ | [九条开发路径](guides/developer.md)，每条给出前提、入口、操作与可观察结果。 |
+| 项目最终要解决什么问题？ | [愿景](vision.md)说明产品和用户，[原则](principles.md)给出遇到取舍时的判据。 |
+| 在哪一处实现一个变化？ | [总体架构](architecture/overview.md)标出六个子系统的输入输出和代码位置，[决策记录](adr/README.md)解释理由。 |
+| API、Schema、命令、支持声明以什么为准？ | [技术规范](specifications/README.md)链接到发布的公共头、输入模型、命令及资格记录。 |
+| 接下来做什么，谁能签收？ | [长期路线图](roadmap.md)给出版本顺序，[工程入口](../AGENTS.md)通向当前工作包和发布门。 |
+| 如何离线阅读、搜索、贡献文档？ | 从 Git 检出运行本页下面的构建命令。[贡献规范](../CONTRIBUTING.md) |
+
+## 本地知识库
+
+安装 Python 3.10+、Git、Pandoc 和 Graphviz 的 `dot`。Debian/Ubuntu 可以用 `apt install pandoc graphviz` 安装两项文档工具。在源码根目录执行以下命令，完成后用浏览器打开 `build/docs/index.html`。交叉编译器、网络和 HTTP 服务均可省略。
+
+```sh
+python3 tools/build_docs.py --out build/docs
+python3 -m unittest discover -s tests -p test_docs.py -v
+```
+
+构建器从 Git 索引发现 Markdown，读取当前工作树内容。新增页面先加入 Git 索引。源码中的相对链接指向仓库内已登记文件，标题片段必须匹配渲染后的标题。搜索可同时输入多个词，范围包括中文正文、CLI 帮助、被引用的契约头与 Schema。静态站内收录 Markdown 和直接引用的文本源文件；缺少 README 的目录、二进制以及外部材料链接到固定提交或原始发布者。CI 上传同一份可离线打开的站点。简单流程图使用 Mermaid 的 `flowchart LR` 或 `flowchart TD`，每行一个 `A["标签"] --> B["标签"]` 有向边。GitHub 原生显示图，离线构建用同一组边生成 SVG。
+
+## 版本与历史资料
+
+- [v0.3 架构与迁移](v0.3/architecture.md)、[发布验收](v0.3/acceptance.md)、[覆盖测量](v0.3/coverage.md)记录该次可组合平台交付的具体输入和范围。
+- [立项决策书](立项决策书.md)、[原始架构基线](架构基线.md)、[初始执行计划](执行计划.md)、[验收规范](验收规范.md)、[样机验证摘要](验证摘要.md)保留最初约定和测试边界。
+- [上一阶段工程交接](engineering/delivery-status.md)、[工程路线与资格门](engineering/roadmap.md)、[样机工具用法](工具用法.md)、[发布验签](发布验签.md)可用于重放已有交付。[Nexus 对照](engineering/nexus-alignment.md)记录对特定上游提交的查阅。
+- 查找特定版本时，按标签检出文档和命令，再按该版本的锁复跑。当前任务状态以关联 Issue、CI 和证据为准。[历史发行](https://github.com/X-Gen-Lab/xplat/releases) · [任务图](../planning/backlog.json)

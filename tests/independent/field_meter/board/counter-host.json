@@ -1,0 +1,16 @@
+{
+  "schema": 1, "kind": "soc", "id": "counter-host",
+  "core": "@xplat/hardware/cores/x86-64-host.json",
+  "memory": {}, "clocks": {"sampling": {"max_hz": 1000000}},
+  "pins": {"gpio.PULSE_A": 11, "gpio.PULSE_B": 17}, "dma": {}, "timers": {}, "triggers": {},
+  "peripherals": {
+    "counter.TOTAL": {
+      "contract": "device.counter@1", "provider": "field.counter", "selector": 19, "clock": "sampling",
+      "parameters": {"scale": {"min": 1, "max": 32}}, "pinmux": {"edge": {"gpio.PULSE_A": [2]}}
+    },
+    "counter.FINE": {
+      "contract": "device.counter@1", "provider": "field.counter", "selector": 23, "clock": "sampling",
+      "parameters": {"scale": {"min": 1, "max": 32}}, "pinmux": {"edge": {"gpio.PULSE_B": [4]}}
+    }
+  }
+}
