@@ -729,11 +729,11 @@
         "锁定构建按已配置 IR 执行，任何相关输入变化均拒绝且保留上次成功工件。"
       ],
       "evidence": [
-        "docs/v0.3/architecture.md",
-        "planning/v0.3.json"
+        "docs/v0.3/host-engine.md，tests/test_installed_engine.py 及构建 IR、后端、外部消费者回归。",
+        "Host/AVR/G4 三个真实工具链、独立 wheel 消费、目标注册、后端来源、静态预算、冻结输入和失败保留。"
       ],
       "role": "AI 构建工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-036",

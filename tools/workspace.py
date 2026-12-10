@@ -15,24 +15,37 @@ import xplat
 from tools.locked_targets import KERNEL_PACKAGE, REVISION, RUNTIME_OUTPUTS, TARGETS
 
 
-def target_rows():
+def target_rows(project=None):
+    from xplat_engine.cli import list_targets
+    described = set()
+    for target in list_targets(xplat.ROOT, project):
+        name = target["id"]
+        described.add(name)
+        variants = ["composition"]
+        if name in TARGETS:
+            variants.append("demo")
+        if name in RUNTIME_OUTPUTS:
+            variants.append("runtime")
+        yield (name, target["board"], target["revision"] or "-", target["domain"], target["owner"],
+               ",".join(variants))
     for target, (board, execution, _, _, _) in TARGETS.items():
-        variants = "demo,runtime" if target in RUNTIME_OUTPUTS else "demo"
-        yield target, board, REVISION, execution, "platform-owned", variants
+        if target not in described:
+            variants = "demo,runtime" if target in RUNTIME_OUTPUTS else "demo"
+            yield target, board, REVISION, execution, "platform-owned", variants
     registry = json.loads((xplat.ROOT / "hardware/reference-boards.json").read_bytes())
     for board in registry["boards"]:
         if board["part"] == "esp32s3":
             yield "esp32s3", board["id"], board["revision"], "ESP-IDF", "native-owned", "IDF project"
 
 
-def show_catalog(kind):
+def show_catalog(kind, project=None):
     if kind == "target":
         print("target\tboard\trevision\texecution\tbuild owner\tvariants")
-        for row in target_rows():
+        for row in target_rows(project):
             print(*row, sep="\t")
     else:
         boards = {}
-        for target, board, revision, backend, owner, _ in target_rows():
+        for target, board, revision, backend, owner, _ in target_rows(project):
             boards.setdefault((board, revision, owner), []).append(f"{target} ({backend})")
         print("board\trevision\tbuild owner\ttargets")
         for (board, rev, owner), targets in boards.items():
@@ -107,7 +120,33 @@ def init_project(directory, name, template="host"):
     print(f"Created {output}")
 
 
-def doctor(target):
+def doctor(target, project=None):
+    from xplat_engine.cli import find_project, list_targets
+    from xplat_engine.manifest import read_document
+    selected = find_project(project)
+    registered = {row["id"] for row in list_targets(xplat.ROOT, selected)}
+    if target in registered:
+        from xplat_engine.backends import plugin
+        from xplat_engine.resolver import resolve
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "project.json"
+            if selected is not None and read_document(selected).get("schema") == 2:
+                path = selected
+            else:
+                # Toolchain probes use the actual target, architecture and archive declarations.
+                module = dict(schema=2, kind="component", id="doctor", version="1.0.0",
+                              sources=[], headers=[], provides={}, requires={}, uses=[], dependencies=[])
+                (path.parent / "probe.json").write_bytes(xplat.encoded(module))
+                path.write_bytes(xplat.encoded(dict(schema=2, name="doctor", target=target, profile="host",
+                                                    application="doctor", manifests=["probe.json"], providers={})))
+            plan, _ = resolve(path, xplat.ROOT, target=target)
+            backend, _ = plugin("backends", plan["build"]["backend"])
+            tools, _ = backend.probe(plan, xplat.build_env())
+            for role, tool in sorted(tools.items()):
+                print(f"FOUND {role}: {tool}")
+            return 0
+    if target not in TARGETS and target != "esp32s3":
+        raise ValueError(f"unregistered target: {target}")
     if target == "esp32s3":
         installed = os.environ.get("IDF_PATH")
         entry = Path(installed) / "tools/idf.py" if installed else None
@@ -149,25 +188,29 @@ def doctor(target):
     return 0 if ready else 1
 
 
-def main(argv):
+def main(argv, *, default_template="host"):
     parser = argparse.ArgumentParser(prog="xplat")
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="create an external project")
     init.add_argument("directory", nargs="?", type=Path, default=Path("."))
     init.add_argument("--name")
-    init.add_argument("--template", choices=("host", "component"), default="host")
+    init.add_argument("--template", choices=("host", "component"), default=default_template,
+                      help="project template (default: %(default)s)")
     check = commands.add_parser("doctor", help="check build tools in the current environment")
-    check.add_argument("--target", choices=(*TARGETS, "esp32s3"), default="host")
+    check.add_argument("--target", default="host")
+    check.add_argument("--project", type=Path)
     for key in ("board", "target"):
-        commands.add_parser(key).add_argument("action", choices=("list",))
+        show = commands.add_parser(key)
+        show.add_argument("action", choices=("list",))
+        show.add_argument("--project", type=Path, help="include project-supplied target manifests")
     args = parser.parse_args(argv)
     try:
         if args.command == "doctor":
-            return doctor(args.target)
+            return doctor(args.target, args.project)
         if args.command == "init":
             init_project(args.directory, args.name, args.template)
         else:
-            show_catalog(args.command)
+            show_catalog(args.command, args.project)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

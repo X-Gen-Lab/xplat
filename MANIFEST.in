@@ -1,0 +1,18 @@
+include xplat.py
+graft components
+graft contracts
+graft examples
+graft fleet
+graft hardware
+graft licenses
+graft packages
+graft planning
+graft ports
+graft profiles
+graft providers
+graft runtime
+graft schemas
+graft sdk
+graft simulation
+graft tools
+global-exclude *.py[cod] *.o

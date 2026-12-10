@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "avr",
+  "board": "atmega328p-16mhz-ref",
+  "revision": "contract-v1",
+  "domain": "bare",
+  "image": "app",
+  "backend": "gnu",
+  "config": {
+    "tools": {
+      "gcc": "avr-gcc",
+      "objdump": "avr-objdump",
+      "objcopy": "avr-objcopy"
+    },
+    "tool_env": {
+      "gcc": "AVR_CC",
+      "objcopy": "AVR_OBJCOPY"
+    },
+    "triple": "avr",
+    "abi": [
+      "-mmcu=atmega328p"
+    ],
+    "cflags": [
+      "-DF_CPU=16000000UL"
+    ],
+    "ldflags": [],
+    "libs": [],
+    "runtime_files": [
+      "libgcc.a",
+      "device-specs/specs-atmega328p",
+      "crtatmega328p.o",
+      "ldscripts/avr5.x",
+      "libatmega328p.a",
+      "libc.a",
+      "libm.a"
+    ],
+    "outputs": {
+      "app.hex": [
+        "-O",
+        "ihex",
+        "-R",
+        ".eeprom"
+      ]
+    },
+    "memory_regions": {
+      "flash": [
+        "text"
+      ],
+      "ram": [
+        "data"
+      ]
+    }
+  },
+  "test": {
+    "executor": null
+  },
+  "abi": {
+    "c_byte_bits": 8,
+    "endianness": "little",
+    "address_spaces": [
+      "code",
+      "data"
+    ]
+  }
+}

@@ -45,8 +45,13 @@ jobs:
               target="/var/cache/apt/archives/$file"
               helper=(/usr/lib/apt/apt-helper -o Acquire::https::CaInfo=/tmp/xplat-bootstrap-ca.pem -o Acquire::https::Timeout=15)
               mirror="https://azure.archive.ubuntu.com/ubuntu/pool/${uri#*/pool/}"
-              "${helper[@]}" download-file "$mirror" "$target" "$digest" ||
-                "${helper[@]}" -o Acquire::Retries=3 download-file "$uri" "$target" "$digest"
+              if "${helper[@]}" download-file "$mirror" "$target" "$digest"; then exit 0; fi
+              # A superseded file may live only in the snapshot; HTTP 5xx can be transient.
+              for delay in 0 2 5 10; do
+                sleep "$delay"
+                if "${helper[@]}" -o Acquire::Retries=2 download-file "$uri" "$target" "$digest"; then exit 0; fi
+              done
+              "${helper[@]}" download-file "https://launchpad.net/ubuntu/+archive/primary/+files/${uri##*/}" "$target" "$digest"
             ' _
           apt-get "${opts[@]}" --no-download -y --no-install-recommends install "${packages[@]}"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

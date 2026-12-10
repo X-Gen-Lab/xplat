@@ -1,0 +1,127 @@
+"""Exercise descriptor and installed backend discovery from a genuine consumer project."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = ROOT / "xplat.py"
+
+
+class RegisteredBackendTests(unittest.TestCase):
+    def command(self, folder, *args, env=None, ok=True):
+        proc = subprocess.run([sys.executable, CLI, *args], cwd=folder, env=env,
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode == 0, ok, proc.stderr + proc.stdout)
+        return proc
+
+    def test_external_target_and_installed_plugin_without_core_changes(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            project = root / "external"
+            self.command(root, "init", project, "--template", "component")
+            installed = root / "installed"
+            package = installed / "weather_backend.py"
+            metadata = installed / "weather_backend-1.0.dist-info"
+            metadata.mkdir(parents=True)
+            package.write_text("from xplat_engine.backends.gnu import probe, prepare, build\n"
+                               "from xplat_engine.backends.gnu import inspect as gnu_inspect\n"
+                               "def inspect(plan, image, tools, env):\n"
+                               "    return dict(gnu_inspect(plan, image, tools, env), probe='outside-sdk')\n")
+            (metadata / "METADATA").write_text("Metadata-Version: 2.1\nName: weather-backend\nVersion: 1.0\n")
+            (metadata / "entry_points.txt").write_text("[xplat.backends]\nweather-test = weather_backend\n")
+            installer = metadata / "direct_url.json"
+            installer.write_text(json.dumps({"url": (root / "first.whl").as_uri()}))
+            record = metadata / "RECORD"
+            record.write_text("weather_backend.py,,\nweather_backend-1.0.dist-info/METADATA,,\n"
+                              "weather_backend-1.0.dist-info/entry_points.txt,,\n"
+                              "weather_backend-1.0.dist-info/direct_url.json,,\n"
+                              "weather_backend-1.0.dist-info/RECORD,,\n")
+            env = dict(os.environ, PYTHONPATH=str(installed))
+            target = json.loads((ROOT / "hardware/targets/host.json").read_bytes())
+            target.update(id="desktop-lab", board="desk-v1", backend="weather-test")
+            (project / "target.json").write_text(json.dumps(target))
+            path = project / "project.json"
+            manifest = json.loads(path.read_bytes())
+            manifest.update(target="desktop-lab", target_manifests=["target.json"])
+            path.write_text(json.dumps(manifest))
+            self.command(project, "configure", env=env)
+            self.command(project, "test", "--locked", env=env)
+            self.command(project, "package", "--locked", env=env)
+            image = project / "build/desktop-lab/current"
+            ir = json.loads((image / "build-ir.json").read_bytes())
+            self.assertEqual(ir["board"], "desk-v1")
+            self.assertEqual(ir["build"]["backend"], "weather-test")
+            self.assertIn("project/target.json", ir["inputs"])
+            self.assertEqual(json.loads((image / "resources.json").read_bytes())["probe"], "outside-sdk")
+            # pip writes the source wheel path and new RECORD even for identical wheel bytes.
+            installer.write_text(json.dumps({"url": (root / "elsewhere/second.whl").as_uri()}))
+            record.write_text(record.read_text().replace("direct_url.json,,", "direct_url.json,,17"))
+            self.command(project, "build", "--locked", env=env)
+            # A changed plugin helper invalidates the existing frozen configuration.
+            old_sha = hashlib.sha256((image / "app.elf").read_bytes()).digest()
+            package.write_text(package.read_text() + "\n# rebuilt independently\n")
+            result = self.command(project, "build", "--locked", env=env, ok=False)
+            self.assertIn("lock mismatch: plugins", result.stderr)
+            self.assertEqual(old_sha, hashlib.sha256((image / "app.elf").read_bytes()).digest())
+
+    def test_avr_resource_budget_uses_copy_down_data_load_and_run_addresses(self):
+        if not shutil.which(os.environ.get("AVR_CC", "avr-gcc")):
+            self.skipTest("AVR GNU toolchain not installed")
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            self.command(root, "init", root / "sensor", "--template", "component")
+            project = root / "sensor"
+            config = project / "project.json"
+            product = json.loads(config.read_bytes())
+            product.update(target="avr", profile="tiny")
+            product["providers"]["checksum.crc16"] = "crc.nibble"
+            config.write_text(json.dumps(product))
+            self.command(project, "build")
+            image = project / "build/avr/current"
+            data = json.loads((image / "resources.json").read_bytes())
+            sections = {entry["name"]: entry for entry in data["sections"]}
+            self.assertGreaterEqual(sections[".data"]["size"], 32)
+            self.assertEqual(data["flash_bytes"], sections[".text"]["size"] + sections[".data"]["size"])
+            self.assertEqual(data["static_ram_bytes"], sections[".data"]["size"] + sections[".bss"]["size"])
+            prior = image.resolve()
+            product["budget"] = {"flash_bytes": data["flash_bytes"] - 1}
+            config.write_text(json.dumps(product))
+            self.command(project, "configure")
+            error = self.command(project, "build", ok=False)
+            self.assertIn("flash_bytes", error.stderr)
+            self.assertEqual(image.resolve(), prior)
+
+    def test_g474_flash_budget_counts_linker_alignment_holes(self):
+        if not shutil.which(os.getenv("CROSS", "arm-none-eabi-") + "gcc"):
+            self.skipTest("Arm GNU toolchain not installed")
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            project = root / "padded"
+            self.command(root, "init", project, "--template", "component")
+            target = json.loads((ROOT / "hardware/targets/g474-bare.json").read_bytes())
+            target.update(id="padded-g474", sources=["@xplat/ports/g474/startup.c"], files={"linker": "memory.ld"})
+            (project / "target.json").write_text(json.dumps(target))
+            script = (ROOT / "ports/g474/g474.ld").read_text().replace(".text : {", ".text ALIGN(2048) : {")
+            (project / "memory.ld").write_text(script)
+            config = project / "project.json"
+            product = json.loads(config.read_bytes())
+            product.update(target="padded-g474", target_manifests=["target.json"])
+            config.write_text(json.dumps(product))
+            self.command(project, "build")
+            image = project / "build/padded-g474/current"
+            usage = json.loads((image / "resources.json").read_bytes())
+            self.assertLess(usage["load_bytes"], 2048)
+            self.assertGreater(usage["flash_bytes"], 2048)
+            self.assertEqual(usage["flash_bytes"], (image / "app.bin").stat().st_size)
+            product["budget"] = {"flash_bytes": usage["load_bytes"]}
+            config.write_text(json.dumps(product))
+            self.command(project, "configure")
+            refused = self.command(project, "build", ok=False)
+            self.assertIn("flash_bytes", refused.stderr)
