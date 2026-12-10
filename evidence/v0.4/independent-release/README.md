@@ -19,4 +19,4 @@ python3 evidence/v0.4/independent-release/audit_channel.py \
   --live-ci --release-id "$RELEASE_ID"
 ```
 
-纯离线时省略 `--live-ci` 和 `--release-id`。脚本检查保存的回执、八个 Host/模型结果、十份本地资产及摘要。若要完整重建 SPDX、检查独立审查结论与源码的对应关系，还需从有完整 Git 历史的发布检出运行正式软件门。真实工位和生产签发继续由各自的资格记录承载。[软件发行方法](../../../docs/releases/0.4.0.md)
+纯离线时省略 `--live-ci` 和 `--release-id`。脚本检查保存的回执、八个 Host/模型结果、十份本地资产及摘要。若要完整重建 SPDX、检查独立审查结论与源码的对应关系，还需从有完整 Git 历史的发布检出运行正式软件门。真实工位和生产签发继续由各自的资格记录承载。[软件发行及独立验收工作项](https://github.com/X-Gen-Lab/xplat/issues/59)
