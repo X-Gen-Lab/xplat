@@ -1,0 +1,305 @@
+"""Compose named board images into one reproducible product package."""
+import argparse
+import fcntl
+from graphlib import CycleError, TopologicalSorter
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+from zipfile import BadZipFile, ZIP_STORED, ZipFile, ZipInfo
+
+from .manifest import _parse_document
+
+
+def _require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def _encoded(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def _digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _manifest_path(ref, path, root, *, must_exist=True):
+    _require(isinstance(ref, str) and ref and not ref.startswith("/") and "\\" not in ref and ":" not in ref,
+             f"invalid product project reference {ref!r}")
+    base = root if ref.startswith("@xplat/") else path.parent
+    result = (base / ref.removeprefix("@xplat/")).resolve()
+    _require(result.is_relative_to(base.resolve()), f"project escapes root: {ref}")
+    _require(not must_exist or result.is_file(), f"missing project {ref}")
+    return result
+
+
+def load_product(path, root, raw=None, *, verify_only=False):
+    """Return the product and images in a deterministic dependency order."""
+    product = _parse_document(raw if raw is not None else path.read_bytes(), path.suffix.lower(), path)
+    _require(isinstance(product, dict) and set(product) == {"schema", "kind", "id", "version", "images"}
+             and type(product["schema"]) is int and product["schema"] == 1
+             and product["kind"] == "product", "expected a product schema 1 document")
+    identifier = re.compile(r"[a-z][a-z0-9._-]{0,63}")
+    _require(isinstance(product["id"], str) and identifier.fullmatch(product["id"]), "invalid product id")
+    _require(isinstance(product["version"], str) and re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", product["version"]),
+             "invalid product version")
+    _require(isinstance(product["images"], list) and product["images"], "expected product images")
+    by_id, graph, board_revisions, identities = {}, {}, {}, set()
+    fields = {"id", "node", "image", "target", "profile", "board", "revision", "project", "depends_on"}
+    for row in product["images"]:
+        _require(isinstance(row, dict) and set(row) == fields, "invalid product image fields")
+        for key in sorted(fields - {"project", "depends_on"}):
+            _require(isinstance(row[key], str) and identifier.fullmatch(row[key]), f"invalid image {key}")
+        key, node = row["id"], row["node"]
+        pair = (node, row["image"])
+        _require(key not in by_id and pair not in identities, f"duplicate image identity {key}, {pair}")
+        identities.add(pair)
+        identity = (row["board"], row["revision"])
+        _require(board_revisions.setdefault(node, identity) == identity, f"conflicting board identity for {node}")
+        _manifest_path(row["project"], path, root, must_exist=not verify_only)
+        deps = row["depends_on"]
+        _require(isinstance(deps, list) and all(isinstance(d, str) for d in deps) and len(deps) == len(set(deps)),
+                 f"{key}: invalid image dependencies")
+        graph[key] = sorted(deps)
+        by_id[key] = row
+    for key, deps in graph.items():
+        _require(set(deps) <= by_id.keys(), f"{key}: unknown image dependency")
+    try:
+        order = TopologicalSorter(dict(sorted(graph.items()))).static_order()
+        return product, [by_id[key] for key in order]
+    except CycleError as error:
+        raise ValueError(f"product image cycle: {' -> '.join(error.args[1])}") from error
+
+
+def _atomic(path, data):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as draft:
+        tmp = Path(draft.name)
+        try:
+            draft.write(data)
+            draft.flush()
+            os.replace(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+
+def _run(row, project_file, root, image_dir, command):
+    from tools.composition_build import run
+    args = argparse.Namespace(command=command, target=row["target"], profile=row["profile"],
+                              out_dir=image_dir, locked=command != "configure")
+    run(args, _manifest_path(row["project"], project_file, root), root)
+
+
+def _identity(ir, row):
+    for field in ("board", "revision", "target", "profile", "image"):
+        _require(ir.get(field) == row[field], f"{row['id']}: {field} needs {row[field]!r}, IR has {ir.get(field)!r}")
+
+
+def _configuration(row, directory):
+    ir = (directory / "build-ir.json").read_bytes()
+    _identity(json.loads(ir), row)
+    return {"id": row["id"], "ir_sha256": _digest(ir), "lock_sha256": _digest((directory / "platform.lock").read_bytes())}
+
+
+def _configure(path, root, out, product_hash, canonical, rows):
+    store = out / "configurations"
+    store.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out) as work:
+        stage = Path(work) / "images"
+        stage.mkdir()
+        images = []
+        for row in rows:
+            image_dir = stage / row["id"]
+            _run(row, path, root, image_dir, "configure")
+            images.append(_configuration(row, image_dir))
+        raw = _encoded({"format": "xplat-product-lock-v1", "product_sha256": product_hash,
+                        "descriptor_sha256": _digest(canonical), "images": images})
+        dest = store / _digest(raw)
+        if dest.exists():
+            _require(images == [_configuration(row, dest / row["id"]) for row in rows], "damaged product configuration")
+        else:
+            stage.rename(dest)
+        _atomic(out / "product.lock", raw)
+
+
+def _file_inventory(directory):
+    return {p.name: _digest(p.read_bytes()) for p in sorted(directory.iterdir()) if p.is_file()}
+
+
+def _image_identity(files):
+    return _digest(_encoded({name: value for name, value in files.items()
+                             if name not in {"manifest.json", "test-result.json"}}))
+
+
+def _zip_file(archive, name, data):
+    info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    archive.writestr(info, data, compress_type=ZIP_STORED)
+
+
+def _verify(archive_path, raw_lock, canonical_product, rows, reference):
+    """Check the closed member set against the local build receipt and frozen IR."""
+    receipt = json.loads(reference)
+    _require(receipt.get("format") == "xplat-product-build-v1", "unexpected product build inventory")
+    _require(receipt.get("lock_sha256") == _digest(raw_lock), "build inventory belongs to another product lock")
+    try:
+        with ZipFile(archive_path) as archive:
+            expected = {"product.lock", "product.json", "inventory.json"}
+            _require(archive.read("product.lock") == raw_lock and archive.read("product.json") == canonical_product,
+                     "product archive identity or lock mismatch")
+            _require(archive.read("inventory.json") == reference, "product inventory differs from the build receipt")
+            configs = json.loads(raw_lock)["images"]
+            keys = [row["id"] for row in rows]
+            _require([c["id"] for c in configs] == keys and set(receipt["images"]) == set(keys), "product image identity mismatch")
+            _require(set(receipt.get("verification", {})) == set(keys), "every image needs a successful execution test")
+            for row, config in zip(rows, configs):
+                key = row["id"]
+                files = receipt["images"][key]
+                observation = receipt.get("verification", {}).get(key)
+                _require(isinstance(observation, dict) and observation["inputs"] == _image_identity(files) and
+                         observation["level"] in {"host", "model", "physical"} and
+                         observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
+                _require(files.get("build-ir.json") == config["ir_sha256"] and
+                         files.get("platform.lock") == config["lock_sha256"], f"{key}: image lock differs")
+                _identity(json.loads(archive.read(f"images/{key}/build-ir.json")), row)
+                image_lock = json.loads(archive.read(f"images/{key}/platform.lock"))
+                _require(image_lock.get("plan_sha256") == config["ir_sha256"], f"{key}: lock is not bound to this IR")
+                for name, sha in files.items():
+                    _require(name == Path(name).name and name not in {".", ".."}, f"unexpected file name: {name}")
+                    entry = "images/" + key + "/" + name
+                    expected.add(entry)
+                    _require(_digest(archive.read(entry)) == sha, f"{entry}: digest mismatch")
+            names = archive.namelist()
+            _require(len(names) == len(set(names)) and set(names) == expected, "unexpected or duplicate product member")
+    except (BadZipFile, KeyError) as error:
+        raise ValueError(f"invalid product archive: {error}") from error
+
+
+def _publish_package(out, name, draft, receipt):
+    """Advance the archive and its verification receipt together for this product version."""
+    store = out / "packages"
+    store.mkdir(exist_ok=True)
+    generations = store / "generations"
+    generations.mkdir(exist_ok=True)
+    dest = generations / _digest(draft.read_bytes())
+    if not dest.exists():
+        candidate = draft.parent / "release"
+        candidate.mkdir()
+        draft.rename(candidate / "product.zip")
+        (candidate / "receipt.json").write_bytes(receipt)
+        candidate.rename(dest)
+    else:
+        _require((dest / "receipt.json").read_bytes() == receipt and
+                 _digest((dest / "product.zip").read_bytes()) == dest.name, "damaged product generation")
+    result = out / (name + ".zip")
+    alias = Path("packages") / name / "product.zip"
+    if not os.path.lexists(result):
+        result.symlink_to(alias)
+    _require(result.is_symlink() and result.readlink() == alias, "product package path already in use")
+    pointer = draft.parent / "publish"
+    pointer.symlink_to(Path("generations") / dest.name)
+    os.replace(pointer, store / name)
+    return result
+
+
+def _verify_detached(path, expected, canonical, rows):
+    _require(isinstance(expected, str) and re.fullmatch(r"[a-fA-F0-9]{64}", expected), "invalid SHA-256")
+    _require(_digest(path.read_bytes()) == expected.lower(), "archive digest mismatch")
+    try:
+        with ZipFile(path) as bundle:
+            raw, receipt = bundle.read("product.lock"), bundle.read("inventory.json")
+        config = json.loads(raw)
+        _require(config.get("format") == "xplat-product-lock-v1" and config.get("descriptor_sha256") == _digest(canonical),
+                 "product descriptor or lock mismatch")
+        _verify(path, raw, canonical, rows, receipt)
+    except (KeyError, BadZipFile) as error:
+        raise ValueError(f"invalid product archive: {error}") from error
+    return path
+
+
+def action(command, product_path, platform_root, out_dir=None, locked=False, archive=None, expected_sha256=None):
+    """Configure component projects, build their locked images and publish a complete product."""
+    path, root = Path(product_path).resolve(), Path(platform_root).resolve()
+    spec = path.read_bytes()
+    product, rows = load_product(path, root, spec, verify_only=command == "verify")
+    canonical = _encoded(product)
+    name = product["id"] + "-" + product["version"]
+    if command == "verify" and expected_sha256 is not None:
+        _require(archive is not None, "detached verification needs --archive")
+        return _verify_detached(Path(archive), expected_sha256, canonical, rows)
+    out = Path(out_dir or path.parent / "build" / product["id"]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    _require(command in {"configure", "build", "test", "package", "verify"}, f"unsupported product action {command}")
+    lock_file, receipt_file = out / "product.lock", out / "product-build.json"
+    with (out / ".xplat-product.lock").open("a") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        if command == "verify":
+            published = out / "packages" / name / "receipt.json"
+            _require(published.is_file(), "missing published product receipt")
+            archive_path = Path(archive or out / (name + ".zip"))
+            try:
+                with ZipFile(archive_path) as bundle:
+                    published_lock = bundle.read("product.lock")
+            except (KeyError, BadZipFile) as error:
+                raise ValueError(f"invalid product archive: {error}") from error
+            _require(json.loads(published_lock).get("descriptor_sha256") == _digest(canonical), "different product descriptor")
+            _verify(archive_path, published_lock, canonical, rows, published.read_bytes())
+            return archive_path
+        if not locked and command != "verify":
+            _configure(path, root, out, _digest(spec), canonical, rows)
+        _require(lock_file.is_file(), "product lock missing; configure the product first")
+        raw = lock_file.read_bytes()
+        config = json.loads(raw)
+        _require(config.get("format") == "xplat-product-lock-v1" and config.get("product_sha256") == _digest(spec),
+                 "product lock mismatch: configure the changed product")
+        store = out / "configurations" / _digest(raw)
+        _require(config["images"] == [_configuration(row, store / row["id"]) for row in rows], "image lock mismatch")
+        result = out / (name + ".zip")
+        if command == "configure":
+            return lock_file
+        images, observations = {}, {}
+        proof_file = store / "product-tests.json"
+        if command == "test":
+            # Revoke this candidate's previous proof even if a later member cannot run.
+            proof_file.unlink(missing_ok=True)
+        configured = {c["id"]: c for c in config["images"]}
+        for row in rows:
+            image_dir = store / row["id"]
+            _run(row, path, root, image_dir, "test" if command == "test" else "build")
+            actual = _configuration(row, image_dir / "current")
+            _require(actual == configured[row["id"]], f"{row['id']}: built unexpected image")
+            files = _file_inventory(image_dir / "current")
+            images[row["id"]] = files
+            if command == "test":
+                report = json.loads((image_dir / "current/test-result.json").read_bytes())
+                _require(report.get("level") in {"host", "model", "physical"}, f"{row['id']}: missing execution level")
+                observations[row["id"]] = {"level": report["level"], "report": report,
+                                           "inputs": _image_identity(files)}
+        if command == "test":
+            _atomic(proof_file, _encoded(observations))
+        verified = {}
+        if proof_file.is_file():
+            previous = json.loads(proof_file.read_bytes())
+            for key, files in images.items():
+                observation = previous.get(key)
+                if observation and observation["inputs"] == _image_identity(files):
+                    verified[key] = observation
+        receipt = _encoded({"format": "xplat-product-build-v1", "lock_sha256": _digest(raw), "images": images, "verification": verified})
+        if command == "package":
+            _require(verified.keys() == images.keys(), "every image needs a successful current test before packaging")
+            with tempfile.TemporaryDirectory(dir=out) as temp:
+                draft = Path(temp) / "product.zip"
+                with ZipFile(draft, "w") as bundle:
+                    _zip_file(bundle, "inventory.json", receipt)
+                    _zip_file(bundle, "product.json", canonical)
+                    _zip_file(bundle, "product.lock", raw)
+                    for key, files in sorted(images.items()):
+                        for filename in sorted(files):
+                            _zip_file(bundle, f"images/{key}/{filename}", (store / key / "current" / filename).read_bytes())
+                _verify(draft, raw, canonical, rows, receipt)
+                _publish_package(out, name, draft, receipt)
+        _atomic(receipt_file, receipt)
+        return result if command == "package" else receipt_file

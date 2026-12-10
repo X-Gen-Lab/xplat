@@ -775,11 +775,12 @@
         "重复打包一致；错板、工件被改及中途失败均拒绝发布。"
       ],
       "evidence": [
-        "docs/v0.3/architecture.md",
-        "planning/v0.3.json"
+        "examples/robot/README.md",
+        "evidence/v03-product/independent.json",
+        "tests/test_product_composition.py"
       ],
       "role": "AI 产品工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-038",
