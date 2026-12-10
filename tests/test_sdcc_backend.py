@@ -39,6 +39,19 @@ class TargetLayoutTests(unittest.TestCase):
             ucsim.symbol(text + text, "C", "halt")
 
 
+    def test_malformed_model_probe_exits_before_running_an_image(self):
+        with tempfile.TemporaryDirectory() as work:
+            fixture = Path(work)
+            with self.assertRaisesRegex(ValueError, "probe symbol"):
+                ucsim.run_case({"id": "invalid"}, {}, "", {}, None, fixture, {})
+            (fixture / "vectors.json").write_text(json.dumps({
+                "schema": 1, "cases": [{"id": "one", "write": {}, "expect": []}] * 2}))
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                ucsim.replay_cases({"files": {"vectors": "vectors.json"}}, fixture)
+            with self.assertRaisesRegex(ValueError, "missing 8051 instruction executor"):
+                ucsim.execute({"test": {"cpu": "C52"}}, fixture, ROOT, {"PATH": work})
+
+
 class ConsumerTests(unittest.TestCase):
     def invoke(self, project, out, action, *args, success=True):
         run = subprocess.run([sys.executable, ROOT / "xplat.py", action, "--project", project,

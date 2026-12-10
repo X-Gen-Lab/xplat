@@ -62,7 +62,7 @@ def replay_cases(config, stage):
 
 
 def run_case(case, config, link_map, region, runner, image, env):
-    stop = symbol(link_map, "C", config["stop"])
+    stop = symbol(link_map, "C", config.get("stop"))
     commands = []
     stops = []
     if "write" in case:
