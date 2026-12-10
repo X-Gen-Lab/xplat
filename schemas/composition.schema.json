@@ -440,6 +440,12 @@
           "items": {
             "type": "object"
           }
+        },
+        "owner": {
+          "enum": [
+            "platform-owned",
+            "native-owned"
+          ]
         }
       },
       "additionalProperties": false

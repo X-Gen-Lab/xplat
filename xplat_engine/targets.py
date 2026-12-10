@@ -51,11 +51,13 @@ def target_declaration(inputs, name, origin, directory):
     data, owner = doc.data, doc.key
     schema(data, {"schema", "kind", "id", "board", "domain", "image", "backend", "config", "test"},
            1, owner, {"abi", "revision", "hardware", "manifests", "providers", "sources", "headers",
-                      "files", "archives", "include_dirs", "budget"})
+                      "files", "archives", "include_dirs", "budget", "owner"})
     if data["kind"] != "target":
         raise ProjectError(f"{owner}: expected kind target")
     for key in ("id", "board", "domain", "image", "backend"):
         identifier(data[key], f"{owner} {key}")
+    if data.get("owner", "platform-owned") not in ("platform-owned", "native-owned"):
+        raise ProjectError(f"{owner}: expected platform-owned or native-owned")
     if "revision" in data:
         identifier(data["revision"], f"{owner} revision")
     if "archives" in data and not isinstance(data["archives"], list):

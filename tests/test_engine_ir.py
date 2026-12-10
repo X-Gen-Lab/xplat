@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from tools.composition import resolve
+from xplat_engine.resolver import effective_abi
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +17,7 @@ def write(path, content):
     path.write_text(json.dumps(content) if not isinstance(content, str) else content)
 
 
-class EngineIRTests(unittest.TestCase):
+class ProductFixture(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -42,6 +43,8 @@ class EngineIRTests(unittest.TestCase):
         write(self.product / "recorder/include/weather/status.h", "#define TEMP_OK 1\n")
         write(self.sdk / "profiles/host.json", {"schema": 1, "id":"host", "allows":[]})
 
+
+class EngineIRTests(ProductFixture):
     def test_external_target_and_namespaced_headers_reach_the_ir(self):
         plan, paths = resolve(self.path, self.sdk)
         self.assertEqual(plan["format"], "xplat-build-ir-v1")
@@ -83,4 +86,140 @@ class EngineIRTests(unittest.TestCase):
         write(self.product / "bus/component.json", other)
         write(self.product / "bus/pub/weather/status.h", "#define OTHER 2\n")
         with self.assertRaisesRegex(ValueError, "weather/status.h.*collides"):
+            resolve(self.path, self.sdk)
+
+
+class TargetValidationTests(ProductFixture):
+    """Mutations use a real consumer and target file with explicit contract edges."""
+
+    def test_compiler_may_refine_byte_order_on_a_compiler_defined_architecture(self):
+        core = {"capabilities": {"atomic_8": True}}
+        for order in ("little", "big"):
+            hw = {"architecture":{"endianness":"compiler-defined","address_spaces":["xdata","code"]}, "core":core}
+            expected = effective_abi({"endianness":order,"model":"small","atomic_8":True}, hw, "sdcc")
+            self.assertEqual(expected["endianness"], order)
+            self.assertEqual(expected["model"], "small")
+        hw = {"architecture":{"endianness":"big"}, "core":core}
+        with self.assertRaisesRegex(ValueError, "endianness.*disagrees"):
+            effective_abi({"endianness":"little"}, hw, "sdcc")
+
+    def test_contract_major_parameters_are_validated_at_the_owner(self):
+        module_path = self.product / "recorder/component.json"
+        for requirement, message in [
+                ([], "aliases"), ({"therm": {}}, "must declare"), ({"therm": {"contract": 3}}, "must declare"),
+                ({"therm": {"contract": "device.uart@0"}}, "contract major"),
+                ({"therm": {"contract": "device.uart@v1"}}, "contract major"),
+                ({"bad name": {"contract": "device.uart@1"}}, "identifier")]:
+            with self.subTest(requirement=requirement):
+                write(module_path, dict(self.module, device_requires=requirement))
+                with self.assertRaisesRegex(ValueError, message):
+                    resolve(self.path, self.sdk)
+        write(module_path, dict(self.module, requires={"device.uart": 2},
+                                device_requires={"therm": {"contract": "device.uart@1"}}))
+        with self.assertRaisesRegex(ValueError, "recorder.*conflicting contract majors"):
+            resolve(self.path, self.sdk)
+        # The dependency is reached through device_requires alone.
+        provider = dict(self.module, id="uart.driver", kind="provider", sources=[], headers=[],
+                        include_dirs=[], provides={"device.uart": 1})
+        write(self.product / "uart.json", provider)
+        self.project["manifests"].append("uart.json")
+        write(self.path, self.project)
+        write(module_path, dict(self.module, device_requires={"therm": {"contract": "device.uart@1"}}))
+        with self.assertRaisesRegex(ValueError, "hardware package"):
+            resolve(self.path, self.sdk)
+
+    def test_target_default_pin_selects_one_abi_and_product_pin_wins(self):
+        self.module["requires"] = {"measure": 1}
+        self.target["providers"] = {"measure": "narrow", "unused": "optional"}
+        for name, abi in (("narrow", {"c_byte_bits": 8}), ("wide", {"c_byte_bits": 16})):
+            write(self.product / (name + ".json"),
+                  dict(self.module, id=name, kind="provider", sources=[], headers=[], include_dirs=[],
+                       abi=abi, requires={}, provides={"measure": 1}))
+            self.project["manifests"].append(name + ".json")
+        write(self.product / "boards/lab.json", self.target)
+        write(self.product / "recorder/component.json", self.module)
+        write(self.path, self.project)
+        ir, _ = resolve(self.path, self.sdk)
+        self.assertEqual(ir["providers"], {"measure": "narrow"})
+        self.project["providers"] = {"measure": "wide"}
+        write(self.path, self.project)
+        with self.assertRaisesRegex(ValueError, "wide.*c_byte_bits.*16"):
+            resolve(self.path, self.sdk)
+        self.target["providers"] = {}
+        self.project["providers"] = {}
+        write(self.product / "boards/lab.json", self.target)
+        write(self.path, self.project)
+        self.assertEqual(resolve(self.path, self.sdk)[0]["providers"], {"measure": "narrow"})
+
+    def test_locks_board_support_test_inputs_and_tightest_budget(self):
+        self.target.update(budget={"static_ram_bytes": 1024, "flash_bytes": 5000},
+                           files={"linker":"memory.ld"}, sources=["boot.c"], headers=["boot.h"],
+                           test={"executor":"chip", "files":{"board":"model.json"}})
+        for name in ("memory.ld", "model.json", "boot.c", "boot.h"):
+            write(self.product / "boards" / name, "/* fixture */")
+        write(self.product / "boards/lab.json", self.target)
+        self.project["budget"] = {"static_ram_bytes": 900}
+        write(self.path, self.project)
+        write(self.sdk / "profiles/host.json", {"schema":1, "id":"host","allows":[],
+                                                  "budget":{"flash_bytes":4096}})
+        plan, _ = resolve(self.path, self.sdk)
+        self.assertEqual(plan["budget"], {"static_ram_bytes":900, "flash_bytes":4096})
+        self.assertEqual(plan["build"]["files"]["linker"], "project/boards/memory.ld")
+        self.assertIn("project/boards/boot.c", plan["sources"])
+        self.assertIn("project/boards/boot.h", plan["headers"])
+        self.assertIn("project/boards/model.json", plan["inputs"])
+        self.project["tests"] = {"ambient-lab": {"executor":"benchmodel", "files":{"expected":"vectors.yaml"}}}
+        write(self.product / "vectors.yaml", "result: 42\n")
+        write(self.path, self.project)
+        changed, _ = resolve(self.path, self.sdk)
+        self.assertEqual(changed["test"]["files"], {"expected": "project/vectors.yaml"})
+        self.assertNotIn("project/boards/model.json", changed["inputs"])
+
+    def test_invalid_metadata_rejects_before_emitting_ir(self):
+        for changes, message in [
+            ({"name":"BAD"}, "project name"), ({"profile":"none"}, "profile"), ({"target":"lost"}, "target"),
+            ({"providers":[]}, "map capabilities"), ({"tests":[]}, "map target"),
+            ({"tests":{"ghost":{"executor":"x"}}}, "target"),
+            ({"tests":{"ambient-lab":{}}}, "executor"),
+            ({"tests":{"ambient-lab":{"executor":"./cmd"}}}, "executor"),
+            ({"tests":{"ambient-lab":{"executor":None,"files":[]}}}, "test files"),
+            ({"budget":{"stack_bytes":4}}, "budget"), ({"budget":{"flash_bytes":True}}, "integer"),
+            ({"budget":{"static_ram_bytes":-1}}, "integer"), ({"budget":[]}, "budget"),
+            ({"manifests":[]}, "application")]:
+            with self.subTest(changes=changes):
+                write(self.path, dict(self.project, **changes))
+                with self.assertRaisesRegex(ValueError, message):
+                    resolve(self.path, self.sdk)
+        write(self.path, self.project)
+        for changes, message in [
+            ({"kind":"board"}, "kind target"), ({"abi":[]}, "abi must"),
+            ({"abi":{"x":{}}}, "invalid ABI"), ({"archives":True}, "archives must"),
+            ({"hardware":True}, "hardware must"), ({"config":[]}, "config must"),
+            ({"files":[]}, "must be an object"), ({"files":{"linker":5}}, "file reference"),
+            ({"provides":{}}, "unknown"), ({"test":{"executor":False}}, "executor"),
+            ({"files":{"linker":"absent.ld"}}, "missing regular file")]:
+            with self.subTest(changes=changes):
+                write(self.product / "boards/lab.json", dict(self.target, **changes))
+                with self.assertRaisesRegex(ValueError, message):
+                    resolve(self.path, self.sdk)
+        write(self.product / "boards/lab.json", self.target)
+        for changes, message in [
+            ({"kind":"recipe"}, "expected kind"), ({"version":"1.0.0-alpha"}, "stable"),
+            ({"include_dirs":["ghost"]}, "missing include directory"),
+            ({"include_dirs":["include/weather"], "headers":["private.h"]}, "falls outside"),
+            ({"requires":[]}, "capability"), ({"uses":["repeated","repeated"]}, "duplicate"),
+            ({"headers":["reading.c"]}, "expected .h"), ({"sources":[""]}, "nonempty")]:
+            with self.subTest(changes=changes):
+                write(self.product / "recorder/private.h", "/* private */")
+                write(self.product / "recorder/component.json", dict(self.module, **changes))
+                with self.assertRaisesRegex(ValueError, message):
+                    resolve(self.path, self.sdk)
+
+    def test_duplicate_manifest_references_between_target_and_product_share_one_definition(self):
+        self.target["manifests"] = ["../recorder/component.json"]
+        write(self.product / "boards/lab.json", self.target)
+        plan, _ = resolve(self.path, self.sdk)
+        self.assertEqual(plan["modules"], ["recorder"])
+        write(self.sdk / "profiles/host.json", {"schema":1,"id":"other","allows":[]})
+        with self.assertRaisesRegex(ValueError, "expected profile id host"):
             resolve(self.path, self.sdk)

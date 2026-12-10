@@ -220,21 +220,32 @@ def _hardware(project, target, inputs):
     data = target.data
     available = None
     default_board = inputs.roots["platform"] / "hardware/boards" / data["board"] / (data.get("revision", "") + ".json")
+    if "hardware" in data:
+        origin, board_key, _ = inputs.reference(data["hardware"], target.origin, target.path.parent, target.key)
+        rel = board_key.split("/", 1)[1]
+        data["hardware"] = ("@xplat/" if origin == "platform" else "") + rel
     if "hardware" in project or "hardware" in data or default_board.is_file():
         from .devices import load_hardware
         available = load_hardware(project.get("hardware", {}), data, inputs)
+    return effective_abi(data.get("abi", {}), available, target.key), available
+
+
+def effective_abi(declared, hardware, owner):
+    """Bind compiler choices to architectural facts. Fixed hardware properties cannot be overridden."""
     abi = {}
-    if available:
-        arch = available["architecture"]
+    if hardware:
+        arch = hardware["architecture"]
         abi.update({k: arch[k] for k in ("c_byte_bits", "endianness", "address_spaces") if k in arch})
         abi.update(arch.get("capabilities", {}))
-        abi.update(available["core"].get("capabilities", {}))
-    for key, value in data.get("abi", {}).items():
-        if key in abi and incompatible_abi({key: value}, abi):
-            raise ProjectError(f"{target.key}: declared ABI {key} disagrees with hardware")
-        if key not in abi:
+        abi.update(hardware["core"].get("capabilities", {}))
+    for key, value in declared.items():
+        if key == "endianness" and abi.get(key) == "compiler-defined" and value in ("big", "little"):
             abi[key] = value
-    return abi, available
+        elif key not in abi:
+            abi[key] = value
+        elif incompatible_abi({key: value}, abi):
+            raise ProjectError(f"{owner}: declared ABI {key} disagrees with hardware")
+    return abi
 
 
 def resolve(project_path, platform_root, *, target=None, profile=None):
@@ -312,6 +323,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         test["files"] = test_files
     plan = {"format": "xplat-build-ir-v1", "project_file": project_doc.key, "name": project["name"],
             "application": project["application"], "target": target_spec["id"], "profile": profile,
+            "owner": target_spec.get("owner", "platform-owned"),
             "board": target_spec["board"], "revision": target_spec.get("revision"), "domain": target_spec["domain"],
             "image": target_spec["image"], "test": test,
             "abi": abi, "budget": _budget(policy, target_spec, project),
