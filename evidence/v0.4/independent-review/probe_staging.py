@@ -61,11 +61,18 @@ def exercise(program):
         (bundle / "notes.txt").write_bytes(data)
         (bundle / "SHA256SUMS").write_bytes(checksums)
         draft_file = work / "draft.json"
-        draft = {"draft": True, "tag_name": "v0.4.0", "target_commitish": "1" * 40, "assets": []}
+        builder = {"inventory_sha256": digest(data), "sha256sums_sha256": digest(checksums)}
+        builders = {"format": "xplat-independent-rebuild-v1", "repository": "X-Gen-Lab/xplat",
+                    "source_revision": "1" * 40, "workflow_run_id": "123",
+                    "builders": {"first": builder, "second": builder.copy()}}
+        proof = work / "builders.json"
+        proof.write_text(json.dumps(builders, indent=2) + "\n")
+        body = "Qualified engineering release\n\n```json\n" + proof.read_text() + "```\n"
+        draft = {"draft": True, "tag_name": "v0.4.0", "target_commitish": "1" * 40, "assets": [], "body": body}
 
         def run(phase, expected):
             draft_file.write_text(json.dumps(draft))
-            result = subprocess.run([sys.executable, "-", bundle, draft_file, phase, "v0.4.0", "1" * 40],
+            result = subprocess.run([sys.executable, "-", bundle, draft_file, phase, "v0.4.0", "1" * 40, proof],
                                     input=program, capture_output=True, text=True)
             require((result.returncode == 0) == expected, f"{phase}: {result.stderr} {result.stdout}")
             return result.stdout.splitlines()
@@ -79,7 +86,13 @@ def exercise(program):
         run("stage", False)
         draft.update(assets=[], target_commitish="2" * 40)
         run("stage", False)
-        print("empty and complete draft, missing final asset, changed digest and changed commit checked offline")
+        draft.update(target_commitish="1" * 40, body="Receipt pending.")
+        run("stage", False)
+        draft["body"] = body.replace('"123"', '"124"')
+        run("stage", False)
+        draft["body"] = body + body
+        run("stage", False)
+        print("draft asset set, digest, commit, and missing, stale or duplicated builder records checked offline")
 
 
 if __name__ == "__main__":
