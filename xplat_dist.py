@@ -17,7 +17,7 @@ SDK_ROOTS = (
     "simulation", "tests/vectors", "tools", "evidence/esp32s3/tools.json",
 )
 CHECKOUT_TOOLS = {
-    "tools/build_docs.py", "tools/governance.py", "tools/release_checks.py", "tools/release_layout.py", "tools/release_matrix.py",
+    "tools/build_docs.py", "tools/governance.py", "tools/release_checks.py", "tools/release_coverage.py", "tools/release_layout.py", "tools/release_matrix.py",
     "tools/release_sbom.py", "tools/software_release.py", "tools/v03_coverage.py", "tools/v03_matrix.py",
     "tools/v03_release.py", "tools/v03_sbom.py",
 }
