@@ -15,7 +15,8 @@ SDK_ROOTS = (
     "packages", "planning", "ports", "profiles", "providers", "runtime", "schemas", "sdk",
     "simulation", "tests/vectors", "tools", "evidence/esp32s3/tools.json",
 )
-CHECKOUT_TOOLS = {"tools/v03_coverage.py", "tools/v03_matrix.py", "tools/v03_release.py", "tools/v03_sbom.py"}
+CHECKOUT_TOOLS = {"tools/build_docs.py", "tools/v03_coverage.py", "tools/v03_matrix.py",
+                  "tools/v03_release.py", "tools/v03_sbom.py"}
 
 
 def members(root):
@@ -31,7 +32,7 @@ def members(root):
 
 def tracked(root):
     listed = subprocess.check_output(["git", "ls-files", "-z", "--", *SDK_ROOTS], cwd=root).decode().split("\0")
-    return sorted(name for name in listed if name and name not in CHECKOUT_TOOLS)
+    return sorted(name for name in listed if name and name not in CHECKOUT_TOOLS and not name.startswith("tools/docs_site/"))
 
 
 @contextmanager
