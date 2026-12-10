@@ -1,0 +1,360 @@
+{
+  "version": "0.3.0",
+  "baseline": "56fe8d9775854b52f575f6dcadadecec013ed5d0",
+  "stages": [
+    {
+      "stage": "M0",
+      "issue": "XP-033",
+      "depends_on": [
+        "XP-029"
+      ],
+      "criteria": [
+        "四个责任边界、接口所有者、兼容迁移和 M0–M7 DAG 入库。",
+        "使用开发基准提交重测工程、资源和覆盖率，并给出验收命令。"
+      ],
+      "work": [
+        {
+          "id": "XP3-001",
+          "title": "架构与 ADR",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-002",
+          "title": "双路径清点",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-003",
+          "title": "术语",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-004",
+          "title": "依赖规则",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-005",
+          "title": "软件与资源基线",
+          "priority": "required"
+        }
+      ]
+    },
+    {
+      "stage": "M1",
+      "issue": "XP-034",
+      "depends_on": [
+        "XP-033"
+      ],
+      "criteria": [
+        "从仓外调用安装的 CLI，新增目标无需改 Resolver，新增受信后端无需改 CLI。",
+        "锁定构建按已配置 IR 执行，任何相关输入变化均拒绝且保留上次成功工件。"
+      ],
+      "work": [
+        {
+          "id": "XP3-010",
+          "title": "Host Engine 包化",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-011",
+          "title": "清单模型",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-012",
+          "title": "依赖和能力绑定",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-013",
+          "title": "确定性 Build IR",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-014",
+          "title": "目标、后端注册",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-015",
+          "title": "锁及来源",
+          "priority": "required"
+        }
+      ]
+    },
+    {
+      "stage": "M2",
+      "issue": "XP-030",
+      "depends_on": [
+        "XP-034"
+      ],
+      "criteria": [
+        "同一业务源使用 Stream、Time 和有预算的执行契约。",
+        "在 Linux、simavr、G474 FreeRTOS 模型复跑五条线路向量与超时。"
+      ],
+      "work": [
+        {
+          "id": "XP3-020",
+          "title": "Memory、Time、Status",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-021",
+          "title": "Stream、Packet、GPIO、UART",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-022",
+          "title": "执行与事件",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-023",
+          "title": "裸机执行器",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-024",
+          "title": "FreeRTOS 执行器",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-025",
+          "title": "POSIX 执行器",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-026",
+          "title": "同源 Link 契约",
+          "priority": "required"
+        }
+      ]
+    },
+    {
+      "stage": "M3",
+      "issue": "XP-031",
+      "depends_on": [
+        "XP-034"
+      ],
+      "criteria": [
+        "两个 UART 实例按产品逻辑名生成可执行静态绑定。",
+        "Pin、DMA、Timer、Clock 和 Trigger 的合法及冲突场景可重放，并指出板修订和申请者。"
+      ],
+      "work": [
+        {
+          "id": "XP3-030",
+          "title": "硬件对象与约束",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-031",
+          "title": "硬件包",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-032",
+          "title": "Provider 实例",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-033",
+          "title": "Pin/DMA/Timer",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-034",
+          "title": "Clock/Trigger",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-035",
+          "title": "初始化图",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-036",
+          "title": "静态代码生成",
+          "priority": "required"
+        }
+      ]
+    },
+    {
+      "stage": "M4",
+      "issue": "XP-032",
+      "depends_on": [
+        "XP-034"
+      ],
+      "criteria": [
+        "Host、AVR、G474 裸机/FreeRTOS、8051 都有真实链接和实际宿主/模型执行记录。",
+        "指定 8051/SDCC 内存模型使用 CODE 与 RAM，拒绝不满足的 ABI。"
+      ],
+      "work": [
+        {
+          "id": "XP3-040",
+          "title": "AVR 统一 IR",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-041",
+          "title": "GNU Arm 统一 IR",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-042",
+          "title": "GNU Host 统一 IR",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-043",
+          "title": "8051 SDCC",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-044",
+          "title": "CH32 扩展",
+          "priority": "extension"
+        },
+        {
+          "id": "XP3-045",
+          "title": "ESP-IDF 原生扩展",
+          "priority": "extension"
+        },
+        {
+          "id": "XP3-046",
+          "title": "Zephyr 原生扩展",
+          "priority": "extension"
+        }
+      ]
+    },
+    {
+      "stage": "M5",
+      "issue": "XP-036",
+      "depends_on": [
+        "XP-034"
+      ],
+      "criteria": [
+        "锁定上游提交、许可证及输入摘要，至少一个真实外部组件从仓外消费。",
+        "分别核对 Nexus、XLink、Universal Boot 的公开接口/格式；离线恢复和篡改拒绝有证据。"
+      ],
+      "work": [
+        {
+          "id": "XP3-050",
+          "title": "外部包约定",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-051",
+          "title": "Nexus 消费",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-052",
+          "title": "XLink 适配",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-053",
+          "title": "Universal Boot 工件",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-054",
+          "title": "原生 SDK 锁",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-055",
+          "title": "离线恢复与许可证",
+          "priority": "required"
+        }
+      ]
+    },
+    {
+      "stage": "M6",
+      "issue": "XP-037",
+      "depends_on": [
+        "XP-030",
+        "XP-031",
+        "XP-032",
+        "XP-036"
+      ],
+      "criteria": [
+        "从一个仓外产品描述构建实际成员镜像，板身份、依赖和每个镜像的锁可反查。",
+        "重复打包一致；错板、工件被改及中途失败均拒绝发布。"
+      ],
+      "work": [
+        {
+          "id": "XP3-060",
+          "title": "产品和多板身份",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-061",
+          "title": "逐板组合构建",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-062",
+          "title": "工件与产品验证",
+          "priority": "required"
+        }
+      ]
+    },
+    {
+      "stage": "M7",
+      "issue": "XP-038",
+      "depends_on": [
+        "XP-037"
+      ],
+      "criteria": [
+        "五个 P0 元组和十二条软件验收项逐条有证据；关闭 P0/P1 发布阻塞，冻结标签与产物。",
+        "干净环境独立重建；软件和实物资格分别列出。"
+      ],
+      "work": [
+        {
+          "id": "XP3-070",
+          "title": "独立复核和负向用例",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-071",
+          "title": "可复现软件包与 SBOM",
+          "priority": "required"
+        },
+        {
+          "id": "XP3-072",
+          "title": "发布判定及移交",
+          "priority": "required"
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "host": "host_process",
+    "avr": "simavr",
+    "g474-bare": "renode",
+    "g474-freertos": "renode",
+    "8051": "s51"
+  },
+  "release_checks": [
+    "external_component",
+    "external_target",
+    "external_backend",
+    "shared_application",
+    "reject_capability",
+    "resource_owners",
+    "reachable_inputs",
+    "locked_input_drift",
+    "binding_trace",
+    "evidence_class",
+    "independent_rebuild",
+    "blocking_defects"
+  ],
+  "quality": {
+    "resolver_and_resource_branch_percent": 90,
+    "portable_contract_line_percent": 90,
+    "nano_heap_symbols": 0,
+    "reference_business_chip_ifdefs": 0
+  }
+}

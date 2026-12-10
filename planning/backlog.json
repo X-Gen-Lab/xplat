@@ -29,6 +29,11 @@
       "id": "G5",
       "title": "可复现发布与移交",
       "description": "锁定候选提交，独立重建、验签、复跑全矩阵，获准签发、交付并进入维护。"
+    },
+    {
+      "id": "V03",
+      "title": "v0.3.0 可组合平台软件交付",
+      "description": "M0–M7 跟踪软件装配和可复现验收；原有 G0–G5 继续跟踪产品实物和生产资格。"
     }
   ],
   "tasks": [
@@ -641,7 +646,8 @@
       "depends_on": [
         "XP-006",
         "XP-011",
-        "XP-029"
+        "XP-029",
+        "XP-034"
       ],
       "acceptance": [
         "同一产品组件声明 stream 和 monotonic 需求，Host、AVR 裸机和 G474 FreeRTOS 三个目标通过统一 CLI 选择执行器及传输后端。",
@@ -659,7 +665,8 @@
       "milestone": "G2",
       "area": "build",
       "depends_on": [
-        "XP-029"
+        "XP-029",
+        "XP-034"
       ],
       "acceptance": [
         "将已维护的板卡、引脚、定时器与 DMA 资源模型接入 configure，解析产品实例请求并把选择写入锁。",
@@ -677,7 +684,8 @@
       "milestone": "G2",
       "area": "bsp",
       "depends_on": [
-        "XP-029"
+        "XP-029",
+        "XP-034"
       ],
       "acceptance": [
         "一个明确的 8051 型号与 SDCC 内存模型通过同一入口交叉构建，ROM 常量读取经过显式接口。",
@@ -687,6 +695,104 @@
         "芯片和编译器版本、工程清单、map、指令模型向量输出与兼容矩阵更新。"
       ],
       "role": "AI BSP 与编译器工程师",
+      "state": "planned"
+    },
+    {
+      "id": "XP-033",
+      "title": "冻结架构、迁移地图和基线",
+      "milestone": "V03",
+      "area": "architecture",
+      "depends_on": [
+        "XP-029"
+      ],
+      "acceptance": [
+        "四个责任边界、接口所有者、兼容迁移和 M0–M7 DAG 入库。",
+        "使用开发基准提交重测工程、资源和覆盖率，并给出验收命令。"
+      ],
+      "evidence": [
+        "docs/v0.3/architecture.md",
+        "planning/v0.3.json"
+      ],
+      "role": "AI 架构负责人",
+      "state": "done"
+    },
+    {
+      "id": "XP-034",
+      "title": "用可安装的 Host Engine、目标注册和 Build IR 驱动构建",
+      "milestone": "V03",
+      "area": "build",
+      "depends_on": [
+        "XP-033"
+      ],
+      "acceptance": [
+        "从仓外调用安装的 CLI，新增目标无需改 Resolver，新增受信后端无需改 CLI。",
+        "锁定构建按已配置 IR 执行，任何相关输入变化均拒绝且保留上次成功工件。"
+      ],
+      "evidence": [
+        "docs/v0.3/architecture.md",
+        "planning/v0.3.json"
+      ],
+      "role": "AI 构建工程师",
+      "state": "planned"
+    },
+    {
+      "id": "XP-036",
+      "title": "消费独立项目及原生工程工件",
+      "milestone": "V03",
+      "area": "integration",
+      "depends_on": [
+        "XP-034"
+      ],
+      "acceptance": [
+        "锁定上游提交、许可证及输入摘要，至少一个真实外部组件从仓外消费。",
+        "分别核对 Nexus、XLink、Universal Boot 的公开接口/格式；离线恢复和篡改拒绝有证据。"
+      ],
+      "evidence": [
+        "docs/v0.3/architecture.md",
+        "planning/v0.3.json"
+      ],
+      "role": "AI 集成工程师",
+      "state": "planned"
+    },
+    {
+      "id": "XP-037",
+      "title": "机器人产品清单到多板可验证工件",
+      "milestone": "V03",
+      "area": "product",
+      "depends_on": [
+        "XP-030",
+        "XP-031",
+        "XP-032",
+        "XP-036"
+      ],
+      "acceptance": [
+        "从一个仓外产品描述构建实际成员镜像，板身份、依赖和每个镜像的锁可反查。",
+        "重复打包一致；错板、工件被改及中途失败均拒绝发布。"
+      ],
+      "evidence": [
+        "docs/v0.3/architecture.md",
+        "planning/v0.3.json"
+      ],
+      "role": "AI 产品工程师",
+      "state": "planned"
+    },
+    {
+      "id": "XP-038",
+      "title": "独立验证并发布可组合平台软件版本",
+      "milestone": "V03",
+      "area": "release",
+      "depends_on": [
+        "XP-037"
+      ],
+      "acceptance": [
+        "五个 P0 元组和十二条软件验收项逐条有证据；关闭 P0/P1 发布阻塞，冻结标签与产物。",
+        "干净环境独立重建；软件和实物资格分别列出。"
+      ],
+      "evidence": [
+        "docs/v0.3/architecture.md",
+        "planning/v0.3.json"
+      ],
+      "role": "AI 发布负责人",
       "state": "planned"
     }
   ]

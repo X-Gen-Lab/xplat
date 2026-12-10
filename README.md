@@ -14,6 +14,10 @@
 | 重放芯片仿真或准备实板测试 | [AVR](ports/avr/README.md)、[STM32G4](ports/g474/README.md)、[ESP32-S3](ports/esp32s3/README.md) |
 | 审查升级、主机端签名与信任边界 | [A/B 状态模型](simulation/README.md)、[发布验签](docs/发布验签.md) |
 
+## v0.3 可组合平台迭代
+
+从[架构冻结、迁移与验收](docs/v0.3/architecture.md)查看五个必测目标、Build IR 的所有权与各阶段入口。[可执行工作包清单](planning/v0.3.json)关联现有通信、板级资源和 8051 任务。
+
 ## 当前工程预览
 
 从 [28 项任务交接](docs/engineering/delivery-status.md) 查看每个阶段已经能重放的功能和下一项实物条件。[仓外建项与工具诊断](docs/engineering/workspace.md) · [三板协议联调](fleet/README.md) · [工位与单机追溯](docs/engineering/factory.md) · [首版更新布局](docs/engineering/update-layouts.md)
