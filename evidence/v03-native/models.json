@@ -1,7 +1,7 @@
 {
   "format": "xplat-native-model-replay-v1",
   "level": "software-model",
-  "comparison": "Wheel installed into a fresh environment. For each framework its own bootstrap environment was provisioned, then two separately copied external projects were configured, compiled and executed on one Linux x86-64 host. Every member of the two published image directories was compared byte-for-byte.",
+  "comparison": "A freshly installed wheel built and executed two separately copied external consumers per framework on Linux x86-64, under independent SDK checkout paths. Both SDK trees matched each target commit. The second Zephyr checkout also carried the v4.2.0 release tag absent from the first one. The two published image directories for each framework were byte-identical, including locks and link maps.",
   "model_runs": [
     {
       "framework": "esp-idf",
@@ -26,8 +26,8 @@
         "scope": "ESP-IDF application binary"
       },
       "selected_artifacts": {
-        "app.elf": "0cc63727b4faf7ca0bc7e689a7d74e9c8faba34f91fc40d11e7badfc37c2f904",
-        "app.bin": "dc6a4039a9c304167c2c270f1910c836c8ccef9568a2f65c1246e94a1594b3e4",
+        "app.elf": "1d7bd780b06b30ee20d4fcfa7c1b1fe4741532451f84fd95e9342f8200db2e58",
+        "app.bin": "31ed1922c95b610228c7bf2bb771d7aa1afbabdb115c83ada7ce1435eee8f595",
         "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
         "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
       },
@@ -58,7 +58,9 @@
         "escaped",
         "bad-abc-crc",
         "abc"
-      ]
+      ],
+      "resolved_sdk_version": "v5.4.2",
+      "application_version": "0.3.0"
     },
     {
       "framework": "zephyr",
