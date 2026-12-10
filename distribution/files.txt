@@ -121,6 +121,7 @@ hardware/targets/g474-freertos.json
 hardware/targets/host.json
 hardware/targets/zephyr-native.json
 hardware/update-layouts.json
+licenses/Apache-2.0.txt
 licenses/BearSSL-MIT.txt
 licenses/FreeRTOS-Kernel.txt
 licenses/GCC-runtime-exception.txt

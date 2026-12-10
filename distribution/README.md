@@ -21,7 +21,7 @@ python -c "from importlib.metadata import distribution; print(distribution('xpla
 
 | 实物或引用 | 交付方式 | 来源与适用范围 |
 | --- | --- | --- |
-| FreeRTOS-Kernel 与 G474 Boot 的源码归档 | `packages/cache/` 内两份冻结的归档 | 归档内保留原始 Notices，含 FreeRTOS、Universal Boot、BearSSL。 |
+| FreeRTOS-Kernel 与 G474 Boot 的源码归档 | `packages/cache/` 内两份冻结的归档 | G474 采用 MIT 授权的 FreeRTOS 内核子集。完整 FreeRTOS 源归档的 RP2040 和 AVR32 等端口带有 BSD-3-Clause 条款，Xtensa ESP32 端口以 Apache-2.0 授权，全文随包保存在 `licenses/Apache-2.0.txt`。Boot 源归档保留 Universal Boot、BearSSL 的原始通知。 |
 | AVR 工具链运行库 | 由产品构建机提供，已链接对象随相应固件交付 | `licenses/avr-libc.txt` 和 GCC 条款适用于相应组件。每镜像的锁和链接图记录使用情况。 |
 | SDCC 8051 运行库 | 构建机提供；XP-032 参考镜像链接八个库对象 | `licenses/SDCC-MCS51-runtime.json` 记录两版 Debian 包、SHA-256、对象、来源文件和许可文本路径。 |
 | M5 外部组件 | 通过固定提交和文件摘要在消费者工作区恢复 | `components/adapters/upstream.lock.json` 记录 Nexus、XLink、Universal Boot 的原始来源与许可状态。XLink 已登记为 `NOASSERTION`，本发行闭包只收录本仓适配器与引用。 |

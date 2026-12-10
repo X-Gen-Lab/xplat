@@ -40,6 +40,21 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(toolchain["packages"][package], version["package_sha256"])
             self.assertEqual(toolchain["artifacts"]["link.map"], version["map_sha256"])
 
+    def test_freertos_source_archive_carries_port_specific_notices(self):
+        package = ROOT / "packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
+        with tarfile.open(package) as archive:
+            files = {item.name.split("/", 1)[1]: item for item in archive if item.isfile()}
+            esp_port = archive.extractfile(files["portable/ThirdParty/GCC/Xtensa_ESP32/include/port_systick.h"])
+            rp_notice = archive.extractfile(files["portable/ThirdParty/GCC/RP2040/LICENSE.md"])
+            avr_port = archive.extractfile(files["portable/GCC/AVR32_UC3/exception.S"])
+            self.assertIn(b"SPDX-License-Identifier: Apache-2.0", esp_port.read())
+            self.assertIn(b"BSD-3-Clause", rp_notice.read())
+            self.assertIn(b"MIT AND BSD-3-Clause", avr_port.read())
+        apache = "licenses/Apache-2.0.txt"
+        self.assertIn(apache, xplat_dist.members(ROOT))
+        self.assertEqual(hashlib.sha256((ROOT / apache).read_bytes()).hexdigest(),
+                         "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30")
+
     @unittest.skipUnless(HAVE_BUILD_TOOLS, "PEP 517 release test needs setuptools, wheel and pip")
     def test_git_free_source_and_sdist_produce_the_same_installable_wheel(self):
         with tempfile.TemporaryDirectory(prefix="xplat release ") as tmp:
