@@ -9,13 +9,12 @@ int main(int argc, char** argv) {
     elf_firmware_t image = {0};
     avr_ioport_state_t pins = {0};
     avr_t* avr;
-    const uint8_t outputs = (1u << 1) | (1u << 5);
-    uint8_t expected;
+    char port;
     int ok;
-    if (argc != 3 || (strcmp(argv[2], "low") && strcmp(argv[2], "high")) ||
+    if (argc != 3 || strlen(argv[2]) != 1 || !strchr("BCD", argv[2][0]) ||
         elf_read_firmware(argv[1], &image) != 0)
         return 1;
-    expected = (uint8_t)(strcmp(argv[2], "high") == 0 ? outputs : (1u << 1));
+    port = argv[2][0];
     avr = avr_make_mcu_by_name("atmega328p");
     if (!avr || avr_init(avr) != 0)
         return 1;
@@ -26,10 +25,10 @@ int main(int argc, char** argv) {
         if (state == cpu_Done || state == cpu_Crashed)
             break;
     }
-    ok = avr_ioctl(avr, AVR_IOCTL_IOPORT_GETSTATE('B'), &pins) == 0 &&
-         pins.ddr == outputs && pins.port == expected;
-    printf("ATmega328P simavr DDRB=%02x PORTB=%02x\n", (unsigned)pins.ddr,
-           (unsigned)pins.port);
+    ok = avr_ioctl(avr, AVR_IOCTL_IOPORT_GETSTATE(port), &pins) == 0;
+    if (ok)
+        printf("DDR%c=%02x PORT%c=%02x cycles=%llu\n", port, (unsigned)pins.ddr,
+               port, (unsigned)pins.port, (unsigned long long)avr->cycle);
     avr_terminate(avr);
     return ok ? 0 : 1;
 }

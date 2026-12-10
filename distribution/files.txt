@@ -93,6 +93,7 @@ examples/robot/product.json
 examples/stream-transfer/app/component.json
 examples/stream-transfer/app/main.c
 examples/stream-transfer/project.json
+examples/stream-transfer/vectors.json
 fleet/README.md
 fleet/__init__.py
 fleet/__main__.py
@@ -304,6 +305,7 @@ xplat_engine/common.py
 xplat_engine/device_binding.py
 xplat_engine/devices.py
 xplat_engine/executors/__init__.py
+xplat_engine/executors/avr_pins.py
 xplat_engine/executors/dual_uart_renode.py
 xplat_engine/executors/esp32s3_qemu.py
 xplat_engine/executors/host.py
@@ -311,6 +313,7 @@ xplat_engine/executors/link_avr.py
 xplat_engine/executors/link_posix.py
 xplat_engine/executors/link_renode.py
 xplat_engine/executors/renode_rv32.py
+xplat_engine/executors/stream_vectors.py
 xplat_engine/executors/ucsim.py
 xplat_engine/executors/zephyr_native.py
 xplat_engine/hardware.py

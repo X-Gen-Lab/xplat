@@ -36,5 +36,16 @@
         "enable": "power"
       }
     }
+  },
+  "tests": {
+    "avr": {
+      "executor": "avr-pins",
+      "port": "B",
+      "ddr": 34,
+      "value": 34,
+      "files": {
+        "probe": "@xplat/examples/hardware/pin-output/probe.c"
+      }
+    }
   }
 }
