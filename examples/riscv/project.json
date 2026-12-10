@@ -1,0 +1,36 @@
+{
+  "schema": 2,
+  "name": "riscv-telemetry",
+  "target": "ch32v203",
+  "profile": "tiny",
+  "application": "example.telemetry",
+  "manifests": [
+    "@xplat/examples/composition/app/component.json",
+    "@xplat/examples/composition/telemetry/component.json",
+    "@xplat/contracts/service/crc16/component.json",
+    "@xplat/sdk/include/crc16-component.json",
+    "@xplat/providers/checksum/bitwise/provider.json",
+    "@xplat/providers/checksum/nibble/provider.json"
+  ],
+  "providers": {
+    "checksum.crc16": "crc.bitwise"
+  },
+  "tests": {
+    "ch32v203": {
+      "executor": "renode_rv32",
+      "files": {
+        "model": "@xplat/providers/hardware/ch32v203/cpu-memory.repl"
+      },
+      "probes": {
+        "xplat_example_complete": [
+          8,
+          1
+        ],
+        "xplat_example_crc": [
+          16,
+          58291
+        ]
+      }
+    }
+  }
+}
