@@ -6,6 +6,9 @@ on:
         type: boolean
         default: false
     outputs:
+      sums_digest:
+        description: SHA-256 of SHA256SUMS for the complete candidate
+        value: ${{ jobs.rebuild.outputs.sums_digest }}
       inventory:
         description: SHA-256 of the reference and external composition inventories
         value: ${{ jobs.rebuild.outputs.inventory }}
@@ -21,6 +24,7 @@ jobs:
     timeout-minutes: 35
     outputs:
       inventory: ${{ steps.build.outputs.digest }}
+      sums_digest: ${{ steps.build.outputs.sums_digest }}
     steps:
       - name: Install the pinned Ubuntu snapshot toolchain
         shell: bash
@@ -67,6 +71,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Link an external application against both CRC providers on all three composition targets
         shell: bash
         run: |
@@ -108,20 +113,27 @@ jobs:
           echo "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c  $archive" | sha256sum -c -
           tar -xzf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/renode_1.17.1-portable" >> "$GITHUB_PATH"
-      - name: Build all six software release assets from a clean source checkout
+      - name: Download the two native model receipts from this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: native-*
+          path: ${{ runner.temp }}/native-evidence
+      - name: Build the software candidate from an immutable checkout
         shell: bash
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          python3 tools/v03_release.py --revision HEAD --out "$RUNNER_TEMP/v03-release"
-          (cd "$RUNNER_TEMP/v03-release" && sha256sum -c SHA256SUMS)
-          cat "$RUNNER_TEMP/v03-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          receipts="$RUNNER_TEMP/native-evidence"
+          for target in esp32s3-idf zephyr-native; do mv "$receipts/native-$target" "$receipts/$target"; done
+          python3 tools/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
+          (cd "$RUNNER_TEMP/software-release" && sha256sum -c SHA256SUMS)
+          cat "$RUNNER_TEMP/software-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve one copy of the release for download
         if: inputs.publish_bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: v03-software-release
-          path: ${{ runner.temp }}/v03-release/
+          name: xplat-software-release
+          path: ${{ runner.temp }}/software-release/
           if-no-files-found: error
           retention-days: 14
       - name: Rebuild all seven target configurations and compare restored files
@@ -132,5 +144,6 @@ jobs:
           python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
-          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/v03-release/SHA256SUMS" | sha256sum | cut -d' ' -f1)
+          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/software-release/SHA256SUMS" | sha256sum | cut -d' ' -f1)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "sums_digest=$(sha256sum "$RUNNER_TEMP/software-release/SHA256SUMS" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

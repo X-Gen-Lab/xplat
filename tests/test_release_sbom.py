@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile, ZipInfo
 
-from tools import v03_sbom as sbom
+from tools import release_sbom as sbom
 
 
 class InventoryTests(unittest.TestCase):
@@ -15,12 +15,12 @@ class InventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             assets = Path(temp)
             (assets / "firmware").write_bytes(b"image")
-            output = assets / sbom.SPDX
+            output = assets / "report.spdx.json"
             sbom.publish(output, b"first", assets, {"firmware"}, {"firmware": b"image"})
             self.assertEqual(output.read_bytes(), b"first")
             (assets / "firmware").write_bytes(b"replaced")
             with self.assertRaisesRegex(ValueError, "asset changed"):
-                sbom.publish(output, b"second", assets, {"firmware", sbom.SPDX}, {"firmware": b"image"})
+                sbom.publish(output, b"second", assets, {"firmware", "report.spdx.json"}, {"firmware": b"image"})
             self.assertEqual(output.read_bytes(), b"first")
 
     def test_bad_archive_members_are_rejected_without_extraction(self):
@@ -68,6 +68,7 @@ class InventoryTests(unittest.TestCase):
     def test_analyzed_file_group_has_spdx_verification_code(self):
         class Source:
             epoch = 0
+            layout = sbom.Layout("1.0.0", "robot", "1.0.0")
         inv = sbom.Inventory()
         asset = inv.pkg("Asset", "firmware", "Firmware files", "1")
         inv.file("one.bin", b"one", asset)
