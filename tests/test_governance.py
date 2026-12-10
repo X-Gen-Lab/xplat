@@ -1,0 +1,194 @@
+"""Exercise software promotion against real, isolated Git objects."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from tools import governance as gate
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class PromotionTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.write("base", b"baseline")
+        base = self.commit()
+        original = Path(__file__).resolve().parents[1]
+        self.plan = json.loads((original / "planning/iteration.json").read_bytes())
+        self.plan["baseline"] = base
+        self.plan["defects"] = []
+        self.backlog = json.loads((original / "planning/backlog.json").read_bytes())
+        for name in self.plan["authorities"].values():
+            self.write(name, b"fixture authority")
+        for task in self.backlog["tasks"]:
+            if task["milestone"] == self.plan["milestone"]:
+                task["state"] = "REVIEW"
+                for name in task["evidence"]:
+                    self.write(name, b"fixture evidence")
+        self.write("evidence/testing/result.txt", b"fixture independent observation")
+        self.write("planning/iteration.json", self.plan)
+        self.write("planning/backlog.json", self.backlog)
+        self.source = self.commit()
+
+    def write(self, name, content):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content if isinstance(content, bytes) else json.dumps(content).encode())
+
+    def git(self, *arguments):
+        return subprocess.check_output(["git", *arguments], cwd=self.root, text=True).strip()
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("commit", "-qm", "test snapshot")
+        return self.git("rev-parse", "HEAD")
+
+    def receipt(self, role, revision):
+        criteria = [key for key, row in self.plan["criteria"].items() if row["evaluator"] == role]
+        if role == "release":
+            criteria = ["review", "qa"]
+        checks = []
+        for criterion in criteria:
+            name = gate.receipt_path(self.plan, criterion) if role == "release" else "evidence/testing/result.txt"
+            checks.append(dict(criterion=criterion, command="fixture run", observed="observed fixture output",
+                               evidence=name, sha256=sha((self.root / name).read_bytes())))
+        return dict(schema=1, role=role, actor=self.plan["roles"][gate.EVALUATORS[role]], source_revision=revision,
+                    outcome="PASS", checks=checks)
+
+    def approve(self):
+        for role in ("review", "qa"):
+            self.write(gate.receipt_path(self.plan, role), self.receipt(role, self.source))
+        first = self.commit()
+        self.write(gate.receipt_path(self.plan, "release"), self.receipt("release", first))
+        for task in self.backlog["tasks"]:
+            if task["milestone"] == self.plan["milestone"]:
+                task["state"] = "DONE"
+        self.write("planning/backlog.json", self.backlog)
+        return self.commit()
+
+    def gate(self, action):
+        return gate.check(self.root, "HEAD", action)
+
+    def test_release_accepts_independent_committed_observations(self):
+        self.approve()
+        self.assertEqual(len(self.gate("release")["accepted"]), 10)
+
+    def test_absent_receipt_missing_evidence_and_spurious_task(self):
+        with self.assertRaisesRegex(ValueError, "review.json"):
+            self.gate("candidate")
+        last = self.backlog["tasks"][-1].copy()
+        last.update(id="XP-extra", title="spurious completion", state="DONE", evidence=["missing.md"])
+        self.backlog["tasks"].append(last)
+        self.write("planning/backlog.json", self.backlog)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "missing.md|uncovered"):
+            self.gate("validate")
+
+    def test_review_does_not_follow_symbolic_evidence(self):
+        location = self.root / "evidence/testing/alias"
+        location.symlink_to("result.txt")
+        revision = self.commit()
+        rec = self.receipt("review", revision)
+        rec["checks"][0]["evidence"] = "evidence/testing/alias"
+        self.write(gate.receipt_path(self.plan, "review"), rec)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "regular"):
+            self.gate("candidate")
+
+    def test_receipt_rejects_wrong_actor_duplicate_checks_and_corrupt_digest(self):
+        for field in ("actor", "duplicate", "digest", "escape"):
+            with self.subTest(field=field):
+                rec = self.receipt("review", self.source)
+                if field == "actor":
+                    rec["actor"] = self.plan["roles"]["host_engineer"]
+                elif field == "duplicate":
+                    rec["checks"].append(rec["checks"][0])
+                elif field == "escape":
+                    rec["checks"][0]["evidence"] = "../evidence"
+                else:
+                    rec["checks"][0]["sha256"] = "0" * 64
+                self.write(gate.receipt_path(self.plan, "review"), rec)
+                self.commit()
+                with self.assertRaisesRegex(ValueError, "actor|duplicate|digest|path"):
+                    self.gate("candidate")
+
+    def test_source_and_task_acceptance_cannot_drift(self):
+        approved = self.approve()
+        for name, body in [("new.c", b"int changed;"), ("planning/backlog.json", None)]:
+            with self.subTest(name=name):
+                self.git("reset", "--hard", approved)
+                changed = json.loads(json.dumps(self.backlog))
+                changed["tasks"][-1]["acceptance"] = ["relaxed criterion"]
+                self.write(name, changed if body is None else body)
+                self.commit()
+                with self.assertRaisesRegex(ValueError, "changed|drift|reviewed"):
+                    self.gate("release")
+
+    def test_distinct_roles_and_software_blocker(self):
+        self.plan["defects"] = [dict(id="ERR", state="OPEN", severity="P1", task="XP-049",
+                                     problem="fixture problem", evidence="evidence/testing/result.txt")]
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "ERR"):
+            self.gate("candidate")
+        self.plan["roles"]["independent_qa"] = self.plan["roles"]["release_manager"]
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "independent"):
+            self.gate("validate")
+
+    def test_assets_require_correct_revision_scope_inventory_and_two_builds(self):
+        revision = self.approve()
+        assets = self.root / "assets"
+        assets.mkdir()
+        qualification = dict(format="xplat-software-qualification-v1", version=self.plan["version"],
+                             source_revision=revision, scope="software", records=[{"test": "observed"}],
+                             physical_hil="BLOCKED", production="BLOCKED")
+        self.write("assets/support-matrix.json", b"{}")
+
+        def seal():
+            self.write("assets/qualification.json", qualification)
+            names = ("qualification.json", "support-matrix.json")
+            sums = "".join(f"{sha((assets / n).read_bytes())}  {n}\n" for n in names).encode()
+            self.write("assets/SHA256SUMS", sums)
+            build = dict(sha256sums_sha256=sha(sums), inventory_sha256="a" * 64)
+            return dict(format="xplat-independent-rebuild-v1", repository="X-Gen-Lab/xplat",
+                        source_revision=revision, workflow_run_id="41", builders=dict(first=build, second=build.copy()))
+
+        def verify():
+            gate.verify_assets(assets, self.plan, revision)
+        receipt = seal()
+        self.write("builders.json", receipt)
+        with patch.dict(os.environ, XPLAT_REBUILD_RECEIPT=str(self.root / "builders.json"), XPLAT_REBUILD_RUN_ID="41"):
+            verify()
+            receipt["builders"]["second"]["inventory_sha256"] = "b" * 64
+            self.write("builders.json", receipt)
+            with self.assertRaisesRegex(ValueError, "builders"):
+                verify()
+            self.write("builders.json", seal())
+            self.write("assets/extra", b"unlisted")
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                verify()
+            (assets / "extra").unlink()
+            self.write("assets/support-matrix.json", b"changed bytes")
+            with self.assertRaisesRegex(ValueError, "digest"):
+                verify()
+            for key, value in (("source_revision", self.source), ("physical_hil", "PASS"), ("scope", "factory")):
+                old = qualification[key]
+                qualification[key] = value
+                self.write("builders.json", seal())
+                with self.assertRaisesRegex(ValueError, "qualification"):
+                    verify()
+                qualification[key] = old
