@@ -13,6 +13,55 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ModuleContracts(unittest.TestCase):
+    def test_board_table_and_embedded_blob_are_frozen_inputs(self):
+        with tempfile.TemporaryDirectory(prefix="xplat board ") as tmp:
+            work = Path(tmp)
+            target = json.loads((ROOT / "hardware/targets/host.json").read_bytes())
+            target.update(id="lab", board="lab", files={"linker": "layout.ld"})
+            (work / "app.json").write_text(json.dumps(dict(schema=2, id="app", kind="component", version="1.0.0",
+                    sources=["app.c"], headers=[], dependencies=[], provides={}, requires={}, uses=[])))
+            (work / "project.json").write_text(json.dumps(dict(schema=2, name="sample", target="lab",
+                    profile="host", application="app", target_manifests=["target.json"],
+                    manifests=["app.json"], providers={})))
+            (work / "table.ld").write_text("SECTIONS { .board : { calibration = ABSOLUTE(17); } } INSERT AFTER .text;\n")
+            # A normal linker or assembler can open an untracked data file by its absolute name.
+            (work / "layout.ld").write_text(f'INCLUDE "{work}/table.ld"\n')
+            (work / "cal.bin").write_bytes(bytes([23]))
+            main = ('#include <stdint.h>\nextern const unsigned char calibration[], data[];\n'
+                    '__asm__(".pushsection .rodata\\n.globl data\\ndata:\\n.incbin \\"CAL_FILE\\"\\n.popsection");\n'
+                    'int main(void) { return (uintptr_t)calibration != 17 || data[0] != 23; }\n')
+            (work / "app.c").write_text(main.replace("CAL_FILE", str(work / "cal.bin")))
+            (work / "target.json").write_text(json.dumps(target))
+            def run(*args):
+                return subprocess.run([sys.executable, ROOT / "xplat.py", *args], cwd=work, capture_output=True,
+                                      text=True)
+
+            rejected = run("test")
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("undeclared GNU assembler input", rejected.stderr)
+            target["files"]["calibration"] = "cal.bin"
+            (work / "target.json").write_text(json.dumps(target))
+            (work / "app.c").write_text(main.replace("CAL_FILE", "project/cal.bin"))
+            rejected = run("test")
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("undeclared GNU linker input", rejected.stderr)
+            self.assertFalse((work / "build/lab/current").exists())
+            target["files"]["addresses"] = "table.ld"
+            (work / "target.json").write_text(json.dumps(target))
+            (work / "layout.ld").write_text("INCLUDE table.ld\n")
+            accepted = run("test")
+            self.assertEqual(accepted.returncode, 0, accepted.stderr)
+            current = (work / "build/lab/current").resolve()
+            for name in ("table.ld", "cal.bin"):
+                path = work / name
+                before = path.read_bytes()
+                path.write_bytes(before + b"\n")
+                stale = run("test", "--locked")
+                self.assertNotEqual(stale.returncode, 0)
+                self.assertIn("lock input digest changed", stale.stderr)
+                self.assertEqual((work / "build/lab/current").resolve(), current)
+                path.write_bytes(before)
+
     def test_gnu_compiler_detects_incompatible_byte_order_and_representation(self):
         env = build_env()
         actual = gnu.compiler_abi("gcc", [], {}, env)

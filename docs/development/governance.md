@@ -58,7 +58,9 @@ export XPLAT_REBUILD_RUN_ID=123456
 python3 tools/software_release.py --revision HEAD --verify /path/to/qualified-assets
 ```
 
-在当前提交复建两个原生目标时，分别准备 SDK，运行以下命令。安装依赖和宿主平台要求见[原生 CI](../../.github/workflows/native-adapters.yml)。
+复建原生发行环境需 Ubuntu 24.04 x86-64、GNU C/C++、Binutils、Make、Git 和原生 CI 所列模型库。CI 选用 CPython 3.12.16，GitHub Actions 对应的 Ubuntu 解释器归档 SHA-256 为 `dec61ed20cd3e71143f1642ef9966945dea8ae4f3e96b306205a710da4f2191a`。激活该解释器后，在当前提交分别准备 SDK 并运行以下命令。[原生 CI](../../.github/workflows/native-adapters.yml) · [CPython 发行归档](https://github.com/actions/python-versions/releases/tag/3.12.16-40260402378)
+
+该宿主组合的安装脚本按各框架清单中的 PyPI 版本和 SHA-256 下载 wheel 或源归档，以单独冻结的 PEP 517 环境构建源归档，再离线安装，并复核厂商 SDK 的依赖约束。为离线恢复，可以预先缓存清单对应的 PyPI 文件并设置 pip 的 `PIP_NO_INDEX` 与 `PIP_FIND_LINKS`。其他宿主组合继续按 SDK 需求选择本机依赖，其安装结果以实际锁为准。[Zephyr Python 清单](../../tools/ci/zephyr-python312-ubuntu24.txt) · [ESP-IDF Python 清单](../../tools/ci/esp-idf-python312-ubuntu24.txt) · [构建依赖](../../tools/ci/wheel-build-python312-ubuntu24.txt)
 
 ```sh
 work=$(mktemp -d)

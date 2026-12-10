@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
 from xplat_engine.common import file_hash, require, sha
@@ -79,12 +80,36 @@ def probe(plan, env):
     records["compiler_abi"] = compiler_abi(gcc, config["abi"], plan.get("abi", {}), env)
     records["gcc_specs_sha256"] = sha(subprocess.check_output([gcc, "-dumpspecs"], env=env))
     records["runtime_files"] = {}
+    runtime_paths = {}
     for lib in config["runtime_files"]:
         path = Path(subprocess.check_output([gcc, *config["abi"], "-print-file-name=" + lib],
                                             text=True, env=env).strip())
         require(path.is_absolute() and path.is_file(), f"missing compiler runtime input: {lib}")
-        records["runtime_files"][lib] = file_hash(path)
+        runtime_paths[path.resolve()] = records["runtime_files"][lib] = file_hash(path)
+    # The driver adds CRT files/libraries, and lib*.so can itself be a linker
+    # script. Probe the configured toolchain defaults even on older AVR BFD
+    # releases which have no --dependency-file.
+    with tempfile.TemporaryDirectory(prefix="xplat-gnu-link-") as folder:
+        work = Path(folder)
+        subprocess.run([gcc, *config["abi"], "-x", "c", "-c", "-", "-o", "probe.o"],
+                       cwd=work, input=b"int main(void) { return 0; }\n", env=env, check=True)
+        inputs = link_inputs(gcc, config, work, ["probe.o"], ["-Wl,-e,main"], "probe.elf", env)
+        for path in sorted(inputs - {work / "probe.o"}):
+            if path not in runtime_paths:
+                digest = runtime_paths[path] = file_hash(path)
+                records["runtime_files"][f"implicit/{digest}/{path.name}"] = digest
+    tools["linker_inputs"] = runtime_paths
     return tools, records
+
+
+def link_inputs(gcc, config, work, objects, link_flags, output, env):
+    args = [gcc, *config["abi"], *config["ldflags"], *link_flags, *objects, "-Wl,--gc-sections,--verbose",
+            *["-l" + name for name in config["libs"]], "-o", output]
+    trace = subprocess.check_output(args, cwd=work, env=env, text=True)
+    opened = re.findall(r"^(?:opened script file (.+)|attempt to open (.+) succeeded)$", trace, re.M)
+    inputs = {(work / (script or binary)).resolve() for script, binary in opened}
+    require(all((work / name).resolve() in inputs for name in objects), "missing GNU linker input trace")
+    return inputs
 
 
 def compiler_abi(gcc, flags, declared, env):
@@ -115,6 +140,13 @@ def system_includes(gcc, flags, env, stage):
     return [Path(os.path.abspath(line.strip())) for line in after.split(ends)[0].splitlines() if line.strip()]
 
 
+def dependency_names(file):
+    body = file.read_text().replace("\\\n", " ").partition(":")[2]
+    # GCC quotes spaces and hashes for Make and spells a literal dollar as $$.
+    return [re.sub(r"\\([\s#])", r"\1", token).replace("$$", "$")
+            for token in re.findall(r"(?:\\.|[^\s\\])+", body)]
+
+
 def prepare(plan, stage, tools, env):
     config = plan["build"]["config"]
     gcc = tools["gcc"]
@@ -135,10 +167,7 @@ def prepare(plan, stage, tools, env):
         argv = [gcc, *flags, *includes, "-E", "-fno-canonical-system-headers", "-MD", "-MT", "unit", "-MF", dep,
                 source, "-o", f"obj/{index}.i"]
         subprocess.run(argv, cwd=stage, env=env, check=True)
-        body = (stage / dep).read_text().replace("\\\n", " ").removeprefix("unit:")
-        # GCC quotes spaces and hashes for Make and spells a literal dollar as $$.
-        for token in re.findall(r"(?:\\.|[^\s\\])+", body):
-            name = re.sub(r"\\([\s#])", r"\1", token).replace("$$", "$")
+        for name in dependency_names(stage / dep):
             # Keep the system-exported spelling for sysroots that symlink individual headers.
             exported = Path(os.path.abspath(stage / name))
             path = exported.resolve()
@@ -161,16 +190,31 @@ def build(plan, stage, prepared, tools, env):
     output = stage / "image"
     output.mkdir()
     objects = {}
+    support = {stage / key for key in plan["build"]["files"].values()}
     for index, source in enumerate(plan["sources"]):
         obj = f"obj/{index}.o"
-        subprocess.run([gcc, *prepared, "-c", f"obj/{index}.i", "-o", obj], cwd=stage, env=env, check=True)
+        dep = f"obj/{index}.as.d"
+        subprocess.run([gcc, *prepared, "-save-temps=obj", "-Wa,--MD," + dep, "-c", f"obj/{index}.i",
+                        "-o", obj], cwd=stage, env=env, check=True)
+        assembly = f"obj/{index}.s"
+        names = dependency_names(stage / dep)
+        require(assembly in names, f"missing GNU assembler input trace for {source}")
+        for name in names:
+            # GAS also records the compiler's .file directive as a dependency.
+            if name in (assembly, Path(source).name):
+                continue
+            require((stage / name).resolve() in support, f"undeclared GNU assembler input: {name}")
         objects[obj] = source
     check_symbol_dependencies(plan, object_symbols(tools["nm"], objects, stage, env))
     linker = plan["build"]["files"].get("linker")
-    link = [*config["ldflags"], *(["-T" + linker] if linker is not None else [])]
-    subprocess.run([gcc, *config["abi"], *link, *objects, "-Wl,--gc-sections,-Map,image/link.map",
-                    *["-l" + name for name in config["libs"]], "-o", "image/app.elf"],
-                   cwd=stage, env=env, check=True)
+    link = ["-Wl,-Map,image/link.map"]
+    if linker is not None:
+        link += ["-L" + str(Path(linker).parent), "-T" + linker]
+    used = link_inputs(gcc, config, stage, objects, link, "image/app.elf", env)
+    staged = {stage / name for name in (*objects, *plan["build"]["files"].values())}
+    for path in used - staged:
+        require(path in tools["linker_inputs"], f"undeclared GNU linker input: {path}")
+        require(file_hash(path) == tools["linker_inputs"][path], f"GNU linker input changed: {path}")
     for filename, switches in config["outputs"].items():
         subprocess.run([tools["objcopy"], *switches, "app.elf", filename], cwd=output, env=env, check=True)
     return output

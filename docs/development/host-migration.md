@@ -40,6 +40,12 @@ xplat verify --target host --out-dir build/v04-host
 
 ## 回归与证据
 
+GNU 后端按选定的机器选项探测 C 字节宽度、大小端和普通指针宽度。配置的链接区域应覆盖所有使用中的物理 Flash 和 SRAM。使用第二 RAM 区时，将该区的链接器名字加入 `config.memory_regions.ram`。链接报告按实际地址检查各区的占用。
+
+各组件的翻译单元可以引用自身及其可达依赖声明的头，也可以使用目标提供的头。GNU、SDCC 与原生后端检查实际编译器依赖；存在能够唯一归属到另一组件的强符号引用时，链接前后的对象审核也要求对应依赖边。板启动入口、弱钩子及系统库使用各自的链接规则。第三方后端可以复用包内的编译输入与符号所有者检查。
+
+GNU 板包可在目标的 `files` 中登记链接脚本引用的地址表、汇编器嵌入的数据等支持文件。`linker` 指向主链接脚本，GNU ld 可从该脚本所在的暂存目录按相对名查找已登记的邻接文件。显式引用其他暂存输入时使用 IR 中的 `project/…` 或 `platform/…` 名称。GNU 工具会核查实际读取的汇编和链接输入，锁定的 GNU 运行库包括驱动器和系统链接脚本间接选入的文件。
+
 ```sh
 python3 -m unittest discover -s tests -p 'test_host_boundaries.py' -v
 python3 -m unittest discover -s tests -p 'test_installed_engine.py' -v

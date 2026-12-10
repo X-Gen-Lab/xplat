@@ -273,7 +273,10 @@ simulation/test_ab_update.py
 tests/vectors/link-v1.json
 tools/check.sh
 tools/check_gates.py
+tools/ci/esp-idf-python312-ubuntu24.txt
 tools/ci/native-environment.sh
+tools/ci/wheel-build-python312-ubuntu24.txt
+tools/ci/zephyr-python312-ubuntu24.txt
 tools/composition.py
 tools/composition_build.py
 tools/ecosystem.py

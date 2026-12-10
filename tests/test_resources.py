@@ -69,6 +69,14 @@ class BoardResourceTests(unittest.TestCase):
                 self.resolve()
             self.g4["claims"].reverse()
 
+    def test_whole_timer_with_no_compare_channels(self):
+        self.add_claim("timer.SYSTICK", "scheduler")
+        assigned = self.resolve()["instances"]["controller"]["resources"]
+        self.assertEqual(assigned["timer.SYSTICK"], {"owner": "scheduler"})
+        self.add_claim("timer.SYSTICK.CH1", "motor", frequency_hz=1000)
+        with self.assertRaisesRegex(ValueError, "unknown resource timer.SYSTICK.CH1"):
+            self.resolve()
+
     def test_rejects_unknown_revision_resource_and_invalid_frequency(self):
         self.g4["revision"] = "unregistered"
         with self.assertRaisesRegex(ValueError, "unregistered"):

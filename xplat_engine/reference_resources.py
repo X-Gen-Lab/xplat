@@ -96,7 +96,7 @@ def indexed_catalog(catalog):
         require(len(all_resources) == len(resources) and isinstance(model["timers"], dict),
                 f"duplicate resources or invalid timers for {part}")
         for timer, channels in model["timers"].items():
-            require(re.fullmatch(r"[A-Za-z0-9_]+", timer) and isinstance(channels, list) and channels
+            require(re.fullmatch(r"[A-Za-z0-9_]+", timer) and isinstance(channels, list)
                     and all(isinstance(ch, str) and re.fullmatch(r"[A-Za-z0-9_]+", ch) for ch in channels)
                     and len(set(channels)) == len(channels), f"invalid timer {timer} on {part}")
             all_resources.add("timer." + timer)

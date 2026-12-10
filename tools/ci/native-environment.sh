@@ -19,6 +19,33 @@ fetch() {
     echo "$digest  $path" | sha256sum --check --status
 }
 
+install_python() (
+    set -euo pipefail
+    if ! "$venv/bin/python" -c '
+import platform, sys
+if sys.version_info[:3] != (3, 12, 16) or sys.platform != "linux" or platform.machine() != "x86_64":
+    sys.exit(1)
+release = platform.freedesktop_os_release()
+sys.exit(not (release.get("ID") == "ubuntu" and release.get("VERSION_ID") == "24.04"))
+'; then
+        "$venv/bin/python" -m pip install --disable-pip-version-check -q "$@"
+        return
+    fi
+    local builddir
+    builddir=$(mktemp -d "$root/wheels.XXXXXX")
+    trap 'rm -rf "$builddir"' EXIT
+    "$venv/bin/python" -m venv "$builddir/venv"
+    local builder="$builddir/venv/bin/python"
+    "$builder" -m pip install --disable-pip-version-check -q --no-deps --require-hashes --only-binary=:all: \
+        -r "$repo/tools/ci/wheel-build-python312-ubuntu24.txt"
+    "$builder" -m pip wheel --disable-pip-version-check -q --no-cache-dir --use-pep517 --no-build-isolation \
+        --no-deps --require-hashes -r "$repo/tools/ci/$framework-python312-ubuntu24.txt" -w "$builddir/out"
+    "$venv/bin/python" -m pip install --disable-pip-version-check -q --no-index --no-deps "$builddir/out/"*.whl
+    # The archived environment must also satisfy the selected SDK's own constraints.
+    "$venv/bin/python" -m pip install --disable-pip-version-check -q --no-index --no-deps "$@"
+    "$venv/bin/python" -m pip check
+)
+
 if [[ "$framework" == zephyr ]]; then
     sdk="$root/zephyr"
     commit=413b789deb391d3a37d06b463288a5fe765ee57e
@@ -30,7 +57,7 @@ if [[ "$framework" == zephyr ]]; then
         mv "$draft" "$sdk"
     fi
     [[ "$(git -C "$sdk" rev-parse HEAD)" == "$commit" ]]
-    "$venv/bin/pip" install --disable-pip-version-check -q -r "$sdk/scripts/requirements-base.txt" \
+    install_python -r "$sdk/scripts/requirements-base.txt" \
         cmake==3.31.10 ninja==1.13.2 west==1.5.0
     {
         printf 'export ZEPHYR_BASE=%q\n' "$sdk"
@@ -53,7 +80,7 @@ else
     constraints="$tools/espidf.constraints.v5.4.txt"
     fetch https://dl.espressif.com/dl/esp-idf/espidf.constraints.v5.4.txt "$constraints" \
         967336ab795c9a0acd638788edd851436cdcf5135d35dad49cadb3f4f53a5880
-    "$venv/bin/pip" install --disable-pip-version-check -q -r "$sdk/tools/requirements/requirements.core.txt" \
+    install_python -r "$sdk/tools/requirements/requirements.core.txt" \
         -c "$constraints" cmake==3.31.10 ninja==1.13.2
     for key in xtensa-esp-elf qemu-xtensa; do
         read -r url digest < <(python3 - "$repo/evidence/esp32s3/tools.json" "$key" <<'PY'
