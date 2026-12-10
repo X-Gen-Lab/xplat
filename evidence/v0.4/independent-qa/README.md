@@ -1,6 +1,6 @@
 # v0.4 独立验收方法
 
-签收对象是冻结的软件提交。QA 使用公开用户入口和独立临时目录，记录输入版本、退出状态、目标观测及工件摘要。项目检查生成的报告可以作线索；签收要求在目标树上重跑。正式状态及依赖由 [迭代计划](../../../planning/v0.4.json) 管理。
+签收对象是冻结的软件提交。QA 使用公开用户入口和独立临时目录，记录输入版本、退出状态、目标观测及工件摘要。项目检查生成的报告可以作线索；签收要求在目标树上重跑。正式状态及依赖由 [迭代计划](../../../planning/iteration.json) 管理。
 
 ## 迁移前复验
 
@@ -39,13 +39,32 @@ python3 tools/check_gates.py --production
 
 ## 独立仓外项目
 
-以下命令需要 Linux x86-64、Python 3.10+、pip、setuptools、wheel、GCC 及 binutils。测试会创建空 venv，通过离线 PEP 517 构建并安装额外的 `xplat.backends` 插件，复制外部硬件、Provider 和业务组件到两个临时目录。应用读回五个包含 0x00 与 0xff 的实际文件字节。检查器核验两次已链接 ELF 的输出、资源归属、插件实际读取的 ELF、工件内容及七种文件的重定位复现性。[消费者源码](../../../tests/independent/field_meter) · [黑盒执行器](../../../tests/independent/field_meter_qa.py)
+以下命令需要 Linux x86-64、Python 3.10+、pip、setuptools、wheel、GCC 及 binutils。测试会创建空 venv，通过离线 PEP 517 构建并安装额外的 `xplat.backends` 插件，复制外部硬件、Provider 和业务组件到两个临时目录。应用读回五个包含 0x00 与 0xff 的实际文件字节。检查器核验两次已链接 ELF 的输出、资源归属、插件实际读取的 ELF、工件内容及七种文件的重定位复现性。[消费者源码](../../../tests/independent/field_meter/project.json) · [黑盒执行器](../../../tests/independent/field_meter_qa.py)
 
 ```sh
 python3 tests/independent/field_meter_qa.py --wheel "$wheel" --out "$work/consumer-result.json"
 ```
 
 拒绝场景涵盖缺失能力、不支持的比例、重复引脚、初始化环、缺失 Provider ABI 和已锁定源码的摘要变化。配置失败后检查上次成功镜像的字节，成功重新配置后重新执行程序。旧版本在同一硬件及组件清单（去除新版的 Provider ABI 声明）上会给出 `no static binding ABI for device.counter@1`，记录于历史复验。
+
+### 由安装包重复验证目标
+
+CPU 模型、交叉工具链与原生 SDK 分别在 PATH 中就绪后，执行 [安装矩阵](../../../tests/independent/installed_matrix.py)。每一类使用独立的空目录、临时 venv 和同一 wheel 内的工程样例。最后核对镜像清单中的全部文件、目标实际输出以及被冻结的期望值，每项产物留在对应目录中。
+
+```sh
+python3 tests/independent/installed_matrix.py --suite firmware --wheel "$wheel" --out "$work/firmware"
+python3 tests/independent/installed_matrix.py --suite zephyr --wheel "$wheel" --out "$work/zephyr"
+python3 tests/independent/installed_matrix.py --suite esp-idf --wheel "$wheel" --out "$work/esp-idf"
+```
+
+### 离线文档与安装行为
+
+有 Chromium、Python Playwright、Pandoc 和 Graphviz 的验收主机可运行以下命令。浏览器从文件系统打开站点并断网，跟随实际读者入口，分别输入多词、无匹配和空查询。最后把网页中的每一段 CLI 帮助与空环境里安装的 xplat 实际输出逐字比对。检查器还遍历站点内部的文件及锚点。[浏览器验收](../../../tests/independent/offline_docs.py)
+
+```sh
+python3 tools/build_docs.py --out "$work/site"
+python3 tests/independent/offline_docs.py --site "$work/site" --cli "$work/venv/bin/xplat" --out "$work/docs-result.json"
+```
 
 ## T 与 S 的证据读法
 
