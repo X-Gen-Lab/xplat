@@ -1,4 +1,5 @@
 """A candidate binds independent product, SDK and execution identities."""
+from hashlib import sha256
 import io
 import sys
 from pathlib import Path
@@ -8,6 +9,7 @@ import unittest
 from unittest import mock
 
 from tools.release_checks import latest
+from tools.release_matrix import capture_native, encoded
 from tools.release_layout import Layout, build_sdk, summaries, unpack_sdk
 from tools.software_release import verify
 
@@ -102,3 +104,23 @@ class ReleaseTests(unittest.TestCase):
                 latest("ci.yml", repo, rev, response(first, dict(first, **change)))
         with self.assertRaisesRegex(ValueError, "missing"):
             latest("ci.yml", repo, rev, response())
+
+    def test_partial_native_receipt_can_be_retried_at_the_same_destination(self):
+        with tempfile.TemporaryDirectory() as work:
+            current = Path(work) / "native"
+            dest = Path(work) / "receipt"
+            current.mkdir()
+            plan = encoded({"target": "zephyr-native", "build": {"backend": "native"}, "revision": "A",
+                            "board": "test-board", "image": "app"})
+            (current / "build-ir.json").write_bytes(plan)
+            (current / "test-result.json").write_bytes(encoded({"level": "model", "exit_code": 0}))
+            (current / "platform.lock").write_bytes(encoded({"plan_sha256": sha256(plan).hexdigest()}))
+            (current / "app.elf").write_bytes(b"test-fixture")
+            files = {"app.elf": sha256(b"test-fixture").hexdigest()}
+            (current / "manifest.json").write_bytes(encoded({"files": files}))
+            with self.assertRaises((ValueError, FileNotFoundError)):
+                capture_native("zephyr-native", current, dest)
+            self.assertFalse(dest.exists())
+            (current / "resources.json").write_bytes(b"{}")
+            capture_native("zephyr-native", current, dest)
+            self.assertTrue((dest / "receipt.json").is_file())
