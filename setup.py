@@ -2,8 +2,10 @@
 import gzip
 import os
 import re
+import shutil
 from pathlib import Path
 import tarfile
+import tempfile
 
 from setuptools import setup
 from setuptools.command.build_py import build_py
@@ -30,6 +32,14 @@ class SourceDistribution(sdist):
         # The sdist carries the same inputs, in checkout layout, and the build
         # metadata needed to reproduce the wheel with Git unavailable.
         super().make_release_tree(base_dir, [*BUILD_FILES, *members(Path.cwd())])
+        # Older egg_info omits Requires-Dist for optional dependencies in PKG-INFO.
+        # Generate the same core metadata the wheel publishes for this distribution.
+        with tempfile.TemporaryDirectory() as temp:
+            info = self.distribution.reinitialize_command("dist_info")
+            info.output_dir = temp
+            info.ensure_finalized()
+            info.run()
+            shutil.copyfile(Path(info.dist_info_dir) / "METADATA", Path(base_dir) / "PKG-INFO")
 
     def make_archive(self, base_name, format, root_dir=None, base_dir=None, owner=None, group=None):
         if format != "gztar":
