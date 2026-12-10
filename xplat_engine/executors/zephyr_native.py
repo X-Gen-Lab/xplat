@@ -1,7 +1,7 @@
 """Execute a Zephyr native_sim application and observe its declared success line."""
 import subprocess
 
-from xplat_engine.sdk.xplat import ProjectError
+from xplat_engine.manifest import ProjectError
 
 
 def execute(plan, image, platform_root, env):

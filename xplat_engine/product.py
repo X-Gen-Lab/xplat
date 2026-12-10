@@ -86,7 +86,7 @@ def _atomic(path, data):
 
 
 def _run(row, project_file, root, image_dir, command):
-    from tools.composition_build import run
+    from .build import run
     args = argparse.Namespace(command=command, target=row["target"], profile=row["profile"],
                               out_dir=image_dir, locked=command != "configure")
     run(args, _manifest_path(row["project"], project_file, root), root)
