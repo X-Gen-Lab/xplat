@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "part",
+  "id": "ch32v203c8t6",
+  "package": "LQFP48",
+  "soc": "../socs/ch32v203.json",
+  "memory": {
+    "flash": {
+      "space": "unified",
+      "origin": 0,
+      "size": 65536,
+      "usage": "flash"
+    },
+    "sram": {
+      "space": "unified",
+      "origin": 536870912,
+      "size": 20480,
+      "usage": "sram"
+    }
+  }
+}
