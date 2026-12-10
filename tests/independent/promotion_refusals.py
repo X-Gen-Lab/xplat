@@ -1,7 +1,9 @@
 """Exercise ordinary release and evidence errors on isolated Git snapshots of the v0.4 candidate."""
 import argparse
 import json
+import os
 import shutil
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -9,13 +11,20 @@ import tempfile
 
 
 def invoke(repo, args, terms=()):
-    result = subprocess.run(args, cwd=repo, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
-    if terms:
-        if result.returncode == 0 or not all(word in result.stdout for word in terms):
-            raise ValueError(f"expected a refusal containing {terms}, observed {result.returncode}\n{result.stdout}")
-    elif result.returncode:
-        raise ValueError(f"command failed: {result.stdout}")
-    return result.stdout.strip()
+    with subprocess.Popen(args, cwd=repo, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          start_new_session=True) as process:
+        try:
+            output, _ = process.communicate(timeout=90)
+        except subprocess.TimeoutExpired as error:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.communicate()
+            raise ValueError(f"promotion command exceeded 90 seconds: {args}") from error
+        if terms:
+            if process.returncode == 0 or not all(word in output for word in terms):
+                raise ValueError(f"expected a refusal containing {terms}, observed {process.returncode}\n{output}")
+        elif process.returncode:
+            raise ValueError(f"command failed: {output}")
+        return output.strip()
 
 
 def git(repo, *args):
