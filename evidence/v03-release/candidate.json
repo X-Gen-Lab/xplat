@@ -1,0 +1,73 @@
+{
+  "scope": "Independent software release candidate rebuilds on Linux x86-64, prior to the final tag",
+  "revision": "883a97810908d5fe514262c47386edf0740d3d62",
+  "command": "python3 tools/v03_release.py --revision 883a97810908d5fe514262c47386edf0740d3d62 --out <new-directory>",
+  "separate_checkouts": 2,
+  "identical_bytes": {
+    "SHA256SUMS": "53b35bb91aeaf34d0a4090747399987f77244fa4654545f4e8d452ec72af65bd",
+    "robot-lab-0.3.0.zip": "6ab0d97be792617ec9bcef1e5473cdeab1e0efecf801149a9b3ad64cee935ee6",
+    "xplat-v0.3.0-verification.zip": "584cecdb4b05d863fbe9a1d956880416347380111689a82ac51f97a357d1e22f",
+    "xplat-v0.3.0.spdx.json": "81f96b7dde95093cc954d1654fbc991643201c714c90fa6144a3b935a4043beb",
+    "xplat_engine-0.3.0-py3-none-any.whl": "ff8663f5044b500e8fdecbc3eead912fa902b87f72a0900d4fc5aafc7372e3a8",
+    "xplat_engine-0.3.0.tar.gz": "0837554011635f3d6e4a0e88c3c640c87d51418b66eb56c0a5c634e9693ba287"
+  },
+  "targets": [
+    "host",
+    "avr",
+    "g474-bare",
+    "g474-freertos",
+    "at89s52"
+  ],
+  "coverage": [
+    {
+      "source": "xplat_engine/resolver.py",
+      "metric": "branches",
+      "covered": 152,
+      "total": 160
+    },
+    {
+      "source": "xplat_engine/devices.py",
+      "metric": "branches",
+      "covered": 56,
+      "total": 56
+    },
+    {
+      "source": "xplat_engine/hardware.py",
+      "metric": "branches",
+      "covered": 62,
+      "total": 62
+    },
+    {
+      "source": "xplat_engine/resource_claims.py",
+      "metric": "branches",
+      "covered": 10,
+      "total": 10
+    },
+    {
+      "source": "sdk/src/xplat_link.c",
+      "metric": "lines",
+      "covered": 100,
+      "total": 100
+    },
+    {
+      "source": "runtime/common/session.c",
+      "metric": "lines",
+      "covered": 43,
+      "total": 43
+    },
+    {
+      "source": "runtime/common/link_packet.c",
+      "metric": "lines",
+      "covered": 9,
+      "total": 9
+    },
+    {
+      "source": "runtime/common/link_work.c",
+      "metric": "lines",
+      "covered": 14,
+      "total": 14
+    }
+  ],
+  "physical_runs": 0,
+  "official_artifacts": "Use the published tag, SHA256SUMS and embedded revision.json for the final release."
+}
