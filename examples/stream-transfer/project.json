@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "name": "raw-record-echo",
+  "target": "host",
+  "profile": "standard",
+  "application": "product.record-echo",
+  "manifests": [
+    "app/component.json",
+    "@xplat/components/stream-transfer/component.json",
+    "@xplat/contracts/core/component.json",
+    "@xplat/contracts/io/component.json",
+    "@xplat/contracts/time/component.json",
+    "@xplat/contracts/device/component.json",
+    "@xplat/contracts/execution/component.json"
+  ],
+  "providers": {}
+}

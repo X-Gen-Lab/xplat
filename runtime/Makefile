@@ -77,3 +77,7 @@ $(BUILD)/avr-replay: ../ports/avr/uart_sim.c | $(BUILD)
 
 $(BUILD)/linux-port-test: tests/test_linux_port.c linux/port.c linux/port.h $(HEADERS) Makefile | $(BUILD)
 	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror -Ilinux tests/test_linux_port.c linux/port.c -o "$@"
+
+.PHONY: sdk-sanitize
+sdk-sanitize:
+	$(MAKE) -C ../components/stream-transfer sanitize CC="$(HOST_CC)" BUILD="$(abspath $(BUILD))/stream-transfer"
