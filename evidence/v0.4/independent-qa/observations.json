@@ -1,5 +1,14 @@
 {
   "actor": "qa04",
+  "board_extension": {
+    "elf_sha256": "90ececbe511ea8626777be35a04aa1438d101c5c46927e474a8ac7bb83447579",
+    "extension_digest": "a4700741b6b08b4fbefa4e4cf7934016f26dcde404258e1253faddee1f77e42d",
+    "observation": "meter first=15 second=55",
+    "refused_pin_redefinition": "ERROR: project/counter-adapter.json inspection-daughterboard: pins gpio.PULSE_A already defined by counter-host",
+    "refused_revision": "ERROR: project/counter-adapter.json: extension board/SoC identity differs from meter-bench@rev-a / counter-host",
+    "revision": "2274486a2b7d6e85f6b002a848293a678a9b9e32",
+    "setup": "Second counter pin, peripheral and logical route are supplied by one project-owned board-extension on the independent field-meter fixture; both instances run. The first pin and the board revision remain owned by the original package."
+  },
   "date_utc": "2026-12-10",
   "field_meter": {
     "command": "python3 tests/independent/field_meter_qa.py --wheel \"$wheel\" --out \"$work/consumer.json\"",
@@ -383,6 +392,24 @@
     "outbound_requests": 0,
     "search_destination": "../../docs/adr/0006-authority-and-boundaries.html"
   },
+  "packaging_umasks": {
+    "commands": [
+      "(umask 022; python3 tools/software_release.py --revision HEAD --out \"$work/release-022\" --native-evidence \"$work/native\")",
+      "(umask 077; python3 tools/software_release.py --revision HEAD --out \"$work/release-077\" --native-evidence \"$work/native\")",
+      "diff -qr \"$work/release-022\" \"$work/release-077\""
+    ],
+    "identical_assets": 10,
+    "inputs": [
+      "022",
+      "077"
+    ],
+    "revision": "1f479d09231efb13150ad4b9d7647726b49030a7",
+    "separate_clean_checkouts": 2,
+    "sha256sums_each": [
+      "cd20f21bcab5ec9ff637452bc6baa1ef18094430cd48a4499e8aa85669f7f844",
+      "cd20f21bcab5ec9ff637452bc6baa1ef18094430cd48a4499e8aa85669f7f844"
+    ]
+  },
   "platform": "Linux x86-64, Python 3.12, empty venv, SDK root and PYTHONPATH unset",
   "qualification": {
     "S3_to_S5": "no signed board or product evidence",
@@ -406,6 +433,19 @@
     }
   },
   "schema": 1,
+  "source_regression": {
+    "command": "bash tools/check.sh",
+    "exit_code": 0,
+    "python_tests": 277,
+    "revision": "1f479d09231efb13150ad4b9d7647726b49030a7",
+    "simulation_tests": 7,
+    "skips": 0
+  },
   "source_revision": "1f479d09231efb13150ad4b9d7647726b49030a7",
-  "stage": "pre-freeze independent QA observations; final signatures identify the nominated source separately"
+  "stage": "pre-freeze independent QA observations; final signatures identify the nominated source separately",
+  "superseded_integration_gate": {
+    "entry": "governance.py release with intact matching artifacts and pending approvals",
+    "observed": "Legacy governance/verification subcommands reinvoked each other; the QA process group was explicitly stopped. Fix 032d00b replaces recursion with in-process promotion checks; a complete matching artifact set must be used for candidate retest.",
+    "revision": "1f479d09231efb13150ad4b9d7647726b49030a7"
+  }
 }
