@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "x86-64-host",
+  "architecture": "../architectures/x86-64.json",
+  "capabilities": {
+    "fpu": true
+  }
+}

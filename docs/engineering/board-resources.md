@@ -1,6 +1,6 @@
 # XP-016 板修订、片上资源与申请者
 
-工程配置用 `(board, revision)` 选中接线，用 `id` 区分同一产品内的物理实例。`contract-v1` 标识仓库中端口的接线约定。收到实物后由 BSP 负责人登记 PCB 修订、跳线、复用方式和测量记录，再增加与实物对应的修订。片上事实、板级接线和产品申请分别位于注册表的 `parts`、`boards` 和产品资源计划。[工程注册表](../../hardware/reference-boards.json) · [三板资源计划](../../examples/board-resources.json)
+工程配置用 `(board, revision)` 选中接线，用 `id` 区分同一产品内的物理实例。`contract-v1` 标识仓库中端口的接线约定。收到实物后由 BSP 负责人登记 PCB 修订、跳线、复用方式和测量记录，再增加与实物对应的修订。新版注册表索引定位各板修订，片上事实与接线由对应的 SoC、Part 和 Board 包维护。原 `resources` 命令从这些包生成旧格式视图，`--catalog` 仍可读取独立的 schema 1 文件。组合工程使用实例绑定和固件链接路径。[工程注册表](../../hardware/reference-boards.json) · [仓外双 UART 组合](../../examples/hardware/dual-uart/README.md) · [三板资源计划](../../examples/board-resources.json)
 
 | 工程板 | 芯片与时钟条件 | 业务串口资源 | 当前可检查的其他资源 |
 |---|---|---|---|

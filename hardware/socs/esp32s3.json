@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "esp32s3",
+  "core": "../cores/esp32s3-lx7.json",
+  "memory": {},
+  "clocks": {
+    "apb": {
+      "max_hz": 80000000
+    }
+  },
+  "pins": {
+    "gpio.GPIO17": 17,
+    "gpio.GPIO18": 18
+  },
+  "dma": {},
+  "timers": {},
+  "peripherals": {
+    "uart.UART1": {
+      "contract": "device.uart@1",
+      "selector": 1,
+      "clock": "apb",
+      "parameters": {
+        "baudrate": {
+          "min": 1,
+          "max": 1000000
+        },
+        "data_bits": {
+          "values": [
+            8
+          ]
+        },
+        "parity": {
+          "values": [
+            "none"
+          ]
+        }
+      },
+      "pinmux": {
+        "tx": {
+          "gpio.GPIO17": [
+            0
+          ]
+        },
+        "rx": {
+          "gpio.GPIO18": [
+            0
+          ]
+        }
+      }
+    }
+  },
+  "triggers": {}
+}

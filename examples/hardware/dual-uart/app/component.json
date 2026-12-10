@@ -1,0 +1,31 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "product.diagnostics",
+  "version": "1.0.0",
+  "sources": [
+    "main.c"
+  ],
+  "headers": [],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": [],
+  "device_requires": {
+    "debug": {
+      "contract": "device.uart@1",
+      "params": {
+        "data_bits": 8
+      }
+    },
+    "motor": {
+      "contract": "device.uart@1",
+      "params": {
+        "baudrate": {
+          "min": 57600
+        },
+        "parity": "none"
+      }
+    }
+  }
+}

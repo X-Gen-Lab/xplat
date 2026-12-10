@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "linux-x86-64",
+  "revision": "contract-v1",
+  "soc": "../../socs/linux-x86-64.json",
+  "clocks": {},
+  "routes": {}
+}

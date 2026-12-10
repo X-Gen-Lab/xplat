@@ -14,7 +14,7 @@ from tools.locked_targets import fingerprint, require
 def validate(plan):
     config = plan["build"]["config"]
     required = {"tools", "triple", "abi", "cflags", "ldflags", "libs", "runtime_files", "outputs", "memory_regions"}
-    optional = {"newlib_headers", "tool_prefix_env", "tool_env"}
+    optional = {"newlib_headers", "tool_prefix_env", "tool_env", "bfd_offsets"}
     require(isinstance(config, dict) and required <= config.keys() <= required | optional,
             "incomplete or unknown GNU configuration fields")
     tools = config["tools"]
@@ -51,6 +51,7 @@ def validate(plan):
     require(isinstance(regions, dict) and (not regions or set(regions) == {"flash", "ram"}) and
             all(isinstance(names, list) and names and all(isinstance(s, str) and s for s in names)
                 for names in regions.values()), "invalid GNU memory region roles")
+    physical_ranges(plan)
 
 
 def probe(plan, env):
@@ -150,6 +151,45 @@ def build(plan, stage, prepared, tools, env):
     return output
 
 
+def physical_ranges(plan):
+    """Translate the selected physical banks into the linker's BFD address space."""
+    memory = plan.get("hardware", {}).get("memory", {})
+    spaces = {bank["space"] for bank in memory.values()}
+    offsets = plan["build"]["config"].get("bfd_offsets")
+    if offsets is None:
+        require(len(spaces) <= 1, "GNU BFD offsets required for disjoint hardware address spaces")
+        offsets = dict.fromkeys(spaces, 0)
+    require(isinstance(offsets, dict) and
+            all(isinstance(name, str) and type(value) is int and -(2**64) < value < 2**64
+                for name, value in offsets.items()), "invalid GNU BFD offsets")
+    require(spaces <= offsets.keys(), f"missing GNU BFD offsets for {sorted(spaces - offsets.keys())}")
+    declared = plan.get("hardware", {}).get("architecture", {}).get("address_spaces")
+    if declared is not None:
+        require(offsets.keys() <= set(declared), "GNU BFD offsets name an unknown hardware address space")
+    banks = []
+    for name, bank in memory.items():
+        start = bank["origin"] + offsets[bank["space"]]
+        end = start + bank["size"]
+        require(0 <= start < end <= 2**64, f"GNU BFD address outside representable range for {name}")
+        banks.append((start, end, bank["space"], bank.get("usage", "other")))
+    intervals = []
+    for start, end, space, usage in sorted(banks):
+        if intervals:
+            previous, limit, old_space, old_usage = intervals[-1]
+            require(start >= limit, "overlapping hardware banks in GNU BFD address space")
+            if start == limit and (space, usage) == (old_space, old_usage):
+                intervals[-1] = (previous, end, space, usage)
+                continue
+        intervals.append((start, end, space, usage))
+    return [(start, end) for start, end, _, _ in intervals]
+
+
+def check_physical(ranges, name, kind, address, size):
+    end = address + size
+    require(any(low <= address and end <= high for low, high in ranges),
+            f"ELF section {name} {kind} [0x{address:x},0x{end:x}) outside physical memory")
+
+
 def linker_regions(map_file, groups):
     """Read actual linker region addresses, including BFD address-space offsets."""
     if not groups:
@@ -167,6 +207,7 @@ def linker_regions(map_file, groups):
 def inspect(plan, image, tools, env):
     config = plan["build"]["config"]
     regions = linker_regions(image / "link.map", config["memory_regions"])
+    physical = physical_ranges(plan)
     raw = subprocess.check_output([tools["objdump"], "-h", "-w", "app.elf"], cwd=image, env=env, text=True)
     sections = []
     totals = {"static_ram_bytes": 0, "load_bytes": 0}
@@ -180,6 +221,10 @@ def inspect(plan, image, tools, env):
         flags = set(cols[7].split(", "))
         if not size or "ALLOC" not in flags:
             continue
+        if physical:
+            check_physical(physical, name, "VMA", vma, size)
+            if "LOAD" in flags:
+                check_physical(physical, name, "LMA", lma, size)
         sections.append(dict(name=name, size=size, vma=vma, lma=lma))
         if "LOAD" in flags:
             totals["load_bytes"] += size

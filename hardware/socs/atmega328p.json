@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "atmega328p",
+  "core": "../cores/atmega-avr.json",
+  "memory": {
+    "flash": {
+      "space": "code",
+      "origin": 0,
+      "size": 32768,
+      "usage": "flash"
+    },
+    "sram": {
+      "space": "data",
+      "origin": 256,
+      "size": 2048,
+      "usage": "sram"
+    },
+    "eeprom": {
+      "space": "eeprom",
+      "origin": 0,
+      "size": 1024,
+      "usage": "other"
+    }
+  },
+  "clocks": {
+    "cpu": {
+      "max_hz": 20000000
+    }
+  },
+  "pins": {
+    "gpio.PD0": 24,
+    "gpio.PD1": 25,
+    "gpio.PB5": 13
+  },
+  "dma": {},
+  "timers": {
+    "TC1": {
+      "channels": [
+        "A",
+        "B"
+      ],
+      "clock": "cpu",
+      "parameters": {
+        "width_bits": 16
+      },
+      "prescalers": [
+        1,
+        8,
+        64,
+        256,
+        1024
+      ]
+    }
+  },
+  "peripherals": {
+    "uart.USART0": {
+      "contract": "device.uart@1",
+      "selector": 0,
+      "clock": "cpu",
+      "parameters": {
+        "baudrate": {
+          "min": 1,
+          "max": 1000000
+        },
+        "data_bits": {
+          "values": [
+            8
+          ]
+        },
+        "parity": {
+          "values": [
+            "none"
+          ]
+        }
+      },
+      "pinmux": {
+        "tx": {
+          "gpio.PD1": [
+            0
+          ]
+        },
+        "rx": {
+          "gpio.PD0": [
+            0
+          ]
+        }
+      }
+    }
+  },
+  "triggers": {}
+}

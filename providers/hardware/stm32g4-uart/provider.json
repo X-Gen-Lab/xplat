@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "stm32g4.uart",
+  "version": "1.0.0",
+  "sources": [
+    "uart.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.uart.binding"
+  ],
+  "requires": {},
+  "provides": {
+    "device.uart": 1
+  },
+  "uses": [],
+  "abi": {
+    "soc_id": "stm32g474"
+  }
+}

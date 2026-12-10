@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "atmega328p-16mhz-ref",
+  "revision": "contract-v1",
+  "soc": "../../socs/atmega328p.json",
+  "clocks": {
+    "cpu": 16000000
+  },
+  "routes": {
+    "link": {
+      "instance": "uart.USART0",
+      "pins": {
+        "tx": "gpio.PD1",
+        "rx": "gpio.PD0"
+      },
+      "function": 0
+    }
+  }
+}

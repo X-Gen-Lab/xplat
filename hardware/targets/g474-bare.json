@@ -59,10 +59,6 @@
     "linker": "../../ports/g474/g474.ld"
   },
   "abi": {
-    "c_byte_bits": 8,
-    "endianness": "little",
-    "address_spaces": [
-      "unified"
-    ]
+    "architecture_id": "armv7e-m"
   }
 }

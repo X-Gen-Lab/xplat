@@ -34,13 +34,6 @@
   "test": {
     "executor": "host"
   },
-  "abi": {
-    "c_byte_bits": 8,
-    "endianness": "little",
-    "address_spaces": [
-      "unified"
-    ]
-  },
   "manifests": [
     "@xplat/providers/runtime/posix/provider.json"
   ],
@@ -49,5 +42,8 @@
     "transport.stream": "runtime.posix",
     "time.monotonic": "runtime.posix",
     "gpio.activity": "runtime.posix"
+  },
+  "abi": {
+    "architecture_id": "x86-64"
   }
 }

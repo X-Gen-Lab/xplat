@@ -175,7 +175,7 @@ def require_image_routes(report):
     # These registered application images all bind the link transport to the
     # board's UART route. Check its resolved resources, including individual
     # claims that are equivalent to the route shorthand.
-    catalog, digest = resources.read_document(resources.CATALOG)
+    catalog, digest = resources.read_catalog(resources.CATALOG)
     require(digest == report["catalog_sha256"], "board catalog changed during resource validation")
     boards = resources.indexed_catalog(catalog)
     for node, instance in report["instances"].items():

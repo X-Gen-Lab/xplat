@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "cortex-m4f",
+  "architecture": "../architectures/armv7e-m.json",
+  "capabilities": {
+    "fpu": true
+  }
+}
