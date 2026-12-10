@@ -107,19 +107,21 @@ def prepare(plan, stage, tools, env):
     headers = {}
     for index, source in enumerate(sources):
         dep = Path("obj") / f"{index}.d"
-        argv = [gcc, *flags, *includes, "-E", "-MD", "-MT", "unit", "-MF", dep,
+        argv = [gcc, *flags, *includes, "-E", "-fno-canonical-system-headers", "-MD", "-MT", "unit", "-MF", dep,
                 source, "-o", f"obj/{index}.i"]
         subprocess.run(argv, cwd=stage, env=env, check=True)
         body = (stage / dep).read_text().replace("\\\n", " ").removeprefix("unit:")
         # GCC quotes spaces and hashes for Make and spells a literal dollar as $$.
         for token in re.findall(r"(?:\\.|[^\s\\])+", body):
             name = re.sub(r"\\([\s#])", r"\1", token).replace("$$", "$")
-            path = (stage / name).resolve()
+            # Keep the system-exported spelling for sysroots that symlink individual headers.
+            exported = Path(os.path.abspath(stage / name))
+            path = exported.resolve()
             if path in allowed:
                 continue
             for number, base in enumerate(system):
-                if path.is_relative_to(base):
-                    key = f"system/{number}/{path.relative_to(base).as_posix()}"
+                if exported.is_relative_to(base):
+                    key = f"system/{number}/{exported.relative_to(base).as_posix()}"
                     if key not in headers:
                         headers[key] = xplat.file_hash(path)
                     break

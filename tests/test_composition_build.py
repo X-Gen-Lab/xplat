@@ -86,6 +86,13 @@ class CompositionBuildTests(unittest.TestCase):
         self.invoke("package")
         self.assertEqual(contents, (self.out / "current/app-test.zip").read_bytes())
 
+    def test_posix_system_headers_exported_through_symlinks_are_locked(self):
+        self.provider.write_text("#include <errno.h>\nint check(void) { return EAGAIN == 0; }\n")
+        self.invoke("configure")
+        headers = json.loads((self.out / "platform.lock").read_bytes())["compiler_headers"]
+        self.assertTrue(any(key.endswith("/errno.h") for key in headers))
+        self.invoke("test", locked=True)
+
     def test_staged_sources_have_reproducible_timestamps(self):
         self.provider.write_text('#include <string.h>\nint check(void) {'
                                  'return strcmp(__TIMESTAMP__, "Tue Jan  1 00:00:00 1980");}\n')
