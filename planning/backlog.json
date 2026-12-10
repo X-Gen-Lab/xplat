@@ -674,10 +674,11 @@
         "同计数器频率不兼容、独占通道冲突或触发链无法满足时，诊断指出板卡修订和申请者；合法共享有正向用例。"
       ],
       "evidence": [
-        "正反例产品清单、可复跑的 configure 检查、来源可追溯的目标资源记录。"
+        "examples/hardware/dual-uart/project.json、evidence/v03/m3/README.md 与 tests/test_hardware_composition.py。",
+        "G474 固件在 Renode 的两个独立 USART 报告了实际字节和波特率分频，互换逻辑路由后结果随之互换；参数冲突与 ABI 错配在 configure 拒绝。"
       ],
       "role": "AI 硬件描述与解析器工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-032",
