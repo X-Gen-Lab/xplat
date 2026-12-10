@@ -24,6 +24,9 @@ class QualificationTests(unittest.TestCase):
         self.directory = Path(scratch.name)
         self.backlog = json.loads((ROOT / "planning/backlog.json").read_text())
         for task in self.backlog["tasks"]:
+            if task["milestone"] == "V04":
+                task["state"] = "TODO"
+                continue
             task["state"] = "done" if int(task["id"][3:]) <= 6 else "planned"
         self.record = {"schema": 1, "facts": {"legacy": "not_designed", "bench": "unavailable"},
                        "backlog_sha256": None, "legacy_decision": None, "bench_scope": None, "runs": [], "release": None}
@@ -109,6 +112,9 @@ class QualificationTests(unittest.TestCase):
 
     def complete(self):
         for task in self.backlog["tasks"]:
+            if task["milestone"] == "V04":
+                task["state"] = "TODO"
+                continue
             task["state"] = "done"
         fw = self.file("image.bin", b"fixture firmware")
         proof = self.file("report.txt", b"synthetic test receipt")

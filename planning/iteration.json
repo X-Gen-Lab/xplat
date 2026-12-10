@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "version": "0.4.0",
+  "milestone": "V04",
+  "baseline": "b67d67e173bce9e3c405d719e8b451ebb0a4be75",
+  "authorities": {
+    "agent": "AGENTS.md",
+    "master": "docs/development/master-engineering-prompt.md",
+    "vision": "docs/vision.md",
+    "principles": "docs/principles.md",
+    "architecture": "docs/architecture/overview.md",
+    "standards": "docs/specifications/README.md",
+    "roadmap": "docs/roadmap.md",
+    "decisions": "docs/adr/README.md",
+    "workflow": "docs/development/governance.md",
+    "dag": "planning/backlog.json",
+    "product_qualification": "planning/qualification.json"
+  },
+  "roles": {
+    "chief_architect": "lead04",
+    "host_engineer": "host04",
+    "embedded_engineer": "sdk04",
+    "hardware_engineer": "sdk04",
+    "component_engineer": "sdk04",
+    "documentation_engineer": "knowledge04",
+    "devops_engineer": "devops04",
+    "independent_reviewer": "review04",
+    "independent_qa": "qa04",
+    "release_manager": "release04"
+  },
+  "criteria": {
+    "vision": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-040"
+      ],
+      "condition": "项目愿景、范围、使命和路线图相互一致。"
+    },
+    "terminology": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-040",
+        "XP-042"
+      ],
+      "condition": "核心术语及状态有唯一含义。"
+    },
+    "boundaries": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-043",
+        "XP-044"
+      ],
+      "condition": "Host 与设备的职责、依赖和真实文件边界清晰。"
+    },
+    "single_engine": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-043"
+      ],
+      "condition": "正常工程有一个执行冻结计划的核心。"
+    },
+    "external_device": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-045",
+        "XP-046"
+      ],
+      "condition": "外部硬件和新设备类型在不改变 Resolver 的前提下编译和运行。"
+    },
+    "dependency_cycles": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-043",
+        "XP-047"
+      ],
+      "condition": "正常路径无工程模块间的不合理反向依赖或导入环。"
+    },
+    "navigation": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-041"
+      ],
+      "condition": "离线文档可构建、搜索、导航并定位有效入口。"
+    },
+    "authority": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-041",
+        "XP-042"
+      ],
+      "condition": "事实有明确维护者和可检验的权威来源。"
+    },
+    "docs_behavior": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-041",
+        "XP-049"
+      ],
+      "condition": "干净安装后的 CLI 与文档中可执行示例一致。"
+    },
+    "standards": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-042",
+        "XP-044"
+      ],
+      "condition": "技术栈、命名、ABI 和错误行为有正式约定。"
+    },
+    "versions": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-042",
+        "XP-049"
+      ],
+      "condition": "平台、软件包、API、硬件修订、清单和 IR 的兼容规则明确。"
+    },
+    "packages": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-045",
+        "XP-046",
+        "XP-048"
+      ],
+      "condition": "组件、硬件、Runtime 和 Provider 扩展有真实输入与验证入口。"
+    },
+    "target_regression": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-047",
+        "XP-049"
+      ],
+      "condition": "已承诺的宿主、芯片及原生 SDK 元组有构建和相应级别执行证据。"
+    },
+    "external_consumer": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-044",
+        "XP-048"
+      ],
+      "condition": "新写的独立消费者通过真实编译、链接与执行，并验证失败场景。"
+    },
+    "evidence_levels": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-040",
+        "XP-049"
+      ],
+      "condition": "软件、模型、物理和生产记录分开，缺失外部条件保留阻塞状态。"
+    },
+    "reproducible": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-049"
+      ],
+      "condition": "干净目录可独立重建可安装的软件和参考产品，工件可离线核验。"
+    }
+  },
+  "defects": [
+    {
+      "id": "GOV-01",
+      "severity": "P1",
+      "state": "OPEN",
+      "task": "XP-049",
+      "evidence": "evidence/v0.4/baseline.md",
+      "problem": "原计划一致性检查接受缺少软件证据的 DONE，无法独立判定晋级。"
+    },
+    {
+      "id": "ENG-01",
+      "severity": "P1",
+      "state": "OPEN",
+      "task": "XP-043",
+      "evidence": "evidence/v0.4/baseline.md",
+      "problem": "正常安装入口回调仓库根 CLI，冻结计划执行器位于脚本层。"
+    },
+    {
+      "id": "DEV-01",
+      "severity": "P1",
+      "state": "OPEN",
+      "task": "XP-045",
+      "evidence": "evidence/v0.4/baseline.md",
+      "problem": "静态代码生成硬编码 UART 类型，仓外新设备契约无法接入。"
+    },
+    {
+      "id": "DOC-01",
+      "severity": "P2",
+      "state": "OPEN",
+      "task": "XP-041",
+      "evidence": "evidence/v0.4/baseline.md",
+      "problem": "缺少单一治理与离线文档入口，设计与历史资料混用。"
+    },
+    {
+      "id": "DIST-01",
+      "severity": "P2",
+      "state": "OPEN",
+      "task": "XP-049",
+      "evidence": "evidence/v0.4/baseline.md",
+      "problem": "原发行工具混用平台及示例产品版本，无法独立交付新平台。"
+    }
+  ],
+  "qualification_scope": {
+    "software": "v0.4.0 工程软件",
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED",
+    "prerequisites": "planning/qualification.json"
+  }
+}

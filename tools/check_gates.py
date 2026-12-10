@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-from github_plan import ROOT, unique_keys, validate
+from github_plan import completed, ROOT, unique_keys, validate
 from verify_release import verify
 
 
@@ -100,7 +100,7 @@ def check(args):
     backlog_data = args.backlog.read_bytes()
     _, tasks, order = validate(json.loads(backlog_data, object_pairs_hook=unique_keys))
     require(BASELINE <= tasks.keys(), "missing baseline XP task")
-    done = {key for key in order if tasks[key]["state"] == "done"}
+    done = {key for key in order if completed(tasks[key])}
     for key in order:
         if key in done:
             for parent in tasks[key]["depends_on"]:
