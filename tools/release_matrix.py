@@ -55,10 +55,18 @@ def capture_native(target, current, destination):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     row = {"source_revision": revision, "board": plan["board"], "revision": plan["revision"],
            "image": plan["image"], "execution": "model", "artifact_sha256": files}
-    destination.mkdir(parents=True, exist_ok=False)
-    for name in RECORDS:
-        shutil.copyfile(current / name, destination / name)
-    (destination / "receipt.json").write_bytes(encoded(row))
+    if destination.exists():
+        raise ValueError(f"native receipt already exists: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".native-receipt-") as private:
+        stage = Path(private) / "receipt"
+        stage.mkdir()
+        for name in RECORDS:
+            raw = (current / name).read_bytes()
+            require(sha256(raw).hexdigest() == files[name], "native record changed during capture: " + name)
+            (stage / name).write_bytes(raw)
+        (stage / "receipt.json").write_bytes(encoded(row))
+        stage.rename(destination)
 
 
 def run(out, riscv=False, native=None):
