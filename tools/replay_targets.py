@@ -25,7 +25,9 @@ def source_copy(dest, runtime):
     if runtime:
         shutil.copytree(ROOT / "runtime", dest / "runtime", ignore=shutil.ignore_patterns("build", "__pycache__"))
     (dest / "tools").mkdir()
-    for path in ("tools/locked_targets.py", "xplat.py"):
+    (dest / "xplat_engine").mkdir()
+    for path in ("tools/locked_targets.py", "xplat.py", "xplat_engine/__init__.py", "xplat_engine/reference.py",
+                 "xplat_engine/common.py", "xplat_engine/toolchain.py"):
         shutil.copy2(ROOT / path, dest / path)
 
 

@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "avr.portb-output",
+  "version": "1.0.0",
+  "sources": [
+    "portb.c"
+  ],
+  "headers": [
+    "portb.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {
+    "device.digital-output": 1
+  },
+  "uses": [],
+  "abi": {
+    "architecture_id": "avr5",
+    "soc_id": "atmega328p"
+  },
+  "device_bindings": {
+    "device.digital-output@1": {
+      "header": "portb.h",
+      "type": "portb_binding",
+      "init": "portb_output_init",
+      "fields": [
+        "selector",
+        "pin.out",
+        "function",
+        "param.initial_high"
+      ]
+    }
+  }
+}

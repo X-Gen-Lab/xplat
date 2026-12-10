@@ -4,6 +4,7 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path, PurePosixPath
 import re
 
+from .device_binding import check_descriptors
 from .manifest import (Inputs, ProjectError, contracts, identifier, identifiers, release_version,
                        schema, strings)
 from .targets import (TargetCatalog, abi_properties, declaration, incompatible_abi,
@@ -38,7 +39,7 @@ def _catalog(project, target, inputs):
         for ref in sorted(strings(owner.data.get("manifests", []), f"{owner.key} manifests")):
             module = declaration(inputs, ref, owner.origin, owner.path.parent, f"{owner.key} manifest {ref}")
             data, key = module.data, module.key
-            schema(data, MODULE_FIELDS, 2, key, {"include_dirs", "abi", "device_requires"})
+            schema(data, MODULE_FIELDS, 2, key, {"include_dirs", "abi", "device_requires", "device_bindings"})
             name = data["id"]
             identifier(name, key)
             where = f"{key} ({name})"
@@ -55,6 +56,7 @@ def _catalog(project, target, inputs):
                 identifiers(data[field], f"{where} {field}")
             for field in ("requires", "provides"):
                 contracts(data[field], f"{where} {field}")
+            check_descriptors(data, where)
             abi_properties(data.get("abi", {}), where)
             if not isinstance(data.get("device_requires", {}), dict):
                 raise ProjectError(f"{where}: device_requires must map instance aliases to contracts")
@@ -191,6 +193,7 @@ def _file_inputs(modules, inputs):
         by_manifest[module.key] = owners_files
         data, owner = module.data, module.data["id"]
         dirs = {}
+        public_headers = set()
         for directory in data.get("include_dirs", []):
             _, key, path = inputs.reference(directory, module.origin, module.path.parent, owner, directory_ref=True)
             dirs[path] = key
@@ -207,6 +210,7 @@ def _file_inputs(modules, inputs):
                     if not names:
                         raise ProjectError(f"{owner}: header {key} falls outside its include_dirs")
                     search.update(roots.values())
+                    public_headers.update(names)
                     for name in names:
                         if name in exports and exports[name] != path:
                             raise ProjectError(f"{owner}: header export {name} collides: {origins[field][exports[name]][1]}, {key}")
@@ -220,6 +224,9 @@ def _file_inputs(modules, inputs):
                 origins[field][path] = (owner, key)
                 inputs.record(key, path)
                 files[field].append(key)
+        for abi in data.get("device_bindings", {}).values():
+            if abi["header"] not in public_headers:
+                raise ProjectError(f"{owner}: {abi['header']} must name a declared provider header export")
     return files, search, by_manifest
 
 

@@ -17,20 +17,9 @@ else:
     import xplat
 
 
-TARGETS = {
-    "host": ("linux-x86-64", "posix", "sdk", "x86_64", ("host-demo", "host.map")),
-    "avr": ("atmega328p-16mhz-ref", "bare", "ports/avr", "avr", ("link-echo.elf", "link-echo.hex", "link-echo.map")),
-    "g474-bare": ("nucleo-g474re", "bare", "ports/g474", "arm-none-eabi", ("app.elf", "app.bin", "link.map")),
-    "g474-freertos": ("nucleo-g474re", "freertos", "ports/g474", "arm-none-eabi", ("app.elf", "app.bin", "link.map")),
-}
-KERNEL_PACKAGE = "packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
-KERNEL_DIGEST = "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea"
-RUNTIME_OUTPUTS = {
-    "host": ("linux-event-loop", "linux-event-loop.map"),
-    "avr": ("avr.elf", "avr.hex", "avr.map"),
-    "g474-freertos": ("g474.elf", "g474.bin", "g474.map"),
-}
-REVISION = "contract-v1"
+from xplat_engine import common, reference, toolchain
+from xplat_engine.toolchain import fingerprint, run_text
+from xplat_engine.reference import KERNEL_DIGEST, KERNEL_PACKAGE, REVISION, RUNTIME_OUTPUTS, TARGETS
 
 
 def require(value, message):
@@ -75,26 +64,8 @@ def selected_tools(target):
     return {key: Path(value).resolve() for key, value in found.items()}
 
 
-def run_text(argv, env):
-    return subprocess.check_output(argv, env=env, text=True).strip()
-
-
-def fingerprint(tools, env):
-    compiler = tools["gcc"]
-    result = {}
-    for key, path in tools.items():
-        result[key] = {"version": run_text([path, "--version"], env).splitlines()[0],
-                       "sha256": xplat.file_hash(path)}
-    for key in ("cc1", "as", "ld", "collect2"):
-        name = run_text([compiler, "-print-prog-name=" + key], env)
-        location = shutil.which(name, path=env["PATH"])
-        require(location, f"missing compiler helper: {key} ({name})")
-        result[key] = {"sha256": xplat.file_hash(Path(location))}
-    return result
-
-
 def stage_inputs(target, stage, runtime):
-    root = xplat.ROOT
+    root = xplat.data_root()
     files = [root / "sdk/Makefile"]
     for directory in ("sdk/src", "sdk/include", "sdk/examples"):
         files.extend(p for p in (root / directory).rglob("*") if p.suffix in {".c", ".h"})
@@ -116,16 +87,19 @@ def stage_inputs(target, stage, runtime):
         data = path.read_bytes()
         dest.write_bytes(data)
         records[rel.as_posix()] = digest(data)
-    for module in ("xplat.py", "tools/locked_targets.py"):
-        records[module] = xplat.file_hash(root / module)
+    for module, source in (("xplat.py", Path(xplat.__file__)), ("tools/locked_targets.py", Path(__file__)),
+                           ("xplat_engine/reference.py", Path(reference.__file__)),
+                           ("xplat_engine/toolchain.py", Path(toolchain.__file__)),
+                           ("xplat_engine/common.py", Path(common.__file__))):
+        records[module] = xplat.file_hash(source)
     return records
 
 
 def stage_kernel(dest):
-    archive = xplat.ROOT / KERNEL_PACKAGE
+    archive = xplat.data_root() / KERNEL_PACKAGE
     require(xplat.file_hash(archive) == KERNEL_DIGEST, "FreeRTOS kernel archive digest mismatch")
     override = os.environ.get("KERNEL")
-    override_root = (xplat.ROOT / "ports/g474" / override).resolve() if override else None
+    override_root = (xplat.data_root() / "ports/g474" / override).resolve() if override else None
     count = 0
     with tarfile.open(archive) as bundle:
         for member in bundle:
@@ -244,7 +218,7 @@ def target_lock(target, project, prior, stage, runtime):
     sources = stage_inputs(target, stage, runtime)
     config = {}
     if target == "host" and not runtime:
-        catalog = xplat.load_catalog(xplat.ROOT)
+        catalog = xplat.load_catalog(xplat.data_root())
         config = {"project": project, "resolution": xplat.resolve(project, catalog)}
         sources.update(catalog.digests)
     if target == "g474-freertos":
@@ -288,7 +262,7 @@ def publish_bundle(out, lock, build, log):
 
 
 def locked_action(args):
-    out = (args.out_dir or xplat.ROOT / "build/targets" / (args.target or "restored")).resolve()
+    out = (args.out_dir or xplat.data_root() / "build/targets" / (args.target or "restored")).resolve()
     out.mkdir(parents=True, exist_ok=True)
     with (out / ".xplat-build.lock").open("a") as gate, tempfile.TemporaryDirectory(dir="/tmp") as stage:
         fcntl.flock(gate, fcntl.LOCK_EX)
@@ -314,7 +288,7 @@ def locked_action(args):
                 require(isinstance(config, dict) and "project" in config, "lock is missing Host project")
                 project = config["project"]
             else:
-                project = load(project_path or xplat.ROOT / "examples/host.json")
+                project = load(project_path or xplat.data_root() / "examples/host.json")
         lock, build, log = target_lock(target, project, prior, Path(stage), runtime)
         if args.command == "configure":
             xplat.publish(out / "target.lock", xplat.encoded(lock))

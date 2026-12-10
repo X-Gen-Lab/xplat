@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "board-extension",
+  "id": "portb-outputs",
+  "board": "atmega328p-16mhz-ref",
+  "revision": "contract-v1",
+  "soc": "atmega328p",
+  "pins": {
+    "gpio.PB1": 9
+  },
+  "peripherals": {
+    "output.PB1": {
+      "contract": "device.digital-output@1",
+      "provider": "avr.portb-output",
+      "selector": 1,
+      "clock": "cpu",
+      "parameters": {
+        "initial_high": {
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "pinmux": {
+        "out": {
+          "gpio.PB1": [
+            0
+          ]
+        }
+      }
+    },
+    "output.PB5": {
+      "contract": "device.digital-output@1",
+      "provider": "avr.portb-output",
+      "selector": 5,
+      "clock": "cpu",
+      "parameters": {
+        "initial_high": {
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "pinmux": {
+        "out": {
+          "gpio.PB5": [
+            0
+          ]
+        }
+      }
+    }
+  },
+  "routes": {
+    "standby": {
+      "instance": "output.PB1",
+      "pins": {
+        "out": "gpio.PB1"
+      },
+      "function": 0
+    },
+    "indicator": {
+      "instance": "output.PB5",
+      "pins": {
+        "out": "gpio.PB5"
+      },
+      "function": 0
+    }
+  }
+}

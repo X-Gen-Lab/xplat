@@ -1,4 +1,4 @@
-"""Installed CLI bootstrap and read-only host engineering commands."""
+"""Command dispatcher for installed and checkout Host Engine clients."""
 import argparse
 import hashlib
 import json
@@ -8,42 +8,10 @@ import subprocess
 import sys
 import tempfile
 
-from .manifest import Inputs, ProjectError, read_document
+from .manifest import Inputs, ProjectError, _parse_document, read_document
 from .resolver import PROFILES, resolve
-from .targets import TargetCatalog
-
-
-def platform_root():
-    selected = os.environ.get("XPLAT_ROOT")
-    if selected:
-        root = Path(selected).expanduser().resolve()
-    else:
-        here = Path(__file__).resolve().parent
-        root = here / "_platform" if (here / "_platform/xplat.py").is_file() else here.parent
-    if not (root / "xplat.py").is_file() or not (root / "profiles/host.json").is_file():
-        raise ProjectError(f"invalid XPlat platform directory: {root}")
-    return root
-
-
-def main():
-    try:
-        root = platform_root()
-        # The versioned SDK snapshot provides the legacy CLI and its reference tools.
-        sys.path.insert(0, str(root))
-        import xplat
-        return xplat.main(default_template="component")
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        print(f"ERROR: {error}", file=sys.stderr)
-        return 1
-
-
-def find_project(path=None):
-    if path:
-        return Path(path).resolve()
-    candidates = [p for name in ("project.json", "project.yaml", "project.yml") if (p := Path.cwd() / name).is_file()]
-    if len(candidates) > 1:
-        raise ProjectError("multiple project manifests found; choose one with --project")
-    return candidates[0] if candidates else None
+from .paths import platform_root
+from .workspace import find_project, list_targets
 
 
 def _emit(data, output=None):
@@ -72,7 +40,7 @@ def _bundle(args, path):
         out = path.parent / "build" / target
     else:
         raise ProjectError("specify --out-dir or select a project")
-    from tools.composition_build import inspect_bundle
+    from .build import inspect_bundle
     result = inspect_bundle(out / "current")
     if path is not None:
         key = "project/" + path.name
@@ -82,17 +50,6 @@ def _bundle(args, path):
     if args.target is not None and result["ir"]["target"] != args.target:
         raise ProjectError("the selected output belongs to another target")
     return result
-
-
-def list_targets(root, path):
-    data = read_document(path) if path else {}
-    catalog = TargetCatalog(Inputs(path.parent if path else root, root), data)
-    rows = []
-    for name in catalog.names():
-        data = catalog.get(name).data
-        row = {key: data.get(key) for key in ("id", "board", "revision", "domain", "image", "backend")}
-        rows.append(dict(row, owner=data.get("owner", "platform-owned")))
-    return rows
 
 
 def _hardware_inventory(root, project_path):
@@ -200,3 +157,84 @@ def read_command(command, argv, root):
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
     return 0
+
+
+def project_action(args, root):
+    if args.product:
+        if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
+            raise ProjectError("--product accepts no single-target or project overrides")
+        return product_action(args, root)
+    path = find_project(args.project)
+    project = None
+    if path is not None:
+        # Early reference projects used JSON in files with consumer-selected names.
+        suffix = path.suffix.lower()
+        project = _parse_document(path.read_bytes(), suffix if suffix in (".yaml", ".yml") else ".json", path)
+        if isinstance(project, dict) and project.get("schema") == 2:
+            if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
+                raise ProjectError("composition targets do not accept --board, --revision or --runtime")
+            from .build import run
+            run(args, path, root)
+            return
+        if path.suffix.lower() in (".yaml", ".yml"):
+            raise ProjectError("YAML projects require composition schema 2")
+    from .legacy import reference_action
+    reference_action(args, path, project)
+
+
+def dispatch(argv, root, default_template):
+    engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
+    if argv and argv[0] in engineering:
+        return read_command(argv[0], argv[1:], root)
+    workspace_commands = ("init", "doctor", "target", "board")
+    if argv and argv[0] in workspace_commands:
+        from . import workspace
+        return workspace.main(argv, default_template=default_template)
+    if argv[:1] == ["resources"]:
+        from . import reference_resources as resources
+        return resources.main(argv[1:])
+    if argv[:1] == ["registry"]:
+        from . import registry
+        return registry.main(argv[1:])
+    from .reference import add_replay_commands
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in engineering:
+        commands.add_parser(name)
+    for name in workspace_commands:
+        commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
+                                        "target": "list build targets", "board": "list supported boards"}[name])
+    commands.add_parser("registry", help="manage the offline component registry")
+    commands.add_parser("resources", help="validate the board resource plan")
+    for command in ("configure", "build", "test", "simulate", "package"):
+        host = commands.add_parser(command)
+        host.add_argument("--project", type=Path)
+        if command != "simulate":
+            host.add_argument("--product", type=Path)
+        else:
+            host.set_defaults(product=None)
+        host.add_argument("--out-dir", type=Path)
+        host.add_argument("--locked", action="store_true", help="require exact match with platform.lock")
+        host.add_argument("--target", help="select a registered build target")
+        host.add_argument("--profile", choices=PROFILES,
+                          help="override the resource profile in a schema 2 project")
+        if command in ("configure", "build"):
+            host.add_argument("--runtime", action="store_true", help="select the streaming runtime application")
+            host.add_argument("--board", help="require this board identity")
+            host.add_argument("--revision", help="require this board contract revision")
+    add_replay_commands(commands)
+    args = parser.parse_args(argv)
+    if args.command in ("flash", "restore", "cross-build"):
+        from .legacy import reference_action
+        reference_action(args)
+    else:
+        project_action(args, root)
+    return 0
+
+
+def main(argv=None, *, default_template="component"):
+    try:
+        return dispatch(sys.argv[1:] if argv is None else argv, platform_root(), default_template)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1

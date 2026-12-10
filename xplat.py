@@ -16,6 +16,15 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 SDK = ROOT / "sdk"
+
+
+def data_root():
+    if __package__ == "xplat_engine.sdk":
+        from xplat_engine.paths import platform_root
+        return platform_root()
+    return ROOT
+
+
 TARGET = {"os": "linux", "arch": "x86_64", "toolchain": "gcc"}
 HOST_CATALOG = Path("contracts/host-v1.json")
 
@@ -241,11 +250,13 @@ def lock_data(project, result, metadata):
     triple = subprocess.check_output([gcc, "-dumpmachine"], text=True).strip()
     if not triple.startswith("x86_64-") or "linux" not in triple:
         raise ProjectError(f"compiler target mismatch: {triple}")
-    files = sorted(p for p in SDK.rglob("*") if p.is_file() and
+    root = data_root()
+    sdk = root / "sdk"
+    files = sorted(p for p in sdk.rglob("*") if p.is_file() and
                    (p.suffix in {".c", ".h", ".mk"} or p.name == "Makefile"))
-    if SDK / "Makefile" not in files:
+    if sdk / "Makefile" not in files:
         raise ProjectError("SDK Makefile is missing")
-    sources = {str(p.relative_to(ROOT)): file_hash(p) for p in files}
+    sources = {str(p.relative_to(root)): file_hash(p) for p in files}
     return {"format": 2, "project": project, "configuration_sha256": sha(encoded(project)),
             "metadata_sha256": metadata,
             "resolution": result, "tools": tools, "compiler_target": triple,
@@ -265,18 +276,20 @@ def publish(path, data):
 
 
 def make_sdk(target, *assignments):
-    subprocess.run([shutil.which("make"), "-C", SDK, target, f"CC={shutil.which('gcc')}",
+    subprocess.run([shutil.which("make"), "-C", data_root() / "sdk", target, f"CC={shutil.which('gcc')}",
                     *assignments], env=build_env(), check=True)
 
 
 def run(args, project=None):
     if project is None:
         project = json.loads(args.project.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-    catalog = load_catalog(ROOT)
+    root = data_root()
+    catalog = load_catalog(root)
     selection = resolve(project, catalog)
     lock = encoded(lock_data(project, selection, catalog.digests))
     out = args.out_dir.resolve()
-    if out == SDK or SDK in out.parents:
+    sdk = root / "sdk"
+    if out == sdk or sdk in out.parents:
         raise ProjectError("choose an output directory outside sdk/")
     out.mkdir(exist_ok=True, parents=True)
     import fcntl
@@ -322,15 +335,16 @@ def run_host_action(args, project, lock, out, scratch, compiler_dir):
 
 
 def cross_build(args):
-    out = (args.out_dir or ROOT / "build" / args.target).resolve()
+    root = data_root()
+    out = (args.out_dir or root / "build" / args.target).resolve()
     if args.target == "avr":
-        port = ROOT / "ports/avr"
+        port = root / "ports/avr"
         names = [os.getenv("AVR_CC", "avr-gcc"), os.getenv("AVR_SIZE", "avr-size"),
                  os.getenv("AVR_OBJCOPY", "avr-objcopy")]
         artifacts = ("link-echo.elf", "link-echo.hex", "link-echo.map")
         assignments = []
     else:
-        port = ROOT / "ports/g474"
+        port = root / "ports/g474"
         prefix = os.getenv("CROSS", "arm-none-eabi-")
         names = [prefix + name for name in ("gcc", "size", "objcopy")]
         artifacts = ("app.elf", "app.bin", "link.map")
@@ -352,34 +366,21 @@ def cross_build(args):
     print(f"cross-build {args.target} OK: {out}")
 
 
-def project_action(args):
-    if args.product:
-        if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
-            raise ProjectError("--product accepts no single-target or project overrides")
-        from xplat_engine.cli import product_action
-        return product_action(args, ROOT)
-    project = None
-    path = args.project
-    if path is None:
-        candidates = [Path.cwd() / name for name in ("project.json", "project.yaml", "project.yml")
-                      if (Path.cwd() / name).is_file()]
-        if len(candidates) > 1:
-            raise ProjectError("multiple project manifests found; choose one with --project")
-        path = next(iter(candidates), None)
-    if path is not None:
-        if path.suffix.lower() in (".yaml", ".yml"):
-            from tools.composition import read_document
-            project = read_document(path)
-        else:
-            project = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
-        if isinstance(project, dict) and project.get("schema") == 2:
-            if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
-                raise ProjectError("composition targets do not accept --board, --revision or --runtime")
-            from tools import composition_build
-            composition_build.run(args, path.resolve(), ROOT)
-            return
-        if path.suffix.lower() in (".yaml", ".yml"):
-            raise ProjectError("YAML projects require composition schema 2")
+def reference_targets():
+    if __package__ == "xplat_engine.sdk":
+        from .tools import locked_targets
+    else:
+        from tools import locked_targets
+    return locked_targets
+
+
+def reference_action(args, path=None, project=None):
+    if args.command == "flash":
+        return reference_targets().flash_action(args)
+    if args.command == "restore":
+        return reference_targets().locked_action(args)
+    if args.command == "cross-build":
+        return cross_build(args)
     if args.command == "simulate":
         raise ProjectError("simulate requires a composition project")
     if args.profile:
@@ -387,91 +388,52 @@ def project_action(args):
     if args.target:
         if args.command not in ("configure", "build"):
             raise ProjectError("this action accepts --target only for schema 2 projects")
-        from tools.locked_targets import locked_action
-        locked_action(args)
+        reference_targets().locked_action(args)
         return
     if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
         raise ProjectError("board, revision and runtime selections require an explicit --target")
     if args.project is None and path is not None:
         args.out_dir = args.out_dir or path.parent / "build/host"
-    args.project = path or ROOT / "examples/host.json"
-    args.out_dir = args.out_dir or ROOT / "build/host"
+    args.project = path or data_root() / "examples/host.json"
+    args.out_dir = args.out_dir or data_root() / "build/host"
     run(args, project)
 
 
-def main(*, default_template="host"):
-    engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
-    if sys.argv[1:2] and sys.argv[1] in engineering:
-        from xplat_engine.cli import read_command
-        return read_command(sys.argv[1], sys.argv[2:], ROOT)
-    workspace_commands = ("init", "doctor", "target", "board")
-    if len(sys.argv) > 1 and sys.argv[1] in workspace_commands:
-        from tools import workspace
-        return workspace.main(sys.argv[1:], default_template=default_template)
-    if sys.argv[1:2] == ["resources"]:
-        from tools import resources
-        return resources.main(sys.argv[2:])
-    if sys.argv[1:2] == ["registry"]:
-        from tools import registry
-        return registry.main(sys.argv[2:])
-    targets = ("host", "avr", "g474-bare", "g474-freertos")
-    parser = argparse.ArgumentParser(description=__doc__)
+def sparse_main():
+    """Run a detached schema 1 reference checkout containing no Host Engine."""
+    parser = argparse.ArgumentParser(description="Replay a schema 1 XPlat reference project")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in engineering:
-        commands.add_parser(name)
-    for name in workspace_commands:
-        commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
-                                        "target": "list build targets", "board": "list supported boards"}[name])
-    commands.add_parser("registry", help="manage the offline component registry")
-    commands.add_parser("resources", help="validate the board resource plan")
-    for command in ("configure", "build", "test", "simulate", "package"):
-        host = commands.add_parser(command)
-        host.add_argument("--project", type=Path)
-        if command != "simulate":
-            host.add_argument("--product", type=Path)
-        else:
-            host.set_defaults(product=None)
-        host.add_argument("--out-dir", type=Path)
-        host.add_argument("--locked", action="store_true", help="require exact match with platform.lock")
-        host.add_argument("--target", help="select a registered build target")
-        host.add_argument("--profile", choices=("nano", "tiny", "standard", "advanced", "host"),
-                          help="override the resource profile in a schema 2 project")
-        if command in ("configure", "build"):
-            host.add_argument("--runtime", action="store_true", help="select the streaming runtime application")
-            host.add_argument("--board", help="require this board identity")
-            host.add_argument("--revision", help="require this board contract revision")
-    restore = commands.add_parser("restore", help="build from a detached target.lock")
-    restore.add_argument("--lock", type=Path, required=True)
-    restore.add_argument("--out-dir", type=Path)
-    restore.add_argument("--target", choices=targets, help="require this build target")
-    flash = commands.add_parser("flash", help="plan or execute a registered target flash")
-    flash.add_argument("--target", required=True, choices=("avr", "g474-bare", "g474-freertos"))
-    flash.add_argument("--runtime", action="store_true", help="require a streaming runtime application")
-    flash.add_argument("--board", required=True)
-    flash.add_argument("--revision", required=True)
-    flash.add_argument("--from-dir", type=Path, required=True, help="output directory containing current/")
-    flash.add_argument("--programmer", required=True)
-    flash.add_argument("--device", required=True, help="explicit programmer selector")
-    flash.add_argument("--execute", action="store_true", help="run the verified flash plan on the selected programmer")
-    cross = commands.add_parser("cross-build", help="build an MCU reference image")
-    cross.add_argument("target", choices=["avr", "g474-bare", "g474-freertos"])
-    cross.add_argument("--out-dir", type=Path)
+    for name in ("configure", "build", "test", "package"):
+        action = commands.add_parser(name)
+        action.add_argument("--project", type=Path)
+        action.add_argument("--out-dir", type=Path)
+        action.add_argument("--target")
+        action.add_argument("--board")
+        action.add_argument("--revision")
+        action.add_argument("--runtime", action="store_true")
+        action.add_argument("--locked", action="store_true")
+        action.set_defaults(profile=None)
+    if (ROOT / "xplat_engine/reference.py").is_file():
+        from xplat_engine.reference import add_replay_commands
+        add_replay_commands(commands)
     args = parser.parse_args()
     try:
-        if args.command == "flash":
-            from tools.locked_targets import flash_action
-            flash_action(args)
-        elif args.command == "restore":
-            from tools.locked_targets import locked_action
-            locked_action(args)
-        elif args.command == "cross-build":
-            cross_build(args)
-        else:
-            project_action(args)
+        path = getattr(args, "project", None)
+        if path is None and Path("project.json").is_file():
+            path = Path("project.json").resolve()
+        reference_action(args, path)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
     return 0
+
+
+def main(*, default_template="host"):
+    here = Path(__file__).resolve().parent
+    if (here / "xplat_engine/cli.py").is_file() or (here.name == "_platform" and (here.parent / "cli.py").is_file()):
+        from xplat_engine.cli import main as engine_main
+        return engine_main(default_template=default_template)
+    return sparse_main()
 
 
 if __name__ == "__main__":

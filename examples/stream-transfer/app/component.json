@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "product.record-echo",
+  "version": "1.0.0",
+  "sources": ["main.c"],
+  "headers": [],
+  "dependencies": ["io.stream-transfer", "contract.execution", "contract.io", "contract.time"],
+  "requires": {"execution.work": 1, "transport.stream": 1, "time.monotonic": 1},
+  "provides": {},
+  "uses": []
+}
