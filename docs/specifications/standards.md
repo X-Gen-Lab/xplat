@@ -31,7 +31,7 @@
 
 | 对象 | 身份及变化的处理 |
 |---|---|
-| 平台发行 | 维护者按 SemVer 发布 X.Y.Z，安装包元数据、Git 标签和发行清单应指向同一软件版本。在承诺稳定的接口上作兼容修复升 patch，兼容扩展升 minor，破坏兼容性升 major。0.x 的兼容窗口和迁移逐次在版本说明公布。[安装元数据](../../pyproject.toml) |
+| 平台发行 | 维护者按 SemVer 发布 X.Y.Z，安装包元数据、Git 标签和发行清单应指向同一软件版本。在承诺稳定的接口上作兼容修复升 patch，兼容扩展升 minor，破坏兼容性升 major。0.x 的兼容窗口和迁移逐次在版本说明公布。[平台版本](../../VERSION) · [安装元数据](../../pyproject.toml) |
 | 软件组件与 Provider | 各自的 `id + version` 标识不可变发布，修复也产生新版本与摘要。离线注册表支持三段稳定版本和 caret：`^1.2.3` 允许到下个主版本之前，`^0.2.3` 允许到 0.3.0 之前，`^0.0.3` 仅选 0.0.3。变更约束后重新求解并生成包锁。[离线求解和恢复](../engineering/registry.md) · [版本约束回归](../../tests/test_registry.py) |
 | 公共 C API / ABI | 能力由 ID 和契约主版本选择。函数签名、类型布局、返回/所有权/并发语义、不兼容的 ABI 变化须登记新契约及消费者迁移范围，分别编译链接运行旧/新契约。[CRC v1](../../contracts/service/crc16/xplat_checksum_crc16.h) |
 | Manifest | 每类文件的 `schema` 选择数据格式。更改必填项、字段含义或默认行为时，记录旧输入可重放或被明确拒绝的条件。[组合](../../schemas/composition.schema.json) · [产品](../../schemas/product.schema.json) |
