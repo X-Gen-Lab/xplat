@@ -358,6 +358,27 @@ class HardwareCLITests(unittest.TestCase):
             self.assertNotEqual(result.returncode,0)
             self.assertRegex(result.stderr,"TIM1.*control-pwm.*servo-stage")
 
+    def test_mmio_provider_rejected_for_other_soc_before_linking(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "consumer"
+            shutil.copytree(EXAMPLE, folder)
+            project = read(folder / "project.json")
+            project["target"] = "host"
+            for key in ("hardware", "tests", "budget"):
+                project.pop(key)
+            module = read(folder / "app/component.json")
+            module.pop("device_requires")
+            module["requires"] = {"device.uart": 1}
+            (folder / "app/component.json").write_text(json.dumps(module))
+            (folder / "app/main.c").write_text("int main(void) { return 0; }\n")
+            (folder / "project.json").write_text(json.dumps(project))
+            result = subprocess.run([sys.executable, str(ROOT / "xplat.py"), "configure"],
+                                    cwd=folder, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("stm32g4.uart", result.stderr)
+            self.assertIn("soc_id", result.stderr)
+            self.assertIn("linux-x86-64", result.stderr)
+
     @unittest.skipUnless(shutil.which("arm-none-eabi-gcc"), "GNU Arm compiler is unavailable")
     def test_external_board_bytes_are_locked_before_rebuild(self):
         with tempfile.TemporaryDirectory() as temp:

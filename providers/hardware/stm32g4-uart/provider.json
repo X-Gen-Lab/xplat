@@ -14,5 +14,8 @@
   "provides": {
     "device.uart": 1
   },
-  "uses": []
+  "uses": [],
+  "abi": {
+    "soc_id": "stm32g474"
+  }
 }

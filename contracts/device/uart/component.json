@@ -10,5 +10,8 @@
   "dependencies": [],
   "requires": {},
   "provides": {},
-  "uses": []
+  "uses": [],
+  "abi": {
+    "c_byte_bits": 8
+  }
 }

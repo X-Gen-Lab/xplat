@@ -245,6 +245,9 @@ def effective_abi(declared, hardware, owner):
         abi.update({k: arch[k] for k in ("c_byte_bits", "endianness", "address_spaces") if k in arch})
         abi.update(arch.get("capabilities", {}))
         abi.update(hardware["core"].get("capabilities", {}))
+        for layer in ("architecture", "core", "soc", "part", "board"):
+            if "id" in hardware.get(layer, {}):
+                abi[layer + "_id"] = hardware[layer]["id"]
     for key, value in declared.items():
         if key == "endianness" and abi.get(key) == "compiler-defined" and value in ("big", "little"):
             abi[key] = value

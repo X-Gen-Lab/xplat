@@ -16,4 +16,4 @@ python3 -m coverage run --branch --source=xplat_engine -m unittest discover -s t
 python3 -m coverage report --include='*/devices.py,*/resource_claims.py,*/hardware.py'
 ```
 
-在含 GNU Arm 工具链的环境中，19 项实例/硬件包测试与 7 项原资源测试通过。coverage.py 7.18.0 在上述实例测试上记录 `devices.py` 54/54、`hardware.py` 52/52、`resource_claims.py` 10/10 条分支。负例包括父计数器 20 kHz/50 Hz 冲突、同一 GPIO 或 DMA 双占、错误触发源与未分配的触发定时器、时钟频率约束、类型/分频失败、C 名冲突、初始化环及本地板文件变更后锁定构建拒绝。最后一种失败保留上次成功 ELF。
+在含 GNU Arm 工具链的环境中，20 项实例/硬件包测试与 7 项原资源测试通过。coverage.py 7.18.0 在上述实例测试上记录 `devices.py` 54/54、`hardware.py` 52/52、`resource_claims.py` 10/10 条分支。Linux 产品仅请求全局 UART 服务时，也会在 configure 因 STM32G4 Provider 的 SoC 约束而被拒绝。其余负例包括父计数器 20 kHz/50 Hz 冲突、同一 GPIO 或 DMA 双占、错误触发源与未分配的触发定时器、时钟频率约束、类型/分频失败、C 名冲突、初始化环及本地板文件变更后锁定构建拒绝。最后一种失败保留上次成功 ELF。
