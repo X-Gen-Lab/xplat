@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "atmega328p",
+  "core": "@xplat/hardware/cores/atmega-avr.json",
+  "memory": {
+    "flash": {
+      "space": "code",
+      "origin": 0,
+      "size": 32768,
+      "usage": "flash"
+    },
+    "sram": {
+      "space": "data",
+      "origin": 256,
+      "size": 2048,
+      "usage": "sram"
+    },
+    "eeprom": {
+      "space": "eeprom",
+      "origin": 0,
+      "size": 1024,
+      "usage": "other"
+    }
+  },
+  "clocks": {
+    "cpu": {
+      "max_hz": 20000000
+    }
+  },
+  "pins": {
+    "gpio.PB1": 9,
+    "gpio.PB5": 13
+  },
+  "dma": {},
+  "timers": {},
+  "peripherals": {
+    "output.PB1": {
+      "contract": "device.digital-output@1",
+      "provider": "avr.portb-output",
+      "selector": 1,
+      "clock": "cpu",
+      "parameters": {
+        "initial_high": {
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "pinmux": {
+        "out": {
+          "gpio.PB1": [
+            0
+          ]
+        }
+      }
+    },
+    "output.PB5": {
+      "contract": "device.digital-output@1",
+      "provider": "avr.portb-output",
+      "selector": 5,
+      "clock": "cpu",
+      "parameters": {
+        "initial_high": {
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "pinmux": {
+        "out": {
+          "gpio.PB5": [
+            0
+          ]
+        }
+      }
+    }
+  },
+  "triggers": {}
+}
