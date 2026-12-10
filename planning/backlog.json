@@ -750,11 +750,12 @@
         "分别核对 Nexus、XLink、Universal Boot 的公开接口/格式；离线恢复和篡改拒绝有证据。"
       ],
       "evidence": [
-        "docs/v0.3/architecture.md",
-        "planning/v0.3.json"
+        "evidence/v03-ecosystem/consumer.json",
+        "evidence/v03-native/models.json",
+        "examples/ecosystem/README.md"
       ],
       "role": "AI 集成工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-037",
