@@ -3,6 +3,16 @@
   "kind": "product",
   "id": "robot-lab",
   "version": "0.3.0",
+  "notices": {
+    "FreeRTOS-Kernel-attribution.txt": "@xplat/licenses/FreeRTOS-Kernel-attribution.txt",
+    "FreeRTOS-Kernel.txt": "@xplat/licenses/FreeRTOS-Kernel.txt",
+    "GCC-runtime-exception.txt": "@xplat/licenses/GCC-runtime-exception.txt",
+    "GPL-2.txt": "@xplat/licenses/GPL-2.txt",
+    "GPL-3.txt": "@xplat/licenses/GPL-3.txt",
+    "SDCC-MCS51-runtime.json": "@xplat/licenses/SDCC-MCS51-runtime.json",
+    "SDCC-MCS51-runtime.txt": "@xplat/licenses/SDCC-MCS51-runtime.txt",
+    "avr-libc.txt": "@xplat/licenses/avr-libc.txt"
+  },
   "images": [
     {
       "id": "remote-app",

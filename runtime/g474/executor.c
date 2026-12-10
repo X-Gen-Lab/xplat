@@ -27,8 +27,8 @@ typedef struct {
     uint16_t idle_ms;
 } rt_job;
 
-#if configTICK_RATE_HZ != 1000U
-#error This target uses one millisecond per FreeRTOS tick.
+#if configTICK_RATE_HZ != 1000U || configCPU_CLOCK_HZ != 16000000UL
+#error "runtime.freertos requires a 1 kHz SysTick at a 16 MHz CPU clock"
 #endif
 uint32_t rt_now_ms(rt_port* p) {
     (void)p;

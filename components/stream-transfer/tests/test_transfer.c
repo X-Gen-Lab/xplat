@@ -127,6 +127,23 @@ static void boundaries(void) {
     assert(xp_transfer_step(&transfer, &port, 0, 1) == XP_TRANSFER_TIMEOUT);
 }
 
+static void write_fault_after_progress(void) {
+    const uint8_t record[] = {0xc3, 0x00, 0x7e};
+    struct rt_port port = {RT_OK, {0}, 0, 0};
+    xp_transfer_t transfer = {0};
+    assert(xp_transfer_write(&transfer, record, sizeof record, 0, 50) ==
+           XP_TRANSFER_READY);
+    assert(xp_transfer_step(&transfer, &port, 1, 1) == XP_TRANSFER_READY);
+    port.next = RT_FAULT;
+    assert(xp_transfer_step(&transfer, &port, 2, 4) == XP_TRANSFER_FAULT);
+    assert(transfer.count == 1 && port.accepted == 1 &&
+           port.bytes[0] == record[0]);
+    port.next = RT_OK;
+    assert(xp_transfer_step(&transfer, &port, 3, 4) == XP_TRANSFER_FAULT);
+    assert(xp_transfer_cancel(&transfer) == XP_TRANSFER_FAULT);
+    assert(transfer.count == 1 && port.calls == 2 && port.accepted == 1);
+}
+
 static void independent_channels(void) {
     xp_transfer_t first = {0}, second = {0};
     struct rt_port left = {RT_WAIT, {0}, 0, 0}, right = {RT_OK, {0x31}, 0, 0};
@@ -146,6 +163,7 @@ static void independent_channels(void) {
 int main(void) {
     unsigned i;
     boundaries();
+    write_fault_after_progress();
     independent_channels();
     for (i = 0; i < 1024; ++i) {
         replay(i, 0);

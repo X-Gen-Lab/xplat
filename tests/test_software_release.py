@@ -9,7 +9,7 @@ import unittest
 from unittest import mock
 
 from tools.release_checks import latest
-from tools.release_matrix import capture_native, encoded
+from tools.release_matrix import _write_native_receipt, encoded
 from tools.release_layout import Layout, build_sdk, summaries, unpack_sdk
 from tools.software_release import verify
 
@@ -119,8 +119,8 @@ class ReleaseTests(unittest.TestCase):
             files = {"app.elf": sha256(b"test-fixture").hexdigest()}
             (current / "manifest.json").write_bytes(encoded({"files": files}))
             with self.assertRaises((ValueError, FileNotFoundError)):
-                capture_native("zephyr-native", current, dest)
+                _write_native_receipt("zephyr-native", current, dest, "a" * 40)
             self.assertFalse(dest.exists())
             (current / "resources.json").write_bytes(b"{}")
-            capture_native("zephyr-native", current, dest)
-            self.assertTrue((dest / "receipt.json").is_file())
+            _write_native_receipt("zephyr-native", current, dest, "a" * 40)
+            self.assertIn(b'"source_revision": "' + b"a" * 40 + b'"', (dest / "receipt.json").read_bytes())

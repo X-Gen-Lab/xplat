@@ -5,6 +5,9 @@
   "core": "../cores/cortex-m4f.json",
   "memory": {},
   "clocks": {
+    "cpu": {
+      "max_hz": 170000000
+    },
     "apb1": {
       "max_hz": 170000000
     },
@@ -38,6 +41,12 @@
     }
   },
   "timers": {
+    "SYSTICK": {
+      "channels": [],
+      "clock": "cpu",
+      "parameters": {"width_bits": 24},
+      "prescalers": [1, 8]
+    },
     "TIM1": {
       "channels": [
         "CH1",

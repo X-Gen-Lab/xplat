@@ -35,6 +35,12 @@
   },
   "dma": {},
   "timers": {
+    "TC0": {
+      "channels": ["A", "B"],
+      "clock": "cpu",
+      "parameters": {"width_bits": 8},
+      "prescalers": [1, 8, 64, 256, 1024]
+    },
     "TC1": {
       "channels": [
         "A",

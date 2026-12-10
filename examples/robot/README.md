@@ -24,3 +24,5 @@ xplat verify --product product.json --archive robot-lab-0.3.0.zip --sha256 "$TRU
 ```
 
 包中 `product.lock` 固定依赖顺序和每个镜像摘要，`inventory.json` 将执行回执关联到固件，`images/<id>/` 保存可执行文件、链接图、资源及实际构建输入。镜像的可烧录格式随目标变化。该工程只有软件执行证据，实板供电、通信时序、调试授权和量产资格按具体产品验收。
+
+产品维护者在可选的 `notices` 中登记随固件交付的声明。键是 ZIP 内 `notices/` 下的文件名，值可指向产品工程文件或已安装的 `@xplat/` 文件。configure 冻结正文摘要，package 随固件写入原文。独立 verify 只需要交付包、产品描述及可信摘要。本例包含该四板组合使用的 FreeRTOS、AVR、SDCC 和 GCC 声明。XPlat 自有源码的使用及再分发许可仍需取得权利人授权。

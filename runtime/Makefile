@@ -75,8 +75,8 @@ $(BUILD)/avr-activity: tests/avr_activity.c | $(BUILD)
 $(BUILD)/avr-replay: ../ports/avr/uart_sim.c | $(BUILD)
 	$(HOST_CC) -std=c99 -Wall -Wextra -Werror $(SIM_CFLAGS) "$<" $(SIM_LIBS) -o "$@"
 
-$(BUILD)/linux-port-test: tests/test_linux_port.c linux/port.c linux/port.h $(HEADERS) Makefile | $(BUILD)
-	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror -Ilinux tests/test_linux_port.c linux/port.c -o "$@"
+$(BUILD)/linux-port-test: tests/test_linux_port.c linux/port.c linux/executor.c linux/port.h $(HEADERS) Makefile | $(BUILD)
+	$(HOST_CC) $(CPPFLAGS) $(BASE) $(EXTRA_CFLAGS) -std=c99 -Werror -UNDEBUG -Ilinux tests/test_linux_port.c linux/port.c linux/executor.c -o "$@"
 
 .PHONY: sdk-sanitize
 sdk-sanitize:

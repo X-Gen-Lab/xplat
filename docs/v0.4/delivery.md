@@ -34,7 +34,7 @@ flowchart LR
 | CH32V203 | RISC-V 编译和 CPU/内存模型执行，对应已测 ISA、ABI 和存储配置。 |
 | ESP32-S3 / ESP-IDF；Zephyr native_sim | 两个原生 SDK 各自构建仓外工程，借助 QEMU 或 native_sim 观察实际软件输出。 |
 
-发行中的 `support-matrix.json` 按上述八个元组列出板修订、域、编译器、SDK 来源、静态资源与测试记录。镜像及静态 RAM 数值来自该构建的链接产物；函数路径覆盖来自 GCC/gcov 和 Python coverage。复跑命令为 `python3 tools/release_coverage.py --output /tmp/xplat-core-coverage.json`。运行时栈峰值、最坏中断延迟、板级电气时序、断电及长期可靠性须在具体工位测量。[矩阵实现和原始字段](../../tools/release_matrix.py) · [独立 QA](../../evidence/v0.4/independent-qa/README.md) · [物理资格](../engineering/qualification.md)
+发行中的 `support-matrix.json` 按上述八个元组列出板修订、域、编译器、SDK 来源、静态资源与测试记录。资源值以每个后端的测量范围为准。覆盖门逐文件测量五个 Python 装配模块的分支、五个可移植 C 源文件的可执行行，门槛均为 90%。未列入分母的文件包括构建后端、产品封包器、头文件形式的基础组件和各板 Provider。复跑命令为 `python3 tools/release_coverage.py --output /tmp/xplat-core-coverage.json`。运行时栈峰值、最坏中断延迟、板级电气时序、断电及长期可靠性须在具体工位测量。[矩阵实现和原始字段](../../tools/release_matrix.py) · [独立 QA](../../evidence/v0.4/independent-qa/README.md) · [物理资格](../engineering/qualification.md)
 
 在同一 stream-transfer 业务源、五步输入向量和给定工具链下，AVR 裸机完整示例的 Flash 为 1550 B、静态 SRAM 为 35 B；G474 FreeRTOS 完整示例为 4405 B 和 1920 B。两者均有真实编译、链接、芯片模型输出及锁摘要，数值不含运行栈。GPIO 示例在 simavr 的第 10001 个模拟周期读取寄存器。用于复核各次开发观测的原始 Git 修订由 `evidence/v0.4-preflight` 分支保留。[SDK 实测输入与结果](../../evidence/v0.4/sdk-model-results.json)
 

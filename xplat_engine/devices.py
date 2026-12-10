@@ -119,7 +119,6 @@ def timer_counts(spec, clock_hz, frequency, where):
 
 def allocate_claims(claims, model, where, allocations, bases):
     soc = model["soc"]
-    require(isinstance(claims, list), f"{where}: expected resource claims list")
     triggers = {}
     dma_requests = {}
     for claim in claims:
@@ -235,7 +234,11 @@ def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None
         clock = allocations.setdefault("clock." + device["clock"], {"owners": [], "frequency_hz": device["clock_hz"]})
         clock["owners"].append(logical)
     bindings = bind_aliases(product_hw, selected_modules, devices, where)
-    allocate_claims(product_hw.get("claims", []), model, where, allocations, timers)
+    claims = product_hw.get("claims", [])
+    require(isinstance(claims, list), f"{where}: expected resource claims list")
+    provider_claims = [dict(claim, owner=owner) for owner, module in sorted(selected_modules.items())
+                       for claim in module.get("hardware_claims", [])]
+    allocate_claims([*provider_claims, *claims], model, where, allocations, timers)
     edges = {key: row["after"] for key, row in devices.items()}
     for key, deps in edges.items():
         require(set(deps) <= devices.keys(), f"{where} {key}: unknown init dependencies {sorted(set(deps) - devices.keys())}")

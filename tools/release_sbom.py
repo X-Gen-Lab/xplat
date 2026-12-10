@@ -124,6 +124,9 @@ class Inventory:
             fid = identifier("File", "verification/licenses/" + name)
             require(fid in self.files, "missing delivered license notice: " + name)
             self.relations.add((fid, "DOCUMENTATION_OF", target))
+            shipped = identifier("File", "notices/" + name)
+            if shipped in self.files:
+                self.relations.add((shipped, "DOCUMENTATION_OF", target))
 
 
 def check_distributions(src, wheel, sdist):
@@ -320,6 +323,15 @@ def robot(src, inv, product, archive, members, matrix, origin, kernel):
     raw_lock = members["product.lock"]
     require(json_data(raw_lock)["descriptor_sha256"] == sha(canonical), "product descriptor drift")
     _verify(io.BytesIO(archive), raw_lock, canonical, rows, members["inventory.json"])
+    product_notices = "notices" in json_data(src.blob("schemas/product.schema.json"))["properties"]
+    if product_notices:
+        required = {"FreeRTOS-Kernel.txt", "FreeRTOS-Kernel-attribution.txt", "avr-libc.txt",
+                    "SDCC-MCS51-runtime.json", "SDCC-MCS51-runtime.txt", "GPL-2.txt",
+                    "GPL-3.txt", "GCC-runtime-exception.txt"}
+        require(required <= manifest.get("notices", {}).keys(), "missing four-board redistribution notices")
+        for name in required:
+            require(members["notices/" + name] == src.blob("licenses/" + name),
+                    "incorrect four-board redistribution notice: " + name)
     for path, raw in members.items():
         inv.file(path, raw, product)
     for row in rows:
@@ -376,6 +388,8 @@ def robot(src, inv, product, archive, members, matrix, origin, kernel):
                            declared="MIT", details=json.dumps({k: entry["members"][k] for k in compiled}, sort_keys=True))
             inv.relations.update({(sid, "STATIC_LINK", used), (used, "GENERATED_FROM", kernel)})
             inv.notices(used, "FreeRTOS-Kernel.txt")
+            if product_notices:
+                inv.notices(used, "FreeRTOS-Kernel-attribution.txt")
         linked_inputs(src, inv, sid, lock, members[prefix + "link.map"].decode())
 
 

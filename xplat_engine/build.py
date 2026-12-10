@@ -11,6 +11,7 @@ from .common import build_env, encoded, file_hash, require, sha
 from .manifest import read_document, unique_keys
 from .resolver import resolve
 from .backends import plugin
+from .executors import validate_report
 
 
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
@@ -269,9 +270,8 @@ def run(args, project_path, platform_root):
             (image / "resources.json").write_bytes(encoded(usage))
             if execute:
                 result = getattr(executor, "execute", executor)(plan, image, roots["platform"], env)
-                if result is not None:
-                    require(isinstance(result, dict), "executor must return a JSON object")
-                    (image / "test-result.json").write_bytes(encoded(result))
+                validate_report(result)
+                (image / "test-result.json").write_bytes(encoded(result))
             (image / "platform.lock").write_bytes(lock)
             (image / "build-ir.json").write_bytes(ir_bytes)
             (image / "composition.json").write_bytes(ir_bytes)

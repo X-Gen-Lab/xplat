@@ -159,12 +159,14 @@ def read_command(command, argv, root):
     return 0
 
 
-def project_action(args, root):
+def project_action(args, root, allow_reference_default):
     if args.product:
         if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
             raise ProjectError("--product accepts no single-target or project overrides")
         return product_action(args, root)
     path = find_project(args.project)
+    if path is None and not allow_reference_default:
+        raise ProjectError("no project manifest; run from the project directory or select the manifest with --project")
     project = None
     if path is not None:
         # Early reference projects used JSON in files with consumer-selected names.
@@ -182,7 +184,7 @@ def project_action(args, root):
     reference_action(args, path, project)
 
 
-def dispatch(argv, root, default_template):
+def dispatch(argv, root, default_template, allow_reference_default=False):
     engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
     if argv and argv[0] in engineering:
         return read_command(argv[0], argv[1:], root)
@@ -228,13 +230,13 @@ def dispatch(argv, root, default_template):
         from .legacy import reference_action
         reference_action(args)
     else:
-        project_action(args, root)
+        project_action(args, root, allow_reference_default)
     return 0
 
 
-def main(argv=None, *, default_template="component"):
+def main(argv=None, *, default_template="component", allow_reference_default=False):
     try:
-        return dispatch(sys.argv[1:] if argv is None else argv, platform_root(), default_template)
+        return dispatch(sys.argv[1:] if argv is None else argv, platform_root(), default_template, allow_reference_default)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

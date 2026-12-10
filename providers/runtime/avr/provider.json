@@ -2,7 +2,7 @@
   "schema": 2,
   "kind": "provider",
   "id": "runtime.avr",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "sources": [
     "../../../runtime/avr/executor.c"
   ],
@@ -20,7 +20,16 @@
     "transport.stream": 1,
     "time.monotonic": 1,
     "gpio.activity": 1,
-    "device.uart": 1
+    "device.uart-line": 1
   },
+  "abi": {"soc_id": "atmega328p"},
+  "hardware_claims": [
+    {"resource": "uart.USART0"},
+    {"resource": "gpio.PD0"},
+    {"resource": "gpio.PD1"},
+    {"resource": "gpio.PB5"},
+    {"resource": "timer.TC0"},
+    {"resource": "clock.cpu", "frequency_hz": 16000000}
+  ],
   "uses": []
 }

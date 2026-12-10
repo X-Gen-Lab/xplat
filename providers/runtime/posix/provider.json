@@ -2,7 +2,7 @@
   "schema": 2,
   "kind": "provider",
   "id": "runtime.posix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "sources": [
     "../../../runtime/linux/executor.c",
     "../../../runtime/linux/port.c"

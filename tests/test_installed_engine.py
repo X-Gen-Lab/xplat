@@ -41,6 +41,13 @@ class InstalledEngineTests(unittest.TestCase):
             run([sys.executable, "-m", "pip", "--python", destination / "bin/python",
                  "install", "--no-deps", wheel])
             cli = destination / "bin/xplat"
+            for verb in ("configure", "build", "test", "package"):
+                empty_out = work / "no-project-output"
+                missing = subprocess.run([cli, verb, "--out-dir", empty_out], cwd=work, env=env,
+                                         text=True, capture_output=True)
+                self.assertNotEqual(missing.returncode, 0, verb)
+                self.assertIn("no project manifest", missing.stderr)
+                self.assertFalse(empty_out.exists())
             entries = json.loads(run([cli, "component", "list"]))
             selected = next(item for item in entries if item["id"] == "crc.nibble")
             self.assertIn("platform/providers/checksum/nibble/crc16.c", selected["sources"])

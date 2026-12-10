@@ -6,6 +6,8 @@ import shutil
 import subprocess
 import tempfile
 
+from xplat_engine.backends import check_symbol_dependencies, compiler_inputs as source_inputs
+
 LIBRARIES = ("mcs51", "libsdcc", "libint", "liblong", "libfloat")
 TARGET_MODE = ("-mmcs51", "--model-small")
 
@@ -163,7 +165,7 @@ def probe(plan, env):
 def prepare(plan, stage, tools, env):
     flags = [*TARGET_MODE, "--std-c99", "--opt-code-size"]
     includes = ["-I" + key for key in plan["include_dirs"]]
-    stage_inputs = {(stage / key).resolve() for key in plan["sources"] + plan["headers"]}
+    allowed = source_inputs(plan, stage)
     compiler_inputs = {}
     (stage / "objects-sdcc").mkdir()
     prepared = []
@@ -176,14 +178,14 @@ def prepare(plan, stage, tools, env):
         for item in re.findall(r"(?:\\.|[^\s\\])+", names):
             name = re.sub(r"\\([\s#])", r"\1", item).replace("$$", "$")
             path = (stage / name).resolve()
-            if path in stage_inputs:
+            if path in allowed[source]:
                 continue
             for number, root in enumerate(tools["include"]):
                 if path.is_relative_to(root):
                     compiler_inputs[f"system/{number}/{path.relative_to(root).as_posix()}"] = digest(path)
                     break
             else:
-                raise ValueError(f"undeclared SDCC compiler input: {name}")
+                raise ValueError(f"undeclared SDCC compiler input: {name} for {source}; check module dependencies")
         output = Path("objects-sdcc") / f"unit{index}.i"
         with (stage / output).open("wb") as dest:
             subprocess.run([*command, "-E", source], cwd=stage, env=env, stdout=dest, check=True)
@@ -202,7 +204,8 @@ def prepare(plan, stage, tools, env):
 
 def build(plan, stage, prepared, tools, env):
     objects = []
-    for source in prepared:
+    symbols = []
+    for key, source in zip(plan["sources"], prepared):
         assembly, obj = source.with_suffix(".asm"), source.with_suffix(".rel")
         with (stage / source).open("rb") as preprocessed:
             subprocess.run([tools["sdcc"], "--c1mode", *TARGET_MODE, "--std-c99",
@@ -211,6 +214,9 @@ def build(plan, stage, prepared, tools, env):
             raise ValueError("undeclared assembler input in SDCC source")
         subprocess.run([tools["assembler"], "-plosgffw", obj, assembly], cwd=stage, env=env, check=True)
         objects.append(obj)
+        for symbol, record in re.findall(r"^S (\S+) (Ref|Def)[0-9A-Fa-f]+$", (stage / obj).read_text(), re.M):
+            symbols.append((key, symbol, "U" if record == "Ref" else "D"))
+    check_symbol_dependencies(plan, symbols)
     # Keep the linker's response and intermediate files outside the published image.
     work = stage / "linked-sdcc"
     work.mkdir()

@@ -3,6 +3,7 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -39,8 +40,7 @@ def encoded(value):
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
 
 
-def capture_native(target, current, destination):
-    """Capture a completed native run with its lock, image digest and observed model result."""
+def _write_native_receipt(target, current, destination, revision):
     plan = json.loads((current / "build-ir.json").read_bytes())
     lock = json.loads((current / "platform.lock").read_bytes())
     report = json.loads((current / "test-result.json").read_bytes())
@@ -52,7 +52,6 @@ def capture_native(target, current, destination):
     manifest = json.loads((current / "manifest.json").read_bytes())["files"]
     require(NATIVE[target][1] in manifest and all(files.get(k) == v for k, v in manifest.items()),
             "native artifacts disagree with build manifest")
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     row = {"source_revision": revision, "board": plan["board"], "revision": plan["revision"],
            "image": plan["image"], "execution": "model", "artifact_sha256": files}
     if destination.exists():
@@ -67,6 +66,31 @@ def capture_native(target, current, destination):
             (stage / name).write_bytes(raw)
         (stage / "receipt.json").write_bytes(encoded(row))
         stage.rename(destination)
+
+
+def capture_native(target, current, destination):
+    """Execute the selected Git revision and optionally compare an earlier native build."""
+    require(target in NATIVE, "unknown native release target")
+    require(not destination.exists(), f"native receipt already exists: {destination}")
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    env = {k: v for k, v in os.environ.items() if k not in {"PYTHONPATH", "XPLAT_ROOT"}}
+    with tempfile.TemporaryDirectory(prefix="xplat-native-release-") as tmp:
+        checkout = Path(tmp) / "checkout"
+        subprocess.run(["git", "clone", "-q", "--no-local", "--no-checkout", ROOT, checkout], check=True, env=env)
+        subprocess.run(["git", "checkout", "-q", "--detach", revision], cwd=checkout, check=True, env=env)
+        consumer = Path(tmp) / "consumer"
+        shutil.copytree(checkout / "examples" / NATIVE[target][0], consumer)
+        out = consumer / "out"
+        args = ["--project", consumer / "project.json", "--out-dir", out, "--target", target]
+        cli = [sys.executable, checkout / "xplat.py"]
+        subprocess.run([*cli, "configure", *args], cwd=consumer, env=env, check=True)
+        subprocess.run([*cli, "simulate", "--locked", *args], cwd=consumer, env=env, check=True)
+        produced = out / "current"
+        if current is not None:
+            def inventory(directory):
+                return {p.name: digest(p) for p in directory.iterdir() if p.is_file()}
+            require(inventory(current) == inventory(produced), f"{target}: reference differs from fresh native run")
+        _write_native_receipt(target, produced, destination, revision)
 
 
 def run(out, riscv=False, native=None):
@@ -137,14 +161,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--native-evidence", type=Path)
-    parser.add_argument("--capture-native", choices=sorted(NATIVE))
-    parser.add_argument("--current", type=Path, help="completed native output generation for --capture-native")
+    parser.add_argument("--capture-native", choices=sorted(NATIVE), help="rebuild and run the native target from HEAD")
+    parser.add_argument("--current", type=Path, help="optional previous native output to compare against the fresh run")
     parser.add_argument("--with-ch32", action="store_true", help="also exercise the documented RV32 CPU/memory model")
     args = parser.parse_args()
     try:
         if args.capture_native:
-            if args.current is None:
-                parser.error("--capture-native requires --current")
             capture_native(args.capture_native, args.current, args.out)
             sys.exit(0)
         validated = run(args.out, args.with_ch32, args.native_evidence)

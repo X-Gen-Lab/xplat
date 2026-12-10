@@ -45,6 +45,23 @@ class ProductFixture(unittest.TestCase):
 
 
 class EngineIRTests(ProductFixture):
+    def test_provider_claims_require_hardware_and_own_their_identity(self):
+        self.module["requires"] = {"sample": 1}
+        write(self.product / "recorder/component.json", self.module)
+        self.project["manifests"].append("meter.json")
+        write(self.path, self.project)
+        provider = dict(schema=2, kind="provider", id="wire", version="1.0.0", sources=[],
+                        headers=[], dependencies=[], uses=[], requires={}, provides={"sample": 1})
+        for updates, message in [
+                ({"hardware_claims": 5}, "list on a provider"),
+                ({"kind": "component", "hardware_claims": []}, "list on a provider"),
+                ({"hardware_claims": [{"resource": "gpio.TEST", "owner": "other"}]}, "unknown.*owner"),
+                ({"hardware_claims": [{"resource": "gpio.TEST"}]}, "resource claims need a hardware package")]:
+            with self.subTest(updates=updates):
+                write(self.product / "meter.json", dict(provider, **updates))
+                with self.assertRaisesRegex(ValueError, message):
+                    resolve(self.path, self.sdk)
+
     def test_external_target_and_namespaced_headers_reach_the_ir(self):
         plan, paths = resolve(self.path, self.sdk)
         self.assertEqual(plan["format"], "xplat-build-ir-v1")

@@ -220,6 +220,16 @@
         "device_requires": {
           "type": "object"
         },
+        "hardware_claims": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {"$ref": "hardware.schema.json#/$defs/claimFields"},
+              {"not": {"required": ["owner"]}}
+            ]
+          }
+        },
         "device_bindings": {
           "type": "object",
           "propertyNames": {
@@ -259,7 +269,9 @@
             }
           }
         }
-      }
+      },
+      "if": {"required": ["hardware_claims"]},
+      "then": {"properties": {"kind": {"const": "provider"}}}
     },
     "profile": {
       "type": "object",

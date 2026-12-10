@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
+from xplat_engine.toolchain import object_symbols
 from xplat_engine.common import encoded, file_hash, sha
 from xplat_engine.manifest import fields
 
@@ -66,6 +68,32 @@ def cmake_program(frontend, env):
         return binary.resolve()
 
 
+def compiler_programs(tools, env):
+    """Identify the actual GNU drivers and subprocesses behind the SDK launchers."""
+    programs = {}
+    for role in ("cc", "cxx"):
+        invocation = subprocess.check_output([tools[role], "-###", "-c", "-x", "c", os.devnull],
+                                             stderr=subprocess.STDOUT, text=True, env=env)
+        match = re.search(r"^COLLECT_GCC=(.+)$", invocation, re.MULTILINE)
+        require(match, f"cannot identify the GNU driver for {role}")
+        programs[role + "_driver"] = match[1]
+        if role == "cc":
+            # Board launchers can select an ISA description loaded by the underlying compiler.
+            config = re.search(r"'-mdynconfig=([A-Za-z0-9_.-]+)'", invocation)
+            if config:
+                programs["xtensa_configuration"] = str(Path(match[1]).resolve().parent.parent / "lib" / config[1])
+    for role in ("cc1", "cc1plus", "as", "collect2", "ld", "ar", "ranlib", "nm", "objcopy", "objdump"):
+        compiler = tools["cxx"] if role == "cc1plus" else tools["cc"]
+        programs[role] = subprocess.check_output([compiler, "-print-prog-name=" + role],
+                                                 text=True, env=env).strip()
+    resolved = {}
+    for role, name in programs.items():
+        binary = shutil.which(name, mode=os.F_OK if role == "xtensa_configuration" else os.X_OK, path=env["PATH"])
+        require(binary, f"missing native compiler program {role}: {name}")
+        resolved[role] = Path(binary).resolve()
+    return resolved
+
+
 def probe(plan, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -73,9 +101,11 @@ def probe(plan, env):
     require(os.environ.get(var), f"{var} must point to the pinned native SDK")
     sdk = Path(os.environ[var]).resolve()
     record = {"sdk": sdk_identity(sdk, config["sdk_commit"])}
+    prefix = "xtensa-" + config["board"] + "-elf-" if idf else ""
     names = {"cmake": "cmake", "ninja": "ninja", "python": os.getenv("XPLAT_NATIVE_PYTHON", sys.executable),
-             "cc": "xtensa-" + config["board"] + "-elf-gcc" if idf else "gcc",
-             "ld": "xtensa-" + config["board"] + "-elf-ld" if idf else "ld.bfd"}
+             "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd"}
+    if not idf:
+        names["make"] = "make"  # Zephyr builds its native simulator runner with Make.
     tools = {"sdk": sdk}
     for role, name in names.items():
         binary = shutil.which(name, path=env["PATH"])
@@ -84,6 +114,9 @@ def probe(plan, env):
         tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
         record[role] = {"sha256": file_hash(tools[role]), "version": subprocess.check_output(
             [tools[role], "--version"], text=True, env=env).splitlines()[0]}
+    programs = compiler_programs(tools, env)
+    tools["nm"] = programs["nm"]
+    record["compiler_programs"] = {role: file_hash(path) for role, path in programs.items()}
     script = ("import importlib.metadata as m,json; print(json.dumps(sorted((p.metadata['Name'],p.version)"
               " for p in m.distributions() if p.metadata['Name'])))")
     packages = subprocess.check_output([tools["python"], "-I", "-c", script], text=True, env=env)
@@ -186,7 +219,7 @@ def prepare(plan, stage, tools, env):
 def audit_includes(plan, stage, tools, build_dir, units, env):
     # Ninja records dependencies from the actual compiler invocations. The SDK
     # owns native-generated sources. Component headers must be in the frozen IR.
-    own = {stage / name for name in plan["sources"] + plan["headers"]}
+    allowed = compiler_inputs(plan, stage)
     result = subprocess.run([tools["cc"], "-E", "-v", "-x", "c", "-"], input="", text=True, env=env,
                             capture_output=True, check=True)
     paths = result.stderr.partition("#include <...> search starts here:")[2].partition("End of search list.")[0]
@@ -197,13 +230,14 @@ def audit_includes(plan, stage, tools, build_dir, units, env):
         sysroot = subprocess.check_output([tools["cc"], "-print-sysroot"], text=True, env=env).strip()
         if sysroot and Path(sysroot).is_dir():
             roots.append(Path(sysroot).resolve())
-    deps = subprocess.check_output([tools["ninja"], "-C", build_dir, "-t", "deps", *units], text=True, env=env)
-    require("#deps" in deps and "deps not found" not in deps, "native build lacks compiler dependency evidence")
-    for line in deps.splitlines():
-        if line.startswith("    "):
-            path = (build_dir / line.strip()).resolve()
-            require(path in own or any(path.is_relative_to(root) for root in roots),
-                    f"undeclared native compiler input: {path}")
+    for obj, source in units.items():
+        deps = subprocess.check_output([tools["ninja"], "-C", build_dir, "-t", "deps", obj], text=True, env=env)
+        require("#deps" in deps and "deps not found" not in deps, f"missing native compiler dependencies for {source}")
+        for line in deps.splitlines():
+            if line.startswith("    "):
+                path = (build_dir / line.strip()).resolve()
+                require(path in allowed[source] or any(path.is_relative_to(root) for root in roots),
+                        f"undeclared native compiler input: {path} for {source}; check module dependencies")
 
 
 def copy_link_map(source, destination, stage, tools):
@@ -234,6 +268,7 @@ def build(plan, stage, prepared, tools, env):
     build_dir, native, units = prepared
     subprocess.run([tools["cmake"], "--build", build_dir, "--parallel", "4"], env=native, check=True)
     audit_includes(plan, stage, tools, build_dir, units, native)
+    check_symbol_dependencies(plan, object_symbols(tools["nm"], units, build_dir, native))
     image = stage / "image"
     image.mkdir()
     if native_config(plan)["framework"] == "esp-idf":

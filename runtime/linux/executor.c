@@ -12,11 +12,15 @@ int rt_execute(rt_work_fn work, void* context, uint16_t idle_ms) {
     int in_flags = fcntl(port.in, F_GETFL);
     int out_flags = fcntl(port.out, F_GETFL);
     int result = 1;
-    if (!work || !idle_ms || idle_ms > 32767 || in_flags < 0 || out_flags < 0 ||
-        signal(SIGPIPE, SIG_IGN) == SIG_ERR)
+    struct sigaction previous, ignore = {0};
+    if (!work || !idle_ms || idle_ms > 32767 || in_flags < 0 || out_flags < 0)
+        return 1;
+    ignore.sa_handler = SIG_IGN;
+    if (sigemptyset(&ignore.sa_mask) < 0 ||
+        sigaction(SIGPIPE, &ignore, &previous) < 0)
         return 1;
     if (fcntl(port.in, F_SETFL, in_flags | O_NONBLOCK) < 0)
-        return 1;
+        goto restore_signal;
     if (fcntl(port.out, F_SETFL, out_flags | O_NONBLOCK) < 0)
         goto restore_input;
     for (;;) {
@@ -37,6 +41,9 @@ int rt_execute(rt_work_fn work, void* context, uint16_t idle_ms) {
         result = 1;
 restore_input:
     if (fcntl(port.in, F_SETFL, in_flags) < 0)
+        result = 1;
+restore_signal:
+    if (sigaction(SIGPIPE, &previous, NULL) < 0)
         result = 1;
     return result;
 }

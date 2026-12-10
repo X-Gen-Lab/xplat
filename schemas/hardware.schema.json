@@ -335,8 +335,7 @@
             "type": "string",
             "minLength": 1
           },
-          "uniqueItems": true,
-          "minItems": 1
+          "uniqueItems": true
         },
         "clock": {
           "$ref": "#/$defs/id"
@@ -651,10 +650,9 @@
       },
       "additionalProperties": false
     },
-    "claim": {
+    "claimFields": {
       "type": "object",
       "required": [
-        "owner",
         "resource"
       ],
       "properties": {
@@ -684,6 +682,12 @@
         }
       },
       "additionalProperties": false
+    },
+    "claim": {
+      "allOf": [
+        {"$ref": "#/$defs/claimFields"},
+        {"required": ["owner"]}
+      ]
     },
     "product": {
       "type": "object",

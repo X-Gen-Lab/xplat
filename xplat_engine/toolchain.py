@@ -10,6 +10,21 @@ def run_text(argv, env):
     return subprocess.check_output(argv, env=env, text=True).strip()
 
 
+def object_symbols(nm, objects, cwd, env):
+    """Read externally visible definitions and references, attributed to their input source."""
+    if not objects:
+        return
+    listing = subprocess.check_output([nm, "-A", "-P", "-g", *objects], cwd=cwd, env=env, text=True)
+    for line in listing.splitlines():
+        filename, _, record = line.rpartition(": ")
+        fields = record.split()
+        require(filename in objects and len(fields) >= 2, f"unrecognized GNU nm record: {line}")
+        symbol, kind = fields[:2]
+        if kind in {"w", "v"}:
+            continue  # Optional undefined references.
+        yield objects[filename], symbol, "weak" if kind in {"W", "V"} else kind
+
+
 def fingerprint(tools, env):
     compiler = tools["gcc"]
     result = {}

@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from xplat_engine.product import action, load_product
@@ -56,6 +57,14 @@ class ProductCompositionTests(unittest.TestCase):
             proof = json.loads(verified.read("inventory.json"))["verification"]
             self.assertEqual({k: v["level"] for k, v in proof.items()}, {"console": "host", "sensor": "host"})
         before = archive.read_bytes()
+        failed = {"level": "host", "exit_code": 23, "passed": False}
+        with patch("xplat_engine.executors.host.execute", return_value=failed):
+            with self.assertRaisesRegex(ValueError, "executor"):
+                self.act("test", locked=True)
+        with self.assertRaisesRegex(ValueError, "successful current test"):
+            self.act("package", locked=True)
+        self.assertEqual(archive.read_bytes(), before)
+        self.act("test", locked=True)
         detached = self.root / "no-build"
         action("verify", self.product, ROOT, detached, archive=archive, expected_sha256=hashlib.sha256(before).hexdigest())
         with zipfile.ZipFile(archive) as built:
@@ -116,3 +125,26 @@ class ProductCompositionTests(unittest.TestCase):
             cli = subprocess.run([sys.executable, "-m", "xplat_engine", "verify", "--product", str(self.product),
                                   "--archive", str(archive), *options], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(cli.returncode, 0, cli.stderr)
+
+    def test_locked_notice_travels_with_the_product_and_verifies_offline(self):
+        self.spec["images"] = self.spec["images"][1:]
+        self.spec["notices"] = {"component.txt": "notice.txt"}
+        self.write()
+        notice = self.root / "notice.txt"
+        notice.write_bytes(b"Component notice\n")
+        self.act("configure")
+        self.act("test", locked=True)
+        archive = self.act("package", locked=True)
+        trusted = hashlib.sha256(archive.read_bytes()).hexdigest()
+        with zipfile.ZipFile(archive) as bundle:
+            self.assertEqual(bundle.read("notices/component.txt"), notice.read_bytes())
+            lock = json.loads(bundle.read("product.lock"))
+            self.assertEqual(lock["notices"], {"component.txt": hashlib.sha256(notice.read_bytes()).hexdigest()})
+        notice.write_bytes(b"Updated component notice\n")
+        with self.assertRaisesRegex(ValueError, "notice changed"):
+            self.act("package", locked=True)
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), trusted)
+        notice.unlink()
+        self.act("verify", archive=archive, expected_sha256=trusted)
+        with self.assertRaisesRegex(ValueError, "missing project"):
+            self.act("configure")

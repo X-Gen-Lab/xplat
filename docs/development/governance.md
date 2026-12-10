@@ -58,6 +58,24 @@ export XPLAT_REBUILD_RUN_ID=123456
 python3 tools/software_release.py --revision HEAD --verify /path/to/qualified-assets
 ```
 
+在当前提交复建两个原生目标时，分别准备 SDK，运行以下命令。安装依赖和宿主平台要求见[原生 CI](../../.github/workflows/native-adapters.yml)。
+
+```sh
+work=$(mktemp -d)
+for pair in zephyr:zephyr-native esp-idf:esp32s3-idf; do
+    framework=${pair%%:*}
+    target=${pair#*:}
+    bash tools/ci/native-environment.sh "$framework" "$work/$framework"
+    (
+        . "$work/$framework/environment"
+        python3 tools/release_matrix.py --capture-native "$target" --out "$work/receipts/$target"
+    )
+done
+python3 tools/software_release.py --revision HEAD --out "$work/candidate" --native-evidence "$work/receipts"
+```
+
+每次 `--capture-native` 都从当前 Git 提交冷检出，在仓外工程实际编译、运行模型并写回执。传入 `--current` 时，会逐项比对已有输出与新观测。每条 CI 重建链使用各自构建器产生的原生回执。复验已发 v0.4.0 的历史算法可在其标签检出下使用当时的[迁移与复建说明](../releases/0.4.0.md)。
+
 验证器要求被审提交是候选的祖先。受审树的唯一允许差异是当版的三份签收记录，及本迭代中 REVIEW 到 DONE 的状态登记。对 backlog 作字段级比较；任务内容、依赖或任何其他源码、文档、测试、工作流、计划的变动均须重新审查。候选资产的提交号、实测证据和 SHA256SUMS 在晋级时另外核验，以解决签收文件与自身 Git 提交号的循环依赖。归档复验所需的受审提交须存在于 Git 历史中。
 
 通过 Release Gate 后，主线合并、注解标签、公开资产和 GitHub 记录分别核验。拿到二进制、运行模型、具备上板资格或允许量产分别对应不同结论。源码库中的规则模板只有经 GitHub 读回为生效才可声称强制执行。[GitHub 同步和主线规则](../engineering/github-sync.md)

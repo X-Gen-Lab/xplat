@@ -432,7 +432,7 @@ def main(*, default_template="host"):
     here = Path(__file__).resolve().parent
     if (here / "xplat_engine/cli.py").is_file() or (here.name == "_platform" and (here.parent / "cli.py").is_file()):
         from xplat_engine.cli import main as engine_main
-        return engine_main(default_template=default_template)
+        return engine_main(default_template=default_template, allow_reference_default=True)
     return sparse_main()
 
 

@@ -1,0 +1,6 @@
+FreeRTOS-Kernel V11.1.0
+Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+The controller image uses tasks.c, list.c and portable/GCC/ARM_CM4F/port.c
+from FreeRTOS-Kernel commit dbf70559b27d39c1fdb68dfb9a32140b6a6777a0.
+Their MIT permission notice is included in FreeRTOS-Kernel.txt.

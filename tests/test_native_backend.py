@@ -12,6 +12,20 @@ from xplat_engine.backends import native
 
 
 class NativeBackendTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("gcc") and shutil.which("g++"), "native GNU toolchain required")
+    def test_compiler_identity_follows_launchers_to_gnu_programs(self):
+        gcc = Path(shutil.which("gcc")).resolve()
+        with tempfile.TemporaryDirectory() as work:
+            launcher = Path(work) / "board-gcc"
+            launcher.write_text("#!/bin/sh\nexec " + shlex.quote(str(gcc)) + ' "$@"\n')
+            launcher.chmod(0o755)
+            programs = native.compiler_programs({"cc": launcher, "cxx": shutil.which("g++")}, os.environ)
+            self.assertEqual(programs["cc_driver"], gcc)
+            for name in ("cc1", "as", "collect2", "ld", "nm"):
+                with self.subTest(name=name):
+                    selected = subprocess.check_output([gcc, "-print-prog-name=" + name], text=True).strip()
+                    self.assertEqual(programs[name], Path(shutil.which(selected)).resolve())
+
     def test_source_inventory_rejects_missing_or_extra_project_unit(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)

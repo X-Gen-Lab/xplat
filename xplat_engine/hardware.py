@@ -116,7 +116,7 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
         fields(spec, ("channels", "clock", "parameters", "prescalers"), ("complementary",), where + " " + timer)
         channels = tokens(spec["channels"], where + " " + timer)
-        require(channels and all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
+        require(all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid channels or clock for {timer}")
         require(set(tokens(spec.get("complementary", []), where)) <= set(channels),
                 f"{where}: unknown complementary channel on {timer}")

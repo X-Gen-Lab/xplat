@@ -7,16 +7,15 @@ on:
 permissions:
   contents: read
 jobs:
-  native:
-    uses: ./.github/workflows/native-adapters.yml
   first:
-    needs: native
     uses: ./.github/workflows/rebuild-targets.yml
     with:
+      builder: first
       publish_bundle: true
   second:
-    needs: native
     uses: ./.github/workflows/rebuild-targets.yml
+    with:
+      builder: second
   compare:
     name: Compare independent firmware locks and bytes
     needs: [first, second]

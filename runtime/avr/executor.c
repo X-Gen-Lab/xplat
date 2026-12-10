@@ -6,6 +6,9 @@
 #include <avr/interrupt.h>
 #include <avr/io.h>
 #include <util/atomic.h>
+#if F_CPU != 16000000UL
+#error "runtime.avr requires a 16 MHz CPU clock for its millisecond timer"
+#endif
 #ifndef BAUD
 #define BAUD 9600
 #endif

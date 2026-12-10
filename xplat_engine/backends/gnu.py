@@ -7,8 +7,9 @@ import shutil
 import subprocess
 import sys
 
+from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
 from xplat_engine.common import file_hash, require, sha
-from xplat_engine.toolchain import fingerprint
+from xplat_engine.toolchain import fingerprint, object_symbols
 
 
 def validate(plan):
@@ -67,10 +68,15 @@ def probe(plan, env):
         tools[role] = Path(found).resolve()
 
     gcc = tools["gcc"]
+    nm_name = subprocess.check_output([gcc, "-print-prog-name=nm"], text=True, env=env).strip()
+    nm = shutil.which(nm_name, path=env["PATH"])
+    require(nm, "missing GNU compiler helper: nm")
+    tools["nm"] = Path(nm).resolve()
     triple = subprocess.check_output([gcc, "-dumpmachine"], text=True, env=env).strip()
     require(fnmatchcase(triple, config["triple"]), f"compiler target mismatch for {plan['target']}: {triple}")
     records = fingerprint(dict(tools, python=Path(sys.executable)), env)
     records["compiler_target"] = triple
+    records["compiler_abi"] = compiler_abi(gcc, config["abi"], plan.get("abi", {}), env)
     records["gcc_specs_sha256"] = sha(subprocess.check_output([gcc, "-dumpspecs"], env=env))
     records["runtime_files"] = {}
     for lib in config["runtime_files"]:
@@ -79,6 +85,24 @@ def probe(plan, env):
         require(path.is_absolute() and path.is_file(), f"missing compiler runtime input: {lib}")
         records["runtime_files"][lib] = file_hash(path)
     return tools, records
+
+
+def compiler_abi(gcc, flags, declared, env):
+    # Query the compiler in the selected machine mode, independent of application macros.
+    query = "__CHAR_BIT__ __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__ __ORDER_BIG_ENDIAN__ __SIZEOF_POINTER__\n"
+    words = subprocess.check_output([gcc, *flags, "-E", "-P", "-x", "c", "-"], input=query,
+                                    text=True, env=env).split()
+    require(len(words) == 5 and all(word.isdecimal() for word in words),
+            "GNU compiler cannot report its C byte size, byte order and pointer width")
+    bits, order, little, big, pointer_bytes = map(int, words)
+    require(little != big and order in (little, big), "unsupported GNU compiler byte order")
+    actual = {"c_byte_bits": bits, "endianness": "little" if order == little else "big",
+              "generic_pointer_bits": pointer_bytes * bits}
+    for key, value in actual.items():
+        if key in declared and not (key == "endianness" and declared[key] == "compiler-defined"):
+            require(type(declared[key]) is type(value) and declared[key] == value,
+                    f"GNU ABI {key}: declared {declared[key]!r}, compiler provides {value!r}")
+    return actual
 
 
 def system_includes(gcc, flags, env, stage):
@@ -103,7 +127,7 @@ def prepare(plan, stage, tools, env):
     system = system_includes(gcc, flags, env, stage)
     public = plan["include_dirs"]
     includes = ["-I" + name for name in public]
-    allowed = {(stage / key).resolve() for key in [*sources, *plan["headers"]]}
+    allowed = compiler_inputs(plan, stage)
     (stage / "obj").mkdir()
     headers = {}
     for index, source in enumerate(sources):
@@ -118,7 +142,7 @@ def prepare(plan, stage, tools, env):
             # Keep the system-exported spelling for sysroots that symlink individual headers.
             exported = Path(os.path.abspath(stage / name))
             path = exported.resolve()
-            if path in allowed:
+            if path in allowed[source]:
                 continue
             for number, base in enumerate(system):
                 if exported.is_relative_to(base):
@@ -127,7 +151,7 @@ def prepare(plan, stage, tools, env):
                         headers[key] = file_hash(path)
                     break
             else:
-                raise ValueError(f"undeclared compiler input: {name}")
+                raise ValueError(f"undeclared compiler input: {name} for {source}; check module dependencies")
     return flags, headers
 
 
@@ -136,11 +160,12 @@ def build(plan, stage, prepared, tools, env):
     config = plan["build"]["config"]
     output = stage / "image"
     output.mkdir()
-    objects = []
-    for index in range(len(plan["sources"])):
+    objects = {}
+    for index, source in enumerate(plan["sources"]):
         obj = f"obj/{index}.o"
         subprocess.run([gcc, *prepared, "-c", f"obj/{index}.i", "-o", obj], cwd=stage, env=env, check=True)
-        objects.append(obj)
+        objects[obj] = source
+    check_symbol_dependencies(plan, object_symbols(tools["nm"], objects, stage, env))
     linker = plan["build"]["files"].get("linker")
     link = [*config["ldflags"], *(["-T" + linker] if linker is not None else [])]
     subprocess.run([gcc, *config["abi"], *link, *objects, "-Wl,--gc-sections,-Map,image/link.map",
@@ -151,7 +176,7 @@ def build(plan, stage, prepared, tools, env):
     return output
 
 
-def physical_ranges(plan):
+def physical_banks(plan):
     """Translate the selected physical banks into the linker's BFD address space."""
     memory = plan.get("hardware", {}).get("memory", {})
     spaces = {bank["space"] for bank in memory.values()}
@@ -181,13 +206,18 @@ def physical_ranges(plan):
                 intervals[-1] = (previous, end, space, usage)
                 continue
         intervals.append((start, end, space, usage))
-    return [(start, end) for start, end, _, _ in intervals]
+    return intervals
+
+
+def physical_ranges(plan):
+    return [(start, end) for start, end, _, _ in physical_banks(plan)]
 
 
 def check_physical(ranges, name, kind, address, size):
-    end = address + size
-    require(any(low <= address and end <= high for low, high in ranges),
-            f"ELF section {name} {kind} [0x{address:x},0x{end:x}) outside physical memory")
+    for index, (start, end) in enumerate(ranges):
+        if start <= address and address + size <= end:
+            return index
+    raise ValueError(f"ELF section {name} {kind} [0x{address:x},0x{address + size:x}) outside physical memory")
 
 
 def linker_regions(map_file, groups):
@@ -207,7 +237,11 @@ def linker_regions(map_file, groups):
 def inspect(plan, image, tools, env):
     config = plan["build"]["config"]
     regions = linker_regions(image / "link.map", config["memory_regions"])
-    physical = physical_ranges(plan)
+    banks = physical_banks(plan)
+    physical = [(start, end) for start, end, _, _ in banks]
+    if not regions and any(bank[3] in {"flash", "sram"} for bank in banks):
+        regions = {role: [(start, end - start) for start, end, _, bank_usage in banks if bank_usage == usage]
+                   for role, usage in (("ram", "sram"), ("flash", "flash"))}
     raw = subprocess.check_output([tools["objdump"], "-h", "-w", "app.elf"], cwd=image, env=env, text=True)
     sections = []
     totals = {"static_ram_bytes": 0, "load_bytes": 0}
@@ -221,10 +255,22 @@ def inspect(plan, image, tools, env):
         flags = set(cols[7].split(", "))
         if not size or "ALLOC" not in flags:
             continue
-        if physical:
-            check_physical(physical, name, "VMA", vma, size)
-            if "LOAD" in flags:
-                check_physical(physical, name, "LMA", lma, size)
+        if physical or regions:
+            for kind, address in (("VMA", vma), ("LMA", lma)):
+                if kind == "LMA" and "LOAD" not in flags:
+                    continue
+                if physical:
+                    bank = banks[check_physical(physical, name, kind, address, size)]
+                    role = {"flash": "flash", "sram": "ram"}.get(bank[3])
+                    if role is None:
+                        continue
+                    candidates = regions[role]
+                else:
+                    # Without a physical map, every allocated or loaded byte must
+                    # still be attributable to a declared accounting region.
+                    candidates = [*regions["flash"], *regions["ram"]]
+                require(any(origin <= address and address + size <= origin + length for origin, length in candidates),
+                        f"ELF section {name} {kind} has no covering accounting region")
         sections.append(dict(name=name, size=size, vma=vma, lma=lma))
         if "LOAD" in flags:
             totals["load_bytes"] += size

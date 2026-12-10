@@ -1,6 +1,6 @@
 # Host Engine 迁移与历史回放
 
-开发者安装 wheel 后可在仓库外运行 `xplat`。仓库入口 `python3 xplat.py` 也使用包内调度器。安装命令的 `init` 默认生成 schema 2 组件工程，仓库脚本的默认模板仍为历史 Host 样例。自动化可显式传入 `--template component`、`--template link` 或 `--template host`。
+开发者安装 wheel 后可在仓库外运行 `xplat`。仓库入口 `python3 xplat.py` 也使用包内调度器。安装命令的 `init` 默认生成 schema 2 组件工程，仓库脚本的默认模板仍为历史 Host 样例。安装入口的工程操作要求当前目录含清单，或通过 `--project`、`--product` 指定输入。在空目录使用仓库脚本可复跑历史默认示例。自动化可显式传入 `--template component`、`--template link` 或 `--template host`。
 
 ## 代码、平台资料和产品的归属
 

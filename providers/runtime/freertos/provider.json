@@ -2,7 +2,7 @@
   "schema": 2,
   "kind": "provider",
   "id": "runtime.freertos",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "sources": [
     "../../../runtime/g474/executor.c"
   ],
@@ -20,8 +20,18 @@
     "transport.stream": 1,
     "time.monotonic": 1,
     "gpio.activity": 1,
-    "device.uart": 1
+    "device.uart-line": 1
   },
+  "abi": {"soc_id": "stm32g474"},
+  "hardware_claims": [
+    {"resource": "uart.USART2"},
+    {"resource": "gpio.PA2"},
+    {"resource": "gpio.PA3"},
+    {"resource": "gpio.PA5"},
+    {"resource": "timer.SYSTICK"},
+    {"resource": "clock.apb1", "frequency_hz": 16000000},
+    {"resource": "clock.cpu", "frequency_hz": 16000000}
+  ],
   "uses": [
     "threads"
   ]

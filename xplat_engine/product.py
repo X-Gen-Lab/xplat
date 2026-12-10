@@ -11,6 +11,7 @@ import tempfile
 from zipfile import BadZipFile, ZIP_STORED, ZipFile, ZipInfo
 
 from .manifest import _parse_document
+from .executors import validate_report
 
 
 def _require(condition, message):
@@ -39,7 +40,7 @@ def _manifest_path(ref, path, root, *, must_exist=True):
 def load_product(path, root, raw=None, *, verify_only=False):
     """Return the product and images in a deterministic dependency order."""
     product = _parse_document(raw if raw is not None else path.read_bytes(), path.suffix.lower(), path)
-    _require(isinstance(product, dict) and set(product) == {"schema", "kind", "id", "version", "images"}
+    _require(isinstance(product, dict) and set(product) - {"notices"} == {"schema", "kind", "id", "version", "images"}
              and type(product["schema"]) is int and product["schema"] == 1
              and product["kind"] == "product", "expected a product schema 1 document")
     identifier = re.compile(r"[a-z][a-z0-9._-]{0,63}")
@@ -47,6 +48,12 @@ def load_product(path, root, raw=None, *, verify_only=False):
     _require(isinstance(product["version"], str) and re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", product["version"]),
              "invalid product version")
     _require(isinstance(product["images"], list) and product["images"], "expected product images")
+    notices = product.get("notices", {})
+    _require(isinstance(notices, dict), "expected a mapping of product notices")
+    for name, ref in notices.items():
+        _require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name),
+                 f"invalid product notice name: {name!r}")
+        _manifest_path(ref, path, root, must_exist=not verify_only)
     by_id, graph, board_revisions, identities = {}, {}, {}, set()
     fields = {"id", "node", "image", "target", "profile", "board", "revision", "project", "depends_on"}
     for row in product["images"]:
@@ -103,7 +110,7 @@ def _configuration(row, directory):
     return {"id": row["id"], "ir_sha256": _digest(ir), "lock_sha256": _digest((directory / "platform.lock").read_bytes())}
 
 
-def _configure(path, root, out, product_hash, canonical, rows):
+def _configure(path, root, out, product_hash, canonical, rows, notices):
     store = out / "configurations"
     store.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as work:
@@ -114,8 +121,11 @@ def _configure(path, root, out, product_hash, canonical, rows):
             image_dir = stage / row["id"]
             _run(row, path, root, image_dir, "configure")
             images.append(_configuration(row, image_dir))
-        raw = _encoded({"format": "xplat-product-lock-v1", "product_sha256": product_hash,
-                        "descriptor_sha256": _digest(canonical), "images": images})
+        lock = {"format": "xplat-product-lock-v1", "product_sha256": product_hash,
+                "descriptor_sha256": _digest(canonical), "images": images}
+        if notices:
+            lock["notices"] = notices
+        raw = _encoded(lock)
         dest = store / _digest(raw)
         if dest.exists():
             _require(images == [_configuration(row, dest / row["id"]) for row in rows], "damaged product configuration")
@@ -151,7 +161,16 @@ def _verify(archive_path, raw_lock, canonical_product, rows, reference):
             _require(archive.read("product.lock") == raw_lock and archive.read("product.json") == canonical_product,
                      "product archive identity or lock mismatch")
             _require(archive.read("inventory.json") == reference, "product inventory differs from the build receipt")
-            configs = json.loads(raw_lock)["images"]
+            lock = json.loads(raw_lock)
+            notices = lock.get("notices", {})
+            _require(isinstance(notices, dict) and notices.keys() == json.loads(canonical_product).get("notices", {}).keys(),
+                     "product notice inventory differs from descriptor")
+            for name, digest in notices.items():
+                entry = "notices/" + name
+                data = archive.read(entry)
+                _require(data.strip() and _digest(data) == digest, f"product notice digest mismatch: {name}")
+                expected.add(entry)
+            configs = lock["images"]
             keys = [row["id"] for row in rows]
             _require([c["id"] for c in configs] == keys and set(receipt["images"]) == set(keys), "product image identity mismatch")
             _require(set(receipt.get("verification", {})) == set(keys), "every image needs a successful execution test")
@@ -159,8 +178,9 @@ def _verify(archive_path, raw_lock, canonical_product, rows, reference):
                 key = row["id"]
                 files = receipt["images"][key]
                 observation = receipt.get("verification", {}).get(key)
-                _require(isinstance(observation, dict) and observation["inputs"] == _image_identity(files) and
-                         observation["level"] in {"host", "model", "physical"} and
+                _require(isinstance(observation, dict), f"{key}: missing test evidence")
+                validate_report(observation.get("report"))
+                _require(observation["inputs"] == _image_identity(files) and
                          observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 _require(files.get("build-ir.json") == config["ir_sha256"] and
                          files.get("platform.lock") == config["lock_sha256"], f"{key}: image lock differs")
@@ -248,13 +268,17 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
             _require(json.loads(published_lock).get("descriptor_sha256") == _digest(canonical), "different product descriptor")
             _verify(archive_path, published_lock, canonical, rows, published.read_bytes())
             return archive_path
-        if not locked and command != "verify":
-            _configure(path, root, out, _digest(spec), canonical, rows)
+        notices = {name: _manifest_path(ref, path, root).read_bytes() for name, ref in product.get("notices", {}).items()}
+        _require(all(data.strip() for data in notices.values()), "empty product notice")
+        notice_hashes = {name: _digest(data) for name, data in notices.items()}
+        if not locked:
+            _configure(path, root, out, _digest(spec), canonical, rows, notice_hashes)
         _require(lock_file.is_file(), "product lock missing; configure the product first")
         raw = lock_file.read_bytes()
         config = json.loads(raw)
         _require(config.get("format") == "xplat-product-lock-v1" and config.get("product_sha256") == _digest(spec),
                  "product lock mismatch: configure the changed product")
+        _require(config.get("notices", {}) == notice_hashes, "product notice changed: configure the product again")
         store = out / "configurations" / _digest(raw)
         _require(config["images"] == [_configuration(row, store / row["id"]) for row in rows], "image lock mismatch")
         result = out / (name + ".zip")
@@ -275,7 +299,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
             images[row["id"]] = files
             if command == "test":
                 report = json.loads((image_dir / "current/test-result.json").read_bytes())
-                _require(report.get("level") in {"host", "model", "physical"}, f"{row['id']}: missing execution level")
+                validate_report(report)
                 observations[row["id"]] = {"level": report["level"], "report": report,
                                            "inputs": _image_identity(files)}
         if command == "test":
@@ -296,6 +320,8 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                     _zip_file(bundle, "inventory.json", receipt)
                     _zip_file(bundle, "product.json", canonical)
                     _zip_file(bundle, "product.lock", raw)
+                    for notice, data in sorted(notices.items()):
+                        _zip_file(bundle, "notices/" + notice, data)
                     for key, files in sorted(images.items()):
                         for filename in sorted(files):
                             _zip_file(bundle, f"images/{key}/{filename}", (store / key / "current" / filename).read_bytes())

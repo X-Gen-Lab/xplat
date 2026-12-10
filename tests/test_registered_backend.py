@@ -1,5 +1,7 @@
 """Exercise descriptor and installed backend discovery from a genuine consumer project."""
 import hashlib
+from importlib.metadata import PathDistribution
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -8,6 +10,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from xplat_engine.backends import dependency_identities
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +20,29 @@ CLI = ROOT / "xplat.py"
 
 
 class RegisteredBackendTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("packaging"), "the plugins extra is required to parse dependency markers")
+    def test_plugin_dependencies_include_transitive_extras_and_file_changes(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            def install(name, requirements=()):
+                info = root / (name + "-1.0.dist-info")
+                info.mkdir()
+                (info / "METADATA").write_text(f"Metadata-Version: 2.1\nName: {name}\nVersion: 1.0\n" +
+                                               "".join(f"Requires-Dist: {r}\n" for r in requirements))
+                (info / "RECORD").write_text(f"{name}.py,,\n{info.name}/METADATA,,\n")
+                (root / (name + ".py")).write_text("VALUE = 1\n")
+                return PathDistribution(info)
+            packages = {"backend": install("backend", ["driver[calibration]>=1"]),
+                        "driver": install("driver", ['gain; extra == "calibration"', 'absent; extra == "unused"']),
+                        "gain": install("gain", ["backend"])}
+            with patch("xplat_engine.backends.metadata.distribution", side_effect=packages.__getitem__):
+                first = dependency_identities(packages["backend"], [])
+                self.assertEqual(set(first), {"driver", "gain"})
+                (root / "gain.py").write_text("VALUE = 2\n")
+                second = dependency_identities(packages["backend"], [])
+                self.assertNotEqual(first["gain"]["sha256"], second["gain"]["sha256"])
+                self.assertEqual(first["driver"], second["driver"])
+
     def command(self, folder, *args, env=None, ok=True):
         proc = subprocess.run([sys.executable, CLI, *args], cwd=folder, env=env,
                               capture_output=True, text=True)

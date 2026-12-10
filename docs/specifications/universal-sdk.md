@@ -12,6 +12,8 @@
 | 裸机轮询、FreeRTOS 通知或 POSIX 文件描述符 | 把有界业务回调交给目标已有的 `rt_execute` | 同一业务源码按所选 Provider 链接和执行 |
 | 新增普通 C 组件 | 提供 schema 2 组件清单，列出源文件、公开头、直接依赖、所需契约和 ABI | 从产品根可达的组件进入 Build IR 与链接输入 |
 
+AVR 和 G474 FreeRTOS 执行器的固定外设及其时钟由所选 Provider 登记。静态 UART 实例对应 `device.uart@1`，执行器端口的行配置对应 `device.uart-line@1`。原有显式绑定的迁移方法与冲突判定见[执行器的硬件所有权和 UART 契约](../adr/0008-provider-hardware-claims.md)。
+
 设备描述的正式机器格式位于 [Composition Schema](../../schemas/composition.schema.json)。现有时间、内存及执行语义以 [时间接口](../../contracts/time/rt_time.h)、[普通数据区借用](../../contracts/core/rt_memory.h) 和 [执行回调](../../contracts/execution/rt_execution.h) 为准。
 
 ## 设备类型由 Provider 发布

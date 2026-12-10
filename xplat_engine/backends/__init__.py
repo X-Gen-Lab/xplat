@@ -23,6 +23,58 @@ class BuildBackend(Protocol):
         """Return measured resource usage for the completed image."""
 
 
+def module_closures(plan):
+    closures = {}
+    for name in plan.get("modules", ()):
+        if name in plan.get("packages", {}):
+            visible = {name}
+            for dependency in plan["module_graph"][name]:
+                visible.update(closures[dependency])
+            closures[name] = visible
+    return closures
+
+
+def compiler_inputs(plan, stage):
+    """Map each translation unit to the staged files its module may consume."""
+    packages = plan.get("packages", {})
+    headers = {stage / key for key in plan["headers"]}
+    module_headers = {name: {stage / key for key in package["headers"]} for name, package in packages.items()}
+    # Board, source-archive and generated headers are target inputs. Component and
+    # Provider headers are available only through their frozen dependency edges.
+    target_headers = headers.difference(*module_headers.values())
+    result = {}
+    for name, reachable in module_closures(plan).items():
+        visible = target_headers.union(*(module_headers[other] for other in reachable))
+        for key in packages[name]["sources"]:
+            result[key] = visible | {stage / key}
+    for key in plan["sources"]:
+        if key not in result:
+            result[key] = headers | {stage / key}
+    return result
+
+
+def check_symbol_dependencies(plan, symbols):
+    """Reject a strong reference provided exclusively by an unrelated selected module."""
+    accessible = module_closures(plan)
+    owners = {key: name for name, pkg in plan.get("packages", {}).items() for key in pkg["sources"]}
+    definitions = {}
+    required = []
+    for source, symbol, kind in symbols:
+        owner = owners.get(source)
+        if kind == "U":
+            if owner is not None:
+                required.append((owner, source, symbol))
+        else:
+            # Weak hooks, board-owned entry points and ambiguous definitions do
+            # not establish an undeclared dependency between two components.
+            definitions.setdefault(symbol, set()).add(None if kind == "weak" else owner)
+    for owner, source, symbol in required:
+        offering = definitions.get(symbol, set())
+        if len(offering) == 1 and None not in offering and offering.isdisjoint(accessible[owner]):
+            provider, = offering
+            raise ValueError(f"{source}: {owner} references {symbol} from {provider} without a dependency")
+
+
 def plugin(group, name):
     """Resolve shipped plugins or installed entry points; return implementation and identity."""
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*", name):
@@ -41,7 +93,14 @@ def plugin(group, name):
         obj = getattr(module, "BACKEND", module) if group == "backends" else module
         return obj, {"module": module_name, "sha256": file_hash(Path(inspect.getfile(module)))}
     entry = installed[0]
-    dist = entry.dist
+    identity = distribution_identity(entry.dist)
+    if entry.dist.requires:
+        identity["dependencies"] = dependency_identities(entry.dist, entry.extras)
+    return entry.load(), dict(identity, entry_point=entry.value)
+
+
+def distribution_identity(dist):
+    name = dist.name
     origin = json.loads(dist.read_text("direct_url.json") or "{}")
     if origin.get("dir_info", {}).get("editable"):
         raise ValueError(f"{name}: install a wheel to lock all plugin source files")
@@ -57,5 +116,41 @@ def plugin(group, name):
             files[str(member)] = file_hash(path)
     if not files:
         raise ValueError(f"{name}: install a wheel with a file inventory to lock this plugin")
-    return entry.load(), {"entry_point": entry.value, "distribution": dist.name,
-                          "version": dist.version, "sha256": sha(encoded(files))}
+    return {"distribution": dist.name, "version": dist.version, "sha256": sha(encoded(files))}
+
+
+def dependency_identities(root, entry_extras):
+    """Lock the installed PEP 508 dependency closure selected for this entry point."""
+    try:
+        from packaging.requirements import Requirement
+        from packaging.utils import canonicalize_name
+    except ImportError as error:
+        raise ValueError("plugins with Python dependencies require packaging; install xplat-engine[plugins]") from error
+
+    pending = [(root, "")]
+    pending.extend((root, extra) for extra in entry_extras)
+    seen = set()
+    identities = {}
+    root_name = canonicalize_name(root.name)
+    while pending:
+        parent, extra = pending.pop()
+        key = (canonicalize_name(parent.name), extra)
+        if key in seen:
+            continue
+        seen.add(key)
+        for raw in parent.requires or ():
+            requirement = Requirement(raw)
+            if requirement.marker and not requirement.marker.evaluate({"extra": extra}):
+                continue
+            try:
+                dependency = metadata.distribution(requirement.name)
+            except metadata.PackageNotFoundError as error:
+                raise ValueError(f"{parent.name}: missing plugin dependency {requirement}") from error
+            if not requirement.specifier.contains(dependency.version, prereleases=True):
+                raise ValueError(f"{parent.name}: {requirement} conflicts with installed {dependency.version}")
+            name = canonicalize_name(dependency.name)
+            if name != root_name and name not in identities:
+                identities[name] = distribution_identity(dependency)
+            pending.append((dependency, ""))
+            pending.extend((dependency, selected) for selected in requirement.extras)
+    return identities

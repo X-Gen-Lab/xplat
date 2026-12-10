@@ -93,6 +93,17 @@ class CompositionBuildTests(unittest.TestCase):
         self.assertTrue(any(key.endswith("/errno.h") for key in headers))
         self.invoke("test", locked=True)
 
+    def test_executor_must_supply_a_successful_observation(self):
+        self.invoke("test")
+        image = (self.out / "current").resolve()
+        for report in (None, {}, {"level": "host"}, {"level": "model", "passed": True},
+                       {"level": "host", "exit_code": 23}, {"level": "host", "exit_code": False},
+                       {"level": "host", "exit_code": 0, "passed": False}):
+            with self.subTest(report=report), patch("xplat_engine.executors.host.execute", return_value=report):
+                with self.assertRaisesRegex(ValueError, "executor"):
+                    self.invoke("test", locked=True)
+                self.assertEqual((self.out / "current").resolve(), image)
+
     def test_staged_sources_have_reproducible_timestamps(self):
         self.provider.write_text('#include <string.h>\nint check(void) {'
                                  'return strcmp(__TIMESTAMP__, "Tue Jan  1 00:00:00 1980");}\n')

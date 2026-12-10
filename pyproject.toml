@@ -13,6 +13,7 @@ authors = [{name = "X-Gen-Lab"}]
 
 [project.optional-dependencies]
 yaml = ["PyYAML>=6"]
+plugins = ["packaging>=23"]
 
 [project.scripts]
 xplat = "xplat_engine.cli:main"

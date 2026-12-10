@@ -23,7 +23,10 @@ typedef rt_interest (*rt_work_fn)(void* context, rt_port* port);
  * On MCU they must survive scheduler startup. idle_ms is a positive maximum
  * idle wait before the next clock observation (milliseconds, <=32767).
  * Host returns zero on orderly input end, nonzero on initialization or
- * worker failure. A running MCU scheduler may retain control indefinitely.
+ * worker failure. The POSIX domain borrows stdin, stdout and the process-wide
+ * SIGPIPE disposition exclusively for this call. It restores their previous
+ * settings on return; a restoration failure also gives a nonzero result.
+ * A running MCU scheduler may retain control indefinitely.
  */
 int rt_execute(rt_work_fn work, void* context, uint16_t idle_ms);
 #endif

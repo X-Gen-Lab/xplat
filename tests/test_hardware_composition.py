@@ -11,6 +11,7 @@ import unittest
 from xplat_engine import devices
 from xplat_engine.hardware import check_rule, load_hardware, memory_map
 from xplat_engine.manifest import Inputs
+from xplat_engine.resolver import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/hardware/dual-uart"
@@ -392,6 +393,66 @@ class DevicePlanTests(unittest.TestCase):
 
 
 class HardwareCLITests(unittest.TestCase):
+    def test_runtime_owns_its_wired_resources_and_clock(self):
+        for target, provider, pin, timer, clock in [
+                ("avr", "runtime.avr", "gpio.PB5", "timer.TC0", "cpu"),
+                ("g474-freertos", "runtime.freertos", "gpio.PA5", "timer.SYSTICK", "apb1")]:
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp) / "outside"
+                shutil.copytree(ROOT / "examples/stream-transfer", folder)
+                project = folder / "project.json"
+                spec = read(project)
+                plan, _ = resolve(project, ROOT, target=target)
+                for resource in (pin, timer):
+                    self.assertEqual(plan["resource_assignments"][resource]["owner"], provider)
+                    spec["hardware"] = {"claims": [{"resource": resource, "owner": "product"}]}
+                    project.write_text(json.dumps(spec))
+                    with self.assertRaisesRegex(ValueError, rf"{resource}: {provider} conflicts with product"):
+                        resolve(project, ROOT, target=target)
+                self.assertEqual(plan["resource_assignments"]["clock." + clock]["owners"], [provider])
+                board = plan["hardware"]["board"]
+                parent = "part" if "part" in board else "soc"
+                board[parent] = "@xplat/hardware/" + board[parent].removeprefix("../../")
+                board["clocks"][clock] = 8000000
+                (folder / "board.json").write_text(json.dumps(board))
+                spec["hardware"] = {"board": "board.json"}
+                project.write_text(json.dumps(spec))
+                with self.assertRaisesRegex(ValueError, rf"{provider} clock.{clock}.*16000000.*8000000"):
+                    resolve(project, ROOT, target=target)
+
+    def test_static_uart_alongside_executor_with_distinct_uart(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "outside"
+            shutil.copytree(EXAMPLE, folder)
+            project = folder / "project.json"
+            spec = read(project)
+            spec["manifests"].extend(f"@xplat/contracts/{name}/component.json"
+                                     for name in ("core", "time", "device", "io", "execution"))
+            del spec["hardware"]["devices"]["console"], spec["hardware"]["devices"]["drive"]["after"]
+            del spec["hardware"]["bindings"]["product.diagnostics"]["debug"]
+            module = folder / "app/component.json"
+            app = read(module)
+            del app["device_requires"]["debug"]
+            app["requires"] = {"execution.work": 1, "device.uart-line": 1}
+            module.write_text(json.dumps(app))
+            for pins in ({}, {"device.uart": "stm32g4.uart", "device.uart-line": "runtime.freertos"}):
+                spec["providers"] = pins
+                project.write_text(json.dumps(spec))
+                plan, _ = resolve(project, ROOT, target="g474-freertos")
+                self.assertEqual(plan["providers"]["device.uart"], "stm32g4.uart")
+                self.assertEqual(plan["providers"]["device.uart-line"], "runtime.freertos")
+                self.assertEqual(plan["resource_assignments"]["uart.USART1"]["owner"], "drive")
+                self.assertEqual(plan["resource_assignments"]["uart.USART2"]["owner"], "runtime.freertos")
+            spec["providers"] = {"device.uart": "runtime.freertos"}
+            project.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError, "runtime.freertos does not provide device.uart"):
+                resolve(project, ROOT, target="g474-freertos")
+            spec["providers"] = {}
+            spec["hardware"]["devices"]["drive"]["route"] = "link"
+            project.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError, "uart.USART2: drive conflicts with runtime.freertos"):
+                resolve(project, ROOT, target="g474-freertos")
+
     def test_external_product_resolves_new_instances_and_reports_negative(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/"consumer"

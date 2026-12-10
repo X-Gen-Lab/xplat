@@ -5,7 +5,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from .device_binding import check_descriptors
-from .manifest import (Inputs, ProjectError, contracts, identifier, identifiers, release_version,
+from .manifest import (Inputs, ProjectError, contracts, fields, identifier, identifiers, release_version,
                        schema, strings)
 from .targets import (TargetCatalog, abi_properties, declaration, incompatible_abi,
                       test_plan)
@@ -39,7 +39,8 @@ def _catalog(project, target, inputs):
         for ref in sorted(strings(owner.data.get("manifests", []), f"{owner.key} manifests")):
             module = declaration(inputs, ref, owner.origin, owner.path.parent, f"{owner.key} manifest {ref}")
             data, key = module.data, module.key
-            schema(data, MODULE_FIELDS, 2, key, {"include_dirs", "abi", "device_requires", "device_bindings"})
+            schema(data, MODULE_FIELDS, 2, key,
+                   {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims"})
             name = data["id"]
             identifier(name, key)
             where = f"{key} ({name})"
@@ -56,6 +57,13 @@ def _catalog(project, target, inputs):
                 identifiers(data[field], f"{where} {field}")
             for field in ("requires", "provides"):
                 contracts(data[field], f"{where} {field}")
+            if "hardware_claims" in data:
+                claims = data["hardware_claims"]
+                if data["kind"] != "provider" or not isinstance(claims, list):
+                    raise ProjectError(f"{where}: hardware_claims must be a list on a provider")
+                for claim in claims:
+                    fields(claim, {"resource"}, f"{where} hardware_claims",
+                           {"frequency_hz", "requires", "source", "request"})
             check_descriptors(data, where)
             abi_properties(data.get("abi", {}), where)
             if not isinstance(data.get("device_requires", {}), dict):
@@ -314,8 +322,8 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         from .devices import resolve_hardware
         product_hardware = resolve_hardware(project.get("hardware", {}), target_spec,
                                             {m.data["id"]: m.data for m in modules}, inputs, model=hardware)
-    elif any(module.data.get("device_requires") for module in modules):
-        raise ProjectError(f"{project_doc.key}: device requirements need a hardware package")
+    elif any(module.data.get("device_requires") or module.data.get("hardware_claims") for module in modules):
+        raise ProjectError(f"{project_doc.key}: device requirements and resource claims need a hardware package")
     for key in product_hardware["generated"]:
         if not re.fullmatch(r"generated/[A-Za-z0-9_-]+\.[ch]", key):
             raise ProjectError(f"invalid generated file {key}")

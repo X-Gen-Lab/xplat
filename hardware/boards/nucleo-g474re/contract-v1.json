@@ -4,6 +4,7 @@
   "id": "nucleo-g474re",
   "revision": "contract-v1",
   "clocks": {
+    "cpu": 16000000,
     "apb1": 16000000,
     "apb2": 16000000
   },

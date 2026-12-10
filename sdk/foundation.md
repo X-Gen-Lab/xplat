@@ -24,11 +24,11 @@ cc -std=c99 -I/tmp/xplat-sdk/include sdk/tests/crc16_test.c -o /tmp/test-crc
 cc -std=c99 -I/tmp/xplat-sdk/include sdk/examples/host_demo.c \
    -L/tmp/xplat-sdk/lib -lxplat_link -o /tmp/test-link
 (cd /tmp && ./test-link)
-python3 tests/test_foundation.py -v
+make -C sdk test
 ```
 
-独立消费者测试为每个组件创建空目录，仅放入单个已安装头文件和调用方测试源码，逐一编译运行。协议消费者链接安装出的库并运行交错双实例测试。额外的关闭日志链接用例在 `-O0` 下引用外部 sink 和计算参数：关闭日志时链接成功，开启后报告两个尚未提供的符号。
+在同版本的源码检出根目录执行 `python3 tests/test_foundation.py -v` 可复跑独立消费者测试。该测试为每个组件创建空目录，仅放入单个已安装头文件和调用方测试源码，逐一编译运行。协议消费者链接安装出的库并运行交错双实例测试。额外的关闭日志链接用例在 `-O0` 下引用外部 sink 和计算参数：关闭日志时链接成功，开启后报告两个尚未提供的符号。
 
 ## 验证范围
 
-测试基线为 34990373966b。Host 测试覆盖标准 CRC 向量、分片与空输入、大小端及溢出、缓冲区哨兵、多次回绕、空满、实例隔离、FSM 错误输入、重新初始化和日志裁剪。使用 AddressSanitizer 和 UndefinedBehaviorSanitizer 复验。在 simavr 的 ATmega328P 上单独执行了五个基础组件的原测试（日志分别启用与关闭）；复用 UART 成败标记并跑了一个预期失败的对照，诊断字串由主机端记录。[AVR 测试指令和记录](../evidence/g1/xp010/avr-foundations.txt)。源码重构后，Host、ATmega328P simavr、G474 裸机/FreeRTOS Renode 和 ESP32-S3 ESP-IDF QEMU 各自对五条 link-v1 向量通过。MCU 证据使用本次重新构建的固件；实板、电气时序和长稳测试仍待开展。XP-007 的历史协议授权与互通样本仍为前提，本次兼容声明限于 link-v1。归档的 sample-0.1 产物继续对应原版本。[XP-010 证据](../evidence/g1/xp010)
+测试基线为 34990373966b。Host 测试覆盖标准 CRC 向量、分片与空输入、大小端及溢出、缓冲区哨兵、多次回绕、空满、实例隔离、FSM 错误输入、重新初始化和日志裁剪。使用 AddressSanitizer 和 UndefinedBehaviorSanitizer 复验。在 simavr 的 ATmega328P 上单独执行了五个基础组件的原测试（日志分别启用与关闭）；复用 UART 成败标记并跑了一个预期失败的对照，诊断字串由主机端记录。[AVR 测试指令和记录](https://github.com/X-Gen-Lab/xplat/blob/v0.4.0/evidence/g1/xp010/avr-foundations.txt)。源码重构后，Host、ATmega328P simavr、G474 裸机/FreeRTOS Renode 和 ESP32-S3 ESP-IDF QEMU 各自对五条 link-v1 向量通过。MCU 证据使用本次重新构建的固件；实板、电气时序和长稳测试仍待开展。XP-007 的历史协议授权与互通样本仍为前提，本次兼容声明限于 link-v1。归档的 sample-0.1 产物继续对应原版本。[XP-010 证据](https://github.com/X-Gen-Lab/xplat/tree/v0.4.0/evidence/g1/xp010)

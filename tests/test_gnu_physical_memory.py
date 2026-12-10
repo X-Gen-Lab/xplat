@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from xplat_engine.backends import gnu
+from xplat_engine.common import build_env
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +23,32 @@ def region(space, origin, size, usage="sram"):
 
 
 class PhysicalAddresses(unittest.TestCase):
+    def test_second_physical_ram_bank_is_in_the_linked_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "main.c").write_text(
+                'volatile unsigned char samples[4096] __attribute__((section(".second")));\n'
+                'void _start(void) { samples[0] = 1; for (;;) {} }\n')
+            (work / "memory.ld").write_text(
+                "MEMORY {\n FLASH (rx) : ORIGIN = 0x400000, LENGTH = 64K\n"
+                " RAM (rw) : ORIGIN = 0x600000, LENGTH = 64K\n RAM2 (rw) : ORIGIN = 0x700000, LENGTH = 64K\n}\n"
+                "SECTIONS { .text : { *(.text*) } >FLASH\n .second (NOLOAD) : { *(.second) } >RAM2 }\n")
+            subprocess.run(["gcc", "-no-pie", "-nostdlib", "-Tmemory.ld", "main.c",
+                            "-Wl,-Map,link.map", "-o", "app.elf"], cwd=work, check=True)
+            layout = plan({"code": region("unified", 0x400000, 65536, "flash"),
+                           "one": region("unified", 0x600000, 65536),
+                           "two": region("unified", 0x700000, 65536)})
+            config = layout["build"]["config"]
+            config["memory_regions"] = {"flash": ["FLASH"], "ram": ["RAM"]}
+            args = layout, work, {"objdump": "objdump"}, build_env()
+            with self.assertRaisesRegex(ValueError, r".second VMA has no covering accounting region"):
+                gnu.inspect(*args)
+            config["memory_regions"]["ram"].append("RAM2")
+            self.assertEqual(gnu.inspect(*args)["static_ram_bytes"], 4096)
+            # With no linker role overrides the physical bank descriptors supply the roles.
+            config["memory_regions"] = {}
+            self.assertEqual(gnu.inspect(*args)["static_ram_bytes"], 4096)
+
     def test_harvard_addresses_and_contiguous_banks(self):
         memory = {"flash": region("code", 0, 128, "flash"), "a": region("data", 0, 16),
                   "b": region("data", 16, 16), "c": region("data", 64, 16)}
