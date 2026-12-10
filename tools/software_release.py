@@ -144,7 +144,7 @@ def assemble(work, native):
          sha256(product_asset.read_bytes()).hexdigest()], work, consumer_env)
     run([sys.executable, "tools/release_matrix.py", "--out", evidence / "matrix", "--with-ch32",
          "--native-evidence", native], src, env)
-    run([sys.executable, "tools/v03_coverage.py", "--output", evidence / "core-coverage.json"], src, env)
+    run([sys.executable, "tools/release_coverage.py", "--output", evidence / "core-coverage.json"], src, env)
     shutil.copytree(src / "licenses", evidence / "licenses")
     sdk_receipt = exercise_sdk(src, assets, names, work, consumer_env, epoch)
     images = json.loads(shipped.read_bytes())["images"]

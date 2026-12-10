@@ -31,7 +31,7 @@ from release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded
 from xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS
 
 
-from v03_coverage import C_SOURCES, MIN_PERCENT, PYTHON_MODULES, REPORT_FORMAT
+from release_coverage import C_SOURCES, MIN_PERCENT, PYTHON_MODULES, REPORT_FORMAT
 
 
 COVERAGE = {**dict.fromkeys(PYTHON_MODULES, "branches"), **dict.fromkeys(C_SOURCES, "lines")}

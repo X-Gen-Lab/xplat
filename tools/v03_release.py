@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 
-def historical(script, revision, args):
+def historical(script, revision, args, *, pass_revision=True):
     root = Path(__file__).resolve().parents[1]
     commit = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options", revision + "^{commit}"],
                                      cwd=root, text=True).strip()
@@ -16,7 +16,8 @@ def historical(script, revision, args):
     with tempfile.TemporaryDirectory(prefix="xplat-v03-replay-") as tmp:
         subprocess.run(["git", "clone", "--quiet", "--no-local", "--no-checkout", root, tmp], check=True)
         subprocess.run(["git", "checkout", "--quiet", "--detach", commit], cwd=tmp, check=True)
-        subprocess.run([sys.executable, "tools/" + script, "--revision", commit, *args], cwd=tmp, check=True)
+        flags = ["--revision", commit] if pass_revision else []
+        subprocess.run([sys.executable, "tools/" + script, *flags, *args], cwd=tmp, check=True)
 
 
 if __name__ == "__main__":
