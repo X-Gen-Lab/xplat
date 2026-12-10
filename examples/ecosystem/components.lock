@@ -1,0 +1,30 @@
+{
+  "packages": {
+    "nexus.algorithms.crc": {
+      "release_sha256": "63295df04b3efb6b56b8d267e12e8c9154dde49bca6b4fd72bdbf65d2b7fb727",
+      "source": "https://github.com/X-Gen-Lab/nexus/tree/8b4f02e2148182da67cd1b037222ce8b9206484e",
+      "version": "0.3.0"
+    },
+    "universalboot.image": {
+      "release_sha256": "340944ec43f1b7060f55e2239e699d80ce9ddf5034952eb8724872c80557c0ec",
+      "source": "https://github.com/X-Gen-Lab/universal-boot-tools/tree/9b8e04ffbe2e73445fb49ab37900dc0b70279b9b",
+      "version": "0.3.0"
+    },
+    "xlink.compact": {
+      "release_sha256": "8517435a7cbb2b79d2ccb7967daa4454c3b07c2c32792ad3859cfb953de3171d",
+      "source": "https://github.com/X-Gen-Lab/xgen-link/tree/122d8c5a4cf34b08b94a1e25b4c244529e93dc8f",
+      "version": "0.3.0"
+    }
+  },
+  "request": {
+    "dependencies": {
+      "nexus.algorithms.crc": "0.3.0",
+      "universalboot.image": "0.3.0",
+      "xlink.compact": "0.3.0"
+    },
+    "name": "robot.ecosystem",
+    "schema": 1
+  },
+  "schema": 1,
+  "snapshot_sha256": "7a7830520eb443f5b75af9001fa510c26482276453d944013ebda8eb3af04d7f"
+}

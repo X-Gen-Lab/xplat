@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "robot.ecosystem",
+  "dependencies": {
+    "nexus.algorithms.crc": "0.3.0",
+    "xlink.compact": "0.3.0",
+    "universalboot.image": "0.3.0"
+  }
+}

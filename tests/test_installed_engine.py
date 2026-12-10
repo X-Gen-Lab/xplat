@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -32,7 +33,9 @@ class InstalledEngineTests(unittest.TestCase):
             wheel, = work.glob("*.whl")
             with zipfile.ZipFile(wheel) as pkg:
                 self.assertIn("xplat_engine/_platform/profiles/nano.json", pkg.namelist())
-                self.assertFalse(any("/evidence/" in name for name in pkg.namelist()))
+                self.assertEqual({name for name in pkg.namelist() if "/evidence/" in name},
+                                 {"xplat_engine/_platform/evidence/esp32s3/tools.json"})
+                self.assertIn("xplat_engine/_platform/tests/vectors/link-v1.json", pkg.namelist())
             destination = work / "env"
             venv.EnvBuilder(with_pip=False).create(destination)
             run([sys.executable, "-m", "pip", "--python", destination / "bin/python",
@@ -44,6 +47,13 @@ class InstalledEngineTests(unittest.TestCase):
             registry = json.loads(run([cli, "hardware", "list"]))
             self.assertIn("avr", {row["id"] for row in registry["targets"]})
             self.assertIn("g474-bare", run([cli, "target", "list"]))
+            for folder, target in (("zephyr", "zephyr-native"), ("esp32s3", "esp32s3-idf")):
+                project = work / "installed-consumer" / folder
+                shutil.copytree(ROOT / "examples/native" / folder, project)
+                native = json.loads(run([cli, "resolve"], project))
+                self.assertEqual(native["target"], target)
+                self.assertEqual(native["build"]["backend"], "native")
+                self.assertTrue(native["sources"])
             run([cli, "init", "historic", "--template", "host"])
             self.assertEqual(json.loads((work / "historic/project.json").read_text())["schema"], 1)
             run([cli, "init", "consumer"])

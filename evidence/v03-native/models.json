@@ -1,0 +1,108 @@
+{
+  "format": "xplat-native-model-replay-v1",
+  "level": "software-model",
+  "comparison": "A freshly installed wheel built and executed two separately copied external consumers per framework on Linux x86-64, under independent SDK checkout paths. Both SDK trees matched each target commit. The second Zephyr checkout also carried the v4.2.0 release tag absent from the first one. The two published image directories for each framework were byte-identical, including locks and link maps.",
+  "model_runs": [
+    {
+      "framework": "esp-idf",
+      "target": "esp32s3-idf",
+      "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "compiler": {
+        "sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+        "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+      },
+      "cmake": {
+        "sha256": "576c050dab1e1418b6703b5cfb523330567683dad0c60a5ff9cc23128143812e",
+        "version": "cmake version 3.31.10"
+      },
+      "resolved_configuration_sha256": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+      "compiled_application_units": [
+        "platform/ports/esp32s3/main/gateway.c",
+        "platform/runtime/common/link_packet.c",
+        "platform/sdk/src/xplat_link.c"
+      ],
+      "measurements": {
+        "flash_bytes": 206080,
+        "scope": "ESP-IDF application binary"
+      },
+      "selected_artifacts": {
+        "app.elf": "1d7bd780b06b30ee20d4fcfa7c1b1fe4741532451f84fd95e9342f8200db2e58",
+        "app.bin": "31ed1922c95b610228c7bf2bb771d7aa1afbabdb115c83ada7ce1435eee8f595",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      },
+      "test_result": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "qemu_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "matched_files": [
+        "app.bin",
+        "app.elf",
+        "bootloader.bin",
+        "build-ir.json",
+        "composition.json",
+        "flasher_args.json",
+        "link.map",
+        "manifest.json",
+        "partition-table.bin",
+        "platform.lock",
+        "resources.json",
+        "test-result.json"
+      ],
+      "vectors": [
+        "bad-empty-crc",
+        "empty",
+        "escaped",
+        "bad-abc-crc",
+        "abc"
+      ],
+      "resolved_sdk_version": "v5.4.2",
+      "application_version": "0.3.0"
+    },
+    {
+      "framework": "zephyr",
+      "target": "zephyr-native",
+      "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "compiler": {
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "version": "gcc (Debian 14.2.0-19) 14.2.0"
+      },
+      "cmake": {
+        "sha256": "576c050dab1e1418b6703b5cfb523330567683dad0c60a5ff9cc23128143812e",
+        "version": "cmake version 3.31.10"
+      },
+      "resolved_configuration_sha256": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+      "compiled_application_units": [
+        "platform/runtime/common/link_packet.c",
+        "platform/sdk/src/xplat_link.c",
+        "project/application.c"
+      ],
+      "measurements": {
+        "executable_bytes": 385008,
+        "scope": "Zephyr native-sim process"
+      },
+      "selected_artifacts": {
+        "app.elf": "6a432c399a2767377a57eee9bce9b8b5d99af896cdbbcae4aa6c02838d05be68"
+      },
+      "test_result": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "zephyr-native-sim",
+        "observed": "XPlat native received abc"
+      },
+      "matched_files": [
+        "app.elf",
+        "build-ir.json",
+        "composition.json",
+        "link.map",
+        "manifest.json",
+        "platform.lock",
+        "resources.json",
+        "test-result.json"
+      ]
+    }
+  ]
+}

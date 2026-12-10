@@ -8,7 +8,7 @@ from setuptools.command.build_py import build_py
 
 
 SDK_INPUTS = (
-    "xplat.py", "components", "contracts", "examples", "fleet", "hardware", "licenses", "packages",
+    "xplat.py", "components", "contracts", "evidence/esp32s3/tools.json", "examples", "fleet", "hardware", "licenses", "packages",
     "planning", "ports", "profiles", "providers", "runtime", "schemas", "sdk", "simulation", "tests/vectors", "tools",
 )
 

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "name": "robot-velocity",
+  "target": "host",
+  "profile": "host",
+  "application": "robot.velocity",
+  "manifests": [
+    "application/component.json",
+    "vendor/nexus.algorithms.crc/module.json",
+    "vendor/xlink.compact/module.json",
+    "@xplat/contracts/service/crc16/component.json",
+    "@xplat/components/adapters/nexus-crc/component.json",
+    "@xplat/components/adapters/xlink-velocity/component.json"
+  ],
+  "providers": {
+    "checksum.crc16": "crc.nexus",
+    "protocol.velocity.compact": "velocity.xlink"
+  }
+}

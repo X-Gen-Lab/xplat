@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "name": "esp32s3-idf",
+  "target": "esp32s3-idf",
+  "profile": "standard",
+  "application": "product.gateway",
+  "manifests": [
+    "@xplat/providers/native/esp-idf/gateway.json",
+    "@xplat/components/adapters/link-v1/component.json",
+    "@xplat/sdk/include/crc16-component.json",
+    "@xplat/contracts/core/component.json",
+    "@xplat/contracts/io/component.json"
+  ],
+  "providers": {}
+}

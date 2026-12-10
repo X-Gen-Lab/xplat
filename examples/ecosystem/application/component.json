@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.velocity",
+  "version": "0.3.0",
+  "sources": [
+    "main.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.crc16"
+  ],
+  "requires": {
+    "checksum.crc16": 1,
+    "protocol.velocity.compact": 1
+  },
+  "provides": {},
+  "uses": []
+}

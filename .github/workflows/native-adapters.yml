@@ -1,0 +1,99 @@
+name: Native SDK model replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'xplat.py'
+      - 'xplat_engine/*.py'
+      - 'xplat_engine/backends/__init__.py'
+      - 'xplat_engine/backends/native.py'
+      - 'xplat_engine/executors/__init__.py'
+      - 'tools/composition*.py'
+      - 'components/adapters/link-v1/**'
+      - 'contracts/**'
+      - 'ports/esp32s3/main/**'
+      - 'ports/esp32s3/qemu_probe.py'
+      - 'runtime/common/link_packet.c'
+      - 'sdk/include/**'
+      - 'sdk/src/xplat_link.c'
+      - 'evidence/esp32s3/tools.json'
+      - 'tests/vectors/link-v1.json'
+      - 'tests/test_native_backend.py'
+      - 'xplat_engine/executors/esp32s3_qemu.py'
+      - 'xplat_engine/executors/zephyr_native.py'
+      - 'hardware/targets/esp32s3-idf.json'
+      - 'hardware/targets/zephyr-native.json'
+      - 'examples/native/**'
+      - 'providers/native/**'
+      - 'tools/ci/native-environment.sh'
+      - '.github/workflows/native-adapters.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - framework: zephyr
+            example: zephyr
+          - framework: esp-idf
+            example: esp32s3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install ESP32-S3 model runtime libraries
+        if: matrix.framework == 'esp-idf'
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libslirp0 libsdl2-2.0-0
+      - name: Install pinned native SDK and model environment
+        env:
+          FRAMEWORK: ${{ matrix.framework }}
+        run: bash tools/ci/native-environment.sh "$FRAMEWORK" "$RUNNER_TEMP/xplat-sdk"
+      - name: Replay a separately copied consumer in its native execution environment
+        shell: bash
+        env:
+          EXAMPLE: ${{ matrix.example }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/xplat-sdk/environment"
+          for generation in first second; do
+            if [[ "$generation" == second && "$EXAMPLE" == esp32s3 ]]; then
+              cp -al "$IDF_PATH" "$RUNNER_TEMP/idf-relocated"
+              export IDF_PATH="$RUNNER_TEMP/idf-relocated"
+            elif [[ "$generation" == second ]]; then
+              cp -al "$ZEPHYR_BASE" "$RUNNER_TEMP/zephyr-relocated"
+              export ZEPHYR_BASE="$RUNNER_TEMP/zephyr-relocated"
+              git -C "$ZEPHYR_BASE" fetch --depth=1 https://github.com/zephyrproject-rtos/zephyr.git tag v4.2.0
+              test "$(git -C "$ZEPHYR_BASE" rev-parse 'v4.2.0^{commit}')" = "$(git -C "$ZEPHYR_BASE" rev-parse HEAD)"
+            fi
+            work="$RUNNER_TEMP/xplat-native-$generation"
+            cp -R "examples/native/$EXAMPLE" "$work"
+            python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
+            python3 xplat.py simulate --locked --project "$work/project.json" --out-dir "$work/out"
+          done
+          diff -rq "$RUNNER_TEMP/xplat-native-first/out/current/" "$RUNNER_TEMP/xplat-native-second/out/current/"
+          cat "$work/out/current/test-result.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Reject a compiled header outside the resolved input set
+        if: matrix.framework == 'zephyr'
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/xplat-sdk/environment"
+          work="$RUNNER_TEMP/xplat-negative"
+          cp -R examples/native/zephyr "$work"
+          touch "$RUNNER_TEMP/foreign.h"
+          sed -i "1i#include \"$RUNNER_TEMP/foreign.h\"" "$work/application.c"
+          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
+          if python3 xplat.py build --locked --project "$work/project.json" --out-dir "$work/out" > "$work/build.log" 2>&1; then
+            exit 1
+          fi
+          grep -F "undeclared native compiler input:" "$work/build.log"
+          test ! -e "$work/out/current"

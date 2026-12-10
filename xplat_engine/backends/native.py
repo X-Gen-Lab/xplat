@@ -1,0 +1,251 @@
+"""Delegate a closed source selection to ESP-IDF or Zephyr's native CMake project."""
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import xplat
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def cmake_string(text):
+    require(";" not in text and "]=]" not in text, f"unsupported CMake path: {text!r}")
+    return "[=[" + text + "]=]"
+
+
+def sdk_identity(sdk, commit):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", sdk, *args], text=True).strip()
+    head = git("rev-parse", "HEAD")
+    require(head == commit, f"native SDK commit {head} differs from declared {commit}")
+    require(not git("status", "--porcelain", "--untracked-files=normal", "--ignore-submodules=none"),
+            f"dirty native SDK {sdk}")
+    # Gitlinks in the parent tree declare every nested revision. Uninitialised
+    # submodules outside the configured subset are harmless and recorded.
+    refs = git("submodule", "status", "--recursive")
+    require(not any(line.startswith(("+", "U")) for line in refs.splitlines()), "native SDK gitlink mismatch")
+    return {"commit": head, "gitlinks": sorted(line.lstrip().split(" (", 1)[0] for line in refs.splitlines())}
+
+
+def native_config(plan):
+    config = plan["build"]["config"]
+    xplat.fields(config, {"framework", "sdk_commit", "board", "requires"}, "native backend config")
+    require(config["framework"] in ("esp-idf", "zephyr"), "native framework must be esp-idf or zephyr")
+    require(isinstance(config["sdk_commit"], str) and re.fullmatch(r"[a-f0-9]{40}", config["sdk_commit"]),
+            "native SDK needs a full Git commit")
+    board = config["board"]
+    require(isinstance(board, str) and re.fullmatch(r"[a-z][a-z0-9_]*(?:/[a-z0-9_]+)*", board), "invalid native board")
+    requires = config["requires"]
+    require(isinstance(requires, list) and all(isinstance(s, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]+", s)
+            for s in requires) and len(set(requires)) == len(requires), "invalid native component requirements")
+    require(config["framework"] == "esp-idf" or not requires, "declare Zephyr features in the Kconfig input")
+    require(set(plan["build"]["files"]) <= {"kconfig"}, "unsupported native file role")
+    return config
+
+
+def cmake_program(frontend, env):
+    # Python-installed CMake has a location-specific shebang in the launcher.
+    # Ask CMake for its own executable, then fingerprint and invoke that file.
+    with tempfile.TemporaryDirectory() as work:
+        script = Path(work) / "identity.cmake"
+        script.write_text('file(WRITE "${CMAKE_SCRIPT_MODE_FILE}.path" "${CMAKE_COMMAND}")\n')
+        subprocess.run([frontend, "-P", script], env=env, check=True)
+        binary = Path(script.with_suffix(".cmake.path").read_text())
+        require(binary.is_absolute() and binary.is_file() and os.access(binary, os.X_OK),
+                "CMake failed to identify its executable")
+        return binary.resolve()
+
+
+def probe(plan, env):
+    config = native_config(plan)
+    idf = config["framework"] == "esp-idf"
+    var = "IDF_PATH" if idf else "ZEPHYR_BASE"
+    require(os.environ.get(var), f"{var} must point to the pinned native SDK")
+    sdk = Path(os.environ[var]).resolve()
+    record = {"sdk": sdk_identity(sdk, config["sdk_commit"])}
+    names = {"cmake": "cmake", "ninja": "ninja", "python": os.getenv("XPLAT_NATIVE_PYTHON", sys.executable),
+             "cc": "xtensa-" + config["board"] + "-elf-gcc" if idf else "gcc",
+             "ld": "xtensa-" + config["board"] + "-elf-ld" if idf else "ld.bfd"}
+    tools = {"sdk": sdk}
+    for role, name in names.items():
+        binary = shutil.which(name, path=env["PATH"])
+        require(binary, f"missing native {role}: {name}")
+        # Keep the interpreter's venv symlink when invoking it.
+        tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
+        record[role] = {"sha256": xplat.file_hash(tools[role]), "version": subprocess.check_output(
+            [tools[role], "--version"], text=True, env=env).splitlines()[0]}
+    script = ("import importlib.metadata as m,json; print(json.dumps(sorted((p.metadata['Name'],p.version)"
+              " for p in m.distributions() if p.metadata['Name'])))")
+    packages = subprocess.check_output([tools["python"], "-I", "-c", script], text=True, env=env)
+    record["python_packages_sha256"] = xplat.sha(xplat.encoded(json.loads(packages)))
+    return tools, record
+
+
+def native_env(config, stage, tools, env):
+    result = dict(env, HOME=str(stage / "home"), PYTHONDONTWRITEBYTECODE="1")
+    (stage / "home").mkdir(exist_ok=True)
+    if config["framework"] == "esp-idf":
+        result.update(IDF_PATH=str(tools["sdk"]), IDF_COMPONENT_MANAGER="0", IDF_TARGET=config["board"],
+                      IDF_PYTHON_ENV_PATH=str(tools["python"].parent.parent))
+        if "IDF_TOOLS_PATH" in os.environ:
+            result["IDF_TOOLS_PATH"] = os.environ["IDF_TOOLS_PATH"]
+    else:
+        result.update(ZEPHYR_BASE=str(tools["sdk"]), ZEPHYR_TOOLCHAIN_VARIANT="host")
+    return result
+
+
+def project_units(stage, build, sources, compiler=None):
+    rows = json.loads((build / "compile_commands.json").read_bytes())
+    selected = set(sources)
+    units = {}
+    origins = {"platform", "project", "generated"} | {Path(key).parts[0] for key in sources}
+    for row in rows:
+        directory = Path(row["directory"])
+        source = (directory / row["file"]).resolve()
+        if not source.is_relative_to(stage) or source.relative_to(stage).parts[0] not in origins:
+            continue
+        key = source.relative_to(stage).as_posix()
+        argv = row.get("arguments") or (shlex.split(row["command"]) if "command" in row else None)
+        if compiler is not None:
+            require(argv and Path(argv[0]).resolve() == compiler.resolve(),
+                    f"native SDK selected an undeclared compiler for {key}")
+        if row.get("output"):
+            obj = row["output"]
+        else:
+            obj = argv[argv.index("-o") + 1]
+        require(key not in units.values(), f"native source closure compiles {key} twice")
+        output = (directory / obj).resolve().relative_to(build).as_posix()
+        require(output not in units, f"native object collision: {output}")
+        units[output] = key
+    found = set(units.values())
+    require(found == selected,
+            f"native source closure differs: missing={sorted(selected-found)}, extra={sorted(found-selected)}")
+    return units
+
+
+def prepare(plan, stage, tools, env):
+    config = native_config(plan)
+    idf = config["framework"] == "esp-idf"
+    project = stage / "native-project"
+    build_dir = stage / "native-build"
+    project.mkdir()
+    native = native_env(config, stage, tools, env)
+    source_dir = project / "main" if idf else project
+    source_dir.mkdir(exist_ok=True)
+    source_list = " ".join(cmake_string(os.path.relpath(stage / key, source_dir)) for key in plan["sources"])
+    include_list = " ".join(cmake_string(os.path.relpath(stage / key, source_dir)) for key in plan["include_dirs"])
+    args = [tools["cmake"], "-S", project, "-B", build_dir, "-GNinja", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_MAKE_PROGRAM=" + str(tools["ninja"])]
+    conf = plan["build"]["files"].get("kconfig")
+    stage_map = cmake_string(f"-ffile-prefix-map={stage}=/XPLAT")
+    if idf:
+        top = ('set(COMPONENTS main)\ninclude("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
+        args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
+                     "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"]])
+        if conf:
+            args.append("-DSDKCONFIG_DEFAULTS=" + str(stage / conf))
+        requires = " ".join(config["requires"])
+        (source_dir / "CMakeLists.txt").write_text(
+            f"idf_component_register(SRCS {source_list} INCLUDE_DIRS {include_list} PRIV_REQUIRES {requires})\n"
+            f"target_compile_options(${{COMPONENT_LIB}} PRIVATE {stage_map})\n")
+    else:
+        # The simulator's final process is built by a separate Make invocation.
+        # Apply the prefix mapping to both Zephyr's kernel and its native runner.
+        sdk_map = cmake_string("-ffile-prefix-map=" + str(tools["sdk"]) + "=/ZEPHYR")
+        prefix_maps = f"{stage_map} {sdk_map}"
+        top = ('find_package(Zephyr REQUIRED HINTS "$ENV{ZEPHYR_BASE}")\nproject(xplat_native)\n'
+               f'zephyr_compile_options({prefix_maps})\n'
+               f'target_compile_options(native_simulator INTERFACE {prefix_maps})\n'
+               f'target_sources(app PRIVATE {source_list})\ntarget_include_directories(app PRIVATE {include_list})\n')
+        args.extend(["-DBOARD=" + config["board"], "-DPython3_EXECUTABLE=" + str(tools["python"]),
+                     "-DBUILD_VERSION=" + config["sdk_commit"][:12],
+                     "-DZEPHYR_MODULES=", "-DZEPHYR_EXTRA_MODULES="])
+        (project / "prj.conf").write_bytes((stage / conf).read_bytes() if conf else b"")
+    (project / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.20)\n" + top)
+    subprocess.run(args, check=True, env=native)
+    units = project_units(stage, build_dir, plan["sources"], tools["cc"])
+    config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
+    inputs = {"configuration": xplat.file_hash(config_file), "source_units": sorted(units.values())}
+    if idf:
+        # The IDF embeds its own Git description and an optional Kconfig product version.
+        manifest = json.loads((build_dir / "project_description.json").read_bytes())
+        inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"])
+    return (build_dir, native, units), inputs
+
+
+def audit_includes(plan, stage, tools, build_dir, units, env):
+    # Ninja records dependencies from the actual compiler invocations. The SDK
+    # owns native-generated sources. Component headers must be in the frozen IR.
+    own = {stage / name for name in plan["sources"] + plan["headers"]}
+    result = subprocess.run([tools["cc"], "-E", "-v", "-x", "c", "-"], input="", text=True, env=env,
+                            capture_output=True, check=True)
+    paths = result.stderr.partition("#include <...> search starts here:")[2].partition("End of search list.")[0]
+    system = [Path(p.strip()).resolve() for p in paths.splitlines() if p.strip()]
+    roots = [tools["sdk"], build_dir, *system]
+    if native_config(plan)["framework"] == "esp-idf":
+        # ESP-IDF CMake adds Xtensa-specific sysroot includes.
+        sysroot = subprocess.check_output([tools["cc"], "-print-sysroot"], text=True, env=env).strip()
+        if sysroot and Path(sysroot).is_dir():
+            roots.append(Path(sysroot).resolve())
+    deps = subprocess.check_output([tools["ninja"], "-C", build_dir, "-t", "deps", *units], text=True, env=env)
+    require("#deps" in deps and "deps not found" not in deps, "native build lacks compiler dependency evidence")
+    for line in deps.splitlines():
+        if line.startswith("    "):
+            path = (build_dir / line.strip()).resolve()
+            require(path in own or any(path.is_relative_to(root) for root in roots),
+                    f"undeclared native compiler input: {path}")
+
+
+def copy_link_map(source, destination, stage, tools):
+    contents = source.read_bytes()
+    roots = [(stage, b"/XPLAT"), (tools["sdk"], b"/XPLAT_SDK"),
+             (tools["cc"].resolve().parent.parent, b"/XPLAT_TOOLCHAIN")]
+    for root, label in sorted(roots, key=lambda entry: len(str(entry[0])), reverse=True):
+        contents = contents.replace(os.fsencode(root) + b"/", label + b"/")
+    destination.write_bytes(contents)
+
+
+def idf_images(build_dir, image):
+    args = json.loads((build_dir / "flasher_args.json").read_bytes())
+    shutil.copy2(build_dir / "xplat_native.elf", image / "app.elf")
+    flat = {}
+    names = {"xplat_native.bin": "app.bin", "bootloader/bootloader.bin": "bootloader.bin",
+             "partition_table/partition-table.bin": "partition-table.bin"}
+    for offset, source in args["flash_files"].items():
+        require(source in names, f"unsupported ESP-IDF flash output: {source}")
+        dest = names[source]
+        shutil.copy2(build_dir / source, image / dest)
+        flat[offset] = dest
+    require(set(flat.values()) == set(names.values()), "incomplete ESP-IDF flash outputs")
+    (image / "flasher_args.json").write_bytes(xplat.encoded({"flash_settings": args["flash_settings"], "flash_files": flat}))
+
+
+def build(plan, stage, prepared, tools, env):
+    build_dir, native, units = prepared
+    subprocess.run([tools["cmake"], "--build", build_dir, "--parallel", "4"], env=native, check=True)
+    audit_includes(plan, stage, tools, build_dir, units, native)
+    image = stage / "image"
+    image.mkdir()
+    if native_config(plan)["framework"] == "esp-idf":
+        idf_images(build_dir, image)
+        map_file = build_dir / "xplat_native.map"
+    else:
+        shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
+        map_file = build_dir / "zephyr/zephyr.map"
+    copy_link_map(map_file, image / "link.map", stage, tools)
+    return image
+
+
+def inspect(plan, image, tools, env):
+    if native_config(plan)["framework"] == "esp-idf":
+        return {"flash_bytes": (image / "app.bin").stat().st_size, "scope": "ESP-IDF application binary"}
+    return {"executable_bytes": (image / "app.elf").stat().st_size, "scope": "Zephyr native-sim process"}

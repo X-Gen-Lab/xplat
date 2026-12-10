@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "name": "zephyr-native",
+  "target": "zephyr-native",
+  "profile": "standard",
+  "application": "product.zephyr",
+  "manifests": [
+    "component.json",
+    "@xplat/components/adapters/link-v1/component.json",
+    "@xplat/sdk/include/crc16-component.json",
+    "@xplat/contracts/core/component.json",
+    "@xplat/contracts/io/component.json"
+  ],
+  "providers": {}
+}
