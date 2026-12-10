@@ -163,7 +163,7 @@ def check(args):
             signed.write_bytes(data)
             verify(signed, args.signature, args.trusted_key, args.key_sha256)
 
-    print(f"software: PASS (plan and evidence consistency); {len(done)} accepted XP tasks")
+    print(f"product plan: consistent ({len(done)} tasks recorded complete); software promotion uses tools/governance.py")
     print(f"declared inputs: legacy={facts['legacy']}; bench={facts['bench']}")
     if "XP-028" not in done:
         print("production: BLOCKED (unfinished: " + ", ".join(sorted(BASELINE - done)) + ")")
