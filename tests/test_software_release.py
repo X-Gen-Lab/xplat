@@ -1,11 +1,13 @@
 """A candidate binds independent product, SDK and execution identities."""
 import io
+import sys
 from pathlib import Path
 import tarfile
 import tempfile
 import unittest
 from unittest import mock
 
+from tools.release_checks import latest
 from tools.release_layout import Layout, build_sdk, summaries, unpack_sdk
 from tools.software_release import verify
 
@@ -63,3 +65,35 @@ class ReleaseTests(unittest.TestCase):
         reports["board"]["level"] = "physical"
         with self.assertRaisesRegex(ValueError, "execution level"):
             summaries(*args)
+
+    def test_governance_public_entry_can_delegate_to_verify_without_recursion(self):
+        layout = Layout("4.2.1", "robot", "1.2.3")
+        governance = mock.Mock()
+        with tempfile.TemporaryDirectory() as work, mock.patch("tools.software_release.Source") as source, \
+                mock.patch("tools.software_release.generate") as generate, \
+                mock.patch("tools.software_release.run") as invoke, mock.patch.dict(sys.modules, governance=governance):
+            assets = Path(work)
+            for name in layout.published:
+                (assets / name).write_bytes(b"verified")
+            source.return_value.layout = layout
+            source.return_value.commit = "a" * 40
+            generate.side_effect = lambda revision, directory, dest: dest.write_bytes(b"verified")
+            verify("HEAD", assets)
+            governance.check.assert_called_once_with(ROOT, "a" * 40, "release")
+            governance.verify_assets.assert_called_once_with(assets, {"version": "4.2.1"}, "a" * 40)
+            invoke.assert_not_called()
+
+    def test_staging_requires_latest_successful_main_push_for_each_workflow(self):
+        repo, rev = "X-Gen-Lab/xplat", "1" * 40
+        first = {"id": 50, "run_number": 9, "run_attempt": 1, "status": "completed", "conclusion": "success",
+                 "repository": {"full_name": repo}, "head_repository": {"full_name": repo}, "head_sha": rev,
+                 "path": ".github/workflows/ci.yml", "head_branch": "main", "event": "push"}
+        response = lambda *runs: {"total_count": len(runs), "workflow_runs": list(runs)}
+        self.assertEqual(latest("ci.yml", repo, rev, response(first)), 50)
+        for change in ({"run_attempt": 2, "conclusion": "failure"}, {"run_number": 10, "status": "in_progress"},
+                       {"head_sha": "2" * 40}, {"head_branch": "development"}, {"event": "pull_request"},
+                       {"path": ".github/workflows/different.yml"}, {"head_repository": {"full_name": "other/fork"}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                latest("ci.yml", repo, rev, response(first, dict(first, **change)))
+        with self.assertRaisesRegex(ValueError, "missing"):
+            latest("ci.yml", repo, rev, response())

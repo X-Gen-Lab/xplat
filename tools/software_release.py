@@ -76,8 +76,11 @@ def verify(revision, assets):
         generate(src.commit, assets, generated)
         if generated.read_bytes() != (assets / src.layout.spdx).read_bytes():
             raise ValueError("published SPDX differs from independent reconstruction")
-    run([sys.executable, ROOT / "tools/governance.py", "release", "--revision", src.commit,
-         "--assets", assets], ROOT, os.environ)
+    # The governance CLI delegates promotion to this same verifier. Calling its
+    # read-only checks directly keeps both user entry points on one fail-closed path.
+    import governance
+    governance.check(ROOT, src.commit, "release")
+    governance.verify_assets(assets, {"version": src.layout.version}, src.commit)
     print(f"Verified software release {src.layout.version} at {src.commit}")
 
 
