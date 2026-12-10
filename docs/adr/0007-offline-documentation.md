@@ -1,6 +1,6 @@
 # ADR-0007 从源码生成离线知识库
 
-状态为 Proposed。日期为 2026-12-10。工作包 XP-041、XP-042。[任务图](../../planning/backlog.json)
+状态为 Accepted。独立架构评审于 2026-12-10 复核决定、备选方案和验证路径。[XP-041](https://github.com/X-Gen-Lab/xplat/issues/51)
 
 ## 背景与选择
 

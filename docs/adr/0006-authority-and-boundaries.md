@@ -1,6 +1,6 @@
 # ADR-0006 工程事实与模块边界
 
-状态为 Proposed。日期为 2026-12-10。工作包 XP-040、XP-041、XP-042。[任务图](../../planning/backlog.json)
+状态为 Accepted。独立架构评审于 2026-12-10 复核决定、备选方案和验证路径。[XP-040](https://github.com/X-Gen-Lab/xplat/issues/50) · [XP-042](https://github.com/X-Gen-Lab/xplat/issues/52)
 
 ## 背景与选择
 
