@@ -694,10 +694,12 @@
         "在该目标的指令模拟器回放已知向量，并用链接报告区分 CODE、DATA 与 XDATA；无法支持的能力在配置时有诊断。"
       ],
       "evidence": [
-        "芯片和编译器版本、工程清单、map、指令模型向量输出与兼容矩阵更新。"
+        "evidence/v0.3/xp032/record.json",
+        "examples/8051/README.md",
+        "examples/riscv/README.md"
       ],
       "role": "AI BSP 与编译器工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-033",
