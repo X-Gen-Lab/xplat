@@ -403,16 +403,21 @@ def generate(revision, assets, destination):
             expected(data if name == SPDX else snapshots[name], match[1], "published " + name)
         if SPDX in actual:
             require((assets / SPDX).read_bytes() == data, "published SPDX document mismatch")
+    publish(destination, data, assets, actual, snapshots)
+    return data
+
+
+def publish(destination, data, assets, initial_names, snapshots):
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as stage:
         path = Path(stage)/"spdx.json"
         path.write_bytes(data)
-        require({p.name for p in assets.iterdir()} == actual, "release asset set changed during inventory")
+        require({p.name for p in assets.iterdir() if p != Path(stage)} == initial_names,
+                "release asset set changed during inventory")
         for a, raw in snapshots.items():
             require((assets / a).is_file() and not (assets / a).is_symlink()
                     and (assets / a).read_bytes() == raw, "asset changed during inventory: " + a)
         path.replace(destination)
-    return data
 
 
 if __name__ == "__main__":

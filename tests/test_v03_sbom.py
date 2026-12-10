@@ -3,6 +3,7 @@ import hashlib
 import io
 from pathlib import Path
 import stat
+import tempfile
 import unittest
 from zipfile import ZipFile, ZipInfo
 
@@ -10,6 +11,18 @@ from tools import v03_sbom as sbom
 
 
 class InventoryTests(unittest.TestCase):
+    def test_write_inside_asset_directory_and_preserve_report_when_input_changes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            assets = Path(temp)
+            (assets / "firmware").write_bytes(b"image")
+            output = assets / sbom.SPDX
+            sbom.publish(output, b"first", assets, {"firmware"}, {"firmware": b"image"})
+            self.assertEqual(output.read_bytes(), b"first")
+            (assets / "firmware").write_bytes(b"replaced")
+            with self.assertRaisesRegex(ValueError, "asset changed"):
+                sbom.publish(output, b"second", assets, {"firmware", sbom.SPDX}, {"firmware": b"image"})
+            self.assertEqual(output.read_bytes(), b"first")
+
     def test_bad_archive_members_are_rejected_without_extraction(self):
         plain = io.BytesIO()
         with ZipFile(plain, "w") as archive:
