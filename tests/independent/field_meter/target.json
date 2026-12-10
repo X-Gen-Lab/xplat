@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "meter-lab",
+  "board": "meter-bench",
+  "revision": "rev-a",
+  "domain": "posix",
+  "image": "app",
+  "backend": "meter-gnu",
+  "config": {
+    "tools": {"gcc": "gcc", "objdump": "objdump"},
+    "triple": "x86_64*linux*",
+    "abi": [], "cflags": [], "ldflags": ["-no-pie"], "libs": [],
+    "runtime_files": ["libgcc.a", "crt1.o", "crti.o", "crtbegin.o", "crtend.o", "crtn.o", "libc.so"],
+    "outputs": {}, "memory_regions": {}
+  },
+  "test": {"executor": "host"},
+  "abi": {"architecture_id": "x86-64"}
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 2, "kind": "provider", "id": "field.counter", "version": "1.0.0",
+  "sources": ["counter.c"], "headers": ["counter.h"], "dependencies": [],
+  "requires": {}, "provides": {"device.counter": 1}, "uses": [],
+  "device_bindings": {
+    "device.counter@1": {
+      "header": "counter.h", "type": "field_counter", "init": "field_counter_init",
+      "fields": ["selector", "pin.edge", "function", "clock_hz", "param.scale"]
+    }
+  }
+}
