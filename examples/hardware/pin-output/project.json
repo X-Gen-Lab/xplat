@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "name": "pin-output",
+  "target": "avr",
+  "profile": "nano",
+  "application": "product.indicators",
+  "manifests": [
+    "app/component.json",
+    "portb/provider.json"
+  ],
+  "providers": {},
+  "hardware": {
+    "board": "board.json",
+    "devices": {
+      "power": {
+        "route": "standby",
+        "params": {
+          "initial_high": false
+        }
+      },
+      "status": {
+        "route": "indicator",
+        "params": {
+          "initial_high": true
+        },
+        "after": [
+          "power"
+        ]
+      }
+    },
+    "bindings": {
+      "product.indicators": {
+        "lamp": "status",
+        "enable": "power"
+      }
+    }
+  }
+}
