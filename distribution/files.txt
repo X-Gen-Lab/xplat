@@ -72,13 +72,12 @@ examples/hardware/dual-uart/check_model.py
 examples/hardware/dual-uart/project.json
 examples/hardware/pin-output/app/component.json
 examples/hardware/pin-output/app/main.c
-examples/hardware/pin-output/board.json
+examples/hardware/pin-output/outputs.json
 examples/hardware/pin-output/portb/portb.c
 examples/hardware/pin-output/portb/portb.h
 examples/hardware/pin-output/portb/provider.json
 examples/hardware/pin-output/probe.c
 examples/hardware/pin-output/project.json
-examples/hardware/pin-output/soc.json
 examples/host.json
 examples/native/README.md
 examples/native/esp32s3/project.json
