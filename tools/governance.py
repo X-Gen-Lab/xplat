@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Check the work graph and promote exactly the reviewed software and artifacts."""
+import argparse
+from functools import lru_cache
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+
+if __package__:
+    from . import github_plan
+else:
+    import github_plan
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = "planning/iteration.json"
+BACKLOG = "planning/backlog.json"
+EVALUATORS = {"review": "independent_reviewer", "qa": "independent_qa", "release": "release_manager"}
+ROLES = {"chief_architect", "host_engineer", "embedded_engineer", "hardware_engineer", "component_engineer",
+         "documentation_engineer", "devops_engineer", *EVALUATORS.values()}
+DIGEST = re.compile(r"[0-9a-f]{64}")
+COMMIT = re.compile(r"[0-9a-f]{40}")
+require = github_plan.fail_unless
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def decode(data):
+    return json.loads(data, object_pairs_hook=github_plan.unique_keys)
+
+
+def git(root, *args):
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True)
+    require(not result.returncode, result.stderr.decode(errors="replace").strip() or f"Git check failed: {args[0]}")
+    return result.stdout
+
+
+def relative(name):
+    require(isinstance(name, str) and name and not any(c in name for c in ("\\", ":", "\x00", "\n", "\r")),
+            f"invalid repository path: {name!r}")
+    path = PurePosixPath(name)
+    require(path.parts and path.as_posix() == name and not path.is_absolute() and ".." not in path.parts,
+            f"invalid repository path: {name!r}")
+    return name
+
+
+class Tree:
+    """A read-only Git tree. Cache its regular blob index, including mode and exact names."""
+    def __init__(self, root, revision):
+        self.root = root
+        self.revision = git(root, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}").decode().strip()
+        self.files = {}
+        for entry in git(root, "ls-tree", "-rz", self.revision).split(b"\0"):
+            if entry:
+                meta, name = entry.split(b"\t", 1)
+                mode, _, oid = meta.split()
+                self.files[name.decode()] = (mode, oid.decode())
+
+    def read(self, name):
+        relative(name)
+        require(name in self.files, f"missing evidence or authority at {self.revision}: {name}")
+        mode, oid = self.files[name]
+        require(mode in (b"100644", b"100755"), f"regular file required: {name}")
+        return self.blob(oid)
+
+    @lru_cache(maxsize=256)
+    def blob(self, oid):
+        return git(self.root, "cat-file", "blob", oid)
+
+    def data(self, name):
+        return decode(self.read(name))
+
+
+def receipt_path(plan, role):
+    version = ".".join(plan["version"].split(".")[:2])
+    return f"evidence/governance/v{version}/{role}.json"
+
+
+def same_reviewed_content(source, selected, plan):
+    git(selected.root, "merge-base", "--is-ancestor", source.revision, selected.revision)
+    if source.revision == selected.revision:
+        return
+    allowed = {receipt_path(plan, role) for role in EVALUATORS}
+    differences = {name for name in source.files.keys() | selected.files.keys()
+                   if source.files.get(name) != selected.files.get(name)} - allowed
+    require(not differences - {BACKLOG}, "reviewed inputs changed: " + ", ".join(sorted(differences - {BACKLOG})))
+    if BACKLOG in differences:
+        before, after = source.data(BACKLOG), selected.data(BACKLOG)
+        rows = after["tasks"]
+        require(source.files[BACKLOG][0] == selected.files[BACKLOG][0] and len(before["tasks"]) == len(rows),
+                "reviewed backlog changed")
+        for old, current in zip(before["tasks"], rows):
+            if (old["milestone"] == plan["milestone"] and old["state"] == "REVIEW"
+                    and current["state"] == "DONE"):
+                old["state"] = "DONE"
+        require(before == after, "reviewed backlog acceptance, dependency or status changed")
+
+
+def policy(tree, previous):
+    plan, backlog = tree.data(PLAN), tree.data(BACKLOG)
+    _, all_tasks, order = github_plan.validate(backlog)
+    require(plan["schema"] == 1 and re.fullmatch(r"\d+\.\d+\.\d+", plan["version"]), "invalid software iteration")
+    roles = plan["roles"]
+    require(set(roles) == ROLES and all(isinstance(p, str) and p.strip() for p in roles.values()), "invalid role table")
+    judges = [roles[role] for role in EVALUATORS.values()]
+    implementers = {v for k, v in roles.items() if k not in EVALUATORS.values()}
+    require(len(set(judges)) == 3 and not implementers.intersection(judges), "independent actors must be distinct")
+    expected = {"agent", "master", "vision", "principles", "architecture", "standards", "roadmap", "decisions",
+                "workflow", "dag", "product_qualification"}
+    require(set(plan["authorities"]) == expected, "invalid authority table")
+    for name in plan["authorities"].values():
+        require(tree.read(name).strip(), f"empty authority: {name}")
+    scope = plan["qualification_scope"]
+    require(scope["software"] and scope["physical_hil"] == scope["production"] == "BLOCKED"
+            and scope["prerequisites"] == plan["authorities"]["product_qualification"], "invalid qualification scope")
+    require(COMMIT.fullmatch(plan["baseline"]) and plan["baseline"] != tree.revision, "invalid baseline revision")
+    base = previous(plan["baseline"])
+    git(tree.root, "merge-base", "--is-ancestor", base.revision, tree.revision)
+    tasks = {k: all_tasks[k] for k in order if all_tasks[k]["milestone"] == plan["milestone"]}
+    require(tasks, "empty milestone")
+    # Keep the evidence behind accepted, archived software claims intact. Original product
+    # qualifications have a separate authenticated path in check_gates.py.
+    if BACKLOG in base.files:
+        _, historical, _ = github_plan.validate(base.data(BACKLOG))
+        for key, task in all_tasks.items():
+            if key in tasks or not github_plan.completed(task):
+                continue
+            old = historical.get(key)
+            require(old is not None, f"uncovered completed historical task: {key}")
+            if github_plan.completed(old):
+                require(old == task, f"reviewed historical evidence changed: {key}")
+            else:
+                require(key in {f"XP-{n:03d}" for n in range(1, 29)}, f"uncovered completed historical task: {key}")
+    covered = set()
+    for key, criterion in plan["criteria"].items():
+        require(re.fullmatch("[a-z][a-z_]*", key) and criterion["evaluator"] in ("review", "qa")
+                and criterion["condition"].strip() and criterion["tasks"] and set(criterion["tasks"]) <= tasks.keys(),
+                f"invalid criterion: {key}")
+        covered.update(criterion["tasks"])
+    require(covered == tasks.keys(), f"uncovered tasks: {sorted(tasks.keys() - covered)}")
+    for task in tasks.values():
+        if task["state"] in {"REVIEW", "DONE"}:
+            for name in task["evidence"]:
+                require(tree.read(name).strip(), f"empty task evidence: {name}")
+        if task["state"] == "DONE":
+            require(all(github_plan.completed(all_tasks[k]) for k in task["depends_on"]),
+                    f"incomplete dependency for {task['id']}")
+    seen = set()
+    for item in plan["defects"]:
+        require(item["id"] not in seen and item["severity"] in {"P0", "P1", "P2", "P3"}
+                and item["state"] in {"OPEN", "CLOSED"} and item["problem"].strip() and item["task"] in tasks,
+                f"invalid defect: {item['id']}")
+        require(tree.read(item["evidence"]).strip(), f"missing defect evidence: {item['id']}")
+        seen.add(item["id"])
+    return plan, tasks, all_tasks
+
+
+def receipt(role, tree, plan, get_tree):
+    doc = tree.data(receipt_path(plan, role))
+    require(set(doc) == {"schema", "role", "actor", "source_revision", "outcome", "checks"} and doc["schema"] == 1
+            and doc["role"] == role and doc["outcome"] == "PASS", f"invalid {role} receipt")
+    require(doc["actor"] == plan["roles"][EVALUATORS[role]], f"wrong {role} actor")
+    require(COMMIT.fullmatch(doc["source_revision"]), f"invalid {role} source revision")
+    source = get_tree(doc["source_revision"])
+    same_reviewed_content(source, tree, plan)
+    expected = ({"review", "qa"} if role == "release" else
+                {k for k, row in plan["criteria"].items() if row["evaluator"] == role})
+    seen = set()
+    for row in doc["checks"]:
+        key = row["criterion"]
+        require(key in expected and key not in seen, f"unexpected or duplicate {role} check: {key}")
+        require(set(row) == {"criterion", "command", "observed", "evidence", "sha256"} and row["command"].strip()
+                and row["observed"].strip(), f"missing observation: {key}")
+        name = relative(row["evidence"])
+        if role == "release":
+            require(name == receipt_path(plan, key) and tree.read(name) == source.read(name),
+                    f"reviewed {key} receipt changed")
+        else:
+            require(name.startswith("evidence/") and name not in {receipt_path(plan, r) for r in EVALUATORS},
+                    f"independent evidence path required: {name}")
+        require(sha(source.read(name)) == row["sha256"], f"evidence digest mismatch: {key} ({name})")
+        seen.add(key)
+    require(seen == expected and seen, f"missing {role} checks: {sorted(expected - seen)}")
+
+
+def check(root, revision, action):
+    @lru_cache(maxsize=8)
+    def at(ref):
+        return Tree(root, ref)
+    tree = at(revision)
+    plan, tasks, all_tasks = policy(tree, at)
+    done = [key for key, task in tasks.items() if task["state"] == "DONE"]
+    open_blockers = [d["id"] for d in plan["defects"] if d["state"] == "OPEN" and d["severity"] in ("P0", "P1")]
+    roles = set()
+    if action != "status":
+        roles.update(row["evaluator"] for row in plan["criteria"].values() if set(row["tasks"]).intersection(done))
+    if action in {"candidate", "release"}:
+        require(not open_blockers, f"open software blockers: {open_blockers}")
+        required = {"REVIEW", "DONE"} if action == "candidate" else {"DONE"}
+        require(all(t["state"] in required for t in tasks.values()), f"tasks outside required states {sorted(required)}")
+        roles.update(("review", "qa"))
+    if action == "release" or (action == "validate" and len(done) == len(tasks)):
+        roles.add("release")
+    for role in EVALUATORS:
+        if role in roles:
+            receipt(role, tree, plan, at)
+    return dict(revision=tree.revision, version=plan["version"], scope="software", action=action, accepted=done,
+                tasks={k: t["state"] for k, t in tasks.items()}, blockers=open_blockers,
+                actionable=[k for k, t in tasks.items() if t["state"] not in {"DONE", "BLOCKED"}
+                            and all(github_plan.completed(all_tasks[p]) for p in t["depends_on"])],
+                physical_hil=plan["qualification_scope"]["physical_hil"], production=plan["qualification_scope"]["production"])
+
+
+def verify_assets(directory, plan, revision):
+    require(directory.is_dir() and not directory.is_symlink(), "missing regular asset directory")
+    files = {}
+    for member in directory.iterdir():
+        require(member.is_file() and not member.is_symlink(), f"invalid asset member: {member.name}")
+        files[member.name] = member
+    require({"SHA256SUMS", "qualification.json", "support-matrix.json"} <= files.keys(), "missing release inventory")
+    sums = files["SHA256SUMS"].read_bytes()
+    declared = {}
+    for line in sums.decode().splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9][A-Za-z0-9_.+-]*)", line)
+        require(match is not None, "invalid release digest line")
+        digest, name = match.groups()
+        require(name not in declared, f"duplicate release inventory: {name}")
+        declared[name] = digest
+    require(declared.keys() == files.keys() - {"SHA256SUMS"}, "release inventory differs from asset directory")
+    for name, digest in declared.items():
+        require(sha(files[name].read_bytes()) == digest, f"asset digest mismatch: {name}")
+    q = decode(files["qualification.json"].read_bytes())
+    require(q["format"] == "xplat-software-qualification-v1" and q["source_revision"] == revision
+            and q["version"] == plan["version"] and q["scope"] == "software" and q["records"]
+            and q["physical_hil"] == q["production"] == "BLOCKED", "qualification identity, scope or results mismatch")
+    name = os.environ.get("XPLAT_REBUILD_RECEIPT", "")
+    run = os.environ.get("XPLAT_REBUILD_RUN_ID", "")
+    require(name and re.fullmatch(r"[1-9][0-9]*", run), "trusted independent rebuild receipt and run ID required")
+    build = decode(Path(name).read_bytes())
+    require(build["format"] == "xplat-independent-rebuild-v1" and build["repository"] == "X-Gen-Lab/xplat"
+            and build["source_revision"] == revision and str(build["workflow_run_id"]) == run,
+            "independent build provenance mismatch")
+    pair = build["builders"]
+    require(set(pair) == {"first", "second"} and pair["first"] == pair["second"], "independent builders disagree")
+    first = pair["first"]
+    require(set(first) == {"sha256sums_sha256", "inventory_sha256"} and DIGEST.fullmatch(first["inventory_sha256"])
+            and first["sha256sums_sha256"] == sha(sums), "independent builders do not identify these assets")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    for name in ("status", "validate", "candidate", "release"):
+        p = sub.add_parser(name)
+        p.add_argument("--revision", default="HEAD", help="committed Git tree to check")
+        if name == "release":
+            p.add_argument("--assets", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        result = check(ROOT, args.revision, args.action)
+        if args.action == "release":
+            verify_assets(args.assets, Tree(ROOT, result["revision"]).data(PLAN), result["revision"])
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    except (KeyError, TypeError, AttributeError, ValueError, OSError) as err:
+        parser.exit(1, f"Rejected: {err}\n")
+
+
+if __name__ == "__main__":
+    main()

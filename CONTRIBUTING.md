@@ -1,9 +1,9 @@
 # Contributing to XPlat
 
-XPlat follows the engineering practices documented for the pinned Nexus
-revision in [the alignment report](docs/engineering/nexus-alignment.md).
-The repository contains a portable C99 sample, Python host tools, native
-ports, executable contracts and evidence from specific configurations.
+Start with [the maintainer entry](AGENTS.md), [the engineering standards](docs/specifications/README.md)
+and [the AI governance workflow](docs/development/governance.md). XPlat owns its architecture,
+contracts and release criteria. The [pinned Nexus comparison](docs/engineering/nexus-alignment.md)
+documents the original style reference.
 
 ## Local workflow
 

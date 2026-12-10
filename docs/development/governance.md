@@ -1,0 +1,61 @@
+# AI 工程治理与发布决定
+
+每项需求有稳定的 XP ID。Issue 保存问题、上下文、过程与讨论；仓内工作图保存版本、前置条件和可执行验收；Git 提交、CI run 与工件保存实际发生的结果。功能设计引用愿景、规范和 ADR，一项事实只指定一处维护。旧版快照可从原标签回放。[当前工作图](../../planning/backlog.json) · [验收、权威入口和当次角色分配](../../planning/iteration.json)
+
+## 角色与交接
+
+| 角色 | 决定以及交给下一角色的东西 |
+|---|---|
+| Chief Architect | 从真实基线和产品约束冻结边界、拆分任务和依赖。重大变更记录方案、替代和迁移。 |
+| Host Engineer | 交付 Resolver、Build IR、锁、后端及仓外执行路径，提交正负样例。 |
+| Embedded Engineer | 交付设备核心与执行语义，用 ABI、内存、上下文和时间边界约束实现。 |
+| Hardware Engineer | 维护硬件事实、板级实例、所有权和 Provider。交付真编译输入及观测到的硬件或模型输出。 |
+| Component Engineer | 维护独立版本和调用方资源约定，交付自包含组件和独立消费者。 |
+| Documentation Engineer | 维护信息所有者、导航、术语与可复验示例，检查正式文档构建与链接。 |
+| DevOps Engineer | 构建已锁化输入的候选，记录工具链、隔离重建、供应链及发布工件摘要。 |
+| Independent Reviewer | 冷检出源码，独立审查架构、实现、设备约束、安全与文档，留下复现方法、实际观测和退回问题。 |
+| Independent QA | 使用独立目录、实际安装包、自写输入和错误场景执行；记录设备/模型元组、资源报告和未覆盖范围。 |
+| Release Manager | 验证两个独立结论及适用门槛，再根据同一修订的隔离重建和工件作出软件放行决定。 |
+
+可把多个实施职责分给一个实现者。本次三个签收角色使用三个不同的工作会话，并独立于实现人员。人或 AI 的实际工作会话、Git 作者、GitHub 登录和签名/工厂身份分别记录。离线门能核对签收记录、被审内容和证据摘要；可信身份与最终写权限由仓库授权和 CI 工作流管理。当前授权范围的判定见[资格台账](../../planning/qualification.json)。
+
+## 任务状态与中断恢复
+
+新迭代使用 TODO、DESIGN、IMPLEMENTING、TESTING、REVIEW、DONE、BLOCKED。TODO 写清需求与依赖；DESIGN 冻结可观察行为，IMPLEMENTING 形成实际变更；TESTING 附正负结果；REVIEW 把确定候选交给独立角色。若复核失败，退回相应实施或测试状态，记录原始失败输入。DONE 需要全部适用条件和对应证据。BLOCKED 附上缺少的外部输入、责任人、解除办法和可先完成的工作。已发布的历史任务状态保持其版本含义。
+
+换手时，在已有 Issue 记录当前分支/提交、最后通过与失败的命令、正在使用的目标、未完成项及下一项可执行动作。启动者先核对下列结果，再查相应的 Issue 与已合并 PR，防止从旧聊天重复立项。
+
+```sh
+git status -sb
+git log -1 --oneline
+python3 tools/governance.py status
+python3 tools/governance.py validate
+```
+
+## 验证和证据
+
+T1 静态检查，T2 单元，T3 公共契约，T4 工程集成，T5 已链接固件及模型执行，T6 实板/HIL，T7 产品可靠性及交付资格。支持声明以具体板修订、能力、编译器、执行域和实测层级为单位。S0 描述，S1 编译链接，S2 模型，S3 指定实板，S4 长时间及故障测量，S5 指定产品资格。原生宿主执行注明 Host。CPU 模型与外设模型分别说明所观察的状态。跨级推断需要新的实测记录。[生产验收与工位入口](../engineering/qualification.md)
+
+| 事件 | 保留的记录与处理 |
+|---|---|
+| 正常修改 | 记录修改前的失败、测试和修复前后对照；检查正常、边界、恢复、并发、所有权及历史兼容中适用的部分。 |
+| 发布阻塞 | P0 表示丢失完整性、不可恢复的严重事故或可信发布链失效；P1 表示承诺功能或强制门槛失效。开放 P0/P1 阻止晋级，代码、回归测试和独立复验就绪后登记关闭。P2/P3 记录影响、所有者及延后理由。 |
+| 条件缺失 | 保存 BLOCKED 及前提。需要上板、熔丝、生产签名或产品放行时使用对应授权工位及身份。软件门、HIL 和生产门分别给出结果。 |
+
+## 受审修订与软件发布门
+
+每个版本使用三份受控签收记录，目录由版本确定。此次为 `evidence/governance/v0.4/`。Review 与 QA 在真正复跑后各提交一份 JSON。每条结论写 criterion、command、observed、evidence、sha256。相对路径及摘要绑定到受审提交里的常规文件。实现者、审查者、QA 与发布经理的参与者记录随源码一并审核。第三份 release.json 由发布经理核对前两份实际回执，登记其原始摘要和判定。
+
+典型晋级顺序如下。候选构建允许发生在独立签收之前。发布步骤额外验证两个隔离构建器的输出一致、目标提交及完整资产集合，实际发行身份只在该阶段使用。
+
+```sh
+python3 tools/governance.py candidate --revision HEAD
+# 从相同修订成功的双重建 CI 下载的回执和 run ID
+export XPLAT_REBUILD_RECEIPT=/path/to/builders.json
+export XPLAT_REBUILD_RUN_ID=123456
+python3 tools/software_release.py --revision HEAD --verify /path/to/qualified-assets
+```
+
+验证器要求被审提交是候选的祖先。受审树的唯一允许差异是当版的三份签收记录，及本迭代中 REVIEW 到 DONE 的状态登记。对 backlog 作字段级比较；任务内容、依赖或任何其他源码、文档、测试、工作流、计划的变动均须重新审查。候选资产的提交号、实测证据和 SHA256SUMS 在晋级时另外核验，以解决签收文件与自身 Git 提交号的循环依赖。归档复验所需的受审提交须存在于 Git 历史中。
+
+通过 Release Gate 后，主线合并、注解标签、公开资产和 GitHub 记录分别核验。拿到二进制、运行模型、具备上板资格或允许量产分别对应不同结论。源码库中的规则模板只有经 GitHub 读回为生效才可声称强制执行。[GitHub 同步和主线规则](../engineering/github-sync.md)

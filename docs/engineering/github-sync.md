@@ -12,7 +12,7 @@ python3 tools/github_plan.py --preview-file /tmp/xplat-github-preview.md
 python3 -m unittest discover -s tests -p test_github_plan.py -v
 ```
 
-第一条输出按依赖排序的 Markdown，第二条将相同内容写入指定文件。通过 `--backlog FILE` 可检查另一份清单。工具验证任务及里程碑的字段、任务依赖、里程碑引用、标题与 ID 唯一性、验收条件与证据的非空列表。允许的立项状态为 `planned`、`ready`、`blocked`、`in_progress`、`done`。所有 ID 采用稳定的 ASCII 标识，`area` 采用小写字母、数字和连字符。变更一项需求时沿用其 ID，以便后续关联 Issue。循环会列出受阻的任务 ID 并返回非零。
+第一条输出按依赖排序的 Markdown，第二条将相同内容写入指定文件。通过 `--backlog FILE` 可检查另一份清单。工具验证任务及里程碑的字段、任务依赖、里程碑引用、标题与 ID 唯一性、验收条件与证据的非空列表。既有里程碑保留其立项状态。V04 使用七个明确阶段，定义与晋级条件见[工程治理](../development/governance.md)。所有 ID 采用稳定的 ASCII 标识，`area` 采用小写字母、数字和连字符。变更一项需求时沿用其 ID，以便后续关联 Issue。循环会列出受阻的任务 ID 并返回非零。
 
 ## 发布到已确认的仓库
 
@@ -42,4 +42,4 @@ python3 tools/github_plan.py --apply --repo OWNER/REPO
 
 `planning/main-ruleset.json` 定义 main 的 GitHub 规则集，禁止删除和非快进改写，采用保留提交历史的 PR 合并，要求 GitHub Actions 的 `Host contracts and product package` 与 `Compare independent firmware locks and bytes` 两项通过。AI 复核按确切提交在 PR 留档。
 
-2026-12-03 实查仓库为 public，`main.protected=false`，仓库规则集列表为空。本次集成提交规则集时 GitHub 返回 HTTP 403 `Resource not accessible by integration`。有 Administration 写权限的管理员可以在 Settings → Rules → Rulesets 导入该 JSON。也可在确认尚无同名规则时执行 `gh api --method POST repos/X-Gen-Lab/xplat/rulesets --input planning/main-ruleset.json`，再读回规则及启用状态。[拟应用规则](../../planning/main-ruleset.json) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)
+2026-12-10 重新查询并提交规则集时，实查仓库为 public，`main.protected=false`，仓库规则集列表为空。本次集成提交规则集时 GitHub 返回 HTTP 403 `Resource not accessible by integration`。有 Administration 写权限的管理员可以在 Settings → Rules → Rulesets 导入该 JSON。也可在确认尚无同名规则时执行 `gh api --method POST repos/X-Gen-Lab/xplat/rulesets --input planning/main-ruleset.json`，再读回规则及启用状态。[拟应用规则](../../planning/main-ruleset.json) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)
