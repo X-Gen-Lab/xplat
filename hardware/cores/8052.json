@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "intel-8052",
+  "architecture": "../architectures/mcs51.json",
+  "capabilities": {"indirect_upper_iram": true}
+}

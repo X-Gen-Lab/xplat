@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "name": "rom-probe",
+  "target": "at89s52",
+  "profile": "nano",
+  "application": "example.rom.check",
+  "manifests": [
+    "component.json",
+    "@xplat/contracts/memory/8051/component.json",
+    "@xplat/sdk/include/crc16-component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "at89s52": {
+      "executor": "ucsim",
+      "cpu": "C52",
+      "ready": "xp_test_ready",
+      "stop": "xp_test_halt",
+      "files": {
+        "vectors": "vectors.json"
+      }
+    }
+  }
+}

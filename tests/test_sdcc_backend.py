@@ -1,0 +1,98 @@
+"""Real 8051 object, image and instruction-model checks when the tools exist."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from xplat_engine.backends import sdcc
+from xplat_engine.executors import ucsim
+
+ROOT = Path(__file__).resolve().parents[1]
+SDCC = shutil.which("sdcc")
+SIM = shutil.which("ucsim_51") or shutil.which("s51")
+
+
+class TargetLayoutTests(unittest.TestCase):
+    def test_memory_ranges_are_required_and_bounded(self):
+        config = {"model": "small", "memory": {"code": "flash", "iram": "iram", "xram": "xram"}}
+        regions = {"flash": {"space": "code", "origin": 0, "size": 8192},
+                   "iram": {"space": "idata", "origin": 0, "size": 256},
+                   "xram": {"space": "xdata", "origin": 0, "size": 256}}
+        plan = {"build": {"config": config}, "hardware": {"memory": regions}}
+        self.assertIn("--code-size", sdcc.layout_flags(plan))
+        regions["iram"]["size"] = 257
+        with self.assertRaisesRegex(ValueError, "iram"):
+            sdcc.layout_flags(plan)
+        del regions["iram"]
+        with self.assertRaisesRegex(ValueError, "iram"):
+            sdcc.layout_flags(plan)
+
+    def test_wrong_symbol_and_memory_type_are_rejected(self):
+        text = "D:   00000001  _status        app\nC:   000000A0  _halt  app\n"
+        self.assertEqual(ucsim.symbol(text, "C", "halt"), 0xA0)
+        with self.assertRaisesRegex(ValueError, "status"):
+            ucsim.symbol(text, "C", "status")
+        with self.assertRaisesRegex(ValueError, "halt"):
+            ucsim.symbol(text + text, "C", "halt")
+
+
+class ConsumerTests(unittest.TestCase):
+    def invoke(self, project, out, action, *args, success=True):
+        run = subprocess.run([sys.executable, ROOT / "xplat.py", action, "--project", project,
+                              "--out-dir", out, *args], text=True, capture_output=True)
+        self.assertEqual(run.returncode == 0, success, run.stdout + run.stderr)
+        return run
+
+    def test_abi_failure_precedes_tool_detection(self):
+        with tempfile.TemporaryDirectory() as work:
+            project = Path(work) / "consumer"
+            shutil.copytree(ROOT / "examples/8051", project)
+            manifest = project / "component.json"
+            value = json.loads(manifest.read_text())
+            value["abi"]["c_byte_bits"] = 16
+            manifest.write_text(json.dumps(value))
+            refused = self.invoke(project / "project.json", Path(work) / "out", "configure", success=False)
+            self.assertIn("example.rom.check", refused.stderr)
+            self.assertIn("c_byte_bits", refused.stderr)
+
+    @unittest.skipUnless(SDCC and SIM, "requires SDCC and uCsim's 8052 instruction engine")
+    def test_replay_relocation_and_last_good_image(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            project = root / "independent project"
+            shutil.copytree(ROOT / "examples/8051", project)
+            config, first = project / "project.json", root / "first"
+            self.invoke(config, first, "configure")
+            self.invoke(config, first, "build", "--locked")
+            self.invoke(config, first, "simulate", "--locked")
+            expected = {"standard": 165, "empty": 165, "binary": 165, "bad-check": 90, "length-exceeded": 225}
+            trace = json.loads((first / "current/test-result.json").read_bytes())
+            self.assertEqual(trace["level"], "model")
+            self.assertEqual({case["id"]: case["observations"]["xp_test_status"] for case in trace["cases"]}, expected)
+            image = first / "current"
+            usage = json.loads((image / "resources.json").read_bytes())
+            self.assertEqual(usage["xdata_bytes"], 20)
+            self.assertEqual(usage["static_ram_bytes"], usage["iram_bytes"] + usage["xdata_bytes"])
+            self.assertGreater(usage["flash_bytes"], 0)
+            self.assertLessEqual(usage["flash_bytes"], 8192)
+            saved = image.resolve()
+            second_project = root / "relocated"
+            shutil.copytree(project, second_project)
+            second = root / "second"
+            self.invoke(second_project / "project.json", second, "configure")
+            self.invoke(second_project / "project.json", second, "test", "--locked")
+            for entry in ("app.ihx", "memory.mem", "link.map", "test-result.json", "resources.json", "platform.lock"):
+                self.assertEqual((image / entry).read_bytes(), (second / "current" / entry).read_bytes(), entry)
+            vectors = project / "vectors.json"
+            altered = json.loads(vectors.read_bytes())
+            altered["cases"][0]["expect"][0]["value"] = 99
+            vectors.write_text(json.dumps(altered))
+            refused = self.invoke(config, first, "simulate", "--locked", success=False)
+            self.assertIn("vectors.json", refused.stderr)
+            self.invoke(config, first, "configure")
+            observed = self.invoke(config, first, "test", "--locked", success=False)
+            self.assertIn("xp_test_status was 0xa5, expected 0x63", observed.stderr)
+            self.assertEqual(image.resolve(), saved)
