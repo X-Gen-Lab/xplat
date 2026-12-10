@@ -1,0 +1,9 @@
+{
+  "schema": 2, "kind": "component", "id": "field.reader", "version": "1.0.0",
+  "sources": ["main.c"], "headers": [], "dependencies": [],
+  "requires": {"device.counter": 1}, "provides": {}, "uses": [],
+  "device_requires": {
+    "first": {"contract": "device.counter@1", "params": {"scale": {"min": 1}}},
+    "second": {"contract": "device.counter@1", "params": {"scale": 11}}
+  }
+}

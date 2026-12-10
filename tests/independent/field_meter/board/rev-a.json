@@ -1,0 +1,9 @@
+{
+  "schema": 1, "kind": "board", "id": "meter-bench", "revision": "rev-a",
+  "soc": "counter-host.json",
+  "clocks": {"sampling": 1000000},
+  "routes": {
+    "total": {"instance": "counter.TOTAL", "pins": {"edge": "gpio.PULSE_A"}, "function": 2},
+    "fine": {"instance": "counter.FINE", "pins": {"edge": "gpio.PULSE_B"}, "function": 4}
+  }
+}
