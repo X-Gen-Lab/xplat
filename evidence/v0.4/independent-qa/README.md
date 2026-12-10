@@ -59,11 +59,19 @@ python3 tests/independent/installed_matrix.py --suite esp-idf --wheel "$wheel" -
 
 ### 离线文档与安装行为
 
-有 Chromium、Python Playwright、Pandoc 和 Graphviz 的验收主机可运行以下命令。浏览器从文件系统打开站点并断网，跟随实际读者入口，分别输入多词、无匹配和空查询。最后把网页中的每一段 CLI 帮助与空环境里安装的 xplat 实际输出逐字比对。检查器还遍历站点内部的文件及锚点。[浏览器验收](../../../tests/independent/offline_docs.py)
+有 Chromium、Python Playwright、Pandoc 和 Graphviz 的验收主机可运行以下命令。站点由本地回环地址提供，浏览器只允许读取本地构建内容，跟随实际读者入口，分别输入多词、无匹配和空查询。最后把网页中的每一段 CLI 帮助与空环境里安装的 xplat 实际输出逐字比对。检查器还遍历站点内部的文件及锚点。[浏览器验收](../../../tests/independent/offline_docs.py)
 
 ```sh
 python3 tools/build_docs.py --out "$work/site"
 python3 tests/independent/offline_docs.py --site "$work/site" --cli "$work/venv/bin/xplat" --out "$work/docs-result.json"
+```
+
+### 资格与晋级拒绝
+
+在新的临时 Git 克隆中，验收者依次引入重复签收角色、缺权威源、P1 和超范围证据声明，然后用公开入口尝试晋级。该操作只改本机临时 Git 对象。用冻结前的待签收提交和该提交的完整资产可同时复验真实签收缺失的拒绝路径；未提交的测试草稿或历史资产不适合作为输入。[拒绝测试](../../../tests/independent/promotion_refusals.py)
+
+```sh
+python3 tests/independent/promotion_refusals.py --repo . --revision "$source_revision" --assets "$work/assets" --out "$work/refusals.json"
 ```
 
 ## T 与 S 的证据读法
