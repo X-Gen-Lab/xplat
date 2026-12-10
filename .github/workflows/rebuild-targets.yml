@@ -1,6 +1,10 @@
 name: Rebuild engineering target artifacts
 on:
   workflow_call:
+    inputs:
+      publish_bundle:
+        type: boolean
+        default: false
     outputs:
       inventory:
         description: SHA-256 of the reference and external composition inventories
@@ -40,7 +44,7 @@ jobs:
             if apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update -qq; then break; fi
             if [[ "$delay" == 15 ]]; then exit 1; fi
           done
-          packages=(git ca-certificates make gcc libc6-dev python3 python3-yaml python3-coverage jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev gcc-riscv64-unknown-elf sdcc sdcc-libraries sdcc-ucsim libsimavr-dev libelf-dev curl libicu74 libglib2.0-0t64 libfontconfig1)
+          packages=(git ca-certificates make gcc libc6-dev python3 python3-yaml python3-coverage python3-build python3-pip python3-setuptools python3-wheel python3-venv jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev gcc-riscv64-unknown-elf sdcc sdcc-libraries sdcc-ucsim libsimavr-dev libelf-dev curl libicu74 libglib2.0-0t64 libfontconfig1)
           # The signed snapshot chooses each package and SHA-256. Fetch its exact bytes concurrently.
           apt-get "${opts[@]}" -o Acquire::ForceHash=SHA256 --print-uris -qq -y --no-install-recommends install "${packages[@]}" > /tmp/xplat-apt-uris
           awk '$1 ~ /^.https:/ {gsub(/\047/, "", $1); print $1, $2, $4}' /tmp/xplat-apt-uris |
@@ -104,19 +108,21 @@ jobs:
           echo "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c  $archive" | sha256sum -c -
           tar -xzf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/renode_1.17.1-portable" >> "$GITHUB_PATH"
-      - name: Run the external v0.3 software matrix on the compiled images
+      - name: Build all six software release assets from a clean source checkout
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/v03_coverage.py --output "$RUNNER_TEMP/core-coverage.json"
-          python3 tools/v03_matrix.py --out "$RUNNER_TEMP/v03" --with-ch32
-          robot=(--product examples/robot/product.json --out-dir "$RUNNER_TEMP/robot-v03")
-          python3 xplat.py configure "${robot[@]}"
-          python3 xplat.py test "${robot[@]}" --locked
-          python3 xplat.py package "${robot[@]}" --locked
-          python3 xplat.py verify "${robot[@]}" --archive "$RUNNER_TEMP/robot-v03/robot-lab-0.3.0.zip"
-          sha256sum < "$RUNNER_TEMP/robot-v03/robot-lab-0.3.0.zip" > "$RUNNER_TEMP/v03-product.sha256"
-          jq '.targets | map_values({board,revision,execution})'  "$RUNNER_TEMP/v03/inventory.json" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/v03_release.py --revision HEAD --out "$RUNNER_TEMP/v03-release"
+          (cd "$RUNNER_TEMP/v03-release" && sha256sum -c SHA256SUMS)
+          cat "$RUNNER_TEMP/v03-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve one copy of the release for download
+        if: inputs.publish_bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: v03-software-release
+          path: ${{ runner.temp }}/v03-release/
+          if-no-files-found: error
+          retention-days: 14
       - name: Rebuild all seven target configurations and compare restored files
         id: build
         shell: bash
@@ -125,5 +131,5 @@ jobs:
           python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
-          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/v03/inventory.json" "$RUNNER_TEMP/v03-product.sha256" | sha256sum | cut -d' ' -f1)
+          digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/v03-release/SHA256SUMS" | sha256sum | cut -d' ' -f1)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
