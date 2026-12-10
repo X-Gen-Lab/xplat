@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from typing import Protocol
 
-from xplat_engine.sdk import xplat
+from xplat_engine.common import encoded, file_hash, sha
 
 
 class BuildBackend(Protocol):
@@ -39,7 +39,7 @@ def plugin(group, name):
         raise ValueError(f"expected one installed {group} plugin named {name}")
     if module is not None:
         obj = getattr(module, "BACKEND", module) if group == "backends" else module
-        return obj, {"module": module_name, "sha256": xplat.file_hash(Path(inspect.getfile(module)))}
+        return obj, {"module": module_name, "sha256": file_hash(Path(inspect.getfile(module)))}
     entry = installed[0]
     dist = entry.dist
     origin = json.loads(dist.read_text("direct_url.json") or "{}")
@@ -54,8 +54,8 @@ def plugin(group, name):
             continue
         path = dist.locate_file(member)
         if path.is_file():
-            files[str(member)] = xplat.file_hash(path)
+            files[str(member)] = file_hash(path)
     if not files:
         raise ValueError(f"{name}: install a wheel with a file inventory to lock this plugin")
     return entry.load(), {"entry_point": entry.value, "distribution": dist.name,
-                          "version": dist.version, "sha256": xplat.sha(xplat.encoded(files))}
+                          "version": dist.version, "sha256": sha(encoded(files))}
