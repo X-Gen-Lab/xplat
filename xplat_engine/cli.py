@@ -31,7 +31,7 @@ def main():
         # The versioned SDK snapshot provides the legacy CLI and its reference tools.
         sys.path.insert(0, str(root))
         import xplat
-        return xplat.main()
+        return xplat.main(default_template="component")
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

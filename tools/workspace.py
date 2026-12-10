@@ -188,13 +188,14 @@ def doctor(target, project=None):
     return 0 if ready else 1
 
 
-def main(argv):
+def main(argv, *, default_template="host"):
     parser = argparse.ArgumentParser(prog="xplat")
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="create an external project")
     init.add_argument("directory", nargs="?", type=Path, default=Path("."))
     init.add_argument("--name")
-    init.add_argument("--template", choices=("host", "component"), default="host")
+    init.add_argument("--template", choices=("host", "component"), default=default_template,
+                      help="project template (default: %(default)s)")
     check = commands.add_parser("doctor", help="check build tools in the current environment")
     check.add_argument("--target", default="host")
     check.add_argument("--project", type=Path)

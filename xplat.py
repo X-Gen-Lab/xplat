@@ -399,7 +399,7 @@ def project_action(args):
     run(args, project)
 
 
-def main():
+def main(*, default_template="host"):
     engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
     if sys.argv[1:2] and sys.argv[1] in engineering:
         from xplat_engine.cli import read_command
@@ -407,7 +407,7 @@ def main():
     workspace_commands = ("init", "doctor", "target", "board")
     if len(sys.argv) > 1 and sys.argv[1] in workspace_commands:
         from tools import workspace
-        return workspace.main(sys.argv[1:])
+        return workspace.main(sys.argv[1:], default_template=default_template)
     if sys.argv[1:2] == ["resources"]:
         from tools import resources
         return resources.main(sys.argv[2:])

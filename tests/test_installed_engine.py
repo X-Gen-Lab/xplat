@@ -44,7 +44,10 @@ class InstalledEngineTests(unittest.TestCase):
             registry = json.loads(run([cli, "hardware", "list"]))
             self.assertIn("avr", {row["id"] for row in registry["targets"]})
             self.assertIn("g474-bare", run([cli, "target", "list"]))
-            run([cli, "init", "consumer", "--template", "component"])
+            run([cli, "init", "historic", "--template", "host"])
+            self.assertEqual(json.loads((work / "historic/project.json").read_text())["schema"], 1)
+            run([cli, "init", "consumer"])
+            self.assertEqual(json.loads((work / "consumer/project.json").read_text())["schema"], 2)
             consumer = work / "consumer"
             ir = json.loads(run([cli, "resolve"], consumer))
             self.assertEqual(ir["format"], "xplat-build-ir-v1")

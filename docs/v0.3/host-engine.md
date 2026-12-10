@@ -10,7 +10,7 @@ python3 -m venv /tmp/xplat-env
 /tmp/xplat-env/bin/pip install --no-deps /tmp/xplat-wheels/xplat_engine-0.3.0-py3-none-any.whl
 export PATH="/tmp/xplat-env/bin:$PATH"
 cd /tmp
-xplat init instrument --template component
+xplat init instrument
 cd instrument
 xplat hardware list
 xplat component list
@@ -22,6 +22,8 @@ xplat inspect --memory
 xplat package --locked
 xplat verify
 ```
+
+安装后的 `xplat init NAME` 默认创建 schema 2 仓外组件工程。显式传入 `--template host` 可以重放 schema 1 Host 参考工程。历史仓库脚本 `python3 xplat.py init` 的缺省模板保持原约定，使用该脚本创建新组件项目时可传 `--template component`。
 
 `resolve` 从产品、目标、模块及 Profile 生成 `xplat-build-ir-v1`，无需编译器。输出记载执行域、镜像、选中模块、依赖边、Provider、源文件、公共 include 根目录、目标构建策略、测试执行器和每份实际输入的 SHA-256。所有项目或 SDK 输入都有 `project/` 或 `platform/` 命名空间，生成源码和锁定的归档成员另行列出。`configure` 对真实工具链和头文件进行探测，发布 `build-ir.json` 和 `platform.lock`。在已配置输出目录运行 `build` 或 `test --locked` 时，构建器使用已发布 IR，并再次校验所有锁定输入。更换 Provider、工具链或源文件后须重新 configure。
 
