@@ -43,8 +43,8 @@ flowchart TD
 
 | 目录 | 读写边界 |
 |---|---|
-| `xplat_engine/` | 已安装 Python 包。清单、目标、依赖、资源、设备、后端和执行器构成 Host 代码；入口由包元数据声明。[安装入口](../../pyproject.toml) |
-| `contracts/`、`sdk/`、`components/` | 版本化契约、可独立使用的头与实现、组件/上游适配清单。新公共能力先定义行为，再增加测试和真实实现。[技术规范](../specifications/README.md) |
+| `xplat_engine/` | 已安装 Python 包。清单、目标、依赖、资源、设备、后端和执行器构成 Host 代码；入口由包元数据声明。[安装入口](../../pyproject.toml) · [Host 迁移与职责](../development/host-migration.md) |
+| `contracts/`、`sdk/`、`components/` | 版本化契约、可独立使用的头与实现、组件/上游适配清单。新公共能力先定义行为，再增加测试和真实实现。[技术规范](../specifications/README.md) · [Universal SDK 契约](../specifications/universal-sdk.md) |
 | `hardware/{architectures,cores,socs,parts,boards,targets}/`、`profiles/` | 架构与板修订提供硬件事实；Target 选择 ABI、执行域、工具和后端；Profile 定义资源策略。引用关系随实际硬件组合，简单模拟目标可直接给出 SoC。[硬件格式](../../schemas/hardware.schema.json) |
 | `providers/`、`ports/`、`runtime/` | 契约的具体实现、BSP 与原生工程、执行适配和有界服务。板级实现可依赖上游 SDK；可移植组件只依赖公开契约。[运行时](../../runtime/README.md) |
 | `schemas/`、`packages/`、`distribution/` | 机器可读的字段定义、锁定的包缓存和分发清单。第三方包按来源与许可进入闭包。[分发边界](../../distribution/README.md) |
