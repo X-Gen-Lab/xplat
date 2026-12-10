@@ -129,3 +129,63 @@ class ExternalDeviceTests(unittest.TestCase):
             cmd = [sys.executable, str(ROOT / "xplat.py")]
             subprocess.run([*cmd, "configure"], cwd=self.consumer, check=True, capture_output=True)
             subprocess.run([*cmd, "build", "--locked"], cwd=self.consumer, check=True, capture_output=True)
+
+
+class StreamTransferTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.consumer = self.root / "consumer"
+        shutil.copytree(ROOT / "examples/stream-transfer", self.consumer)
+        self.records = [bytes.fromhex("007eff80"), b"AB\x00\x7f"]
+
+    def build(self, target):
+        command = [sys.executable, str(ROOT / "xplat.py")]
+        subprocess.run([*command, "configure", "--target", target], cwd=self.consumer, check=True, capture_output=True)
+        subprocess.run([*command, "build", "--target", target, "--locked"], cwd=self.consumer,
+                       check=True, capture_output=True)
+        return self.consumer / "build" / target / "current/app.elf"
+
+    def test_posix_pipes_and_incomplete_record(self):
+        elf = self.build("host")
+        wire = b"".join(self.records)
+        self.assertEqual(subprocess.run([elf], input=wire, capture_output=True, timeout=5, check=True).stdout, wire)
+        broken = subprocess.run([elf], input=wire + b"!", capture_output=True, timeout=5)
+        self.assertEqual(broken.stdout, wire)
+        self.assertNotEqual(broken.returncode, 0)
+
+    @unittest.skipUnless(shutil.which("avr-gcc") and
+                         (Path(os.environ.get("XPLAT_SIMAVR_PREFIX", "/usr")) / "include/simavr/sim_avr.h").is_file(),
+                         "requires avr-gcc and libsimavr-dev")
+    def test_avr_serial_delivers_four_octets_across_two_wakeups(self):
+        elf = self.build("avr")
+        probe = self.root / "serial"
+        compile_probe(ROOT / "ports/avr/uart_sim.c", probe, os.environ)
+        runs = [self.records[0][:2], self.records[0][2:], self.records[1]]
+        replay = b"".join(len(frame).to_bytes(2, "big") + frame for frame in runs)
+        result = subprocess.run([probe, elf, "--replay"], input=replay, capture_output=True, check=True, timeout=15)
+        captures = [line[8:] for line in result.stdout.decode().splitlines() if line.startswith("capture ")]
+        self.assertEqual(captures, ["", *(b.hex() for b in self.records)])
+
+    @unittest.skipUnless(shutil.which("arm-none-eabi-gcc") and shutil.which("renode"),
+                         "requires GNU Arm and Renode")
+    def test_freertos_renode_delivers_the_same_records(self):
+        elf = self.build("g474-freertos")
+        shutil.copy2(ROOT / "ports/g474/simulation/nucleo-g474re.repl", self.root / "board.repl")
+        shutil.copy2(elf, self.root / "app.elf")
+        script = ["mach create", "machine LoadPlatformDescription @board.repl", "sysbus LoadELF @app.elf",
+                  'emulation RunFor "0.01"']
+        runs = [self.records[0][:2], self.records[0][2:], self.records[1]]
+        for i, fragment in enumerate(runs):
+            capture = self.root / f"uart{i}.bin"
+            script.append(f"usart2 CreateFileBackend @{capture} true")
+            for octet in fragment:
+                script.extend([f"usart2 WriteChar {octet}", 'emulation RunFor "0.001"'])
+            script.extend(['emulation RunFor "0.002"', f"usart2 CloseFileBackend @{capture}"])
+        script.append("quit")
+        (self.root / "replay.resc").write_text("\n".join(script) + "\n")
+        subprocess.run(["renode", "--disable-gui", "--console", "-p", "replay.resc"], cwd=self.root,
+                       capture_output=True, check=True, timeout=60)
+        self.assertEqual([(self.root / f"uart{i}.bin").read_bytes() for i in range(len(runs))],
+                         [b"", *self.records])
