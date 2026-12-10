@@ -1,6 +1,7 @@
 """Install the Host Engine with the SDK files selected by the release inventory."""
 import gzip
 import os
+import re
 from pathlib import Path
 import tarfile
 
@@ -45,12 +46,16 @@ class SourceDistribution(sdist):
             member.pax_headers = {}
             return member
 
-        target = Path(str(base_name) + ".tar.gz")
+        # Older setuptools passes the hyphenated project name as the staging path.
+        # PEP 625 requires the normalized distribution name in the archive and root.
+        project = re.sub(r"[-_.]+", "_", self.distribution.get_name()).lower()
+        basename = project + "-" + self.distribution.get_version()
+        target = Path(base_name).with_name(basename + ".tar.gz")
         target.parent.mkdir(parents=True, exist_ok=True)
         source = Path(root_dir or ".") / base_dir
         with target.open("wb") as stream, gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=epoch) as gz:
             with tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as archive:
-                archive.add(source, arcname=base_dir, filter=portable)
+                archive.add(source, arcname=basename, filter=portable)
         return str(target)
 
 
