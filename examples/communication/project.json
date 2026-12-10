@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "name": "external-link",
+  "target": "host",
+  "profile": "standard",
+  "application": "product.link",
+  "manifests": [
+    "app/component.json",
+    "@xplat/runtime/common/component.json",
+    "@xplat/components/adapters/link-v1/component.json",
+    "@xplat/sdk/include/crc16-component.json",
+    "@xplat/contracts/core/component.json",
+    "@xplat/contracts/io/component.json",
+    "@xplat/contracts/time/component.json",
+    "@xplat/contracts/device/component.json",
+    "@xplat/contracts/execution/component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "host": {
+      "executor": "link_posix",
+      "files": {
+        "vectors": "@xplat/tests/vectors/link-v1.json"
+      }
+    },
+    "avr": {
+      "executor": "link_avr",
+      "files": {
+        "vectors": "@xplat/tests/vectors/link-v1.json",
+        "uart-probe": "@xplat/ports/avr/uart_sim.c",
+        "activity-probe": "@xplat/runtime/tests/avr_activity.c",
+        "replay": "@xplat/ports/avr/check_uart.py"
+      }
+    },
+    "g474-freertos": {
+      "executor": "link_renode",
+      "files": {
+        "vectors": "@xplat/tests/vectors/link-v1.json",
+        "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl",
+        "probe": "@xplat/runtime/tests/g474_renode.py"
+      }
+    }
+  }
+}

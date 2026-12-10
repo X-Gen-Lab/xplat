@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.core",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "rt_status.h",
+    "rt_memory.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

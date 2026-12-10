@@ -1,7 +1,14 @@
-#include "session.h"
+#include "rt_execution.h"
+#include "rt_gpio.h"
+#include "rt_stream.h"
+#include "rt_time.h"
+#include "rt_uart.h"
 #include <avr/interrupt.h>
 #include <avr/io.h>
 #include <util/atomic.h>
+#ifndef BAUD
+#define BAUD 9600
+#endif
 #include <util/setbaud.h>
 
 struct rt_port {
@@ -41,16 +48,26 @@ rt_io rt_write(rt_port* port, uint8_t octet) {
     UDR0 = octet;
     return RT_OK;
 }
-int main(void) {
-    static rt_session session;
-    static uint8_t rx[16], tx[40];
-    rt_port port = {0};
-    /* USART0 uses PD0/PD1; PB5 is the active-high frame activity indicator. */
+rt_uart_status rt_uart_configure(rt_port* port, const rt_uart_line* line) {
+    if (!port || !line)
+        return RT_UART_INVALID;
+    if (line->baud != BAUD || line->data_bits != 8 ||
+        line->parity != RT_PARITY_NONE || line->stop_bits != 1)
+        return RT_UART_UNSUPPORTED;
     UBRR0H = UBRRH_VALUE;
     UBRR0L = UBRRL_VALUE;
     UCSR0A = USE_2X ? _BV(U2X0) : 0;
     UCSR0C = _BV(UCSZ01) | _BV(UCSZ00);
     UCSR0B = _BV(RXEN0) | _BV(TXEN0);
+    return RT_UART_APPLIED;
+}
+int rt_execute(rt_work_fn work, void* context, uint16_t idle_ms) {
+    rt_port port = {0};
+    const rt_uart_line line = {BAUD, 8, RT_PARITY_NONE, 1};
+    if (!work || !idle_ms || idle_ms > 32767)
+        return 1;
+    if (rt_uart_configure(&port, &line) != RT_UART_APPLIED)
+        return 1;
     DDRB |= _BV(DDB5);
     rt_gpio_write(&port, 0);
     /* Timer0 at 16 MHz / 64 / 250 => exactly 1 kHz in CTC mode. */
@@ -59,9 +76,10 @@ int main(void) {
     TCNT0 = 0;
     TIMSK0 = _BV(OCIE0A);
     TCCR0B = _BV(CS01) | _BV(CS00);
-    rt_session_init(&session, rx, sizeof(rx), tx, sizeof(tx));
     sei();
     for (;;) {
-        rt_step(&session, &port, 8);
+        rt_interest next = work(context, &port);
+        if (next == RT_WORK_DONE || next == RT_WORK_FAILED)
+            return next == RT_WORK_FAILED;
     }
 }

@@ -1,0 +1,131 @@
+{
+  "avr": {
+    "application_sources": {
+      "platform/runtime/common/session.c": "6f3f3d23fdaf8037763620fe774b4161b5086ef9e70f5503487fecb00aa9085f",
+      "platform/sdk/src/xplat_link.c": "2b3ca9a51cb53cf73444535de9ad08c8ca4014459c1061cc50a78f5be429322e",
+      "project/app/main.c": "370487dea92af6b06c2cbfe6755c0d49cb932cfb382e0f65950572ff288978f6"
+    },
+    "elf_sha256": "0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+    "profile": "tiny",
+    "providers": {
+      "execution.work": "runtime.avr",
+      "gpio.activity": "runtime.avr",
+      "time.monotonic": "runtime.avr",
+      "transport.stream": "runtime.avr",
+      "wire.link-v1.packet": "link.codec"
+    },
+    "resources": {
+      "flash_bytes": 2226,
+      "load_bytes": 2226,
+      "static_ram_bytes": 101
+    },
+    "test": {
+      "activity_result": "PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered",
+      "level": "model",
+      "model": "simavr-atmega328p",
+      "vector_results": [
+        "vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+        "elf_sha256 0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+        "bad-empty-crc PASS 0 octets []",
+        "empty PASS 5 octets [7e 00 e1 f0 7e]",
+        "escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]",
+        "bad-abc-crc PASS 0 octets []",
+        "abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]",
+        "continuous_session PASS"
+      ]
+    }
+  },
+  "g474-freertos": {
+    "application_sources": {
+      "platform/runtime/common/session.c": "6f3f3d23fdaf8037763620fe774b4161b5086ef9e70f5503487fecb00aa9085f",
+      "platform/sdk/src/xplat_link.c": "2b3ca9a51cb53cf73444535de9ad08c8ca4014459c1061cc50a78f5be429322e",
+      "project/app/main.c": "370487dea92af6b06c2cbfe6755c0d49cb932cfb382e0f65950572ff288978f6"
+    },
+    "elf_sha256": "dea0e34663b4a10217d366f859df9e5af8743518700fd01aae77b4df04ff24e1",
+    "profile": "standard",
+    "providers": {
+      "execution.work": "runtime.freertos",
+      "gpio.activity": "runtime.freertos",
+      "time.monotonic": "runtime.freertos",
+      "transport.stream": "runtime.freertos",
+      "wire.link-v1.packet": "link.codec"
+    },
+    "resources": {
+      "flash_bytes": 4997,
+      "load_bytes": 4997,
+      "static_ram_bytes": 1984
+    },
+    "test": {
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "model_version": "Renode v1.17.1",
+      "vector_results": [
+        "ELF dea0e34663b4a10217d366f859df9e5af8743518700fd01aae77b4df04ff24e1",
+        "vectors 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+        "PASS bad-empty-crc: echo=[] GPIOA5=0",
+        "PASS empty: echo=[7e 00 e1 f0 7e] GPIOA5=1",
+        "PASS escaped: echo=[7e 02 7d 5d 7d 5e 43 a0 7e] GPIOA5=0",
+        "PASS bad-abc-crc: echo=[] GPIOA5=0",
+        "PASS abc: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=1",
+        "PASS stale-prefix: echo=[] GPIOA5=1",
+        "PASS after-timeout: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=0",
+        "PASS FreeRTOS IRQ/notification session, fragment timeout and recovery"
+      ]
+    }
+  },
+  "host": {
+    "application_sources": {
+      "platform/runtime/common/session.c": "6f3f3d23fdaf8037763620fe774b4161b5086ef9e70f5503487fecb00aa9085f",
+      "platform/sdk/src/xplat_link.c": "2b3ca9a51cb53cf73444535de9ad08c8ca4014459c1061cc50a78f5be429322e",
+      "project/app/main.c": "370487dea92af6b06c2cbfe6755c0d49cb932cfb382e0f65950572ff288978f6"
+    },
+    "elf_sha256": "dee0ab5bdfa2e200a71ebc6b8b03309266c8a0b4ae2cc6c18a6b6978226f34e9",
+    "profile": "host",
+    "providers": {
+      "execution.work": "runtime.posix",
+      "gpio.activity": "runtime.posix",
+      "time.monotonic": "runtime.posix",
+      "transport.stream": "runtime.posix",
+      "wire.link-v1.packet": "link.codec"
+    },
+    "resources": {
+      "load_bytes": 4715,
+      "static_ram_bytes": 744
+    },
+    "test": {
+      "level": "host",
+      "model": "linux-posix",
+      "observations": [
+        {
+          "case": "bad-empty-crc",
+          "echo": ""
+        },
+        {
+          "case": "empty",
+          "echo": "7e00e1f07e"
+        },
+        {
+          "case": "escaped",
+          "echo": "7e027d5d7d5e43a07e"
+        },
+        {
+          "case": "bad-abc-crc",
+          "echo": ""
+        },
+        {
+          "case": "abc",
+          "echo": "7e0361626382ca7e"
+        },
+        {
+          "case": "stale-prefix",
+          "echo": ""
+        },
+        {
+          "case": "after-timeout",
+          "echo": "7e0361626382ca7e"
+        }
+      ],
+      "vectors_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+    }
+  }
+}

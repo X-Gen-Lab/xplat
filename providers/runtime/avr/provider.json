@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "runtime.avr",
+  "version": "1.0.0",
+  "sources": [
+    "../../../runtime/avr/executor.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.core",
+    "contract.io",
+    "contract.time",
+    "contract.device",
+    "contract.execution"
+  ],
+  "requires": {},
+  "provides": {
+    "execution.work": 1,
+    "transport.stream": 1,
+    "time.monotonic": 1,
+    "gpio.activity": 1,
+    "device.uart": 1
+  },
+  "uses": []
+}
