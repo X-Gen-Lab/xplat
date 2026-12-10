@@ -239,11 +239,11 @@
     {
       "id": "REL-04",
       "severity": "P2",
-      "state": "OPEN",
+      "state": "CLOSED",
       "task": "XP-049",
       "problem": "双构建回执只在临时 CI 工件中保留，长期验收缺少持久复验入口。",
-      "evidence": "evidence/v0.4/independent-release/README.md",
-      "disposition": "发行经理在同修订草稿与正式渠道复核正文内永久回执、服务端摘要和下载。该证据产生在源码冻结之后。"
+      "evidence": "tests/test_software_release.py",
+      "disposition": "草稿写入前后均将 Release 正文内永久回执与该次 CI 原始字节复核。最终发布另由发行经理在 GitHub 渠道独立读回。"
     }
   ],
   "qualification_scope": {
