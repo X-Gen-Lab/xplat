@@ -42,6 +42,12 @@ static rt_interest work(void* context, rt_port* port) {
                 echo->phase = AWAIT_RECORD;
             }
             return RT_WORK_READY;
+        case XP_TRANSFER_TIMEOUT:
+            if (echo->phase == READ_REST) {
+                echo->phase = AWAIT_RECORD;
+                return RT_WORK_READY;
+            }
+            return RT_WORK_FAILED;
         case XP_TRANSFER_WAIT:
             return echo->phase == WRITE_RECORD ? RT_WORK_WAIT_TX
                                                : RT_WORK_WAIT_RX;

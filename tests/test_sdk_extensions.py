@@ -1,5 +1,6 @@
 """Consumer-owned device type, deterministic binding inputs and target execution."""
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import sys
 import tempfile
 import unittest
 
+from xplat_engine.executors.stream_vectors import steps_for
 from xplat_engine.executors.link_avr import compile_probe
 from xplat_engine.resolver import resolve
 
@@ -90,16 +92,19 @@ class ExternalDeviceTests(unittest.TestCase):
         for high in [True, False]:
             project = json.loads(self.project.read_bytes())
             project["hardware"]["devices"]["status"]["params"]["initial_high"] = high
+            project["tests"]["avr"]["value"] = 34 if high else 2
             self.project.write_text(json.dumps(project))
             if previous is not None:
                 result = subprocess.run([*cmd, "build", "--locked"], cwd=self.consumer, capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(elf.read_bytes(), previous)
             subprocess.run([*cmd, "configure"], cwd=self.consumer, check=True, capture_output=True)
-            subprocess.run([*cmd, "build", "--locked"], cwd=self.consumer, check=True, capture_output=True)
+            subprocess.run([*cmd, "test", "--locked"], cwd=self.consumer, check=True, capture_output=True)
+            evidence = json.loads((elf.parent / "test-result.json").read_bytes())
+            self.assertEqual(evidence["observed"], {"port": "B", "ddr": 34, "value": 34 if high else 2})
             image = elf.read_bytes()
             self.assertNotEqual(previous, image)
-            observation = subprocess.check_output([probe, elf, "high" if high else "low"], text=True, timeout=10)
+            observation = subprocess.check_output([probe, elf, "B"], text=True, timeout=10)
             self.assertIn("DDRB=22 PORTB=" + ("22" if high else "02"), observation)
             extension = self.consumer / "outputs.json"
             baseline = extension.read_bytes()
@@ -211,15 +216,20 @@ class StreamTransferTests(unittest.TestCase):
         shutil.copytree(ROOT / "examples/stream-transfer", self.consumer)
         self.records = [bytes.fromhex("007eff80"), b"AB\x00\x7f"]
 
-    def build(self, target):
+    def run_vectors(self, target, runner):
         command = [sys.executable, str(ROOT / "xplat.py")]
         subprocess.run([*command, "configure", "--target", target], cwd=self.consumer, check=True, capture_output=True)
-        subprocess.run([*command, "build", "--target", target, "--locked"], cwd=self.consumer,
+        subprocess.run([*command, "test", "--target", target, "--locked"], cwd=self.consumer,
                        check=True, capture_output=True)
-        return self.consumer / "build" / target / "current/app.elf"
+        image = self.consumer / "build" / target / "current"
+        evidence = json.loads((image / "test-result.json").read_bytes())
+        self.assertEqual(evidence["runner"], runner)
+        self.assertEqual(evidence["level"], "host" if runner == "posix" else "model")
+        self.assertEqual(evidence["captures"], ["", "007eff80", "4142007f", "", "11223344"])
+        return image / "app.elf"
 
     def test_posix_pipes_and_incomplete_record(self):
-        elf = self.build("host")
+        elf = self.run_vectors("host", "posix")
         wire = b"".join(self.records)
         self.assertEqual(subprocess.run([elf], input=wire, capture_output=True, timeout=5, check=True).stdout, wire)
         broken = subprocess.run([elf], input=wire + b"!", capture_output=True, timeout=5)
@@ -230,33 +240,45 @@ class StreamTransferTests(unittest.TestCase):
                          (Path(os.environ.get("XPLAT_SIMAVR_PREFIX", "/usr")) / "include/simavr/sim_avr.h").is_file(),
                          "requires avr-gcc and libsimavr-dev")
     def test_avr_serial_delivers_four_octets_across_two_wakeups(self):
-        elf = self.build("avr")
-        probe = self.root / "serial"
-        compile_probe(ROOT / "ports/avr/uart_sim.c", probe, os.environ)
-        runs = [self.records[0][:2], self.records[0][2:], self.records[1]]
-        replay = b"".join(len(frame).to_bytes(2, "big") + frame for frame in runs)
-        result = subprocess.run([probe, elf, "--replay"], input=replay, capture_output=True, check=True, timeout=15)
-        captures = [line[8:] for line in result.stdout.decode().splitlines() if line.startswith("capture ")]
-        self.assertEqual(captures, ["", *(b.hex() for b in self.records)])
+        self.run_vectors("avr", "simavr")
 
     @unittest.skipUnless(shutil.which("arm-none-eabi-gcc") and shutil.which("renode"),
                          "requires GNU Arm and Renode")
     def test_freertos_renode_delivers_the_same_records(self):
-        elf = self.build("g474-freertos")
-        shutil.copy2(ROOT / "ports/g474/simulation/nucleo-g474re.repl", self.root / "board.repl")
-        shutil.copy2(elf, self.root / "app.elf")
-        script = ["mach create", "machine LoadPlatformDescription @board.repl", "sysbus LoadELF @app.elf",
-                  'emulation RunFor "0.01"']
-        runs = [self.records[0][:2], self.records[0][2:], self.records[1]]
-        for i, fragment in enumerate(runs):
-            capture = self.root / f"uart{i}.bin"
-            script.append(f"usart2 CreateFileBackend @{capture} true")
-            for octet in fragment:
-                script.extend([f"usart2 WriteChar {octet}", 'emulation RunFor "0.001"'])
-            script.extend(['emulation RunFor "0.002"', f"usart2 CloseFileBackend @{capture}"])
-        script.append("quit")
-        (self.root / "replay.resc").write_text("\n".join(script) + "\n")
-        subprocess.run(["renode", "--disable-gui", "--console", "-p", "replay.resc"], cwd=self.root,
-                       capture_output=True, check=True, timeout=60)
-        self.assertEqual([(self.root / f"uart{i}.bin").read_bytes() for i in range(len(runs))],
-                         [b"", *self.records])
+        self.run_vectors("g474-freertos", "renode")
+
+
+    def test_invalid_vector_limits_and_changed_digest(self):
+        path = self.root / "vectors.json"
+        image = self.root / "image"
+        plan = {"test": {"files": {"vectors": "vectors.json"}}, "inputs": {}}
+        step = {"input": "ff", "output": "", "wait_ms": 1}
+        for steps in [[], [dict(step, input="zz")], [dict(step, output="f")], [dict(step, wait_ms=True)],
+                      [dict(step, wait_ms=0)], [dict(step, wait_ms=2001)], [dict(step, input="aa" * 65)],
+                      [step] * 33, [dict(step, wait_ms=2000)] * 3]:
+            with self.subTest(steps=steps):
+                path.write_text(json.dumps({"schema": 1, "steps": steps}))
+                plan["inputs"]["vectors.json"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                with self.assertRaisesRegex(ValueError, "stream vector"):
+                    steps_for(plan, image)
+        path.write_text(json.dumps({"schema": 1, "steps": [step]}))
+        with self.assertRaisesRegex(ValueError, "changed stream vectors"):
+            steps_for(plan, image)
+
+    def test_incorrect_expectation_refuses_test_and_preserves_previous_evidence(self):
+        elf = self.run_vectors("host", "posix")
+        evidence = elf.parent / "test-result.json"
+        committed = evidence.read_bytes()
+        path = self.consumer / "vectors.json"
+        corpus = json.loads(path.read_bytes())
+        corpus["steps"][-1]["output"] = "ff"
+        path.write_text(json.dumps(corpus))
+        cmd = [sys.executable, str(ROOT / "xplat.py")]
+        stale = subprocess.run([*cmd, "test", "--locked"], cwd=self.consumer, capture_output=True, text=True)
+        self.assertNotEqual(stale.returncode, 0)
+        self.assertIn("vectors.json", stale.stderr)
+        subprocess.run([*cmd, "configure"], cwd=self.consumer, check=True, capture_output=True)
+        rejected = subprocess.run([*cmd, "test", "--locked"], cwd=self.consumer, capture_output=True, text=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("stream outputs", rejected.stderr)
+        self.assertEqual(evidence.read_bytes(), committed)
