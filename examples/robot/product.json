@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "product",
+  "id": "robot-lab",
+  "version": "0.3.0",
+  "images": [
+    {
+      "id": "remote-app",
+      "node": "remote",
+      "image": "app",
+      "target": "avr",
+      "profile": "tiny",
+      "board": "atmega328p-16mhz-ref",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/communication/project.json",
+      "depends_on": []
+    },
+    {
+      "id": "controller-app",
+      "node": "controller",
+      "image": "app",
+      "target": "g474-freertos",
+      "profile": "standard",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/communication/project.json",
+      "depends_on": [
+        "remote-app"
+      ]
+    },
+    {
+      "id": "sensor-check",
+      "node": "sensor",
+      "image": "app",
+      "target": "at89s52",
+      "profile": "nano",
+      "board": "at89s52-xram-ref",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/8051/project.json",
+      "depends_on": []
+    },
+    {
+      "id": "io-app",
+      "node": "power-io",
+      "image": "app",
+      "target": "g474-bare",
+      "profile": "standard",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/hardware/dual-uart/project.json",
+      "depends_on": []
+    }
+  ]
+}
