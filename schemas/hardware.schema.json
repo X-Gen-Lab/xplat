@@ -238,7 +238,8 @@
         "contract",
         "selector",
         "clock",
-        "parameters"
+        "parameters",
+        "pinmux"
       ],
       "properties": {
         "contract": {
@@ -289,6 +290,29 @@
             }
           },
           "additionalProperties": false
+        },
+        "pinmux": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^gpio[.][A-Za-z0-9_]+$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            }
+          }
         }
       },
       "additionalProperties": false
