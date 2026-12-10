@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "ch32v203",
+  "core": "../cores/qingke-v4b.json",
+  "memory": {},
+  "clocks": {},
+  "pins": {},
+  "dma": {},
+  "timers": {},
+  "peripherals": {},
+  "triggers": {}
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "at89s52-xram-ref",
+  "revision": "contract-v1",
+  "soc": "../../socs/at89s52.json",
+  "clocks": {},
+  "routes": {},
+  "memory": {
+    "external_ram": {"space": "xdata", "origin": 0, "size": 256, "usage": "sram"}
+  }
+}

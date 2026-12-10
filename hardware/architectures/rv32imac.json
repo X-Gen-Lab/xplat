@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "architecture",
+  "id": "rv32imac",
+  "c_byte_bits": 8,
+  "endianness": "little",
+  "address_spaces": [
+    "unified"
+  ],
+  "capabilities": {
+    "isa": "rv32imac"
+  }
+}

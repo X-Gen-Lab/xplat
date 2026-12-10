@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "cases": [
+    {"id": "standard", "write": {"symbol": "xp_packet", "bytes": [9, 41, 177, 49, 50, 51, 52, 53, 54, 55, 56, 57]}, "expect": [{"symbol": "xp_test_status", "space": "xdata", "value": 165}, {"symbol": "xp_vector_high", "space": "data", "value": 41}, {"symbol": "xp_vector_low", "space": "idata", "value": 177}]},
+    {"id": "empty", "write": {"symbol": "xp_packet", "bytes": [0, 255, 255]}, "expect": [{"symbol": "xp_test_status", "space": "xdata", "value": 165}, {"symbol": "xp_vector_high", "space": "data", "value": 255}, {"symbol": "xp_vector_low", "space": "idata", "value": 255}]},
+    {"id": "binary", "write": {"symbol": "xp_packet", "bytes": [5, 14, 239, 0, 255, 125, 126, 165]}, "expect": [{"symbol": "xp_test_status", "space": "xdata", "value": 165}, {"symbol": "xp_vector_high", "space": "data", "value": 14}, {"symbol": "xp_vector_low", "space": "idata", "value": 239}]},
+    {"id": "bad-check", "write": {"symbol": "xp_packet", "bytes": [9, 41, 176, 49, 50, 51, 52, 53, 54, 55, 56, 57]}, "expect": [{"symbol": "xp_test_status", "space": "xdata", "value": 90}, {"symbol": "xp_vector_high", "space": "data", "value": 41}, {"symbol": "xp_vector_low", "space": "idata", "value": 177}]},
+    {"id": "length-exceeded", "write": {"symbol": "xp_packet", "bytes": [17, 255, 255]}, "expect": [{"symbol": "xp_test_status", "space": "xdata", "value": 225}]}
+  ]
+}

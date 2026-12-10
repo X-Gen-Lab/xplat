@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "at89s52",
+  "board": "at89s52-xram-ref",
+  "revision": "contract-v1",
+  "domain": "bare-metal",
+  "image": "app",
+  "backend": "sdcc",
+  "config": {"model": "small", "memory": {"code": "flash", "iram": "iram", "xram": "external_ram"}},
+  "abi": {
+    "endianness": "little", "memory_model": "mcs51.small",
+    "generic_pointer_bits": 24, "code_pointer_bits": 16, "data_pointer_bits": 8,
+    "idata_pointer_bits": 8, "xdata_pointer_bits": 16
+  },
+  "test": {"executor": "ucsim", "cpu": "C52", "stop": "xp_test_halt", "status": "xp_test_status", "pass_value": 165}
+}

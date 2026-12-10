@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "architecture",
+  "id": "mcs51",
+  "c_byte_bits": 8,
+  "endianness": "compiler-defined",
+  "address_spaces": ["code", "data", "idata", "xdata"],
+  "capabilities": {"atomic_32": false, "hardware_float": false}
+}

@@ -1,0 +1,151 @@
+{
+  "task": "XP-032",
+  "implementation": "eef5f469430549441043f5e58fb8334a1083bf22",
+  "evidence_level": "instruction-model",
+  "physical_hil": "not_executed",
+  "target": "at89s52",
+  "board": "at89s52-xram-ref@contract-v1",
+  "profile": "nano",
+  "host": "Linux x86-64",
+  "cpu_model": "uCsim C52",
+  "fixture_sha256": "2684e61e678a4ce6cca06a8f87ac823fd324ca4cb1247ced02720fa000349a5e",
+  "repeated_in_independent_consumer_directories": [
+    "app.ihx",
+    "link.map",
+    "memory.mem",
+    "platform.lock",
+    "build-ir.json",
+    "test-result.json",
+    "resources.json"
+  ],
+  "toolchains": [
+    {
+      "sdcc": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502 4.2.0 #13081 (Linux)",
+      "compiler_sha256": "2d3f719e728b6175ffbf7b738823f547049e011289c3a7158a47026448aaaf4c",
+      "simulator_version": "0.6.4",
+      "simulator_sha256": "04107b7bfe81e670f3ee27d2591550f7a877e72447be099b0b26a774f2880707",
+      "packages": {
+        "sdcc-libraries_4.2.0+dfsg-1_all.deb": "981d07abbc0a5203af88c915062790f698bca3f322193c23df9c7c68eca8accd",
+        "sdcc-ucsim_4.2.0+dfsg-1_amd64.deb": "08fd7195e36eabdd16e5b72b1bb296bc7c702cb9790c2a0e5026aa8b94c0e138",
+        "sdcc_4.2.0+dfsg-1_amd64.deb": "2fd13302557c85872d6f8517dee62f4468d53df3b75ad999e30cb158093bef17"
+      },
+      "artifacts": {
+        "app.ihx": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37",
+        "link.map": "6be143932eb54e069e0330a563fb976132a3ad2c4b9a2c00775879fac790a7c0",
+        "memory.mem": "7f48a9b1a09db4b63d7495a0f694b3c1bdab403f6afd367990e0b2fd421a8fb9"
+      },
+      "segments": {
+        "flash_bytes": 811,
+        "heap_symbols": [],
+        "iram_bytes": 26,
+        "pdata_bytes": 0,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20
+      },
+      "model_cases": [
+        {
+          "id": "standard",
+          "observations": {
+            "xp_test_status": 165,
+            "xp_vector_high": 41,
+            "xp_vector_low": 177
+          }
+        },
+        {
+          "id": "empty",
+          "observations": {
+            "xp_test_status": 165,
+            "xp_vector_high": 255,
+            "xp_vector_low": 255
+          }
+        },
+        {
+          "id": "binary",
+          "observations": {
+            "xp_test_status": 165,
+            "xp_vector_high": 14,
+            "xp_vector_low": 239
+          }
+        },
+        {
+          "id": "bad-check",
+          "observations": {
+            "xp_test_status": 90,
+            "xp_vector_high": 41,
+            "xp_vector_low": 177
+          }
+        },
+        {
+          "id": "length-exceeded",
+          "observations": {
+            "xp_test_status": 225
+          }
+        }
+      ]
+    },
+    {
+      "sdcc": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+      "compiler_sha256": "039b5f733bd9ad89deb67d36bc44cfcc1540338f082390b950f3b54e8199f0cf",
+      "simulator_version": "0.8.15",
+      "simulator_sha256": "90916688bfadbf42446a73d31ce91383d46045963544ac02085e1caa4a1f8ce1",
+      "packages": {
+        "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+        "sdcc-ucsim_4.5.0+dfsg-1_amd64.deb": "e4ded4e4943771fde3726238a65ffa2397f09e5de40b09c081e83464ac6aed4a",
+        "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+      },
+      "artifacts": {
+        "app.ihx": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732",
+        "link.map": "d659949308504a7e18b57544d48afdba9f5c11914305118e4ca5aee95c21f918",
+        "memory.mem": "f6a6af4ca9be4420ed8798cf79d11eb33d05e652f2205b5feedb322c52567d59"
+      },
+      "segments": {
+        "flash_bytes": 829,
+        "heap_symbols": [],
+        "iram_bytes": 26,
+        "pdata_bytes": 0,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20
+      },
+      "model_cases": [
+        {
+          "id": "standard",
+          "observations": {
+            "xp_test_status": 165,
+            "xp_vector_high": 41,
+            "xp_vector_low": 177
+          }
+        },
+        {
+          "id": "empty",
+          "observations": {
+            "xp_test_status": 165,
+            "xp_vector_high": 255,
+            "xp_vector_low": 255
+          }
+        },
+        {
+          "id": "binary",
+          "observations": {
+            "xp_test_status": 165,
+            "xp_vector_high": 14,
+            "xp_vector_low": 239
+          }
+        },
+        {
+          "id": "bad-check",
+          "observations": {
+            "xp_test_status": 90,
+            "xp_vector_high": 41,
+            "xp_vector_low": 177
+          }
+        },
+        {
+          "id": "length-exceeded",
+          "observations": {
+            "xp_test_status": 225
+          }
+        }
+      ]
+    }
+  ]
+}

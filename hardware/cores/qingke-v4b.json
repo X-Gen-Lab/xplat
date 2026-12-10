@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "qingke-v4b",
+  "architecture": "../architectures/rv32imac.json",
+  "capabilities": {}
+}
