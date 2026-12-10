@@ -149,6 +149,35 @@ class PromotionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "independent"):
             self.gate("validate")
 
+    def test_empty_evidence_and_variant_actor_cannot_approve(self):
+        self.write("evidence/empty", b"  \n")
+        base = self.commit()
+        rec = self.receipt("review", base)
+        rec["checks"][0].update(evidence="evidence/empty", sha256=sha(b"  \n"))
+        self.write(gate.receipt_path(self.plan, "review"), rec)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "empty"):
+            self.gate("candidate")
+        self.plan["roles"]["independent_qa"] = self.plan["roles"]["host_engineer"] + " "
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "role"):
+            self.gate("validate")
+
+    def test_status_and_done_require_current_evidence_and_local_blocker_resolution(self):
+        task = next(t for t in self.backlog["tasks"] if t["id"] == "XP-040")
+        task["state"] = "DONE"
+        self.write("planning/backlog.json", self.backlog)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "receipt|review.json"):
+            self.gate("status")
+        self.plan["defects"] = [dict(id="OBS", severity="P1", state="OPEN", problem="fixture failure",
+                                     task=task["id"], evidence="evidence/testing/result.txt")]
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "OBS"):
+            self.gate("validate")
+
     def test_assets_require_correct_revision_scope_inventory_and_two_builds(self):
         revision = self.approve()
         assets = self.root / "assets"
