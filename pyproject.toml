@@ -1,6 +1,7 @@
 [build-system]
 requires = ["setuptools>=64", "wheel"]
-build-backend = "setuptools.build_meta"
+build-backend = "xplat_dist"
+backend-path = ["."]
 
 [project]
 name = "xplat-engine"

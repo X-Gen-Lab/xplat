@@ -795,11 +795,13 @@
         "干净环境独立重建；软件和实物资格分别列出。"
       ],
       "evidence": [
-        "docs/v0.3/architecture.md",
-        "planning/v0.3.json"
+        "docs/v0.3/acceptance.md",
+        "evidence/v03-release/candidate.json",
+        "tools/v03_release.py",
+        ".github/workflows/reproducibility.yml"
       ],
       "role": "AI 发布负责人",
-      "state": "planned"
+      "state": "done"
     }
   ]
 }

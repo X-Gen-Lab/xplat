@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from typing import Protocol
 
-import xplat
+from xplat_engine.sdk import xplat
 
 
 class BuildBackend(Protocol):

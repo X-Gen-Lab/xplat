@@ -11,7 +11,10 @@ import subprocess
 import tarfile
 import tempfile
 
-import xplat
+if __package__ == "xplat_engine.sdk.tools":
+    from .. import xplat
+else:
+    import xplat
 
 
 TARGETS = {
