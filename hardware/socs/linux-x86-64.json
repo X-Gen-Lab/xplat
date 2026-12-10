@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "linux-x86-64",
+  "core": "../cores/x86-64-host.json",
+  "memory": {},
+  "clocks": {},
+  "pins": {},
+  "dma": {},
+  "timers": {},
+  "peripherals": {},
+  "triggers": {}
+}

@@ -34,13 +34,6 @@
   "test": {
     "executor": "host"
   },
-  "abi": {
-    "c_byte_bits": 8,
-    "endianness": "little",
-    "address_spaces": [
-      "unified"
-    ]
-  },
   "manifests": [
     "@xplat/providers/runtime/posix/provider.json"
   ],

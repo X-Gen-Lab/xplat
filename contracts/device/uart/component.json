@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.uart.binding",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "xp_uart_binding.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

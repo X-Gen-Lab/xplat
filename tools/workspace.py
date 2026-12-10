@@ -32,7 +32,8 @@ def target_rows(project=None):
         if target not in described:
             variants = "demo,runtime" if target in RUNTIME_OUTPUTS else "demo"
             yield target, board, REVISION, execution, "platform-owned", variants
-    registry = json.loads((xplat.ROOT / "hardware/reference-boards.json").read_bytes())
+    from tools.resources import read_catalog
+    registry, _ = read_catalog(xplat.ROOT / "hardware/reference-boards.json")
     for board in registry["boards"]:
         if board["part"] == "esp32s3":
             yield "esp32s3", board["id"], board["revision"], "ESP-IDF", "native-owned", "IDF project"

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "architecture",
+  "id": "avr5",
+  "c_byte_bits": 8,
+  "endianness": "little",
+  "address_spaces": [
+    "code",
+    "data",
+    "eeprom"
+  ],
+  "capabilities": {
+    "atomic_64": false
+  }
+}

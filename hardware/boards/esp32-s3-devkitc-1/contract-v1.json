@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "esp32-s3-devkitc-1",
+  "revision": "contract-v1",
+  "soc": "../../socs/esp32s3.json",
+  "clocks": {},
+  "routes": {
+    "link": {
+      "instance": "uart.UART1",
+      "pins": {
+        "tx": "gpio.GPIO17",
+        "rx": "gpio.GPIO18"
+      },
+      "function": 0
+    }
+  }
+}

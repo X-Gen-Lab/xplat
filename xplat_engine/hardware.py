@@ -1,0 +1,206 @@
+"""Read and validate versioned board packages through the resolver's input tracker."""
+import re
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def obj(value, where):
+    require(isinstance(value, dict), f"{where}: expected an object")
+    return value
+
+
+def fields(value, required, optional, where):
+    obj(value, where)
+    missing = set(required) - value.keys()
+    unknown = value.keys() - set(required) - set(optional)
+    require(not (missing or unknown), f"{where}: missing {sorted(missing)}, unknown {sorted(unknown)}")
+
+
+def name(value, where):
+    require(isinstance(value, str) and re.fullmatch(r"[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*", value),
+            f"{where}: invalid identifier {value!r}")
+    return value
+
+
+def integer(value, low, high, where):
+    require(type(value) is int and low <= value <= high, f"{where}: expected integer {low}..{high}")
+    return value
+
+
+def scalar(value):
+    return type(value) in (bool, int, str)
+
+
+def tokens(value, where):
+    require(isinstance(value, list) and all(isinstance(s, str) and s for s in value)
+            and len(set(value)) == len(value), f"{where}: expected unique strings")
+    return value
+
+
+def definition(doc, kind, keys, optional, where):
+    fields(doc, ("schema", "kind", "id", *keys), optional, where)
+    require(type(doc["schema"]) is int and doc["schema"] == 1 and doc["kind"] == kind,
+            f"{where}: expected {kind} schema 1")
+    name(doc["id"], where)
+
+
+def memory_map(soc, board, arch, where, part=None):
+    regions = {}
+    for table in (soc["memory"], (part or {}).get("memory", {}), board.get("memory", {})):
+        for key, region in obj(table, where + " memory").items():
+            name(key, where)
+            fields(region, ("space", "origin", "size"), ("usage",), where + " memory " + key)
+            require(key not in regions and region["space"] in arch["address_spaces"],
+                    f"{where}: duplicate region or unknown address space for {key}")
+            require(region.get("usage", "other") in ("flash", "sram", "other"), f"{where}: invalid usage on {key}")
+            start = integer(region["origin"], 0, 2**64 - 1, f"{where} {key}.origin")
+            length = integer(region["size"], 1, 2**64 - start, f"{where} {key}.size")
+            for other, used in regions.items():
+                if used["space"] == region["space"]:
+                    require(start + length <= used["origin"] or used["origin"] + used["size"] <= start,
+                            f"{where}: overlapping memory {other} and {key} in {region['space']}")
+            regions[key] = region
+    return regions
+
+
+def check_rule(rule, where):
+    obj(rule, where)
+    if set(rule) == {"values"}:
+        values = rule["values"]
+        require(isinstance(values, list) and values and all(scalar(v) for v in values)
+                and all(type(v) is type(values[0]) for v in values), f"{where}: expected typed values")
+    else:
+        fields(rule, (), ("min", "max"), where)
+        require(rule and all(type(v) is int for v in rule.values()), f"{where}: expected integer range")
+        if "min" in rule and "max" in rule:
+            require(rule["min"] <= rule["max"], f"{where}: inverted range")
+
+
+
+def indexed(table, prefix, where):
+    obj(table, where)
+    for resource in table:
+        require(isinstance(resource, str) and re.fullmatch(prefix + r"\.[A-Za-z0-9_]+", resource),
+                f"{where}: invalid resource {resource!r}")
+    return table
+
+
+def check_soc(soc, board, where):
+    clocks = obj(soc["clocks"], where + " clocks")
+    for clock, limits in clocks.items():
+        name(clock, where)
+        fields(limits, ("max_hz",), (), where + " " + clock)
+        integer(limits["max_hz"], 1, 2**32 - 1, where + " " + clock)
+    for clock, hz in obj(board["clocks"], where + " board clocks").items():
+        require(clock in clocks, f"{where}: unknown clock {clock}")
+        integer(hz, 1, clocks[clock]["max_hz"], where + " " + clock)
+    for pin, selector in indexed(soc["pins"], "gpio", where).items():
+        integer(selector, 0, 65535, where + " " + pin)
+    require(len(set(soc["pins"].values())) == len(soc["pins"]), f"{where}: duplicate pin selector")
+    for channel, route in indexed(soc["dma"], "dma", where).items():
+        fields(route, ("requests",), (), where + " " + channel)
+        tokens(route["requests"], where + " " + channel)
+    for timer, spec in obj(soc["timers"], where).items():
+        require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
+        fields(spec, ("channels", "clock", "parameters", "prescalers"), ("complementary",), where + " " + timer)
+        channels = tokens(spec["channels"], where + " " + timer)
+        require(channels and all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
+                and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid channels or clock for {timer}")
+        require(set(tokens(spec.get("complementary", []), where)) <= set(channels),
+                f"{where}: unknown complementary channel on {timer}")
+        params = obj(spec["parameters"], where)
+        require(all(scalar(v) for v in params.values()), f"{where}: invalid timer parameter")
+        integer(params.get("width_bits"), 1, 32, where + " timer width_bits")
+        presc = spec["prescalers"]
+        if isinstance(presc, list):
+            require(presc and all(type(n) is int and 1 <= n <= 65536 for n in presc)
+                    and presc == sorted(set(presc)), f"{where}: invalid prescalers for {timer}")
+        else:
+            integer(presc, 1, 65536, where + " prescalers")
+    for peripheral, spec in obj(soc["peripherals"], where).items():
+        require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", peripheral), f"{where}: invalid peripheral")
+        fields(spec, ("contract", "selector", "clock", "parameters"), ("provider", "baud_divider"), where + " " + peripheral)
+        require(isinstance(spec["contract"], str) and re.fullmatch(r"[a-z][a-z0-9_.-]*@[1-9][0-9]*", spec["contract"])
+                and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid contract or clock for {peripheral}")
+        integer(spec["selector"], 0, 65535, where + " " + peripheral)
+        if "provider" in spec:
+            name(spec["provider"], where)
+        if "baud_divider" in spec:
+            limits = spec["baud_divider"]
+            fields(limits, ("min", "max", "tolerance_ppm"), (), where)
+            integer(limits["min"], 1, 65535, where)
+            integer(limits["max"], limits["min"], 65535, where)
+            integer(limits["tolerance_ppm"], 0, 1000000, where)
+        for key, rule in obj(spec["parameters"], where).items():
+            name(key, where)
+            check_rule(rule, where + " " + key)
+    for sink, spec in indexed(soc["triggers"], "trigger", where).items():
+        fields(spec, ("sources",), (), where + " " + sink)
+        sources = tokens(spec["sources"], where)
+        require(sources and all(isinstance(s, str) and re.fullmatch(r"timer\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+", s)
+                                and s.split(".")[1] in soc["timers"] for s in sources), f"{where}: invalid trigger source")
+    for key, route in obj(board["routes"], where).items():
+        name(key, where)
+        fields(route, ("instance", "pins", "function"), (), where + " route " + key)
+        require(isinstance(route["instance"], str) and route["instance"] in soc["peripherals"], f"{where}: unknown peripheral in {key}")
+        pins = obj(route["pins"], where + " route " + key)
+        require(pins and all(isinstance(p, str) and p in soc["pins"] for p in pins.values())
+                and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}")
+        integer(route["function"], 0, 65535, where + " route " + key)
+
+
+def load_hardware(product_hw, target, inputs):
+    """Follow board → SoC → core → architecture, recording each original document."""
+    fields(product_hw, (), ("board", "devices", "bindings", "claims"), "project hardware")
+    ref = product_hw.get("board", target.get("hardware"))
+    if ref is None:
+        ref = f"@xplat/hardware/boards/{target['board']}/{target['revision']}.json"
+    require(isinstance(ref, str) and ref, "hardware.board must be a manifest path")
+    origin = "project"
+    folder = inputs.roots[origin]
+
+    def read(kind, filename, required, optional=()):
+        nonlocal folder, origin
+        require(isinstance(filename, str), f"{kind}: expected manifest path")
+        origin, key, file = inputs.reference(filename, origin, folder, kind)
+        doc = inputs.document(key, file)
+        definition(doc, kind, required, optional, key)
+        folder = file.parent
+        return doc
+
+    board = read("board", ref, ("revision", "clocks", "routes"), ("soc", "part", "memory"))
+    where = f"{board['id']}@{board['revision']}"
+    require((board["id"], board["revision"]) == (target["board"], target.get("revision")),
+            f"board package {where} differs from target {target['board']}@{target.get('revision')}")
+    require(("part" in board) != ("soc" in board), f"{where}: board must reference one part or SoC")
+    part = None
+    if "part" in board:
+        part = read("part", board["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
+        require(isinstance(part["package"], str) and part["package"], f"{where}: missing part package")
+    soc = read("soc", (part or board)["soc"],
+               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"))
+    core = read("core", soc["core"], ("architecture", "capabilities"))
+    arch = read("architecture", core["architecture"],
+                ("c_byte_bits", "endianness", "address_spaces", "capabilities"))
+    model = {"board": board, "soc": soc, "core": core, "architecture": arch}
+    if part is not None:
+        model["part"] = part
+        for key in ("pins", "peripherals"):
+            if key in part:
+                selected = tokens(part[key], where + " " + key)
+                available = obj(soc[key], where + " SoC " + key)
+                require(set(selected) <= available.keys(), f"{where}: unknown {key} on {part['id']}")
+                soc[key] = {resource: available[resource] for resource in selected}
+    integer(arch["c_byte_bits"], 8, 64, where + " c_byte_bits")
+    require(arch["endianness"] in ("little", "big", "compiler-defined") and tokens(arch["address_spaces"], where),
+            f"{where}: invalid architecture")
+    for caps in (arch["capabilities"], model["core"]["capabilities"]):
+        require(all(scalar(v) for v in obj(caps, where + " capabilities").values()),
+                f"{where}: invalid architecture or core capability")
+    model["memory"] = memory_map(soc, board, arch, where, part)
+    model["clocks"] = board["clocks"]
+    check_soc(soc, board, where)
+    return model

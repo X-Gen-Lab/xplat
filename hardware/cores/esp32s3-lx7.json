@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "esp32s3-lx7",
+  "architecture": "../architectures/xtensa-lx7.json",
+  "capabilities": {
+    "fpu": true
+  }
+}

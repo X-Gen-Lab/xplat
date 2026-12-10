@@ -1,0 +1,33 @@
+[
+  {
+    "owner": "control-pwm",
+    "resource": "timer.TIM1.CH1",
+    "frequency_hz": 20000,
+    "requires": {
+      "deadtime": true,
+      "complementary": true
+    }
+  },
+  {
+    "owner": "servo-stage",
+    "resource": "timer.TIM1.CH2",
+    "frequency_hz": 20000
+  },
+  {
+    "owner": "sampler",
+    "resource": "trigger.ADC1_REGULAR",
+    "source": "timer.TIM1.TRGO"
+  },
+  {
+    "owner": "uart-buffer",
+    "resource": "dma.DMA1_CH1",
+    "request": "uart.USART2.tx"
+  },
+  {
+    "owner": "control-pwm",
+    "resource": "clock.apb2",
+    "frequency_hz": {
+      "min": 16000000
+    }
+  }
+]

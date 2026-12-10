@@ -1,0 +1,56 @@
+{
+  "schema": 2,
+  "name": "dual-uart",
+  "target": "g474-bare",
+  "profile": "standard",
+  "application": "product.diagnostics",
+  "manifests": [
+    "app/component.json",
+    "@xplat/contracts/device/uart/component.json",
+    "@xplat/providers/hardware/stm32g4-uart/provider.json"
+  ],
+  "providers": {},
+  "hardware": {
+    "board": "@xplat/hardware/boards/nucleo-g474re/contract-v1.json",
+    "devices": {
+      "console": {
+        "route": "link",
+        "params": {
+          "baudrate": 115200,
+          "data_bits": 8,
+          "parity": "none"
+        }
+      },
+      "drive": {
+        "route": "extension",
+        "params": {
+          "baudrate": 57600,
+          "data_bits": 8,
+          "parity": "none"
+        },
+        "after": [
+          "console"
+        ]
+      }
+    },
+    "bindings": {
+      "product.diagnostics": {
+        "debug": "console",
+        "motor": "drive"
+      }
+    }
+  },
+  "tests": {
+    "g474-bare": {
+      "executor": "dual-uart-renode",
+      "files": {
+        "probe": "@xplat/examples/hardware/dual-uart/check_model.py",
+        "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl"
+      }
+    }
+  },
+  "budget": {
+    "flash_bytes": 2048,
+    "static_ram_bytes": 16
+  }
+}

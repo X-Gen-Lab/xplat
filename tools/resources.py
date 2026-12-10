@@ -8,6 +8,11 @@ import re
 import sys
 
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from xplat_engine.resource_claims import reserve
+
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "hardware" / "reference-boards.json"
 EXAMPLE = ROOT / "examples" / "board-resources.json"
@@ -18,7 +23,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def read_document(path):
+def _read(path):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -28,9 +33,43 @@ def read_document(path):
 
     raw = Path(path).read_bytes()
     data = json.loads(raw, object_pairs_hook=unique)
+    return data, hashlib.sha256(raw).hexdigest()
+
+
+def read_document(path):
+    data, digest = _read(path)
     require(isinstance(data, dict) and type(data.get("schema")) is int and data["schema"] == 1,
             f"unsupported resource schema in {path}")
-    return data, hashlib.sha256(raw).hexdigest()
+    return data, digest
+
+
+def read_catalog(path=CATALOG):
+    """Project the package index into the schema-1 inventory used by older consumers."""
+    from xplat_engine.devices import load_hardware
+    from xplat_engine.manifest import Inputs
+    data, digest = _read(path)
+    if isinstance(data, dict) and type(data.get("schema")) is int and data["schema"] == 1:
+        return data, digest
+    fields(data, ("schema", "boards"))
+    require(type(data["schema"]) is int and data["schema"] == 2 and isinstance(data["boards"], list),
+            f"unsupported hardware index in {path}")
+    root = Path(path).resolve().parents[1]
+    inputs = Inputs(root, root)
+    parts, boards = {}, []
+    for ref in data["boards"]:
+        fields(ref, ("id", "revision"))
+        target = {"board": identifier(ref["id"]), "revision": identifier(ref["revision"])}
+        model = load_hardware({}, target, inputs)
+        soc, board = model["soc"], model["board"]
+        resources = {*soc["pins"], *soc["dma"], *(key for key in soc["peripherals"] if key.startswith("uart."))}
+        part = model.get("part", soc)["id"]
+        parts[part] = {"resources": sorted(resources),
+                            "timers": {key: cfg["channels"] for key, cfg in soc["timers"].items()}}
+        routes = {key: [route["instance"], *route["pins"].values()] for key, route in board["routes"].items()
+                  if route["instance"] in resources}
+        boards.append(dict(ref, part=part, routes=routes))
+    closure = json.dumps({"index": digest, "inputs": inputs.digests}, sort_keys=True).encode()
+    return {"schema": 1, "parts": parts, "boards": boards}, hashlib.sha256(closure).hexdigest()
 
 
 def fields(value, required, optional=()):
@@ -82,32 +121,8 @@ def indexed_catalog(catalog):
     return boards
 
 
-def reserve(node, name, owner, frequency, allocations, timer_bases):
-    existing = allocations.get(name)
-    if existing:
-        raise ValueError(f"{node} {name}: {existing['owner']} conflicts with {owner}")
-    pieces = name.split(".")
-    record = {"owner": owner}
-    if pieces[0] == "timer" and len(pieces) == 3:
-        require(type(frequency) is int and frequency > 0, f"{node} {name}: expected positive frequency_hz")
-        timer = ".".join(pieces[:2])
-        if timer in allocations:
-            raise ValueError(f"{node} {timer}: {allocations[timer]['owner']} conflicts with {owner}")
-        if timer in timer_bases:
-            hz, first = timer_bases[timer]
-            require(hz == frequency, f"{node} {timer}: {first} needs {hz} Hz, {owner} needs {frequency} Hz")
-        else:
-            timer_bases[timer] = frequency, owner
-        record["frequency_hz"] = frequency
-    else:
-        require(frequency is None, f"{node} {name}: frequency_hz only applies to timer channels")
-        if name in timer_bases:
-            raise ValueError(f"{node} {name}: {timer_bases[name][1]} conflicts with {owner}")
-    allocations[name] = record
-
-
 def resolve(path, catalog_file=CATALOG):
-    catalog, catalog_hash = read_document(catalog_file)
+    catalog, catalog_hash = read_catalog(catalog_file)
     boards = indexed_catalog(catalog)
     plan, plan_hash = read_document(path)
     fields(plan, ("schema", "instances"))
