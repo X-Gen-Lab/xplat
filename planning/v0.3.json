@@ -335,7 +335,7 @@
     "avr": "simavr",
     "g474-bare": "renode",
     "g474-freertos": "renode",
-    "8051": "s51"
+    "at89s52": "s51"
   },
   "release_checks": [
     "external_component",

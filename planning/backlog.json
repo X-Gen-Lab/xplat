@@ -694,10 +694,12 @@
         "在该目标的指令模拟器回放已知向量，并用链接报告区分 CODE、DATA 与 XDATA；无法支持的能力在配置时有诊断。"
       ],
       "evidence": [
-        "芯片和编译器版本、工程清单、map、指令模型向量输出与兼容矩阵更新。"
+        "evidence/v0.3/xp032/record.json",
+        "examples/8051/README.md",
+        "examples/riscv/README.md"
       ],
       "role": "AI BSP 与编译器工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-033",
@@ -750,11 +752,12 @@
         "分别核对 Nexus、XLink、Universal Boot 的公开接口/格式；离线恢复和篡改拒绝有证据。"
       ],
       "evidence": [
-        "docs/v0.3/architecture.md",
-        "planning/v0.3.json"
+        "evidence/v03-ecosystem/consumer.json",
+        "evidence/v03-native/models.json",
+        "examples/ecosystem/README.md"
       ],
       "role": "AI 集成工程师",
-      "state": "planned"
+      "state": "done"
     },
     {
       "id": "XP-037",

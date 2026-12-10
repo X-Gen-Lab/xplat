@@ -57,5 +57,8 @@
   ],
   "files": {
     "linker": "../../ports/g474/g474.ld"
+  },
+  "abi": {
+    "architecture_id": "armv7e-m"
   }
 }
