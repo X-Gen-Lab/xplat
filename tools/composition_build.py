@@ -16,6 +16,8 @@ from xplat_engine.backends import plugin
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
 LOCK_FORMAT = "xplat-build-lock-v2"
 IMAGE_FORMAT = "xplat-build-image-v2"
+GENERATED_METADATA = {"manifest.json", "build-ir.json", "composition.json", "platform.lock",
+                      "resources.json", "test-result.json"}
 
 
 def read_json(path):
@@ -189,6 +191,8 @@ def inspect_bundle(path):
                 and not (path / name).is_symlink() and (path / name).is_file(),
                 f"missing or invalid image member: {name}")
         require(xplat.file_hash(path / name) == digest, f"image member digest mismatch: {name}")
+    require(any(name not in GENERATED_METADATA and (path / name).stat().st_size for name in files),
+            "composition image contains no payload")
     ir = read_json(path / "build-ir.json")
     lock = read_json(path / "platform.lock")
     require(ir.get("format") == "xplat-build-ir-v1" and lock.get("format") == LOCK_FORMAT and
@@ -262,6 +266,10 @@ def run(args, project_path, platform_root):
             require(image == stage / "image" and image.is_dir() and not image.is_symlink() and
                     all(p.is_file() and not p.is_symlink() for p in image.iterdir()),
                     "backend must publish regular files in stage/image")
+            payloads = {p.name for p in image.iterdir()}
+            require(not (payloads & (GENERATED_METADATA | {plan["name"] + ".zip"})) and
+                    any((image / name).stat().st_size for name in payloads),
+                    "backend must return a nonempty image payload with its own filename")
             usage = backend.inspect(plan, image, tools, env)
             check_budget(plan, usage)
             (image / "resources.json").write_bytes(xplat.encoded(usage))

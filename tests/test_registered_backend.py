@@ -97,3 +97,31 @@ class RegisteredBackendTests(unittest.TestCase):
             error = self.command(project, "build", ok=False)
             self.assertIn("flash_bytes", error.stderr)
             self.assertEqual(image.resolve(), prior)
+
+    def test_g474_flash_budget_counts_linker_alignment_holes(self):
+        if not shutil.which(os.getenv("CROSS", "arm-none-eabi-") + "gcc"):
+            self.skipTest("Arm GNU toolchain not installed")
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            project = root / "padded"
+            self.command(root, "init", project, "--template", "component")
+            target = json.loads((ROOT / "hardware/targets/g474-bare.json").read_bytes())
+            target.update(id="padded-g474", sources=["@xplat/ports/g474/startup.c"], files={"linker": "memory.ld"})
+            (project / "target.json").write_text(json.dumps(target))
+            script = (ROOT / "ports/g474/g474.ld").read_text().replace(".text : {", ".text ALIGN(2048) : {")
+            (project / "memory.ld").write_text(script)
+            config = project / "project.json"
+            product = json.loads(config.read_bytes())
+            product.update(target="padded-g474", target_manifests=["target.json"])
+            config.write_text(json.dumps(product))
+            self.command(project, "build")
+            image = project / "build/padded-g474/current"
+            usage = json.loads((image / "resources.json").read_bytes())
+            self.assertLess(usage["load_bytes"], 2048)
+            self.assertGreater(usage["flash_bytes"], 2048)
+            self.assertEqual(usage["flash_bytes"], (image / "app.bin").stat().st_size)
+            product["budget"] = {"flash_bytes": usage["load_bytes"]}
+            config.write_text(json.dumps(product))
+            self.command(project, "configure")
+            refused = self.command(project, "build", ok=False)
+            self.assertIn("flash_bytes", refused.stderr)

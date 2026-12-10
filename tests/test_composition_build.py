@@ -180,6 +180,18 @@ class CompositionBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest"):
             backend.inspect_bundle(self.out / "current")
 
+    def test_backend_must_supply_an_image_payload(self):
+        from xplat_engine.backends import gnu
+        def metadata_only(plan, stage, prepared, tools, env):
+            image = stage / "image"
+            image.mkdir()
+            (image / "platform.lock").write_text("placeholder")
+            return image
+        with patch.object(gnu, "build", metadata_only), patch.object(gnu, "inspect", return_value={}):
+            with self.assertRaisesRegex(ValueError, "payload"):
+                self.invoke("build")
+        self.assertFalse((self.out / "current").exists())
+
     def test_postlink_heap_policy_catches_undeclared_allocations(self):
         self.provider.write_text("#include <stdlib.h>\nvoid *volatile keep;\n"
                                  "int check(void) { keep = malloc(8); return keep == 0; }\n")

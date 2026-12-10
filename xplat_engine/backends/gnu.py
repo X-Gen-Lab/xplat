@@ -87,7 +87,7 @@ def system_includes(gcc, flags, env, stage):
     ends = "End of search list."
     _, found, after = probe.stderr.partition(starts)
     require(found and ends in after, "cannot determine compiler system include roots")
-    return [Path(line.strip()).resolve() for line in after.split(ends)[0].splitlines() if line.strip()]
+    return [Path(os.path.abspath(line.strip())) for line in after.split(ends)[0].splitlines() if line.strip()]
 
 
 def prepare(plan, stage, tools, env):
