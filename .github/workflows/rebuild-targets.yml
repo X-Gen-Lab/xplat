@@ -112,6 +112,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           python3 tools/v03_release.py --revision HEAD --out "$RUNNER_TEMP/v03-release"
           (cd "$RUNNER_TEMP/v03-release" && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/v03-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
