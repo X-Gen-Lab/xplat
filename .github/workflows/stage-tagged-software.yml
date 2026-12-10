@@ -41,8 +41,7 @@ jobs:
           git merge-base --is-ancestor "$commit" origin/main
           git checkout --quiet --detach "$commit"
           [[ "v$(cat VERSION)" == "$TAG" ]]
-          run=$(gh run list --workflow reproducibility.yml --branch main --event push --commit "$commit" \
-            --status success --json databaseId --jq '.[0].databaseId')
+          run=$(python3 tools/release_checks.py --repository "$GITHUB_REPOSITORY" --revision "$commit")
           [[ "$run" =~ ^[0-9]+$ ]]
           bundle="$RUNNER_TEMP/release-assets"
           gh run download "$run" --name xplat-software-release --dir "$bundle"
