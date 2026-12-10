@@ -7,6 +7,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import xplat
 
@@ -51,6 +52,19 @@ def native_config(plan):
     return config
 
 
+def cmake_program(frontend, env):
+    # Python-installed CMake has a location-specific shebang in the launcher.
+    # Ask CMake for its own executable, then fingerprint and invoke that file.
+    with tempfile.TemporaryDirectory() as work:
+        script = Path(work) / "identity.cmake"
+        script.write_text('file(WRITE "${CMAKE_SCRIPT_MODE_FILE}.path" "${CMAKE_COMMAND}")\n')
+        subprocess.run([frontend, "-P", script], env=env, check=True)
+        binary = Path(script.with_suffix(".cmake.path").read_text())
+        require(binary.is_absolute() and binary.is_file() and os.access(binary, os.X_OK),
+                "CMake failed to identify its executable")
+        return binary.resolve()
+
+
 def probe(plan, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -66,9 +80,9 @@ def probe(plan, env):
         binary = shutil.which(name, path=env["PATH"])
         require(binary, f"missing native {role}: {name}")
         # Keep the interpreter's venv symlink when invoking it.
-        tools[role] = Path(binary).absolute()
+        tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
         record[role] = {"sha256": xplat.file_hash(tools[role]), "version": subprocess.check_output(
-            [binary, "--version"], text=True, env=env).splitlines()[0]}
+            [tools[role], "--version"], text=True, env=env).splitlines()[0]}
     script = ("import importlib.metadata as m,json; print(json.dumps(sorted((p.metadata['Name'],p.version)"
               " for p in m.distributions() if p.metadata['Name'])))")
     packages = subprocess.check_output([tools["python"], "-I", "-c", script], text=True, env=env)

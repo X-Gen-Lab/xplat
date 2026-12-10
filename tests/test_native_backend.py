@@ -1,6 +1,9 @@
 """Native providers must consume the exact source closure and pinned clean SDK."""
 import json
+import os
 from pathlib import Path
+import shlex
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -41,6 +44,21 @@ class NativeBackendTests(unittest.TestCase):
             (build / "compile_commands.json").write_text(json.dumps(rows))
             with self.assertRaisesRegex(ValueError, "undeclared compiler"):
                 native.project_units(root, build, ["project/app.c"], Path("/usr/bin/true"))
+
+    @unittest.skipUnless(shutil.which("cmake"), "CMake is required for the launcher fixture")
+    def test_cmake_launchers_lock_the_real_program(self):
+        with tempfile.TemporaryDirectory() as work:
+            engine = shutil.which("cmake")
+            directory = Path(work)
+            selected = []
+            for name in ("first", "second"):
+                wrapper = directory / name
+                wrapper.write_text("#!/bin/sh\n# " + name + "\nexec " + shlex.quote(engine) + ' "$@"\n')
+                wrapper.chmod(0o755)
+                selected.append(native.cmake_program(wrapper, os.environ))
+            self.assertEqual(selected[0], selected[1])
+            self.assertTrue(selected[0].is_file())
+            self.assertNotEqual(selected[0].parent, directory)
 
     def test_sdk_identity_rejects_wrong_commit_and_dirty_files(self):
         with tempfile.TemporaryDirectory() as work:
