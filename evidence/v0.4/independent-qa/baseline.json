@@ -1,0 +1,149 @@
+{
+  "actor": "qa04",
+  "assets": {
+    "SHA256SUMS": "f33d7e36a3820b7021819c3641032f72ee274e33c958383d2b61a138f6f28f1e",
+    "robot-lab-0.3.0.zip": "e8e1e2e6bf5ff361f6524baf5d67f68fafa1ed228e440de2bbfe2774eaafd2f5",
+    "xplat-v0.3.0-verification.zip": "594aeb0ed9bea339b0eb7593217af439ac8d296ebd27f7686874a3c6e14b129a",
+    "xplat-v0.3.0.spdx.json": "e9326969f9ed50c82ba37db8c94f920705720f49c037634c8d5d7b083ca3e0af",
+    "xplat_engine-0.3.0-py3-none-any.whl": "2cf6366dc40a131fcfa8d204cff7e5bbc42b5025ccde52a2d7ff6d999e3c5649",
+    "xplat_engine-0.3.0.tar.gz": "89a7526d4e84ba09039e93624ad6def62c236d59e65849c1c4848a0ecf2437c1"
+  },
+  "baseline_extension_probe": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+  "installed_consumer": {
+    "command": "xplat init amber-ledger; xplat configure --target host; xplat test --target host --locked",
+    "exit_code": 0,
+    "level": "host/T4"
+  },
+  "observations": {
+    "at89s52": {
+      "board": "at89s52-xram-ref",
+      "level": "model",
+      "link_measurements_bytes": {
+        "flash_bytes": 829,
+        "iram_bytes": 26,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20
+      },
+      "payload_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732",
+      "revision": "contract-v1",
+      "scope": "uCsim C52 decoded standard CRC 0x29b1, empty 0xffff, binary 0x0eef; observed status 0x5a (bad check) and 0xe1 (length).",
+      "test_result_sha256": "fdbc3e2729609a2f7c7511360b46be44be19003da7a17a3e8a83d3807b7ed76b"
+    },
+    "avr": {
+      "board": "atmega328p-16mhz-ref",
+      "level": "model",
+      "link_measurements_bytes": {
+        "flash_bytes": 2226,
+        "load_bytes": 2226,
+        "static_ram_bytes": 101
+      },
+      "payload_sha256": "0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+      "revision": "contract-v1",
+      "scope": "simavr executed ATmega328P UART and GPIO activity on the same Link application.",
+      "test_result_sha256": "12bff2019ef6641de3df1dd5e99d6742de63fd47c642f8f47cb9708df20e1ad1"
+    },
+    "ch32v203": {
+      "board": "ch32v203c8t6-flash-ref",
+      "level": "model",
+      "link_measurements_bytes": {
+        "flash_bytes": 282,
+        "load_bytes": 282,
+        "static_ram_bytes": 4
+      },
+      "payload_sha256": "95dab4c89ef4871078ecf5308d7a1c38d820276e253a5785c5d3ae069531ad63",
+      "revision": "cpu-memory-v1",
+      "scope": "Renode RV32IMAC CPU and RAM observed completion=1 and CRC=58291. No CH32 peripheral model exercised.",
+      "test_result_sha256": "68ab1299ce450c83294eb8228ba3bc665f43f18ae3a5a2672457aa7ed7bbec5c"
+    },
+    "esp32s3": {
+      "level": "model",
+      "measurement": {
+        "flash_bytes": 206080,
+        "scope": "ESP-IDF application binary"
+      },
+      "payload_sha256": "31ed1922c95b610228c7bf2bb771d7aa1afbabdb115c83ada7ce1435eee8f595",
+      "report": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "qemu_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      }
+    },
+    "g474-bare": {
+      "board": "nucleo-g474re",
+      "level": "model",
+      "link_measurements_bytes": {
+        "flash_bytes": 988,
+        "load_bytes": 988,
+        "static_ram_bytes": 0
+      },
+      "payload_sha256": "e0808b8c4f85351abb121b3986adc8e45a9adaca96237aab4ea27aa35ff45d4b",
+      "revision": "contract-v1",
+      "scope": "Renode captured USART1 0x4d at divisor 278 and USART2 0x44 at divisor 139.",
+      "test_result_sha256": "446c15b8e4b9839fd18585fd522f88e0d11f6f61317213bbabba9521ccab6bd4"
+    },
+    "g474-freertos": {
+      "board": "nucleo-g474re",
+      "level": "model",
+      "link_measurements_bytes": {
+        "flash_bytes": 4997,
+        "load_bytes": 4997,
+        "static_ram_bytes": 1984
+      },
+      "payload_sha256": "dea0e34663b4a10217d366f859df9e5af8743518700fd01aae77b4df04ff24e1",
+      "revision": "contract-v1",
+      "scope": "Renode observed UART framing, IRQ/notification, fragment timeout and a subsequent complete response.",
+      "test_result_sha256": "0c6fc752487195ebb8027e870bab0910a940495a64bac09b62f55d6d92bcea90"
+    },
+    "host": {
+      "board": "linux-x86-64",
+      "level": "host",
+      "link_measurements_bytes": {
+        "load_bytes": 4715,
+        "static_ram_bytes": 744
+      },
+      "payload_sha256": "dee0ab5bdfa2e200a71ebc6b8b03309266c8a0b4ae2cc6c18a6b6978226f34e9",
+      "revision": "contract-v1",
+      "scope": "Linux process read frozen Link vectors; partial input timed out and a subsequent frame recovered.",
+      "test_result_sha256": "a7b657b473430f8104b969594689131f3c1c552facdd2bf7ec3f8bb5d45e91d0"
+    },
+    "zephyr": {
+      "level": "model",
+      "measurement": {
+        "executable_bytes": 385008,
+        "scope": "Zephyr native-sim process"
+      },
+      "payload_sha256": "6a432c399a2767377a57eee9bce9b8b5d99af896cdbbcae4aa6c02838d05be68",
+      "report": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "zephyr-native-sim",
+        "observed": "XPlat native received abc"
+      }
+    }
+  },
+  "physical_runs": 0,
+  "production_gate": {
+    "bench": "unavailable",
+    "command": "python3 tools/check_gates.py --production",
+    "exit_code": 1,
+    "reported": "production: BLOCKED"
+  },
+  "release": "https://github.com/X-Gen-Lab/xplat/releases/tag/v0.3.0",
+  "revision": "b67d67e173bce9e3c405d719e8b451ebb0a4be75",
+  "scope": "independent pre-migration execution, 2026-12-10",
+  "sdist_to_wheel": {
+    "matched_public_wheel": true,
+    "producer": "Python 3.12, setuptools 68.1.2, wheel 0.42.0, umask 022, SOURCE_DATE_EPOCH=1796902472",
+    "unmatched_umask_077": "All member payloads matched. Newly generated Python/metadata members had different Unix modes."
+  },
+  "source_regression": {
+    "command": "bash tools/check.sh",
+    "exit_code": 0,
+    "python_tests": 248,
+    "release_invariant_tests": 7,
+    "skips": 0
+  },
+  "tree": "89cb07a334f179251833436d65829b76d9e2a4c6"
+}
