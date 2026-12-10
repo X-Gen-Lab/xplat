@@ -25,4 +25,4 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
-          echo "Both isolated builders reproduced the seven reference configurations and six external component builds: $FIRST" >> "$GITHUB_STEP_SUMMARY"
+          echo "Both isolated builders reproduced the seven reference configurations and six external component builds and the executed v0.3 matrix: $FIRST" >> "$GITHUB_STEP_SUMMARY"
