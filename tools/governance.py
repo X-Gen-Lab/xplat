@@ -107,7 +107,7 @@ def policy(tree, previous):
     _, all_tasks, order = github_plan.validate(backlog)
     require(plan["schema"] == 1 and re.fullmatch(r"\d+\.\d+\.\d+", plan["version"]), "invalid software iteration")
     roles = plan["roles"]
-    require(set(roles) == ROLES and all(isinstance(p, str) and p.strip() for p in roles.values()), "invalid role table")
+    require(set(roles) == ROLES and all(isinstance(p, str) and re.fullmatch(r"[a-z][a-z0-9._-]*", p) for p in roles.values()), "invalid role table")
     judges = [roles[role] for role in EVALUATORS.values()]
     implementers = {v for k, v in roles.items() if k not in EVALUATORS.values()}
     require(len(set(judges)) == 3 and not implementers.intersection(judges), "independent actors must be distinct")
@@ -184,7 +184,9 @@ def receipt(role, tree, plan, get_tree):
         else:
             require(name.startswith("evidence/") and name not in {receipt_path(plan, r) for r in EVALUATORS},
                     f"independent evidence path required: {name}")
-        require(sha(source.read(name)) == row["sha256"], f"evidence digest mismatch: {key} ({name})")
+        body = source.read(name)
+        require(body.strip(), f"empty independent evidence: {key} ({name})")
+        require(sha(body) == row["sha256"], f"evidence digest mismatch: {key} ({name})")
         seen.add(key)
     require(seen == expected and seen, f"missing {role} checks: {sorted(expected - seen)}")
 
@@ -197,15 +199,15 @@ def check(root, revision, action):
     plan, tasks, all_tasks = policy(tree, at)
     done = [key for key, task in tasks.items() if task["state"] == "DONE"]
     open_blockers = [d["id"] for d in plan["defects"] if d["state"] == "OPEN" and d["severity"] in ("P0", "P1")]
-    roles = set()
-    if action != "status":
-        roles.update(row["evaluator"] for row in plan["criteria"].values() if set(row["tasks"]).intersection(done))
+    blocked_done = [d["id"] for d in plan["defects"] if d["id"] in open_blockers and d["task"] in done]
+    require(not blocked_done, f"completed tasks have open blockers: {blocked_done}")
+    roles = {row["evaluator"] for row in plan["criteria"].values() if set(row["tasks"]).intersection(done)}
     if action in {"candidate", "release"}:
         require(not open_blockers, f"open software blockers: {open_blockers}")
         required = {"REVIEW", "DONE"} if action == "candidate" else {"DONE"}
         require(all(t["state"] in required for t in tasks.values()), f"tasks outside required states {sorted(required)}")
         roles.update(("review", "qa"))
-    if action == "release" or (action == "validate" and len(done) == len(tasks)):
+    if action == "release" or (action in {"status", "validate"} and len(done) == len(tasks)):
         roles.add("release")
     for role in EVALUATORS:
         if role in roles:
@@ -263,9 +265,12 @@ def main():
             p.add_argument("--assets", type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = check(ROOT, args.revision, args.action)
         if args.action == "release":
-            verify_assets(args.assets, Tree(ROOT, result["revision"]).data(PLAN), result["revision"])
+            # All public promotion paths use the full distribution and provenance verifier.
+            command = [sys.executable, str(ROOT / "tools/software_release.py"), "--revision", args.revision,
+                       "--verify", str(args.assets)]
+            sys.exit(subprocess.run(command).returncode)
+        result = check(ROOT, args.revision, args.action)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (KeyError, TypeError, AttributeError, ValueError, OSError) as err:
         parser.exit(1, f"Rejected: {err}\n")
