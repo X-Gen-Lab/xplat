@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 from rc_inventory import KERNEL, KERNEL_COMMIT, KERNEL_HASH, REPO_URL, UNKNOWN, expected, identifier, json_data, package, relative, require
 from xplat_engine.archive_inputs import _read
+from xplat_engine.notices import gnu_linked_files, sdcc_linked_objects
 from xplat_engine.product import _encoded, _verify, load_product
 
 from release_layout import Layout, sdk_members, summaries, target_evidence, unpack_sdk
@@ -262,8 +263,7 @@ def linked_inputs(src, inv, sid, lock, link_map):
                 tool = inv.pkg("Tool", name + record["sha256"], name, record.get("version", UNKNOWN),
                                digest=record["sha256"])
                 inv.relations.add((tool, "BUILD_TOOL_OF", sid))
-        loaded = {PurePosixPath(m).name for m in re.findall(r"^LOAD (.+)$", link_map, re.M)}
-        selected = set(re.findall(r"([^\s/()]+\.a)\([^()]+\)", link_map))
+        selected = gnu_linked_files(tools, link_map)
         avr = None
         if tools["compiler_target"] == "avr":
             avr = inv.pkg("Upstream", "avr-libc", "avr-libc", UNKNOWN, location="https://github.com/avrdudes/avr-libc",
@@ -273,7 +273,7 @@ def linked_inputs(src, inv, sid, lock, link_map):
             inv.relations.add((sid, "DEPENDS_ON", avr))
         for path, digest in tools["runtime_files"].items():
             name = PurePosixPath(path).name
-            linked = name in selected or (name.endswith(".o") and name in loaded)
+            linked = name in selected
             license_name = UNKNOWN
             notes = "Locked GNU toolchain input."
             if name == "libgcc.a":
@@ -295,7 +295,7 @@ def linked_inputs(src, inv, sid, lock, link_map):
     notice = json_data(src.blob("licenses/SDCC-MCS51-runtime.json"))
     for name, digest in notice["license_texts"].items():
         expected(src.blob("licenses/" + relative(name)), digest, name)
-    linked = dict((obj, lib) for lib, obj in re.findall(r"^sdcc-lib/([\w.-]+\.lib)\s+\[ ([\w.-]+\.rel) \]", link_map, re.M))
+    linked = sdcc_linked_objects(link_map)
     matches = [v for v in notice["versions"] if {k: o["library"] for k, o in v["objects"].items()} == linked
                and all(tools["libraries"].get(k) == h for k, h in v["libraries"].items())]
     require(len(matches) == 1, "linked SDCC runtime objects do not match the reviewed license record")
@@ -323,7 +323,8 @@ def robot(src, inv, product, archive, members, matrix, origin, kernel):
             "expected four robot images")
     raw_lock = members["product.lock"]
     require(json_data(raw_lock)["descriptor_sha256"] == sha(canonical), "product descriptor drift")
-    _verify(io.BytesIO(archive), raw_lock, canonical, rows, members["inventory.json"])
+    _verify(io.BytesIO(archive), raw_lock, canonical, rows, members["inventory.json"],
+            read_notice=lambda name: src.blob("licenses/" + name))
     product_notices = "notices" in json_data(src.blob("schemas/product.schema.json"))["properties"]
     if product_notices:
         required = {"FreeRTOS-Kernel.txt", "FreeRTOS-Kernel-attribution.txt", "avr-libc.txt",

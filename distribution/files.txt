@@ -150,6 +150,7 @@ licenses/SDCC-MCS51-runtime.json
 licenses/SDCC-MCS51-runtime.txt
 licenses/Universal-Boot-MIT.txt
 licenses/avr-libc.txt
+licenses/source-archive-notices.json
 packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz
 packages/cache/g474boot-sources.tar.gz
 planning/backlog.json
@@ -329,6 +330,7 @@ xplat_engine/hardware.py
 xplat_engine/legacy.py
 xplat_engine/link_probes.py
 xplat_engine/manifest.py
+xplat_engine/notices.py
 xplat_engine/paths.py
 xplat_engine/plugin_inputs.py
 xplat_engine/product.py

@@ -13,6 +13,10 @@ from zipfile import BadZipFile, ZIP_STORED, ZipFile, ZipInfo
 from .common import file_lock, revoke_test_outputs
 from .manifest import _parse_document
 from .executors import validate_report
+from .notices import validate_image_notices
+
+PRODUCT_LOCK = "xplat-product-lock-v2"
+LOCK_FORMATS = {"xplat-product-lock-v1", PRODUCT_LOCK}
 
 PRODUCT_RECEIPT = "xplat-product-build-v2"
 PRODUCT_PROOF = ".xplat-product-test.json"
@@ -126,7 +130,7 @@ def _configure(path, root, out, product_hash, canonical, rows, notices):
             image_dir = stage / row["id"]
             _run(row, path, root, image_dir, "configure", locked=False)
             images.append(_configuration(row, image_dir))
-        lock = {"format": "xplat-product-lock-v1", "product_sha256": product_hash,
+        lock = {"format": PRODUCT_LOCK, "product_sha256": product_hash,
                 "descriptor_sha256": _digest(canonical), "images": images}
         if notices:
             lock["notices"] = notices
@@ -155,7 +159,7 @@ def _zip_file(archive, name, data):
     archive.writestr(info, data, compress_type=ZIP_STORED)
 
 
-def _verify(archive_path, raw_lock, canonical_product, rows, reference):
+def _verify(archive_path, raw_lock, canonical_product, rows, reference, *, read_notice=None, issuing=False):
     """Check the closed member set against the local build receipt and frozen IR."""
     receipt = json.loads(reference)
     _require(receipt.get("format") in {"xplat-product-build-v1", PRODUCT_RECEIPT},
@@ -169,6 +173,7 @@ def _verify(archive_path, raw_lock, canonical_product, rows, reference):
                      "product archive identity or lock mismatch")
             _require(archive.read("inventory.json") == reference, "product inventory differs from the build receipt")
             lock = json.loads(raw_lock)
+            _require(lock.get("format") in LOCK_FORMATS, "unknown product lock format")
             notices = lock.get("notices", {})
             _require(isinstance(notices, dict) and notices.keys() == json.loads(canonical_product).get("notices", {}).keys(),
                      "product notice inventory differs from descriptor")
@@ -191,9 +196,14 @@ def _verify(archive_path, raw_lock, canonical_product, rows, reference):
                          observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 _require(files.get("build-ir.json") == config["ir_sha256"] and
                          files.get("platform.lock") == config["lock_sha256"], f"{key}: image lock differs")
-                _identity(json.loads(archive.read(f"images/{key}/build-ir.json")), row)
+                plan = json.loads(archive.read(f"images/{key}/build-ir.json"))
+                _identity(plan, row)
                 image_lock = json.loads(archive.read(f"images/{key}/platform.lock"))
                 _require(image_lock.get("plan_sha256") == config["ir_sha256"], f"{key}: lock is not bound to this IR")
+                if issuing or lock["format"] == PRODUCT_LOCK:
+                    _require(read_notice is not None, "missing reviewed product notice source")
+                    link_map = archive.read(f"images/{key}/link.map").decode() if "link.map" in files else ""
+                    validate_image_notices(read_notice, key, plan, image_lock, link_map, notices)
                 for name, sha in files.items():
                     _require(name == Path(name).name and name not in {".", ".."}, f"unexpected file name: {name}")
                     entry = "images/" + key + "/" + name
@@ -239,16 +249,16 @@ def _publish_package(out, name, draft, receipt):
     return result
 
 
-def _verify_detached(path, expected, canonical, rows):
+def _verify_detached(path, expected, canonical, rows, read_notice):
     _require(isinstance(expected, str) and re.fullmatch(r"[a-fA-F0-9]{64}", expected), "invalid SHA-256")
     _require(_digest(path.read_bytes()) == expected.lower(), "archive digest mismatch")
     try:
         with ZipFile(path) as bundle:
             raw, receipt = bundle.read("product.lock"), bundle.read("inventory.json")
         config = json.loads(raw)
-        _require(config.get("format") == "xplat-product-lock-v1" and config.get("descriptor_sha256") == _digest(canonical),
+        _require(config.get("format") in LOCK_FORMATS and config.get("descriptor_sha256") == _digest(canonical),
                  "product descriptor or lock mismatch")
-        _verify(path, raw, canonical, rows, receipt)
+        _verify(path, raw, canonical, rows, receipt, read_notice=read_notice)
     except (KeyError, BadZipFile) as error:
         raise ValueError(f"invalid product archive: {error}") from error
     return path
@@ -274,11 +284,14 @@ def _selected_images(command, path, root, store, rows, configs, stack):
 def action(command, product_path, platform_root, out_dir=None, locked=False, archive=None, expected_sha256=None):
     """Configure component projects, build their locked images and publish a complete product."""
     path, root = Path(product_path).resolve(), Path(platform_root).resolve()
+    def read_notice(name):
+        return (root / "licenses" / name).read_bytes()
+
     _require(command in {"configure", "build", "test", "package", "verify"}, f"unsupported product action {command}")
     if command == "verify" and expected_sha256 is not None:
         _require(archive is not None, "detached verification needs --archive")
         product, rows = load_product(path, root, verify_only=True)
-        return _verify_detached(Path(archive), expected_sha256, _encoded(product), rows)
+        return _verify_detached(Path(archive), expected_sha256, _encoded(product), rows, read_notice)
     product_id = None
     if out_dir is None:
         try:
@@ -311,7 +324,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
             except (KeyError, BadZipFile) as error:
                 raise ValueError(f"invalid product archive: {error}") from error
             _require(json.loads(published_lock).get("descriptor_sha256") == _digest(canonical), "different product descriptor")
-            _verify(archive_path, published_lock, canonical, rows, published.read_bytes())
+            _verify(archive_path, published_lock, canonical, rows, published.read_bytes(), read_notice=read_notice)
             return archive_path
         notices = {name: _manifest_path(ref, path, root).read_bytes() for name, ref in product.get("notices", {}).items()}
         _require(all(data.strip() for data in notices.values()), "empty product notice")
@@ -321,7 +334,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
         _require(lock_file.is_file(), "product lock missing; configure the product first")
         raw = lock_file.read_bytes()
         config = json.loads(raw)
-        _require(config.get("format") == "xplat-product-lock-v1" and config.get("product_sha256") == _digest(spec),
+        _require(config.get("format") in LOCK_FORMATS and config.get("product_sha256") == _digest(spec),
                  "product lock mismatch: configure the changed product")
         _require(config.get("notices", {}) == notice_hashes, "product notice changed: configure the product again")
         store = out / "configurations" / _digest(raw)
@@ -354,7 +367,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                     for key, files in sorted(images.items()):
                         for filename in sorted(files):
                             _zip_file(bundle, f"images/{key}/{filename}", (snapshots[key] / filename).read_bytes())
-                _verify(draft, raw, canonical, rows, receipt)
+                _verify(draft, raw, canonical, rows, receipt, read_notice=read_notice, issuing=True)
                 _publish_package(out, name, draft, receipt)
         _atomic(receipt_file, receipt)
         if command == "test":

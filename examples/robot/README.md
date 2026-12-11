@@ -25,4 +25,6 @@ xplat verify --product product.json --archive robot-lab-0.3.0.zip --sha256 "$TRU
 
 包中 `product.lock` 固定依赖顺序和每个镜像摘要，`inventory.json` 将执行回执关联到固件，`images/<id>/` 保存可执行文件、链接图、资源及实际构建输入。镜像的可烧录格式随目标变化。该工程只有软件执行证据，实板供电、通信时序、调试授权和量产资格按具体产品验收。
 
-产品维护者在可选的 `notices` 中登记随固件交付的声明。键是 ZIP 内 `notices/` 下的文件名，值可指向产品工程文件或已安装的 `@xplat/` 文件。configure 冻结正文摘要，package 随固件写入原文。独立 verify 只需要交付包、产品描述及可信摘要。本例包含该四板组合使用的 FreeRTOS、AVR、SDCC 和 GCC 声明。XPlat 自有源码的使用及再分发许可仍需取得权利人授权。
+产品维护者在 `notices` 中登记随固件交付的声明。键是 ZIP 内 `notices/` 下的文件名，值可指向产品工程文件或已安装的 `@xplat/` 文件。configure 冻结正文摘要，package 随固件写入原文。打包时从选中的归档 SHA-256 和成员、链接图及运行库锁检查已登记的 FreeRTOS、avr-libc、GCC 与 SDCC 通知。缺件或同名异文会报出镜像及所需文件。仓外工程使用相同检查，新加入或更换的第三方输入仍需评审其条款和相应通知。[已评审源码归档](../../licenses/source-archive-notices.json)
+
+同一归档中的端口可能适用不同条款。使用已登记归档的新成员时，先按成员原文补充已评审的通知映射，再打包。例如，G474 目前使用的 24 份 FreeRTOS 源码及头文件共享 Amazon 的 MIT 权利声明。独立 verify 使用交付包、产品描述及可信摘要，依照所用 XPlat 版本内置的通知原文核验 v2 产品锁。v1 历史包沿用当时的完整性契约。XPlat 自有代码的公开发行和下游使用范围见[分发授权](../../distribution/README.md)。
