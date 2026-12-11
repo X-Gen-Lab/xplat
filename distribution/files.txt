@@ -279,6 +279,7 @@ tools/check_gates.py
 tools/ci/esp-idf-python312-ubuntu24.txt
 tools/ci/native-environment.sh
 tools/ci/native-python-inputs.py
+tools/ci/ubuntu-snapshot.sh
 tools/ci/wheel-build-python312-ubuntu24.txt
 tools/ci/zephyr-python312-ubuntu24.txt
 tools/composition.py
