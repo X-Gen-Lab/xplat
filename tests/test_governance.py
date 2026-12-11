@@ -23,13 +23,18 @@ class PromotionTests(unittest.TestCase):
         self.git("init", "-q")
         self.git("config", "user.name", "Fixture")
         self.git("config", "user.email", "fixture@example.invalid")
-        self.write("base", b"baseline")
-        base = self.commit()
         original = Path(__file__).resolve().parents[1]
         self.plan = json.loads((original / "planning/iteration.json").read_bytes())
+        self.backlog = json.loads((original / "planning/backlog.json").read_bytes())
+        milestone = self.plan["milestone"]
+        self.task_ids = [k["id"] for k in self.backlog["tasks"] if k["milestone"] == milestone]
+        if "distribution_authorization" in self.plan:
+            self.write("planning/backlog.json", dict(self.backlog, tasks=[
+                k for k in self.backlog["tasks"] if k["milestone"] != milestone]))
+        self.write("base", b"baseline")
+        base = self.commit()
         self.plan["baseline"] = base
         self.plan["defects"] = []
-        self.backlog = json.loads((original / "planning/backlog.json").read_bytes())
         for name in self.plan["authorities"].values():
             self.write(name, b"fixture authority")
         for task in self.backlog["tasks"]:
@@ -38,6 +43,9 @@ class PromotionTests(unittest.TestCase):
                 for name in task["evidence"]:
                     self.write(name, b"fixture evidence")
         self.write("evidence/testing/result.txt", b"fixture independent observation")
+        if "distribution_authorization" in self.plan:
+            self.write("VERSION", self.plan["version"].encode())
+            self.authorize("VERIFIED")
         self.write("planning/iteration.json", self.plan)
         self.write("planning/backlog.json", self.backlog)
         self.source = self.commit()
@@ -81,9 +89,33 @@ class PromotionTests(unittest.TestCase):
     def gate(self, action):
         return gate.check(self.root, "HEAD", action)
 
+    def authorize(self, state):
+        name = self.plan["distribution_authorization"]
+        authorization = json.loads((Path(__file__).resolve().parents[1] / name).read_bytes())
+        evidence = "evidence/testing/fixture-rights.txt"
+        self.write(evidence, b"Synthetic decision for this temporary unit-test Git tree only.")
+        authorization.update(state=state, evidence={"path": evidence, "sha256": sha((self.root / evidence).read_bytes())}
+                             if state == "VERIFIED" else None)
+        self.write(name, authorization)
+
     def test_release_accepts_independent_committed_observations(self):
         self.approve()
-        self.assertEqual(len(self.gate("release")["accepted"]), 10)
+        self.assertEqual(set(self.gate("release")["accepted"]), set(self.task_ids))
+
+    def test_recovery_requires_rights_and_p2_disposition_before_promotion(self):
+        self.authorize("BLOCKED")
+        self.commit()
+        self.assertEqual(self.gate("validate")["public_distribution"], "BLOCKED")
+        for action in ("public-distribution", "candidate", "release"):
+            with self.assertRaisesRegex(ValueError, "authorization"):
+                self.gate(action)
+        self.authorize("VERIFIED")
+        self.plan["defects"] = [dict(id="P2-risk", state="INDEPENDENTLY_VERIFIED", severity="P2", task=self.task_ids[0],
+                                     problem="fixture problem", evidence="evidence/testing/result.txt")]
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "P2-risk"):
+            self.gate("candidate")
 
     def test_absent_receipt_missing_evidence_and_spurious_task(self):
         with self.assertRaisesRegex(ValueError, "review.json"):
@@ -137,7 +169,7 @@ class PromotionTests(unittest.TestCase):
                     self.gate("release")
 
     def test_distinct_roles_and_software_blocker(self):
-        self.plan["defects"] = [dict(id="ERR", state="OPEN", severity="P1", task="XP-049",
+        self.plan["defects"] = [dict(id="ERR", state="OPEN", severity="P1", task=self.task_ids[-1],
                                      problem="fixture problem", evidence="evidence/testing/result.txt")]
         self.write("planning/iteration.json", self.plan)
         self.commit()
@@ -165,7 +197,7 @@ class PromotionTests(unittest.TestCase):
             self.gate("validate")
 
     def test_status_and_done_require_current_evidence_and_local_blocker_resolution(self):
-        task = next(t for t in self.backlog["tasks"] if t["id"] == "XP-040")
+        task = next(t for t in self.backlog["tasks"] if t["id"] == self.task_ids[0])
         task["state"] = "DONE"
         self.write("planning/backlog.json", self.backlog)
         self.commit()
@@ -179,7 +211,7 @@ class PromotionTests(unittest.TestCase):
             self.gate("validate")
 
     def test_stage_can_finish_before_unrelated_tasks_are_reviewed(self):
-        task = next(t for t in self.backlog["tasks"] if t["id"] == "XP-040")
+        task = next(t for t in self.backlog["tasks"] if t["id"] == self.task_ids[0])
         for role in ("review", "qa"):
             rec = self.receipt(role, self.source)
             rec["checks"] = [r for r in rec["checks"] if task["id"] in self.plan["criteria"][r["criterion"]]["tasks"]]

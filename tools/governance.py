@@ -24,6 +24,8 @@ ROLES = {"chief_architect", "host_engineer", "embedded_engineer", "hardware_engi
          "documentation_engineer", "devops_engineer", *EVALUATORS.values()}
 DIGEST = re.compile(r"[0-9a-f]{64}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
+RECOVERY_STATES = {"OPEN", "REPRODUCED", "ROOT_CAUSE_CONFIRMED", "FIXED", "REGRESSION_PASSED",
+                   "INDEPENDENTLY_VERIFIED", "CLOSED", "BLOCKED", "RISK_ACCEPTED"}
 require = github_plan.fail_unless
 
 
@@ -78,8 +80,29 @@ class Tree:
 
 
 def receipt_path(plan, role):
-    version = ".".join(plan["version"].split(".")[:2])
+    version = plan["version"] if "distribution_authorization" in plan else ".".join(plan["version"].split(".")[:2])
     return f"evidence/governance/v{version}/{role}.json"
+
+
+def distribution_authorization(tree, plan):
+    """Read the rights decision committed with this candidate."""
+    path = plan.get("distribution_authorization")
+    if path is None:
+        return None  # Historical releases were governed by their own published policy.
+    decision = tree.data(path)
+    require(set(decision) == {"schema", "state", "public_scope", "decision", "evidence"} and
+            decision["schema"] == 1 and decision["state"] in {"BLOCKED", "VERIFIED"} and
+            decision["public_scope"] == "public software and downstream product redistribution" and
+            isinstance(decision["decision"], str) and decision["decision"].strip(),
+            "invalid public distribution decision")
+    evidence = decision["evidence"]
+    if decision["state"] == "VERIFIED":
+        require(isinstance(evidence, dict) and set(evidence) == {"path", "sha256"} and
+                tree.read(evidence["path"]).strip() and sha(tree.read(evidence["path"])) == evidence["sha256"],
+                "verifiable rights-holder decision required")
+    else:
+        require(evidence is None, "blocked authorization cannot cite verified rights")
+    return decision["state"]
 
 
 def same_reviewed_content(source, selected, plan):
@@ -106,6 +129,13 @@ def policy(tree, previous):
     plan, backlog = tree.data(PLAN), tree.data(BACKLOG)
     _, all_tasks, order = github_plan.validate(backlog)
     require(plan["schema"] == 1 and re.fullmatch(r"\d+\.\d+\.\d+", plan["version"]), "invalid software iteration")
+    if tuple(map(int, plan["version"].split("."))) >= (0, 4, 1):
+        require(plan.get("distribution_authorization") == "planning/distribution-authorization.json",
+                "software iteration is missing its distribution authorization")
+    recovery = distribution_authorization(tree, plan) is not None
+    if recovery:
+        require(tree.read("VERSION").decode("ascii").strip() == plan["version"],
+                "software iteration version differs from VERSION")
     roles = plan["roles"]
     require(set(roles) == ROLES and all(isinstance(p, str) and re.fullmatch(r"[a-z][a-z0-9._-]*", p) for p in roles.values()), "invalid role table")
     judges = [roles[role] for role in EVALUATORS.values()]
@@ -154,9 +184,13 @@ def policy(tree, previous):
     seen = set()
     for item in plan["defects"]:
         require(item["id"] not in seen and item["severity"] in {"P0", "P1", "P2", "P3"}
-                and item["state"] in {"OPEN", "CLOSED"} and item["problem"].strip() and item["task"] in tasks,
+                and item["state"] in (RECOVERY_STATES if recovery else {"OPEN", "CLOSED"})
+                and item["problem"].strip() and item["task"] in tasks,
                 f"invalid defect: {item['id']}")
         require(tree.read(item["evidence"]).strip(), f"missing defect evidence: {item['id']}")
+        if item["state"] == "RISK_ACCEPTED":
+            require(item["severity"] == "P2" and tree.read(item["disposition"]).strip(),
+                    f"missing authorized risk disposition: {item['id']}")
         seen.add(item["id"])
     return plan, tasks, all_tasks
 
@@ -170,6 +204,10 @@ def stage_inputs(source, tree, plan, task):
     old_plan = source.data(PLAN)
     for field in ("schema", "version", "milestone", "baseline", "roles", "authorities", "qualification_scope"):
         require(old_plan[field] == plan[field], f"reviewed stage policy changed: {field}")
+    path = plan.get("distribution_authorization")
+    if path is not None:
+        require(path == old_plan.get("distribution_authorization") and source.read(path) == tree.read(path),
+                "reviewed authorization decision changed")
     def applicable(snapshot):
         return {k: v for k, v in snapshot["criteria"].items() if task["id"] in v["tasks"]}
     require(applicable(old_plan) == applicable(plan), "reviewed stage criteria changed")
@@ -221,8 +259,16 @@ def check(root, revision, action):
         return Tree(root, ref)
     tree = at(revision)
     plan, tasks, all_tasks = policy(tree, at)
+    rights = distribution_authorization(tree, plan)
+    if action == "public-distribution":
+        require(rights == "VERIFIED", "public software distribution authorization is blocked or unavailable")
+        return {"revision": tree.revision, "version": plan["version"], "public_distribution": rights}
     done = [key for key, task in tasks.items() if task["state"] == "DONE"]
-    open_blockers = [d["id"] for d in plan["defects"] if d["state"] == "OPEN" and d["severity"] in ("P0", "P1")]
+    if rights is None:
+        open_blockers = [d["id"] for d in plan["defects"] if d["state"] == "OPEN" and d["severity"] in ("P0", "P1")]
+    else:
+        open_blockers = [d["id"] for d in plan["defects"] if d["severity"] in ("P0", "P1", "P2")
+                         and d["state"] not in {"CLOSED", "RISK_ACCEPTED"}]
     blocked_done = [d["id"] for d in plan["defects"] if d["id"] in open_blockers and d["task"] in done]
     require(not blocked_done, f"completed tasks have open blockers: {blocked_done}")
     roles = set()
@@ -235,6 +281,7 @@ def check(root, revision, action):
                 else:
                     roles.add(role)
     if action in {"candidate", "release"}:
+        require(rights in {None, "VERIFIED"}, "public software distribution authorization BLOCKED")
         require(not open_blockers, f"open software blockers: {open_blockers}")
         required = {"REVIEW", "DONE"} if action == "candidate" else {"DONE"}
         require(all(t["state"] in required for t in tasks.values()), f"tasks outside required states {sorted(required)}")
@@ -245,6 +292,7 @@ def check(root, revision, action):
         if role in roles:
             receipt(role, tree, plan, at)
     return dict(revision=tree.revision, version=plan["version"], scope="software", action=action, accepted=done,
+                public_distribution=rights,
                 tasks={k: t["state"] for k, t in tasks.items()}, blockers=open_blockers,
                 actionable=[k for k, t in tasks.items() if t["state"] not in {"DONE", "BLOCKED"}
                             and all(github_plan.completed(all_tasks[p]) for p in t["depends_on"])],
@@ -290,7 +338,7 @@ def verify_assets(directory, plan, revision):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("status", "validate", "candidate", "release"):
+    for name in ("status", "validate", "candidate", "release", "public-distribution"):
         p = sub.add_parser(name)
         p.add_argument("--revision", default="HEAD", help="committed Git tree to check")
         if name == "release":

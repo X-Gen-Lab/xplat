@@ -153,6 +153,7 @@ licenses/avr-libc.txt
 packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz
 packages/cache/g474boot-sources.tar.gz
 planning/backlog.json
+planning/distribution-authorization.json
 planning/iteration.json
 planning/main-ruleset.json
 planning/qualification.json

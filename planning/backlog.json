@@ -39,6 +39,11 @@
       "id": "V04",
       "title": "v0.4.0 系统治理与通用 SDK 基础",
       "description": "独立平台架构、工程规范、可组合设备与可核验的软件交付。实物和生产仍按产品资格台账验收。"
+    },
+    {
+      "id": "V04-R",
+      "title": "v0.4 软件恢复",
+      "description": "收敛原终审及后续缺陷，授权与签收按候选独立核验。"
     }
   ],
   "tasks": [
@@ -1000,6 +1005,94 @@
       ],
       "role": "Release Manager",
       "state": "DONE"
+    },
+    {
+      "id": "XP-050",
+      "title": "执行回执与产品资格",
+      "milestone": "V04-R",
+      "area": "host",
+      "role": "host_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md"
+      ],
+      "state": "TESTING"
+    },
+    {
+      "id": "XP-051",
+      "title": "构建锁与输入闭包",
+      "milestone": "V04-R",
+      "area": "host",
+      "role": "host_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md"
+      ],
+      "state": "TESTING"
+    },
+    {
+      "id": "XP-052",
+      "title": "物理内存预算与所有权复验",
+      "milestone": "V04-R",
+      "area": "hardware",
+      "role": "hardware_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md"
+      ],
+      "state": "TESTING"
+    },
+    {
+      "id": "XP-053",
+      "title": "供应链、授权与发行来源",
+      "milestone": "V04-R",
+      "area": "devops",
+      "role": "devops_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "核验通知、环境、权利决策、远端保护和同修订 CI。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md"
+      ],
+      "state": "BLOCKED"
+    },
+    {
+      "id": "XP-054",
+      "title": "最终候选独立重建与签收",
+      "milestone": "V04-R",
+      "area": "quality",
+      "role": "chief_architect",
+      "depends_on": [
+        "XP-050",
+        "XP-051",
+        "XP-052",
+        "XP-053"
+      ],
+      "acceptance": [
+        "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md"
+      ],
+      "state": "BLOCKED"
     }
   ]
 }

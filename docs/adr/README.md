@@ -8,6 +8,7 @@ ADR 说明两个以上合理选择之间的长期取舍。API、数据模型或�
 | ADR-0006 | Accepted | 权威事实、六子系统、公共知识与版本化证据的边界。[决策](0006-authority-and-boundaries.md) |
 | ADR-0007 | Accepted | 可断网阅读、搜索和复核的文档构建。[决策](0007-offline-documentation.md) |
 | ADR-0008 | Proposed | 可达 Provider 的固定资源申请及两种 UART 契约的迁移。[决策](0008-provider-hardware-claims.md) |
+| ADR-0009 | Proposed | 执行镜像、产品测试与公开发行证据的事务边界。[决策](0009-execution-and-release-evidence.md) |
 
 每项决策使用 `NNNN-kebab-case.md`。标题给出 ID 和主题，正文依次写状态、日期、关联 Issue/PR、背景、候选选择、决定、收益与代价、验证和后续条件。提案状态为 Proposed，合并的独立评审确认后为 Accepted，放弃为 Rejected。替代旧决定时，写新 ADR，将旧条目标为 Superseded 并双向链接。已发布版本的原始理由由相应标签保留。
 

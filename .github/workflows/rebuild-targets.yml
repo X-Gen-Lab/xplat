@@ -10,6 +10,9 @@ on:
         type: boolean
         default: false
     outputs:
+      revision:
+        description: Git revision checked out and assembled by this builder
+        value: ${{ jobs.rebuild.outputs.revision }}
       sums_digest:
         description: SHA-256 of SHA256SUMS for the complete candidate
         value: ${{ jobs.rebuild.outputs.sums_digest }}
@@ -32,6 +35,7 @@ jobs:
         - /etc/ssl/certs/ca-certificates.crt:/tmp/xplat-bootstrap-ca.pem:ro
     timeout-minutes: 35
     outputs:
+      revision: ${{ steps.source.outputs.revision }}
       inventory: ${{ steps.build.outputs.digest }}
       sums_digest: ${{ steps.build.outputs.sums_digest }}
     steps:
@@ -39,6 +43,7 @@ jobs:
         shell: bash
         env:
           DEBIAN_FRONTEND: noninteractive
+          BUILDER: ${{ inputs.builder }}
         run: |
           set -euo pipefail
           cat > /etc/apt/sources.list.d/ubuntu.sources <<'SOURCES'
@@ -58,6 +63,9 @@ jobs:
             if [[ "$delay" == 15 ]]; then exit 1; fi
           done
           packages=(git ca-certificates make gcc libc6-dev python3 python3-yaml python3-coverage python3-build python3-pip python3-setuptools python3-wheel python3-venv jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev gcc-riscv64-unknown-elf sdcc sdcc-libraries sdcc-ucsim libsimavr-dev libelf-dev curl libicu74 libglib2.0-0t64 libfontconfig1)
+          if [[ "$BUILDER" == first ]]; then
+            packages+=(g++ cmake pandoc graphviz clang-format-14 openssl)
+          fi
           # The signed snapshot chooses each package and SHA-256. Fetch its exact bytes concurrently.
           apt-get "${opts[@]}" -o Acquire::ForceHash=SHA256 --print-uris -qq -y --no-install-recommends install "${packages[@]}" > /tmp/xplat-apt-uris
           awk '$1 ~ /^.https:/ {gsub(/\047/, "", $1); print $1, $2, $4}' /tmp/xplat-apt-uris |
@@ -81,6 +89,14 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Identify the checked-out revision
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(git rev-parse HEAD)
+          [[ "$revision" == "$GITHUB_SHA" ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Link an external application against both CRC providers on all three composition targets
         shell: bash
         run: |
@@ -127,6 +143,16 @@ jobs:
         with:
           pattern: native-${{ inputs.builder }}-*
           path: ${{ runner.temp }}/native-evidence
+      - name: Execute the complete engineering regression with the pinned tools
+        if: inputs.builder == 'first'
+        shell: bash
+        run: |
+          set -euo pipefail
+          XPLAT_STYLE_BASE=v0.4.0 bash tools/check.sh 2>&1 | tee "$RUNNER_TEMP/engineering.log"
+          if grep -E ' \.\.\. skipped |^OK \(skipped=' "$RUNNER_TEMP/engineering.log"; then
+            echo 'The pinned engineering workflow must run all applicable tests' >&2
+            exit 1
+          fi
       - name: Build the software candidate from an immutable checkout
         shell: bash
         env:
@@ -139,8 +165,19 @@ jobs:
           python3 tools/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
           (cd "$RUNNER_TEMP/software-release" && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/software-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
-      - name: Preserve one copy of the release for download
+      - name: Read rights decision for a publishable bundle
+        id: rights
         if: inputs.publish_bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python3 tools/governance.py public-distribution --revision HEAD; then
+            echo 'verified=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Full bundle held in the builder because public distribution is blocked.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Preserve one copy of the release for download
+        if: inputs.publish_bundle && steps.rights.outputs.verified == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: xplat-software-release

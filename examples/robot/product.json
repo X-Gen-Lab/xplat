@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "product",
   "id": "robot-lab",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "notices": {
     "FreeRTOS-Kernel-attribution.txt": "@xplat/licenses/FreeRTOS-Kernel-attribution.txt",
     "FreeRTOS-Kernel.txt": "@xplat/licenses/FreeRTOS-Kernel.txt",

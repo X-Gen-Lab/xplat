@@ -2,7 +2,7 @@ name: External component consumption
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'recovery/**']
   workflow_dispatch:
 permissions:
   contents: read

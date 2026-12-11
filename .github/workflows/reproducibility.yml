@@ -2,7 +2,7 @@ name: Independent firmware rebuild
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'recovery/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +11,7 @@ jobs:
     uses: ./.github/workflows/rebuild-targets.yml
     with:
       builder: first
-      publish_bundle: true
+      publish_bundle: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
   second:
     uses: ./.github/workflows/rebuild-targets.yml
     with:
@@ -29,8 +29,11 @@ jobs:
           SECOND: ${{ needs.second.outputs.inventory }}
           SUMS_FIRST: ${{ needs.first.outputs.sums_digest }}
           SUMS_SECOND: ${{ needs.second.outputs.sums_digest }}
+          REVISION_FIRST: ${{ needs.first.outputs.revision }}
+          REVISION_SECOND: ${{ needs.second.outputs.revision }}
         run: |
           set -euo pipefail
+          [[ "$REVISION_FIRST" =~ ^[a-f0-9]{40}$ && "$REVISION_FIRST" == "$REVISION_SECOND" && "$REVISION_FIRST" == "$GITHUB_SHA" ]]
           [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
           [[ "$SUMS_FIRST" =~ ^[a-f0-9]{64}$ && "$SUMS_FIRST" == "$SUMS_SECOND" ]]
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg revision "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \

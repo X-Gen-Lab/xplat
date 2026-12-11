@@ -44,7 +44,9 @@ T1 静态检查，T2 单元，T3 公共契约，T4 工程集成，T5 已链接�
 
 ## 受审修订与软件发布门
 
-每个版本使用三份受控签收记录，目录由版本确定。此次为 `evidence/governance/v0.4/`。Review 与 QA 在真正复跑后各提交一份 JSON。每条结论写 criterion、command、observed、evidence、sha256。相对路径及摘要绑定到受审提交里的常规文件。实现者、审查者、QA 与发布经理的参与者记录随源码一并审核。第三份 release.json 由发布经理核对前两份实际回执，登记其原始摘要和判定。
+每个版本使用三份受控签收记录，目录由版本确定。原标签的历史签收在 `evidence/governance/v0.4/`。恢复候选采用完整版本的 `evidence/governance/v0.4.1/`。Review 与 QA 在真正复跑后各提交一份 JSON。每条结论写 criterion、command、observed、evidence、sha256。相对路径及摘要绑定到受审提交里的常规文件。实现者、审查者、QA 与发布经理的参与者记录随源码一并审核。第三份 release.json 由发布经理核对前两份实际回执，登记其原始摘要和判定。
+
+恢复迭代要求可核验的权利人决策才可进入候选或发行签收。权利文件和关闭依据属于受审树，P0／P1 未关闭以及 P2 未关闭或正式处置均阻止晋级。托管工程 CI 记录技术结果，独立的候选任务继续运行同一软件门。在恢复分支验证时只保留摘要与模型证据。[授权决定](../../planning/distribution-authorization.json) · [恢复发布说明](../releases/0.4.1.md)
 
 阶段任务可以先于整版签收。对已进入 REVIEW 的任务，独立角色仅对其适用条件出具相同格式回执，路径为当版目录下的 `stages/XP-编号/review.json` 或 `qa.json`。受审条件、角色、任务定义和该任务列出的证据必须保持一致。阶段签收解锁 DAG 的后继工作。整版 candidate 与 release 要求重新核验完整受审源码和全部标准。
 

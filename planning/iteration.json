@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "0.4.0",
-  "milestone": "V04",
-  "baseline": "b67d67e173bce9e3c405d719e8b451ebb0a4be75",
+  "version": "0.4.1",
+  "milestone": "V04-R",
+  "baseline": "4db10e24c194e0067cf8d677993f070834979829",
   "authorities": {
     "agent": "AGENTS.md",
     "master": "docs/development/master-engineering-prompt.md",
@@ -29,227 +29,252 @@
     "release_manager": "release04"
   },
   "criteria": {
-    "vision": {
+    "execution_contract": {
       "evaluator": "review",
       "tasks": [
-        "XP-040"
+        "XP-050"
       ],
-      "condition": "项目愿景、范围、使命和路线图相互一致。"
+      "condition": "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
     },
-    "terminology": {
-      "evaluator": "review",
-      "tasks": [
-        "XP-040",
-        "XP-042"
-      ],
-      "condition": "核心术语及状态有唯一含义。"
-    },
-    "boundaries": {
-      "evaluator": "review",
-      "tasks": [
-        "XP-043",
-        "XP-044"
-      ],
-      "condition": "Host 与设备的职责、依赖和真实文件边界清晰。"
-    },
-    "single_engine": {
-      "evaluator": "review",
-      "tasks": [
-        "XP-043"
-      ],
-      "condition": "正常工程有一个执行冻结计划的核心。"
-    },
-    "external_device": {
+    "execution_failures": {
       "evaluator": "qa",
       "tasks": [
-        "XP-045",
-        "XP-046"
+        "XP-050"
       ],
-      "condition": "外部硬件和新设备类型在不改变 Resolver 的前提下编译和运行。"
+      "condition": "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
     },
-    "dependency_cycles": {
+    "input_authority": {
       "evaluator": "review",
       "tasks": [
-        "XP-043",
-        "XP-047"
+        "XP-051"
       ],
-      "condition": "正常路径无工程模块间的不合理反向依赖或导入环。"
+      "condition": "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
     },
-    "navigation": {
+    "relocated_inputs": {
       "evaluator": "qa",
       "tasks": [
-        "XP-041"
+        "XP-051"
       ],
-      "condition": "离线文档可构建、搜索、导航并定位有效入口。"
+      "condition": "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
     },
-    "authority": {
+    "physical_resource_policy": {
       "evaluator": "review",
       "tasks": [
-        "XP-041",
-        "XP-042"
+        "XP-052"
       ],
-      "condition": "事实有明确维护者和可检验的权威来源。"
+      "condition": "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
     },
-    "docs_behavior": {
+    "resource_and_model_probes": {
       "evaluator": "qa",
       "tasks": [
-        "XP-041",
-        "XP-049"
+        "XP-052"
       ],
-      "condition": "干净安装后的 CLI 与文档中可执行示例一致。"
+      "condition": "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
     },
-    "standards": {
+    "distribution_and_ci": {
       "evaluator": "review",
       "tasks": [
-        "XP-042",
-        "XP-044"
+        "XP-053"
       ],
-      "condition": "技术栈、命名、ABI 和错误行为有正式约定。"
+      "condition": "核验通知、环境、权利决策、远端保护和同修订 CI。"
     },
-    "versions": {
+    "artifact_origin": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-053"
+      ],
+      "condition": "核验通知、环境、权利决策、远端保护和同修订 CI。"
+    },
+    "qualification_scope": {
       "evaluator": "review",
       "tasks": [
-        "XP-042",
-        "XP-049"
+        "XP-054"
       ],
-      "condition": "平台、软件包、API、硬件修订、清单和 IR 的兼容规则明确。"
+      "condition": "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
     },
-    "packages": {
-      "evaluator": "review",
-      "tasks": [
-        "XP-045",
-        "XP-046",
-        "XP-048"
-      ],
-      "condition": "组件、硬件、Runtime 和 Provider 扩展有真实输入与验证入口。"
-    },
-    "target_regression": {
+    "eight_target_rebuild": {
       "evaluator": "qa",
       "tasks": [
-        "XP-047",
-        "XP-049"
+        "XP-054"
       ],
-      "condition": "已承诺的宿主、芯片及原生 SDK 元组有构建和相应级别执行证据。"
-    },
-    "external_consumer": {
-      "evaluator": "qa",
-      "tasks": [
-        "XP-044",
-        "XP-048"
-      ],
-      "condition": "新写的独立消费者通过真实编译、链接与执行，并验证失败场景。"
-    },
-    "evidence_levels": {
-      "evaluator": "qa",
-      "tasks": [
-        "XP-040",
-        "XP-049"
-      ],
-      "condition": "软件、模型、物理和生产记录分开，缺失外部条件保留阻塞状态。"
-    },
-    "reproducible": {
-      "evaluator": "qa",
-      "tasks": [
-        "XP-049"
-      ],
-      "condition": "干净目录可独立重建可安装的软件和参考产品，工件可离线核验。"
+      "condition": "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
     }
   },
   "defects": [
     {
-      "id": "GOV-01",
+      "id": "ENG-EXEC",
       "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "evidence": "evidence/v0.4/independent-review/rounds.md",
-      "problem": "原计划一致性检查接受缺少软件证据的 DONE，无法独立判定晋级。"
+      "task": "XP-050",
+      "problem": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
     },
     {
-      "id": "ENG-01",
+      "id": "ENG-ENTRY",
       "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-043",
-      "evidence": "evidence/v0.4/independent-review/rounds.md",
-      "problem": "正常安装入口回调仓库根 CLI，冻结计划执行器位于脚本层。"
+      "task": "XP-050",
+      "problem": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
     },
     {
-      "id": "DEV-01",
+      "id": "ENG-PLUGIN",
       "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-045",
-      "evidence": "evidence/v0.4/independent-review/rounds.md",
-      "problem": "静态代码生成硬编码 UART 类型，仓外新设备契约无法接入。"
+      "task": "XP-051",
+      "problem": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
     },
     {
-      "id": "DOC-01",
+      "id": "H1",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "H2",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "H3",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "H4",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "DEV-RESOURCE",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "DEV-UART",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "NAT-1",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "SUP-01",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "SUP-02",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "公开双构建的两条链复用同一对原生执行结果",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "SUP-03",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "SUP-04",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "SUP-06",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "DEV-POSIX",
       "severity": "P2",
-      "state": "CLOSED",
-      "task": "XP-041",
-      "evidence": "evidence/v0.4/independent-qa/observations.json",
-      "problem": "缺少单一治理与离线文档入口，设计与历史资料混用。"
+      "task": "XP-052",
+      "problem": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
     },
     {
-      "id": "DIST-01",
+      "id": "QA-TX-TEST",
       "severity": "P2",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "evidence": "evidence/v0.4/independent-qa/observations.json",
-      "problem": "原发行工具混用平台及示例产品版本，无法独立交付新平台。"
+      "task": "XP-052",
+      "problem": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
     },
     {
-      "id": "DEV-02",
+      "id": "DOC-COVER",
       "severity": "P2",
-      "state": "CLOSED",
-      "task": "XP-046",
-      "problem": "仓外嵌套公开头名称与编译器实际 include 搜索路径不一致。",
-      "evidence": "evidence/v0.4/independent-review/rounds.md"
+      "task": "XP-054",
+      "problem": "发行说明把十个指定文件的计数描述为函数路径覆盖",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
     },
     {
-      "id": "REL-02",
-      "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "problem": "初版在同一作业中给候选验证代码写权限。",
-      "evidence": "evidence/v0.4/independent-review/rounds.md"
-    },
-    {
-      "id": "GOV-02",
-      "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "problem": "独立回执曾接受空证据，以及带空格的重复角色 ID。",
-      "evidence": "evidence/v0.4/independent-review/rounds.md"
-    },
-    {
-      "id": "GOV-03",
-      "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "problem": "单项有未结 P1 或缺少回执时，早期状态报告仍可能显示已接受。",
-      "evidence": "evidence/v0.4/independent-review/rounds.md"
-    },
-    {
-      "id": "REL-03",
-      "severity": "P1",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "problem": "初版草稿晋级只核对双构建，遗漏同修订 Host、文档和上游 CI。",
-      "evidence": "evidence/v0.4/independent-release/README.md"
-    },
-    {
-      "id": "REL-04",
+      "id": "DOC-SDK",
       "severity": "P2",
-      "state": "CLOSED",
-      "task": "XP-049",
-      "problem": "双构建回执只在临时 CI 工件中保留，长期验收缺少持久复验入口。",
-      "evidence": "tests/test_release_staging.py",
-      "disposition": "草稿写入前后均将 Release 正文内永久回执与该次 CI 原始字节复核。最终发布另由发行经理在 GitHub 渠道独立读回。"
+      "task": "XP-054",
+      "problem": "独立 C SDK 文档让用户运行归档不存在的脚本",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "SUP-07",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "受测原生构建环境中，4 种 Python 包版本命中已知公告，部分更新受 ESP-IDF 5.4.2 的版本上限约束",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "SUP-05",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "evidence": "docs/releases/0.4.1.md",
+      "state": "BLOCKED"
     }
   ],
   "qualification_scope": {
-    "software": "v0.4.0 工程软件",
+    "software": "v0.4.1 软件恢复候选",
     "physical_hil": "BLOCKED",
     "production": "BLOCKED",
     "prerequisites": "planning/qualification.json"
-  }
+  },
+  "distribution_authorization": "planning/distribution-authorization.json"
 }
