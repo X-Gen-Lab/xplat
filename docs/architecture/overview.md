@@ -39,18 +39,20 @@ flowchart TD
 
 箭头表示对接口或实现的依赖。Host 生成的 C 和板端程序使用相同公共头。裸机中可直接链接所选符号；有实时要求的硬件后端可直接访问寄存器，算法仍只依赖输入输出。Native-owned 工程由原生 SDK 管理启动、链接与调度时序，XPlat 锁定交给它的输入并检查结果。ESP-IDF 和 Zephyr 的原生模型范围由适配器回执限定。[原生适配](../../examples/native/README.md)
 
-### 实际目录和事实归属
+### 四个平面及目录所有权
 
-| 目录 | 读写边界 |
-|---|---|
-| `host/src/xplat_engine/` | 已安装 Python 包。清单、目标、依赖、资源、设备、后端和执行器构成 Host 代码；入口由包元数据声明。[安装入口](../../pyproject.toml) · [Host 迁移与职责](../development/host-migration.md) |
-| `platform/contracts/`、`sdk/`、`platform/components/` | 版本化契约、可独立使用的头与实现、组件/上游适配清单。新公共能力先定义行为，再增加测试和真实实现。[技术规范](../specifications/README.md) · [Universal SDK 契约](../specifications/universal-sdk.md) |
-| `platform/hardware/{architectures,cores,socs,parts,boards,targets}/`、`platform/profiles/` | 架构与板修订提供硬件事实；Target 选择 ABI、执行域、工具和后端；Profile 定义资源策略。引用关系随实际硬件组合，简单模拟目标可直接给出 SoC。[硬件格式](../../platform/schemas/hardware.schema.json) |
-| `platform/providers/`、`platform/ports/`、`platform/runtime/` | 契约的具体实现、BSP 与原生工程、执行适配和有界服务。板级实现可依赖上游 SDK；可移植组件只依赖公开契约。[运行时](../../examples/communication/runtime.md) |
-| `platform/schemas/`、`platform/dependencies/`、`host/packaging/` | 机器可读的字段定义、锁定的包缓存和分发清单。第三方包按来源与许可进入闭包。[分发边界](../../host/packaging/README.md) |
-| `examples/`、`tests/system/models/fleet/`、`tests/system/models/update/` | 可复制的消费者产品、历史多板示范、故障和升级模型。产品特定拓扑不进入通用 Resolver。[产品清单](../../products/robot-lab/product.json) |
-| `tests/`、`tools/`、`.github/workflows/` | 契约/集成回归、仓库级检查与历史交付工具、独立 CI。CLI 的最终参数以实际安装版本为准。[贡献入口](../../CONTRIBUTING.md) |
-| `engineering/governance/`、`engineering/records/`、`docs/` | 分别拥有工作包、可复核的历史记录、长期文档。新可重建的大工件挂在 CI 或发行渠道。历史摘要仍用于重建比对。[任务图](../../engineering/governance/backlog.json) |
+| 平面 | 输入、生命周期和所有者 |
+| --- | --- |
+| Host | `host/src/xplat_engine/` 从工作区读取清单，发现组件与目标，裁决资源，冻结计划，并通过 Backend 构建及 Executor 验证。CLI 由包元数据公开。 |
+| Platform | `platform/` 发布硬件、Target、Profile、Schema、组件、Provider 和依赖描述。SoC 提供物理事实，Board 只声明 PCB 连线、可达资源及修订，产品声明需求。 |
+| Device | `platform/contracts/` 定义公共行为。组件和 Provider 各自维护实现和直接测试；BSP 负责启动与链接；原生 SDK 保持启动、调度、链接和底层驱动所有权。 |
+| Engineering | `engineering/` 维护 CI、治理、分发、文档和证据。跨模块测试属于 `tests/`。例子由 `examples/` 提供，完整产品配置放在 `products/`。许可通知位于 `licenses/`。 |
+
+产品、组件和硬件输入依次经 Catalog、Resolver、静态绑定、IR、Lock、Backend、已链接镜像、
+Executor、执行回执和产品封包。候选由独立工程验证与真实授权晋级。
+[Host Engine](host-engine.md) · [Device Platform](device-platform.md)
+· [硬件模型](../specifications/hardware-model.md) · [产品模型](../specifications/product-system.md)
+· [架构宪法](constitution.md) · [依赖和质量门](dependencies.md)
 
 ### 一次变更的边界检查
 

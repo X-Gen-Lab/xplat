@@ -15,4 +15,4 @@ Engineering。历史系统运行和测试在已冻结的原始源码树上执行
 
 验收包含同源入口、已安装 wheel、实际外部 C SDK 消费者、平台数据重定位、同锁重建、
 硬件契约和资源检查以及同一候选的八目标。
-[迁移指南](../guides/migrate-to-0.5.md) · [构建与交付](../specifications/build-and-delivery.md)
+[迁移指南](../guides/migrate-to-v05.md) · [构建与交付](../specifications/build-and-delivery.md)

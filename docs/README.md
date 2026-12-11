@@ -4,7 +4,7 @@
 |---|---|
 | 第一次使用，怎样得到工作镜像？ | [九条开发路径](guides/developer.md)，每条给出前提、入口、操作与可观察结果。 |
 | 项目最终要解决什么问题？ | [愿景](vision.md)说明产品和用户，[原则](principles.md)给出遇到取舍时的判据。 |
-| 在哪一处实现一个变化？ | [总体架构](architecture/overview.md)标出六个子系统的输入输出和代码位置，[决策记录](decisions/README.md)解释理由。 |
+| 在哪一处实现一个变化？ | [总体架构](architecture/overview.md)标出四个平面与六个子系统的输入输出和代码位置，[决策记录](decisions/README.md)解释理由。 |
 | API、Schema、命令、支持声明以什么为准？ | [技术规范](specifications/README.md)链接到发布的公共头、输入模型、命令及资格记录。 |
 | 接下来做什么，谁能签收？ | [长期路线图](roadmap.md)给出版本顺序，[工程总指令](development/master-engineering-prompt.md)和[治理与发布门](development/governance.md)定义可接受的证据与分工。 |
 | 如何离线阅读、搜索、贡献文档？ | 从 Git 检出运行本页下面的构建命令。[贡献规范](../CONTRIBUTING.md) |
@@ -22,6 +22,7 @@ python3 -m unittest discover -s tests -p test_docs.py -v
 
 ## 版本与历史资料
 
+- [v0.5.0 架构收敛](releases/0.5.0.md)和[迁移指南](guides/migrate-to-v05.md)说明当前源码的布局、输入与工程入口。
 - [v0.4.1 软件恢复候选](releases/0.4.1.md)记录恢复范围、仓外操作、迁移和发行资格。
 - [v0.4 工程交付报告](v0.4/delivery.md)汇集迁移、实际八目标、资源证据与公开发行的复核方式。
 - [v0.4 软件变更与迁移](releases/0.4.0.md)解释消费者影响及候选工件；软件是否已正式发布以对应公开发行记录为准。[GitHub 发行](https://github.com/X-Gen-Lab/xplat/releases)

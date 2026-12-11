@@ -15,7 +15,7 @@ VECTORS = "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
 FIRMWARE = [
     ("host", "communication", "host", "app.elf", "host"),
     ("avr", "communication", "tiny", "app.hex", "model"),
-    ("g474-bare", "platform/hardware/dual-uart", "standard", "app.bin", "model"),
+    ("g474-bare", "hardware/dual-uart", "standard", "app.bin", "model"),
     ("g474-freertos", "communication", "standard", "app.bin", "model"),
     ("at89s52", "8051", "nano", "app.ihx", "model"),
     ("ch32v203", "riscv", "tiny", "app.bin", "model"),

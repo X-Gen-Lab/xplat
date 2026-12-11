@@ -2,7 +2,7 @@ name: External component consumption
 on:
   pull_request:
   push:
-    branches: [main, 'recovery/**']
+    branches: [main, 'recovery/**', 'refactor/v0.5-architecture-consolidation']
   workflow_dispatch:
 permissions:
   contents: read
