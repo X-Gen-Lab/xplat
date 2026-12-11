@@ -21,7 +21,7 @@ LOCK_FORMATS = {"xplat-product-lock-v1", PRODUCT_LOCK}
 
 PRODUCT_RECEIPT = "xplat-product-build-v2"
 PRODUCT_PROOF = ".xplat-product-test.json"
-PRODUCT_LOCK = ".xplat-product.lock"
+PRODUCT_LOCK_FILE = ".xplat-product.lock"
 IDENTIFIER = re.compile(r"[a-z][a-z0-9._-]{0,63}")
 
 
@@ -303,13 +303,13 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
             _require(isinstance(product_id, str) and IDENTIFIER.fullmatch(product_id), "invalid product id")
         except (OSError, ValueError):
             if command == "test":
-                revoke_test_outputs(path, None, PRODUCT_PROOF, PRODUCT_LOCK)
+                revoke_test_outputs(path, None, PRODUCT_PROOF, PRODUCT_LOCK_FILE)
             raise
     out = Path(out_dir or path.parent / "build" / product_id).resolve()
     out.mkdir(parents=True, exist_ok=True)
     lock_file, receipt_file = out / "product.lock", out / "product-build.json"
     proof = out / PRODUCT_PROOF
-    with file_lock(out / PRODUCT_LOCK), ExitStack() as images_locked:
+    with file_lock(out / PRODUCT_LOCK_FILE), ExitStack() as images_locked:
         if command == "test":
             proof.unlink(missing_ok=True)
         spec = path.read_bytes()
