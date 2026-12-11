@@ -108,7 +108,7 @@ def release(revision, destination, native):
         # changes in the caller's checkout cannot change the qualified inputs.
         runner = ("import sys; from pathlib import Path; from engineering.release.software_release import assemble; "
                   "assemble(Path(sys.argv[1]), Path(sys.argv[2]))")
-                run([sys.executable, "-c", runner, work, native], src, dict(env, PYTHONPATH=str(src / "host/src")))
+        run([sys.executable, "-c", runner, work, native], src, dict(env, PYTHONPATH=str(src / "host/src")))
         (work / "assets").rename(destination)
         print(f"Candidate at {rev} written to {destination}")
 
