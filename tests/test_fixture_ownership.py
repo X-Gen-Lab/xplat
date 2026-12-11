@@ -78,6 +78,10 @@ class OwnershipTests(unittest.TestCase):
     def test_native_boot_console_and_gateway_cannot_be_reallocated(self):
         spec = self.example('native/esp32s3')
         plan = self.solve(spec)
+        link = plan['hardware']['board']['routes']['link']
+        self.assertEqual(link['function'], 2)
+        uart1 = plan['hardware']['soc']['peripherals']['uart.UART1']
+        self.assertEqual(uart1['pinmux'], {'tx': {'gpio.GPIO17': [2]}, 'rx': {'gpio.GPIO18': [2]}})
         self.assertEqual(plan['verification']['shared']['uart.UART1'], {'owner':'product.gateway','access':'uart-peer'})
         self.assertEqual(plan['verification']['shared']['uart.UART0'], {'owner':'target.esp32s3-idf','access':'observe'})
         for resource in ['gpio.GPIO17','gpio.GPIO18','gpio.GPIO43','gpio.GPIO44','irq.UART1','uart.UART0','uart.UART1']:

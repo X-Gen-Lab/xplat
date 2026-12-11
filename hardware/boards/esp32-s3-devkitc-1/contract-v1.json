@@ -12,7 +12,7 @@
         "tx": "gpio.GPIO17",
         "rx": "gpio.GPIO18"
       },
-      "function": 0
+      "function": 2
     }
   }
 }
