@@ -468,6 +468,14 @@
       "problem": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
       "evidence": "tests/test_software_release.py",
       "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-PYC",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
     }
   ],
   "qualification_scope": {
