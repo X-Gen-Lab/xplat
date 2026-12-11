@@ -2,16 +2,16 @@
 
 产品门以授权工位和签发记录验收。当前软件发行使用[独立软件门](../development/governance.md)，包括受审源码、证据和具体工件。
 
-发起人确认历史产品协议与 Boot 尚未设计，项目负责人已记录首版工程范围并完成 XP-007。当前没有实物台架，XP-008 继续等待首板、板修订、授权工位与产品测量条件。[首版范围](new-product-baseline.md) · [资格记录](../../planning/qualification.json)
+发起人确认历史产品协议与 Boot 尚未设计，项目负责人已记录首版工程范围并完成 XP-007。当前没有实物台架，XP-008 继续等待首板、板修订、授权工位与产品测量条件。[首版范围](new-product-baseline.md) · [资格记录](../../engineering/governance/qualification.json)
 
 ## 日常 CI 与受控放行
 
 在仓库根目录运行以下命令。第一条检查 backlog 中每个已签收任务的依赖，核对资格文件的字段与引用，并打印生产阻塞项。第二条在同一记录上执行正式放行判断，遇到未签收的基线或缺失证据会以非零退出。第三条还执行其余软件、封包及仿真回归。
 
 ```sh
-python3 tools/check_gates.py
-python3 tools/check_gates.py --production
-bash tools/check.sh
+python3 engineering/quality/check_gates.py
+python3 engineering/quality/check_gates.py --production
+bash engineering/ci/check.sh
 ```
 
 资格检查工具的 PASS 仅表示命令所列判据通过。CI 日常使用预览模式，不写回任务状态。发布方需要将下述生产命令的退出码设为实际分发流程的前置条件。
@@ -22,11 +22,11 @@ bash tools/check.sh
 2. 更新 `facts`。已确认现场有获准台架时令 `bench` 为 `available`。找到历史产品及授权材料时令 `legacy` 为 `identified`；从零设计时保留 `not_designed`，在 `legacy_decision` 登记 `kind=new_design`、`scope`、`authority` 和指向批准文书的 `decision`。保留历史兼容的决定使用 `kind=historical`。范围文书需写明使用权和再分发约束。
 3. XP-008 的 `bench_scope` 指向获准的三板库存、修订、约束和恢复/试产条件文书。每条 `runs` 写明 `task`、`target`、`kind=physical`、物理板号 `serial`、实物 `revision`、台架 `fixture`、仪器 `instrument` 与上电/写入许可 `authorization`。另附两份证据引用，分别为实际烧录的 `firmware` 以及 `report`。采集人需在报告内保有对应 XP 所要求的烧写、读回、波形、供电、时序/资源或量产记录。工具核对实物元数据、文件内容摘要和签名；物理真实性及波形解读由受控证据签发方审查。
 4. 目标名为 `avr`、`g474-bare`、`g474-freertos`、`esp32s3`。XP-008 至少一块有实测，其后各项按各自的目标表签收。XP-017 的 G4 两个模式须使用同一板号和修订。XP-027 每条最终复测额外记录 `candidate_sha256`，将所验能力和工装记录绑定到实际拟交付的包。产品的 `release` 登记获准 `authority`、批准文书 `approval` 与交付包 `artifact` 两个文件引用。
-5. 冻结 backlog 原始文件及资格 JSON，将前者的 SHA-256 写入后者 `backlog_sha256`。产品受控签发服务对资格文件原始字节生成 Ed25519 分离签名；签名涵盖候选包与全部受控证据的摘要。验收方独立配置公钥及其 DER SubjectPublicKeyInfo 指纹。验收过程中保持资格、工件、信任配置和证据文件只读。生产私钥留在签发设施中。[公钥指纹与分离签名说明](../发布验签.md)
+5. 冻结 backlog 原始文件及资格 JSON，将前者的 SHA-256 写入后者 `backlog_sha256`。产品受控签发服务对资格文件原始字节生成 Ed25519 分离签名；签名涵盖候选包与全部受控证据的摘要。验收方独立配置公钥及其 DER SubjectPublicKeyInfo 指纹。验收过程中保持资格、工件、信任配置和证据文件只读。生产私钥留在签发设施中。[公钥指纹与分离签名说明](../%E5%8F%91%E5%B8%83%E9%AA%8C%E7%AD%BE.md)
 
 ```sh
-python3 tools/check_gates.py --production \
-  --record /controlled/qualification.json --backlog planning/backlog.json \
+python3 engineering/quality/check_gates.py --production \
+  --record /controlled/qualification.json --backlog engineering/governance/backlog.json \
   --signature /controlled/qualification.sig \
   --evidence-root /controlled/evidence \
   --trusted-key /trust/product-qualification.pub --key-sha256 "$APPROVED_SPKI_PIN" \

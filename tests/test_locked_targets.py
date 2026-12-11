@@ -91,7 +91,7 @@ class LockedTargetTests(unittest.TestCase):
         self.assertTrue((self.out / "current" / "build.log").is_file())
 
     def test_board_flash_dry_run_and_recorder(self):
-        from tools.locked_targets import identity
+        from engineering.history.locked_targets import identity
         from xplat import encoded
         for target, board, programmer, selector, binary, tool in [
                 ("avr", "atmega328p-16mhz-ref", "atmelice_isp", "usb:TESTONLY", "link-echo.hex", "avrdude"),
@@ -127,11 +127,11 @@ class LockedTargetTests(unittest.TestCase):
                 self.assertFalse(record.exists())
 
     def test_changed_source_in_another_checkout_is_rejected(self):
-        from tools.replay_targets import source_copy
+        from engineering.history.replay_targets import source_copy
         self.configure()
         clone = self.work / "other checkout"
         source_copy(clone, False)
-        header = clone / "sdk/include/xplat_link.h"
+        header = clone / "platform/sdk/include/xplat_link.h"
         header.write_bytes(header.read_bytes() + b"\n")
         result = subprocess.run([sys.executable, clone / "xplat.py", "restore",
                                  "--lock", self.lock, "--out-dir", self.out],

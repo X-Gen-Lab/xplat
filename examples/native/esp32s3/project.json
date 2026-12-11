@@ -5,11 +5,11 @@
   "profile": "standard",
   "application": "product.gateway",
   "manifests": [
-    "@xplat/providers/native/esp-idf/gateway.json",
-    "@xplat/components/adapters/link-v1/component.json",
-    "@xplat/sdk/include/crc16-component.json",
-    "@xplat/contracts/core/component.json",
-    "@xplat/contracts/io/component.json"
+    "@xplat/platform/providers/native/esp-idf/gateway.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/sdk/include/crc16-component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json"
   ],
   "providers": {}
 }

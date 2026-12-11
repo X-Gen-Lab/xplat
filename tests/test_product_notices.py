@@ -15,7 +15,7 @@ def notice(name):
 
 class ProductNoticesTests(unittest.TestCase):
     def test_archive_identity_requires_reviewed_bytes_despite_local_name(self):
-        target = LICENSES.parent / "hardware/targets/g474-freertos.json"
+        target = LICENSES.parent / "platform/targets/g474-freertos.json"
         digest = json.loads(target.read_bytes())["archives"][0]["sha256"]
         entry = {"id": "external-copy", "file": "project/vendor/kernel.tar.gz", "sha256": digest, "members": {"tasks.c": "e" * 64}}
         plan = {"archives": [entry], "build": {"backend": "external"}}

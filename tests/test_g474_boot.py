@@ -10,8 +10,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PORT = ROOT / "ports/g474boot"
-EVIDENCE = ROOT / "evidence/g474boot"
+PORT = ROOT / "platform/ports/g474boot"
+EVIDENCE = ROOT / "engineering/records/g474boot"
 
 
 class ModelFixtureTests(unittest.TestCase):

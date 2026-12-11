@@ -6,12 +6,12 @@
   "application": "product.diagnostics",
   "manifests": [
     "app/component.json",
-    "@xplat/contracts/device/uart/component.json",
-    "@xplat/providers/hardware/stm32g4-uart/provider.json"
+    "@xplat/platform/contracts/device/uart/component.json",
+    "@xplat/platform/providers/hardware/stm32g4-uart/provider.json"
   ],
   "providers": {},
   "hardware": {
-    "board": "@xplat/hardware/boards/nucleo-g474re/contract-v1.json",
+    "board": "@xplat/platform/hardware/boards/nucleo-g474re/contract-v1.json",
     "devices": {
       "console": {
         "route": "link",
@@ -46,7 +46,7 @@
       "fixture": {"scope": "model", "shared": {"uart.USART1": "observe", "uart.USART2": "observe"}},
       "files": {
         "probe": "@xplat/examples/hardware/dual-uart/check_model.py",
-        "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl"
+        "board": "@xplat/platform/ports/g474/simulation/nucleo-g474re.repl"
       }
     }
   },

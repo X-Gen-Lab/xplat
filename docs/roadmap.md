@@ -14,6 +14,6 @@
 
 ## 当前迭代
 
-当前是 v0.4.1 最终工程收敛。XP-050–XP-052 分别复核执行事务、构建输入闭包、物理资源与所有权。XP-053 管理供应链、授权和发布治理。XP-054 负责最终候选的完整验收、双重建和独立签收。前置条件、验收要求和状态由工程台账维护。[工作包与依赖](../planning/backlog.json) · [缺陷与验收](../planning/iteration.json) · [恢复 PR](https://github.com/X-Gen-Lab/xplat/pull/65)
+当前是 v0.4.1 最终工程收敛。XP-050–XP-052 分别复核执行事务、构建输入闭包、物理资源与所有权。XP-053 管理供应链、授权和发布治理。XP-054 负责最终候选的完整验收、双重建和独立签收。前置条件、验收要求和状态由工程台账维护。[工作包与依赖](../engineering/governance/backlog.json) · [缺陷与验收](../engineering/governance/iteration.json) · [恢复 PR](https://github.com/X-Gen-Lab/xplat/pull/65)
 
 XP-040–XP-049 属于公开 v0.4.0 的历史记录。已有上游接入、镜像和资格记录按原版本保留。HIL 由具备板卡、精确修订、测试范围和授权的产品工位验收。[历史发行](releases/0.4.0.md) · [资格验收](engineering/qualification.md)

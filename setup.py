@@ -11,16 +11,16 @@ from setuptools import setup
 from setuptools.command.build_py import build_py
 from setuptools.command.sdist import sdist
 
-from xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, members
+from host.packaging.xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, members
 
 
 class BuildPlatform(build_py):
     def run(self):
         super().run()
         root = Path.cwd()
-        dest = Path(self.build_lib) / "xplat_engine/_platform"
+        dest = Path(self.build_lib) / "host/src/xplat_engine/_platform"
         for name in [*members(root), *WHEEL_METADATA_INPUTS]:
-            if name.startswith("xplat_engine/"):
+            if name.startswith("host/src/xplat_engine/"):
                 continue
             target = dest / name
             target.parent.mkdir(parents=True, exist_ok=True)

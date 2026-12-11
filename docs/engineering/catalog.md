@@ -4,8 +4,8 @@ Host 解析器从仓库读取能力、已编入当前程序的 Provider 以及�
 
 | 输入文件 | 维护者 | 对本工程的含义 |
 |---|---|---|
-| `contracts/host-v1.json` | Host 后端维护者 | 声明 Linux x86-64 GCC 目标、应用 ID、独占资源、能力主版本、行为说明和实际编译绑定 |
-| `components/frame.demo/component.json` | 组件维护者 | 声明组件版本 0.1.0、依赖的能力主版本和独占资源 |
+| `platform/contracts/host-v1.json` | Host 后端维护者 | 声明 Linux x86-64 GCC 目标、应用 ID、独占资源、能力主版本、行为说明和实际编译绑定 |
+| `platform/components/frame.demo/component.json` | 组件维护者 | 声明组件版本 0.1.0、依赖的能力主版本和独占资源 |
 | `examples/host.json` | 应用集成者 | 选择受支持的组件、补充能力、可选地固定 Provider，并给资源指派持有者 |
 
 目录随仓库发布，解析采用 Python 标准库。在此版本中，一个 Host Make 应用对每个所用能力具有一个编入二进制的 Provider。增加另一套 CRC 实现需要先接通构建选项、源文件和契约测试，再扩展目录格式表达备选绑定。发布核查应使用黄金向量和契约测试验证行为说明与源码一致。
@@ -15,7 +15,7 @@ Host 解析器从仓库读取能力、已编入当前程序的 Provider 以及�
 | 字段 | 规则 |
 |---|---|
 | 两种元数据中的 `schema` | 格式版本，当前为整数 1。解析器拒绝未知字段、重复 JSON 键和未知格式 |
-| 组件 `id` | 与目标的 `application` 及 `components/<id>/component.json` 路径一致 |
+| 组件 `id` | 与目标的 `application` 及 `platform/components/<id>/component.json` 路径一致 |
 | 组件、Provider 的 `version` | 稳定的 `major.minor.patch` 三段数字。Provider 版本对应平台绑定实现，宿主 libc 和 sysroot 依赖另行管理 |
 | 能力 `major` 与 `contract` | 正整数行为主版本及必需的行为说明。改变 CRC 多项式、字节范围或初值等不兼容语义时，维护者须升级此主版本 |
 | 组件 `requires` | 能力 ID 到所需主版本的映射。项目额外的 `requires` 采用目标目录给出的主版本 |

@@ -25,7 +25,7 @@ int main(void) {
         with tempfile.TemporaryDirectory() as scratch:
             main = Path(scratch) / "main.c"
             main.write_text(source)
-            command = ["cc", "-std=c99", "-O0", "-I", ROOT / "sdk/include",
+            command = ["cc", "-std=c99", "-O0", "-I", ROOT / "platform/sdk/include",
                        main, "-o", Path(scratch) / "app"]
             subprocess.run(command, check=True)
             enabled = subprocess.run([*command, "-DXPLAT_LOG_ENABLED=1"],
@@ -52,13 +52,13 @@ int main(void) {
                     consumer.mkdir()
                     header = f"xplat_{name}.h"
                     shutil.copy2(prefix / "include" / header, consumer / header)
-                    shutil.copy2(ROOT / "sdk/tests" / f"{name}_test.c", consumer / "main.c")
+                    shutil.copy2(ROOT / "platform/sdk/tests" / f"{name}_test.c", consumer / "main.c")
                     subprocess.run(["cc", "-std=c99", "-Os", "-Wall", "-Wextra", "-Werror",
                                     "main.c", "-o", "app"], cwd=consumer, check=True)
                     subprocess.run([consumer / "app"], cwd=consumer, check=True)
             # Exercise both protocol instances using the installed library and
             # the public header, without adding the checkout to the include path.
-            shutil.copy2(ROOT / "sdk/tests/link_contracts.c", root / "contract.c")
+            shutil.copy2(ROOT / "platform/sdk/tests/link_contracts.c", root / "contract.c")
             subprocess.run(["cc", "-std=c99", "-I", prefix / "include", "contract.c",
                             "-L", prefix / "lib", "-lxplat_link", "-o", "contract"],
                            cwd=root, check=True)

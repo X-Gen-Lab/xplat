@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from tools.composition import resolve
+from engineering.scripts.composition import resolve
 from xplat_engine.resolver import effective_abi
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +41,7 @@ class ProductFixture(unittest.TestCase):
         write(self.product / "recorder/reading.c",
               '#include "weather/status.h"\nint main(void) { return TEMP_OK != 1; }\n')
         write(self.product / "recorder/include/weather/status.h", "#define TEMP_OK 1\n")
-        write(self.sdk / "profiles/host.json", {"schema": 1, "id":"host", "allows":[]})
+        write(self.sdk / "platform/profiles/host.json", {"schema": 1, "id":"host", "allows":[]})
 
 
 class EngineIRTests(ProductFixture):
@@ -98,7 +98,7 @@ class EngineIRTests(ProductFixture):
             resolve(self.path, self.sdk)
 
     def test_duplicate_target_rejected(self):
-        write(self.sdk / "hardware/targets/ambient-lab.json", self.target)
+        write(self.sdk / "platform/targets/ambient-lab.json", self.target)
         with self.assertRaisesRegex(ValueError, "duplicate.*ambient-lab"):
             resolve(self.path, self.sdk)
 
@@ -192,7 +192,7 @@ class TargetValidationTests(ProductFixture):
         write(self.product / "boards/lab.json", self.target)
         self.project["budget"] = {"static_ram_bytes": 900}
         write(self.path, self.project)
-        write(self.sdk / "profiles/host.json", {"schema":1, "id":"host","allows":[],
+        write(self.sdk / "platform/profiles/host.json", {"schema":1, "id":"host","allows":[],
                                                   "budget":{"flash_bytes":4096}})
         plan, _ = resolve(self.path, self.sdk)
         self.assertEqual(plan["budget"], {"static_ram_bytes":900, "flash_bytes":4096})
@@ -252,6 +252,6 @@ class TargetValidationTests(ProductFixture):
         write(self.product / "boards/lab.json", self.target)
         plan, _ = resolve(self.path, self.sdk)
         self.assertEqual(plan["modules"], ["recorder"])
-        write(self.sdk / "profiles/host.json", {"schema":1,"id":"other","allows":[]})
+        write(self.sdk / "platform/profiles/host.json", {"schema":1,"id":"other","allows":[]})
         with self.assertRaisesRegex(ValueError, "expected profile id host"):
             resolve(self.path, self.sdk)

@@ -9,9 +9,9 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "tools/factory.py"
+CLI = ROOT / "engineering/scripts/factory.py"
 AVR = "atmega328p-16mhz-ref"
-EXPECTED = hashlib.sha256((ROOT / "evidence/avr/link-echo.hex").read_bytes()).hexdigest()
+EXPECTED = hashlib.sha256((ROOT / "engineering/records/avr/link-echo.hex").read_bytes()).hexdigest()
 
 
 class FactoryTests(unittest.TestCase):

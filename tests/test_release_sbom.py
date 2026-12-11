@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile, ZipInfo
 
-from tools import release_sbom as sbom
+from engineering.release import release_sbom as sbom
 
 
 class InventoryTests(unittest.TestCase):

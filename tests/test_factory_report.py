@@ -21,7 +21,7 @@ class BatchReports(unittest.TestCase):
         self.call("order", "--order", "B1", "--target", "sensor", "--batch", "B")
 
     def call(self, *args, status=0):
-        command = [sys.executable, str(ROOT / "tools/factory.py"), "--db", str(self.db), *map(str, args)]
+        command = [sys.executable, str(ROOT / "engineering/scripts/factory.py"), "--db", str(self.db), *map(str, args)]
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
         return json.loads(result.stdout) if status == 0 else result.stderr

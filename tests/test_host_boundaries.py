@@ -83,8 +83,8 @@ class HostBoundaryTests(unittest.TestCase):
             run("configure", cwd=project)
             lock_file = project / "build/host/platform.lock"
             lock = json.loads(lock_file.read_bytes())
-            self.assertIn("xplat_engine/build.py", lock["engine"])
-            self.assertTrue(all(name.startswith("xplat_engine/") for name in lock["engine"]))
+            self.assertIn("host/src/xplat_engine/build.py", lock["engine"])
+            self.assertTrue(all(name.startswith("host/src/xplat_engine/") for name in lock["engine"]))
             sentinel.unlink()
             run("target", "list", cwd=project)
             run("doctor", "--target", "host", cwd=project)
@@ -99,6 +99,6 @@ class HostBoundaryTests(unittest.TestCase):
                                                 images=[image])))
             run("configure", "--product", product, cwd=project)
             run("build", "--locked", "--product", product, cwd=project)
-            module = engine / "xplat_engine/build.py"
+            module = engine / "host/src/xplat_engine/build.py"
             module.write_bytes(module.read_bytes() + b"\n")
             self.assertIn("lock mismatch: engine", run("build", "--locked", cwd=project, success=False))

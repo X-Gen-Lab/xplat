@@ -1,6 +1,6 @@
 # 旗舰版任务交接与工程预览
 
-执行负责人以公开 GitHub Issue 为任务单，以可重放的产物为交付依据。11 项已经达到各自验收条件。其余 17 项仍有具体的依赖、实测或接收工作。首版工程采用 link-v1，对已部署产品的历史兼容目标为空。当前没有获准的实物工位。[任务与依赖](../../planning/backlog.json) · [项目范围决策](new-product-baseline.md) · [公开里程碑](https://github.com/X-Gen-Lab/xplat/milestones)
+执行负责人以公开 GitHub Issue 为任务单，以可重放的产物为交付依据。11 项已经达到各自验收条件。其余 17 项仍有具体的依赖、实测或接收工作。首版工程采用 link-v1，对已部署产品的历史兼容目标为空。当前没有获准的实物工位。[任务与依赖](../../engineering/governance/backlog.json) · [项目范围决策](new-product-baseline.md) · [公开里程碑](https://github.com/X-Gen-Lab/xplat/milestones)
 
 ## 六个交付门
 
@@ -13,13 +13,13 @@
 | G4 多板与试产 | XP-023 在独立 Host 节点间运行真实 C 帧协议和版本协调器。XP-024 工位用 SQLite 绑定批次、身份和固件，恢复写入、读回、测试与返工。XP-025 报表可核对首测分母、恢复次数、返工和逐台结果 | 实板复测混合版本、失联、重试和所有必选节点确认。XP-025 依据获批试产批次与样本量评估实测节拍、首测良率和现场追溯。 |
 | G5 发布与维护 | XP-026 已有两台 GitHub 托管运行器的交叉重建及可核对的 SPDX 工件清单。工程预览随附代码历史、构建锁和校验值 | XP-026 冻结真实候选与经确认的板级组合。XP-027 用同一候选重跑承诺矩阵并演练恢复。XP-028 在独立生产身份及接收单位授权下签发交接。 |
 
-直接重放各专业交付可查阅 [G474 Boot 与授权恢复](../../ports/g474boot/README.md)、[S3 原生 OTA](../../ports/esp32s3/ota/README.md)、[三节点业务与事务](../../fleet/README.md) 和 [工位与批次报告](factory.md)。主线规则、服务端权限及 CI 的实际状态见 [GitHub 管理](github-sync.md)。
+直接重放各专业交付可查阅 [G474 Boot 与授权恢复](../../platform/ports/g474boot/README.md)、[S3 原生 OTA](../../platform/ports/esp32s3/ota/README.md)、[三节点业务与事务](../../tests/system/models/fleet/README.md) 和 [工位与批次报告](factory.md)。主线规则、服务端权限及 CI 的实际状态见 [GitHub 管理](github-sync.md)。
 
 ## 接手顺序
 
-1. 从公开 tag 或随发布提供的 Git bundle 取源码，运行 `bash tools/check.sh`。使用 `python3 xplat.py target list` 查看当前构建入口，按目标准备工具；运行时示例、原生工程、仿真器各有独立入口。[工程创建与调试](workspace.md) · [目标锁](locked-targets.md)
-2. 从发布资产中的 SHA256SUMS 核对下载。SDK 的构建与还原核对全部 19 个工程载荷和 7 份目标锁。通过 `python3 tools/rc_inventory.py verify` 可把实际文件和 SPDX 清单对应起来。[工程物料清单](rc-inventory.md)
-3. 工位到达后，在私有证据目录登记板号、修订、接线、电压和仪器。先执行单板身份确认、烧录和独立读回，再用串口采集器保存收发字节与坏帧观测时限。按原 G0 约定冻结业务负载、栈余量、时延和试产样本量。[串口工位](serial-bench.md) · [验收规范](../验收规范.md)
+1. 从公开 tag 或随发布提供的 Git bundle 取源码，运行 `bash engineering/ci/check.sh`。使用 `python3 xplat.py target list` 查看当前构建入口，按目标准备工具；运行时示例、原生工程、仿真器各有独立入口。[工程创建与调试](workspace.md) · [目标锁](locked-targets.md)
+2. 从发布资产中的 SHA256SUMS 核对下载。SDK 的构建与还原核对全部 19 个工程载荷和 7 份目标锁。通过 `python3 engineering/release/rc_inventory.py verify` 可把实际文件和 SPDX 清单对应起来。[工程物料清单](rc-inventory.md)
+3. 工位到达后，在私有证据目录登记板号、修订、接线、电压和仪器。先执行单板身份确认、烧录和独立读回，再用串口采集器保存收发字节与坏帧观测时限。按原 G0 约定冻结业务负载、栈余量、时延和试产样本量。[串口工位](serial-bench.md) · [验收规范](../%E9%AA%8C%E6%94%B6%E8%A7%84%E8%8C%83.md)
 4. 有板后按 G1 实拍、G2 同板双系统、G3 断电、G4 批次试产顺序附证。软件开发、独立审查与正式签发各有责任记录。生产放行命令需要实际交付包、受控签名和可查回的工位记录。[生产资格检查](qualification.md)
 
 样机标签 sample-0.1 保留原构建和工件。工程预览用于开发接入、模型测试和工位准备。工程测试密钥、公钥指纹、模型及 CI 的结果都按实际用途登记。会影响现场格式、密钥归属、硬件预算和可恢复性的设计变更在相应 Issue 中与发起方对齐。

@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "docs/engineering/registry-example"
-ARTIFACTS = ROOT / "evidence/registry"
+ARTIFACTS = ROOT / "engineering/records/registry"
 
 
 class OfflineConsumer(unittest.TestCase):
@@ -22,7 +22,7 @@ class OfflineConsumer(unittest.TestCase):
             request = SAMPLE / "request.json"
 
             def registry(action, directory, *args):
-                subprocess.run([sys.executable, ROOT / "tools/registry.py", action,
+                subprocess.run([sys.executable, ROOT / "engineering/scripts/registry.py", action,
                                 "--registry", directory, *args], cwd=root, check=True)
 
             for version, label in (("1.0.0", "first"), ("1.1.0", "second")):

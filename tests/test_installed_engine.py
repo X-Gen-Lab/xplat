@@ -32,10 +32,10 @@ class InstalledEngineTests(unittest.TestCase):
             run([sys.executable, "-m", "pip", "wheel", "--no-build-isolation", "--no-deps", "-w", work, ROOT])
             wheel, = work.glob("*.whl")
             with zipfile.ZipFile(wheel) as pkg:
-                self.assertIn("xplat_engine/_platform/profiles/nano.json", pkg.namelist())
+                self.assertIn("host/src/xplat_engine/_platform/platform/profiles/nano.json", pkg.namelist())
                 self.assertEqual({name for name in pkg.namelist() if "/evidence/" in name},
-                                 {"xplat_engine/_platform/evidence/esp32s3/tools.json"})
-                self.assertIn("xplat_engine/_platform/tests/vectors/link-v1.json", pkg.namelist())
+                                 {"host/src/xplat_engine/_platform/engineering/records/esp32s3/tools.json"})
+                self.assertIn("host/src/xplat_engine/_platform/tests/vectors/link-v1.json", pkg.namelist())
             destination = work / "env"
             venv.EnvBuilder(with_pip=False).create(destination)
             run([sys.executable, "-m", "pip", "--python", destination / "bin/python",
@@ -50,7 +50,7 @@ class InstalledEngineTests(unittest.TestCase):
                 self.assertFalse(empty_out.exists())
             entries = json.loads(run([cli, "component", "list"]))
             selected = next(item for item in entries if item["id"] == "crc.nibble")
-            self.assertIn("platform/providers/checksum/nibble/crc16.c", selected["sources"])
+            self.assertIn("platform/platform/providers/checksum/nibble/crc16.c", selected["sources"])
             registry = json.loads(run([cli, "hardware", "list"]))
             self.assertIn("avr", {row["id"] for row in registry["targets"]})
             self.assertIn("g474-bare", run([cli, "target", "list"]))

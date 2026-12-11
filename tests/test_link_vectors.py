@@ -23,7 +23,7 @@ class LinkGoldenVectors(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             runner = Path(scratch) / "golden"
             subprocess.run(["gcc", "-std=c99", "-Os", "-Wall", "-Wextra", "-Werror",
-                            "-I", ROOT / "sdk/include", ROOT / "sdk/src/xplat_link.c",
+                            "-I", ROOT / "platform/sdk/include", ROOT / "platform/sdk/src/xplat_link.c",
                             ROOT / "tests/golden_host.c", "-o", runner], check=True)
             print("vector_set_sha256", hashlib.sha256(raw).hexdigest())
             for vector in vectors:

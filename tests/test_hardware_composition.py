@@ -16,7 +16,7 @@ from xplat_engine.resolver import resolve
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/hardware/dual-uart"
 RESERVATIONS = ROOT / "tests/fixtures/hardware/control-reservations.json"
-BOARD = ROOT / "hardware/boards/nucleo-g474re/contract-v1.json"
+BOARD = ROOT / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
 TARGET = {"board": "nucleo-g474re", "revision": "contract-v1"}
 
 
@@ -33,7 +33,7 @@ class DevicePlanTests(unittest.TestCase):
         self.product["claims"] = read(RESERVATIONS)
         self.inputs = Inputs(self.root, ROOT)
         self.modules = {m["id"]: m for m in [
-            read(EXAMPLE / "app/component.json"), read(ROOT / "providers/hardware/stm32g4-uart/provider.json")]}
+            read(EXAMPLE / "app/component.json"), read(ROOT / "platform/providers/hardware/stm32g4-uart/provider.json")]}
 
     def resolve(self):
         # Each edited consumer manifest starts an independent resolution, as in the public CLI.
@@ -61,7 +61,7 @@ class DevicePlanTests(unittest.TestCase):
         shutil.copytree(ROOT / "hardware", self.root / "hardware")
         plan = self.resolve()
         first = dict(self.inputs.digests)
-        board = self.root / "hardware/boards/nucleo-g474re/contract-v1.json"
+        board = self.root / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
         data = read(board)
         data["clocks"]["apb1"] = 8000000
         board.write_text(json.dumps(data))
@@ -94,13 +94,13 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_external_board_imports_installed_part_and_strict_board_parent(self):
         board = read(BOARD)
-        board["part"] = "@xplat/hardware/parts/stm32g474ret6.json"
+        board["part"] = "@xplat/platform/hardware/parts/stm32g474ret6.json"
         self.product["board"] = "myboard.json"
         path = self.root / "myboard.json"
         path.write_text(json.dumps(board))
         self.assertEqual(self.resolve()["hardware"]["part"]["package"], "LQFP64")
         self.assertIn("project/myboard.json", self.inputs.digests)
-        self.assertIn("platform/hardware/socs/stm32g474.json", self.inputs.digests)
+        self.assertIn("platform/platform/hardware/socs/stm32g474.json", self.inputs.digests)
         for extra in ["soc", "neither"]:
             changed = dict(board)
             if extra == "soc":
@@ -114,7 +114,7 @@ class DevicePlanTests(unittest.TestCase):
     def test_optional_part_filters_and_implicit_uart_clock_claim(self):
         self.inputs = Inputs(self.root, self.root)
         shutil.copytree(ROOT / "hardware", self.root / "hardware")
-        package = self.root / "hardware/parts/stm32g474ret6.json"
+        package = self.root / "platform/hardware/parts/stm32g474ret6.json"
         part = read(package)
         del part["pins"], part["peripherals"]
         package.write_text(json.dumps(part))
@@ -176,7 +176,7 @@ class DevicePlanTests(unittest.TestCase):
     def test_soc_checks_signal_and_alternate_function_against_board_route(self):
         self.inputs = Inputs(self.root, self.root)
         shutil.copytree(ROOT / "hardware", self.root / "hardware")
-        path = self.root / "hardware/boards/nucleo-g474re/contract-v1.json"
+        path = self.root / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
         baseline = read(path)
         for edit, pattern in [("pad", "gpio.PA9"), ("function", "AF6"), ("signal", "cts")]:
             with self.subTest(edit=edit):
@@ -230,7 +230,7 @@ class DevicePlanTests(unittest.TestCase):
     def test_hardware_fact_wrong_kind_or_fields(self):
         self.inputs = Inputs(self.root, self.root)
         shutil.copytree(ROOT / "hardware", self.root / "hardware")
-        path = self.root / "hardware/boards/nucleo-g474re/contract-v1.json"
+        path = self.root / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
         for entry in [[], {**read(BOARD), "extra": 1}, {**read(BOARD), "schema":True},
                       {**read(BOARD), "kind":"soc"}, {**read(BOARD), "id":"Invalid Board"}]:
             with self.subTest(entry=entry):
@@ -429,7 +429,7 @@ class HardwareCLITests(unittest.TestCase):
             shutil.copytree(EXAMPLE, folder)
             project = folder / "project.json"
             spec = read(project)
-            spec["manifests"].extend(f"@xplat/contracts/{name}/component.json"
+            spec["manifests"].extend(f"@xplat/platform/contracts/{name}/component.json"
                                      for name in ("core", "time", "device", "io", "execution"))
             del spec["hardware"]["devices"]["console"], spec["hardware"]["devices"]["drive"]["after"]
             del spec["hardware"]["bindings"]["product.diagnostics"]["debug"]
@@ -482,8 +482,8 @@ class HardwareCLITests(unittest.TestCase):
             shutil.copytree(ROOT / "examples/composition", folder)
             project = read(folder / "project.json")
             project["hardware"] = {"board": "board.json"}
-            board = read(ROOT / "hardware/boards/linux-x86-64/contract-v1.json")
-            board.update(id="nucleo-g474re", soc="@xplat/hardware/socs/linux-x86-64.json")
+            board = read(ROOT / "platform/hardware/boards/linux-x86-64/contract-v1.json")
+            board.update(id="nucleo-g474re", soc="@xplat/platform/hardware/socs/linux-x86-64.json")
             (folder / "board.json").write_text(json.dumps(board))
             for target in ("g474-bare", "g474-freertos"):
                 with self.subTest(target=target):
@@ -521,7 +521,7 @@ class HardwareCLITests(unittest.TestCase):
             project = Path(temp) / "product"
             shutil.copytree(EXAMPLE, project)
             board = read(BOARD)
-            board["part"] = "@xplat/hardware/parts/stm32g474ret6.json"
+            board["part"] = "@xplat/platform/hardware/parts/stm32g474ret6.json"
             descriptor = project / "local-board.json"
             descriptor.write_text(json.dumps(board))
             path = project / "project.json"

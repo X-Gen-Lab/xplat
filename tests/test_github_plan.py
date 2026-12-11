@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.github_plan import GitHub, ROOT, preview, synchronize, validate
+from engineering.governance.github_plan import GitHub, ROOT, preview, synchronize, validate
 
 
 def sample():
@@ -58,12 +58,12 @@ class GithubPlanTests(unittest.TestCase):
     def test_offline_and_explicit_write_target(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "preview.md"
-            script = ROOT / "tools/github_plan.py"
+            script = ROOT / "engineering/governance/github_plan.py"
             result = subprocess.run([sys.executable, script, "--preview-file", output],
                                     env={"PATH": ""}, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             text = output.read_text()
-            source = json.loads((ROOT / "planning/backlog.json").read_text())
+            source = json.loads((ROOT / "engineering/governance/backlog.json").read_text())
             for task in source["tasks"]:
                 self.assertIn(f"<!-- xplat:issue:{task['id']} -->", text)
             result = subprocess.run([sys.executable, script, "--apply"],

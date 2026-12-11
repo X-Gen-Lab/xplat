@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import release_matrix
+from engineering.release import release_matrix
 
 
 class ReleaseMatrixTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class ReleaseMatrixTests(unittest.TestCase):
             digests = {member.name: sha256(member.read_bytes()).hexdigest() for member in image.iterdir()}
             self.assertEqual(result["targets"]["host"]["artifact_sha256"], digests)
             self.assertEqual(manifest["files"]["test-result.json"], digests["test-result.json"])
-            self.assertEqual((work / "evidence/host/test-result.json").read_bytes(),
+            self.assertEqual((work / "engineering/records/host/test-result.json").read_bytes(),
                              (image / "test-result.json").read_bytes())
 
             stale_manifest = dict(manifest, files={key: value for key, value in manifest["files"].items()

@@ -1,6 +1,6 @@
 # XP-007 既有协议与 Boot 资产登记
 
-**登记结论。** 已查明四个公开仓库的源码版本、格式、使用权依据与试验入口，并执行四项上游 Boot 工具测试。XP-007 建议保留 `blocked`。当前缺的是产品方对已部署版本、历史样本用途与再分发范围的确认，或权利人对采用替代基线的明确决定。这直接影响 XP-010 的持久协议兼容声明及后续更新实现。[机器可读清单和测试输出](../../planning/upstream-assets.json) · [验收原文](../../planning/backlog.json)
+**登记结论。** 已查明四个公开仓库的源码版本、格式、使用权依据与试验入口，并执行四项上游 Boot 工具测试。XP-007 建议保留 `blocked`。当前缺的是产品方对已部署版本、历史样本用途与再分发范围的确认，或权利人对采用替代基线的明确决定。这直接影响 XP-010 的持久协议兼容声明及后续更新实现。[机器可读清单和测试输出](../../engineering/governance/upstream-assets.json) · [验收原文](../../engineering/governance/backlog.json)
 
 ## 哪些现有资产可以用于哪一层
 
@@ -15,7 +15,7 @@ XGen Link 的公开互通夹具由 C 端点和 Python 双进程驱动组成，�
 
 ## 此次运行覆盖了什么
 
-2026-12-03 在 Linux 上以 Python 3.12.14、OpenSSL 3.5.7 运行了以下四项测试，均正常退出。设备仓锁定的两个 Python 工程位于独立临时目录。每条命令从相应仓的 tests 目录执行，将工具源码根加入 PYTHONPATH；Host 用例同时加入 Host 和配套 Tools 的源码根。命令、输出与执行版本已逐项归档。[记录](../../planning/upstream-assets.json)
+2026-12-03 在 Linux 上以 Python 3.12.14、OpenSSL 3.5.7 运行了以下四项测试，均正常退出。设备仓锁定的两个 Python 工程位于独立临时目录。每条命令从相应仓的 tests 目录执行，将工具源码根加入 PYTHONPATH；Host 用例同时加入 Host 和配套 Tools 的源码根。命令、输出与执行版本已逐项归档。[记录](../../engineering/governance/upstream-assets.json)
 
 | 运行位置 | 实际验证 |
 |---|---|

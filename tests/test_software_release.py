@@ -10,10 +10,10 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.release_checks import latest, required_checks
-from tools.release_matrix import _write_native_receipt, encoded, validate_native_records
-from tools.release_layout import Layout, build_sdk, summaries, unpack_sdk
-from tools.software_release import verify
+from engineering.release.release_checks import latest, required_checks
+from engineering.release.release_matrix import _write_native_receipt, encoded, validate_native_records
+from engineering.release.release_layout import Layout, build_sdk, summaries, unpack_sdk
+from engineering.release.software_release import verify
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,13 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_release_entry_is_callable_from_a_clean_interpreter(self):
         with tempfile.TemporaryDirectory() as elsewhere:
-            process = subprocess.run([sys.executable, "-I", ROOT / "tools/software_release.py", "--help"],
+            process = subprocess.run([sys.executable, "-I", ROOT / "engineering/release/software_release.py", "--help"],
                                      cwd=elsewhere, capture_output=True, text=True)
         self.assertEqual(process.returncode, 0, process.stderr)
         self.assertIn("--native-evidence", process.stdout)
 
     def test_platform_and_product_versions_evolve_independently(self):
-        source = {"VERSION": b"4.2.1\n", "examples/robot/product.json": b'{"id":"robot-lab","version":"1.6.0"}'}
+        source = {"VERSION": b"4.2.1\n", "products/robot-lab/product.json": b'{"id":"robot-lab","version":"1.6.0"}'}
         layout = Layout.read(source.__getitem__)
         self.assertEqual(layout.product, "robot-lab-1.6.0.zip")
         self.assertEqual(layout.wheel, "xplat_engine-4.2.1-py3-none-any.whl")
@@ -56,7 +56,7 @@ class ReleaseTests(unittest.TestCase):
             run.assert_not_called()
 
     def test_standalone_archive_bytes_are_reproducible_and_paths_are_relative(self):
-        source = {"sdk/include/frame.h": b"contract", "VERSION": b"4.2.1"}
+        source = {"platform/sdk/include/frame.h": b"contract", "VERSION": b"4.2.1"}
         archive = build_sdk(source.__getitem__, sorted(source), "xplat-sdk-4.2.1", 17)
         self.assertEqual(archive, build_sdk(source.__getitem__, sorted(source), "xplat-sdk-4.2.1", 17))
         self.assertEqual(unpack_sdk(archive, "xplat-sdk-4.2.1"), source)
@@ -146,7 +146,7 @@ class ReleaseTests(unittest.TestCase):
             dest = Path(work) / "receipt"
             current.mkdir()
             target = "zephyr-native"
-            registered = json.loads((ROOT / "hardware/targets/zephyr-native.json").read_bytes())
+            registered = json.loads((ROOT / "platform/targets/zephyr-native.json").read_bytes())
             plan = {"target": target, "inputs": {}, "test": registered["test"],
                     "build": {"backend": "native", "config": registered["config"]},
                     **{k: registered[k] for k in ("board", "revision", "image")}}

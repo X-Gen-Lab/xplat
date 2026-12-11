@@ -1,14 +1,14 @@
 # 从立项清单创建 GitHub 里程碑与 Issue
 
-平台负责人维护 `planning/backlog.json`。一条任务对应一个可分配的 Issue，负责人角色、前置任务、验收条件和证据条目随新 Issue 一起写入。负责角色使用清单中的岗位名称。GitHub 账号分配由仓库维护者完成。
+平台负责人维护 `engineering/governance/backlog.json`。一条任务对应一个可分配的 Issue，负责人角色、前置任务、验收条件和证据条目随新 Issue 一起写入。负责角色使用清单中的岗位名称。GitHub 账号分配由仓库维护者完成。
 
 ## 离线核对
 
 在仓库根目录运行。以下步骤只依赖 Python 标准库。
 
 ```sh
-python3 tools/github_plan.py
-python3 tools/github_plan.py --preview-file /tmp/xplat-github-preview.md
+python3 engineering/governance/github_plan.py
+python3 engineering/governance/github_plan.py --preview-file /tmp/xplat-github-preview.md
 python3 -m unittest discover -s tests -p test_github_plan.py -v
 ```
 
@@ -19,7 +19,7 @@ python3 -m unittest discover -s tests -p test_github_plan.py -v
 发布人员需已在本机登录 GitHub CLI，并有目标仓库 Issue、标签和里程碑的写权限。开启仓库的 Issues 功能。将 OWNER/REPO 替换为已经确认的目的地。
 
 ```sh
-python3 tools/github_plan.py --apply --repo OWNER/REPO
+python3 engineering/governance/github_plan.py --apply --repo OWNER/REPO
 ```
 
 同步器分页读取全部里程碑、标签、开放和关闭的 Issue。身份匹配完成后才写入。新里程碑保留清单标题，新 Issue 的标题带有任务 ID，正文包含验收复选框及证据条目。所有新 Issue 初始创建为开放，清单的 `done` 作为正文中的立项记录。前置任务先创建，因此后续正文能够引用实际 Issue 编号。不同工作领域复用 `area:<area>` 标签。标准输出给出任务到 Issue、清单到里程碑的编号对应，建议随发布记录归档。
@@ -40,6 +40,6 @@ python3 tools/github_plan.py --apply --repo OWNER/REPO
 
 ## 主线规则与仓库权限
 
-`planning/main-ruleset.json` 定义 main 的 GitHub 规则集，禁止删除和非快进改写，采用保留提交历史的 PR 合并，要求 GitHub Actions 的 `Host contracts and product package` 与 `Compare independent firmware locks and bytes` 两项通过。AI 复核按确切提交在 PR 留档。
+`engineering/governance/main-ruleset.json` 定义 main 的 GitHub 规则集，禁止删除和非快进改写，采用保留提交历史的 PR 合并，要求 GitHub Actions 的 `Host contracts and product package` 与 `Compare independent firmware locks and bytes` 两项通过。AI 复核按确切提交在 PR 留档。
 
-2026-12-11 读回结果为 `main.protected=false`，仓库及 main 生效规则均为空，受限分支保护端点返回 HTTP 403 `Resource not accessible by integration`。SUP-05 需要有 Administration 写权限的仓库维护者部署并读回实际保护。启用独立账号审批前需确认可用审批人，设置必需检查前从实际执行结果读回名称及身份。现有 JSON 是拟应用规则，生效状态以 GitHub 为准。[拟应用规则](../../planning/main-ruleset.json) · [恢复证据](../../evidence/v0.4.1/convergence.md) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)
+2026-12-11 读回结果为 `main.protected=false`，仓库及 main 生效规则均为空，受限分支保护端点返回 HTTP 403 `Resource not accessible by integration`。SUP-05 需要有 Administration 写权限的仓库维护者部署并读回实际保护。启用独立账号审批前需确认可用审批人，设置必需检查前从实际执行结果读回名称及身份。现有 JSON 是拟应用规则，生效状态以 GitHub 为准。[拟应用规则](../../engineering/governance/main-ruleset.json) · [恢复证据](../../engineering/records/v0.4.1/convergence.md) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)

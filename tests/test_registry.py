@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOL = ROOT / "tools/registry.py"
+TOOL = ROOT / "engineering/scripts/registry.py"
 
 
 def write_json(path, value):

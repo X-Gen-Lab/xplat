@@ -42,13 +42,13 @@ jobs:
           git merge-base --is-ancestor "$commit" origin/main
           git checkout --quiet --detach "$commit"
           [[ "v$(cat VERSION)" == "$TAG" ]]
-          run=$(python3 tools/release_checks.py --repository "$GITHUB_REPOSITORY" --revision "$commit")
+          run=$(python3 engineering/release/release_checks.py --repository "$GITHUB_REPOSITORY" --revision "$commit")
           [[ "$run" =~ ^[0-9]+$ ]]
           bundle="$RUNNER_TEMP/release-assets"
           gh run download "$run" --name xplat-software-release --dir "$bundle"
           gh run download "$run" --name xplat-independent-rebuild --dir "$RUNNER_TEMP/rebuild"
           export XPLAT_REBUILD_RUN_ID="$run" XPLAT_REBUILD_RECEIPT="$RUNNER_TEMP/rebuild/builders.json"
-          python3 tools/software_release.py --revision "$commit" --verify "$bundle"
+          python3 engineering/release/software_release.py --revision "$commit" --verify "$bundle"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "run=$run" >> "$GITHUB_OUTPUT"

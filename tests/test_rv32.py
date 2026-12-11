@@ -26,12 +26,12 @@ class Rv32Hardware(unittest.TestCase):
         self.assertEqual(plan["abi"]["compiler_abi"], "ilp32")
         self.assertEqual(plan["initialization"], [])
         hierarchy = {"architectures", "cores", "socs", "parts", "boards"}
-        parents = [Path(key).parts[2] for key in plan["inputs"] if key.startswith("platform/hardware/")
+        parents = [Path(key).parts[2] for key in plan["inputs"] if key.startswith("platform/platform/hardware/")
                    and Path(key).parts[2] in hierarchy]
         self.assertCountEqual(parents, hierarchy)
         regions = hardware["memory"]
-        model = (ROOT / "providers/hardware/ch32v203/cpu-memory.repl").read_text()
-        script = (ROOT / "providers/hardware/ch32v203/ch32v203.ld").read_text()
+        model = (ROOT / "platform/providers/hardware/ch32v203/cpu-memory.repl").read_text()
+        script = (ROOT / "platform/providers/hardware/ch32v203/ch32v203.ld").read_text()
         for name, origin, length in (("flash", 0, 65536), ("sram", 0x20000000, 20480)):
             self.assertEqual((regions[name]["space"], regions[name]["origin"], regions[name]["size"]),
                              ("unified", origin, length))

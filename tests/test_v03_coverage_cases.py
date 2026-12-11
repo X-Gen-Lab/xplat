@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from test_engine_ir import ProductFixture
-from tools.release_coverage import measured
+from engineering.release.release_coverage import measured
 from xplat_engine.resolver import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ class ReleaseCoverageTests(ProductFixture):
         self.assertTrue(set(plan["test"]["files"].values()) <= plan["inputs"].keys())
 
     def test_unknown_postlink_check_is_an_error(self):
-        profile = self.sdk / "profiles/host.json"
+        profile = self.sdk / "platform/profiles/host.json"
         data = json.loads(profile.read_bytes())
         data["checks"] = ["unknown_check"]
         profile.write_text(json.dumps(data))
@@ -28,7 +28,7 @@ class ReleaseCoverageTests(ProductFixture):
 
     def test_gate_checks_each_exact_fraction_and_rejects_missing_counters(self):
         # Rounding to two decimals yields 90.00 for this failing fraction.
-        name = "runtime/common/link_work.c"
+        name = "platform/runtime/common/link_work.c"
         row = measured(name, "lines", 18000, 20001, range(2001))
         self.assertEqual(row["percent"], 90.00)
         self.assertFalse(row["passed"])

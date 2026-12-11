@@ -9,7 +9,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOL = ROOT / "tools/check_gates.py"
+TOOL = ROOT / "engineering/quality/check_gates.py"
 TARGETS = ("avr", "g474-bare", "g474-freertos", "esp32s3")
 
 
@@ -22,7 +22,7 @@ class QualificationTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.directory = Path(scratch.name)
-        self.backlog = json.loads((ROOT / "planning/backlog.json").read_text())
+        self.backlog = json.loads((ROOT / "engineering/governance/backlog.json").read_text())
         for task in self.backlog["tasks"]:
             if task["milestone"].startswith("V04"):
                 task["state"] = "TODO"

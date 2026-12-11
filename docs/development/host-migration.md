@@ -16,7 +16,7 @@
 
 `XPLAT_ROOT` 可指向另一份平台资料。Host 引擎和插件从 Python 安装环境加载。解析器从选定资料目录读取硬件、组件、SDK 和测试输入。普通工程可使用只装有这些资料的目录。嵌入式源码、自定义插件和模型探针仍执行项目授权的代码，应从已验证的来源获取。
 
-`tools/composition_build.py`、`tools/workspace.py`、`tools/registry.py` 和 `tools/resources.py` 保留旧工具入口并委托给包实现。新增 Host 功能直接依赖包内的职责模块。架构回归检查普通包模块对仓库脚本的反向导入和包内的静态依赖环。
+`engineering/scripts/composition_build.py`、`engineering/scripts/workspace.py`、`engineering/scripts/registry.py` 和 `engineering/scripts/resources.py` 保留旧工具入口并委托给包实现。新增 Host 功能直接依赖包内的职责模块。架构回归检查普通包模块对仓库脚本的反向导入和包内的静态依赖环。
 
 ## 仓外迁移
 
@@ -49,8 +49,8 @@ GNU 板包可在目标的 `files` 中登记链接脚本引用的地址表、汇�
 ```sh
 python3 -m unittest discover -s tests -p 'test_host_boundaries.py' -v
 python3 -m unittest discover -s tests -p 'test_installed_engine.py' -v
-python3 tools/replay_targets.py --runtime --evidence /tmp/xplat-replay/evidence --assets /tmp/xplat-replay/assets
-bash tools/check.sh
+python3 engineering/history/replay_targets.py --runtime --evidence /tmp/xplat-replay/evidence --assets /tmp/xplat-replay/assets
+bash engineering/ci/check.sh
 ```
 
 边界测试把引擎、SDK 资料和消费者分别放入三个临时目录。它在资料根放入会报错的同名脚本，执行工程创建、解析和配置，随后移除该脚本并进行锁定执行、单镜像检验和产品构建。修改引擎代码后须观察到锁拒绝。安装测试从 wheel 创建独立的 Python 环境，核对仓外消费者与源码检出得到的 IR。

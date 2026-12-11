@@ -10,8 +10,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HOST = Path("contracts/host-v1.json")
-APP = Path("components/frame.demo/component.json")
+HOST = Path("platform/contracts/host-v1.json")
+APP = Path("platform/components/frame.demo/component.json")
 
 
 class HostCatalogTests(unittest.TestCase):

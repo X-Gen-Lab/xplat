@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/composition"
-CRC_CONTRACT = ROOT / "contracts/service/crc16"
+CRC_CONTRACT = ROOT / "platform/contracts/service/crc16"
 
 
 class CompositionExampleTest(unittest.TestCase):
@@ -22,8 +22,8 @@ class CompositionExampleTest(unittest.TestCase):
                     command = ["cc", "-std=c99", "-Wall", "-Wextra", "-Werror",
                                "-pedantic", "-Os", "-I", CRC_CONTRACT]
                     if provider == "bitwise":
-                        command.extend(["-I", ROOT / "sdk/include"])
-                    command.extend([ROOT / f"providers/checksum/{provider}/crc16.c",
+                        command.extend(["-I", ROOT / "platform/sdk/include"])
+                    command.extend([ROOT / f"platform/providers/checksum/{provider}/crc16.c",
                                     CRC_CONTRACT / "tests/contract.c",
                                     "-o", executable])
                     subprocess.run(command, check=True)

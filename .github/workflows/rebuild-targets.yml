@@ -47,7 +47,7 @@ jobs:
         shell: bash
         env:
           BUILDER: ${{ inputs.builder }}
-        run: bash tools/ci/ubuntu-snapshot.sh "rebuild-$BUILDER"
+        run: bash engineering/ci/ci/ubuntu-snapshot.sh "rebuild-$BUILDER"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -114,7 +114,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          XPLAT_STYLE_BASE=v0.4.0 bash tools/check.sh 2>&1 | tee "$RUNNER_TEMP/engineering.log"
+          XPLAT_STYLE_BASE=v0.4.0 bash engineering/ci/check.sh 2>&1 | tee "$RUNNER_TEMP/engineering.log"
           if grep -E ' \.\.\. skipped |^OK \(skipped=' "$RUNNER_TEMP/engineering.log"; then
             echo 'The pinned engineering workflow must run all applicable tests' >&2
             exit 1
@@ -127,7 +127,7 @@ jobs:
           set -euo pipefail
           receipts="$RUNNER_TEMP/native-evidence"
           for target in esp32s3-idf zephyr-native; do mv "$receipts/$RECEIPT_PREFIX-$target" "$receipts/$target"; done
-          python3 tools/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
+          python3 engineering/release/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
           (cd "$RUNNER_TEMP/software-release" && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/software-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
       - name: Read rights decision for a publishable bundle
@@ -136,7 +136,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if python3 tools/governance.py public-distribution --revision HEAD; then
+          if python3 engineering/governance/governance.py public-distribution --revision HEAD; then
             echo 'verified=true' >> "$GITHUB_OUTPUT"
           else
             echo 'Full bundle held in the builder because public distribution is blocked.' >> "$GITHUB_STEP_SUMMARY"
@@ -154,7 +154,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
+          python3 engineering/history/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
           digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/software-release/SHA256SUMS" | sha256sum | cut -d' ' -f1)

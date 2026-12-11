@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from tools.composition import read_document, resolve
+from engineering.scripts.composition import read_document, resolve
 
 
 class CompositionTests(unittest.TestCase):
@@ -18,11 +18,11 @@ class CompositionTests(unittest.TestCase):
         self.request = self.project / "project.json"
         self.config = dict(schema=2, name="controller", target="host", profile="tiny",
                            application="app", manifests=[], providers={})
-        self.write(self.platform / "profiles/tiny.json", dict(schema=1, id="tiny", allows=[]))
-        self.write(self.platform / "profiles/host.json", dict(schema=1, id="host", allows=["heap"]))
+        self.write(self.platform / "platform/profiles/tiny.json", dict(schema=1, id="tiny", allows=[]))
+        self.write(self.platform / "platform/profiles/host.json", dict(schema=1, id="host", allows=["heap"]))
 
         for target in ("host", "avr", "g474-bare"):
-            self.write(self.platform / f"hardware/targets/{target}.json",
+            self.write(self.platform / f"platform/targets/{target}.json",
                        dict(schema=1, kind="target", id=target, board="test-board", domain="test",
                             image="app", backend="gnu", config={}, test={"executor": None}))
 
@@ -71,7 +71,7 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(set(plan["headers"]), {key[:-1] + "h" for key in plan["sources"]})
         self.assertEqual(set(paths), set(plan["inputs"]))
         self.assertEqual(set(paths), set(plan["sources"]) | set(plan["headers"]) | {
-            "project/project.json", "platform/hardware/targets/host.json", "platform/profiles/tiny.json", "project/app/module.json",
+            "project/project.json", "platform/platform/targets/host.json", "platform/platform/profiles/tiny.json", "project/app/module.json",
             "platform/service/module.json", "platform/crc/module.json", "platform/codec/module.json",
             "project/unused/module.json"})
         for key, path in paths.items():
@@ -157,9 +157,9 @@ class CompositionTests(unittest.TestCase):
         self.module("app")
         escaped = self.project / "app/app.c"
         escaped.unlink()
-        escaped.symlink_to(self.platform / "profiles/tiny.json")
+        escaped.symlink_to(self.platform / "platform/profiles/tiny.json")
         self.rejects("app", "app.c")
-        self.config["manifests"] = ["../platform/profiles/tiny.json"]
+        self.config["manifests"] = ["../platform/platform/profiles/tiny.json"]
         self.rejects("../platform")
         self.config["manifests"].clear()
         escaped.unlink()
@@ -188,14 +188,14 @@ class CompositionTests(unittest.TestCase):
     def test_overrides_effective_tuple_and_component_can_supply_capability(self):
         self.module("app", requires={"adc.triggered_sampling": 1})
         self.module("sensor", provides={"adc.triggered_sampling": 1}, uses=["lookup_table"])
-        self.write(self.platform / "profiles/nano.json", dict(schema=1, id="nano", allows=["lookup_table"]))
+        self.write(self.platform / "platform/profiles/nano.json", dict(schema=1, id="nano", allows=["lookup_table"]))
         self.write(self.request, self.config)
         for target in ("avr", "g474-bare"):
             plan, _ = resolve(self.request, self.platform, target=target, profile="nano")
             self.assertEqual((plan["target"], plan["profile"]), (target, "nano"))
             self.assertEqual(plan["modules"], ["sensor", "app"])
-            self.assertIn("platform/profiles/nano.json", plan["inputs"])
-            self.assertNotIn("platform/profiles/tiny.json", plan["inputs"])
+            self.assertIn("platform/platform/profiles/nano.json", plan["inputs"])
+            self.assertNotIn("platform/platform/profiles/tiny.json", plan["inputs"])
         self.rejects("sensor", "lookup_table", "tiny")
         with self.assertRaisesRegex(ValueError, "unknown-cpu"):
             resolve(self.request, self.platform, target="unknown-cpu")

@@ -6,8 +6,8 @@
   "application": "example.rom.check",
   "manifests": [
     "component.json",
-    "@xplat/contracts/memory/8051/component.json",
-    "@xplat/sdk/include/crc16-component.json"
+    "@xplat/platform/contracts/memory/8051/component.json",
+    "@xplat/platform/sdk/include/crc16-component.json"
   ],
   "providers": {},
   "tests": {

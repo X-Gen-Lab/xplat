@@ -30,7 +30,7 @@ class OwnershipTests(unittest.TestCase):
         spec = self.example('composition')
         spec['profile'] = 'standard'
         test = {'executor': 'stream-vectors', 'runner': 'renode', 'files': {
-            'board': '@xplat/ports/g474/simulation/nucleo-g474re.repl', 'vectors': 'quiet.json'}}
+            'board': '@xplat/platform/ports/g474/simulation/nucleo-g474re.repl', 'vectors': 'quiet.json'}}
         spec['tests'] = {'g474-bare': test}
         (self.project / 'quiet.json').write_text('{"schema":1,"steps":[{"input":"01","wait_ms":10,"output":""}]}')
         plan = self.solve(spec, 'g474-bare')
@@ -46,7 +46,7 @@ class OwnershipTests(unittest.TestCase):
             stream_vectors.execute(plan, self.project, ROOT, {})
 
     def test_fixture_owns_free_pin_and_cannot_reserve_product_pin(self):
-        spec = self.example('hardware/dual-uart')
+        spec = self.example('platform/hardware/dual-uart')
         f = spec['tests']['g474-bare']['fixture']
         f['claims'] = [{'resource':'gpio.PA5'}]
         plan = self.solve(spec)

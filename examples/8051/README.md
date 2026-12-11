@@ -1,8 +1,8 @@
 # AT89S52 分离地址空间与指令模型回放
 
-参考目标为 AT89S52，使用 SDCC 的 MCS-51 small 内存模型。芯片有 8 KiB 程序 Flash 和 256 B 内部 RAM。本参考板描述另选外接 256 B XDATA，地址从 0 起。硬件包是链接范围的权威输入。参考板的实际供电、外部总线接线及烧录仍待实物验证。[器件手册](https://ww1.microchip.com/downloads/en/DeviceDoc/doc1919.pdf) · [SoC](../../hardware/socs/at89s52.json) · [板卡](../../hardware/boards/at89s52-xram-ref/contract-v1.json)
+参考目标为 AT89S52，使用 SDCC 的 MCS-51 small 内存模型。芯片有 8 KiB 程序 Flash 和 256 B 内部 RAM。本参考板描述另选外接 256 B XDATA，地址从 0 起。硬件包是链接范围的权威输入。参考板的实际供电、外部总线接线及烧录仍待实物验证。[器件手册](https://ww1.microchip.com/downloads/en/DeviceDoc/doc1919.pdf) · [SoC](../../platform/hardware/socs/at89s52.json) · [板卡](../../platform/hardware/boards/at89s52-xram-ref/contract-v1.json)
 
-工程从 CODE 空间显式读取 ROM 向量，CRC 运算复用 `foundation.crc16`。编译器在翻译时检查 CODE/DATA/IDATA/XDATA 专用指针分别占 2/1/1/2 字节，通用指针占 3 字节。程序从一个 16 位 DATA 对象中读取低位与高位字节，检查当前编译器的小端 ABI。结果高字节落在 DATA，低字节落在 IDATA，输入包和终态位于 XDATA。DATA 和 IDATA 的低 128 字节共用物理存储。[ROM 读取契约](../../contracts/memory/8051/xp_mcs51_rom.h) · [业务源码](check.c)
+工程从 CODE 空间显式读取 ROM 向量，CRC 运算复用 `foundation.crc16`。编译器在翻译时检查 CODE/DATA/IDATA/XDATA 专用指针分别占 2/1/1/2 字节，通用指针占 3 字节。程序从一个 16 位 DATA 对象中读取低位与高位字节，检查当前编译器的小端 ABI。结果高字节落在 DATA，低字节落在 IDATA，输入包和终态位于 XDATA。DATA 和 IDATA 的低 128 字节共用物理存储。[ROM 读取契约](../../platform/contracts/memory/8051/xp_mcs51_rom.h) · [业务源码](check.c)
 
 ## 仓外构建与测试
 
@@ -25,7 +25,7 @@ python3 "$sdk_dir/xplat.py" inspect --out-dir build/at89s52 --memory
 
 ## 向量与证据
 
-每条向量均在新建的 uCsim C52 模型上从复位开始。程序完成启动并到达 `xp_test_ready` 后，执行器通过链接符号向 XDATA 写入指定帧。程序运行到 `xp_test_halt` 时，执行器读取 XDATA 状态及适用的 DATA/IDATA CRC 字节，与输入清单中的期望逐项核对。错误状态代表固件实际走过该项拒绝路径。C52 在此验证 8052 指令及所使用的内存空间，覆盖范围不含 AT89S52 专属外设。[五条冻结向量](vectors.json) · [两组工具链实测](../../evidence/v0.3/xp032/record.json)
+每条向量均在新建的 uCsim C52 模型上从复位开始。程序完成启动并到达 `xp_test_ready` 后，执行器通过链接符号向 XDATA 写入指定帧。程序运行到 `xp_test_halt` 时，执行器读取 XDATA 状态及适用的 DATA/IDATA CRC 字节，与输入清单中的期望逐项核对。错误状态代表固件实际走过该项拒绝路径。C52 在此验证 8052 指令及所使用的内存空间，覆盖范围不含 AT89S52 专属外设。[五条冻结向量](vectors.json) · [两组工具链实测](../../engineering/records/v0.3/xp032/record.json)
 
 | 用例 | 观测终态 | 观测 CRC |
 | --- | --- | --- |

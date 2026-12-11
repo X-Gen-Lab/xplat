@@ -42,7 +42,7 @@ build/composition-avr/check-model build/composition-avr/current/app.elf
 Nucleo-G474RE 使用仓库内的 Cortex-M4 平台描述和 Renode 1.17.1，可用 `--renode` 指定可执行文件。
 
 ```sh
-python3 examples/composition/checks/g474.py build/composition-g474/current/app.elf --board ports/g474/simulation/nucleo-g474re.repl
+python3 examples/composition/checks/g474.py build/composition-g474/current/app.elf --board platform/ports/g474/simulation/nucleo-g474re.repl
 ```
 
 两个探针都运行产出的 ELF，从目标 SRAM 的 `xplat_example_complete` 和 `xplat_example_crc` 读取结果，仅在完成标志为 1、CRC 为 `0xe3b3` 时成功。模拟记录提供启动与计算的执行证据，实物 HIL 结果另行登记。

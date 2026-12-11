@@ -12,7 +12,7 @@
 | Components | Link、Boot、Update、Control、存储、算法可分别构建、独立测试。普通组件声明能力及契约版本，由调用者提供上下文和缓冲。Boot 独立于 App 构建，共享已定义的镜像及存储契约 | 可供 MCU 与宿主应用直接使用的版本化组件 |
 | Resolver 与 Host Tools | 读取产品、Profile、硬件和组件清单，选择 Provider，检查能力参数、资源占用、初始化依赖和预算。分别调用适合目标的工具链或原生构建，再执行测试、打包、烧录与调试 | 解析图、选中源码、确定的初始化次序、链接配置、锁文件、固件与证据 |
 
-设备端以受限 C99 为基线。Nano、Tiny、Standard、Advanced、Host 表达资源策略，组件以具体能力作依赖。比如 Nano 可以静态链接逐位 CRC；板上有 CRC 单元时，只有多项式、初值、反射和输出规则都满足，才能替代软件实现。经典 AVR 的程序空间、8051 的不同指针类型、C28x 的非 8 位 C 字节都有独立验收意义。[原始契约与内存约束](../架构基线.md)
+设备端以受限 C99 为基线。Nano、Tiny、Standard、Advanced、Host 表达资源策略，组件以具体能力作依赖。比如 Nano 可以静态链接逐位 CRC；板上有 CRC 单元时，只有多项式、初值、反射和输出规则都满足，才能替代软件实现。经典 AVR 的程序空间、8051 的不同指针类型、C28x 的非 8 位 C 字节都有独立验收意义。[原始契约与内存约束](../%E6%9E%B6%E6%9E%84%E5%9F%BA%E7%BA%BF.md)
 
 ## 原定的五阶段与验收
 
@@ -59,6 +59,6 @@ python3 "$XPLAT" build --target g474-bare --profile standard
 
 `project.json` 及组件清单也可采用 YAML（扩展名 `.yaml` 或 `.yml`，需要 PyYAML）。这里的能力匹配到契约主版本，`uses` 声明和 Profile 只检查模块声明的策略。真实峰值内存、RTOS 服务可用性、ISR 延迟需分别测量或验证。原方案的 SemVer 范围求解、SoC/Board 编译、外设实例与参数求解仍分别列入后续交付。
 
-清单中的路径以声明文件所在目录为基准。选中模块导出的头文件目录加入编译器搜索路径，来自不同文件的同名公共头会在配置时报出双方路径。可以使用带组件前缀的头文件名。多个候选满足同一主版本和自身 Profile 声明时，产品指定 Provider；选中项的依赖随即单独验证。编译器和目标文件约束、跨模块查找及依赖环由 Resolver/构建器检查。[清单 JSON Schema](../../schemas/composition.schema.json) · [实测记录](../../evidence/xp029-composition/)
+清单中的路径以声明文件所在目录为基准。选中模块导出的头文件目录加入编译器搜索路径，来自不同文件的同名公共头会在配置时报出双方路径。可以使用带组件前缀的头文件名。多个候选满足同一主版本和自身 Profile 声明时，产品指定 Provider；选中项的依赖随即单独验证。编译器和目标文件约束、跨模块查找及依赖环由 Resolver/构建器检查。[清单 JSON Schema](../../platform/schemas/composition.schema.json) · [实测记录](../../engineering/records/xp029-composition/)
 
-XP-030 已将同一仓外 Link 产品的传输、时钟和执行器接入 Host、AVR 裸机与 G4 FreeRTOS。三端经统一 CLI 回放冻结向量、部分帧超时与恢复。两颗 MCU 的 UART 与 GPIO 观测来自指令模型，实板检查在 XP-013 单独登记。[三端执行记录](../../evidence/xp030-link/README.md) · [XP-030](https://github.com/X-Gen-Lab/xplat/issues/33) · [XP-031 板级资源组合](https://github.com/X-Gen-Lab/xplat/issues/34) · [XP-032 8051 与 SDCC](https://github.com/X-Gen-Lab/xplat/issues/35)
+XP-030 已将同一仓外 Link 产品的传输、时钟和执行器接入 Host、AVR 裸机与 G4 FreeRTOS。三端经统一 CLI 回放冻结向量、部分帧超时与恢复。两颗 MCU 的 UART 与 GPIO 观测来自指令模型，实板检查在 XP-013 单独登记。[三端执行记录](../../engineering/records/xp030-link/README.md) · [XP-030](https://github.com/X-Gen-Lab/xplat/issues/33) · [XP-031 板级资源组合](https://github.com/X-Gen-Lab/xplat/issues/34) · [XP-032 8051 与 SDCC](https://github.com/X-Gen-Lab/xplat/issues/35)

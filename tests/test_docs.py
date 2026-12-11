@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "tools/build_docs.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "engineering/documentation/build_docs.py"
 
 
 @unittest.skipUnless(shutil.which("pandoc") and shutil.which("dot"), "docs job installs Pandoc and Graphviz")
@@ -46,7 +46,7 @@ class OfflineDocsTests(unittest.TestCase):
     def test_live_schema_and_cli_reference_and_help_restriction(self):
         (self.repo / "schemas").mkdir()
         schema = {"title": "Demo schema", "properties": {"kind": {"const": "rule"}}, "required": ["liveField"]}
-        schema_path = self.repo / "schemas/example.schema.json"
+        schema_path = self.repo / "platform/schemas/example.schema.json"
         schema_path.write_text(json.dumps(schema))
         package = self.repo / "xplat_engine"
         package.mkdir()

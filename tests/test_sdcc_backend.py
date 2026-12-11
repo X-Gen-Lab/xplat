@@ -99,7 +99,7 @@ class ConsumerTests(unittest.TestCase):
             config["target_manifests"] = ["target.json"]
             config["tests"][config["target"]] = config["tests"].pop("at89s52")
             path.write_text(json.dumps(config))
-            target = json.loads((ROOT / "hardware/targets/at89s52.json").read_bytes())
+            target = json.loads((ROOT / "platform/targets/at89s52.json").read_bytes())
             target["id"] = config["target"]
             module_path = project / "component.json"
             module = json.loads(module_path.read_bytes())

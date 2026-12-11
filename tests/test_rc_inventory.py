@@ -8,10 +8,10 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "tools/rc_inventory.py"
+CLI = ROOT / "engineering/release/rc_inventory.py"
 VARIANTS = ("host-demo", "host-runtime", "avr-demo", "avr-runtime", "g474-bare-demo",
             "g474-freertos-demo", "g474-freertos-runtime")
-KERNEL = "packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
+KERNEL = "platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
 
 
 def sha(data):
@@ -28,7 +28,7 @@ class InventoryTests(unittest.TestCase):
         self.git("init", "-q")
         self.git("config", "user.name", "Test")
         self.git("config", "user.email", "test@localhost")
-        for file in (KERNEL, "licenses/FreeRTOS-Kernel.txt", "components/frame.demo/component.json"):
+        for file in (KERNEL, "licenses/FreeRTOS-Kernel.txt", "platform/components/frame.demo/component.json"):
             (self.repo / file).parent.mkdir(parents=True)
             shutil.copyfile(ROOT / file, self.repo / file)
         rows = []
@@ -39,7 +39,7 @@ class InventoryTests(unittest.TestCase):
             if "freertos" in variant:
                 sources[KERNEL] = sha((self.repo / KERNEL).read_bytes())
             if variant == "host-demo":
-                name = "components/frame.demo/component.json"
+                name = "platform/components/frame.demo/component.json"
                 sources[name] = sha((self.repo / name).read_bytes())
                 cfg["resolution"] = {"components": {"frame.demo": "0.1.0"}}
             out = self.assets / variant
@@ -50,11 +50,11 @@ class InventoryTests(unittest.TestCase):
                     "sources": sources, "tools": {}, "artifacts": artifacts}
             lockdata = json.dumps(lock).encode()
             (out / "target.lock").write_bytes(lockdata)
-            record = self.repo / "evidence/xp011-integrated" / variant
+            record = self.repo / "engineering/records/xp011-integrated" / variant
             record.mkdir(parents=True)
             (record / "target.lock").write_bytes(lockdata)
             rows.append({"variant": variant, "identity": identity, "artifacts": artifacts, "lock_sha256": sha(lockdata)})
-        (self.repo / "evidence/xp011-integrated/replay.json").write_text(json.dumps(rows))
+        (self.repo / "engineering/records/xp011-integrated/replay.json").write_text(json.dumps(rows))
         self.git("add", ".")
         self.git("commit", "-qm", "fixture")
 
@@ -84,10 +84,10 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD"), pkgs["XPlat sources"]["versionInfo"])
 
     def test_committed_preview_evidence_can_be_selected(self):
-        self.git("mv", "evidence/xp011-integrated", "evidence/preview-targets")
+        self.git("mv", "engineering/records/xp011-integrated", "engineering/records/preview-targets")
         self.git("commit", "-qm", "archive next engineering build")
-        self.invoke("generate", "--report-dir", "evidence/preview-targets")
-        self.invoke("verify", "--report-dir", "evidence/preview-targets")
+        self.invoke("generate", "--report-dir", "engineering/records/preview-targets")
+        self.invoke("verify", "--report-dir", "engineering/records/preview-targets")
         self.assertIn("unsafe", self.invoke("verify", "--report-dir", "../preview-targets", expect=1))
 
     def test_changed_payload_or_lock_blocks_publication(self):
@@ -107,7 +107,7 @@ class InventoryTests(unittest.TestCase):
         self.doc.write_text(json.dumps(doc))
         self.assertIn("document mismatch", self.invoke("verify", expect=1))
         self.doc.write_bytes(original)
-        (self.repo / "components/frame.demo/component.json").write_text("{}")
+        (self.repo / "platform/components/frame.demo/component.json").write_text("{}")
         self.git("commit", "-qam", "change source")
         self.assertIn("source digest mismatch", self.invoke("generate", expect=1))
         self.assertEqual(self.doc.read_bytes(), original)
@@ -120,7 +120,7 @@ class InventoryTests(unittest.TestCase):
         meta = self.assets.parent / "extra.json"
         entry = {"name": "G4 test Boot", "file": "extras/boot.bin", "sha256": sha(extra.read_bytes()),
                  "source_repository": "https://github.com/X-Gen-Lab/xplat", "source_commit": commit,
-                 "source_path": "components/frame.demo/component.json"}
+                 "source_path": "platform/components/frame.demo/component.json"}
         meta.write_text(json.dumps([entry]))
         self.invoke("generate", "--extra-manifest", str(meta))
         p = next(p for p in json.loads(self.doc.read_text())["packages"] if p["name"] == entry["name"])

@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 
-from fleet.rollout import Rollout, RolloutError
+from tests.system.models.fleet.rollout import Rollout, RolloutError
 
 
 BASE = {"remote": 1, "chassis": 1, "gateway": 1}

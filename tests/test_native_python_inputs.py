@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "tools/ci/native-python-inputs.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "engineering/ci/ci/native-python-inputs.py"
 
 
 class NativePythonInputsTests(unittest.TestCase):

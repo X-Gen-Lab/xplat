@@ -7,7 +7,8 @@ import sys
 import tempfile
 import unittest
 
-from tools import ecosystem, registry
+from engineering.scripts import ecosystem
+from engineering.scripts import registry
 
 
 class UpstreamPackageTests(unittest.TestCase):

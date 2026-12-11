@@ -4,7 +4,7 @@
 
 ## 1. 安装 XPlat
 
-在干净目录下载同一发行的 wheel 和 SHA-256 记录，核对摘要。创建 venv，激活后安装本地 wheel，运行 `xplat --help` 查看入口，`xplat doctor --target host` 检查 Host 工具。缺少 GCC 或 Binutils 时先安装诊断中标出的本机开发工具。Python 依赖和安装命令见仓库首页。[完整命令](../../README.md) · [分发内容](../../distribution/README.md)
+在干净目录下载同一发行的 wheel 和 SHA-256 记录，核对摘要。创建 venv，激活后安装本地 wheel，运行 `xplat --help` 查看入口，`xplat doctor --target host` 检查 Host 工具。缺少 GCC 或 Binutils 时先安装诊断中标出的本机开发工具。Python 依赖和安装命令见仓库首页。[完整命令](../../README.md) · [分发内容](../../host/packaging/README.md)
 
 ## 2. 创建仓外工程
 
@@ -55,14 +55,14 @@ def load(p):
 def save(p, data):
     p.write_text(json.dumps(data, indent=2) + "\n")
 
-board = load(sdk / "hardware/boards/nucleo-g474re/contract-v1.json")
-board.update(id="lab-g474", revision="rev-a", part="@xplat/hardware/parts/stm32g474ret6.json")
+board = load(sdk / "platform/hardware/boards/nucleo-g474re/contract-v1.json")
+board.update(id="lab-g474", revision="rev-a", part="@xplat/platform/hardware/parts/stm32g474ret6.json")
 routes = board["routes"]
 routes["link"], routes["extension"] = routes["extension"], routes["link"]
 save(Path("board.json"), board)
-target = load(sdk / "hardware/targets/g474-bare.json")
+target = load(sdk / "platform/targets/g474-bare.json")
 target.update(id="lab-g474-bare", board=board["id"], revision=board["revision"],
-              sources=["@xplat/ports/g474/startup.c"], files={"linker": "@xplat/ports/g474/g474.ld"})
+              sources=["@xplat/platform/ports/g474/startup.c"], files={"linker": "@xplat/platform/ports/g474/g474.ld"})
 save(Path("target.json"), target)
 project = load(Path("project.json"))
 project.update(target=target["id"], target_manifests=["target.json"])
@@ -108,12 +108,12 @@ xplat configure --target host
 xplat test --target host --locked
 ```
 
-核对 `build-ir.json` 的 `providers` 和 `sources`，可以看到 `lab.crc16` 和仓外翻译单元。改坏初值后，共用契约测试应失败。[公共头](../../contracts/service/crc16/xplat_checksum_crc16.h) · [共用向量](../../contracts/service/crc16/tests/contract.c)
+核对 `build-ir.json` 的 `providers` 和 `sources`，可以看到 `lab.crc16` 和仓外翻译单元。改坏初值后，共用契约测试应失败。[公共头](../../platform/contracts/service/crc16/xplat_checksum_crc16.h) · [共用向量](../../platform/contracts/service/crc16/tests/contract.c)
 
 ## 8. 开发多板产品
 
-`xplat init field-robot --template robot` 创建四个成员。进入目录，按 `product.json` 的 `images` 定义节点、镜像、修订和依赖。用 `xplat configure --product product.json --out-dir out` 生成候选锁。依次 build、test、package 时传同一个 `--product product.json --out-dir out --locked`。在原工程用 `xplat verify --product product.json --out-dir out --archive "$archive"` 读取该输出目录的发布回执并核对成员。`archive` 设为 package 实际输出的 ZIP 路径。交付后可从 ZIP 导出 product.json，再凭可信渠道的 `--sha256` 在另一目录独立核验。各节点单独的模型回执和跨板联调结果分别归档。[可复制命令与依赖项](../../examples/robot/README.md) · [产品格式](../../schemas/product.schema.json)
+`xplat init field-robot --template robot` 创建四个成员。进入目录，按 `product.json` 的 `images` 定义节点、镜像、修订和依赖。用 `xplat configure --product product.json --out-dir out` 生成候选锁。依次 build、test、package 时传同一个 `--product product.json --out-dir out --locked`。在原工程用 `xplat verify --product product.json --out-dir out --archive "$archive"` 读取该输出目录的发布回执并核对成员。`archive` 设为 package 实际输出的 ZIP 路径。交付后可从 ZIP 导出 product.json，再凭可信渠道的 `--sha256` 在另一目录独立核验。各节点单独的模型回执和跨板联调结果分别归档。[可复制命令与依赖项](../../products/robot-lab/README.md) · [产品格式](../../platform/schemas/product.schema.json)
 
 ## 9. 参与开发与复核
 
-从当前 Issue 找验收条件、前置项和所有者，创建独立分支或工作树。行为变化先写能失败的用例，在正常用户入口完成实现，运行 `bash tools/check.sh` 与适用专项。PR 给出变更范围、命令、提交、环境、正反例和未测边界；让独立人员在新检出复验后按门推进。[维护入口](../../AGENTS.md) · [贡献指南](../../CONTRIBUTING.md) · [工作图](../../planning/backlog.json)
+从当前 Issue 找验收条件、前置项和所有者，创建独立分支或工作树。行为变化先写能失败的用例，在正常用户入口完成实现，运行 `bash engineering/ci/check.sh` 与适用专项。PR 给出变更范围、命令、提交、环境、正反例和未测边界；让独立人员在新检出复验后按门推进。[维护入口](../../AGENTS.md) · [贡献指南](../../CONTRIBUTING.md) · [工作图](../../engineering/governance/backlog.json)

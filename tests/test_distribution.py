@@ -16,13 +16,13 @@ import unittest
 import venv
 import zipfile
 
-import xplat_dist
+from host.packaging import xplat_dist
 
 
 ROOT = Path(__file__).resolve().parents[1]
 HAVE_BUILD_TOOLS = all(importlib.util.find_spec(name) for name in ("setuptools", "wheel", "pip"))
 CANARIES = ("examples/ecosystem/vendor/local-only.c", "examples/communication/build/local-only.log",
-            "build/lib/xplat_engine/private.py", "xplat_engine/unpublished.py")
+            "build/lib/xplat_engine/private.py", "host/src/xplat_engine/unpublished.py")
 
 
 class DistributionTests(unittest.TestCase):
@@ -32,7 +32,7 @@ class DistributionTests(unittest.TestCase):
         readings = json.loads((ROOT / "licenses/SDCC-MCS51-runtime.json").read_text())
         for name, expected in readings["license_texts"].items():
             self.assertEqual(hashlib.sha256((ROOT / "licenses" / name).read_bytes()).hexdigest(), expected)
-        record = json.loads((ROOT / "evidence/v0.3/xp032/record.json").read_text())
+        record = json.loads((ROOT / "engineering/records/v0.3/xp032/record.json").read_text())
         for version in readings["versions"]:
             self.assertEqual(len(version["objects"]), 8)
             package = version["package_url"].split("/")[-1]
@@ -41,7 +41,7 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(toolchain["artifacts"]["link.map"], version["map_sha256"])
 
     def test_freertos_source_archive_carries_port_specific_notices(self):
-        package = ROOT / "packages/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
+        package = ROOT / "platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
         with tarfile.open(package) as archive:
             files = {item.name.split("/", 1)[1]: item for item in archive if item.isfile()}
             esp_port = archive.extractfile(files["portable/ThirdParty/GCC/Xtensa_ESP32/include/port_systick.h"])
@@ -83,7 +83,7 @@ class DistributionTests(unittest.TestCase):
 
             sdist_dir = work / "sdist"
             sdist_dir.mkdir()
-            build = "from xplat_dist import build_sdist; import sys; build_sdist(sys.argv[1])"
+            build = "from host.packaging.xplat_dist import build_sdist; import sys; build_sdist(sys.argv[1])"
             run([sys.executable, "-c", build, sdist_dir], cwd=source)
             tarball, = sdist_dir.glob("*.tar.gz")
             with tarfile.open(tarball) as ar:
@@ -106,8 +106,8 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(wheels[0].read_bytes(), wheels[1].read_bytes())
             self.assertFalse(probe.exists(), "a distribution build tried to invoke Git")
 
-            prefix = "xplat_engine/_platform/"
-            payload = {name if name.startswith("xplat_engine/") else prefix + name: name
+            prefix = "host/src/xplat_engine/_platform/"
+            payload = {name if name.startswith("host/src/xplat_engine/") else prefix + name: name
                        for name in [*names, *xplat_dist.WHEEL_METADATA_INPUTS]}
             with zipfile.ZipFile(wheels[1]) as pkg:
                 self.assertEqual(set(payload), {name for name in pkg.namelist() if ".dist-info/" not in name})
@@ -125,7 +125,7 @@ class DistributionTests(unittest.TestCase):
             run([sys.executable, "-m", "pip", "--python", python, "install", "--no-deps", wheels[1]])
             self.assertIn("at89s52", run([venv_path / "bin/xplat", "target", "list"]))
             run([python, "-I", "-c", "from xplat_engine.backends import gnu, sdcc; import xplat_engine.product"])
-            (source / "hardware/targets/host.json").unlink()
+            (source / "platform/targets/host.json").unlink()
             result = subprocess.run([sys.executable, "-c", build, sdist_dir], cwd=source, env=env, capture_output=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn(b"missing or symbolic distribution input: hardware/targets/host.json", result.stderr)
+            self.assertIn(b"missing or symbolic distribution input: platform/targets/host.json", result.stderr)

@@ -62,14 +62,14 @@ class PhysicalAddresses(unittest.TestCase):
                 "sources": ["main.c"], "headers": [], "dependencies": [],
                 "requires": {}, "provides": {}, "uses": [],
             }))
-            target = json.loads((ROOT / "hardware/targets/g474-bare.json").read_text())
-            target.update(id="memory-g474", sources=["@xplat/ports/g474/startup.c"], files={"linker": "memory.ld"})
+            target = json.loads((ROOT / "platform/targets/g474-bare.json").read_text())
+            target.update(id="memory-g474", sources=["@xplat/platform/ports/g474/startup.c"], files={"linker": "memory.ld"})
             target["config"]["memory_regions"]["ram"].extend(["SRAM2", "CCM", "CCM_ALIAS"])
             (work / "target.json").write_text(json.dumps(target))
             project = {"schema": 2, "name": "memory-g474", "target": "memory-g474", "profile": "standard",
                        "application": "memory.consumer", "manifests": ["component.json"],
                        "target_manifests": ["target.json"], "providers": {}}
-            script = (ROOT / "ports/g474/g474.ld").read_text().replace(
+            script = (ROOT / "platform/ports/g474/g474.ld").read_text().replace(
                 "    RAM (rwx)", "    SRAM2 (rw) : ORIGIN = 0x20014000, LENGTH = 16K\n"
                 "    CCM (rw) : ORIGIN = 0x10000000, LENGTH = 32K\n"
                 "    CCM_ALIAS (rw) : ORIGIN = 0x20018000, LENGTH = 32K\n    RAM (rwx)")
@@ -258,11 +258,11 @@ class PhysicalAddresses(unittest.TestCase):
             spec = read(project)
             spec["hardware"]["board"] = "board.json"
             project.write_text(json.dumps(spec))
-            board = read(ROOT / "hardware/boards/nucleo-g474re/contract-v1.json")
+            board = read(ROOT / "platform/hardware/boards/nucleo-g474re/contract-v1.json")
             board["part"] = "part.json"
             (product / "board.json").write_text(json.dumps(board))
-            part = read(ROOT / "hardware/parts/stm32g474ret6.json")
-            part["soc"] = "@xplat/hardware/socs/stm32g474.json"
+            part = read(ROOT / "platform/hardware/parts/stm32g474ret6.json")
+            part["soc"] = "@xplat/platform/hardware/socs/stm32g474.json"
 
             def cli(*args):
                 return subprocess.run([sys.executable, ROOT / "xplat.py", *args], cwd=product,

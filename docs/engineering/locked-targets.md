@@ -42,7 +42,7 @@ python3 xplat.py flash --target g474-freertos --board nucleo-g474re --revision c
 
 ```sh
 python3 -m unittest discover -s tests -p test_locked_targets.py -v
-python3 tools/replay_targets.py --evidence build/verification/targets --assets build/assets/targets --runtime
+python3 engineering/history/replay_targets.py --evidence build/verification/targets --assets build/assets/targets --runtime
 ```
 
 脚本先由当前源树配置并锁定构建，再复制一份干净源码至另一目录，携带同一把锁恢复，逐文件读取比较输出。每一行归档锁、构建日志、重放记录、输出摘要及适用的烧录计划。传 `--runtime` 时共覆盖七个目标与变体组合。资产目录保存实际镜像和 map，可在交付时单独打包。

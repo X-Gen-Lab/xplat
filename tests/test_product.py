@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import zipfile
 
-from tools.product import ROOT, hex_span, package
+from engineering.history.product import ROOT, hex_span, package
 
 
 class ProductTest(unittest.TestCase):
@@ -76,7 +76,7 @@ class ProductTest(unittest.TestCase):
             self.pack()
 
     def test_relative_path(self):
-        for path in ["../firmware", "/outside", "evidence/../firmware"]:
+        for path in ["../firmware", "/outside", "engineering/records/../firmware"]:
             with self.subTest(path=path):
                 self.image["file"] = path
                 with self.assertRaisesRegex(ValueError, "relative image path"):

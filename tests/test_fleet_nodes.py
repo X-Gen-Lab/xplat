@@ -1,7 +1,7 @@
 """End-to-end Host nodes communicate over the SDK C frame codec."""
 import unittest
 
-from fleet.simulator import HostFleet, Message, Operation
+from tests.system.models.fleet.simulator import HostFleet, Message, Operation
 
 
 class FleetNodeTests(unittest.TestCase):

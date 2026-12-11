@@ -50,7 +50,7 @@ class ModuleContracts(unittest.TestCase):
                 linker.write_text(f'#!/bin/sh\nexec {ld} --defsym=reading={value} "$@"\n')
                 linker.chmod(0o755)
 
-            target = json.loads((ROOT / "hardware/targets/host.json").read_bytes())
+            target = json.loads((ROOT / "platform/targets/host.json").read_bytes())
             target.update(id="lab", board="lab")
             target["config"]["tools"]["gcc"] = driver.name
             (work / "target.json").write_text(json.dumps(target))
@@ -86,7 +86,7 @@ class ModuleContracts(unittest.TestCase):
     def test_board_table_and_embedded_blob_are_frozen_inputs(self):
         with tempfile.TemporaryDirectory(prefix="xplat board ") as tmp:
             work = Path(tmp)
-            target = json.loads((ROOT / "hardware/targets/host.json").read_bytes())
+            target = json.loads((ROOT / "platform/targets/host.json").read_bytes())
             target.update(id="lab", board="lab", files={"linker": "layout.ld"})
             (work / "app.json").write_text(json.dumps(dict(schema=2, id="app", kind="component", version="1.0.0",
                     sources=["app.c"], headers=[], dependencies=[], provides={}, requires={}, uses=[])))

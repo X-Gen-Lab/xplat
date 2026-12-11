@@ -14,7 +14,7 @@ class FleetDemoTest(unittest.TestCase):
     def test_replay_from_cli(self):
         with tempfile.TemporaryDirectory() as scratch:
             trace = Path(scratch) / "logs/wire.json"
-            result = subprocess.run([sys.executable, "-m", "fleet", "--trace", trace],
+            result = subprocess.run([sys.executable, "-m", "tests.system.models.fleet", "--trace", trace],
                                     cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             report = json.loads(trace.read_text())

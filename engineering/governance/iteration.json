@@ -1,0 +1,840 @@
+{
+  "schema": 1,
+  "version": "0.4.1",
+  "milestone": "V04-R",
+  "baseline": "4db10e24c194e0067cf8d677993f070834979829",
+  "authorities": {
+    "agent": "AGENTS.md",
+    "master": "docs/development/master-engineering-prompt.md",
+    "vision": "docs/vision.md",
+    "principles": "docs/principles.md",
+    "architecture": "docs/architecture/overview.md",
+    "standards": "docs/specifications/README.md",
+    "roadmap": "docs/roadmap.md",
+    "decisions": "docs/decisions/README.md",
+    "workflow": "docs/development/governance.md",
+    "dag": "engineering/governance/backlog.json",
+    "product_qualification": "engineering/governance/qualification.json"
+  },
+  "roles": {
+    "chief_architect": "lead04",
+    "host_engineer": "host04",
+    "embedded_engineer": "sdk04",
+    "hardware_engineer": "sdk04",
+    "component_engineer": "sdk04",
+    "documentation_engineer": "knowledge04",
+    "devops_engineer": "devops04",
+    "independent_reviewer": "review04",
+    "independent_qa": "qa04",
+    "release_manager": "release04"
+  },
+  "criteria": {
+    "execution_contract": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-050"
+      ],
+      "condition": "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
+    },
+    "execution_failures": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-050"
+      ],
+      "condition": "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
+    },
+    "input_authority": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-051"
+      ],
+      "condition": "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
+    },
+    "relocated_inputs": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-051"
+      ],
+      "condition": "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
+    },
+    "physical_resource_policy": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-052"
+      ],
+      "condition": "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
+    },
+    "resource_and_model_probes": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-052"
+      ],
+      "condition": "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
+    },
+    "distribution_and_ci": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-053"
+      ],
+      "condition": "核验通知、环境、权利决策、远端保护和同修订 CI。"
+    },
+    "artifact_origin": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-053"
+      ],
+      "condition": "核验通知、环境、权利决策、远端保护和同修订 CI。"
+    },
+    "qualification_scope": {
+      "evaluator": "review",
+      "tasks": [
+        "XP-054"
+      ],
+      "condition": "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
+    },
+    "eight_target_rebuild": {
+      "evaluator": "qa",
+      "tasks": [
+        "XP-054"
+      ],
+      "condition": "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
+    }
+  },
+  "defects": [
+    {
+      "id": "ENG-EXEC",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "ENG-ENTRY",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
+      "evidence": "tests/test_installed_engine.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "ENG-PLUGIN",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "H1",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "H2",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "H3",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "H4",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "DEV-RESOURCE",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
+      "evidence": "tests/test_hardware_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "DEV-UART",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
+      "evidence": "tests/test_hardware_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "NAT-1",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "SUP-01",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
+      "evidence": "tests/test_product_notices.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "SUP-02",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "公开双构建的两条链复用同一对原生执行结果",
+      "evidence": ".github/workflows/reproducibility.yml",
+      "state": "FIXED"
+    },
+    {
+      "id": "SUP-03",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "SUP-04",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "evidence": "engineering/governance/distribution-authorization.json",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "SUP-06",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
+      "evidence": "tests/test_native_python_inputs.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "DEV-POSIX",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
+      "evidence": "platform/runtime/tests/test_linux_port.c",
+      "state": "FIXED"
+    },
+    {
+      "id": "QA-TX-TEST",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
+      "evidence": "platform/components/stream-transfer/tests/test_transfer.c",
+      "state": "FIXED"
+    },
+    {
+      "id": "DOC-COVER",
+      "severity": "P2",
+      "task": "XP-054",
+      "problem": "发行说明把十个指定文件的计数描述为函数路径覆盖",
+      "evidence": "docs/v0.4/delivery.md",
+      "state": "FIXED"
+    },
+    {
+      "id": "DOC-SDK",
+      "severity": "P2",
+      "task": "XP-054",
+      "problem": "独立 C SDK 文档让用户运行归档不存在的脚本",
+      "evidence": "platform/sdk/foundation.md",
+      "state": "FIXED"
+    },
+    {
+      "id": "SUP-07",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "受测原生构建环境中，4 种 Python 包版本命中已知公告，部分更新受 ESP-IDF 5.4.2 的版本上限约束",
+      "evidence": "engineering/ci/ci/native-environment.sh",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "SUP-05",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "evidence": "engineering/governance/main-ruleset.json",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "REC-STALE-TEST",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "测试预检查早退仍让上一轮成功取得封包资格。",
+      "evidence": "tests/test_product_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-EMPTY-OBSERVATION",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-ARCHIVE-READ",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
+      "evidence": "tests/test_product_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-MODEL-TOOLS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "常规模拟器文件漂移不影响构建锁。",
+      "evidence": "host/src/xplat_engine/executors/ucsim.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-DRIVER-DECISIONS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "可选头、普通包装器默认参数及实际编译/链接阶段编排均可绕开旧输入锁。",
+      "evidence": "host/src/xplat_engine/gnu_driver.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-PLUGIN-IMPORT",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-PLUGIN-INPUTS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "外部插件进程、声明外文件和环境读取未被旧锁约束。",
+      "evidence": "host/src/xplat_engine/plugin_inputs.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-ENGINE-CACHE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "引擎源码摘要与正常缓存载入的实际代码可以不符。",
+      "evidence": "host/src/xplat_engine/build.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-MEMORY-WINDOWS",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-8051-ABSOLUTE",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
+      "evidence": "tests/test_sdcc_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-ACCOUNTING",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-FIXTURE-UART",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-FIXTURE-XDATA",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-IRQ-OWNERSHIP",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-BOOT-PREALLOCATION",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
+      "evidence": "platform/ports/g474boot/renode-fixture.json",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-INPUTS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-CACHE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-CONFIG",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-EXIT",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
+      "evidence": "platform/ports/esp32s3/qemu_probe.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-ROUTING",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "不同模型元组的旧收据可被早期组装步骤错误归类。",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NOTICE-CLOSURE",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
+      "evidence": "tests/test_product_notices.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-INTEGRATION-FIXTURES",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
+      "evidence": "tests/test_hardware_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-INTEGRATION-LOCK",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
+      "evidence": "host/src/xplat_engine/product.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-PLUGIN-PATH",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
+      "evidence": "tests/test_plugin_inputs.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-RELEASE-ENTRY",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-PYC",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-DIRECT-ORIGIN",
+      "severity": "P2",
+      "task": "XP-051",
+      "problem": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
+      "evidence": ".github/workflows/rebuild-targets.yml",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-MATRIX-TESTED-IMAGE",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
+      "evidence": "tests/test_release_matrix.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "1c175e28232cbb86f4e8345a47c16ec1558b8912"
+    },
+    {
+      "id": "REC-G474-CCM-ALIAS",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-04",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "a76cc60f198ab64e9d988871319b20f638d51fa6"
+    },
+    {
+      "id": "REC-UNRESOLVED-BUDGET",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-04",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "a76cc60f198ab64e9d988871319b20f638d51fa6"
+    },
+    {
+      "id": "REC-GNU-LINKER-PHASE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "7a11ca4c011476161365ecc0e0d74dd2fc300311"
+    },
+    {
+      "id": "REC-WEAK-DEPENDENCY",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "7a11ca4c011476161365ecc0e0d74dd2fc300311"
+    },
+    {
+      "id": "REC-STAGE-REVISION",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "阶段回执在已审实现发生变化后仍能让工作包通过",
+      "evidence": "tests/test_governance.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-06",
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "84ed47a13d69674e64d8ad106bfb9b33303193f1"
+    },
+    {
+      "id": "REC-P3-QUALIFICATION",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "恢复版本的开放 P3 未参与放行阻塞判定",
+      "evidence": "tests/test_governance.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "84ed47a13d69674e64d8ad106bfb9b33303193f1"
+    },
+    {
+      "id": "REC-HOSTED-JOBS",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "26d087ce3757353484dabcd415f1bcce2de7530b"
+    },
+    {
+      "id": "REC-NATIVE-SBOM",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
+      "evidence": "tests/test_release_sbom.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-02",
+        "INV-06",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "6152993e14075785cb132da42872591dd9e5a81f"
+    },
+    {
+      "id": "REC-SDCC-NOTICE-IDENTITY",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
+      "evidence": "tests/test_product_notices.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "c5e5c5db66b38e307c84ef41d2dfa26e3b1c32b3"
+    },
+    {
+      "id": "REC-DOC-CONSUMER",
+      "severity": "P2",
+      "task": "XP-054",
+      "problem": "开发指南和参考产品使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
+      "evidence": "docs/guides/developer.md",
+      "state": "FIXED",
+      "invariants": [
+        "INV-03",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "c9149a89229293f6c81580497f087d2f16a25259",
+      "fix_follow_up": "168c87352ff5c778b4d3e538bbe4240c057eb3c8"
+    },
+    {
+      "id": "REC-TEST-ATTEMPT",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
+      "evidence": "tests/test_product_composition.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "d0c7d87dab946ea4a072ab40f7e41cf7874aa384"
+    },
+    {
+      "id": "REC-TEST-OWNER",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "235d625bdf834340907cc6f7e4fd06389f3f0e15"
+    },
+    {
+      "id": "REC-EXEC-OBSERVATION-SCOPE",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "df3586bc52af0553b3e02c7496390e76fe1a14bb"
+    },
+    {
+      "id": "REC-POSIX-OUTPUT-EOF",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "d0c7d87dab946ea4a072ab40f7e41cf7874aa384"
+    },
+    {
+      "id": "REC-SDCC-LINK-INPUTS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
+      "evidence": "tests/test_sdcc_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "3b0ad83015360c82582b297058d2bff48f6d6ea0"
+    },
+    {
+      "id": "REC-RELEASE-OBSERVATION",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "发行支持摘要接受只含模型元数据的当前回执",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "4ab720800d9a87af7b2e3e81075c6ba30d00dbae"
+    },
+    {
+      "id": "REC-MODEL-VERSION-BOUNDS",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "模型版本子进程存在无超时或继承未锁定父环境的路径",
+      "evidence": "tests/test_rv32.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-02",
+        "INV-05"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "235d625bdf834340907cc6f7e4fd06389f3f0e15"
+    },
+    {
+      "id": "REC-NATIVE-COMPILER-CLOSURE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "264136635abe46b011f0574f8bc95dd717e5a083"
+    },
+    {
+      "id": "REC-ESP-UART-MUX",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-03",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "6b709571e7ca4a35f3987cebd05fcf992dccc41b"
+    },
+    {
+      "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "946be3aa31d3035b054872ca5320e59a71de7c69"
+    },
+    {
+      "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "3fe76c099e309533e5c45ce0dc5c5b49ccb928d4"
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
+      "evidence": ".github/workflows/native-adapters.yml",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-06"
+      ],
+      "observed_at": "eed0577be0763138c49b15d412232080cc241213",
+      "fix_candidate": "a35407d94f03addb21fac26ba3a9ee5ccd0beeb8"
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
+      "evidence": ".github/workflows/native-adapters.yml",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-05"
+      ],
+      "observed_at": "a7121c05317f647773249d806d62b96af8740269",
+      "fix_candidate": "8c86a6dceb9908a7825d1b227eb37839c9938a3a"
+    }
+  ],
+  "qualification_scope": {
+    "software": "v0.4.1 软件恢复候选",
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED",
+    "prerequisites": "engineering/governance/qualification.json"
+  },
+  "distribution_authorization": "engineering/governance/distribution-authorization.json"
+}

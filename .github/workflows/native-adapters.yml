@@ -34,7 +34,7 @@ jobs:
           persist-credentials: false
       - name: Install the pinned Ubuntu native toolchain
         shell: bash
-        run: bash tools/ci/ubuntu-snapshot.sh native
+        run: bash engineering/ci/ci/ubuntu-snapshot.sh native
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -61,7 +61,7 @@ jobs:
       - name: Install pinned native SDK and model environment
         env:
           FRAMEWORK: ${{ matrix.framework }}
-        run: bash tools/ci/native-environment.sh "$FRAMEWORK" "$RUNNER_TEMP/xplat-sdk"
+        run: bash engineering/ci/ci/native-environment.sh "$FRAMEWORK" "$RUNNER_TEMP/xplat-sdk"
       - name: Replay a separately copied consumer in its native execution environment
         shell: bash
         env:
@@ -83,7 +83,7 @@ jobs:
             git -C "$ZEPHYR_BASE" fetch --depth=1 https://github.com/zephyrproject-rtos/zephyr.git tag v4.2.0
             test "$(git -C "$ZEPHYR_BASE" rev-parse 'v4.2.0^{commit}')" = "$(git -C "$ZEPHYR_BASE" rev-parse HEAD)"
           fi
-          python3 tools/release_matrix.py --capture-native "$TARGET" --current "$work/out/current" --out "$RUNNER_TEMP/native-receipt"
+          python3 engineering/release/release_matrix.py --capture-native "$TARGET" --current "$work/out/current" --out "$RUNNER_TEMP/native-receipt"
           cat "$RUNNER_TEMP/native-receipt/test-result.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve the revision-bound native model receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

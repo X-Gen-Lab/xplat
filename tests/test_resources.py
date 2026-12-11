@@ -5,8 +5,8 @@ import tempfile
 import unittest
 import zipfile
 
-from tools.product import package
-from tools import resources
+from engineering.history.product import package
+from engineering.scripts import resources
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -12,7 +12,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "tools/serial_capture.py"
+CLI = ROOT / "engineering/scripts/serial_capture.py"
 VECTORS = json.loads((ROOT / "tests/vectors/link-v1.json").read_bytes())["vectors"]
 
 

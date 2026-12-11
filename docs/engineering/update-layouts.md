@@ -1,6 +1,6 @@
 # XP-019 首版工程分区和启动边界
 
-robot 参考产品使用修订 `update-contract-v1`。历史 sample-0.1 使用 `contract-v1` 和不同的链接地址及 IDF 分区。现场转换需要经过授权工位核对板身份、Flash 几何、保护位、镜像身份及可用恢复通路。[机器布局](../../hardware/update-layouts.json) · [初始工程范围](new-product-baseline.md)
+robot 参考产品使用修订 `update-contract-v1`。历史 sample-0.1 使用 `contract-v1` 和不同的链接地址及 IDF 分区。现场转换需要经过授权工位核对板身份、Flash 几何、保护位、镜像身份及可用恢复通路。[机器布局](../../platform/hardware/update-layouts.json) · [初始工程范围](new-product-baseline.md)
 
 | G474 区域 | 起始地址 | 大小 | 用途 |
 |---|---:|---:|---|
@@ -33,12 +33,12 @@ AVR 的首版恢复责任在外部 ISP 工位。需要核实目标签名和时�
 ## 重放分区验证
 
 ```sh
-python3 tools/update_layouts.py
+python3 engineering/governance/update_layouts.py
 python3 -m unittest discover -s tests -p test_update_layouts.py
-python3 tools/update_layouts.py --profile s3-idf-ota-v1 --idf-csv > partitions.csv
+python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --idf-csv > partitions.csv
 python3 "$IDF_PATH/components/partition_table/gen_esp32part.py" --flash-size 2MB partitions.csv partitions.bin
 python3 "$IDF_PATH/components/partition_table/gen_esp32part.py" partitions.bin decoded.csv
-python3 tools/update_layouts.py --profile s3-idf-ota-v1 --verify-idf decoded.csv
+python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --verify-idf decoded.csv
 ```
 
 原始 payload 文件可用 `--image FILE --envelope-bytes N` 检查封装容量。已带签名和元数据的完整文件传 `--image FILE` 即可。该命令核对容量。签名验证、试运行转移和掉电后的启动选择由各目标独立验证。

@@ -39,7 +39,7 @@ class ExternalDeviceTests(unittest.TestCase):
         self.assertNotIn("uart", generated)
         self.assertIn("uart.USART0", plan["hardware"]["soc"]["peripherals"])
         self.assertEqual(plan["hardware"]["extensions"], {"portb-outputs": "project/outputs.json"})
-        self.assertIn("platform/hardware/socs/atmega328p.json", plan["inputs"])
+        self.assertIn("platform/platform/hardware/socs/atmega328p.json", plan["inputs"])
         self.assertIn("project/outputs.json", plan["inputs"])
 
     def test_refuses_malformed_and_unconsumed_static_inputs(self):

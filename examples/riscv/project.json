@@ -7,10 +7,10 @@
   "manifests": [
     "@xplat/examples/composition/app/component.json",
     "@xplat/examples/composition/telemetry/component.json",
-    "@xplat/contracts/service/crc16/component.json",
-    "@xplat/sdk/include/crc16-component.json",
-    "@xplat/providers/checksum/bitwise/provider.json",
-    "@xplat/providers/checksum/nibble/provider.json"
+    "@xplat/platform/contracts/service/crc16/component.json",
+    "@xplat/platform/sdk/include/crc16-component.json",
+    "@xplat/platform/providers/checksum/bitwise/provider.json",
+    "@xplat/platform/providers/checksum/nibble/provider.json"
   ],
   "providers": {
     "checksum.crc16": "crc.bitwise"
@@ -20,7 +20,7 @@
       "executor": "renode_rv32",
       "fixture": {"scope": "model"},
       "files": {
-        "model": "@xplat/providers/hardware/ch32v203/cpu-memory.repl"
+        "model": "@xplat/platform/providers/hardware/ch32v203/cpu-memory.repl"
       },
       "probes": {
         "xplat_example_complete": [

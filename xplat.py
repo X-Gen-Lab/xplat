@@ -15,7 +15,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-SDK = ROOT / "sdk"
+SDK = ROOT / "platform/sdk"
 
 
 def data_root():
@@ -26,7 +26,7 @@ def data_root():
 
 
 TARGET = {"os": "linux", "arch": "x86_64", "toolchain": "gcc"}
-HOST_CATALOG = Path("contracts/host-v1.json")
+HOST_CATALOG = Path("platform/contracts/host-v1.json")
 
 
 class ProjectError(ValueError):
@@ -129,7 +129,7 @@ def validate_host_catalog(root, host):
         if not isinstance(source, str) or not source:
             raise ProjectError(f"invalid binding_source for {provider}")
         path = (root / source).resolve()
-        if (not path.is_relative_to((root / "sdk").resolve()) or path.suffix != ".c"
+        if (not path.is_relative_to((root / "platform/sdk").resolve()) or path.suffix != ".c"
                 or path.relative_to(root).as_posix() != source or not path.is_file()):
             raise ProjectError(f"missing or noncanonical SDK binding_source for {provider}: {source}")
         bindings[cap] = provider
@@ -251,7 +251,7 @@ def lock_data(project, result, metadata):
     if not triple.startswith("x86_64-") or "linux" not in triple:
         raise ProjectError(f"compiler target mismatch: {triple}")
     root = data_root()
-    sdk = root / "sdk"
+    sdk = root / "platform/sdk"
     files = sorted(p for p in sdk.rglob("*") if p.is_file() and
                    (p.suffix in {".c", ".h", ".mk"} or p.name == "Makefile"))
     if sdk / "Makefile" not in files:
@@ -276,7 +276,7 @@ def publish(path, data):
 
 
 def make_sdk(target, *assignments):
-    subprocess.run([shutil.which("make"), "-C", data_root() / "sdk", target, f"CC={shutil.which('gcc')}",
+    subprocess.run([shutil.which("make"), "-C", data_root() / "platform/sdk", target, f"CC={shutil.which('gcc')}",
                     *assignments], env=build_env(), check=True)
 
 
@@ -288,7 +288,7 @@ def run(args, project=None):
     selection = resolve(project, catalog)
     lock = encoded(lock_data(project, selection, catalog.digests))
     out = args.out_dir.resolve()
-    sdk = root / "sdk"
+    sdk = root / "platform/sdk"
     if out == sdk or sdk in out.parents:
         raise ProjectError("choose an output directory outside sdk/")
     out.mkdir(exist_ok=True, parents=True)
@@ -338,13 +338,13 @@ def cross_build(args):
     root = data_root()
     out = (args.out_dir or root / "build" / args.target).resolve()
     if args.target == "avr":
-        port = root / "ports/avr"
+        port = root / "platform/ports/avr"
         names = [os.getenv("AVR_CC", "avr-gcc"), os.getenv("AVR_SIZE", "avr-size"),
                  os.getenv("AVR_OBJCOPY", "avr-objcopy")]
         artifacts = ("link-echo.elf", "link-echo.hex", "link-echo.map")
         assignments = []
     else:
-        port = root / "ports/g474"
+        port = root / "platform/ports/g474"
         prefix = os.getenv("CROSS", "arm-none-eabi-")
         names = [prefix + name for name in ("gcc", "size", "objcopy")]
         artifacts = ("app.elf", "app.bin", "link.map")
@@ -368,9 +368,9 @@ def cross_build(args):
 
 def reference_targets():
     if __package__ == "xplat_engine.sdk":
-        from .tools import locked_targets
+        from .engineering.history import locked_targets
     else:
-        from tools import locked_targets
+        from engineering.history import locked_targets
     return locked_targets
 
 
@@ -413,7 +413,7 @@ def sparse_main():
         action.add_argument("--runtime", action="store_true")
         action.add_argument("--locked", action="store_true")
         action.set_defaults(profile=None)
-    if (ROOT / "xplat_engine/reference.py").is_file():
+    if (ROOT / "host/src/xplat_engine/reference.py").is_file():
         from xplat_engine.reference import add_replay_commands
         add_replay_commands(commands)
     args = parser.parse_args()
@@ -430,7 +430,10 @@ def sparse_main():
 
 def main(*, default_template="host"):
     here = Path(__file__).resolve().parent
-    if (here / "xplat_engine/cli.py").is_file() or (here.name == "_platform" and (here.parent / "cli.py").is_file()):
+    source = here / "host/src"
+    if (source / "xplat_engine/cli.py").is_file():
+        sys.path.insert(0, str(source))
+    if (source / "xplat_engine/cli.py").is_file() or (here.name == "_platform" and (here.parent / "cli.py").is_file()):
         from xplat_engine.cli import main as engine_main
         return engine_main(default_template=default_template, allow_reference_default=True)
     return sparse_main()

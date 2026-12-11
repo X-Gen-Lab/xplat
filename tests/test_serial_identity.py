@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from tools.serial_identity import detect_usb, verify_usb
+from engineering.scripts.serial_identity import detect_usb, verify_usb
 
 
 class SerialIdentityTests(unittest.TestCase):

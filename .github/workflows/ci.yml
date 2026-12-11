@@ -45,7 +45,7 @@ jobs:
           fi
           echo "XPLAT_STYLE_BASE=$base" >> "$GITHUB_ENV"
           if git diff --quiet --diff-filter=ACMRT "$base" HEAD -- '*.c' '*.h' \
-              ':(exclude)evidence/**' ':(exclude)packages/**' ':(exclude)licenses/**' ':(exclude)vendors/**'; then
+              ':(exclude)engineering/records/**' ':(exclude)platform/dependencies/**' ':(exclude)licenses/**' ':(exclude)vendors/**'; then
             echo 'format=false' >> "$GITHUB_OUTPUT"
           else
             status=$?
@@ -60,7 +60,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends clang-format-14
           fi
       - name: Check style, plan, SDK, model and packages
-        run: bash tools/check.sh
+        run: bash engineering/ci/check.sh
   qualification:
     name: Software candidate authorization and sign-off
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/recovery/')
@@ -72,4 +72,4 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Check authorization and sign-off for the pushed revision
-        run: python3 tools/governance.py candidate --revision "$GITHUB_SHA"
+        run: python3 engineering/governance/governance.py candidate --revision "$GITHUB_SHA"
