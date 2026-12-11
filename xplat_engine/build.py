@@ -323,6 +323,9 @@ def run(args, project_path, platform_root):
             (image / "manifest.json").write_bytes(encoded({"format": IMAGE_FORMAT, "files": inventory(image)}))
             if command == "package":
                 package(image, plan["name"])
+        verify_inputs = getattr(backend, "verify_inputs", None)
+        if verify_inputs is not None:
+            verify_inputs(plan, stage, prepared, tools, env)
         bundle = publish(out, stage, ir_bytes, lock, image)
         if execute:
             pending = stage / "tested-image"
