@@ -9,7 +9,7 @@ from typing import Protocol
 
 from xplat_engine.common import encoded, file_hash, require, sha
 from xplat_engine.plugin_actions import BoundPlugin, PluginActions
-from xplat_engine.plugin_inputs import module_name as import_name, wheel_imports
+from xplat_engine.plugin_inputs import direct_origin_matches, module_name as import_name, wheel_imports
 
 
 class BuildBackend(Protocol):
@@ -173,8 +173,8 @@ def dependency_identities(root, entry_extras, imports=None, members=None):
                 raise ValueError(f"{parent.name}: {requirement} conflicts with installed {dependency.version}")
             if requirement.url:
                 origin = json.loads(dependency.read_text("direct_url.json") or "{}")
-                require(origin.get("url") == requirement.url,
-                        f"{parent.name}: installed origin does not satisfy {requirement}")
+                require(direct_origin_matches(requirement.url, origin),
+                        f"{parent.name}: installed origin does not satisfy the direct reference for {requirement.name}")
             name = canonicalize_name(dependency.name)
             if name != root_name and name not in identities:
                 identities[name] = distribution_identity(dependency, imports, members)

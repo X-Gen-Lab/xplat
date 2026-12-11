@@ -3,8 +3,40 @@ from importlib.machinery import EXTENSION_SUFFIXES, PathFinder, SourceFileLoader
 from importlib.util import spec_from_file_location
 from pathlib import Path
 import sys
+from urllib.parse import parse_qsl, unquote, urlsplit, urlunsplit
 
 from .common import file_hash, require, sha
+
+
+def direct_origin_matches(reference, origin):
+    """Compare a PEP 508 direct reference to the separate fields installed under PEP 610."""
+    resource, _, fragment = reference.partition("#")
+    vcs = origin.get("vcs_info", {})
+    if vcs:
+        prefix = vcs.get("vcs", "") + "+"
+        if not resource.startswith(prefix):
+            return False
+        location = urlsplit(resource[len(prefix):])
+        path, separator, revision = location.path.rpartition("@")
+        if separator:
+            if unquote(revision) not in (vcs.get("requested_revision"), vcs.get("commit_id")):
+                return False
+            location = location._replace(path=path)
+        resource = urlunsplit(location)
+    if resource != origin.get("url"):
+        return False
+    archive = origin.get("archive_info", {})
+    hashes = dict(archive.get("hashes", {}))
+    if "hash" in archive:
+        algorithm, _, value = archive["hash"].partition("=")
+        hashes.setdefault(algorithm, value)
+    subdirectory = None
+    for name, value in parse_qsl(fragment, keep_blank_values=True):
+        if name == "subdirectory":
+            subdirectory = value
+        elif name not in hashes or hashes[name].lower() != value.lower():
+            return False
+    return subdirectory == origin.get("subdirectory")
 
 
 def module_name(member):

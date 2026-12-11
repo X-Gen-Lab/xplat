@@ -14,6 +14,7 @@ import unittest
 from unittest.mock import patch
 
 from xplat_engine.backends import dependency_identities
+from xplat_engine.plugin_inputs import direct_origin_matches
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,17 @@ CLI = ROOT / "xplat.py"
 
 
 class RegisteredBackendTests(unittest.TestCase):
+    def test_direct_url_checks_archive_hash_revision_and_source_subdirectory(self):
+        archive = {"url": "file:///wheels/driver.whl", "archive_info": {"hashes": {"sha256": "abcdef"}}}
+        self.assertTrue(direct_origin_matches("file:///wheels/driver.whl#sha256=abcDEF", archive))
+        self.assertFalse(direct_origin_matches("file:///wheels/driver.whl#sha256=bbcdef", archive))
+        self.assertFalse(direct_origin_matches("file:///else/driver.whl#sha256=abcdef", archive))
+        vcs = {"url": "https://example.org/firmware.git", "subdirectory": "driver",
+               "vcs_info": {"vcs": "git", "requested_revision": "v1", "commit_id": "a" * 40}}
+        self.assertTrue(direct_origin_matches("git+https://example.org/firmware.git@v1#subdirectory=driver", vcs))
+        self.assertFalse(direct_origin_matches("git+https://example.org/firmware.git@v2#subdirectory=driver", vcs))
+        self.assertFalse(direct_origin_matches("git+https://example.org/firmware.git@v1", vcs))
+
     @unittest.skipUnless(find_spec("packaging"), "the plugins extra is required to parse dependency markers")
     def test_plugin_dependencies_include_transitive_extras_and_file_changes(self):
         with tempfile.TemporaryDirectory() as work:
