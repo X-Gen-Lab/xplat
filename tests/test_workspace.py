@@ -40,10 +40,12 @@ class WorkspaceTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("esp32-s3-devkitc-1", result.stdout)
                 self.assertIn("native-owned", result.stdout)
-            env = dict(os.environ, PATH=folder, AVR_CC="no-avr-compiler")
-            result = self.invoke(folder, "doctor", "--target", "avr", env=env)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("avr-gcc", result.stdout + result.stderr)
+            env = dict(os.environ, PATH=folder)
+            env.pop("AVR_CC", None)
+            for override, executable in (({}, "avr-gcc"), ({"AVR_CC": "no-avr-compiler"}, "no-avr-compiler")):
+                result = self.invoke(folder, "doctor", "--target", "avr", env=dict(env, **override))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(executable, result.stdout + result.stderr)
             result = self.invoke(folder, "doctor", "--target", "host")
             self.assertEqual(result.returncode, 0, result.stderr)
 
