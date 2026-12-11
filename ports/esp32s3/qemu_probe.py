@@ -26,7 +26,7 @@ def flash_image(evidence):
     return image
 
 
-def probe(qemu, evidence, vector_file=None):
+def probe(qemu, evidence, vector_file=None, rom=None):
     good = bytes.fromhex("7e 03 61 62 63 82 ca 7e")
     bad = bytes.fromhex("7e 03 61 62 63 82 cb 7e")
     vectors = [{"id": "bad-abc-crc", "wire": bad.hex(), "payload": None},
@@ -47,6 +47,9 @@ def probe(qemu, evidence, vector_file=None):
                 "-serial", f"file:{console}",
                 "-chardev", f"socket,id=link,path={uart},server=on,wait=off",
                 "-serial", "chardev:link"]
+        if rom is not None:
+            args.extend(["-L", str(rom.parent)])
+        observations = []
         with subprocess.Popen(args) as process:
             try:
                 deadline = time.monotonic() + 30
@@ -66,6 +69,7 @@ def probe(qemu, evidence, vector_file=None):
                             try:
                                 unexpected = stream.recv(16)
                             except TimeoutError:
+                                observations.append({"case": vector["id"], "echo": "", "quiet_ms": 400})
                                 print(f"{vector['id']} PASS no echo (400 ms)")
                             else:
                                 raise RuntimeError(f"{vector['id']}: unexpected data or EOF {unexpected!r}")
@@ -79,6 +83,7 @@ def probe(qemu, evidence, vector_file=None):
                                 got.extend(part)
                             if got != wire:
                                 raise RuntimeError(f"{vector['id']}: unexpected echo {got.hex()}")
+                            observations.append({"case": vector["id"], "echo": got.hex()})
                             print(f"{vector['id']} PASS echo {got.hex(' ')}")
                     stream.settimeout(0.4)
                     try:
@@ -94,6 +99,8 @@ def probe(qemu, evidence, vector_file=None):
                     process.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     process.kill()
+                    process.wait()
+    return observations
 
 
 if __name__ == "__main__":
@@ -102,5 +109,9 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path,
                         default=Path(__file__).resolve().parents[2] / "evidence/esp32s3")
     parser.add_argument("--vectors", type=Path, help="replay an external protocol vector set v1")
+    parser.add_argument("--rom", type=Path, help="select the boot ROM bound by the native tool lock")
+    parser.add_argument("--observations", type=Path, help="write the completed UART observations")
     options = parser.parse_args()
-    probe(options.qemu, options.evidence, options.vectors)
+    results = probe(options.qemu, options.evidence, options.vectors, options.rom)
+    if options.observations:
+        options.observations.write_text(json.dumps(results) + "\n")

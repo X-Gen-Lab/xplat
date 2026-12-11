@@ -5,13 +5,75 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
 from xplat_engine.backends import native
+from xplat_engine.executors import esp32s3_qemu
 
 
 class NativeBackendTests(unittest.TestCase):
+    def test_python_package_drift_with_the_same_version(self):
+        with tempfile.TemporaryDirectory() as work:
+            envdir = Path(work) / "env"
+            subprocess.run([sys.executable, "-m", "venv", "--without-pip", envdir], check=True)
+            python = envdir / "bin/python"
+            site = Path(subprocess.check_output([python, "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
+                                                text=True).strip())
+            metadata = site / "sensor-1.0.dist-info"
+            metadata.mkdir()
+            (metadata / "METADATA").write_text("Name: sensor\nVersion: 1.0\n")
+            (metadata / "RECORD").write_text("sensor.py,,\nsensor-1.0.dist-info/METADATA,,\n")
+            module = site / "sensor.py"
+            module.write_text("gain = 1\n")
+            before = native.python_identity(python, os.environ)
+            module.write_text("gain = 2\n")
+            after = native.python_identity(python, os.environ)
+            self.assertEqual(before["python_packages_sha256"], after["python_packages_sha256"])
+            self.assertNotEqual(before["python_distributions"], after["python_distributions"])
+
+    def test_cmake_configuration_binds_the_modules_it_read(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            project = root / "stage/project"
+            build = root / "stage/build"
+            reply = build / ".cmake/api/v1/reply"
+            reply.mkdir(parents=True)
+            project.mkdir()
+            cmake = root / "cmake"
+            cmake.mkdir()
+            module = cmake / "module.cmake"
+            module.write_text("set(mode 1)")
+            (reply / "index-fixture.json").write_text(json.dumps(
+                {"cmake": {"paths": {"root": str(cmake)}}, "reply": {"cmakeFiles-v1": {"jsonFile": "inputs.json"}}}))
+            data = reply / "inputs.json"
+            data.write_text(json.dumps({"inputs": [{"path": str(module)}]}))
+            before = native.cmake_inputs(build, project, root / "sdk")
+            module.write_text("set(mode 2)")
+            self.assertNotEqual(before, native.cmake_inputs(build, project, root / "sdk"))
+            data.write_text(json.dumps({"inputs": [{"path": str(root / "unregistered.cmake")}]}))
+            with self.assertRaisesRegex(ValueError, "undeclared native CMake input"):
+                native.cmake_inputs(build, project, root / "sdk")
+
+    def test_qemu_lock_includes_the_selected_rom(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            binary = root / "qemu-system-xtensa"
+            binary.write_text('#!/bin/sh\nprintf "%s\\n" ' + shlex.quote(str(root)) + '\n')
+            binary.chmod(0o755)
+            rom = root / "esp32s3_rev0_rom.bin"
+            rom.write_bytes(b"model A")
+            with patch.dict(os.environ, XPLAT_ESP_QEMU=str(binary)):
+                before = esp32s3_qemu.tool_identity({}, os.environ)
+                rom.write_bytes(b"model B")
+                after = esp32s3_qemu.tool_identity({}, os.environ)
+                self.assertEqual(before["qemu"], after["qemu"])
+                self.assertNotEqual(before["rom"], after["rom"])
+                rom.unlink()
+                self.assertNotIn("rom", esp32s3_qemu.tool_identity({}, os.environ))
+
     @unittest.skipUnless(shutil.which("gcc") and shutil.which("g++"), "native GNU toolchain required")
     def test_compiler_identity_follows_launchers_to_gnu_programs(self):
         gcc = Path(shutil.which("gcc")).resolve()

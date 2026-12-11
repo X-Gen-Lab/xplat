@@ -1,5 +1,6 @@
 """Delegate a closed source selection to ESP-IDF or Zephyr's native CMake project."""
 import json
+from importlib import metadata
 import os
 from pathlib import Path
 import re
@@ -9,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
+from xplat_engine.backends import check_symbol_dependencies, compiler_inputs, distribution_identity
 from xplat_engine.toolchain import object_symbols
 from xplat_engine.common import encoded, file_hash, sha
 from xplat_engine.manifest import fields
@@ -94,6 +95,20 @@ def compiler_programs(tools, env):
     return resolved
 
 
+def python_identity(python, env):
+    # Inspect the interpreter that CMake invokes; the CLI can live in a different environment.
+    script = ("import json,sys,sysconfig; print(json.dumps([sys.path, "
+              "sysconfig.get_config_var('LIBDIR'), sysconfig.get_config_var('LDLIBRARY')]))")
+    paths, libdir, library = json.loads(subprocess.check_output([python, "-I", "-c", script], env=env))
+    packages = sorted((distribution_identity(dist) for dist in metadata.distributions(path=paths)),
+                      key=lambda item: (item["distribution"], item["version"], item["sha256"]))
+    record = {"python_packages_sha256": sha(encoded([(pkg["distribution"], pkg["version"]) for pkg in packages])),
+              "python_distributions": packages}
+    if libdir and library and (Path(libdir) / library).is_file():
+        record["python_library_sha256"] = file_hash(Path(libdir) / library)
+    return record
+
+
 def probe(plan, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -117,10 +132,7 @@ def probe(plan, env):
     programs = compiler_programs(tools, env)
     tools["nm"] = programs["nm"]
     record["compiler_programs"] = {role: file_hash(path) for role, path in programs.items()}
-    script = ("import importlib.metadata as m,json; print(json.dumps(sorted((p.metadata['Name'],p.version)"
-              " for p in m.distributions() if p.metadata['Name'])))")
-    packages = subprocess.check_output([tools["python"], "-I", "-c", script], text=True, env=env)
-    record["python_packages_sha256"] = sha(encoded(json.loads(packages)))
+    record.update(python_identity(tools["python"], env))
     return tools, record
 
 
@@ -166,6 +178,34 @@ def project_units(stage, build, sources, compiler=None):
     return units
 
 
+def cmake_inputs(build_dir, project, sdk):
+    """Fingerprint the SDK and CMake installation files consumed by this specific configure."""
+    reply = build_dir / ".cmake/api/v1/reply"
+    index_file, = reply.glob("index-*.json")
+    index = json.loads(index_file.read_bytes())
+    description = index["reply"]["cmakeFiles-v1"]["jsonFile"]
+    data = json.loads((reply / description).read_bytes())
+    cmake_root = Path(index["cmake"]["paths"]["root"]).resolve()
+    files = {}
+    for item in data["inputs"]:
+        source = (project / item["path"]).resolve()
+        if source.is_relative_to(project.parent):
+            continue  # The engine creates this directory from frozen inputs for this invocation.
+        if source.is_relative_to(sdk):
+            relative = source.relative_to(sdk)
+            if ".git" in relative.parts:
+                continue  # sdk_identity binds commits and submodules independently of checkout layout.
+            key = "sdk/" + relative.as_posix()
+        elif source.is_relative_to(cmake_root):
+            key = "cmake/" + source.relative_to(cmake_root).as_posix()
+        else:
+            raise ValueError(f"undeclared native CMake input: {source}")
+        if key not in files:
+            files[key] = file_hash(source)
+    require(files, "CMake did not report its configuration dependencies")
+    return sha(encoded(files))
+
+
 def prepare(plan, stage, tools, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -205,10 +245,14 @@ def prepare(plan, stage, tools, env):
                      "-DZEPHYR_MODULES=", "-DZEPHYR_EXTRA_MODULES="])
         (project / "prj.conf").write_bytes((stage / conf).read_bytes() if conf else b"")
     (project / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.20)\n" + top)
+    query = build_dir / ".cmake/api/v1/query"
+    query.mkdir(parents=True)
+    (query / "cmakeFiles-v1").touch()
     subprocess.run(args, check=True, env=native)
     units = project_units(stage, build_dir, plan["sources"], tools["cc"])
     config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
-    inputs = {"configuration": file_hash(config_file), "source_units": sorted(units.values())}
+    inputs = {"configuration": file_hash(config_file), "source_units": sorted(units.values()),
+              "cmake_inputs_sha256": cmake_inputs(build_dir, project, tools["sdk"])}
     if idf:
         # The IDF embeds its own Git description and an optional Kconfig product version.
         manifest = json.loads((build_dir / "project_description.json").read_bytes())
