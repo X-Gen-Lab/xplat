@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs as source_inputs
+from xplat_engine.toolchain import freeze_preprocessed
 
 LIBRARIES = ("mcs51", "libsdcc", "libint", "liblong", "libfloat")
 TARGET_MODE = ("-mmcs51", "--model-small")
@@ -189,6 +190,7 @@ def prepare(plan, stage, tools, env):
         output = Path("objects-sdcc") / f"unit{index}.i"
         with (stage / output).open("wb") as dest:
             subprocess.run([*command, "-E", source], cwd=stage, env=env, stdout=dest, check=True)
+        compiler_inputs["translation/" + source] = freeze_preprocessed(stage / output, tools["include"])
         prepared.append(output)
     # Give the linker relocatable, locked library paths. Its map then names
     # identical inputs in different SDK installations and checkout locations.

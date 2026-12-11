@@ -151,8 +151,10 @@ class Inputs:
 
     def record(self, key, path):
         raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if self.digests.setdefault(key, digest) != digest:
+            raise ProjectError(f"input changed while resolving: {key}")
         self.paths[key] = path
-        self.digests[key] = hashlib.sha256(raw).hexdigest()
         return raw
 
     def document(self, key, path):

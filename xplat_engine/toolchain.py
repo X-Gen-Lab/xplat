@@ -1,9 +1,33 @@
 """Fingerprint the complete set of GNU compiler executables selected for a build."""
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
-from .common import file_hash, require
+from .common import file_hash, require, sha
+
+
+def freeze_preprocessed(path, include_roots):
+    """Lock the actual C input, including decisions such as __has_include.
+
+    Rewrite only diagnostic linemarkers under known compiler search roots.
+    An absolute path used as application data still influences the digest.
+    """
+    roots = sorted(((os.fsencode(root) + b"/", str(index).encode()) for index, root in enumerate(include_roots)),
+                   key=lambda item: len(item[0]), reverse=True)
+
+    def marker(match):
+        for prefix, index in roots:
+            if match[2].startswith(prefix):
+                return match[1] + b"@xplat-system/" + index + b"/" + match[2][len(prefix):] + b'"'
+        return match[0]
+
+    original = path.read_bytes()
+    content = re.sub(rb'^(#(?:line)?[ \t]+[0-9]+[ \t]+")(/[^"\n]*)"', marker, original, flags=re.M)
+    if content != original:
+        path.write_bytes(content)
+    return sha(content)
 
 
 def run_text(argv, env):

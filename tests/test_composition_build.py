@@ -93,6 +93,21 @@ class CompositionBuildTests(unittest.TestCase):
         self.assertTrue(any(key.endswith("/errno.h") for key in headers))
         self.invoke("test", locked=True)
 
+    def test_optional_header_decision_is_locked_without_an_include_dependency(self):
+        optional = self.root / "optional-port.h"
+        self.provider.write_text(f'#if __has_include("{optional}")\n#define PORT 23\n'
+                                 '#else\n#define PORT 17\n#endif\nint check(void) {return PORT;}\n')
+        self.invoke("build")
+        previous = (self.out / "current").resolve()
+        self.assertEqual(subprocess.run([previous / "app.elf"]).returncode, 17)
+        optional.touch()
+        with self.assertRaisesRegex(ValueError, "lock mismatch"):
+            self.invoke("build", locked=True)
+        self.assertEqual((self.out / "current").resolve(), previous)
+        self.invoke("configure")
+        self.invoke("build", locked=True)
+        self.assertEqual(subprocess.run([self.out / "current/app.elf"]).returncode, 23)
+
     def test_executor_must_supply_a_successful_observation(self):
         self.invoke("test")
         image = (self.out / "current").resolve()

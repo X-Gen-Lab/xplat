@@ -10,7 +10,7 @@ import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
 from xplat_engine.common import file_hash, require, sha
-from xplat_engine.toolchain import fingerprint, object_symbols
+from xplat_engine.toolchain import fingerprint, freeze_preprocessed, object_symbols
 
 
 def validate(plan):
@@ -162,6 +162,9 @@ def prepare(plan, stage, tools, env):
     allowed = compiler_inputs(plan, stage)
     (stage / "obj").mkdir()
     headers = {}
+    options = subprocess.check_output([gcc, *flags, "-Q", "--help=target", "--help=optimizers", "--help=common",
+                                       "-S", "-x", "c", os.devnull, "-o", os.devnull], env=env, cwd=stage)
+    headers["decisions/gnu-options"] = sha(options)
     for index, source in enumerate(sources):
         dep = Path("obj") / f"{index}.d"
         argv = [gcc, *flags, *includes, "-E", "-fno-canonical-system-headers", "-MD", "-MT", "unit", "-MF", dep,
@@ -181,6 +184,7 @@ def prepare(plan, stage, tools, env):
                     break
             else:
                 raise ValueError(f"undeclared compiler input: {name} for {source}; check module dependencies")
+        headers["translation/" + source] = freeze_preprocessed(stage / f"obj/{index}.i", system)
     return flags, headers
 
 
