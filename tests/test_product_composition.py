@@ -77,6 +77,19 @@ class ProductCompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest"):
             action("verify", self.product, ROOT, detached, archive=archive, expected_sha256="0"*64)
         self.assertEqual(before, self.act("package", locked=True).read_bytes())
+        snapshot = self.root / "received.zip"
+        snapshot.write_bytes(before)
+        original_read = Path.read_bytes
+
+        def read_then_replace(path):
+            data = original_read(path)
+            if path == snapshot:
+                path.write_bytes(b"truncated transfer")
+            return data
+
+        with patch.object(Path, "read_bytes", read_then_replace):
+            action("verify", embedded, ROOT, detached, archive=snapshot, expected_sha256=hashlib.sha256(before).hexdigest())
+        self.assertEqual(snapshot.read_bytes(), b"truncated transfer")
         damaged = self.root / "damaged.zip"
         with zipfile.ZipFile(archive) as src, zipfile.ZipFile(damaged, "w") as dest:
             for name in src.namelist():

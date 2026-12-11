@@ -3,6 +3,7 @@ import argparse
 from contextlib import ExitStack
 from graphlib import CycleError, TopologicalSorter
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -251,14 +252,16 @@ def _publish_package(out, name, draft, receipt):
 
 def _verify_detached(path, expected, canonical, rows, read_notice):
     _require(isinstance(expected, str) and re.fullmatch(r"[a-fA-F0-9]{64}", expected), "invalid SHA-256")
-    _require(_digest(path.read_bytes()) == expected.lower(), "archive digest mismatch")
+    raw_archive = path.read_bytes()
+    _require(_digest(raw_archive) == expected.lower(), "archive digest mismatch")
+    archive = BytesIO(raw_archive)
     try:
-        with ZipFile(path) as bundle:
+        with ZipFile(archive) as bundle:
             raw, receipt = bundle.read("product.lock"), bundle.read("inventory.json")
         config = json.loads(raw)
         _require(config.get("format") in LOCK_FORMATS and config.get("descriptor_sha256") == _digest(canonical),
                  "product descriptor or lock mismatch")
-        _verify(path, raw, canonical, rows, receipt, read_notice=read_notice)
+        _verify(archive, raw, canonical, rows, receipt, read_notice=read_notice)
     except (KeyError, BadZipFile) as error:
         raise ValueError(f"invalid product archive: {error}") from error
     return path
