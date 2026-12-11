@@ -34,6 +34,16 @@ def run_text(argv, env):
     return subprocess.check_output(argv, env=env, text=True).strip()
 
 
+def system_includes(compiler, flags, env, cwd=None, *, language="c"):
+    probe = subprocess.run([compiler, *flags, "-E", "-v", "-x", language, "-"], input="", cwd=cwd,
+                           text=True, capture_output=True, env=env, check=True)
+    _, found, after = probe.stderr.partition("#include <...> search starts here:")
+    end = "End of search list."
+    require(found and end in after, "cannot determine compiler system include roots")
+    return [Path(os.path.abspath(Path(cwd or ".") / line.strip()))
+            for line in after.split(end)[0].splitlines() if line.strip()]
+
+
 def object_symbols(nm, objects, cwd, env):
     """Read externally visible definitions and references, attributed to their input source."""
     if not objects:

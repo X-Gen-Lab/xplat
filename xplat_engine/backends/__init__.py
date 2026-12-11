@@ -57,7 +57,7 @@ def compiler_inputs(plan, stage):
 
 
 def check_symbol_dependencies(plan, symbols):
-    """Reject a strong reference provided exclusively by an unrelated selected module."""
+    """Require strong references to resolve within the declared module closure."""
     accessible = module_closures(plan)
     owners = {key: name for name, pkg in plan.get("packages", {}).items() for key in pkg["sources"]}
     definitions = {}
@@ -68,14 +68,18 @@ def check_symbol_dependencies(plan, symbols):
             if owner is not None:
                 required.append((owner, source, symbol))
         else:
-            # Weak hooks, board-owned entry points and ambiguous definitions do
-            # not establish an undeclared dependency between two components.
-            definitions.setdefault(symbol, set()).add(None if kind == "weak" else owner)
+            definitions.setdefault(symbol, set()).add((owner, kind == "weak"))
     for owner, source, symbol in required:
-        offering = definitions.get(symbol, set())
-        if len(offering) == 1 and None not in offering and offering.isdisjoint(accessible[owner]):
-            provider, = offering
-            raise ValueError(f"{source}: {owner} references {symbol} from {provider} without a dependency")
+        offering = definitions.get(symbol, ())
+        # The target owns startup entry points and can declare overridable hooks.
+        if not offering or any(provider is None for provider, _ in offering):
+            continue
+        strong = {provider for provider, weak in offering if not weak}
+        candidates = strong or {provider for provider, _ in offering}
+        unrelated = candidates - accessible[owner]
+        if unrelated:
+            providers = ", ".join(sorted(unrelated))
+            raise ValueError(f"{source}: {owner} references {symbol} from {providers} without a dependency")
 
 
 def plugin(group, name):

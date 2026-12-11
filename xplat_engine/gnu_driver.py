@@ -6,10 +6,25 @@ import subprocess
 import sys
 
 from .common import encoded, require, sha
-from .tool_inputs import ToolFiles
 
 
-def trace_driver(argv, work, env, files, roles, execute=False):
+def collect2_linker(argv, lines, work, env, files, execute):
+    if execute:
+        # The link command passes -v to collect2 so it reports the actual ld.
+        reports = [index for index, line in enumerate(lines) if line.startswith("collect2 version ")]
+        require(len(reports) == 1 and reports[0] + 1 < len(lines), "GNU collect2 did not report its linker")
+        name, separator, _ = lines[reports[0] + 1].partition(" -")
+        require(name and separator, "GNU collect2 linker trace is incomplete")
+    else:
+        # Use the same driver invocation so phase-specific wrapper options such
+        # as -B influence the linker probe exactly as they do the link.
+        name = subprocess.check_output([*argv, "-print-prog-name=ld"], cwd=work, env=env, text=True).strip()
+    if os.path.dirname(name):
+        name = work / name
+    return files.program(files.executable(name))
+
+
+def trace_driver(argv, work, env, files, roles, *, execute=False):
     """Record actual child programs, ordered options, search paths and driver-selected files."""
     switches = ["-v"] if execute else ["-v", "-###"]
     proc = subprocess.run([argv[0], *switches, *argv[1:]], cwd=work, env=env, text=True, capture_output=True)
@@ -21,6 +36,12 @@ def trace_driver(argv, work, env, files, roles, execute=False):
     require(driver, "GNU compiler must report the selected driver")
     driver = files.executable(driver)
     prefix = driver.parent.parent
+    options = next((shlex.split(line.partition("=")[2]) for line in lines if line.startswith("COLLECT_GCC_OPTIONS=")), None)
+    require(options is not None, "GNU compiler must report effective driver options")
+    require(not any(option == "-flto" or option.startswith("-flto=") for option in options),
+            "GNU backend does not support link-time optimization")
+    require(not any(option.startswith("-fuse-ld=") for option in options),
+            "GNU backend does not support alternate linker selection with -fuse-ld")
 
     def directory(value):
         absolute = Path(value).resolve()
@@ -67,4 +88,6 @@ def trace_driver(argv, work, env, files, roles, execute=False):
         commands.append([files.program(tool), options])
     require(len(commands) == len(roles), f"GNU driver phase trace is incomplete: {selected}")
     record = {"driver": files.program(driver), "search": search, "commands": commands}
+    if selected == ["collect2"]:
+        record["linker"] = collect2_linker(argv, lines, work, env, files, execute)
     return sha(encoded(record)), proc.stdout

@@ -10,8 +10,9 @@ import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
 from xplat_engine.common import file_hash, require, sha
-from xplat_engine.gnu_driver import ToolFiles, trace_driver
-from xplat_engine.toolchain import allocated_elf_sections, fingerprint, freeze_preprocessed, object_symbols
+from xplat_engine.gnu_driver import trace_driver
+from xplat_engine.tool_inputs import ToolFiles
+from xplat_engine.toolchain import allocated_elf_sections, fingerprint, freeze_preprocessed, object_symbols, system_includes
 
 
 def validate(plan):
@@ -110,13 +111,14 @@ def probe(plan, env):
     return tools, records
 
 
-def link_command(gcc, config, objects, link_flags, output):
+def link_command(gcc, config, objects, link_flags, output, *, trace_collect2=False):
+    diagnostics = "-Wl,-v,--gc-sections,--verbose" if trace_collect2 else "-Wl,--gc-sections,--verbose"
     return [gcc, *config["abi"], *config["ldflags"], "-save-temps=obj", *link_flags, *objects,
-            "-Wl,--gc-sections,--verbose", *["-l" + name for name in config["libs"]], "-o", output]
+            diagnostics, *["-l" + name for name in config["libs"]], "-o", output]
 
 
 def link_inputs(gcc, config, work, objects, link_flags, output, env, *, observed=None, expected=None):
-    args = link_command(gcc, config, objects, link_flags, output)
+    args = link_command(gcc, config, objects, link_flags, output, trace_collect2=observed is not None)
     if observed is None:
         trace = subprocess.check_output(args, cwd=work, env=env, text=True)
     else:
@@ -144,16 +146,6 @@ def compiler_abi(gcc, flags, declared, env):
             require(type(declared[key]) is type(value) and declared[key] == value,
                     f"GNU ABI {key}: declared {declared[key]!r}, compiler provides {value!r}")
     return actual
-
-
-def system_includes(gcc, flags, env, stage):
-    probe = subprocess.run([gcc, *flags, "-E", "-v", "-x", "c", "-"], input="", cwd=stage,
-                           text=True, capture_output=True, env=env, check=True)
-    starts = "#include <...> search starts here:"
-    ends = "End of search list."
-    _, found, after = probe.stderr.partition(starts)
-    require(found and ends in after, "cannot determine compiler system include roots")
-    return [Path(os.path.abspath(line.strip())) for line in after.split(ends)[0].splitlines() if line.strip()]
 
 
 def dependency_names(file):
@@ -223,7 +215,7 @@ def prepare(plan, stage, tools, env):
     # Older GCC drivers check that linker arguments exist even in print-only mode.
     for obj in objects:
         (stage / obj).touch()
-    command = link_command(gcc, config, objects, board_link_flags(plan), "image/app.elf")
+    command = link_command(gcc, config, objects, board_link_flags(plan), "image/app.elf", trace_collect2=True)
     headers["decisions/gnu-link"], _ = trace_driver(command, stage, env, tools["observed"], [("collect2", "ld")])
     return (flags, headers), headers
 

@@ -1,6 +1,9 @@
 """Exercise declared ABI and module dependencies with real, separately compiled objects."""
 import json
+import os
 from pathlib import Path
+import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -8,11 +11,78 @@ import unittest
 
 from xplat_engine.backends import check_symbol_dependencies, gnu
 from xplat_engine.common import build_env
+from xplat_engine.gnu_driver import trace_driver
+from xplat_engine.tool_inputs import ToolFiles
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ModuleContracts(unittest.TestCase):
+    def test_gnu_explicitly_rejects_lto_from_a_compiler_launcher(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            launcher = work / "board-cc"
+            gcc = shlex.quote(shutil.which("gcc"))
+            launcher.write_text(f'#!/bin/sh\nexec {gcc} -flto "$@"\n')
+            launcher.chmod(0o755)
+            (work / "app.c").write_text("int main(void) { return 0; }\n")
+            env = build_env()
+            with self.assertRaisesRegex(ValueError, "does not support link-time optimization"):
+                trace_driver([launcher, "-c", "app.c", "-o", "app.o"], work, env,
+                             ToolFiles(env), [("cc1",), ("as",)])
+
+    def test_collect2_linker_selected_by_a_board_driver_is_locked(self):
+        with tempfile.TemporaryDirectory(prefix="xplat-link-tool-") as tmp:
+            work = Path(tmp)
+            layout = work / "board-tools"
+            layout.mkdir()
+            gcc = shlex.quote(shutil.which("gcc"))
+            ld = shlex.quote(shutil.which("ld"))
+            driver = work / "board-cc"
+            driver.write_text("#!/bin/sh\n"
+                              'for arg do case "$arg" in -Wl,-Map,image/link.map) '
+                              f'exec {gcc} {shlex.quote("-B" + str(layout) + "/")} "$@";; esac; done\n'
+                              f'exec {gcc} "$@"\n')
+            driver.chmod(0o755)
+            linker = layout / "ld"
+
+            def change_linker(value):
+                linker.write_text(f'#!/bin/sh\nexec {ld} --defsym=reading={value} "$@"\n')
+                linker.chmod(0o755)
+
+            target = json.loads((ROOT / "hardware/targets/host.json").read_bytes())
+            target.update(id="lab", board="lab")
+            target["config"]["tools"]["gcc"] = driver.name
+            (work / "target.json").write_text(json.dumps(target))
+            (work / "app.json").write_text(json.dumps(dict(schema=2, id="app", kind="component", version="1.0.0",
+                    sources=["app.c"], headers=[], dependencies=[], provides={}, requires={}, uses=[])))
+            (work / "project.json").write_text(json.dumps(dict(schema=2, name="sample", target="lab", profile="host",
+                    application="app", target_manifests=["target.json"], manifests=["app.json"], providers={})))
+            (work / "app.c").write_text('extern const char reading[];\n'
+                                       'int main(void) { return (unsigned long)reading; }\n')
+            env = dict(os.environ, PATH=str(work) + os.pathsep + os.environ["PATH"])
+
+            def run(*args):
+                return subprocess.run([sys.executable, ROOT / "xplat.py", *args], cwd=work, env=env,
+                                      capture_output=True, text=True)
+
+            change_linker(17)
+            first = run("build")
+            self.assertEqual(first.returncode, 0, first.stderr)
+            current = work / "build/lab/current"
+            image = current.resolve()
+            self.assertEqual(subprocess.run([current / "app.elf"]).returncode, 17)
+            change_linker(23)
+            stale = run("build", "--locked")
+            self.assertNotEqual(stale.returncode, 0, stale.stdout)
+            self.assertIn("lock mismatch", stale.stderr)
+            self.assertEqual(current.resolve(), image)
+            configured = run("configure")
+            self.assertEqual(configured.returncode, 0, configured.stderr)
+            regenerated = run("build", "--locked")
+            self.assertEqual(regenerated.returncode, 0, regenerated.stderr)
+            self.assertEqual(subprocess.run([current / "app.elf"]).returncode, 23)
+
     def test_board_table_and_embedded_blob_are_frozen_inputs(self):
         with tempfile.TemporaryDirectory(prefix="xplat board ") as tmp:
             work = Path(tmp)
@@ -91,7 +161,8 @@ class ModuleContracts(unittest.TestCase):
                     profile="host", application="app", manifests=[name + "/component.json" for name in packages],
                     providers={})))
             (work / "app/app.c").write_text('#include "beta.h"\nint main(void) { return beta() != 27; }\n')
-            (work / "alpha/alpha.c").write_text("int alpha(void) { return 27; }\n")
+            definition = work / "alpha/alpha.c"
+            definition.write_text("int alpha(void) { return 27; }\n")
             body = "int beta(void) { return alpha(); }\n"
             def run(*args):
                 return subprocess.run([sys.executable, ROOT / "xplat.py", *args], cwd=work, capture_output=True,
@@ -104,6 +175,10 @@ class ModuleContracts(unittest.TestCase):
                 self.assertNotEqual(rejected.returncode, 0, rejected.stdout)
                 self.assertIn(diagnostic, rejected.stderr)
                 self.assertFalse((work / "build/host/current").exists())
+            definition.write_text("__attribute__((weak)) int alpha(void) { return 27; }\n")
+            rejected = run("build")
+            self.assertNotEqual(rejected.returncode, 0, rejected.stdout)
+            self.assertIn("references alpha from alpha", rejected.stderr)
             packages["beta"]["dependencies"] = ["alpha"]
             (work / "beta/component.json").write_text(json.dumps(packages["beta"]))
             (work / "beta/beta.c").write_text('#include "alpha.h"\n' + body)
@@ -116,3 +191,11 @@ class ModuleContracts(unittest.TestCase):
         check_symbol_dependencies(plan, [("read.c", "on_ready", "U"), ("hooks.c", "on_ready", "T"),
                                          ("startup.c", "on_ready", "weak"), ("read.c", "memcpy", "U"),
                                          ("startup.c", "app_start", "U"), ("read.c", "app_start", "T")])
+
+    def test_a_strong_definition_overrides_a_reachable_weak_default(self):
+        plan = {"modules": ["default", "consumer", "other"],
+                "module_graph": {"default": [], "consumer": ["default"], "other": []},
+                "packages": {name: {"sources": [name + ".c"]} for name in ("default", "consumer", "other")}}
+        with self.assertRaisesRegex(ValueError, "references reading from other"):
+            check_symbol_dependencies(plan, [("consumer.c", "reading", "U"), ("default.c", "reading", "weak"),
+                                             ("other.c", "reading", "T")])
