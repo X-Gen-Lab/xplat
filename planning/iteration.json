@@ -636,7 +636,7 @@
       "id": "REC-DOC-CONSUMER",
       "severity": "P2",
       "task": "XP-054",
-      "problem": "开发指南使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
+      "problem": "开发指南和参考产品使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
       "evidence": "docs/guides/developer.md",
       "state": "FIXED",
       "invariants": [
@@ -644,7 +644,8 @@
         "INV-08"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
-      "fix_candidate": "c9149a89229293f6c81580497f087d2f16a25259"
+      "fix_candidate": "c9149a89229293f6c81580497f087d2f16a25259",
+      "fix_follow_up": "168c87352ff5c778b4d3e538bbe4240c057eb3c8"
     },
     {
       "id": "REC-TEST-ATTEMPT",
