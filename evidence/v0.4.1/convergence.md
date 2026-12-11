@@ -17,6 +17,8 @@
 
 `eed0577be0763138c49b15d412232080cc241213` 的两条 Zephyr 作业均实际执行成功，输出与观察相同。同名托管镜像的外部编译头目录摘要只在一处不同，经 Lock 和镜像清单传播到候选资产，比较作业因此拒绝。定位到目录摘要，具体文件未保留。修复复用签名软件包快照脚本，把原生宿主迁入固定镜像。该失败由 REC-HOSTED-NATIVE-INPUT-DRIFT 跟踪。[实际比较作业](https://github.com/X-Gen-Lab/xplat/actions/runs/48742743278/job/149842804753) · [固定原生环境](../../.github/workflows/native-adapters.yml)
 
+首次固定容器候选 `a7121c05317f647773249d806d62b96af8740269` 已安装同一快照并校验源码。其工具缓存路径与 CPython 编译时加载路径不同，原生子进程清理环境变量后加载失败并返回 127。在同镜像复现后，将固定版 CPython 库登记为容器加载路径，并验证无 `LD_LIBRARY_PATH` 的解释器启动。该失败由 REC-CI-NATIVE-PYTHON-LOADER 跟踪。[首次固定容器运行](https://github.com/X-Gen-Lab/xplat/actions/runs/48744351844)
+
 ## 当前复验入口
 
 | 工作包 | 主要证据入口 |

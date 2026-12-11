@@ -813,6 +813,21 @@
       ],
       "observed_at": "eed0577be0763138c49b15d412232080cc241213",
       "fix_candidate": "a35407d94f03addb21fac26ba3a9ee5ccd0beeb8"
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
+      "evidence": ".github/workflows/native-adapters.yml",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-05"
+      ],
+      "observed_at": "a7121c05317f647773249d806d62b96af8740269",
+      "fix_candidate": "8c86a6dceb9908a7825d1b227eb37839c9938a3a"
     }
   ],
   "qualification_scope": {
