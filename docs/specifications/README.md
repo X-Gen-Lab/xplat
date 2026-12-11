@@ -12,6 +12,7 @@
 | CLI 参数和默认行为 | 已安装版本的 `xplat --help` 和各子命令 `--help` 提供定义；[CLI 参考](cli.md)在本地站点从实际入口生成。 |
 | Target 是否支持指定能力 | `xplat target list` 枚举描述；版本化验收按元组链接真实运行回执。[本期验证分级](../development/governance.md#验证和证据) · [v0.3 首批矩阵](../v0.3/acceptance.md) · [资格记录](../../planning/qualification.json) |
 | 命名、ABI 适用性、变更规则 | [技术与版本约定](standards.md)、[术语](terminology.md)、[架构选择](../adr/README.md)。 |
+| 系统不变量、输入闭包、验收边界 | [系统不变量](system-invariants.md)规定各层责任、拒绝条件和可执行验收。 |
 
 以下命令式路径在 GitHub 上定位 Schema，在离线版中展开实际字段组与必填项。字段类型、枚举、范围及条件请直接查看对应 Schema。
 

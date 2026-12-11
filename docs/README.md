@@ -24,7 +24,6 @@ python3 -m unittest discover -s tests -p test_docs.py -v
 
 - [v0.4.1 软件恢复候选](releases/0.4.1.md)记录恢复范围、仓外操作、迁移和发行资格。
 - [v0.4 工程交付报告](v0.4/delivery.md)汇集迁移、实际八目标、资源证据与公开发行的复核方式。
-
 - [v0.4 软件变更与迁移](releases/0.4.0.md)解释消费者影响及候选工件；软件是否已正式发布以对应公开发行记录为准。[GitHub 发行](https://github.com/X-Gen-Lab/xplat/releases)
 - [v0.3 架构与迁移](v0.3/architecture.md)、[发布验收](v0.3/acceptance.md)、[覆盖测量](v0.3/coverage.md)记录该次可组合平台交付的具体输入和范围。
 - [立项决策书](立项决策书.md)、[原始架构基线](架构基线.md)、[初始执行计划](执行计划.md)、[验收规范](验收规范.md)、[样机验证摘要](验证摘要.md)保留最初约定和测试边界。

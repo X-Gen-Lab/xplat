@@ -1,6 +1,6 @@
 # 平台总体架构
 
-业务需求落在产品或组件清单，物理事实落在硬件包，行为承诺落在公共契约。Host 从这三项输入决定哪些代码、设备实例和资源进入一个目标。设备的复位入口、调度器、外设寄存器与业务状态分别由被选实现负责。[术语](../specifications/terminology.md) · [v0.3 架构基线](../v0.3/architecture.md)
+业务需求落在产品或组件清单，物理事实落在硬件包，行为承诺落在公共契约。Host 从这三项输入决定哪些代码、设备实例和资源进入一个目标。设备的复位入口、调度器、外设寄存器与业务状态分别由被选实现负责。[术语](../specifications/terminology.md) · [系统不变量与验收](../specifications/system-invariants.md) · [v0.3 架构基线](../v0.3/architecture.md)
 
 ```mermaid
 flowchart LR

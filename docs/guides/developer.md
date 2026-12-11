@@ -31,7 +31,7 @@ xplat configure --target host
 xplat build --target host --locked
 xplat test --target host --locked
 xplat inspect --target host --memory
-xplat verify --target host
+xplat verify --target host --require-test
 ```
 
 读取 `build/host/current/build-ir.json`、`resources.json` 和 `test-result.json`。可在临时工程修改一个已经选中的 C 源字节，再执行 `build --locked`，应看到输入漂移失败。重新 configure 后再构建、执行和验收。交叉目标还需相应工具与执行器。[锁与 IR](../v0.3/host-engine.md) · [锁定回归](../../tests/test_composition_build.py)
@@ -67,16 +67,15 @@ save(Path("target.json"), target)
 project = load(Path("project.json"))
 project.update(target=target["id"], target_manifests=["target.json"])
 project["hardware"]["board"] = "board.json"
-project["tests"] = {target["id"]: project["tests"]["g474-bare"]}
+project.pop("tests", None)
 save(Path("project.json"), project)
 PY
 xplat graph --resources
 xplat configure
 xplat build --locked
-xplat simulate --locked
 ```
 
-`graph` 显示 `console` 与 `drive` 申请的引脚和 USART；安装 Arm GNU 和 Renode 后，回执可看到对应的两路字符及分频观测。把两路指向同一外设再 resolve 会报告冲突。这个移植示范只验证列出的路由、编译和模型行为。[原始路由、模型与预期](../../examples/hardware/dual-uart/README.md)
+`graph` 显示 `console` 与 `drive` 申请的引脚和 USART。把两路指向同一外设再 resolve 会报告冲突。这里验证新板的配置和编译。使用原始参考板工程执行 Renode 双 UART 测试。新板的型号、修订和接线需要配套模型定义及夹具后才能模拟。[原始路由、模型与预期](../../examples/hardware/dual-uart/README.md)
 
 ## 7. 实现并选择一个 Provider
 
@@ -113,7 +112,7 @@ xplat test --target host --locked
 
 ## 8. 开发多板产品
 
-`xplat init field-robot --template robot` 创建四个成员。进入目录，按 `product.json` 的 `images` 定义节点、镜像、修订和依赖。用 `xplat configure --product product.json --out-dir out` 生成候选锁。依次 build、test、package 时传同一个 `--product product.json --out-dir out --locked`。在原工程用 `xplat verify --product product.json --out-dir out --archive out/field-robot-0.3.0.zip` 读取该输出目录的发布回执并核对成员。其他产品使用实际 ZIP 文件名。交付后可从 ZIP 导出 product.json，再凭可信渠道的 `--sha256` 在另一目录独立核验。各节点单独的模型回执和跨板联调结果分别归档。[可复制命令与依赖项](../../examples/robot/README.md) · [产品格式](../../schemas/product.schema.json)
+`xplat init field-robot --template robot` 创建四个成员。进入目录，按 `product.json` 的 `images` 定义节点、镜像、修订和依赖。用 `xplat configure --product product.json --out-dir out` 生成候选锁。依次 build、test、package 时传同一个 `--product product.json --out-dir out --locked`。在原工程用 `xplat verify --product product.json --out-dir out --archive "$archive"` 读取该输出目录的发布回执并核对成员。`archive` 设为 package 实际输出的 ZIP 路径。交付后可从 ZIP 导出 product.json，再凭可信渠道的 `--sha256` 在另一目录独立核验。各节点单独的模型回执和跨板联调结果分别归档。[可复制命令与依赖项](../../examples/robot/README.md) · [产品格式](../../schemas/product.schema.json)
 
 ## 9. 参与开发与复核
 
