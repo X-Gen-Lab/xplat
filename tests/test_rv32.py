@@ -1,7 +1,9 @@
 """Exercise the optional RV32 target, including a failing observation of an actual ELF."""
 import json
+import os
 import re
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -54,15 +56,26 @@ class Rv32ModelTests(unittest.TestCase):
             out = root / "out"
             cli = [sys.executable, ROOT / "xplat.py"]
             args = ["--project", project, "--out-dir", out]
-            subprocess.run([*cli, "configure", *args], check=True, capture_output=True)
-            subprocess.run([*cli, "simulate", *args, "--locked"], check=True, capture_output=True)
+            tools = root / "tools"
+            tools.mkdir()
+            runner = tools / "renode"
+            installed = shlex.quote(shutil.which("renode"))
+            runner.write_text("#!/bin/sh\n"
+                              'if [ "$1" = --version ] && [ "${XPLAT_RV32_TEST_MARKER:-}" ]; then exit 23; fi\n'
+                              f'exec {installed} "$@"\n')
+            runner.chmod(0o700)
+            env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ["PATH"], XPLAT_RV32_TEST_MARKER="1")
+            subprocess.run([*cli, "configure", *args], check=True, capture_output=True, env=env)
+            execution = subprocess.run([*cli, "simulate", *args, "--locked"], capture_output=True, text=True, env=env)
+            self.assertEqual(execution.returncode, 0, execution.stderr)
             result = json.loads((out / "current/test-result.json").read_bytes())
             self.assertEqual(result["symbols"]["xplat_example_crc"], 0xe3b3)
+            self.assertEqual(result["exit_code"], 0)
             previous = (out / "current").resolve()
             spec["tests"]["ch32v203"]["probes"]["xplat_example_crc"][1] = 1
             project.write_text(json.dumps(spec))
-            subprocess.run([*cli, "configure", *args], check=True, capture_output=True)
-            invalid = subprocess.run([*cli, "simulate", *args, "--locked"], capture_output=True, text=True)
+            subprocess.run([*cli, "configure", *args], check=True, capture_output=True, env=env)
+            invalid = subprocess.run([*cli, "simulate", *args, "--locked"], capture_output=True, text=True, env=env)
             self.assertNotEqual(invalid.returncode, 0)
             self.assertIn("observed", invalid.stderr)
             self.assertEqual((out / "current").resolve(), previous)

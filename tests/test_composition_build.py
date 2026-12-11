@@ -188,6 +188,12 @@ class CompositionBuildTests(unittest.TestCase):
             return subprocess.run([*cli, *options], cwd=self.root, capture_output=True, text=True)
 
         self.assertEqual(verify("--project", self.project).returncode, 0)
+        copied = self.root / "copied-output"
+        shutil.copytree(self.out, copied, symlinks=True)
+        copied_command = [sys.executable, ROOT / "xplat.py", "verify", "--out-dir", copied]
+        historical = subprocess.run(copied_command, capture_output=True, check=True)
+        self.assertFalse(json.loads(historical.stdout)["test_current"])
+        self.assertNotEqual(subprocess.run([*copied_command, "--require-test"], capture_output=True).returncode, 0)
         other = self.root / "other"
         other.mkdir()
         shutil.copyfile(self.project, other / self.project.name)
@@ -233,6 +239,7 @@ class CompositionBuildTests(unittest.TestCase):
             " const int action = fgetc(mode); fclose(mode);\n"
             " if (action == 's') raise(SIGTERM);\n"
             " if (action == 't') for (;;) {}\n"
+            " if (action == 'r') return 23;\n"
             " return 31;\n}\n")
         def timed(project, root, **kwargs):
             plan, paths = self.resolved(project, root, **kwargs)
@@ -244,6 +251,7 @@ class CompositionBuildTests(unittest.TestCase):
         cli = [sys.executable, ROOT / "xplat.py", "verify", "--out-dir", self.out, "--require-test"]
         self.assertEqual(subprocess.run(cli, capture_output=True).returncode, 0)
         for mode, error, status in (("e", subprocess.CalledProcessError, 31),
+                                    ("r", subprocess.CalledProcessError, 23),
                                     ("s", subprocess.CalledProcessError, -signal.SIGTERM),
                                     ("t", subprocess.TimeoutExpired, None)):
             flag.write_text(mode)

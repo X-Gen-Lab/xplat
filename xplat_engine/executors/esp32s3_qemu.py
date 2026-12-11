@@ -47,7 +47,8 @@ def execute(plan, image, platform_root, env):
                              "--observations", observations], env=env, text=True,
                             capture_output=True, timeout=90)
     if result.returncode:
-        raise ProjectError(f"ESP32-S3 UART replay failed: {result.stdout[-500:]} {result.stderr[-500:]}")
+        raise ProjectError(f"ESP32-S3 UART replay failed (exit {result.returncode}): "
+                           f"{result.stdout[-500:]} {result.stderr[-500:]}")
     return {"level": "model", "model": "esp32s3", "vector_sha256": file_hash(vectors),
             "qemu_sha256": file_hash(model["qemu"]), "rom_sha256": file_hash(model["rom"]),
             "observations": json.loads(observations.read_bytes()), "exit_code": result.returncode}

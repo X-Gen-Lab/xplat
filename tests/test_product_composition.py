@@ -129,7 +129,7 @@ class ProductCompositionTests(unittest.TestCase):
         flag = self.root / "fail"
         source = console / "app/main.c"
         source.write_text('#include <stdio.h>\nint main(void) { return fopen("' + flag.as_posix() +
-                          '", "r") ? 7 : 0; }\n')
+                          '", "r") ? 23 : 0; }\n')
         self.act("configure")
         with self.assertRaisesRegex(ValueError, "successful.*test"):
             self.act("package", locked=True)
@@ -137,8 +137,9 @@ class ProductCompositionTests(unittest.TestCase):
         archive = self.act("package", locked=True)
         old = archive.read_bytes()
         flag.touch()
-        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+        with self.assertRaises(subprocess.CalledProcessError) as failed:
             self.act("test", locked=True)
+        self.assertEqual(failed.exception.returncode, 23)
         with self.assertRaisesRegex(ValueError, "successful.*test"):
             self.act("package", locked=True)
         self.assertEqual(archive.read_bytes(), old)

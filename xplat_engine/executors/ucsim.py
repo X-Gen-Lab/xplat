@@ -143,7 +143,7 @@ def run_case(case, config, prepared, runner, image, env):
     actual_stops = [int(value, 16) for value in re.findall(r"(?m)^Stop at 0x([\da-fA-F]+):[^\n]*Breakpoint", run.stdout)]
     values = [int(value, 16) for value in re.findall(r"(?m)^([a-fA-F0-9]{1,2})[ \t]*$", run.stdout)]
     if run.returncode or actual_stops != stops or len(values) != len(expected):
-        raise ValueError(f"uCsim failed to observe completion for vector {case['id']}")
+        raise ValueError(f"uCsim failed to observe completion for vector {case['id']} (exit {run.returncode})")
     actual = dict(zip(expected, values))
     for name, value in actual.items():
         if value != expected[name]:
@@ -173,6 +173,7 @@ def execute(plan, image, platform_root, env):
     cases = replay_cases(config, image.parent)
     prepared = [case_commands(case, config, link_map, buffers) for case in cases]
     cases = [run_case(case, config, script, runner, image, env) for case, script in zip(cases, prepared)]
-    version = subprocess.check_output([runner, "-v"], text=True, env=env, stderr=subprocess.STDOUT).strip()
+    version = subprocess.check_output([runner, "-v"], text=True, env=env, stderr=subprocess.STDOUT,
+                                      timeout=15).strip()
     return {"passed": True, "level": "model", "executor": "ucsim", "version": version.rsplit(": ", 1)[-1],
             "executable_sha256": hashlib.sha256(runner.read_bytes()).hexdigest(), "cpu": config["cpu"], "cases": cases}

@@ -71,7 +71,7 @@ def invalidate_test(proof):
 def begin_test(proof, owner):
     """Give each attempt an identity separate from the reproducible evidence it may produce."""
     invalidate_test(proof)
-    attempt = {"owner": str(owner.resolve()), "attempt": uuid4().hex}
+    attempt = {"owner": str(owner.resolve()), "output": str(proof.parent.resolve()), "attempt": uuid4().hex}
     publish(_attempt_path(proof), encoded(attempt))
     return attempt
 
@@ -93,7 +93,8 @@ def read_test_proof(proof, owner=None):
     require(isinstance(attempt, dict) and attempt.get("proof_sha256") == sha(data), diagnostic)
     record = json.loads(data)
     require(isinstance(record, dict) and all(isinstance(record.get(key), str) and
-            record[key] and record[key] == attempt.get(key) for key in ("owner", "attempt")), diagnostic)
+            record[key] and record[key] == attempt.get(key) for key in ("owner", "output", "attempt")), diagnostic)
+    require(record["output"] == str(proof.parent.resolve()), "the current test belongs to another output")
     require(owner is None or record["owner"] == str(owner.resolve()),
             "the current test belongs to another project")
     return record

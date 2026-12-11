@@ -215,7 +215,9 @@ def check_budget(plan, usage):
 
 def inspect_bundle(path):
     """Verify the selected image, its frozen IR, lock and resource report before reporting them."""
-    manifest = read_json(path / "manifest.json")
+    manifest_path = path / "manifest.json"
+    require(manifest_path.is_file() and not manifest_path.is_symlink(), "missing or invalid image manifest")
+    manifest = read_json(manifest_path)
     require(manifest.get("format") == IMAGE_FORMAT and isinstance(manifest.get("files"), dict),
             "unrecognized composition image inventory")
     files = manifest["files"]
@@ -331,7 +333,8 @@ def run(args, project_path, platform_root):
                 require(all(p.is_file() and not p.is_symlink() for p in image.iterdir()) and
                         inventory(image) == before, "executor changed the tested image")
                 for key in plan["test"].get("files", {}).values():
-                    require(file_hash(stage / key) == plan["inputs"][key],
+                    path = stage / key
+                    require(path.is_file() and not path.is_symlink() and file_hash(path) == plan["inputs"][key],
                             f"executor changed a staged test input: {key}")
                 (image / "test-result.json").write_bytes(encoded(result))
             (image / "platform.lock").write_bytes(lock)

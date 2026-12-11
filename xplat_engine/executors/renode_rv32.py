@@ -65,6 +65,8 @@ def execute(plan, image, platform_root, env):
                             text=True, timeout=45)
     actual = [int(v, 16) for v in re.findall(r"^0x([0-9a-fA-F]+)\s*$", result.stdout, re.M)]
     if result.returncode or actual != list(expected.values()):
-        raise ValueError(f"RV32 symbols {list(expected)}: expected {list(expected.values())}, observed {actual}\n{result.stdout[-1800:]}")
-    version = subprocess.check_output([renode, "--version"], text=True).splitlines()[0]
-    return {"passed": True, "level": "model", "scope": "RV32IMAC CPU and memory", "executor": version, "symbols": expected}
+        raise ValueError(f"RV32 model exit {result.returncode}, symbols {list(expected)}: "
+                         f"expected {list(expected.values())}, observed {actual}\n{result.stdout[-1800:]}")
+    version = subprocess.check_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
+    return {"passed": True, "level": "model", "scope": "RV32IMAC CPU and memory", "executor": version,
+            "exit_code": result.returncode, "symbols": dict(zip(expected, actual))}
