@@ -120,7 +120,10 @@ def summaries(version, revision, matrix, reports, coverage, sdk, product):
     for target, row in sorted(matrix["targets"].items()):
         measurement = reports[target]
         obs, plan, tools = measurement["observation"], measurement["plan"], measurement["tools"]
-        validate_report(obs)
+        if version == "0.4.0":
+            validate_report(obs)
+        else:
+            validate_report(obs, require_status=True, plan=plan)
         if row["execution"] != obs["level"] or obs["level"] not in ("host", "model"):
             raise ValueError(f"execution level mismatch for {target}")
         cc = tools.get("gcc", tools.get("cc", {})).get("version", tools.get("version"))

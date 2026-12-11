@@ -66,9 +66,10 @@ class ReleaseTests(unittest.TestCase):
         receipt = "b" * 64
         matrix = {"targets": {"board": {"execution": "model", "board": "fixture", "revision": "A", "image": "app",
                                         "artifact_sha256": {"test-result.json": receipt}}}}
-        reports = {"board": {"observation": {"level": "model", "model": "test CPU"},
+        reports = {"board": {"observation": {"level": "model", "model": "test CPU", "exit_code": 0,
+                                             "observed": "expected response"},
                              "plan": {"abi": {"c_byte_bits": 8}, "domain": "bare", "profile": "tiny",
-                                      "build": {"backend": "gnu"}},
+                                      "build": {"backend": "gnu"}, "test": {"executor": "fixture"}},
                              "resources": {"flash_bytes": 987}, "tools": {"gcc": {"version": "test GCC"}}}}
         args = ("4.2.1", revision, matrix, reports, {"passed": True, "files": ["measured"]}, {}, {})
         support, qualification = summaries(*args)
@@ -80,6 +81,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(support["targets"][0]["resources"], {"flash_bytes": 987})
         reports["board"]["observation"]["level"] = "physical"
         with self.assertRaisesRegex(ValueError, "execution level"):
+            summaries(*args)
+        reports["board"]["observation"] = {"level": "model", "model": "test CPU", "exit_code": 0}
+        with self.assertRaisesRegex(ValueError, "no test observation"):
             summaries(*args)
 
     def test_governance_public_entry_can_delegate_to_verify_without_recursion(self):

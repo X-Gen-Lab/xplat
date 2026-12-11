@@ -92,7 +92,10 @@ def validate_native_records(target, row, records, revision, source, *, legacy=Fa
             f"{target}: native input or SDK lock mismatch")
     require(document(records["resources.json"]).get("scope"), f"{target}: missing native resource scope")
     report = document(records["test-result.json"])
-    validate_report(report)
+    if legacy:
+        validate_report(report)
+    else:
+        validate_report(report, require_status=True, plan=plan)
     require(report["level"] == "model" and report.get("exit_code") == 0
             and plan["test"]["executor"] == registered["test"]["executor"], f"{target}: missing successful native model run")
     if target == "zephyr-native":
@@ -200,7 +203,7 @@ def run(out, riscv=False, native=None, artifacts=None):
             files = image_inventory(current)
             validate_tested_inventory(target, files, firmware)
             report = json.loads((current / "test-result.json").read_bytes())
-            validate_report(report, require_status=True)
+            validate_report(report, require_status=True, plan=ir)
             require(report.get("level") == level, f"{target}: expected {level} execution, received {report}")
             payload = files.keys() - {"manifest.json", "test-result.json"}
             require({name: files[name] for name in payload} ==
