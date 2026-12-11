@@ -14,7 +14,7 @@
           "sha256": "b7152bd37691794b676615577f8c2b292288fa0691159c1e04f129e07f322913"
         },
         "include/nexus/algorithms/crc.h": {
-          "path": "platform/components/algorithms/include/nexus/algorithms/crc.h",
+          "path": "components/algorithms/include/nexus/algorithms/crc.h",
           "sha256": "a41de86208c4624c09340dbc4dfffd9c72b3a1a99eb28346464d7486db70dc5a"
         },
         "include/nexus/core/status.h": {
@@ -22,7 +22,7 @@
           "sha256": "2aed38f391159a2bfb32f475c81967e3eec01beedde97b33a276ee0dd85d32fd"
         },
         "src/crc.c": {
-          "path": "platform/components/algorithms/src/crc.c",
+          "path": "components/algorithms/src/crc.c",
           "sha256": "ec98fdc4ca344406d6bb6e00f81c59387ac7b212cd97a30fc20e085a9d90f430"
         }
       },
