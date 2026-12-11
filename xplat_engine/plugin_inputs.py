@@ -1,11 +1,13 @@
 """Bind imports performed by an installed plugin to its recorded wheel files."""
+import builtins
 from importlib.machinery import EXTENSION_SUFFIXES, PathFinder, SourceFileLoader
-from importlib.util import spec_from_file_location
+from importlib.util import resolve_name, spec_from_file_location
 from pathlib import Path
 import sys
 from urllib.parse import parse_qsl, unquote, urlsplit, urlunsplit
 
 from .common import file_hash, require, sha
+from .plugin_actions import active_plugin_modules
 
 
 def direct_origin_matches(reference, origin):
@@ -51,10 +53,31 @@ def module_name(member):
     return None
 
 
+def require_declared_import(name):
+    modules = active_plugin_modules()
+    if modules is None:
+        return
+    root = name.partition(".")[0]
+    require(root == "xplat_engine" or root in sys.stdlib_module_names or
+            name in modules or any(module.startswith(name + ".") for module in modules),
+            f"undeclared plugin Python dependency: {name}")
+
+
+def import_locked(name, globals=None, locals=None, fromlist=(), level=0):
+    # Ordinary imports can reuse sys.modules without invoking a meta path finder.
+    fullname = resolve_name("." * level + name, globals["__package__"]) if level else name
+    require_declared_import(fullname)
+    return builtins.__import__(name, globals, locals, fromlist, level)
+
+
 class WheelSourceLoader(SourceFileLoader):
     def __init__(self, name, path, digest):
         super().__init__(name, str(path))
         self.digest = digest
+
+    def exec_module(self, module):
+        module.__dict__["__builtins__"] = dict(vars(builtins), __import__=import_locked)
+        super().exec_module(module)
 
     def get_code(self, fullname):
         # A timestamp cache can match the source size and mtime after a wheel
@@ -82,6 +105,7 @@ class WheelImports:
             sys.meta_path.insert(0, self)
 
     def find_spec(self, fullname, path=None, target=None):
+        require_declared_import(fullname)
         if fullname not in self.members:
             return None
         expected, digest = self.members[fullname]

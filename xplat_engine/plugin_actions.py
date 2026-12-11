@@ -16,6 +16,11 @@ _hook_installed = False
 _environment_read = type(os.environ).__getitem__.__code__
 
 
+def active_plugin_modules():
+    active = _active.get()
+    return active[0].modules if active else None
+
+
 def plugin_caller(frame, modules):
     while frame:
         name = frame.f_globals.get("__name__", "")

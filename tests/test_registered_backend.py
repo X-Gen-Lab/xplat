@@ -22,6 +22,40 @@ CLI = ROOT / "xplat.py"
 
 
 class RegisteredBackendTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("packaging"), "requires the Python plugin dependency extra")
+    def test_python_plugin_requires_its_imported_wheel_even_when_preloaded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, source in (
+                    ("calibration_data", "GAIN = 23\n"),
+                    ("board_backend", "def read():\n    import calibration_data\n    return calibration_data.GAIN\n")):
+                (root / (name + ".py")).write_text(source)
+                info = root / (name + "-1.0.dist-info")
+                info.mkdir()
+                (info / "METADATA").write_text(f"Metadata-Version: 2.1\nName: {name}\nVersion: 1.0\n")
+                (info / "RECORD").write_text(f"{name}.py,,\n{info.name}/METADATA,,\n")
+            entry = root / "board_backend-1.0.dist-info"
+            (entry / "entry_points.txt").write_text("[xplat.backends]\nboard-input = board_backend\n")
+            with (entry / "RECORD").open("a") as record:
+                record.write(f"{entry.name}/entry_points.txt,,\n")
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), str(root)]))
+            command = ("from xplat_engine.backends import plugin\n"
+                       "backend, identity = plugin('backends', 'board-input')\n"
+                       "print(backend.read(), sorted(identity.get('dependencies', {})))\n")
+
+            for preload in ("", "import calibration_data\n"):
+                with self.subTest(preloaded=bool(preload)):
+                    failed = subprocess.run([sys.executable, "-c", preload + command], cwd=root,
+                                            env=env, text=True, capture_output=True)
+                    self.assertNotEqual(failed.returncode, 0)
+                    self.assertIn("undeclared plugin Python dependency: calibration_data", failed.stderr)
+
+            metadata = entry / "METADATA"
+            metadata.write_text(metadata.read_text() + "Requires-Dist: calibration-data==1.0\n")
+            passed = subprocess.run([sys.executable, "-c", command], cwd=root, env=env, text=True, capture_output=True)
+            self.assertEqual(passed.returncode, 0, passed.stderr)
+            self.assertEqual(passed.stdout.strip(), "23 ['calibration-data']")
+
     def test_direct_url_checks_archive_hash_revision_and_source_subdirectory(self):
         archive = {"url": "file:///wheels/driver.whl", "archive_info": {"hashes": {"sha256": "abcdef"}}}
         self.assertTrue(direct_origin_matches("file:///wheels/driver.whl#sha256=abcDEF", archive))
