@@ -1,6 +1,7 @@
 """A candidate binds independent product, SDK and execution identities."""
 from hashlib import sha256
 import io
+import json
 import sys
 from pathlib import Path
 import tarfile
@@ -9,7 +10,7 @@ import unittest
 from unittest import mock
 
 from tools.release_checks import latest
-from tools.release_matrix import _write_native_receipt, encoded
+from tools.release_matrix import _write_native_receipt, encoded, validate_native_records
 from tools.release_layout import Layout, build_sdk, summaries, unpack_sdk
 from tools.software_release import verify
 
@@ -110,17 +111,41 @@ class ReleaseTests(unittest.TestCase):
             current = Path(work) / "native"
             dest = Path(work) / "receipt"
             current.mkdir()
-            plan = encoded({"target": "zephyr-native", "build": {"backend": "native"}, "revision": "A",
-                            "board": "test-board", "image": "app"})
-            (current / "build-ir.json").write_bytes(plan)
-            (current / "test-result.json").write_bytes(encoded({"level": "model", "exit_code": 0}))
-            (current / "platform.lock").write_bytes(encoded({"plan_sha256": sha256(plan).hexdigest()}))
-            (current / "app.elf").write_bytes(b"test-fixture")
-            files = {"app.elf": sha256(b"test-fixture").hexdigest()}
-            (current / "manifest.json").write_bytes(encoded({"files": files}))
+            target = "zephyr-native"
+            registered = json.loads((ROOT / "hardware/targets/zephyr-native.json").read_bytes())
+            plan = {"target": target, "inputs": {}, "test": registered["test"],
+                    "build": {"backend": "native", "config": registered["config"]},
+                    **{k: registered[k] for k in ("board", "revision", "image")}}
+            ir = encoded(plan)
+            lock = {"plan_sha256": sha256(ir).hexdigest(), "inputs": {},
+                    "tools": {"sdk": {"commit": registered["config"]["sdk_commit"]}}}
+            test = {"level": "model", "model": "zephyr-native-sim", "exit_code": 0,
+                    "observed": registered["test"]["success_line"]}
+            image = {"app.elf": b"fixture", "link.map": b"map", "composition.json": ir,
+                     "build-ir.json": ir, "platform.lock": encoded(lock), "test-result.json": encoded(test),
+                     "resources.json": encoded({"scope": "Zephyr native-sim process"})}
+            files = {name: sha256(raw).hexdigest() for name, raw in image.items()}
+            image["manifest.json"] = encoded({"format": "xplat-build-image-v2", "files": files})
+            for name, data in image.items():
+                if name != "resources.json":
+                    (current / name).write_bytes(data)
             with self.assertRaises((ValueError, FileNotFoundError)):
-                _write_native_receipt("zephyr-native", current, dest, "a" * 40)
+                _write_native_receipt(target, current, dest, "a" * 40)
             self.assertFalse(dest.exists())
-            (current / "resources.json").write_bytes(b"{}")
-            _write_native_receipt("zephyr-native", current, dest, "a" * 40)
-            self.assertIn(b'"source_revision": "' + b"a" * 40 + b'"', (dest / "receipt.json").read_bytes())
+            (current / "resources.json").write_bytes(image["resources.json"])
+            with mock.patch("tools.release_matrix.source_blob", side_effect=lambda rev, name: (ROOT / name).read_bytes()):
+                _write_native_receipt(target, current, dest, "a" * 40)
+            row = json.loads((dest / "receipt.json").read_bytes())
+            self.assertEqual(row["source_revision"], "a" * 40)
+            records = {p.name: p.read_bytes() for p in dest.iterdir() if p.name != "receipt.json"}
+            source = lambda name: (ROOT / name).read_bytes()
+            with self.assertRaisesRegex(ValueError, "native registration differs"):
+                validate_native_records(target, dict(row, board="other"), records, "a" * 40, source)
+            for change in ({"observed": "booting"}, {"exit_code": False}, {"passed": False}):
+                with self.subTest(change=change):
+                    records["test-result.json"] = encoded(test | change)
+                    files["test-result.json"] = sha256(records["test-result.json"]).hexdigest()
+                    manifest = encoded({"format": "xplat-build-image-v2", "files": files})
+                    row["artifact_sha256"] = files | {"manifest.json": sha256(manifest).hexdigest()}
+                    with self.assertRaisesRegex(ValueError, "observation|unsuccessful"):
+                        validate_native_records(target, row, records, "a" * 40, source)

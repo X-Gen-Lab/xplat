@@ -27,7 +27,7 @@ from xplat_engine.archive_inputs import _read
 from xplat_engine.product import _encoded, _verify, load_product
 
 from release_layout import Layout, sdk_members, summaries, target_evidence, unpack_sdk
-from release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded
+from release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records
 from xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS
 
 
@@ -202,8 +202,9 @@ def check_proof(src, members, inv, proof):
         example = dict((r[0], r[2]) for r in (*TARGETS, RISCV)).get(target)
         if target in NATIVE:
             example = NATIVE[target][0]
-            native = json_data(members[prefix + "test-result.json"])
-            require(row["source_revision"] == src.commit and native["exit_code"] == 0, "stale native evidence")
+            records = {name: members[prefix + name] for name in RECORDS}
+            # The reviewed Git tree identifies the historical format, independently of receipt fields.
+            validate_native_records(target, row, records, src.commit, src.blob, legacy=src.layout.version == "0.4.0")
         for key, digest in lock["engine"].items():
             expected(src.blob(key), digest, "matrix engine " + key)
         for key, digest in plan["inputs"].items():
