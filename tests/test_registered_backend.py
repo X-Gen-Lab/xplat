@@ -5,6 +5,7 @@ from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -88,6 +89,21 @@ class RegisteredBackendTests(unittest.TestCase):
             self.assertEqual(ir["build"]["backend"], "weather-test")
             self.assertIn("project/target.json", ir["inputs"])
             self.assertEqual(json.loads((image / "resources.json").read_bytes())["probe"], "outside-sdk")
+            shadow = root / "workshop"
+            shadow.mkdir()
+            (shadow / package.name).write_text("raise RuntimeError('unregistered calibration module')\n")
+            shadow_env = dict(env, PYTHONPATH=os.pathsep.join((str(shadow), str(installed))))
+            rejected = self.command(project, "build", "--locked", env=shadow_env, ok=False)
+            self.assertIn("plugin import path mismatch", rejected.stderr)
+            self.assertEqual(json.loads((image / "resources.json").read_bytes())["probe"], "outside-sdk")
+            # Explicit timestamp caches can still match the size/mtime of a different source.
+            stamp = package.stat()
+            py_compile.compile(str(package), doraise=True, invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+            package.write_text(package.read_text().replace("outside-sdk", "outside-new"))
+            os.utime(package, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+            self.command(project, "configure", env=env)
+            self.command(project, "build", "--locked", env=env)
+            self.assertEqual(json.loads((image / "resources.json").read_bytes())["probe"], "outside-new")
             # pip writes the source wheel path and new RECORD even for identical wheel bytes.
             installer.write_text(json.dumps({"url": (root / "elsewhere/second.whl").as_uri()}))
             record.write_text(record.read_text().replace("direct_url.json,,", "direct_url.json,,17"))

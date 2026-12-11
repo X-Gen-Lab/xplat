@@ -1,0 +1,67 @@
+"""Bind imports performed by an installed plugin to its recorded wheel files."""
+from importlib.machinery import EXTENSION_SUFFIXES, PathFinder, SourceFileLoader
+from importlib.util import spec_from_file_location
+from pathlib import Path
+import sys
+
+from .common import file_hash, require, sha
+
+
+def module_name(member):
+    name = member.name
+    for suffix in (".py", *EXTENSION_SUFFIXES):
+        if name.endswith(suffix):
+            parts = [*member.parts[:-1], name[:-len(suffix)]]
+            if parts[-1] == "__init__":
+                parts.pop()
+            if parts and all(part.isidentifier() for part in parts):
+                return ".".join(parts)
+    return None
+
+
+class WheelSourceLoader(SourceFileLoader):
+    def __init__(self, name, path, digest):
+        super().__init__(name, str(path))
+        self.digest = digest
+
+    def get_code(self, fullname):
+        # A timestamp cache can match the source size and mtime after a wheel
+        # update while containing an older program. Compile exactly the bytes verified here.
+        source = self.get_data(self.path)
+        require(sha(source) == self.digest, f"plugin source changed during import: {fullname}")
+        return self.source_to_code(source, self.path)
+
+
+class WheelImports:
+    def __init__(self):
+        self.members = {}
+
+    def bind(self, members, entry):
+        require(entry in members, f"plugin entry module {entry} is absent from the installed wheel closure")
+        for name, (path, digest) in members.items():
+            loaded = sys.modules.get(name)
+            if loaded is not None:
+                origin = getattr(getattr(loaded, "__spec__", None), "origin", None)
+                require(origin and Path(origin).resolve() == path, f"plugin import path mismatch: {name}")
+                if name in self.members:
+                    require(self.members[name] == (path, digest), f"plugin module changed in this process: {name}")
+            self.members[name] = (path, digest)
+        if self not in sys.meta_path:
+            sys.meta_path.insert(0, self)
+
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname not in self.members:
+            return None
+        expected, digest = self.members[fullname]
+        actual = PathFinder.find_spec(fullname, path)
+        require(actual and actual.origin and Path(actual.origin).resolve() == expected,
+                f"plugin import path mismatch: {fullname}")
+        if expected.suffix == ".py":
+            loader = WheelSourceLoader(fullname, expected, digest)
+            return spec_from_file_location(fullname, expected, loader=loader,
+                                           submodule_search_locations=actual.submodule_search_locations)
+        require(file_hash(expected) == digest, f"plugin extension changed during import: {fullname}")
+        return actual
+
+
+wheel_imports = WheelImports()

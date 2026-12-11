@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 from typing import Protocol
 
-from xplat_engine.common import encoded, file_hash, sha
+from xplat_engine.common import encoded, file_hash, require, sha
+from xplat_engine.plugin_inputs import module_name as import_name, wheel_imports
 
 
 class BuildBackend(Protocol):
@@ -93,13 +94,15 @@ def plugin(group, name):
         obj = getattr(module, "BACKEND", module) if group == "backends" else module
         return obj, {"module": module_name, "sha256": file_hash(Path(inspect.getfile(module)))}
     entry = installed[0]
-    identity = distribution_identity(entry.dist)
+    imports = {}
+    identity = distribution_identity(entry.dist, imports)
     if entry.dist.requires:
-        identity["dependencies"] = dependency_identities(entry.dist, entry.extras)
+        identity["dependencies"] = dependency_identities(entry.dist, entry.extras, imports)
+    wheel_imports.bind(imports, entry.module)
     return entry.load(), dict(identity, entry_point=entry.value)
 
 
-def distribution_identity(dist):
+def distribution_identity(dist, imports=None):
     name = dist.name
     origin = json.loads(dist.read_text("direct_url.json") or "{}")
     if origin.get("dir_info", {}).get("editable"):
@@ -112,14 +115,19 @@ def distribution_identity(dist):
         if installer_file or ".." in member.parts or member.suffix in {".pyc", ".pyo"}:
             continue
         path = dist.locate_file(member)
-        if path.is_file():
-            files[str(member)] = file_hash(path)
+        require(path.is_file(), f"{name}: missing installed plugin file {member}")
+        digest = files[str(member)] = file_hash(path)
+        module = import_name(member)
+        if module and imports is not None:
+            value = (path.resolve(), digest)
+            require(module not in imports or imports[module] == value, f"conflicting plugin module: {module}")
+            imports[module] = value
     if not files:
         raise ValueError(f"{name}: install a wheel with a file inventory to lock this plugin")
     return {"distribution": dist.name, "version": dist.version, "sha256": sha(encoded(files))}
 
 
-def dependency_identities(root, entry_extras):
+def dependency_identities(root, entry_extras, imports=None):
     """Lock the installed PEP 508 dependency closure selected for this entry point."""
     try:
         from packaging.requirements import Requirement
@@ -148,9 +156,13 @@ def dependency_identities(root, entry_extras):
                 raise ValueError(f"{parent.name}: missing plugin dependency {requirement}") from error
             if not requirement.specifier.contains(dependency.version, prereleases=True):
                 raise ValueError(f"{parent.name}: {requirement} conflicts with installed {dependency.version}")
+            if requirement.url:
+                origin = json.loads(dependency.read_text("direct_url.json") or "{}")
+                require(origin.get("url") == requirement.url,
+                        f"{parent.name}: installed origin does not satisfy {requirement}")
             name = canonicalize_name(dependency.name)
             if name != root_name and name not in identities:
-                identities[name] = distribution_identity(dependency)
+                identities[name] = distribution_identity(dependency, imports)
             pending.append((dependency, ""))
             pending.extend((dependency, selected) for selected in requirement.extras)
     return identities
