@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.release_checks import latest
+from tools.release_checks import latest, required_checks
 from tools.release_matrix import _write_native_receipt, encoded, validate_native_records
 from tools.release_layout import Layout, build_sdk, summaries, unpack_sdk
 from tools.software_release import verify
@@ -113,6 +113,28 @@ class ReleaseTests(unittest.TestCase):
                 latest("ci.yml", repo, rev, response(first, dict(first, **change)))
         with self.assertRaisesRegex(ValueError, "missing"):
             latest("ci.yml", repo, rev, response())
+
+    def test_successful_workflow_needs_actual_required_job_results(self):
+        repo, rev = "X-Gen-Lab/xplat", "1" * 40
+        run = {"id": 50, "run_number": 9, "run_attempt": 2, "status": "completed", "conclusion": "success",
+               "repository": {"full_name": repo}, "head_repository": {"full_name": repo}, "head_sha": rev,
+               "path": ".github/workflows/ci.yml", "head_branch": "main", "event": "push"}
+        job = {"name": "Host contracts and product package", "status": "completed", "conclusion": "success",
+               "head_sha": rev, "run_id": 50}
+        for rows in ([], [dict(job, conclusion="skipped")], [dict(job, head_sha="2" * 40)],
+                     [dict(job, run_id=49)], [job, job]):
+            def api(arguments, *, text):
+                endpoint = arguments[4]
+                if endpoint.endswith("/jobs"):
+                    return json.dumps({"total_count": len(rows), "jobs": rows})
+                workflow = endpoint.split("/")[-2]
+                return json.dumps({"total_count": 1, "workflow_runs": [dict(run, path=".github/workflows/" + workflow)]})
+
+            with self.subTest(jobs=rows), mock.patch("tools.release_checks.subprocess.check_output",
+                                                     side_effect=api) as request:
+                with self.assertRaisesRegex(ValueError, "ci.yml.*job"):
+                    required_checks(repo, rev)
+                self.assertTrue(request.call_args.args[0][4].endswith("actions/runs/50/jobs"))
 
     def test_partial_native_receipt_can_be_retried_at_the_same_destination(self):
         with tempfile.TemporaryDirectory() as work:

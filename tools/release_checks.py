@@ -7,7 +7,20 @@ import subprocess
 import sys
 
 
-WORKFLOWS = ("ci.yml", "docs.yml", "upstream-components.yml", "reproducibility.yml")
+REQUIRED_JOBS = {
+    "ci.yml": {"Host contracts and product package"},
+    "docs.yml": {"Build searchable docs and check links"},
+    "upstream-components.yml": {"upstream"},
+    "reproducibility.yml": {
+        "first / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+        "first / native / replay (zephyr, zephyr, zephyr-native)",
+        "second / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+        "second / native / replay (zephyr, zephyr, zephyr-native)",
+        "first / rebuild",
+        "second / rebuild",
+        "Compare independent firmware locks and bytes",
+    },
+}
 
 
 def latest(workflow, repository, revision, response):
@@ -26,16 +39,34 @@ def latest(workflow, repository, revision, response):
     return run["id"]
 
 
+def require_job_results(workflow, revision, run_id, response):
+    jobs = response["jobs"]
+    by_name = {job["name"]: job for job in jobs}
+    if len(jobs) != response["total_count"] or len(jobs) != len(by_name):
+        raise ValueError(f"{workflow}: incomplete or duplicate job results")
+    for name in sorted(REQUIRED_JOBS[workflow]):
+        job = by_name.get(name)
+        if job is None:
+            raise ValueError(f"{workflow}: required job missing: {name}")
+        if (job["run_id"] != run_id or job["head_sha"] != revision
+                or job["status"] != "completed" or job["conclusion"] != "success"):
+            raise ValueError(f"{workflow}: required job did not succeed for run {run_id} at {revision}: {name}")
+
+
 def required_checks(repository, revision):
     if not re.fullmatch(r"[a-f0-9]{40}", revision) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repository):
         raise ValueError("invalid repository or revision")
     ids = {}
-    for workflow in WORKFLOWS:
+    for workflow in REQUIRED_JOBS:
         result = subprocess.check_output(["gh", "api", "-X", "GET",
             f"repos/{repository}/actions/workflows/{workflow}/runs", "-f", "branch=main", "-f", "event=push",
             "-f", "head_sha=" + revision, "-F", "per_page=100"], text=True)
-        ids[workflow] = latest(workflow, repository, revision, json.loads(result))
-        print(f"{workflow}: https://github.com/{repository}/actions/runs/{ids[workflow]}", file=sys.stderr)
+        run_id = latest(workflow, repository, revision, json.loads(result))
+        result = subprocess.check_output(["gh", "api", "-X", "GET", f"repos/{repository}/actions/runs/{run_id}/jobs",
+                                          "-f", "filter=latest", "-F", "per_page=100"], text=True)
+        require_job_results(workflow, revision, run_id, json.loads(result))
+        ids[workflow] = run_id
+        print(f"{workflow}: https://github.com/{repository}/actions/runs/{run_id}", file=sys.stderr)
     return ids
 
 
