@@ -4,9 +4,11 @@ import inspect
 import json
 from pathlib import Path
 import re
+import sys
 from typing import Protocol
 
 from xplat_engine.common import encoded, file_hash, require, sha
+from xplat_engine.plugin_actions import BoundPlugin, PluginActions
 from xplat_engine.plugin_inputs import module_name as import_name, wheel_imports
 
 
@@ -95,14 +97,25 @@ def plugin(group, name):
         return obj, {"module": module_name, "sha256": file_hash(Path(inspect.getfile(module)))}
     entry = installed[0]
     imports = {}
-    identity = distribution_identity(entry.dist, imports)
+    members = set()
+    identity = distribution_identity(entry.dist, imports, members)
     if entry.dist.requires:
-        identity["dependencies"] = dependency_identities(entry.dist, entry.extras, imports)
+        identity["dependencies"] = dependency_identities(entry.dist, entry.extras, imports, members)
     wheel_imports.bind(imports, entry.module)
-    return entry.load(), dict(identity, entry_point=entry.value)
+    actions = PluginActions(imports.keys(), members)
+    with actions.scope(None):
+        obj = entry.load()
+    module = sys.modules[entry.module]
+    external = actions.configure(getattr(obj, "XPLAT_INPUTS", getattr(module, "XPLAT_INPUTS", {})))
+    native = {name: actions.observed.program(path) for name, (path, _) in imports.items() if path.suffix != ".py"}
+    if native:
+        external["extension_runtime"] = native
+    if external:
+        identity["external"] = external
+    return BoundPlugin(obj, actions), dict(identity, entry_point=entry.value)
 
 
-def distribution_identity(dist, imports=None):
+def distribution_identity(dist, imports=None, members=None):
     name = dist.name
     origin = json.loads(dist.read_text("direct_url.json") or "{}")
     if origin.get("dir_info", {}).get("editable"):
@@ -117,6 +130,8 @@ def distribution_identity(dist, imports=None):
         path = dist.locate_file(member)
         require(path.is_file(), f"{name}: missing installed plugin file {member}")
         digest = files[str(member)] = file_hash(path)
+        if members is not None:
+            members.add(path.resolve())
         module = import_name(member)
         if module and imports is not None:
             value = (path.resolve(), digest)
@@ -127,7 +142,7 @@ def distribution_identity(dist, imports=None):
     return {"distribution": dist.name, "version": dist.version, "sha256": sha(encoded(files))}
 
 
-def dependency_identities(root, entry_extras, imports=None):
+def dependency_identities(root, entry_extras, imports=None, members=None):
     """Lock the installed PEP 508 dependency closure selected for this entry point."""
     try:
         from packaging.requirements import Requirement
@@ -162,7 +177,7 @@ def dependency_identities(root, entry_extras, imports=None):
                         f"{parent.name}: installed origin does not satisfy {requirement}")
             name = canonicalize_name(dependency.name)
             if name != root_name and name not in identities:
-                identities[name] = distribution_identity(dependency, imports)
+                identities[name] = distribution_identity(dependency, imports, members)
             pending.append((dependency, ""))
             pending.extend((dependency, selected) for selected in requirement.extras)
     return identities
