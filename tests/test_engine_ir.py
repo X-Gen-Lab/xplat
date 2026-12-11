@@ -45,6 +45,25 @@ class ProductFixture(unittest.TestCase):
 
 
 class EngineIRTests(ProductFixture):
+    def test_fixture_inputs_validate_symbol_address_space_and_buffer_size(self):
+        manifest = self.product / self.project["manifests"][0]
+        for declaration, message in (
+                ([], "fixture_inputs must name firmware buffers"),
+                ({"invalid-symbol": {"space": "xdata", "bytes": 8}}, "invalid XDATA fixture input invalid-symbol"),
+                ({"capture": {"space": "idata", "bytes": 8}}, "invalid XDATA fixture input capture"),
+                ({"capture": {"space": "xdata", "bytes": True}}, "invalid XDATA fixture input capture"),
+                ({"capture": {"space": "xdata", "bytes": 0}}, "invalid XDATA fixture input capture"),
+                ({"capture": {"space": "xdata", "bytes": 65537}}, "invalid XDATA fixture input capture")):
+            with self.subTest(declaration=declaration):
+                write(manifest, dict(self.module, fixture_inputs=declaration))
+                with self.assertRaisesRegex(ValueError, message):
+                    resolve(self.path, self.sdk)
+        for size in (1, 65536):
+            with self.subTest(size=size):
+                write(manifest, dict(self.module, fixture_inputs={"capture": {"space": "xdata", "bytes": size}}))
+                plan, _ = resolve(self.path, self.sdk)
+                self.assertIn("project/recorder/component.json", plan["inputs"])
+
     def test_provider_claims_require_hardware_and_own_their_identity(self):
         self.module["requires"] = {"sample": 1}
         write(self.product / "recorder/component.json", self.module)
