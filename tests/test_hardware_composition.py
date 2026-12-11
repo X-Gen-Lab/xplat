@@ -415,7 +415,7 @@ class HardwareCLITests(unittest.TestCase):
                 self.assertEqual(plan["resource_assignments"]["clock." + clock]["owners"], [provider])
                 board = plan["hardware"]["board"]
                 parent = "part" if "part" in board else "soc"
-                board[parent] = "@xplat/hardware/" + board[parent].removeprefix("../../")
+                board[parent] = "@xplat/platform/hardware/" + board[parent].removeprefix("../../")
                 board["clocks"][clock] = 8000000
                 (folder / "board.json").write_text(json.dumps(board))
                 spec["hardware"] = {"board": "board.json"}
