@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "exceptions": [
+    {
+      "kind": "dynamic-import",
+      "values": [
+        "xplat_engine.plugins.discovery",
+        "importlib.import_module"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "为已声明的内置 Backend 和 Executor 解析 Python 实现。",
+      "exit": "移除内置插件动态登记机制时删除。"
+    },
+    {
+      "kind": "dynamic-import",
+      "values": [
+        "xplat_engine.plugins.discovery",
+        "importlib.metadata.entry_points"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "从已安装发行包发现正式插件扩展点。",
+      "exit": "移除 Python entry point 插件契约时删除。"
+    },
+    {
+      "kind": "dynamic-import",
+      "values": [
+        "xplat_engine.plugins.inputs",
+        "builtins.__import__"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "在按锁提交插件模块导入前检查声明，兼容 Python 标准导入语义。",
+      "exit": "更换插件加载机制时删除。"
+    },
+    {
+      "kind": "dynamic-import",
+      "values": [
+        "xplat_engine.plugins.inputs",
+        "importlib.util.spec_from_file_location"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "只为已登记的 wheel 成员创建具体文件定位。",
+      "exit": "更换基于 wheel 成员身份的加载机制时删除。"
+    },
+    {
+      "kind": "import-path",
+      "values": [
+        "xplat_engine.plugins.inputs",
+        "sys.meta_path.insert"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "注册已按源码摘要绑定的插件导入查找器。",
+      "exit": "更换基于 wheel 成员身份的加载机制时删除。"
+    },
+    {
+      "kind": "naming",
+      "values": [
+        "platform/providers/runtime/freertos/include/FreeRTOSConfig.h"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "保留 FreeRTOS 内核要求的配置头名称及大小写。",
+      "exit": "上游 FreeRTOS 取消对该文件名的约定时删除。"
+    },
+    {
+      "kind": "distribution",
+      "values": [
+        "tests/vectors/link-v1.json"
+      ],
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "软件回执的协议测试向量是可随安装使用的正式模型输入。",
+      "exit": "测试向量迁入正式 Provider 数据时删除这一旧路径。"
+    }
+  ],
+  "pinned_artifacts": [
+    {
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "保留恢复分支 0ec6385cc63e63ac491b93bfad8d736032773e41 中已跟踪的原始证据。",
+      "exit": "受权归档经独立复验，删除仓内副本时同步移除对应记录。",
+      "files": {
+        "engineering/records/avr/link-contracts.elf": "648dddb1d6fd9055f88194279e548c6f00e1576357ddca2138705a9c6f3c2139",
+        "engineering/records/avr/link-echo.elf": "6659413ad9a307f333be367781e126c190ad2c27bc1d8a57f05f5339eccec66c",
+        "engineering/records/avr/link-echo.hex": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c",
+        "engineering/records/esp32s3/app.spdx.json.gz": "7408bcad0c94496b87daf0d6a7ceea9aae5ff353e1f6f8d31e9c5607e12bc171",
+        "engineering/records/esp32s3/bootloader/bootloader.bin": "fb26709cb9f11198c0f4918750c38a5e1ee83c965bfa1c5f61de12f6b07e51c6",
+        "engineering/records/esp32s3/build.log.gz": "f41670dd058c3a94884a81ade07577b5d814649917c479f0fb3a25cc27447893",
+        "engineering/records/esp32s3/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "engineering/records/esp32s3/xplat_s3_gateway.bin": "e0bda1e11afa5128e0170ee4a19418011d654fa4ad22811146475601a2d42c0b",
+        "engineering/records/esp32s3/xplat_s3_gateway.elf.gz": "4da4c8972a9ac018bb622f3fd0ae32c7afcd6fcdfa5bc7da3e56aa6d29a25c69",
+        "engineering/records/esp32s3/xplat_s3_gateway.map.gz": "8308f6b78f4f976befcaccd236084d7ca6f005bf0c8a83757b0b86b1addf1123",
+        "engineering/records/g474/g474-bare/app.bin": "31d37a7c77a88eb3fe4cf4c27901c0ce6b0ae8f14e0be5c580a75896a4aefa14",
+        "engineering/records/g474/g474-bare/app.elf": "eb5a6db82cb00080f0be5528cd941c71366744b5d905866d057dc7dccaf01457",
+        "engineering/records/g474/g474-bare/link.map": "adda96da1952867df8776149f945c45adbb16fd41eab1bad9feed12a076932ec",
+        "engineering/records/g474/g474-freertos/app.bin": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601",
+        "engineering/records/g474/g474-freertos/app.elf": "8fdf2f76f72e2b895470870531fa4ca19bfc5b089d1c1210ff4c49e07d0d8dc8",
+        "engineering/records/g474/g474-freertos/link.map": "f619af0f5e2f06c145b0cf4401efae4748f061fea84237d33150939565b45e7e",
+        "engineering/records/g474boot/app.elf.gz": "fda5a8859c5b59da3f35d25b65b9f53671a851f2d8e302da5e529bc719ef7f34",
+        "engineering/records/g474boot/app.map.gz": "584eb68a0caf74ac92cb5c43e61fb686777cfa1df03dde47bb15e625271d53c6",
+        "engineering/records/g474boot/app.ufi": "86f813dfa8d922df5e5e3259a49a72cac49b1a9145da63eab1202932f5600d00",
+        "engineering/records/g474boot/boot.bin": "b24c16505f9074196c86748e102bf54f28de50ad093d768e82ff3d6782a7efff",
+        "engineering/records/g474boot/boot.elf.gz": "e493a7a0110855d73bcbb3bfd928d65a1738a1171ced62a7fdd1eebbb8bf0c14",
+        "engineering/records/g474boot/boot.map.gz": "e85ecfab2b08fc72a8955ea0edf962398f1a7f7784ebb49316ac52db583ad0ce",
+        "engineering/records/g474boot/recovery.elf.gz": "076b1279c38e8d0ab9f1f8137b624c0201788f504b2f8dfadd13db408e26ccc7",
+        "engineering/records/g474boot/recovery.map.gz": "faa1aea2c51ded347c64e22dd29900fb6ebadd429a284da2bc5c153e046bd2e3",
+        "engineering/records/g474boot/recovery.ufi": "734936dbd516b8f9aeec91087cbe1c7f715462cc0f2a2671f4227ebcf0f9f111",
+        "engineering/records/host/host-demo.zip": "97d4d026b29714e83490645d91e7850bd7bad1610e6323c993efb5eb15c058f2",
+        "engineering/records/host/platform.lock": "89af2ac1030bf46cc8d2fc674247cea7a6b33263c257d597eb357c122bd51914",
+        "engineering/records/msp430/xplat_link.o": "42cbfd07e3950be2d7fa64a2f455b031645a8ef41c5661ba4c2eae1cc407b2a7",
+        "engineering/records/ota-s3/app.spdx.json.gz": "228ae862985ae6026c144ee5bf5678ec68c1db4786841fd6f033b62ac5b5710d",
+        "engineering/records/ota-s3/cold-uart0.log.gz": "216539ad832db68c304f8ae57f8a20dabad97a4d71c8afc6cf981f8a0445f950",
+        "engineering/records/ota-s3/update-uart0.log.gz": "82bd053026105149d8abda9ec045c591ac2fb14b5f2006ea2848af6d6b958778",
+        "engineering/records/preview-targets/avr-demo/build.log": "7b5ce492d54295f07a0dbd0e8293fda5640eb3e0cda3723361e0dfae15f102f5",
+        "engineering/records/preview-targets/avr-demo/functional.log": "fbc3363e1e45d7ebb9467d2c395e7c15f9c2e7e4226f026e50ce65224824ad23",
+        "engineering/records/preview-targets/avr-demo/replay.log": "d92f96957eef9fce0e44bf1d52e6e4af9ce70994295b31eabbc73e9357e2e219",
+        "engineering/records/preview-targets/avr-demo/target.lock": "ea43ebaf0f6fb68c50fe3d802c09f106e33c651169f81a3a8f09d24d489c8804",
+        "engineering/records/preview-targets/avr-runtime/build.log": "7a3700394bdf6f6ceae0ba9fb3ffe8a687cdd23009801c30075d7dcdfd645921",
+        "engineering/records/preview-targets/avr-runtime/functional.log": "af101e4aec2724a3886879fac3c9904ea156e821618026a2043f9d0c8bfd4921",
+        "engineering/records/preview-targets/avr-runtime/replay.log": "fe38b603fdfcde3b985e5b9a275f2b1c95810e65ed0e0baf121b7bdea596cbbd",
+        "engineering/records/preview-targets/avr-runtime/target.lock": "da4d14f95282a6d27a56ea787e46dd5616bfac33b0c3500c54c3d727239a0cef",
+        "engineering/records/preview-targets/g474-bare-demo/build.log": "f08c1230468bd936966e2b84df24a8cce4aa06796a525cd1f887eb300ba20a02",
+        "engineering/records/preview-targets/g474-bare-demo/replay.log": "b87ac6111b0600d381cb8b3b13395da91bf8edc998661429a4f06e3b40ce7dea",
+        "engineering/records/preview-targets/g474-bare-demo/target.lock": "7f4339eb06d5c988d7beb1120b0f46d3574b389f28bc69734ed919d1f59c4631",
+        "engineering/records/preview-targets/g474-freertos-demo/build.log": "5bcb1d8ecc518f1c75d1e2849d12a7847ba30a21aea0447231b4ffb73c698d26",
+        "engineering/records/preview-targets/g474-freertos-demo/replay.log": "2679b99c77b50d4321025ab58d13e05c051327e7b23e2dd3a5dd48fbfd411eb1",
+        "engineering/records/preview-targets/g474-freertos-demo/target.lock": "e2622d3ee900baa901be9f6e3aee8171a5f9bf9d040b683c0ef874505a218d5e",
+        "engineering/records/preview-targets/g474-freertos-runtime/build.log": "898b7f242f85b1e8b445a816b9f28bd83201e41ad5d2a08ff3153e2ea5aa643c",
+        "engineering/records/preview-targets/g474-freertos-runtime/functional.log": "62d5bb3d59545529671a2c46b944cf220c5a6e4225e49b8c2d5f23599fef4d54",
+        "engineering/records/preview-targets/g474-freertos-runtime/replay.log": "3572aeafac7fb39f178db79b9952ca0237bf327138aa9fe80787fbff5fbf6f89",
+        "engineering/records/preview-targets/g474-freertos-runtime/target.lock": "7b52c05ddf2cfa7307389e53020fd682fc8e227a09c77c05de99f3a406e0a488",
+        "engineering/records/preview-targets/host-demo/build.log": "90a0ef8c740cb9439dd9c210962e8ea894b739b21848ca6c84fe8edac13f4b46",
+        "engineering/records/preview-targets/host-demo/replay.log": "6fc7ad28cc597a4431840dc33ed3da18466bc5f4e6ccd15f8c01c3ec394ed2a3",
+        "engineering/records/preview-targets/host-demo/target.lock": "a6a42faa5baf2194e513db0f32102606473b737f781ad4d3e3f0cd4b08bc54c4",
+        "engineering/records/preview-targets/host-runtime/build.log": "dff4be2553c2ec539bea12012d5fd161402de2f9c63e783417bab647532e762f",
+        "engineering/records/preview-targets/host-runtime/functional.log": "09529fdf6cbc38ebd2970486902e59d2e4eb2feabcb5973d75dd5e218e1230ec",
+        "engineering/records/preview-targets/host-runtime/replay.log": "a25ae8ef10201ba3eacde6ec1e03f839c77a73c190b1d3c3004d10a041275737",
+        "engineering/records/preview-targets/host-runtime/target.lock": "26eab10b2dce8e09ea291cb02c1e0abed05891c135bf2955d08e5d6c53f9ac80",
+        "engineering/records/product/robot-three-node.zip": "1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039",
+        "engineering/records/product/robot-two-node.zip": "5c8a3945f16a7d578a8cc0384f6445210b44b049815d1fb1362e993e0eff6d15",
+        "engineering/records/runtime/avr.map": "633047466ff7ea11229913a6c23fdc435c15047ea08013ac9a12afc500e17c61",
+        "engineering/records/xp011-integrated/avr-demo/build.log": "952fb83b78be37b7d4d1aafcee325b1d5424aebd6675df8ccd14d9de215adf57",
+        "engineering/records/xp011-integrated/avr-demo/replay.log": "bcd606addbd710eca3fa3266533aff60d27d6c6d5d780acb37fd68f917f25a25",
+        "engineering/records/xp011-integrated/avr-demo/target.lock": "df9aa3ee1b4c15be6f315c4351e4513f49c5d0e6f5f1f990e432ffa0bed6915a",
+        "engineering/records/xp011-integrated/avr-runtime/build.log": "cf90e6004e4b0cf311ce9c91a0bb6e8e4ba336f78dd36b07d7bfaa5d9953605b",
+        "engineering/records/xp011-integrated/avr-runtime/functional.log": "af101e4aec2724a3886879fac3c9904ea156e821618026a2043f9d0c8bfd4921",
+        "engineering/records/xp011-integrated/avr-runtime/replay.log": "f74f73853e6000d7f3390da40adb067cf409f75454e366149684b1a214be5133",
+        "engineering/records/xp011-integrated/avr-runtime/target.lock": "efb65eef3ee436157510fc44d01933f060cc30a9498a44cde3c183d00bcb16a4",
+        "engineering/records/xp011-integrated/g474-bare-demo/build.log": "f08c1230468bd936966e2b84df24a8cce4aa06796a525cd1f887eb300ba20a02",
+        "engineering/records/xp011-integrated/g474-bare-demo/replay.log": "2d4dab0ddc44c30bace235888f1d86a3f837cfdebd354a28795cac58421c3990",
+        "engineering/records/xp011-integrated/g474-bare-demo/target.lock": "3a46a68fa0232eacc57c73eaf19360ea0dd17a8b282c58aed2a8fc3d71a373f3",
+        "engineering/records/xp011-integrated/g474-freertos-demo/build.log": "5bcb1d8ecc518f1c75d1e2849d12a7847ba30a21aea0447231b4ffb73c698d26",
+        "engineering/records/xp011-integrated/g474-freertos-demo/replay.log": "5cef11e698e5ee9f1707fac3610203171805f27f87968617024a8c628c5574ab",
+        "engineering/records/xp011-integrated/g474-freertos-demo/target.lock": "72294bc68914d4503122296f43901cd41636c8fe7a9eb379d808cf80ec9de2f0",
+        "engineering/records/xp011-integrated/g474-freertos-runtime/build.log": "898b7f242f85b1e8b445a816b9f28bd83201e41ad5d2a08ff3153e2ea5aa643c",
+        "engineering/records/xp011-integrated/g474-freertos-runtime/functional.log": "62d5bb3d59545529671a2c46b944cf220c5a6e4225e49b8c2d5f23599fef4d54",
+        "engineering/records/xp011-integrated/g474-freertos-runtime/replay.log": "2d61302fc4e24c3143d0687a489afae93f77523f8d8469f3149931840a5141e7",
+        "engineering/records/xp011-integrated/g474-freertos-runtime/target.lock": "a9aa40ad8e8212b167e137683b8a0a76b2a12d8874f0d0706f6fb8e52ee49d77",
+        "engineering/records/xp011-integrated/host-demo/build.log": "90a0ef8c740cb9439dd9c210962e8ea894b739b21848ca6c84fe8edac13f4b46",
+        "engineering/records/xp011-integrated/host-demo/replay.log": "44576449d408bb92c28ab26f65d823445e0cc7d272d51c8c94e0327e27aa5993",
+        "engineering/records/xp011-integrated/host-demo/target.lock": "eb15c3ce8316808164d44ce21d6deed7912fb3517f62632dccefe48b7fc42c1d",
+        "engineering/records/xp011-integrated/host-runtime/build.log": "dff4be2553c2ec539bea12012d5fd161402de2f9c63e783417bab647532e762f",
+        "engineering/records/xp011-integrated/host-runtime/functional.log": "09529fdf6cbc38ebd2970486902e59d2e4eb2feabcb5973d75dd5e218e1230ec",
+        "engineering/records/xp011-integrated/host-runtime/replay.log": "aa80e04b391c0f23a86e602f35bc898b590c767eeaaec45151c65111f9fa9ffe",
+        "engineering/records/xp011-integrated/host-runtime/target.lock": "c904bb93edac9ab5959251cce75f5abee192ef4a1ee8a4046a2bd80291604d5f",
+        "engineering/records/xp011/avr-demo/build.log": "952fb83b78be37b7d4d1aafcee325b1d5424aebd6675df8ccd14d9de215adf57",
+        "engineering/records/xp011/avr-demo/replay.log": "1b43f6b0fa15a7c1f38d52c36638beaceea7464d272541ff56d3341db9d15a44",
+        "engineering/records/xp011/avr-demo/target.lock": "6e9a9fea08bc13852b2a57a954841cd3ef362bfe2ea7c757aeeb08bc1dc8c4c9",
+        "engineering/records/xp011/g474-bare-demo/build.log": "f08c1230468bd936966e2b84df24a8cce4aa06796a525cd1f887eb300ba20a02",
+        "engineering/records/xp011/g474-bare-demo/replay.log": "9135aab52a118131580f72ffc99eaeee917f1a3e39b978746ca85c3fdadd2cfe",
+        "engineering/records/xp011/g474-bare-demo/target.lock": "e53cb7608bf964e3f8b90d9e7dc2ecc3f62464f2fa586ff2028b4160cdc9643b",
+        "engineering/records/xp011/g474-freertos-demo/build.log": "5bcb1d8ecc518f1c75d1e2849d12a7847ba30a21aea0447231b4ffb73c698d26",
+        "engineering/records/xp011/g474-freertos-demo/replay.log": "b0daf60974864021fe0eb6dd3c9b617d109e2df333b1788a3d4d57dc57e53417",
+        "engineering/records/xp011/g474-freertos-demo/target.lock": "7944c1b723f491a05b3c1a213934bfdc2c45696e5b0e66915c0f998f6563b49d",
+        "engineering/records/xp011/host-demo/build.log": "90a0ef8c740cb9439dd9c210962e8ea894b739b21848ca6c84fe8edac13f4b46",
+        "engineering/records/xp011/host-demo/replay.log": "f9e90cdbb25b35076d9e7ad023fe6b05915f8ea97d83d14cded8159e6245c552",
+        "engineering/records/xp011/host-demo/target.lock": "22038e3cc07cd8fca064a9350d707233df07d4456efd5f73b522fedd1e23769c"
+      }
+    },
+    {
+      "decision": "docs/decisions/0011-architecture-gates-and-evidence.md",
+      "reason": "锁定恢复分支中两份实际使用的构建输入归档。",
+      "exit": "更新或删除上游锁定输入时与对应证据同步更新。",
+      "files": {
+        "platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz": "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea",
+        "platform/dependencies/cache/g474boot-sources.tar.gz": "ea9b94d3197174b3b1a64748554a29aba075aec47b5cc94fab066ece42849314"
+      }
+    }
+  ]
+}
