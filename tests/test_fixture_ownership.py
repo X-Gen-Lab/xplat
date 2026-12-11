@@ -46,7 +46,7 @@ class OwnershipTests(unittest.TestCase):
             stream_vectors.execute(plan, self.project, ROOT, {})
 
     def test_fixture_owns_free_pin_and_cannot_reserve_product_pin(self):
-        spec = self.example('platform/hardware/dual-uart')
+        spec = self.example('hardware/dual-uart')
         f = spec['tests']['g474-bare']['fixture']
         f['claims'] = [{'resource':'gpio.PA5'}]
         plan = self.solve(spec)

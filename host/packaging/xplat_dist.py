@@ -10,20 +10,25 @@ import tempfile
 
 INVENTORY = "host/packaging/files.txt"
 WHEEL_METADATA_INPUTS = ("VERSION", INVENTORY, "host/packaging/README.md", "host/packaging/sdk-README.md")
-BUILD_FILES = ("pyproject.toml", "setup.py", "README.md", "host/packaging/xplat_dist.py", *WHEEL_METADATA_INPUTS)
-SDK_ROOTS = (
-    "xplat.py", "host/src/xplat_engine", "platform", "examples", "licenses",
-    "products", "tests/system/models", "tests/vectors", "engineering/ci",
-    "engineering/scripts", "engineering/quality/check_gates.py", "engineering/quality/style.py",
-    "engineering/governance/backlog.json", "engineering/governance/github_plan.py",
-    "engineering/governance/main-ruleset.json", "engineering/governance/qualification.json",
-    "engineering/governance/iteration.json", "engineering/governance/distribution-authorization.json",
-    "engineering/governance/update_layouts.py", "engineering/governance/upstream-assets.json",
-    "engineering/governance/v0.3.json", "engineering/history/locked_targets.py",
-    "engineering/history/product.py", "engineering/history/replay_targets.py",
-    "engineering/release/verify_release.py", "engineering/release/rc_inventory.py",
-    "engineering/records/esp32s3/tools.json",
+BUILD_FILES = ("pyproject.toml", "setup.py", "README.md", "xplat.py", "host/packaging/xplat_dist.py", *WHEEL_METADATA_INPUTS)
+SOURCE_ROOTS = (
+    "host/src/xplat_engine", "platform", "licenses", "products/robot-lab",
+    "examples/8051", "examples/communication", "examples/composition",
+    "examples/ecosystem", "examples/getting-started", "examples/hardware",
+    "examples/native", "examples/riscv", "examples/stream-transfer",
+    "tests/vectors/link-v1.json",
 )
+SOURCE_ONLY = {
+    "platform/contracts/host-v1.json",
+    "platform/dependencies/cache/g474boot-sources.tar.gz",
+}
+
+
+def wheel_path(source):
+    if source.startswith("host/src/xplat_engine/"):
+        return source.removeprefix("host/src/")
+    return "xplat_engine/_platform/" + source
+
 
 
 def members(root):
@@ -38,8 +43,8 @@ def members(root):
 
 
 def tracked(root):
-    listed = subprocess.check_output(["git", "ls-files", "-z", "--", *SDK_ROOTS], cwd=root).decode().split("\0")
-    return sorted(name for name in listed if name)
+    listed = subprocess.check_output(["git", "ls-files", "-z", "--", *SOURCE_ROOTS], cwd=root).decode().split("\0")
+    return sorted(name for name in listed if name and name not in SOURCE_ONLY)
 
 
 @contextmanager

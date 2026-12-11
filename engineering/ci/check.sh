@@ -28,19 +28,17 @@ fi
 python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --verify-idf platform/ports/esp32s3/ota/partitions.csv
 
 for run in first second; do
-    python3 xplat.py configure --out-dir "$work/$run/host"
-    python3 xplat.py package --locked --out-dir "$work/$run/host"
+    out="$work/$run/host"
+    project=examples/getting-started/project.json
+    python3 xplat.py configure --project "$project" --out-dir "$out"
+    python3 xplat.py test --project "$project" --locked --out-dir "$out"
+    python3 xplat.py verify --require-test --out-dir "$out"
+    python3 xplat.py package --project "$project" --locked --out-dir "$out"
 done
-cmp "$work/first/host/host-demo.zip" "$work/second/host/host-demo.zip"
+cmp "$work/first/host/current/host-demo.zip" "$work/second/host/current/host-demo.zip"
+sha256sum "$work/first/host/current/host-demo.zip"
 
 make -C platform/runtime BUILD="$work/runtime" test
 python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s tests/system/models/update -v
-
-for run in first second; do
-    python3 engineering/history/product.py --manifest examples/product-three-node.json \
-        --out "$work/$run/three-board.zip"
-done
-cmp "$work/first/three-board.zip" "$work/second/three-board.zip"
-cmp "$work/first/three-board.zip" engineering/records/product/robot-three-node.zip
-sha256sum "$work/first/host/host-demo.zip" "$work/first/three-board.zip"
+python3 engineering/history/recovery.py regressions

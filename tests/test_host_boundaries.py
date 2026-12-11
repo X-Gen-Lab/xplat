@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class HostBoundaryTests(unittest.TestCase):
     def test_core_imports_only_packaged_implementations(self):
         modules = {}
-        for path in sorted((ROOT / "xplat_engine").rglob("*.py")):
-            relative = path.relative_to(ROOT).with_suffix("")
+        for path in sorted((ROOT / "host/src/xplat_engine").rglob("*.py")):
+            relative = path.relative_to(ROOT / "host/src").with_suffix("")
             if "_platform" in relative.parts:
                 continue
             name = ".".join(relative.parts).removesuffix(".__init__")
@@ -37,23 +37,23 @@ class HostBoundaryTests(unittest.TestCase):
                 for name in names:
                     location = f"{owner}:{node.lineno} imports {name}"
                     self.assertNotIn(name.split(".")[0], {"tools", "xplat"}, location)
-                    if owner != "xplat_engine.legacy":
-                        self.assertFalse(name == "xplat_engine.sdk" or name.startswith("xplat_engine.sdk."),
-                                         location)
+                    self.assertFalse(name == "xplat_engine.sdk" or name.startswith("xplat_engine.sdk."),
+                                     location)
                     if name in modules and name != owner:
                         dependencies[owner].add(name)
         self.assertEqual(set(TopologicalSorter(dependencies).static_order()), set(modules))
 
-    def test_schema_one_replay_accepts_existing_json_filenames(self):
+    def test_schema_one_prompts_for_original_version(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            project = work / "field-baseline.manifest"
+            project = work / "project.json"
             shutil.copyfile(ROOT / "examples/host.json", project)
             cmd = [sys.executable, ROOT / "xplat.py", "configure", "--project", project,
                    "--out-dir", work / "out"]
             result = subprocess.run(cmd, cwd=work, text=True, capture_output=True)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(json.loads((work / "out/platform.lock").read_bytes())["format"], 2)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("schema 1 projects require the original XPlat v0.4", result.stderr)
+            self.assertFalse((work / "out/platform.lock").exists())
 
     def test_external_cli_uses_data_root_without_importing_its_code(self):
         with tempfile.TemporaryDirectory(prefix="xplat separated roots ") as tmp:
@@ -61,9 +61,9 @@ class HostBoundaryTests(unittest.TestCase):
             engine = work / "engine"
             data = work / "sdk"
             project = work / "consumer"
-            shutil.copytree(ROOT / "xplat_engine", engine / "xplat_engine",
+            shutil.copytree(ROOT / "host/src/xplat_engine", engine / "xplat_engine",
                             ignore=shutil.ignore_patterns("_platform", "__pycache__"))
-            for name in ("hardware", "profiles", "contracts", "components", "providers", "sdk", "examples/composition"):
+            for name in ("platform", "examples/composition"):
                 shutil.copytree(ROOT / name, data / name)
             sentinel = data / "xplat.py"
             sentinel.write_text("raise RuntimeError('the SDK data directory was imported')\n")
@@ -99,6 +99,6 @@ class HostBoundaryTests(unittest.TestCase):
                                                 images=[image])))
             run("configure", "--product", product, cwd=project)
             run("build", "--locked", "--product", product, cwd=project)
-            module = engine / "host/src/xplat_engine/build.py"
+            module = engine / "xplat_engine/build.py"
             module.write_bytes(module.read_bytes() + b"\n")
             self.assertIn("lock mismatch: engine", run("build", "--locked", cwd=project, success=False))

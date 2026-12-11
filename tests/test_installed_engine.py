@@ -32,10 +32,9 @@ class InstalledEngineTests(unittest.TestCase):
             run([sys.executable, "-m", "pip", "wheel", "--no-build-isolation", "--no-deps", "-w", work, ROOT])
             wheel, = work.glob("*.whl")
             with zipfile.ZipFile(wheel) as pkg:
-                self.assertIn("host/src/xplat_engine/_platform/platform/profiles/nano.json", pkg.namelist())
-                self.assertEqual({name for name in pkg.namelist() if "/evidence/" in name},
-                                 {"host/src/xplat_engine/_platform/engineering/records/esp32s3/tools.json"})
-                self.assertIn("host/src/xplat_engine/_platform/tests/vectors/link-v1.json", pkg.namelist())
+                self.assertIn("xplat_engine/_platform/platform/profiles/nano.json", pkg.namelist())
+                self.assertFalse(any("/engineering/" in name for name in pkg.namelist()))
+                self.assertIn("xplat_engine/_platform/tests/vectors/link-v1.json", pkg.namelist())
             destination = work / "env"
             venv.EnvBuilder(with_pip=False).create(destination)
             run([sys.executable, "-m", "pip", "--python", destination / "bin/python",
@@ -61,8 +60,8 @@ class InstalledEngineTests(unittest.TestCase):
                 self.assertEqual(native["target"], target)
                 self.assertEqual(native["build"]["backend"], "native")
                 self.assertTrue(native["sources"])
-            run([cli, "init", "historic", "--template", "host"])
-            self.assertEqual(json.loads((work / "historic/project.json").read_text())["schema"], 1)
+            run([cli, "init", "hello", "--template", "host"])
+            self.assertEqual(json.loads((work / "hello/project.json").read_text())["schema"], 2)
             run([cli, "init", "consumer"])
             self.assertEqual(json.loads((work / "consumer/project.json").read_text())["schema"], 2)
             consumer = work / "consumer"

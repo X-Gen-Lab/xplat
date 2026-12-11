@@ -1,0 +1,718 @@
+{
+  "commands": {
+    "assemble": "python3 tools/software_release.py --revision HEAD --out <assets> --native-evidence <receipts>",
+    "docs": "python tests/independent/offline_docs.py --site <site> --cli <installed-xplat> --chromium <browser> --out <results>",
+    "external_consumer": "python tests/independent/field_meter_qa.py --wheel <wheel> --out <results>",
+    "installed_target_group": "python tests/independent/installed_matrix.py --wheel <wheel> --suite <group> --out <results>",
+    "native_capture": "python3 tools/release_matrix.py --capture-native <target> --out <receipts>/<target> --artifacts <images>",
+    "pinned_suite": "XPLAT_STYLE_BASE=v0.4.0 bash tools/check.sh",
+    "verify_assets": "sha256sum -c SHA256SUMS",
+    "verify_promotion": "python3 tools/software_release.py --revision HEAD --verify <assets>"
+  },
+  "environment": {
+    "comparison_run": {
+      "gcc": "14.2.0",
+      "os": "Debian 13",
+      "python": "3.12.14"
+    },
+    "esp_idf": {
+      "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "version": "5.4.2"
+    },
+    "native_python": "3.12.16",
+    "pinned_image": "ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+    "renode": {
+      "archive_sha256": "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c",
+      "version": "1.17.1"
+    },
+    "snapshot_packages": {
+      "cmake": "3.28.3-1build7",
+      "gcc": "4:13.2.0-7ubuntu1",
+      "gcc-arm-none-eabi": "15:13.2.rel1-2",
+      "gcc-avr": "1:7.3.0+Atmel3.7.0-1",
+      "gcc-riscv64-unknown-elf": "13.2.0-11ubuntu1+12",
+      "libsimavr-dev:amd64": "1.6+dfsg-3build2",
+      "python3": "3.12.3-0ubuntu2.1",
+      "python3-build": "1.0.3-2",
+      "python3-pip": "24.0+dfsg-1ubuntu1.3",
+      "python3-setuptools": "68.1.2-2ubuntu1.2",
+      "python3-wheel": "0.42.0-2",
+      "sdcc": "4.2.0+dfsg-1",
+      "sdcc-ucsim": "4.2.0+dfsg-1"
+    },
+    "ubuntu_snapshot": "20261201T000000Z",
+    "zephyr": {
+      "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "version": "4.2.0"
+    }
+  },
+  "external_consumer_debian": {
+    "elf_sha256": "90ececbe511ea8626777be35a04aa1438d101c5c46927e474a8ac7bb83447579",
+    "observed_stdout": [
+      "meter first=15 second=55",
+      "meter first=35 second=55"
+    ],
+    "physical_runs": 0,
+    "rejections": {
+      "bad-scale": "ERROR: meter-bench@rev-a shift: counter.FINE does not support scale=33",
+      "init-cycle": "ERROR: meter-bench@rev-a: initialization cycle lifetime -> shift -> lifetime",
+      "missing-abi": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+      "missing-capability": "ERROR: field.reader: unsatisfied sensor.unavailable@1: no provider declared",
+      "pin-ownership": "ERROR: meter-bench@rev-a gpio.PULSE_B: shift conflicts with inspection",
+      "stale-provider": "ERROR: lock input digest changed: project/provider/counter.c; run configure to accept this input"
+    },
+    "relocated_identical": [
+      "app.elf",
+      "build-ir.json",
+      "platform.lock",
+      "resources.json",
+      "link.map",
+      "manifest.json",
+      "field-meter.zip"
+    ],
+    "verification": "host/T4",
+    "wheel_sha256": "90eed2fa40ab9fbc7b1906b91be01c5047e0793d5625dd98ad5108f8d15397f3"
+  },
+  "externally_installed_target_groups_debian": {
+    "esp-idf": {
+      "physical_runs": 0,
+      "targets": {
+        "esp32s3-idf": {
+          "level": "model",
+          "observations_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+          "payload_sha256": "31ed1922c95b610228c7bf2bb771d7aa1afbabdb115c83ada7ce1435eee8f595"
+        }
+      },
+      "wheel_sha256": "90eed2fa40ab9fbc7b1906b91be01c5047e0793d5625dd98ad5108f8d15397f3"
+    },
+    "firmware": {
+      "physical_runs": 0,
+      "targets": {
+        "at89s52": {
+          "level": "model",
+          "observations_sha256": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205",
+          "payload_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732"
+        },
+        "avr": {
+          "level": "model",
+          "observations_sha256": "7c92a178622d7a232c7d042e530b791b4942ff57d1bcc03317216edf18553a2e",
+          "payload_sha256": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c"
+        },
+        "ch32v203": {
+          "level": "model",
+          "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+          "payload_sha256": "fe4f22a7be23a471ce62b228c04f612252accd711bc88aa71a274323f7e0e5ae"
+        },
+        "g474-bare": {
+          "level": "model",
+          "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+          "payload_sha256": "f3454268384eee8e95e9fd6047ebfd839cceeab718515ad05c89d70e5dc50027"
+        },
+        "g474-freertos": {
+          "level": "model",
+          "observations_sha256": "9eb4a94ea3c57769d61fd20f35eb9c98d47f6bf239fd50f4f24ff97c06eb85c1",
+          "payload_sha256": "b7d678eecea69e314b2687b5e423d781da1bea60a8c0cd1b7489e4fd153c86f5"
+        },
+        "host": {
+          "level": "host",
+          "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+          "payload_sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101"
+        }
+      },
+      "wheel_sha256": "90eed2fa40ab9fbc7b1906b91be01c5047e0793d5625dd98ad5108f8d15397f3"
+    },
+    "zephyr": {
+      "physical_runs": 0,
+      "targets": {
+        "zephyr-native": {
+          "level": "model",
+          "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+          "payload_sha256": "6a432c399a2767377a57eee9bce9b8b5d99af896cdbbcae4aa6c02838d05be68"
+        }
+      },
+      "wheel_sha256": "90eed2fa40ab9fbc7b1906b91be01c5047e0793d5625dd98ad5108f8d15397f3"
+    }
+  },
+  "local_log_sha256": {
+    "check-host-bootstrap.log": "10ec7bf7e8418ddcdf85490859cf979179c5ab5fa82befd4c37244c6dbeae994",
+    "check-ubuntu-clean.log": "c5fdda1cbfe485235f37dfab77d341801de688814a64eef5e6478df7db3a0645",
+    "field-meter.json": "53d9eb53b28271440ebda75e5f9120cef300b3f60982ac4584eae3ca5f923409",
+    "identities.log": "5c41be5c1c12ec943f8f1851252d3c66be69a637e6b78b6214bc60e94b1c4909",
+    "offline-docs.json": "acd7936bd8119d324ec53458fa711334bd2753eca30e09a5fe2aa6d0a96244c8",
+    "ubuntu-double-build.log": "36194517a1586c469383993abf4b828e5fed164aa22656564fda0bad27dcaebf",
+    "ubuntu-promotion-refusal.log": "aaa9791e52a1e5c3bea7f46f8eb6dd122685948a4c3d8719f23641d408b0532b",
+    "ubuntu-software-1.log": "5d4a9621f9732362ab23bf0b9483d675b8a6cfc31d29052e4142c80ed6b34588",
+    "ubuntu-software-2.log": "2dfd71518d8cc204f922d48701c6b65eedc391d2af4f8b310ef77d5f259b785c"
+  },
+  "offline_documentation_debian": {
+    "help_commands": [
+      "xplat --help",
+      "xplat init --help",
+      "xplat resolve --help",
+      "xplat configure --help",
+      "xplat build --help",
+      "xplat test --help",
+      "xplat simulate --help",
+      "xplat inspect --help",
+      "xplat package --help",
+      "xplat verify --help"
+    ],
+    "html_pages": 244,
+    "local_hrefs_and_assets": 1848,
+    "outbound_requests": 0,
+    "search_destination": "../../docs/adr/0006-authority-and-boundaries.html"
+  },
+  "qualification": {
+    "defect_counts": {
+      "BLOCKED": 3,
+      "FIXED": 70
+    },
+    "formal_independent_reviews_or_qa_signatures_issued": [],
+    "physical_hil": "BLOCKED",
+    "physical_runs": 0,
+    "production": "BLOCKED",
+    "public_distribution": "BLOCKED",
+    "release_verification_exit_code": 1
+  },
+  "rebuild": {
+    "assets": {
+      "qualification.json": {
+        "bytes": 1300,
+        "sha256": "5de67ac51c1f365f52d461140be2c9c574e0e79690a8301119415a49795382c7"
+      },
+      "release-notes.md": {
+        "bytes": 2842,
+        "sha256": "dc1197fe308ed5e253876e5527e62a99b7d55ce99860b0e23e419bb48d60ab43"
+      },
+      "robot-lab-0.3.1.zip": {
+        "bytes": 402493,
+        "sha256": "995d623c19745f36713dde9eed24d47d62086708220d888ad385fd9c0e97448d"
+      },
+      "support-matrix.json": {
+        "bytes": 8791,
+        "sha256": "7e1bb996bd2eff014095a624137fe03cb2a12f1a87c0535016be7ee1b3074eb8"
+      },
+      "xplat-sdk-0.4.1.tar.gz": {
+        "bytes": 23012,
+        "sha256": "25e9a62bd32a5560e95a29f21fd7ac56d5b2d399e3f04b9f8e5f5aa09e85936b"
+      },
+      "xplat-v0.4.1-verification.zip": {
+        "bytes": 144336,
+        "sha256": "f7cde739a1a131cd5bd8e5ea97db6436772e546e35718b304c2e1a957851d4a3"
+      },
+      "xplat-v0.4.1.spdx.json": {
+        "bytes": 283870,
+        "sha256": "d216e690004eb19639ad6927ce0ba35a862c4be434024dedabfc32d12cbc38ab"
+      },
+      "xplat_engine-0.4.1-py3-none-any.whl": {
+        "bytes": 3309853,
+        "sha256": "ccfb85e2c670138585034fd8c38fffc207a2d066bace9af5d7fd9a7e7aa9c8b0"
+      },
+      "xplat_engine-0.4.1.tar.gz": {
+        "bytes": 3175278,
+        "sha256": "063bd12ac37d177ab934a6367539d521422e7ebd614d8f027ecd51a08952cfdd"
+      }
+    },
+    "distribution_tools": {
+      "packages": {
+        "build": "1.0.3",
+        "pip": "24.0",
+        "setuptools": "68.1.2",
+        "wheel": "0.42.0"
+      },
+      "python": "3.12.3",
+      "source_date_epoch": 1796977611,
+      "wheel_umask": "022"
+    },
+    "fresh_clones": 2,
+    "matching_receipts": [
+      "esp32s3-idf",
+      "zephyr-native"
+    ],
+    "robot_lab": {
+      "archive_sha256": "995d623c19745f36713dde9eed24d47d62086708220d888ad385fd9c0e97448d",
+      "images": 4,
+      "verified_from_installed_wheel": true
+    },
+    "same_pinned_local_container": true,
+    "separate_native_captures_per_clone": true,
+    "standalone_sdk": {
+      "archive_sha256": "25e9a62bd32a5560e95a29f21fd7ac56d5b2d399e3f04b9f8e5f5aa09e85936b",
+      "executed": true,
+      "installed_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "link_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "suites": [
+        "sdk/test",
+        "components/stream-transfer/test",
+        "installed-static-library"
+      ]
+    },
+    "sums_sha256": "a2cbb1924e2350ee791d3894324a51e7184445596bbe340bfded6b26ce97ab6a"
+  },
+  "schema": 1,
+  "scope": "independent engineering QA of the XPlat v0.4 recovery baseline",
+  "source_revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+  "source_tree": "eaacf91cd3b4190bbc58a0ab82298b812f86e73c",
+  "suites": {
+    "debian_bootstrap": {
+      "main": {
+        "discovered": 352,
+        "passed": 335,
+        "seconds": 139.875,
+        "skipped": 17
+      },
+      "simulation": {
+        "discovered": 7,
+        "passed": 7,
+        "seconds": 0.0,
+        "skipped": 0
+      }
+    },
+    "pinned_ubuntu": {
+      "main": {
+        "discovered": 352,
+        "passed": 352,
+        "seconds": 214.958,
+        "skipped": 0
+      },
+      "simulation": {
+        "discovered": 7,
+        "passed": 7,
+        "seconds": 0.001,
+        "skipped": 0
+      }
+    }
+  },
+  "targets_pinned_ubuntu": {
+    "at89s52": {
+      "artifacts_sha256": {
+        "app.ihx": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37",
+        "build-ir.json": "10508b8ce5173c9c9af772fb77692032c3a29dada471ce30104eebe84e27e956",
+        "composition.json": "10508b8ce5173c9c9af772fb77692032c3a29dada471ce30104eebe84e27e956",
+        "link.map": "6be143932eb54e069e0330a563fb976132a3ad2c4b9a2c00775879fac790a7c0",
+        "manifest.json": "63dbb243b03fe342bd186c16fed75ec8b3ce13954ed7fbfc2ddd9c5c695b3812",
+        "memory.mem": "7f48a9b1a09db4b63d7495a0f694b3c1bdab403f6afd367990e0b2fd421a8fb9",
+        "platform.lock": "2125aadfb69891c891058116e45e9ceef4cbd916ae7ec23c7588719dec1aca33",
+        "resources.json": "9ef215c4eaa3addfae3cc505813d89445bfe8df86a0b13195fd97e64aaed6a79",
+        "test-result.json": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732"
+      },
+      "board": "at89s52-xram-ref",
+      "execution_level": "model",
+      "observations": {
+        "cases": [
+          {
+            "id": "standard",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 41,
+              "xp_vector_low": 177
+            }
+          },
+          {
+            "id": "empty",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 255,
+              "xp_vector_low": 255
+            }
+          },
+          {
+            "id": "binary",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 14,
+              "xp_vector_low": 239
+            }
+          },
+          {
+            "id": "bad-check",
+            "observations": {
+              "xp_test_status": 90,
+              "xp_vector_high": 41,
+              "xp_vector_low": 177
+            }
+          },
+          {
+            "id": "length-exceeded",
+            "observations": {
+              "xp_test_status": 225
+            }
+          }
+        ],
+        "executor": "uCsim"
+      },
+      "resources": {
+        "flash_bytes": 811,
+        "flash_load_bytes": 811,
+        "heap_peak_bytes": null,
+        "iram_bytes": 26,
+        "pdata_bytes": 0,
+        "stack_available_bytes": 230,
+        "stack_peak_bytes": null,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20,
+        "xram_extent_bytes": 20,
+        "xram_padding_bytes": 0
+      },
+      "result": "PASS",
+      "revision": "contract-v1"
+    },
+    "avr": {
+      "artifacts_sha256": {
+        "app.elf": "12da95d35a28df4220ee370113aee59d789c2305a6d56081f3dd039736228e0c",
+        "app.hex": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10",
+        "build-ir.json": "eee000f86b3833e05421098f115e2a07c99034b0d58cde93d2e6466069507e64",
+        "composition.json": "eee000f86b3833e05421098f115e2a07c99034b0d58cde93d2e6466069507e64",
+        "link.map": "cf2a2062c59227b55fd01c327e27b7d42426389ec1a1077bf370cc841cd65910",
+        "manifest.json": "94d9bf478d15db01db69b4a4ccf5b8c5ca1ccbfbd127ecada3658092cca8fe0c",
+        "platform.lock": "73700e01fc0364c8477d4906bf6813cafbf2607ee003ea410d7073664413a251",
+        "resources.json": "4fe59b348b9c927458ada82d036e73945110f3fb8782f515549d2835c5705410",
+        "test-result.json": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085"
+      },
+      "board": "atmega328p-16mhz-ref",
+      "execution_level": "model",
+      "observations": {
+        "activity": "PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered",
+        "executor": "simavr",
+        "vectors": [
+          "vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+          "elf_sha256 12da95d35a28df4220ee370113aee59d789c2305a6d56081f3dd039736228e0c",
+          "bad-empty-crc PASS 0 octets []",
+          "empty PASS 5 octets [7e 00 e1 f0 7e]",
+          "escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]",
+          "bad-abc-crc PASS 0 octets []",
+          "abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]",
+          "continuous_session PASS"
+        ]
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 2284,
+            "bank": "flash",
+            "charged_bytes": 2284,
+            "padding_bytes": 0,
+            "role": "flash"
+          },
+          {
+            "allocated_bytes": 101,
+            "bank": "sram",
+            "charged_bytes": 101,
+            "padding_bytes": 0,
+            "role": "ram"
+          }
+        ],
+        "flash_bytes": 2284,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 2284,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 101
+      },
+      "result": "PASS",
+      "revision": "contract-v1"
+    },
+    "ch32v203": {
+      "artifacts_sha256": {
+        "app.bin": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b",
+        "app.elf": "43344be752086719b6f0fcaecf0b052f4f0cc443939b4b481385c0e204b41540",
+        "build-ir.json": "84a217a67e9a5915f1dd6a76987de30fd096282880812242e7d208da3ae96840",
+        "composition.json": "84a217a67e9a5915f1dd6a76987de30fd096282880812242e7d208da3ae96840",
+        "link.map": "8c74f83aa04e4243dfa85080a667d3dfcd1ee5d8a1f9ed88ad7c177c7e0697f7",
+        "manifest.json": "73d9683e78439d1607a445bb1294f42385e75e02ab2dc4855cb69510a9a5c05c",
+        "platform.lock": "9e959b0c59b8c071688282d3913b725cb6fce17ac0decb7b672060b37f2acea9",
+        "resources.json": "726c185d659bff172635936d099c66ce80eb76d7cbdb91e3869e1c443817c37c",
+        "test-result.json": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253"
+      },
+      "board": "ch32v203c8t6-flash-ref",
+      "execution_level": "model",
+      "observations": {
+        "executor": "Renode CPU/memory",
+        "exit": 0,
+        "scope": "RV32IMAC CPU and memory",
+        "symbols": {
+          "xplat_example_complete": 1,
+          "xplat_example_crc": 58291
+        }
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 278,
+            "bank": "flash",
+            "charged_bytes": 278,
+            "padding_bytes": 0,
+            "role": "flash"
+          },
+          {
+            "allocated_bytes": 4,
+            "bank": "sram",
+            "charged_bytes": 4,
+            "padding_bytes": 0,
+            "role": "ram"
+          }
+        ],
+        "flash_bytes": 278,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 278,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 4
+      },
+      "result": "PASS",
+      "revision": "cpu-memory-v1"
+    },
+    "esp32s3-idf": {
+      "artifacts_sha256": {
+        "app.bin": "31ed1922c95b610228c7bf2bb771d7aa1afbabdb115c83ada7ce1435eee8f595",
+        "app.elf": "1d7bd780b06b30ee20d4fcfa7c1b1fe4741532451f84fd95e9342f8200db2e58",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "build-ir.json": "2a999212833481f1e8b5ea55bd0e85c1335d0bcacb43707d76b22a8681d55aeb",
+        "composition.json": "2a999212833481f1e8b5ea55bd0e85c1335d0bcacb43707d76b22a8681d55aeb",
+        "flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+        "link.map": "e5331f1537e14041c591d9db18c6e6bcd1c764f6a83943f71a9a25264559e8e6",
+        "manifest.json": "53871bcbab48ea796f0c75882d14ea8ab4893455c9680ba1769e5c1e1c5013ac",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "4fed306c19b92074624acbc644006ba6f6061184c2b6a848c9e96455f52c7fd6",
+        "resources.json": "6768382b28c976e7104cf707724da757c7d5ef247b26f82377e63f62c8990cbd",
+        "test-result.json": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "execution_level": "model",
+      "observations": {
+        "executor": "ESP32-S3 QEMU",
+        "exit": 0,
+        "uart_vectors": [
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ]
+      },
+      "resources": {
+        "application_bytes": 206080,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "physical_bank_accounting": "unresolved: native SDK owns placement",
+        "scope": "ESP-IDF application binary",
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "result": "PASS",
+      "revision": "contract-v1"
+    },
+    "g474-bare": {
+      "artifacts_sha256": {
+        "app.bin": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b",
+        "app.elf": "b4d7d583fba4b13b90de653bd2c40fb38ff076f30fa9a5de648d8e84625ca3fc",
+        "build-ir.json": "4ef24c2e1542c541f01dc5788048b0b05bb0671b7e05d4e7535fbfe5ed9f7827",
+        "composition.json": "4ef24c2e1542c541f01dc5788048b0b05bb0671b7e05d4e7535fbfe5ed9f7827",
+        "link.map": "99ff33f140121c80ef16092a52a0e78248c17c67f0a1b3f13934f81914245d93",
+        "manifest.json": "a7b6908ed5a041825fade7474739cc0b2f7ffa3b63b5585f86c6100fdb6d6b9e",
+        "platform.lock": "96d7ed75ef5e9463dc659dbf7234b955b56d25a8f8f709b7a81e21f68e110235",
+        "resources.json": "720ebb381b1f70a322a4ea4d6fff81d5c2f3fce06ffbf5c1fe8effafcac3ebfd",
+        "test-result.json": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2"
+      },
+      "board": "nucleo-g474re",
+      "execution_level": "model",
+      "observations": {
+        "executor": "Renode",
+        "uart1": {
+          "divisor": 278,
+          "octet": 77
+        },
+        "uart2": {
+          "divisor": 139,
+          "octet": 68
+        }
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 980,
+            "bank": "flash",
+            "charged_bytes": 980,
+            "padding_bytes": 0,
+            "role": "flash"
+          }
+        ],
+        "flash_bytes": 980,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 980,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 0
+      },
+      "result": "PASS",
+      "revision": "contract-v1"
+    },
+    "g474-freertos": {
+      "artifacts_sha256": {
+        "app.bin": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e",
+        "app.elf": "1643a11bf888bbd50e9168f0a7eb2efff64b05bfcd85bff8e1038a21a3a36fc2",
+        "build-ir.json": "1fb37071ad431d2663236df62d4ebec0b487e254941a7671523865ca611fc099",
+        "composition.json": "1fb37071ad431d2663236df62d4ebec0b487e254941a7671523865ca611fc099",
+        "link.map": "591af89d23d28176cf3f4a0ee08b5b0befb486966eb68bfd8f8e14724e2085bb",
+        "manifest.json": "9f212f19011caa68384c181a98a0b048865147e3f7c287e4c6fa7532f6aeffab",
+        "platform.lock": "6c7fcc66128b3178fa4e2e76e595bf4c7ec007326cb2bb6dcdedacfa9b4a372e",
+        "resources.json": "7d16ecc4c306fcb2bea0feb97df6c52de2a954b9b1ce48785cf4ba0ba2da3e83",
+        "test-result.json": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc"
+      },
+      "board": "nucleo-g474re",
+      "execution_level": "model",
+      "observations": {
+        "executor": "Renode",
+        "vectors": [
+          "ELF 1643a11bf888bbd50e9168f0a7eb2efff64b05bfcd85bff8e1038a21a3a36fc2",
+          "vectors 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+          "PASS bad-empty-crc: echo=[] GPIOA5=0",
+          "PASS empty: echo=[7e 00 e1 f0 7e] GPIOA5=1",
+          "PASS escaped: echo=[7e 02 7d 5d 7d 5e 43 a0 7e] GPIOA5=0",
+          "PASS bad-abc-crc: echo=[] GPIOA5=0",
+          "PASS abc: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=1",
+          "PASS stale-prefix: echo=[] GPIOA5=1",
+          "PASS after-timeout: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=0",
+          "PASS FreeRTOS IRQ/notification session, fragment timeout and recovery"
+        ]
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 4980,
+            "bank": "flash",
+            "charged_bytes": 4980,
+            "padding_bytes": 0,
+            "role": "flash"
+          },
+          {
+            "allocated_bytes": 1980,
+            "bank": "sram1",
+            "charged_bytes": 1980,
+            "padding_bytes": 0,
+            "role": "ram"
+          }
+        ],
+        "flash_bytes": 4980,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 4980,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 1980
+      },
+      "result": "PASS",
+      "revision": "contract-v1"
+    },
+    "host": {
+      "artifacts_sha256": {
+        "app.elf": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e",
+        "build-ir.json": "dd6957f2e55a17c5c2245af01acb88e2caf3bfb719f8547304a0eb9e9de046de",
+        "composition.json": "dd6957f2e55a17c5c2245af01acb88e2caf3bfb719f8547304a0eb9e9de046de",
+        "link.map": "1199b90ae58e1b467fe95d4a0c1c4082f5f69286dd9f1a1718dbcbce2a92f862",
+        "manifest.json": "341dbdacdaa2523c5510e75260d7c456305767fa20a71e52ae4edfa6d3247cc9",
+        "platform.lock": "0e3ad98ca212d8b3113dc0c52ea92fd52585e40c80fa2a028479cbe9a55e45f3",
+        "resources.json": "60ce9dbf291520a290681fb79dba29f9e5fe37a123bcb5f8daae13f9a9228a11",
+        "test-result.json": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a"
+      },
+      "board": "linux-x86-64",
+      "execution_level": "host",
+      "observations": {
+        "executor": "POSIX process",
+        "exit": 0,
+        "observations": [
+          {
+            "case": "bad-empty-crc",
+            "echo": ""
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": ""
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          },
+          {
+            "case": "stale-prefix",
+            "echo": ""
+          },
+          {
+            "case": "after-timeout",
+            "echo": "7e0361626382ca7e"
+          }
+        ]
+      },
+      "resources": {
+        "bank_charges": [],
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 5368,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 760
+      },
+      "result": "PASS",
+      "revision": "contract-v1"
+    },
+    "zephyr-native": {
+      "artifacts_sha256": {
+        "app.elf": "04859f6b15c412ec4253bc8701362517cce99f65db508d9576d2213c801bc3d0",
+        "build-ir.json": "424a07448733f4ec409497e5eb43bc36cb940c7988b2d4dfa771acdf5d2cfe98",
+        "composition.json": "424a07448733f4ec409497e5eb43bc36cb940c7988b2d4dfa771acdf5d2cfe98",
+        "link.map": "b988f02bf7736562404e8b20d3e7106c5add4345dbf742067c98f8f81f2378b4",
+        "manifest.json": "37c3b88874fe399316b7425b2c909cc76766978680cbfbde480e951d09e76a38",
+        "platform.lock": "5c0cc6a0a0f5b6332f6fd52350a995ec8fd4e55137b8071cca66da186029abc2",
+        "resources.json": "41521b1ea047b80ab706fc98eb4ba1282e479ad4c3bdc4ca6a114f364cda635c",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+      },
+      "board": "native-sim-64",
+      "execution_level": "model",
+      "observations": {
+        "executor": "Zephyr native_sim",
+        "exit": 0,
+        "stdout": "XPlat native received abc"
+      },
+      "resources": {
+        "executable_bytes": 390728,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "physical_bank_accounting": "unresolved: native SDK owns placement",
+        "scope": "Zephyr native-sim process",
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "result": "PASS",
+      "revision": "native-v1"
+    }
+  },
+  "version": "0.4.1"
+}

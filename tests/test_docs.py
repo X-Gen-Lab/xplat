@@ -44,17 +44,14 @@ class OfflineDocsTests(unittest.TestCase):
         self.assertEqual(self.build().returncode, 0)
 
     def test_live_schema_and_cli_reference_and_help_restriction(self):
-        (self.repo / "schemas").mkdir()
+        (self.repo / "platform/schemas").mkdir(parents=True)
         schema = {"title": "Demo schema", "properties": {"kind": {"const": "rule"}}, "required": ["liveField"]}
         schema_path = self.repo / "platform/schemas/example.schema.json"
         schema_path.write_text(json.dumps(schema))
-        package = self.repo / "xplat_engine"
-        package.mkdir()
-        (package / "__init__.py").touch()
-        (package / "cli.py").write_text("def main():\n    print('Usage from this checkout')\n")
-        subprocess.run(["git", "add", "schemas", "xplat_engine"], cwd=self.repo, check=True)
+        (self.repo / "xplat.py").write_text("print('Usage from this checkout')\n")
+        subprocess.run(["git", "add", "platform/schemas", "xplat.py"], cwd=self.repo, check=True)
         page = self.repo / "README.md"
-        page.write_text("# Guide\n\n```xplat-schemas\nschemas/example.schema.json\n```\n"
+        page.write_text("# Guide\n\n```xplat-schemas\nplatform/schemas/example.schema.json\n```\n"
                         "\n```xplat-cli-help\nxplat --help\n```\n")
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)

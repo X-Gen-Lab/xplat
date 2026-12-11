@@ -32,7 +32,7 @@ from xplat_engine.product import _encoded, _verify, load_product
 
 from engineering.release.release_layout import Layout, sdk_members, summaries, target_evidence, unpack_sdk
 from engineering.release.release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records, validate_tested_inventory
-from host.packaging.xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS
+from host.packaging.xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, wheel_path
 
 
 from engineering.release.release_coverage import C_SOURCES, MIN_PERCENT, PYTHON_MODULES, REPORT_FORMAT
@@ -140,7 +140,7 @@ def check_distributions(src, wheel, sdist):
     selected = src.blob("host/packaging/files.txt").decode().splitlines()
     require(selected and selected == sorted(set(selected)), "invalid reviewed distribution inventory")
     paths = set(selected) | set(WHEEL_METADATA_INPUTS)
-    bound = {p if p.startswith("host/src/xplat_engine/") else "host/src/xplat_engine/_platform/" + p: p for p in paths}
+    bound = {wheel_path(path): path for path in paths}
     dist = src.layout.dist
     info = dist + ".dist-info/"
     metadata = {info + name for name in ("METADATA", "RECORD", "WHEEL", "top_level.txt", "entry_points.txt")}
@@ -280,20 +280,8 @@ def shipped_archives(src, inv, assets):
                      "also contains file-specific BSD-3-Clause, MIT AND BSD-3-Clause and Apache-2.0 terms. "
                      "See individual file headers.")
     inv.notices(kernel, "FreeRTOS-Kernel.txt")
-    path = "platform/dependencies/cache/g474boot-sources.tar.gz"
-    lock = json_data(src.blob("platform/ports/g474boot/sources.lock.json"))
-    expected(src.blob(path), lock["archive_sha256"], path)
-    bundle = inv.pkg("SourceBundle", path, "G474 Boot offline source bundle", UNKNOWN, digest=lock["archive_sha256"],
-                     details=path + "; see platform/ports/g474boot/sources.lock.json for upstream identities.")
-    for row in lock["upstream"]:
-        repo, commit = row["repository"], row["commit"]
-        upstream = inv.pkg("Upstream", repo + commit, repo.rsplit("/", 1)[-1], row.get("version", commit),
-                           location="git+" + repo + "@" + commit, declared=row["license"],
-                           details="Source files selected in the SDK offline Boot source bundle.")
-        inv.relations.add((bundle, "CONTAINS", upstream))
-        inv.notices(upstream, "BearSSL-MIT.txt" if "bearssl.org" in repo else "Universal-Boot-MIT.txt")
     for name in (src.layout.wheel, src.layout.sdist):
-        inv.relations.update({(assets[name], "CONTAINS", kernel), (assets[name], "CONTAINS", bundle)})
+        inv.relations.add((assets[name], "CONTAINS", kernel))
     return kernel
 
 

@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 from .common import file_hash
-from .manifest import Inputs, ProjectError, _parse_document, read_document
+from .manifest import Inputs, ProjectError, read_document
 from .resolver import PROFILES, resolve
 from .paths import platform_root
 from .workspace import find_project, list_targets
@@ -191,9 +191,9 @@ def _revoke_project_test(path, out):
         revoke_test_outputs(owner, out, TEST_PROOF, OUTPUT_LOCK)
 
 
-def project_action(args, root, allow_reference_default):
+def project_action(args, root):
     if args.product:
-        if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
+        if any(getattr(args, field, None) for field in ("project", "target", "profile")):
             if args.command == "test":
                 from .common import revoke_test_outputs
                 from .product import PRODUCT_LOCK_FILE, PRODUCT_PROOF
@@ -201,51 +201,33 @@ def project_action(args, root, allow_reference_default):
             raise ProjectError("--product accepts no single-target or project overrides")
         return product_action(args, root)
     path = None
-    project = None
     try:
         path = find_project(args.project)
-        if path is None and not allow_reference_default:
-            raise ProjectError("no project manifest; run from the project directory or select the manifest with --project")
-        if path is not None:
-            # Historical schema 1 consumers can select their own JSON filename.
-            suffix = path.suffix.lower()
-            project = _parse_document(path.read_bytes(), suffix if suffix in (".yaml", ".yml") else ".json", path)
-            if not isinstance(project, dict) or type(project.get("schema")) is not int or project["schema"] not in (1, 2):
-                raise ProjectError("expected project schema 1 or 2")
-            if suffix in (".yaml", ".yml") and project["schema"] != 2:
-                raise ProjectError("YAML projects require composition schema 2")
+        if path is None:
+            raise ProjectError("no project manifest; run from the project directory or select one with --project")
+        project = read_document(path)
+        if isinstance(project, dict) and type(project.get("schema")) is int and project["schema"] == 1:
+            raise ProjectError("schema 1 projects require the original XPlat v0.4 checkout or installation")
     except (OSError, ValueError):
         if args.command in {"test", "simulate"}:
             _revoke_project_test(path, args.out_dir)
         raise
-    if project is not None and project["schema"] == 2:
-        if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
-            raise ProjectError("composition targets do not accept --board, --revision or --runtime")
-        from .build import run
-        run(args, path, root)
-        return
-    if args.command in {"test", "simulate"}:
-        _revoke_project_test(path, args.out_dir)
-    from .legacy import reference_action
-    reference_action(args, path, project)
+    from .build import run
+    return run(args, path, root)
 
 
-def dispatch(argv, root, default_template, allow_reference_default=False):
+def dispatch(argv, root):
     engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
     if argv and argv[0] in engineering:
         return read_command(argv[0], argv[1:], root)
     workspace_commands = ("init", "doctor", "target", "board")
     if argv and argv[0] in workspace_commands:
         from . import workspace
-        return workspace.main(argv, default_template=default_template)
-    if argv[:1] == ["resources"]:
-        from . import reference_resources as resources
-        return resources.main(argv[1:])
+        return workspace.main(argv)
     if argv[:1] == ["registry"]:
         from . import registry
         return registry.main(argv[1:])
-    from .reference import add_replay_commands
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="xplat", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in engineering:
         commands.add_parser(name)
@@ -253,7 +235,6 @@ def dispatch(argv, root, default_template, allow_reference_default=False):
         commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
                                         "target": "list build targets", "board": "list supported boards"}[name])
     commands.add_parser("registry", help="manage the offline component registry")
-    commands.add_parser("resources", help="validate the board resource plan")
     for command in ("configure", "build", "test", "simulate", "package"):
         host = commands.add_parser(command)
         host.add_argument("--project", type=Path)
@@ -266,23 +247,14 @@ def dispatch(argv, root, default_template, allow_reference_default=False):
         host.add_argument("--target", help="select a registered build target")
         host.add_argument("--profile", choices=PROFILES,
                           help="override the resource profile in a schema 2 project")
-        if command in ("configure", "build"):
-            host.add_argument("--runtime", action="store_true", help="select the streaming runtime application")
-            host.add_argument("--board", help="require this board identity")
-            host.add_argument("--revision", help="require this board contract revision")
-    add_replay_commands(commands)
     args = parser.parse_args(argv)
-    if args.command in ("flash", "restore", "cross-build"):
-        from .legacy import reference_action
-        reference_action(args)
-    else:
-        project_action(args, root, allow_reference_default)
+    project_action(args, root)
     return 0
 
 
-def main(argv=None, *, default_template="component", allow_reference_default=False):
+def main(argv=None):
     try:
-        return dispatch(sys.argv[1:] if argv is None else argv, platform_root(), default_template, allow_reference_default)
+        return dispatch(sys.argv[1:] if argv is None else argv, platform_root())
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

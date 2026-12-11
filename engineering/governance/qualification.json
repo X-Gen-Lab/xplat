@@ -10,7 +10,7 @@
     "scope": "XPlat robot reference / link-v1 / no deployed legacy peers",
     "authority": "受发起人委托的 XPlat 项目负责人（Codex）",
     "decision": {
-      "file": "docs/engineering/new-product-baseline.md",
+      "file": "engineering/records/scope/new-product-baseline.md",
       "sha256": "fc0f7aa911f4c61fa019bf1202f1301a60c415de2cc1a9c8e44d63cab16d9d96"
     }
   },

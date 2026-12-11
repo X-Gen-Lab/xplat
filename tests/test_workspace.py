@@ -28,9 +28,10 @@ class WorkspaceTests(unittest.TestCase):
             for command in (["configure"], ["build", "--locked"], ["test", "--locked"]):
                 result = self.invoke(folder, *command)
                 self.assertEqual(result.returncode, 0, result.stderr)
-            lock = json.loads((folder / "build/host/platform.lock").read_text())
-            self.assertEqual(lock["project"]["name"], "external-demo")
-            self.assertTrue((folder / "build/host/host-demo").is_file())
+            current = folder / "build/host/current"
+            plan = json.loads((current / "build-ir.json").read_text())
+            self.assertEqual(plan["name"], "external-demo")
+            self.assertTrue((current / "app.elf").is_file())
 
     def test_lists_and_missing_target_tools(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -38,12 +39,11 @@ class WorkspaceTests(unittest.TestCase):
                 result = self.invoke(folder, command, "list")
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("esp32-s3-devkitc-1", result.stdout)
-                self.assertIn("ESP-IDF", result.stdout)
                 self.assertIn("native-owned", result.stdout)
             env = dict(os.environ, PATH=folder, AVR_CC="no-avr-compiler")
             result = self.invoke(folder, "doctor", "--target", "avr", env=env)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("no-avr-compiler", result.stdout + result.stderr)
+            self.assertIn("avr-gcc", result.stdout + result.stderr)
             result = self.invoke(folder, "doctor", "--target", "host")
             self.assertEqual(result.returncode, 0, result.stderr)
 

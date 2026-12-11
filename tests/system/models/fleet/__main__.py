@@ -11,7 +11,7 @@ from .simulator import HostFleet
 
 
 def reference_product():
-    source = Path(__file__).resolve().parents[1] / "examples/product-three-node.json"
+    source = Path(__file__).resolve().parents[4] / "examples/product-three-node.json"
     raw = source.read_bytes()
     manifest = json.loads(raw)
     role_ids = {"remote": "sensor", "chassis": "controller", "gateway": "gateway"}

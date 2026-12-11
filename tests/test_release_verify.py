@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 
-VERIFY = Path(__file__).resolve().parents[1] / "tools" / "verify_release.py"
+VERIFY = Path(__file__).resolve().parents[1] / "engineering/release/verify_release.py"
 
 
 class ReleaseVerificationTests(unittest.TestCase):

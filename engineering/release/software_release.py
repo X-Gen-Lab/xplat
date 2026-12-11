@@ -81,7 +81,7 @@ def verify(revision, assets):
             raise ValueError("published SPDX differs from independent reconstruction")
     # The governance CLI delegates promotion to this same verifier. Calling its
     # read-only checks directly keeps both user entry points on one fail-closed path.
-    import governance
+    from engineering.governance import governance
     governance.check(ROOT, src.commit, "release")
     governance.verify_assets(assets, {"version": src.layout.version}, src.commit)
     print(f"Verified software release {src.layout.version} at {src.commit}")
@@ -108,7 +108,7 @@ def release(revision, destination, native):
         # changes in the caller's checkout cannot change the qualified inputs.
         runner = ("import sys; from pathlib import Path; from engineering.release.software_release import assemble; "
                   "assemble(Path(sys.argv[1]), Path(sys.argv[2]))")
-        run([sys.executable, "-c", runner, work, native], src, env)
+                run([sys.executable, "-c", runner, work, native], src, dict(env, PYTHONPATH=str(src / "host/src")))
         (work / "assets").rename(destination)
         print(f"Candidate at {rev} written to {destination}")
 

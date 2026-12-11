@@ -39,8 +39,8 @@ class SerialIdentityTests(unittest.TestCase):
     def inspect(self):
         # Only kernel fd metadata is stubbed. Resolve and all lineage reads use real files.
         info = SimpleNamespace(st_mode=stat.S_IFCHR, st_rdev=os.makedev(166, 0))
-        with patch("tools.serial_identity.os.fstat", return_value=info), \
-                patch("tools.serial_identity.os.isatty", return_value=True):
+        with patch("engineering.scripts.serial_identity.os.fstat", return_value=info), \
+                patch("engineering.scripts.serial_identity.os.isatty", return_value=True):
             return detect_usb(12, sys_root=self.root)
 
     def test_climb_tty_class_interface_and_usb_device(self):

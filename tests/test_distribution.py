@@ -83,7 +83,8 @@ class DistributionTests(unittest.TestCase):
 
             sdist_dir = work / "sdist"
             sdist_dir.mkdir()
-            build = "from host.packaging.xplat_dist import build_sdist; import sys; build_sdist(sys.argv[1])"
+            build = ("import sys; sys.path.insert(0, 'host/packaging'); "
+                     "from xplat_dist import build_sdist; build_sdist(sys.argv[1])")
             run([sys.executable, "-c", build, sdist_dir], cwd=source)
             tarball, = sdist_dir.glob("*.tar.gz")
             with tarfile.open(tarball) as ar:
@@ -106,8 +107,7 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(wheels[0].read_bytes(), wheels[1].read_bytes())
             self.assertFalse(probe.exists(), "a distribution build tried to invoke Git")
 
-            prefix = "host/src/xplat_engine/_platform/"
-            payload = {name if name.startswith("host/src/xplat_engine/") else prefix + name: name
+            payload = {xplat_dist.wheel_path(name): name
                        for name in [*names, *xplat_dist.WHEEL_METADATA_INPUTS]}
             with zipfile.ZipFile(wheels[1]) as pkg:
                 self.assertEqual(set(payload), {name for name in pkg.namelist() if ".dist-info/" not in name})

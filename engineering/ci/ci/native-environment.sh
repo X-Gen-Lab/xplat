@@ -35,9 +35,9 @@ sys.exit(not (release.get("ID") == "ubuntu" and release.get("VERSION_ID") == "24
     builddir=$(mktemp -d "$root/wheels.XXXXXX")
     trap 'rm -rf "$builddir"' EXIT
     archives="$root/python-archives"
-    build_lock="$repo/tools/ci/wheel-build-python312-ubuntu24.txt"
-    sdk_lock="$repo/tools/ci/$framework-python312-ubuntu24.txt"
-    "$venv/bin/python" -I "$repo/tools/ci/native-python-inputs.py" --cache "$archives" "$build_lock" "$sdk_lock"
+    build_lock="$repo/engineering/ci/ci/wheel-build-python312-ubuntu24.txt"
+    sdk_lock="$repo/engineering/ci/ci/$framework-python312-ubuntu24.txt"
+    "$venv/bin/python" -I "$repo/engineering/ci/ci/native-python-inputs.py" --cache "$archives" "$build_lock" "$sdk_lock"
     # Both PEP 517 hooks and installations see only the verified local archives.
     unset PIP_FIND_LINKS
     export PIP_CONFIG_FILE=/dev/null PIP_NO_INDEX=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -54,7 +54,7 @@ sys.exit(not (release.get("ID") == "ubuntu" and release.get("VERSION_ID") == "24
     # The archived environment must also satisfy the selected SDK's own constraints.
     "$venv/bin/python" -I -m pip install -q --no-deps "$@"
     "$venv/bin/python" -I -m pip check
-    "$venv/bin/python" -I "$repo/tools/ci/native-python-inputs.py" --verify-installed "$sdk_lock"
+    "$venv/bin/python" -I "$repo/engineering/ci/ci/native-python-inputs.py" --verify-installed "$sdk_lock"
 )
 
 if [[ "$framework" == zephyr ]]; then

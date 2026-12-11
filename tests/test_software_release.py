@@ -48,8 +48,8 @@ class ReleaseTests(unittest.TestCase):
                     unpack_sdk(buf.getvalue(), "xplat-sdk-1")
 
     def test_missing_checksum_manifest_fails_before_promotion(self):
-        with tempfile.TemporaryDirectory() as work, mock.patch("tools.software_release.Source") as source, \
-                mock.patch("tools.software_release.run") as run:
+        with tempfile.TemporaryDirectory() as work, mock.patch("engineering.release.software_release.Source") as source, \
+                mock.patch("engineering.release.software_release.run") as run:
             source.return_value.layout = Layout("4.2.1", "robot", "1.2.3")
             with self.assertRaisesRegex(ValueError, "asset set"):
                 verify("HEAD", Path(work))
@@ -89,9 +89,9 @@ class ReleaseTests(unittest.TestCase):
     def test_governance_public_entry_can_delegate_to_verify_without_recursion(self):
         layout = Layout("4.2.1", "robot", "1.2.3")
         governance = mock.Mock()
-        with tempfile.TemporaryDirectory() as work, mock.patch("tools.software_release.Source") as source, \
-                mock.patch("tools.software_release.generate") as generate, \
-                mock.patch("tools.software_release.run") as invoke, mock.patch.dict(sys.modules, governance=governance):
+        with tempfile.TemporaryDirectory() as work, mock.patch("engineering.release.software_release.Source") as source, \
+                mock.patch("engineering.release.software_release.generate") as generate, \
+                mock.patch("engineering.release.software_release.run") as invoke, mock.patch("engineering.governance.governance", governance):
             assets = Path(work)
             for name in layout.published:
                 (assets / name).write_bytes(b"verified")
@@ -134,7 +134,7 @@ class ReleaseTests(unittest.TestCase):
                 workflow = endpoint.split("/")[-2]
                 return json.dumps({"total_count": 1, "workflow_runs": [dict(run, path=".github/workflows/" + workflow)]})
 
-            with self.subTest(jobs=rows), mock.patch("tools.release_checks.subprocess.check_output",
+            with self.subTest(jobs=rows), mock.patch("engineering.release.release_checks.subprocess.check_output",
                                                      side_effect=api) as request:
                 with self.assertRaisesRegex(ValueError, "ci.yml.*job"):
                     required_checks(repo, rev)
@@ -167,7 +167,7 @@ class ReleaseTests(unittest.TestCase):
                 _write_native_receipt(target, current, dest, "a" * 40)
             self.assertFalse(dest.exists())
             (current / "resources.json").write_bytes(image["resources.json"])
-            with mock.patch("tools.release_matrix.source_blob", side_effect=lambda rev, name: (ROOT / name).read_bytes()):
+            with mock.patch("engineering.release.release_matrix.source_blob", side_effect=lambda rev, name: (ROOT / name).read_bytes()):
                 _write_native_receipt(target, current, dest, "a" * 40)
             row = json.loads((dest / "receipt.json").read_bytes())
             self.assertEqual(row["source_revision"], "a" * 40)

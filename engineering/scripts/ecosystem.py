@@ -16,7 +16,8 @@ if not __package__:
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
 from engineering.scripts import registry
-from xplat import ProjectError, catalog_id, encoded, fields, file_hash, publish, release_version, sha, unique_keys
+from xplat_engine.common import encoded, file_hash, publish, sha
+from xplat_engine.manifest import ProjectError, fields, identifier, release_version, unique_keys
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = ROOT / "platform/components/adapters/upstream.lock.json"
@@ -28,7 +29,7 @@ def require(test, message):
 
 
 def pinned_source(name, spec, distribute):
-    catalog_id(name, "upstream component")
+    identifier(name, "upstream component")
     fields(spec, {"repository", "commit", "upstream_version", "version", "license", "notice",
                   "files", "module"}, name)
     require(isinstance(spec["repository"], str) and re.fullmatch(r"[\w.-]+/[\w.-]+", spec["repository"])

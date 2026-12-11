@@ -149,12 +149,12 @@ jobs:
           path: ${{ runner.temp }}/software-release/
           if-no-files-found: error
           retention-days: 14
-      - name: Rebuild all seven target configurations and compare restored files
+      - name: Replay the seven v0.4 reference configurations from the original source
         id: build
         shell: bash
         run: |
           set -euo pipefail
-          python3 engineering/history/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
+          python3 engineering/history/recovery.py targets --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
           digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/software-release/SHA256SUMS" | sha256sum | cut -d' ' -f1)

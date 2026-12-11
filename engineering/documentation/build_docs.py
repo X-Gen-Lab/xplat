@@ -91,8 +91,9 @@ def reference_block(kind, text, repo, tracked):
             if not re.fullmatch(r"xplat(?: [a-z][a-z-]*)? --help", line):
                 raise ValueError(f"invalid CLI help reference: {line}")
             args = line.split()[1:]
-            entry = "import sys; sys.argv[0] = 'xplat'; from xplat_engine.cli import main; sys.exit(main())"
-            help_text = run([sys.executable, "-c", entry, *args], cwd=repo)
+            if "xplat.py" not in tracked:
+                raise ValueError("CLI reference requires the tracked checkout launcher")
+            help_text = run([sys.executable, repo / "xplat.py", *args], cwd=repo)
             sections.append(f"<h3><code>{html.escape(line)}</code></h3><pre>{html.escape(help_text)}</pre>")
         return "\n".join(sections)
     sections = []
@@ -124,7 +125,8 @@ def build(repo, out):
     if out == repo or repo.is_relative_to(out) or any((repo / f).is_relative_to(out) for f in tracked):
         raise ValueError("output overlaps repository sources")
     revision = run(["git", "rev-parse", "HEAD"], cwd=repo).strip()
-    names = sorted(path for path in tracked if path.lower().endswith(".md"))
+    names = sorted(path for path in tracked if path.lower().endswith(".md")
+                   and not path.startswith("engineering/records/"))
     destinations = {}
     for name in names:
         destination = page_path(name)

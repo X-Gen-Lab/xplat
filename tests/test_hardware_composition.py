@@ -58,7 +58,7 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_physical_identity_and_detect_changed_input(self):
         self.inputs = Inputs(self.root, self.root)
-        shutil.copytree(ROOT / "hardware", self.root / "hardware")
+        shutil.copytree(ROOT / "platform/hardware", self.root / "platform/hardware")
         plan = self.resolve()
         first = dict(self.inputs.digests)
         board = self.root / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
@@ -79,7 +79,7 @@ class DevicePlanTests(unittest.TestCase):
             self.resolve()
 
     def test_project_owned_hardware_package_and_empty_device_set(self):
-        shutil.copytree(ROOT / "hardware", self.root / "my-board-pack")
+        shutil.copytree(ROOT / "platform/hardware", self.root / "my-board-pack")
         self.product = {"board": "my-board-pack/boards/nucleo-g474re/contract-v1.json"}
         self.modules.clear()
         resolved = self.resolve()
@@ -113,7 +113,7 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_optional_part_filters_and_implicit_uart_clock_claim(self):
         self.inputs = Inputs(self.root, self.root)
-        shutil.copytree(ROOT / "hardware", self.root / "hardware")
+        shutil.copytree(ROOT / "platform/hardware", self.root / "platform/hardware")
         package = self.root / "platform/hardware/parts/stm32g474ret6.json"
         part = read(package)
         del part["pins"], part["peripherals"]
@@ -135,8 +135,8 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_external_soc_clock_pin_and_catalog_rejections(self):
         self.inputs = Inputs(self.root, self.root)
-        shutil.copytree(ROOT / "hardware", self.root / "hardware")
-        root = self.root / "hardware"
+        shutil.copytree(ROOT / "platform/hardware", self.root / "platform/hardware")
+        root = self.root / "platform/hardware"
         cases = [
             ("architectures/armv7e-m", ("c_byte_bits",), True), ("architectures/armv7e-m", ("endianness",), "bogus"),
             ("architectures/armv7e-m", ("address_spaces",), []), ("cores/cortex-m4f", ("capabilities",), {"fpu":[]}),
@@ -175,7 +175,7 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_soc_checks_signal_and_alternate_function_against_board_route(self):
         self.inputs = Inputs(self.root, self.root)
-        shutil.copytree(ROOT / "hardware", self.root / "hardware")
+        shutil.copytree(ROOT / "platform/hardware", self.root / "platform/hardware")
         path = self.root / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
         baseline = read(path)
         for edit, pattern in [("pad", "gpio.PA9"), ("function", "AF6"), ("signal", "cts")]:
@@ -194,8 +194,8 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_duplicate_provider_selectors_and_part_excluded_dma_source(self):
         self.inputs = Inputs(self.root, self.root)
-        shutil.copytree(ROOT / "hardware", self.root / "hardware")
-        root = self.root / "hardware"
+        shutil.copytree(ROOT / "platform/hardware", self.root / "platform/hardware")
+        root = self.root / "platform/hardware"
         soc = root / "socs/stm32g474.json"
         original = soc.read_bytes()
         data = json.loads(original)
@@ -229,7 +229,7 @@ class DevicePlanTests(unittest.TestCase):
 
     def test_hardware_fact_wrong_kind_or_fields(self):
         self.inputs = Inputs(self.root, self.root)
-        shutil.copytree(ROOT / "hardware", self.root / "hardware")
+        shutil.copytree(ROOT / "platform/hardware", self.root / "platform/hardware")
         path = self.root / "platform/hardware/boards/nucleo-g474re/contract-v1.json"
         for entry in [[], {**read(BOARD), "extra": 1}, {**read(BOARD), "schema":True},
                       {**read(BOARD), "kind":"soc"}, {**read(BOARD), "id":"Invalid Board"}]:

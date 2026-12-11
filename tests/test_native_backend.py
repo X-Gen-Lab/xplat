@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from ports.esp32s3.qemu_probe import finish_model
+from platform.ports.esp32s3.qemu_probe import finish_model
 from xplat_engine.backends import native
 from xplat_engine.build import check_budget
 from xplat_engine.common import build_env

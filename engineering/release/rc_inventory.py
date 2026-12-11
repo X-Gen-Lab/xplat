@@ -18,7 +18,16 @@ if not __package__:
     checkout = Path(__file__).resolve().parents[2]
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
-from engineering.history.product import ROOT, keys, require
+from xplat_engine.manifest import unique_keys as keys
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def require(condition, diagnostic):
+    if not condition:
+        raise ValueError(diagnostic)
+
 
 REPO_URL = "https://github.com/X-Gen-Lab/xplat"
 REPORT = "engineering/records/xp011-integrated"

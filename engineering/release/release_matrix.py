@@ -26,7 +26,7 @@ TARGETS = (
     ("host", "host", "communication", "host", "app.elf"),
     ("avr", "tiny", "communication", "model", "app.hex"),
     ("g474-freertos", "standard", "communication", "model", "app.bin"),
-    ("g474-bare", "standard", "platform/hardware/dual-uart", "model", "app.bin"),
+    ("g474-bare", "standard", "hardware/dual-uart", "model", "app.bin"),
     ("at89s52", "nano", "8051", "model", "app.ihx"),
 )
 RISCV = ("ch32v203", "tiny", "riscv", "model", "app.bin")
