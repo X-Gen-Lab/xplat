@@ -11,6 +11,7 @@ if not __package__:
     checkout = Path(__file__).resolve().parents[2]
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
+from xplat_engine.cli.registry import main
 from xplat_engine.catalog.registry import (
     catalog_id,
     schema,
@@ -33,7 +34,6 @@ from xplat_engine.catalog.registry import (
     materialize,
     lock_request,
     restore,
-    main,
 )
 
 

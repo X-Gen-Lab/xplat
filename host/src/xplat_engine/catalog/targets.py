@@ -1,5 +1,5 @@
 """Source target descriptions from the platform or a consumer declaration."""
-from xplat_engine.model.manifest import ProjectError, identifier, schema, strings
+from xplat_engine.model.manifest import Inputs, ProjectError, identifier, read_document, schema, strings
 from xplat_engine.model.targets import abi_properties, declaration, hardware_claims, test_plan
 
 
@@ -69,3 +69,14 @@ class TargetCatalog:
         if target.data["id"] != name:
             raise ProjectError(f"{target.key}: expected target id {name}")
         return target
+
+
+def list_targets(root, path):
+    data = read_document(path) if path else {}
+    catalog = TargetCatalog(Inputs(path.parent if path else root, root), data)
+    rows = []
+    for name in catalog.names():
+        data = catalog.get(name).data
+        row = {key: data.get(key) for key in ("id", "board", "revision", "domain", "image", "backend")}
+        rows.append(dict(row, owner=data.get("owner", "platform-owned")))
+    return rows

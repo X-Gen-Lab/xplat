@@ -1,12 +1,15 @@
 """Verify linked images and the current, artifact-bound test attempt."""
+from contextlib import nullcontext
 from pathlib import Path
 import re
 import zipfile
 
-from xplat_engine.infrastructure.files import encoded, file_hash, inventory, require, sha
+from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, inventory, require, sha
 from xplat_engine.model.build import (
-    GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, TEST_PROOF, check_budget, read_json,
+    GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
+    check_budget, input_path, read_json,
 )
+from xplat_engine.model.manifest import ProjectError, identifier, read_document
 from xplat_engine.verification.attempts import read_test_proof
 from xplat_engine.verification.receipts import validate_report
 
@@ -67,3 +70,41 @@ def inspect_bundle(path):
     if "test-result.json" in files:
         validate_report(read_json(path / "test-result.json"))
     return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock}
+
+
+def inspect_output(out, project, platform_root, *, target=None, check_current=False):
+    """Inspect one output and optionally bind qualification to the live inputs."""
+    if out is None:
+        if project is None:
+            raise ProjectError("specify --out-dir or select a project")
+        selected = target or read_document(project).get("target")
+        identifier(selected, "target")
+        out = project.parent / "build" / selected
+    out = out.resolve()
+    gate = out / OUTPUT_LOCK
+    locked = check_current and gate.is_file()
+    with file_lock(gate, shared=True) if locked else nullcontext():
+        image = (out / "current").resolve()
+        result = inspect_bundle(image)
+        if check_current:
+            result["test_current"] = locked and _is_current(out, image, result["ir"], project, platform_root)
+    if project is not None:
+        key = "project/" + project.name
+        if result["ir"]["project_file"] != key or result["ir"]["inputs"].get(key) != file_hash(project):
+            raise ProjectError("the selected output belongs to another project document")
+    if target is not None and result["ir"]["target"] != target:
+        raise ProjectError("the selected output belongs to another target")
+    return result
+
+
+def _is_current(out, image, plan, project, platform_root):
+    try:
+        qualified, _, _ = tested_image(out, project)
+        if project is not None:
+            roots = {"project": project.parent.resolve(), "platform": platform_root.resolve()}
+            for key, digest in plan["inputs"].items():
+                if file_hash(input_path(key, roots)) != digest:
+                    return False
+    except (OSError, ValueError):
+        return False
+    return qualified == image

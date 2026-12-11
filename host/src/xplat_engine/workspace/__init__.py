@@ -8,9 +8,9 @@ import tempfile
 
 from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.infrastructure.files import encoded
-from xplat_engine.model.manifest import Inputs, ProjectError, read_document
+from xplat_engine.model.manifest import ProjectError, read_document
 from xplat_engine.catalog.paths import platform_root
-from xplat_engine.catalog.targets import TargetCatalog
+from xplat_engine.catalog.targets import list_targets
 
 
 def find_project(path=None):
@@ -20,17 +20,6 @@ def find_project(path=None):
     if len(candidates) > 1:
         raise ProjectError("multiple project manifests found; choose one with --project")
     return candidates[0] if candidates else None
-
-
-def list_targets(root, path):
-    data = read_document(path) if path else {}
-    catalog = TargetCatalog(Inputs(path.parent if path else root, root), data)
-    rows = []
-    for name in catalog.names():
-        data = catalog.get(name).data
-        row = {key: data.get(key) for key in ("id", "board", "revision", "domain", "image", "backend")}
-        rows.append(dict(row, owner=data.get("owner", "platform-owned")))
-    return rows
 
 
 def target_rows(project=None):

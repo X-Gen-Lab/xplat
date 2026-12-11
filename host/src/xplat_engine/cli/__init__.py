@@ -1,19 +1,17 @@
 """Command dispatcher for installed and checkout Host Engine clients."""
 import argparse
-from contextlib import nullcontext
-import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 
-from xplat_engine.infrastructure.files import file_hash
-from xplat_engine.model.manifest import Inputs, ProjectError, read_document
-from xplat_engine.resolver import PROFILES, resolve
+from xplat_engine.catalog.inventory import component_inventory, hardware_inventory
 from xplat_engine.catalog.paths import platform_root
-from xplat_engine.workspace import find_project, list_targets
+from xplat_engine.infrastructure.files import publish
+from xplat_engine.model.manifest import ProjectError, read_document
+from xplat_engine.resolver import PROFILES, resolve
+from xplat_engine.verification.images import inspect_output
+from xplat_engine.workspace import find_project
 
 
 def _emit(data, output=None):
@@ -22,90 +20,7 @@ def _emit(data, output=None):
         print(body, end="")
     else:
         output.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as draft:
-            draft_path = Path(draft.name)
-        try:
-            draft_path.write_text(body, encoding="utf-8")
-            os.replace(draft_path, output)
-        finally:
-            draft_path.unlink(missing_ok=True)
-
-
-def _bundle(args, path, root):
-    if args.out_dir:
-        out = args.out_dir
-    elif path:
-        spec = read_document(path)
-        from xplat_engine.model.manifest import identifier
-        target = args.target or spec.get("target")
-        identifier(target, "target")
-        out = path.parent / "build" / target
-    else:
-        raise ProjectError("specify --out-dir or select a project")
-    out = out.resolve()
-    from xplat_engine.model.build import OUTPUT_LOCK, input_path
-    from xplat_engine.verification.images import inspect_bundle, tested_image
-    from xplat_engine.build.artifacts import output_lock
-    verify = getattr(args, "command", None) == "verify"
-    locked = verify and (out / OUTPUT_LOCK).is_file()
-    with output_lock(out, shared=True) if locked else nullcontext():
-        image = (out / "current").resolve()
-        result = inspect_bundle(image)
-        if verify:
-            result["test_current"] = False
-        if locked:
-            try:
-                qualified, _, _ = tested_image(out, path)
-                if path is not None:
-                    roots = {"project": path.parent.resolve(), "platform": root.resolve()}
-                    for key, digest in result["ir"]["inputs"].items():
-                        if file_hash(input_path(key, roots)) != digest:
-                            raise ProjectError(f"lock input digest changed: {key}")
-                result["test_current"] = qualified == image
-            except (ValueError, OSError):
-                pass  # Integrity verification can also inspect a historical generation.
-    if path is not None:
-        key = "project/" + path.name
-        if (result["ir"]["project_file"] != key or
-                result["ir"]["inputs"].get(key) != hashlib.sha256(path.read_bytes()).hexdigest()):
-            raise ProjectError("the selected output belongs to another project document")
-    if args.target is not None and result["ir"]["target"] != args.target:
-        raise ProjectError("the selected output belongs to another target")
-    return result
-
-
-def _hardware_inventory(root, project_path):
-    packages = {}
-    for category in ("architectures", "cores", "socs", "parts", "boards"):
-        entries = []
-        for path in sorted((root / "platform/hardware" / category).rglob("*.json")):
-            data = read_document(path)
-            if isinstance(data, dict) and "id" in data:
-                entry = {"id": data["id"], "manifest": path.relative_to(root).as_posix()}
-                if "revision" in data:
-                    entry["revision"] = data["revision"]
-                entries.append(entry)
-        packages[category] = entries
-    return dict(packages, targets=list_targets(root, project_path))
-
-
-def _component_inventory(root):
-    rows = []
-    inputs = Inputs(root, root)
-    for directory in ("platform/components", "platform/contracts", "platform/providers"):
-        for path in sorted((root / directory).rglob("*.json")):
-            data = read_document(path)
-            if (not isinstance(data, dict) or data.get("schema") != 2
-                    or data.get("kind") not in ("component", "provider")):
-                continue
-            row = {key: data[key] for key in ("id", "kind", "version")}
-            row["manifest"] = "platform/" + path.relative_to(root).as_posix()
-            for field in ("sources", "headers"):
-                row[field] = [inputs.reference(name, "platform", path.parent, row["manifest"])[1]
-                              for name in data[field]]
-            if row["sources"] or row["headers"]:
-                rows.append(row)
-    return sorted(rows, key=lambda row: (row["id"], row["manifest"]))
+        publish(output, body.encode("utf-8"))
 
 
 def product_action(args, root):
@@ -151,13 +66,14 @@ def read_command(command, argv, root):
         else:
             path = find_project(args.project)
         if command == "hardware":
-            _emit(_hardware_inventory(root, path))
+            _emit(hardware_inventory(root, path))
         elif command == "component" and path is None:
             if args.target or args.profile:
                 raise ProjectError("select a project to filter its components by target or profile")
-            _emit(_component_inventory(root))
+            _emit(component_inventory(root))
         elif command in ("inspect", "verify"):
-            result = _bundle(args, path, root)
+            result = inspect_output(args.out_dir, path, root, target=args.target,
+                                    check_current=command == "verify")
             if command == "verify":
                 if args.require_test and not result["test_current"]:
                     raise ProjectError("the selected image has no successful current test")
@@ -230,7 +146,7 @@ def dispatch(argv, root):
         from xplat_engine.cli import workspace
         return workspace.main(argv)
     if argv[:1] == ["registry"]:
-        from xplat_engine.catalog import registry
+        from xplat_engine.cli import registry
         return registry.main(argv[1:])
     parser = argparse.ArgumentParser(prog="xplat", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
