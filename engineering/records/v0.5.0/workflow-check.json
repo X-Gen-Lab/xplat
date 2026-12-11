@@ -1,0 +1,85 @@
+{
+  "source_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "parsed_workflows": 7,
+  "bash_syntax_checked_steps": 25,
+  "workflows": {
+    "ci.yml": {
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "refactor_push": true,
+      "jobs": [
+        "host",
+        "qualification"
+      ]
+    },
+    "docs.yml": {
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "refactor_push": true,
+      "jobs": [
+        "docs"
+      ]
+    },
+    "native-adapters.yml": {
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "refactor_push": false,
+      "jobs": [
+        "replay"
+      ]
+    },
+    "rebuild-targets.yml": {
+      "events": [
+        "workflow_call"
+      ],
+      "refactor_push": false,
+      "jobs": [
+        "native",
+        "rebuild"
+      ]
+    },
+    "reproducibility.yml": {
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "refactor_push": true,
+      "jobs": [
+        "first",
+        "second",
+        "compare"
+      ]
+    },
+    "stage-tagged-software.yml": {
+      "events": [
+        "workflow_dispatch"
+      ],
+      "refactor_push": false,
+      "jobs": [
+        "verify",
+        "stage"
+      ]
+    },
+    "upstream-components.yml": {
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "refactor_push": true,
+      "jobs": [
+        "upstream"
+      ]
+    }
+  },
+  "identical_ci_configuration_at_verified_base": "ab565897955c1037b9401c2ad188f9b5d01e3f93"
+}

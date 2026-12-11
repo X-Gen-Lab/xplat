@@ -2,6 +2,66 @@
   "format": "xplat-baseline-ownership-policy-v1",
   "paths": [
     {
+      "additional_target_paths": [
+        "host/src/xplat_engine/workspace/__init__.py",
+        "host/src/xplat_engine/catalog/targets.py"
+      ],
+      "current": "tools/workspace.py",
+      "disposition": "REPLACE",
+      "duty": "早期仓库工具对 Host 服务和数据接口的兼容转发",
+      "historical": false,
+      "impact": "原脚本或模块路径迁移至现行 xplat CLI 和正式 Host 接口",
+      "owner": "Host Engine",
+      "reason": "删除纯兼容包装，沿用同一正式服务和入口",
+      "target": "host/src/xplat_engine/cli/workspace.py",
+      "verify": "现行 CLI 与对应 Host 实现测试"
+    },
+    {
+      "additional_target_paths": [
+        "host/src/xplat_engine/catalog/registry.py"
+      ],
+      "current": "tools/registry.py",
+      "disposition": "REPLACE",
+      "duty": "早期仓库工具对 Host 服务和数据接口的兼容转发",
+      "historical": false,
+      "impact": "原脚本或模块路径迁移至现行 xplat CLI 和正式 Host 接口",
+      "owner": "Host Engine",
+      "reason": "删除纯兼容包装，沿用同一正式服务和入口",
+      "target": "host/src/xplat_engine/cli/registry.py",
+      "verify": "现行 CLI 与对应 Host 实现测试"
+    },
+    {
+      "additional_target_paths": [
+        "host/src/xplat_engine/build/frozen.py",
+        "host/src/xplat_engine/build/artifacts.py",
+        "host/src/xplat_engine/model/build.py",
+        "host/src/xplat_engine/verification/images.py"
+      ],
+      "current": "tools/composition_build.py",
+      "disposition": "REPLACE",
+      "duty": "早期仓库工具对 Host 服务和数据接口的兼容转发",
+      "historical": false,
+      "impact": "原脚本或模块路径迁移至现行 xplat CLI 和正式 Host 接口",
+      "owner": "Host Engine",
+      "reason": "删除纯兼容包装，沿用同一正式服务和入口",
+      "target": "host/src/xplat_engine/build/__init__.py",
+      "verify": "现行 CLI 与对应 Host 实现测试"
+    },
+    {
+      "additional_target_paths": [
+        "host/src/xplat_engine/model/manifest.py"
+      ],
+      "current": "tools/composition.py",
+      "disposition": "REPLACE",
+      "duty": "早期仓库工具对 Host 服务和数据接口的兼容转发",
+      "historical": false,
+      "impact": "原脚本或模块路径迁移至现行 xplat CLI 和正式 Host 接口",
+      "owner": "Host Engine",
+      "reason": "删除纯兼容包装，沿用同一正式服务和入口",
+      "target": "host/src/xplat_engine/resolver/__init__.py",
+      "verify": "现行 CLI 与对应 Host 实现测试"
+    },
+    {
       "current": "tools/resources.py",
       "disposition": "ARCHIVE",
       "duty": "恢复基线中的 schema 1、工装模型或板资源直接回归",

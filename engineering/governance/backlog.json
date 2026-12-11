@@ -1117,7 +1117,7 @@
         "docs/releases/0.5.0-baseline.md"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M1",
@@ -1131,10 +1131,10 @@
         "核对全仓文件归属和依赖"
       ],
       "evidence": [
-        "docs/architecture/constitution.md"
+        "engineering/records/v0.5.0/migration-ledger.jsonl"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M2",
@@ -1148,10 +1148,10 @@
         "校验工作区、安装和数据布局"
       ],
       "evidence": [
-        "host/packaging/files.txt"
+        "engineering/records/v0.5.0/architecture-review.json"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M3",
@@ -1168,7 +1168,7 @@
         "docs/architecture/host-engine.md"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M4",
@@ -1182,10 +1182,10 @@
         "收敛设备契约组件与 Provider"
       ],
       "evidence": [
-        "platform/targets/host.json"
+        "docs/architecture/device-platform.md"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M5",
@@ -1200,10 +1200,10 @@
         "核对产品、SDK 和工件闭包"
       ],
       "evidence": [
-        "engineering/release/release_layout.py"
+        "engineering/records/v0.5.0/SHA256SUMS"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M6",
@@ -1218,10 +1218,10 @@
         "执行架构、文档与依赖门禁"
       ],
       "evidence": [
-        "engineering/quality/check_architecture.py"
+        "engineering/records/v0.5.0/offline-docs.json"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M7",
@@ -1236,10 +1236,10 @@
         "独立验证同修订八目标及双重建"
       ],
       "evidence": [
-        "engineering/records/v0.5.0/recovery-qa.md"
+        "engineering/records/v0.5.0/candidate-qa.json"
       ],
       "role": "XPlat 维护角色",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "M8",
@@ -1253,7 +1253,7 @@
         "独立签收与正式发行授权"
       ],
       "evidence": [
-        "engineering/governance/distribution-authorization.json"
+        "engineering/records/v0.5.0/promotion-refusals.json"
       ],
       "role": "XPlat 维护角色",
       "state": "BLOCKED"

@@ -359,7 +359,9 @@ def generate(root, output, options):
         destinations = destinations or []
         if destinations:
             destination = destinations[0]
-        intended = [name for name in destinations if name != destination]
+        intended = list(dict.fromkeys(
+            name for name in (*destinations, *rule.get("additional_target_paths", ())) if name != destination
+        ))
         git_target = renamed.get(path, path if path in candidate_members else None)
         candidates = set(([destination] if destination else []) + intended)
         verified = sorted((candidates | ({git_target} if git_target else set())) & candidate_members)

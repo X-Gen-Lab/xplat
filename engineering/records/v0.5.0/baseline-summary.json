@@ -1,5 +1,5 @@
 {
-  "candidate_revision": "f4a64ca5b81bfbbccb50adf75987788c5796012f",
+  "candidate_revision": "83187851ac489d80e75c3a8754332327a89c137a",
   "compiler_traces": [
     {
       "cli_exit": 0,
@@ -36,9 +36,9 @@
     "ARCHIVE": 255,
     "GENERATE": 2,
     "KEEP": 140,
-    "MOVE": 235,
+    "MOVE": 231,
     "REFACTOR": 112,
-    "REPLACE": 1
+    "REPLACE": 5
   },
   "distribution": {
     "build_metadata": [

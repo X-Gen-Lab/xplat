@@ -1,0 +1,16 @@
+{
+  "source_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "target": "avr",
+  "scope": "simavr ATmega328P at 16 MHz, per-step samples during UART/Timer0 recovery workload",
+  "firmware_sha256": "12da95d35a28df4220ee370113aee59d789c2305a6d56081f3dd039736228e0c",
+  "asm_stack_direction": "descending",
+  "minimum_sp": "0x08ae",
+  "maximum_sp": "0x08ff",
+  "sram_top": "0x08ff",
+  "observed_stack_bytes": 81,
+  "cycles": 3890020,
+  "samples": 2360074,
+  "probe_sha256": "27241e467a0b1764e7e7331d622f12c00846bd13e613d3fb88614d6312d9867a",
+  "log_sha256": "004a966675519f25e5c1920678875a0e59e8573ecb6e265a15be641957eadf0c",
+  "physical_runs": 0
+}

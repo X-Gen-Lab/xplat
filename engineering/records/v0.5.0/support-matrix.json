@@ -1,0 +1,286 @@
+{
+  "format": "xplat-support-matrix-v1",
+  "physical_hil": "BLOCKED",
+  "physical_runs": 0,
+  "production": "BLOCKED",
+  "source_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "targets": [
+    {
+      "abi": {
+        "address_spaces": [
+          "code",
+          "data",
+          "idata",
+          "xdata"
+        ],
+        "architecture_id": "mcs51",
+        "c_byte_bits": 8,
+        "core_id": "intel-8052",
+        "endianness": "little"
+      },
+      "board": "at89s52-xram-ref",
+      "build_backend": "sdcc",
+      "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502 4.2.0 #13081 (Linux)",
+      "evidence_level": "model",
+      "execution_domain": "bare-metal",
+      "executor": "ucsim",
+      "image": "app",
+      "profile": "nano",
+      "receipt": "matrix/at89s52/test-result.json",
+      "receipt_sha256": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+      "resources": {
+        "flash_bytes": 811,
+        "flash_load_bytes": 811,
+        "heap_peak_bytes": null,
+        "iram_bytes": 26,
+        "pdata_bytes": 0,
+        "stack_available_bytes": 230,
+        "stack_peak_bytes": null,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20,
+        "xram_extent_bytes": 20,
+        "xram_padding_bytes": 0
+      },
+      "revision": "contract-v1",
+      "support_level": "S2",
+      "target": "at89s52"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "code",
+          "data",
+          "eeprom"
+        ],
+        "architecture_id": "avr5",
+        "c_byte_bits": 8,
+        "core_id": "atmega-avr",
+        "endianness": "little"
+      },
+      "board": "atmega328p-16mhz-ref",
+      "build_backend": "gnu",
+      "compiler": "avr-gcc (GCC) 7.3.0",
+      "evidence_level": "model",
+      "execution_domain": "bare",
+      "executor": "simavr-atmega328p",
+      "image": "app",
+      "profile": "tiny",
+      "receipt": "matrix/avr/test-result.json",
+      "receipt_sha256": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+      "resources": {
+        "flash_bytes": 2284,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 2284,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 101
+      },
+      "revision": "contract-v1",
+      "support_level": "S2",
+      "target": "avr"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "rv32imac",
+        "c_byte_bits": 8,
+        "core_id": "qingke-v4b",
+        "endianness": "little"
+      },
+      "board": "ch32v203c8t6-flash-ref",
+      "build_backend": "gnu",
+      "compiler": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+      "evidence_level": "model",
+      "execution_domain": "bare",
+      "executor": "Renode v1.17.1",
+      "image": "app",
+      "profile": "tiny",
+      "receipt": "matrix/ch32v203/test-result.json",
+      "receipt_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+      "resources": {
+        "flash_bytes": 278,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 278,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 4
+      },
+      "revision": "cpu-memory-v1",
+      "support_level": "S2",
+      "target": "ch32v203"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "xtensa-lx7",
+        "c_byte_bits": 8,
+        "core_id": "esp32s3-lx7",
+        "endianness": "little"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "build_backend": "native",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "evidence_level": "model",
+      "execution_domain": "native-owned",
+      "executor": "esp32s3",
+      "image": "app",
+      "native_sdk": {
+        "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+        "framework": "esp-idf"
+      },
+      "profile": "standard",
+      "receipt": "matrix/esp32s3-idf/test-result.json",
+      "receipt_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+      "resources": {
+        "application_bytes": 206064,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "scope": "ESP-IDF application binary",
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "revision": "contract-v1",
+      "support_level": "S2",
+      "target": "esp32s3-idf"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "armv7e-m",
+        "c_byte_bits": 8,
+        "core_id": "cortex-m4f",
+        "endianness": "little"
+      },
+      "board": "nucleo-g474re",
+      "build_backend": "gnu",
+      "compiler": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+      "evidence_level": "model",
+      "execution_domain": "bare",
+      "executor": "renode-nucleo-g474re",
+      "image": "app",
+      "profile": "standard",
+      "receipt": "matrix/g474-bare/test-result.json",
+      "receipt_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+      "resources": {
+        "flash_bytes": 980,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 980,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 0
+      },
+      "revision": "contract-v1",
+      "support_level": "S2",
+      "target": "g474-bare"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "armv7e-m",
+        "c_byte_bits": 8,
+        "core_id": "cortex-m4f",
+        "endianness": "little"
+      },
+      "board": "nucleo-g474re",
+      "build_backend": "gnu",
+      "compiler": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+      "evidence_level": "model",
+      "execution_domain": "freertos",
+      "executor": "renode-nucleo-g474re",
+      "image": "app",
+      "profile": "standard",
+      "receipt": "matrix/g474-freertos/test-result.json",
+      "receipt_sha256": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+      "resources": {
+        "flash_bytes": 4980,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 4980,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 1980
+      },
+      "revision": "contract-v1",
+      "support_level": "S2",
+      "target": "g474-freertos"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "x86-64",
+        "c_byte_bits": 8,
+        "core_id": "x86-64-host",
+        "endianness": "little"
+      },
+      "board": "linux-x86-64",
+      "build_backend": "gnu",
+      "compiler": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "evidence_level": "host",
+      "execution_domain": "posix",
+      "executor": "linux-posix",
+      "image": "app",
+      "profile": "host",
+      "receipt": "matrix/host/test-result.json",
+      "receipt_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+      "resources": {
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 5368,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 760
+      },
+      "revision": "contract-v1",
+      "support_level": "host-executed",
+      "target": "host"
+    },
+    {
+      "abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "c_byte_bits": 8,
+        "endianness": "little"
+      },
+      "board": "native-sim-64",
+      "build_backend": "native",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "evidence_level": "model",
+      "execution_domain": "native-owned",
+      "executor": "zephyr-native-sim",
+      "image": "app",
+      "native_sdk": {
+        "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "framework": "zephyr"
+      },
+      "profile": "standard",
+      "receipt": "matrix/zephyr-native/test-result.json",
+      "receipt_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+      "resources": {
+        "executable_bytes": 390936,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "scope": "Zephyr native-sim process",
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "revision": "native-v1",
+      "support_level": "S2",
+      "target": "zephyr-native"
+    }
+  ],
+  "version": "0.5.0"
+}

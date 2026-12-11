@@ -46,7 +46,7 @@ git worktree add --detach /tmp/xplat-recovery-audit 0ec6385cc63e63ac491b93bfad8d
 records=engineering/records/v0.5.0
 candidate=$(git rev-parse HEAD)
 python3 engineering/quality/audit/audit_repository.py /tmp/xplat-recovery-audit /tmp/xplat-baseline-graph \
-  --compile-host --policy "$records/migration-policy.json" \
+  --compile-host --policy engineering/quality/audit/migration-policy.json \
   --physical-map "$records/physical-paths.json" --host-map "$records/host-paths.json" \
   --final-map "$records/device-paths.json" --test-map "$records/test-paths.json" --candidate "$candidate"
 ```

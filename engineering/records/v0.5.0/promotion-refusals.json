@@ -1,0 +1,15 @@
+{
+  "refusals": {
+    "changed_support_matrix": "Release failed: support-matrix.json disagrees with execution receipts",
+    "empty_asset_directory": "Release failed: published asset set is incomplete or unexpected",
+    "missing_authority": "Rejected: missing evidence or authority at 13dd08ece99b30f1c556d1080ce674a537d01bae: docs/missing-master.md",
+    "missing_signoff": "Rejected: missing evidence or authority at 97847a91bcff0301905b9c3fe56e2ee831940365: engineering/records/governance/v0.5.0/review.json",
+    "open_blocker": "Rejected: completed tasks have open blockers: ['QA-FIXTURE']",
+    "physical_prerequisites": "production: BLOCKED (unfinished: XP-008, XP-009, XP-013, XP-014, XP-016, XP-017, XP-018, XP-019, XP-020, XP-021, XP-022, XP-023, XP-024, XP-025, XP-026, XP-027, XP-028)",
+    "same_actor": "Rejected: independent actors must be distinct",
+    "unapproved_candidate": "Rejected: public software distribution authorization BLOCKED",
+    "unapproved_release_assets": "Release failed: public software distribution authorization BLOCKED",
+    "unmeasured_hil": "Rejected: invalid qualification scope"
+  },
+  "revision": "83187851ac489d80e75c3a8754332327a89c137a"
+}
