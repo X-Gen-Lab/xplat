@@ -106,111 +106,111 @@
       "severity": "P1",
       "task": "XP-050",
       "problem": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED"
     },
     {
       "id": "ENG-ENTRY",
       "severity": "P1",
       "task": "XP-050",
       "problem": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_installed_engine.py",
+      "state": "FIXED"
     },
     {
       "id": "ENG-PLUGIN",
       "severity": "P1",
       "task": "XP-051",
       "problem": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED"
     },
     {
       "id": "H1",
       "severity": "P1",
       "task": "XP-051",
       "problem": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED"
     },
     {
       "id": "H2",
       "severity": "P1",
       "task": "XP-052",
       "problem": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED"
     },
     {
       "id": "H3",
       "severity": "P1",
       "task": "XP-051",
       "problem": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED"
     },
     {
       "id": "H4",
       "severity": "P1",
       "task": "XP-051",
       "problem": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED"
     },
     {
       "id": "DEV-RESOURCE",
       "severity": "P1",
       "task": "XP-052",
       "problem": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_hardware_composition.py",
+      "state": "FIXED"
     },
     {
       "id": "DEV-UART",
       "severity": "P1",
       "task": "XP-052",
       "problem": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_hardware_composition.py",
+      "state": "FIXED"
     },
     {
       "id": "NAT-1",
       "severity": "P1",
       "task": "XP-051",
       "problem": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
     },
     {
       "id": "SUP-01",
       "severity": "P1",
       "task": "XP-053",
       "problem": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_product_notices.py",
+      "state": "FIXED"
     },
     {
       "id": "SUP-02",
       "severity": "P1",
       "task": "XP-053",
       "problem": "公开双构建的两条链复用同一对原生执行结果",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": ".github/workflows/reproducibility.yml",
+      "state": "FIXED"
     },
     {
       "id": "SUP-03",
       "severity": "P1",
       "task": "XP-053",
       "problem": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED"
     },
     {
       "id": "SUP-04",
       "severity": "P1",
       "task": "XP-053",
       "problem": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
-      "evidence": "docs/releases/0.4.1.md",
+      "evidence": "planning/distribution-authorization.json",
       "state": "BLOCKED"
     },
     {
@@ -218,56 +218,240 @@
       "severity": "P1",
       "task": "XP-053",
       "problem": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tests/test_native_python_inputs.py",
+      "state": "FIXED"
     },
     {
       "id": "DEV-POSIX",
       "severity": "P2",
       "task": "XP-052",
       "problem": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "runtime/tests/test_linux_port.c",
+      "state": "FIXED"
     },
     {
       "id": "QA-TX-TEST",
       "severity": "P2",
       "task": "XP-052",
       "problem": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "components/stream-transfer/tests/test_transfer.c",
+      "state": "FIXED"
     },
     {
       "id": "DOC-COVER",
       "severity": "P2",
       "task": "XP-054",
       "problem": "发行说明把十个指定文件的计数描述为函数路径覆盖",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "docs/v0.4/delivery.md",
+      "state": "FIXED"
     },
     {
       "id": "DOC-SDK",
       "severity": "P2",
       "task": "XP-054",
       "problem": "独立 C SDK 文档让用户运行归档不存在的脚本",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "sdk/foundation.md",
+      "state": "FIXED"
     },
     {
       "id": "SUP-07",
       "severity": "P2",
       "task": "XP-053",
       "problem": "受测原生构建环境中，4 种 Python 包版本命中已知公告，部分更新受 ESP-IDF 5.4.2 的版本上限约束",
-      "evidence": "docs/releases/0.4.1.md",
-      "state": "REPRODUCED"
+      "evidence": "tools/ci/native-environment.sh",
+      "state": "BLOCKED"
     },
     {
       "id": "SUP-05",
       "severity": "P2",
       "task": "XP-053",
       "problem": "main 有规则模板，托管读回 protected=false、强制检查关闭",
-      "evidence": "docs/releases/0.4.1.md",
+      "evidence": "planning/main-ruleset.json",
       "state": "BLOCKED"
+    },
+    {
+      "id": "REC-STALE-TEST",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "测试预检查早退仍让上一轮成功取得封包资格。",
+      "evidence": "tests/test_product_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-EMPTY-OBSERVATION",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-ARCHIVE-READ",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
+      "evidence": "tests/test_product_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-MODEL-TOOLS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "常规模拟器文件漂移不影响构建锁。",
+      "evidence": "xplat_engine/executors/ucsim.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-DRIVER-DECISIONS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "可选头、普通包装器默认参数及实际编译/链接阶段编排均可绕开旧输入锁。",
+      "evidence": "xplat_engine/gnu_driver.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-PLUGIN-IMPORT",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-PLUGIN-INPUTS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "外部插件进程、声明外文件和环境读取未被旧锁约束。",
+      "evidence": "xplat_engine/plugin_inputs.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-ENGINE-CACHE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "引擎源码摘要与正常缓存载入的实际代码可以不符。",
+      "evidence": "xplat_engine/build.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-MEMORY-WINDOWS",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-8051-ABSOLUTE",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
+      "evidence": "tests/test_sdcc_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-ACCOUNTING",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-FIXTURE-UART",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-FIXTURE-XDATA",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-IRQ-OWNERSHIP",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-BOOT-PREALLOCATION",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
+      "evidence": "ports/g474boot/renode-fixture.json",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-INPUTS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-CACHE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-CONFIG",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-EXIT",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
+      "evidence": "ports/esp32s3/qemu_probe.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NATIVE-ROUTING",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "不同模型元组的旧收据可被早期组装步骤错误归类。",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-NOTICE-CLOSURE",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
+      "evidence": "tests/test_product_notices.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-INTEGRATION-FIXTURES",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
+      "evidence": "tests/test_hardware_composition.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-INTEGRATION-LOCK",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
+      "evidence": "xplat_engine/product.py",
+      "state": "FIXED"
     }
   ],
   "qualification_scope": {
