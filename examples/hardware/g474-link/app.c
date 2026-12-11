@@ -1,24 +1,23 @@
-#include <stdint.h>
 #include "xplat_link.h"
+#include <stdint.h>
 #ifdef USE_FREERTOS
 #include "FreeRTOS.h"
 #include "task.h"
 #endif
 
-#define REG(addr) (*(volatile uint32_t *)(addr))
-#define RCC_AHB2ENR REG(0x4002104cU)
+#define REG(addr)    (*(volatile uint32_t*)(addr))
+#define RCC_AHB2ENR  REG(0x4002104cU)
 #define RCC_APB1ENR1 REG(0x40021058U)
-#define GPIOA_MODER REG(0x48000000U)
-#define GPIOA_AFRL REG(0x48000020U)
-#define USART2_CR1 REG(0x40004400U)
-#define USART2_BRR REG(0x4000440cU)
-#define USART2_ISR REG(0x4000441cU)
-#define USART2_ICR REG(0x40004420U)
-#define USART2_RDR REG(0x40004424U)
-#define USART2_TDR REG(0x40004428U)
+#define GPIOA_MODER  REG(0x48000000U)
+#define GPIOA_AFRL   REG(0x48000020U)
+#define USART2_CR1   REG(0x40004400U)
+#define USART2_BRR   REG(0x4000440cU)
+#define USART2_ISR   REG(0x4000441cU)
+#define USART2_ICR   REG(0x40004420U)
+#define USART2_RDR   REG(0x40004424U)
+#define USART2_TDR   REG(0x40004428U)
 
-static void uart_init(void)
-{
+static void uart_init(void) {
     /* Reset clock tree: HSI16 drives APB1; USART2 uses APB1. */
     RCC_AHB2ENR |= 1U;
     (void)RCC_AHB2ENR;
@@ -33,8 +32,7 @@ static void uart_init(void)
 #ifdef USE_FREERTOS
 static TaskHandle_t service_task;
 
-void USART2_IRQHandler(void)
-{
+void USART2_IRQHandler(void) {
     BaseType_t wake = pdFALSE;
     USART2_CR1 &= ~(1U << 5);
     vTaskNotifyGiveFromISR(service_task, &wake);
@@ -42,8 +40,7 @@ void USART2_IRQHandler(void)
 }
 #endif
 
-static void service(void *argument)
-{
+static void service(void* argument) {
     xplat_link_rx parser;
     uint8_t payload[32], response[80];
     size_t count, i;
@@ -52,7 +49,7 @@ static void service(void *argument)
 #ifdef USE_FREERTOS
     service_task = xTaskGetCurrentTaskHandle();
     /* USART2 IRQ 38. Library-callable IRQ priority 6, four priority bits. */
-    *(volatile uint8_t *)(0xe000e400U + 38U) = 0x60U;
+    *(volatile uint8_t*)(0xe000e400U + 38U) = 0x60U;
     REG(0xe000e104U) = 1U << 6;
 #endif
     for (;;) {
@@ -62,10 +59,13 @@ static void service(void *argument)
             USART2_ICR = status & 15U;
             (void)xplat_link_init(&parser, payload, sizeof(payload));
         } else if (status & (1U << 5)) {
-            if (xplat_link_feed(&parser, (uint8_t)USART2_RDR, &count) == XPLAT_LINK_FRAME) {
-                size_t len = xplat_link_encode(payload, count, response, sizeof(response));
+            if (xplat_link_feed(&parser, (uint8_t)USART2_RDR, &count) ==
+                XPLAT_LINK_FRAME) {
+                size_t len = xplat_link_encode(payload, count, response,
+                                               sizeof(response));
                 for (i = 0; i < len; ++i) {
-                    while (!(USART2_ISR & (1U << 7))) {}
+                    while (!(USART2_ISR & (1U << 7))) {
+                    }
                     USART2_TDR = response[i];
                 }
             }
@@ -81,13 +81,13 @@ static void service(void *argument)
     }
 }
 
-int main(void)
-{
+int main(void) {
     uart_init();
 #ifdef USE_FREERTOS
     static StaticTask_t task;
     static StackType_t stack[256];
-    (void)xTaskCreateStatic(service, "link", 256, NULL, tskIDLE_PRIORITY + 1, stack, &task);
+    (void)xTaskCreateStatic(service, "link", 256, NULL, tskIDLE_PRIORITY + 1,
+                            stack, &task);
     vTaskStartScheduler();
 #else
     service(NULL);

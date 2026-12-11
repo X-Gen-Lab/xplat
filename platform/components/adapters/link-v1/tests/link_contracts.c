@@ -4,18 +4,20 @@
 #include <string.h>
 
 #ifndef CHECK
-#define CHECK(expr) do { \
-    if (!(expr)) { \
-        fprintf(stderr, "contract failure at line %d: %s\n", __LINE__, #expr); \
-        exit(EXIT_FAILURE); \
-    } \
-} while (0)
+#define CHECK(expr)                                                            \
+    do {                                                                       \
+        if (!(expr)) {                                                         \
+            fprintf(stderr, "contract failure at line %d: %s\n", __LINE__,     \
+                    #expr);                                                    \
+            exit(EXIT_FAILURE);                                                \
+        }                                                                      \
+    } while (0)
 #endif
 
 /* Independently calculated wire vectors. */
 static const uint8_t empty[] = {0x7e, 0x00, 0xe1, 0xf0, 0x7e};
-static const uint8_t stuffed[] = {0x7e, 0x02, 0x7d, 0x5d, 0x7d, 0x5e,
-                                   0x43, 0xa0, 0x7e};
+static const uint8_t stuffed[] = {0x7e, 0x02, 0x7d, 0x5d, 0x7d,
+                                  0x5e, 0x43, 0xa0, 0x7e};
 static const uint8_t abc[] = {0x7e, 0x03, 0x61, 0x62, 0x63, 0x82, 0xca, 0x7e};
 
 typedef struct {
@@ -25,22 +27,27 @@ typedef struct {
     size_t latest_length;
 } observations;
 
-static void deliver(xplat_link_rx *rx, observations *events,
-                    const uint8_t *input, size_t count)
-{
+static void deliver(xplat_link_rx* rx, observations* events,
+                    const uint8_t* input, size_t count) {
     size_t i;
     for (i = 0; i < count; ++i) {
         switch (xplat_link_feed(rx, input[i], &events->latest_length)) {
-        case XPLAT_LINK_FRAME: ++events->frames; break;
-        case XPLAT_LINK_BAD_FRAME: ++events->bad; break;
-        case XPLAT_LINK_OVERSIZE: ++events->oversize; break;
-        case XPLAT_LINK_MORE: break;
+            case XPLAT_LINK_FRAME:
+                ++events->frames;
+                break;
+            case XPLAT_LINK_BAD_FRAME:
+                ++events->bad;
+                break;
+            case XPLAT_LINK_OVERSIZE:
+                ++events->oversize;
+                break;
+            case XPLAT_LINK_MORE:
+                break;
         }
     }
 }
 
-static void golden_vectors(void)
-{
+static void golden_vectors(void) {
     uint8_t output[16];
     uint8_t receive[3];
     const uint8_t reserved[] = {0x7d, 0x7e};
@@ -52,7 +59,8 @@ static void golden_vectors(void)
     CHECK(xplat_link_init(&rx, NULL, 0));
     deliver(&rx, &events, empty, sizeof empty);
     CHECK(events.frames == 1 && events.latest_length == 0);
-    CHECK(xplat_link_encode(reserved, 2, output, sizeof output) == sizeof stuffed);
+    CHECK(xplat_link_encode(reserved, 2, output, sizeof output) ==
+          sizeof stuffed);
     CHECK(memcmp(output, stuffed, sizeof stuffed) == 0);
     for (split = 0; split <= sizeof stuffed; ++split) {
         observations parts = {0};
@@ -64,8 +72,7 @@ static void golden_vectors(void)
     }
 }
 
-static void corruption_and_resync(void)
-{
+static void corruption_and_resync(void) {
     static const uint8_t noise[] = {0xbe, 0xef, 0x01};
     static const uint8_t cut[] = {0x7e, 0x03, 0x61};
     static const uint8_t invalid_escape[] = {0x7e, 0x7d, 0x00, 0x61};
@@ -94,8 +101,7 @@ static void corruption_and_resync(void)
     CHECK(guarded[0] == 0x11 && guarded[4] == 0x22);
 }
 
-static void all_lengths(void)
-{
+static void all_lengths(void) {
     uint8_t payload[255], wire[518], received[255];
     size_t length, i, used;
     for (i = 0; i < sizeof payload; ++i) {
@@ -114,8 +120,7 @@ static void all_lengths(void)
     }
 }
 
-static void independent_instances(void)
-{
+static void independent_instances(void) {
     xplat_link_rx first, second;
     uint8_t a[3], b[2];
     observations ea = {0}, eb = {0};
@@ -129,11 +134,11 @@ static void independent_instances(void)
         deliver(&second, &eb, stuffed + i, 1);
     }
     CHECK(ea.frames == 1 && ea.latest_length == 3 && memcmp(a, "abc", 3) == 0);
-    CHECK(eb.frames == 1 && eb.latest_length == 2 && b[0] == 0x7d && b[1] == 0x7e);
+    CHECK(eb.frames == 1 && eb.latest_length == 2 && b[0] == 0x7d &&
+          b[1] == 0x7e);
 }
 
-static void api_boundaries(void)
-{
+static void api_boundaries(void) {
     xplat_link_rx rx;
     size_t i;
     uint8_t wire[8], payload[] = {'a', 'b', 'c'};
@@ -152,8 +157,7 @@ static void api_boundaries(void)
     CHECK(memcmp(wire, abc, sizeof abc) == 0);
 }
 
-int main(void)
-{
+int main(void) {
     golden_vectors();
     corruption_and_resync();
     all_lengths();

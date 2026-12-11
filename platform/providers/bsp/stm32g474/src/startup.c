@@ -3,37 +3,48 @@
 extern uint32_t _sdata, _edata, _ldata, _sbss, _ebss, _stack_top;
 extern int main(void);
 
-static void halt(void) { for (;;) {} }
-void Reset_Handler(void)
-{
-    volatile uint32_t *dst;
-    const uint32_t *src = &_ldata;
-    for (dst = &_sdata; dst < &_edata; ++dst) *dst = *src++;
-    for (dst = &_sbss; dst < &_ebss; ++dst) *dst = 0;
-    *(volatile uint32_t *)0xe000ed08U = 0x08000000U;
-    __asm volatile ("dsb\n\tisb" ::: "memory");
+static void halt(void) {
+    for (;;) {
+    }
+}
+void Reset_Handler(void) {
+    volatile uint32_t* dst;
+    const uint32_t* src = &_ldata;
+    for (dst = &_sdata; dst < &_edata; ++dst)
+        *dst = *src++;
+    for (dst = &_sbss; dst < &_ebss; ++dst)
+        *dst = 0;
+    *(volatile uint32_t*)0xe000ed08U = 0x08000000U;
+    __asm volatile("dsb\n\tisb" ::: "memory");
     (void)main();
     halt();
 }
 
 #ifdef USE_FREERTOS
-extern void vPortSVCHandler(void), xPortPendSVHandler(void), xPortSysTickHandler(void);
+extern void vPortSVCHandler(void), xPortPendSVHandler(void),
+    xPortSysTickHandler(void);
 extern void USART2_IRQHandler(void);
 #define UART_IRQ USART2_IRQHandler
-#define SVC vPortSVCHandler
-#define PEND xPortPendSVHandler
-#define TICK xPortSysTickHandler
+#define SVC      vPortSVCHandler
+#define PEND     xPortPendSVHandler
+#define TICK     xPortSysTickHandler
 #else
 #define UART_IRQ halt
-#define SVC halt
-#define PEND halt
-#define TICK halt
+#define SVC      halt
+#define PEND     halt
+#define TICK     halt
 #endif
 
 typedef void (*handler_t)(void);
-__attribute__((section(".vectors"), used, aligned(512)))
-static const handler_t vectors[128] = {
-    [0] = (handler_t)&_stack_top, [1] = Reset_Handler, [2 ... 10] = halt,
-    [11] = SVC, [12 ... 13] = halt, [14] = PEND, [15] = TICK, [16 ... 53] = halt,
-    [54] = UART_IRQ, [55 ... 127] = halt
-};
+__attribute__((section(".vectors"), used,
+               aligned(512))) static const handler_t vectors[128] = {
+    [0] = (handler_t)&_stack_top,
+    [1] = Reset_Handler,
+    [2 ... 10] = halt,
+    [11] = SVC,
+    [12 ... 13] = halt,
+    [14] = PEND,
+    [15] = TICK,
+    [16 ... 53] = halt,
+    [54] = UART_IRQ,
+    [55 ... 127] = halt};

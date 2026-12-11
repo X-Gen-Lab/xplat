@@ -46,9 +46,9 @@
       "description": "收敛原终审及后续缺陷，授权与签收按候选独立核验。"
     },
     {
-      "milestone": "V05",
       "title": "v0.5.0 Architecture Consolidation",
-      "description": "按 M0–M8 收敛工作区、边界、平台、构建、证据与交付。正式资格按同一 Git 修订审阅。"
+      "description": "按 M0–M8 收敛工作区、边界、平台、构建、证据与交付。正式资格按同一 Git 修订审阅。",
+      "id": "V05"
     }
   ],
   "tasks": [

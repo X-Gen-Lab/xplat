@@ -1,12 +1,11 @@
+#include "contract_report.h"
 #include <avr/io.h>
 #include <stdio.h>
 #include <util/setbaud.h>
-#include "contract_report.h"
 
 int xplat_contracts_main(void);
 
-static int uart_put(char c, FILE *stream)
-{
+static int uart_put(char c, FILE* stream) {
     (void)stream;
     while ((UCSR0A & _BV(UDRE0)) == 0) {
     }
@@ -16,15 +15,13 @@ static int uart_put(char c, FILE *stream)
 
 static FILE log_stream = FDEV_SETUP_STREAM(uart_put, NULL, _FDEV_SETUP_WRITE);
 
-void avr_contract_fail(void)
-{
+void avr_contract_fail(void) {
     uart_put((char)0xf1u, &log_stream);
     for (;;) {
     }
 }
 
-int main(void)
-{
+int main(void) {
     UBRR0H = UBRRH_VALUE;
     UBRR0L = UBRRL_VALUE;
     UCSR0A = USE_2X ? _BV(U2X0) : 0;

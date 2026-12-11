@@ -2,8 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-int main(void)
-{
+int main(void) {
     const uint8_t payload[] = {'a', 'b', 'c'};
     uint8_t wire[16];
     uint8_t received[sizeof payload];

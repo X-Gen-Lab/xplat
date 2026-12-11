@@ -4,6 +4,10 @@
 void avr_contract_fail(void);
 
 /* Keep assertion strings out of the target's small data space. */
-#define CHECK(expression) do { if (!(expression)) avr_contract_fail(); } while (0)
+#define CHECK(expression)                                                      \
+    do {                                                                       \
+        if (!(expression))                                                     \
+            avr_contract_fail();                                               \
+    } while (0)
 
 #endif

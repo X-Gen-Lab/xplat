@@ -10,8 +10,7 @@ enum {
     MAX_WIRE = 2 * (MAX_PAYLOAD + 3) + 2
 };
 
-void app_main(void)
-{
+void app_main(void) {
     const uart_port_t port = UART_NUM_1;
     const uart_config_t config = {
         .baud_rate = 115200,
@@ -28,18 +27,23 @@ void app_main(void)
 
     ESP_ERROR_CHECK(uart_driver_install(port, 1024, 0, 0, NULL, 0));
     ESP_ERROR_CHECK(uart_param_config(port, &config));
-    ESP_ERROR_CHECK(uart_set_pin(port, LINK_TX, LINK_RX,
-                                 UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
-    ESP_ERROR_CHECK(xplat_link_init(&parser, payload, sizeof payload) ? ESP_OK : ESP_FAIL);
+    ESP_ERROR_CHECK(uart_set_pin(port, LINK_TX, LINK_RX, UART_PIN_NO_CHANGE,
+                                 UART_PIN_NO_CHANGE));
+    ESP_ERROR_CHECK(
+        xplat_link_init(&parser, payload, sizeof payload) ? ESP_OK : ESP_FAIL);
 
     for (;;) {
         size_t length = 0;
         int count = uart_read_bytes(port, &octet, 1, portMAX_DELAY);
         ESP_ERROR_CHECK(count >= 0 ? ESP_OK : ESP_FAIL);
-        if (count == 1 && xplat_link_feed(&parser, octet, &length) == XPLAT_LINK_FRAME) {
-            size_t size = xplat_link_encode(payload, length, reply, sizeof reply);
-            ESP_ERROR_CHECK(size > 0 && uart_write_bytes(port, reply, size) == (int)size
-                            ? ESP_OK : ESP_FAIL);
+        if (count == 1 &&
+            xplat_link_feed(&parser, octet, &length) == XPLAT_LINK_FRAME) {
+            size_t size =
+                xplat_link_encode(payload, length, reply, sizeof reply);
+            ESP_ERROR_CHECK(size > 0 && uart_write_bytes(port, reply, size) ==
+                                            (int)size
+                                ? ESP_OK
+                                : ESP_FAIL);
         }
     }
 }
