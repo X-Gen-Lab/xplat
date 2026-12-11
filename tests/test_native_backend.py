@@ -18,6 +18,45 @@ from xplat_engine.tool_inputs import ToolFiles
 
 
 class NativeBackendTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("gcc") and shutil.which("ar"), "requires GNU compiler and archiver")
+    def test_native_runtime_follows_the_driver_and_rejects_other_link_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            runtime = work / "runtime"
+            runtime.mkdir()
+            archive = runtime / "libgcc.a"
+            obj = work / "routine.o"
+            gcc = shutil.which("gcc")
+            launcher = work / "board-cc"
+            launcher.write_text(f'#!/bin/sh\nexec {shlex.quote(gcc)} {shlex.quote("-B" + str(runtime) + "/")} "$@"\n')
+            launcher.chmod(0o755)
+            env = build_env()
+            config = {"framework": "zephyr"}
+            stage = work / "stage"
+            stage.mkdir()
+
+            def build_archive(value):
+                subprocess.run([gcc, "-x", "c", "-c", "-", "-o", obj],
+                               input=f"int routine(void) {{ return {value}; }}\n", text=True, check=True)
+                subprocess.run(["ar", "rcs", archive, obj], check=True)
+
+            def selected():
+                return native.compiler_runtime_inputs(config, {"cc": launcher, "observed": ToolFiles(env)}, env)
+
+            build_archive(17)
+            previous, runtime_paths = selected()
+            self.assertIn(archive, runtime_paths)
+            build_archive(23)
+            current, _ = selected()
+            self.assertNotEqual(previous["default/libgcc.a"], current["default/libgcc.a"])
+            map_file = stage / "link.map"
+            tools = {"sdk": work / "sdk", "runtime_paths": runtime_paths}
+            map_file.write_text(f"LOAD {archive}\n")
+            native.audit_linker_inputs(map_file, stage, stage, tools)
+            map_file.write_text(f"LOAD {obj}\n")
+            with self.assertRaisesRegex(ValueError, "undeclared native linker input"):
+                native.audit_linker_inputs(map_file, stage, stage, tools)
+
     def test_native_system_headers_are_portable_and_guarded(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)

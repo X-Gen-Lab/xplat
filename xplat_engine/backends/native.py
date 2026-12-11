@@ -17,6 +17,11 @@ from xplat_engine.common import build_env, encoded, file_hash, require, sha
 from xplat_engine.manifest import fields
 
 
+RUNTIME_FILES = ("crt0.o", "crt1.o", "Scrt1.o", "crti.o", "crtn.o", "crtbegin.o", "crtbeginS.o", "crtend.o",
+                 "crtendS.o", "libgcc.a", "libgcc_eh.a", "libgcc_s.so", "libstdc++.a", "libstdc++.so",
+                 "libc.a", "libc.so", "libc_nonshared.a", "libm.a", "libm.so", "libnosys.a")
+
+
 def cmake_string(text):
     require(";" not in text and "]=]" not in text, f"unsupported CMake path: {text!r}")
     return "[=[" + text + "]=]"
@@ -141,6 +146,22 @@ def compiler_include_roots(tools, env):
     return list(dict.fromkeys(roots))
 
 
+def compiler_runtime_inputs(config, tools, env):
+    """Resolve runtime objects in the compiler's supported native multilib modes."""
+    modes = {"default": ()}
+    if config["framework"] == "esp-idf":
+        modes["no-rtti"] = ("-fno-rtti",)
+    records, paths = {}, set()
+    for mode, flags in modes.items():
+        for name in RUNTIME_FILES:
+            candidate = Path(run_text([tools["cc"], *flags, "-print-file-name=" + name], env))
+            if candidate.is_absolute() and candidate.is_file():
+                paths.add(candidate.resolve())
+                records[f"{mode}/{name}"] = tools["observed"].digest(candidate)
+        require(f"{mode}/libgcc.a" in records, f"native compiler did not resolve libgcc.a for {mode}")
+    return records, paths
+
+
 def probe(plan, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -170,6 +191,8 @@ def probe(plan, env):
     include_roots = compiler_include_roots(tools, env)
     include_digests, tools["system_headers"] = include_inputs(include_roots, observed)
     tools["include_digests"] = record["compiler_include_dirs"] = include_digests
+    runtime_digests, tools["runtime_paths"] = compiler_runtime_inputs(config, tools, env)
+    tools["runtime_digests"] = record["compiler_runtime_files"] = runtime_digests
     record.update(python_identity(tools["python"], env))
     return tools, record
 
@@ -368,13 +391,27 @@ def verify_inputs(plan, stage, prepared, tools, env):
     roots = compiler_include_roots(tools, env)
     digests, _ = include_inputs(roots, tools["observed"])
     require(digests == tools["include_digests"], "native compiler header search or contents changed during build")
-    require(sdk_identity(tools["sdk"], native_config(plan)["sdk_commit"], env) == tools["sdk_record"],
+    config = native_config(plan)
+    runtime_digests, runtime_paths = compiler_runtime_inputs(config, tools, env)
+    require((runtime_digests, runtime_paths) == (tools["runtime_digests"], tools["runtime_paths"]),
+            "native compiler runtime search or contents changed during build")
+    require(sdk_identity(tools["sdk"], config["sdk_commit"], env) == tools["sdk_record"],
             "native SDK identity changed during build")
     tools["observed"].verify()
 
 
 def copy_link_map(source, destination, stage, tools):
     destination.write_bytes(normalize_paths(source.read_bytes(), stage, tools))
+
+
+def audit_linker_inputs(map_file, directory, stage, tools):
+    inputs = [(directory / line.removeprefix("LOAD ")).resolve() for line in map_file.read_text().splitlines()
+              if line.startswith("LOAD ")]
+    require(inputs, f"no native linker input records in {map_file.name}")
+    for path in inputs:
+        require(path.is_file() and (path.is_relative_to(stage) or path.is_relative_to(tools["sdk"]) or
+                                   path in tools["runtime_paths"]),
+                f"undeclared native linker input: {path}")
 
 
 def idf_images(build_dir, image):
@@ -402,9 +439,12 @@ def build(plan, stage, prepared, tools, env):
     if native_config(plan)["framework"] == "esp-idf":
         idf_images(build_dir, image)
         map_file = build_dir / "xplat_native.map"
+        bootloader = build_dir / "bootloader"
+        audit_linker_inputs(bootloader / "bootloader.map", bootloader, stage, tools)
     else:
         shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
         map_file = build_dir / "zephyr/zephyr.map"
+    audit_linker_inputs(map_file, build_dir, stage, tools)
     copy_link_map(map_file, image / "link.map", stage, tools)
     return image
 
