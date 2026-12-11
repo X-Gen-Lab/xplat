@@ -327,6 +327,7 @@ xplat_engine/legacy.py
 xplat_engine/link_probes.py
 xplat_engine/manifest.py
 xplat_engine/paths.py
+xplat_engine/plugin_inputs.py
 xplat_engine/product.py
 xplat_engine/reference.py
 xplat_engine/reference_resources.py
