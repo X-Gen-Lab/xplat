@@ -42,4 +42,4 @@ python3 tools/github_plan.py --apply --repo OWNER/REPO
 
 `planning/main-ruleset.json` 定义 main 的 GitHub 规则集，禁止删除和非快进改写，采用保留提交历史的 PR 合并，要求 GitHub Actions 的 `Host contracts and product package` 与 `Compare independent firmware locks and bytes` 两项通过。AI 复核按确切提交在 PR 留档。
 
-2026-12-10 重新查询并提交规则集时，实查仓库为 public，`main.protected=false`，仓库规则集列表为空。本次集成提交规则集时 GitHub 返回 HTTP 403 `Resource not accessible by integration`。有 Administration 写权限的管理员可以在 Settings → Rules → Rulesets 导入该 JSON。也可在确认尚无同名规则时执行 `gh api --method POST repos/X-Gen-Lab/xplat/rulesets --input planning/main-ruleset.json`，再读回规则及启用状态。[拟应用规则](../../planning/main-ruleset.json) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)
+2026-12-11 读回结果为 `main.protected=false`，仓库及 main 生效规则均为空，受限分支保护端点返回 HTTP 403 `Resource not accessible by integration`。SUP-05 需要有 Administration 写权限的仓库维护者部署并读回实际保护。启用独立账号审批前需确认可用审批人，设置必需检查前从实际执行结果读回名称及身份。现有 JSON 是拟应用规则，生效状态以 GitHub 为准。[拟应用规则](../../planning/main-ruleset.json) · [恢复证据](../../evidence/v0.4.1/convergence.md) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)

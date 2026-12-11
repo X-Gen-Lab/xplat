@@ -1019,7 +1019,8 @@
         "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
       ],
       "evidence": [
-        "docs/releases/0.4.1.md"
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "TESTING"
     },
@@ -1036,7 +1037,8 @@
         "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
       ],
       "evidence": [
-        "docs/releases/0.4.1.md"
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "TESTING"
     },
@@ -1053,7 +1055,8 @@
         "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
       ],
       "evidence": [
-        "docs/releases/0.4.1.md"
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "TESTING"
     },
@@ -1070,7 +1073,8 @@
         "核验通知、环境、权利决策、远端保护和同修订 CI。"
       ],
       "evidence": [
-        "docs/releases/0.4.1.md"
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "BLOCKED"
     },
@@ -1090,7 +1094,8 @@
         "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
       ],
       "evidence": [
-        "docs/releases/0.4.1.md"
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "BLOCKED"
     }

@@ -492,6 +492,283 @@
       "problem": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
       "evidence": ".github/workflows/rebuild-targets.yml",
       "state": "FIXED"
+    },
+    {
+      "id": "REC-MATRIX-TESTED-IMAGE",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
+      "evidence": "tests/test_release_matrix.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "1c175e28232cbb86f4e8345a47c16ec1558b8912"
+    },
+    {
+      "id": "REC-G474-CCM-ALIAS",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-04",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "a76cc60f198ab64e9d988871319b20f638d51fa6"
+    },
+    {
+      "id": "REC-UNRESOLVED-BUDGET",
+      "severity": "P1",
+      "task": "XP-052",
+      "problem": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
+      "evidence": "tests/test_gnu_physical_memory.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-04",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "a76cc60f198ab64e9d988871319b20f638d51fa6"
+    },
+    {
+      "id": "REC-GNU-LINKER-PHASE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "7a11ca4c011476161365ecc0e0d74dd2fc300311"
+    },
+    {
+      "id": "REC-WEAK-DEPENDENCY",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
+      "evidence": "tests/test_gnu_module_contracts.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "7a11ca4c011476161365ecc0e0d74dd2fc300311"
+    },
+    {
+      "id": "REC-STAGE-REVISION",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "阶段回执在已审实现发生变化后仍能让工作包通过",
+      "evidence": "tests/test_governance.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-06",
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "84ed47a13d69674e64d8ad106bfb9b33303193f1"
+    },
+    {
+      "id": "REC-P3-QUALIFICATION",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "恢复版本的开放 P3 未参与放行阻塞判定",
+      "evidence": "tests/test_governance.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "84ed47a13d69674e64d8ad106bfb9b33303193f1"
+    },
+    {
+      "id": "REC-HOSTED-JOBS",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "26d087ce3757353484dabcd415f1bcce2de7530b"
+    },
+    {
+      "id": "REC-NATIVE-SBOM",
+      "severity": "P2",
+      "task": "XP-053",
+      "problem": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
+      "evidence": "tests/test_release_sbom.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-02",
+        "INV-06",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "6152993e14075785cb132da42872591dd9e5a81f"
+    },
+    {
+      "id": "REC-SDCC-NOTICE-IDENTITY",
+      "severity": "P1",
+      "task": "XP-053",
+      "problem": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
+      "evidence": "tests/test_product_notices.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-07"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "c5e5c5db66b38e307c84ef41d2dfa26e3b1c32b3"
+    },
+    {
+      "id": "REC-DOC-CONSUMER",
+      "severity": "P2",
+      "task": "XP-054",
+      "problem": "开发指南使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
+      "evidence": "docs/guides/developer.md",
+      "state": "FIXED",
+      "invariants": [
+        "INV-03",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "c9149a89229293f6c81580497f087d2f16a25259"
+    },
+    {
+      "id": "REC-TEST-ATTEMPT",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
+      "evidence": "tests/test_product_composition.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "d0c7d87dab946ea4a072ab40f7e41cf7874aa384"
+    },
+    {
+      "id": "REC-TEST-OWNER",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "235d625bdf834340907cc6f7e4fd06389f3f0e15"
+    },
+    {
+      "id": "REC-EXEC-OBSERVATION-SCOPE",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "df3586bc52af0553b3e02c7496390e76fe1a14bb"
+    },
+    {
+      "id": "REC-POSIX-OUTPUT-EOF",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
+      "evidence": "tests/test_composition_build.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "d0c7d87dab946ea4a072ab40f7e41cf7874aa384"
+    },
+    {
+      "id": "REC-SDCC-LINK-INPUTS",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
+      "evidence": "tests/test_sdcc_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "3b0ad83015360c82582b297058d2bff48f6d6ea0"
+    },
+    {
+      "id": "REC-RELEASE-OBSERVATION",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "发行支持摘要接受只含模型元数据的当前回执",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-05",
+        "INV-06"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "4ab720800d9a87af7b2e3e81075c6ba30d00dbae"
+    },
+    {
+      "id": "REC-MODEL-VERSION-BOUNDS",
+      "severity": "P1",
+      "task": "XP-050",
+      "problem": "模型版本子进程存在无超时或继承未锁定父环境的路径",
+      "evidence": "tests/test_rv32.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-02",
+        "INV-05"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "235d625bdf834340907cc6f7e4fd06389f3f0e15"
+    },
+    {
+      "id": "REC-NATIVE-COMPILER-CLOSURE",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "264136635abe46b011f0574f8bc95dd717e5a083"
+    },
+    {
+      "id": "REC-ESP-UART-MUX",
+      "severity": "P2",
+      "task": "XP-052",
+      "problem": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
+      "evidence": "tests/test_fixture_ownership.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-03",
+        "INV-08"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "6b709571e7ca4a35f3987cebd05fcf992dccc41b"
     }
   ],
   "qualification_scope": {
