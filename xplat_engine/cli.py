@@ -1,5 +1,6 @@
 """Command dispatcher for installed and checkout Host Engine clients."""
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -40,8 +41,20 @@ def _bundle(args, path):
         out = path.parent / "build" / target
     else:
         raise ProjectError("specify --out-dir or select a project")
-    from .build import inspect_bundle
-    result = inspect_bundle(out / "current")
+    from .build import OUTPUT_LOCK, inspect_bundle, output_lock, tested_image
+    verify = getattr(args, "command", None) == "verify"
+    locked = verify and (out / OUTPUT_LOCK).is_file()
+    with output_lock(out, shared=True) if locked else nullcontext():
+        image = (out / "current").resolve()
+        result = inspect_bundle(image)
+        if verify:
+            result["test_current"] = False
+        if locked:
+            try:
+                qualified, _ = tested_image(out)
+                result["test_current"] = qualified == image
+            except (ValueError, OSError):
+                pass  # Integrity verification can also inspect a historical generation.
     if path is not None:
         key = "project/" + path.name
         if (result["ir"]["project_file"] != key or
@@ -114,11 +127,12 @@ def read_command(command, argv, root):
         parser.add_argument("--product", type=Path)
         parser.add_argument("--archive", type=Path)
         parser.add_argument("--sha256", help="independently pinned product archive SHA-256")
+        parser.add_argument("--require-test", action="store_true", help="require a successful current test of a single image")
         parser.set_defaults(command=command, locked=True)
     args = parser.parse_args(argv)
     try:
         if command == "verify" and args.product:
-            if args.project or args.target or not args.archive:
+            if args.project or args.target or args.require_test or not args.archive:
                 raise ProjectError("verify --product requires --archive and accepts no single-target selection")
             return product_action(args, root)
         if command == "verify" and (args.archive or args.sha256):
@@ -136,7 +150,10 @@ def read_command(command, argv, root):
         elif command in ("inspect", "verify"):
             result = _bundle(args, path)
             if command == "verify":
-                _emit({"verified": True, "target": result["ir"]["target"], "files": result["manifest"]["files"]})
+                if args.require_test and not result["test_current"]:
+                    raise ProjectError("the selected image has no successful current test")
+                _emit({"verified": True, "test_current": result["test_current"],
+                       "target": result["ir"]["target"], "files": result["manifest"]["files"]})
             else:
                 _emit(result["resources"] if args.memory else result)
         else:

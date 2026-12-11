@@ -41,4 +41,4 @@ def execute(plan, image, platform_root, env):
     if result.returncode or actual != list(expected.values()):
         raise ValueError(f"RV32 symbols {list(expected)}: expected {list(expected.values())}, observed {actual}\n{result.stdout[-1800:]}")
     version = subprocess.check_output([renode, "--version"], text=True).splitlines()[0]
-    return {"level": "model", "scope": "RV32IMAC CPU and memory", "executor": version, "symbols": expected}
+    return {"passed": True, "level": "model", "scope": "RV32IMAC CPU and memory", "executor": version, "symbols": expected}

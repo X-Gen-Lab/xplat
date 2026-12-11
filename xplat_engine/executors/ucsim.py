@@ -129,5 +129,5 @@ def execute(plan, image, platform_root, env):
     cases = [run_case(case, config, link_map, region, runner, image, env)
              for case in replay_cases(config, image.parent)]
     version = subprocess.check_output([runner, "-v"], text=True, env=env, stderr=subprocess.STDOUT).strip()
-    return {"level": "model", "executor": "ucsim", "version": version.rsplit(": ", 1)[-1],
+    return {"passed": True, "level": "model", "executor": "ucsim", "version": version.rsplit(": ", 1)[-1],
             "executable_sha256": hashlib.sha256(runner.read_bytes()).hexdigest(), "cpu": config["cpu"], "cases": cases}

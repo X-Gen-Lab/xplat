@@ -97,12 +97,63 @@ class CompositionBuildTests(unittest.TestCase):
         self.invoke("test")
         image = (self.out / "current").resolve()
         for report in (None, {}, {"level": "host"}, {"level": "model", "passed": True},
+                       {"level": "host", "command": "test"}, {"level": "model", "passed": True, "samples": []},
+                       {"level": "model", "passed": True, "samples": float("nan")},
                        {"level": "host", "exit_code": 23}, {"level": "host", "exit_code": False},
                        {"level": "host", "exit_code": 0, "passed": False}):
             with self.subTest(report=report), patch("xplat_engine.executors.host.execute", return_value=report):
                 with self.assertRaisesRegex(ValueError, "executor"):
                     self.invoke("test", locked=True)
                 self.assertEqual((self.out / "current").resolve(), image)
+                self.assertFalse((self.out / ".xplat-tested-image.json").exists())
+
+    def test_executor_must_not_change_the_tested_payload(self):
+        self.invoke("test")
+        previously_tested = (self.out / "current").resolve()
+
+        def changed(plan, image, platform_root, env):
+            (image / "app.elf").write_bytes(b"changed after execution")
+            return {"level": "host", "exit_code": 0}
+
+        with patch("xplat_engine.executors.host.execute", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "executor changed the tested image"):
+                self.invoke("test", locked=True)
+        self.assertEqual((self.out / "current").resolve(), previously_tested)
+
+    def test_host_signal_and_timeout_disqualify_superseded_observation(self):
+        import signal
+
+        flag = self.root / "action"
+        self.provider.write_text(
+            "#include <signal.h>\n#include <stdio.h>\nint check(void) {\n"
+            f' FILE *mode = fopen("{flag}", "r");\n'
+            " if (!mode) return 0;\n"
+            " const int action = fgetc(mode); fclose(mode);\n"
+            " if (action == 's') raise(SIGTERM);\n"
+            " if (action == 't') for (;;) {}\n"
+            " return 31;\n}\n")
+        def timed(project, root, **kwargs):
+            plan, paths = self.resolved(project, root, **kwargs)
+            plan["test"]["timeout_seconds"] = 1
+            return plan, paths
+
+        self.invoke("test", resolver=timed)
+        current = (self.out / "current").resolve()
+        cli = [sys.executable, ROOT / "xplat.py", "verify", "--out-dir", self.out, "--require-test"]
+        self.assertEqual(subprocess.run(cli, capture_output=True).returncode, 0)
+        for mode, error, status in (("e", subprocess.CalledProcessError, 31),
+                                    ("s", subprocess.CalledProcessError, -signal.SIGTERM),
+                                    ("t", subprocess.TimeoutExpired, None)):
+            flag.write_text(mode)
+            with self.subTest(mode=mode), self.assertRaises(error) as caught:
+                self.invoke("test", locked=True)
+            if status is not None:
+                self.assertEqual(caught.exception.returncode, status)
+            self.assertEqual((self.out / "current").resolve(), current)
+            self.assertNotEqual(subprocess.run(cli, capture_output=True).returncode, 0)
+        flag.unlink()
+        self.invoke("test", locked=True)
+        self.assertEqual(subprocess.run(cli, capture_output=True).returncode, 0)
 
     def test_staged_sources_have_reproducible_timestamps(self):
         self.provider.write_text('#include <string.h>\nint check(void) {'

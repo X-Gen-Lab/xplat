@@ -7,6 +7,8 @@ from pathlib import PurePosixPath
 import re
 import tarfile
 
+from xplat_engine.executors import validate_report
+
 
 @dataclass(frozen=True)
 class Layout:
@@ -118,6 +120,7 @@ def summaries(version, revision, matrix, reports, coverage, sdk, product):
     for target, row in sorted(matrix["targets"].items()):
         measurement = reports[target]
         obs, plan, tools = measurement["observation"], measurement["plan"], measurement["tools"]
+        validate_report(obs)
         if row["execution"] != obs["level"] or obs["level"] not in ("host", "model"):
             raise ValueError(f"execution level mismatch for {target}")
         cc = tools.get("gcc", tools.get("cc", {})).get("version", tools.get("version"))

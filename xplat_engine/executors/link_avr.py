@@ -36,5 +36,5 @@ def execute(plan, image, platform_root, env):
                                                "--elf", elf, "--vectors", vectors], text=True, env=env, timeout=45)
         timeout_run = subprocess.check_output([work / "activity", elf], text=True, env=env, timeout=30)
     print(vectors_run + timeout_run, end="")
-    return {"level": "model", "model": "simavr-atmega328p",
+    return {"passed": True, "level": "model", "model": "simavr-atmega328p",
             "vector_results": vectors_run.splitlines(), "activity_result": timeout_run.splitlines()[-1]}

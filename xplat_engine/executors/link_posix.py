@@ -77,5 +77,5 @@ def execute(plan, image, platform_root, env):
         child.stdin.close()
     for obs in observations:
         print(f"PASS {obs['case']} echo=[{obs['echo']}]")
-    return {"level": "host", "model": "linux-posix", "vectors_sha256": hashlib.sha256(vectors).hexdigest(),
+    return {"passed": True, "level": "host", "model": "linux-posix", "vectors_sha256": hashlib.sha256(vectors).hexdigest(),
             "observations": observations}

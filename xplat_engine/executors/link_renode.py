@@ -15,5 +15,5 @@ def execute(plan, image, platform_root, env):
                                      env=env, text=True, timeout=100)
     print(result, end="")
     version = subprocess.check_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
-    return {"level": "model", "model": "renode-nucleo-g474re", "model_version": version,
+    return {"passed": True, "level": "model", "model": "renode-nucleo-g474re", "model_version": version,
             "vector_results": result.splitlines()}

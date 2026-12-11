@@ -143,6 +143,13 @@ class ProductCompositionTests(unittest.TestCase):
         notice.write_bytes(b"Updated component notice\n")
         with self.assertRaisesRegex(ValueError, "notice changed"):
             self.act("package", locked=True)
+        with self.assertRaisesRegex(ValueError, "notice changed"):
+            self.act("test", locked=True)
+        notice.write_bytes(b"Component notice\n")
+        with self.assertRaisesRegex(ValueError, "successful current test"):
+            self.act("package", locked=True)
+        self.act("test", locked=True)
+        self.assertEqual(self.act("package", locked=True).read_bytes(), archive.read_bytes())
         self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), trusted)
         notice.unlink()
         self.act("verify", archive=archive, expected_sha256=trusted)

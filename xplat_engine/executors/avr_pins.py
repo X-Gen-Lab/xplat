@@ -29,5 +29,5 @@ def execute(plan, image, platform_root, env):
     if (ddr, value) != (spec["ddr"], spec["value"]):
         raise ValueError(f"observed DDR{port}={ddr:#04x}, PORT{port}={value:#04x}, "
                          f"expected {spec['ddr']:#04x}, {spec['value']:#04x}")
-    return {"level": "model", "model": "simavr-atmega328p", "cycles": int(cycles),
+    return {"passed": True, "level": "model", "model": "simavr-atmega328p", "cycles": int(cycles),
             "observed": {"port": port, "ddr": ddr, "value": value}}

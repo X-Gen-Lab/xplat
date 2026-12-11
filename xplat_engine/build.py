@@ -1,5 +1,6 @@
 """Freeze resolved inputs, execute a registered backend and publish an image atomically."""
 import fcntl
+from contextlib import ExitStack, contextmanager
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -17,6 +18,8 @@ from .executors import validate_report
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
 LOCK_FORMAT = "xplat-build-lock-v2"
 IMAGE_FORMAT = "xplat-build-image-v2"
+TEST_PROOF = ".xplat-tested-image.json"
+OUTPUT_LOCK = ".xplat-build.lock"
 GENERATED_METADATA = {"manifest.json", "build-ir.json", "composition.json", "platform.lock",
                       "resources.json", "test-result.json"}
 
@@ -136,6 +139,33 @@ def publish(out, stage, plan, lock, image):
     pointer = stage / "next-state"
     pointer.symlink_to(Path("generations") / dest.name)
     os.replace(pointer, out / ".composition-state")
+    return bundle
+
+
+@contextmanager
+def output_lock(out, *, shared=False):
+    with (out / OUTPUT_LOCK).open("r" if shared else "a") as gate:
+        fcntl.flock(gate, fcntl.LOCK_SH if shared else fcntl.LOCK_EX)
+        yield
+
+
+def tested_image(out):
+    """Read the current qualification while the caller holds this output's lock."""
+    proof = out / TEST_PROOF
+    require(proof.is_file() and not proof.is_symlink(), "no successful current test; run test again")
+    entry = read_json(proof)
+    generation = entry.get("image", "")
+    require(isinstance(generation, str) and re.fullmatch(r"image-[a-f0-9]{64}", generation),
+            "invalid tested image identity")
+    image = out / "generations" / generation
+    require(image.is_dir() and not image.is_symlink(), "missing tested image generation")
+    inspect_bundle(image)
+    require(generation == "image-" + sha(encoded(inventory(image))), "tested image generation differs")
+    require(file_hash(out / "platform.lock") == file_hash(image / "platform.lock"),
+            "tested image belongs to a different lock")
+    report = read_json(image / "test-result.json")
+    validate_report(report, require_status=True)
+    return image, report
 
 
 def read_frozen(out, args, project_root, project_path):
@@ -205,6 +235,8 @@ def inspect_bundle(path):
                         f"composition ZIP digest mismatch: {member}")
     usage = read_json(path / "resources.json")
     check_budget(ir, usage)
+    if "test-result.json" in files:
+        validate_report(read_json(path / "test-result.json"))
     return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock}
 
 
@@ -221,9 +253,12 @@ def run(args, project_path, platform_root):
     out.mkdir(parents=True, exist_ok=True)
     command = args.command
     require(command in {"configure", "build", "test", "simulate", "package"}, f"unknown composition action: {command}")
-    with (out / ".xplat-build.lock").open("a") as gate, tempfile.TemporaryDirectory(dir=out) as scratch:
-        fcntl.flock(gate, fcntl.LOCK_EX)
-        stage = Path(scratch)
+    execute = command in {"test", "simulate"}
+    with output_lock(out), ExitStack() as cleanup:
+        proof = out / TEST_PROOF
+        if execute:
+            proof.unlink(missing_ok=True)
+        stage = Path(cleanup.enter_context(tempfile.TemporaryDirectory(dir=out)))
         if args.locked or (command != "configure" and (out / "platform.lock").exists()):
             plan, prior = read_frozen(out, args, roots["project"], project_path)
             paths = None
@@ -235,11 +270,12 @@ def run(args, project_path, platform_root):
         target = plan["target"]
         backend, backend_id = plugin("backends", plan["build"]["backend"])
         executor_name = plan["test"]["executor"]
-        execute = command in {"test", "simulate"}
         require(not execute or executor_name, f"no composition test executor for {target}")
         identities = {"build": backend_id}
+        test_tool_identity = None
         if executor_name:
             executor, identities["test"] = plugin("executors", executor_name)
+            test_tool_identity = getattr(executor, "tool_identity", None)
         env = dict(build_env(), TZ="UTC")
         ir_bytes = encoded(plan)
         header = {"format": LOCK_FORMAT, "plan_sha256": sha(ir_bytes), "inputs": plan["inputs"],
@@ -249,6 +285,8 @@ def run(args, project_path, platform_root):
                 require(prior.get(key) == value, f"composition lock mismatch: {key}")
         stage_plan(plan, paths, roots, stage, int(env["SOURCE_DATE_EPOCH"]))
         tools, header["tools"] = backend.probe(plan, env)
+        if test_tool_identity is not None:
+            header["tools"] = dict(header["tools"], executor=test_tool_identity(plan, env))
         if prior is not None:
             require(prior.get("tools") == header["tools"], "composition lock mismatch: tools")
         prepared, header["compiler_headers"] = backend.prepare(plan, stage, tools, env)
@@ -269,8 +307,14 @@ def run(args, project_path, platform_root):
             check_budget(plan, usage)
             (image / "resources.json").write_bytes(encoded(usage))
             if execute:
+                before = inventory(image)
                 result = getattr(executor, "execute", executor)(plan, image, roots["platform"], env)
-                validate_report(result)
+                validate_report(result, require_status=True)
+                if test_tool_identity is not None:
+                    require(test_tool_identity(plan, env) == header["tools"]["executor"],
+                            "executor tools changed during the test")
+                require(all(p.is_file() and not p.is_symlink() for p in image.iterdir()) and
+                        inventory(image) == before, "executor changed the tested image")
                 (image / "test-result.json").write_bytes(encoded(result))
             (image / "platform.lock").write_bytes(lock)
             (image / "build-ir.json").write_bytes(ir_bytes)
@@ -278,5 +322,9 @@ def run(args, project_path, platform_root):
             (image / "manifest.json").write_bytes(encoded({"format": IMAGE_FORMAT, "files": inventory(image)}))
             if command == "package":
                 package(image, plan["name"])
-        publish(out, stage, ir_bytes, lock, image)
+        bundle = publish(out, stage, ir_bytes, lock, image)
+        if execute:
+            pending = stage / "tested-image"
+            pending.write_bytes(encoded({"image": bundle.name}))
+            os.replace(pending, proof)
     print(f"{command} {target} OK: {out / ('platform.lock' if command == 'configure' else 'current')}")

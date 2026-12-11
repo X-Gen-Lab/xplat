@@ -126,5 +126,5 @@ def execute(plan, image, platform_root, env):
     expected = [step["output"] for step in steps]
     if captures != expected:
         raise ValueError(f"{runner} stream outputs {captures}, expected {expected}")
-    return {"level": "host" if runner == "posix" else "model", "runner": runner,
+    return {"passed": True, "level": "host" if runner == "posix" else "model", "runner": runner,
             "vectors_sha256": plan["inputs"][plan["test"]["files"]["vectors"]], "captures": captures}

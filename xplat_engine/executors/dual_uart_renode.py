@@ -32,6 +32,6 @@ def execute(plan, image, platform_root, env):
            "--expected-bytes", *map(str, octets), "--expected-divisors", *map(str, divisors)]
     result = subprocess.check_output(cmd, env=env, timeout=90, text=True)
     version = subprocess.check_output([renode, "--version"], env=env, timeout=20, text=True).splitlines()[0]
-    return {"level": "model", "model": "renode-nucleo-g474re", "model_version": version,
+    return {"passed": True, "level": "model", "model": "renode-nucleo-g474re", "model_version": version,
             "capture": result.strip(), "uart1": {"octet": octets[0], "divisor": divisors[0]},
             "uart2": {"octet": octets[1], "divisor": divisors[1]}}
