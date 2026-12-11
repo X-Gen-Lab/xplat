@@ -5,7 +5,12 @@ import subprocess
 import sys
 
 
+from xplat_engine.executors import program_identity
 from xplat_engine.fixture import model_access
+
+def tool_identity(plan, env):
+    return program_identity(env, os.environ.get("RENODE", "renode"))
+
 
 def execute(plan, image, platform_root, env):
     model_access(plan, ("nucleo-g474re", "contract-v1"), observe=("uart.USART1", "uart.USART2"),

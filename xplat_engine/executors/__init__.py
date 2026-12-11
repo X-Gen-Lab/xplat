@@ -1,7 +1,24 @@
 """An executor runs an already linked image and returns its observed test evidence."""
 import json
+from pathlib import Path
+import shutil
+
+from xplat_engine.common import file_hash
 
 REPORT_METADATA = {"level", "passed", "executor", "model", "model_version", "runner", "scope", "version", "command"}
+
+
+def model_program(env, *names):
+    for name in names:
+        selected = shutil.which(name, path=env["PATH"])
+        if selected:
+            return Path(selected).absolute()
+    return None
+
+
+def program_identity(env, *names):
+    selected = model_program(env, *names)
+    return {"command": selected.name, "sha256": file_hash(selected)} if selected else {"available": False}
 
 
 def contains_observation(value):

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 
 
+from xplat_engine.executors import program_identity
 from xplat_engine.fixture import model_access
 
 def linked_ram_address(plan, link_map, name, width):
@@ -21,6 +22,10 @@ def linked_ram_address(plan, link_map, name, width):
             start + size <= region["origin"] + region["size"] for region in plan["hardware"]["memory"].values()):
         raise ValueError(f"{name}: RV32 probe exceeds the linked RAM object")
     return address
+
+
+def tool_identity(plan, env):
+    return program_identity(env, "renode")
 
 
 def execute(plan, image, platform_root, env):

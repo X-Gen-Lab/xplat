@@ -5,8 +5,13 @@ import subprocess
 import tempfile
 
 from xplat_engine.executors.link_avr import compile_probe
+from xplat_engine.executors.link_avr import tool_identity as simavr_identity
 from xplat_engine.link_probes import probe_file
 from xplat_engine.fixture import model_access
+
+
+def tool_identity(plan, env):
+    return simavr_identity(plan, env)
 
 
 def execute(plan, image, platform_root, env):

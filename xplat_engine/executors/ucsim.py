@@ -2,9 +2,9 @@
 import hashlib
 from pathlib import Path
 import re
-import shutil
 import subprocess
 
+from xplat_engine.executors import model_program, program_identity
 from xplat_engine.fixture import model_access
 
 SPACES = {
@@ -152,11 +152,15 @@ def run_case(case, config, prepared, runner, image, env):
     return {"id": case["id"], "observations": actual}
 
 
+def tool_identity(plan, env):
+    return program_identity(env, "ucsim_51", "s51")
+
+
 def execute(plan, image, platform_root, env):
     config = plan["test"]
     if config.get("cpu") not in ("C52", "52", "C51", "51"):
         raise ValueError("unsupported uCsim CPU model")
-    runner = shutil.which("ucsim_51", path=env["PATH"]) or shutil.which("s51", path=env["PATH"])
+    runner = model_program(env, "ucsim_51", "s51")
     if not runner:
         raise ValueError("missing 8051 instruction executor: install ucsim_51 or s51")
     runner = Path(runner).resolve()

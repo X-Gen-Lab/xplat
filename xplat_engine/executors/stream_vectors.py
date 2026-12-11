@@ -10,7 +10,8 @@ import subprocess
 import tempfile
 import time
 
-from xplat_engine.executors.link_avr import compile_probe
+from xplat_engine.executors import program_identity
+from xplat_engine.executors.link_avr import compile_probe, tool_identity as simavr_identity
 from xplat_engine.link_probes import probe_file
 from xplat_engine.fixture import model_access
 from xplat_engine.manifest import read_document
@@ -113,6 +114,15 @@ def model_capture(runner, steps, plan, image, env):
                 raise ValueError("stream consumer exceeded the output limit")
             result.append(output.hex())
         return result
+
+
+def tool_identity(plan, env):
+    runner = plan["test"].get("runner")
+    if runner == "simavr":
+        return simavr_identity(plan, env)
+    if runner == "renode":
+        return program_identity(env, "renode")
+    return {}
 
 
 def execute(plan, image, platform_root, env):
