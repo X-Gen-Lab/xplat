@@ -452,6 +452,22 @@
       "problem": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
       "evidence": "xplat_engine/product.py",
       "state": "FIXED"
+    },
+    {
+      "id": "REC-PLUGIN-PATH",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
+      "evidence": "tests/test_plugin_inputs.py",
+      "state": "FIXED"
+    },
+    {
+      "id": "REC-RELEASE-ENTRY",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
+      "evidence": "tests/test_software_release.py",
+      "state": "FIXED"
     }
   ],
   "qualification_scope": {

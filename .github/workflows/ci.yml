@@ -71,5 +71,5 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Apply the unmodified candidate gate to the pushed revision
+      - name: Check authorization and sign-off for the pushed revision
         run: python3 tools/governance.py candidate --revision "$GITHUB_SHA"

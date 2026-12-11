@@ -14,6 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 from release_layout import build_sdk, sdk_members, summaries, target_evidence, unpack_sdk
 from release_matrix import encoded
 from release_sbom import Source, generate

@@ -2,6 +2,7 @@
 from hashlib import sha256
 import io
 import json
+import subprocess
 import sys
 from pathlib import Path
 import tarfile
@@ -18,6 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_release_entry_is_callable_from_a_clean_interpreter(self):
+        with tempfile.TemporaryDirectory() as elsewhere:
+            process = subprocess.run([sys.executable, "-I", ROOT / "tools/software_release.py", "--help"],
+                                     cwd=elsewhere, capture_output=True, text=True)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertIn("--native-evidence", process.stdout)
+
     def test_platform_and_product_versions_evolve_independently(self):
         source = {"VERSION": b"4.2.1\n", "examples/robot/product.json": b'{"id":"robot-lab","version":"1.6.0"}'}
         layout = Layout.read(source.__getitem__)
