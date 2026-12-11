@@ -798,6 +798,21 @@
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "3fe76c099e309533e5c45ce0dc5c5b49ccb928d4"
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "severity": "P1",
+      "task": "XP-054",
+      "problem": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
+      "evidence": ".github/workflows/native-adapters.yml",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-06"
+      ],
+      "observed_at": "eed0577be0763138c49b15d412232080cc241213",
+      "fix_candidate": "a35407d94f03addb21fac26ba3a9ee5ccd0beeb8"
     }
   ],
   "qualification_scope": {

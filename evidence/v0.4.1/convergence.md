@@ -13,6 +13,10 @@
 | 独立仓外消费者 | 独立会话在固定 Ubuntu 环境用 sdist 构出并安装 wheel，运行五类仓外场景。46 条命令成功、10 条预期拒绝。双成员产品实测 Linux Host 与 ATmega328P 模型，强制成员退出 23 后拒绝封包并保留历史 ZIP，恢复后包字节相同。另从安装前缀独立链接 C SDK。观察仅绑定基线及当时工件。[官方消费回放入口](../v0.4/independent-qa/README.md) |
 | 基线缺陷复核 | 独立会话逐项核对 49 个条目，包含原版与恢复版的执行失败、实际 ELF 地址、UART 契约、旧安装入口、静态依赖和阶段签收对照。原复现材料缺失的条目保留证据限制。`FIXED` 等待符合治理要求的独立关闭。[正式台账](../../planning/iteration.json) · [关闭与签收条件](../../docs/development/governance.md) |
 
+## 托管输入漂移
+
+`eed0577be0763138c49b15d412232080cc241213` 的两条 Zephyr 作业均实际执行成功，输出与观察相同。同名托管镜像的外部编译头目录摘要只在一处不同，经 Lock 和镜像清单传播到候选资产，比较作业因此拒绝。定位到目录摘要，具体文件未保留。修复复用签名软件包快照脚本，把原生宿主迁入固定镜像。该失败由 REC-HOSTED-NATIVE-INPUT-DRIFT 跟踪。[实际比较作业](https://github.com/X-Gen-Lab/xplat/actions/runs/48742743278/job/149842804753) · [固定原生环境](../../.github/workflows/native-adapters.yml)
+
 ## 当前复验入口
 
 | 工作包 | 主要证据入口 |
