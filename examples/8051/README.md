@@ -2,7 +2,7 @@
 
 参考目标为 AT89S52，使用 SDCC 的 MCS-51 small 内存模型。芯片有 8 KiB 程序 Flash 和 256 B 内部 RAM。本参考板描述另选外接 256 B XDATA，地址从 0 起。硬件包是链接范围的权威输入。参考板的实际供电、外部总线接线及烧录仍待实物验证。[器件手册](https://ww1.microchip.com/downloads/en/DeviceDoc/doc1919.pdf) · [SoC](../../platform/hardware/socs/at89s52.json) · [板卡](../../platform/hardware/boards/at89s52-xram-ref/contract-v1.json)
 
-工程从 CODE 空间显式读取 ROM 向量，CRC 运算复用 `foundation.crc16`。编译器在翻译时检查 CODE/DATA/IDATA/XDATA 专用指针分别占 2/1/1/2 字节，通用指针占 3 字节。程序从一个 16 位 DATA 对象中读取低位与高位字节，检查当前编译器的小端 ABI。结果高字节落在 DATA，低字节落在 IDATA，输入包和终态位于 XDATA。DATA 和 IDATA 的低 128 字节共用物理存储。[ROM 读取契约](../../platform/contracts/memory/8051/xp_mcs51_rom.h) · [业务源码](check.c)
+工程从 CODE 空间显式读取 ROM 向量，CRC 运算复用 `foundation.crc16`。编译器在翻译时检查 CODE/DATA/IDATA/XDATA 专用指针分别占 2/1/1/2 字节，通用指针占 3 字节。程序从一个 16 位 DATA 对象中读取低位与高位字节，检查当前编译器的小端 ABI。结果高字节落在 DATA，低字节落在 IDATA，输入包和终态位于 XDATA。DATA 和 IDATA 的低 128 字节共用物理存储。[ROM Provider 接口](../../platform/providers/bsp/mcs51-rom/include/xp_mcs51_rom.h) · [业务源码](check.c)
 
 ## 仓外构建与测试
 

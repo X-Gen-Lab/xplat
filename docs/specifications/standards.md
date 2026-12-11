@@ -9,7 +9,7 @@
 | 构建与执行 | GNU Host/AVR/Arm/RISC-V、SDCC 或固定版本的原生 SDK 按注册目标选择。Make、CMake、Ninja 是适用工程的工具。simavr、Renode、uCsim、Espressif QEMU 与 native_sim 各有观测边界。 |
 | 工程资料 | UTF-8、LF、Markdown、Mermaid、机器可读 JSON 证据。C 接口在头文件使用 Doxygen 兼容注释。仓库样式检查和 clang-format 版本由贡献规范锁定。[工程规范](../../CONTRIBUTING.md) |
 
-编写可移植数据格式时，定义线上的 octet 顺序、长度与校验。用显式编码和解码访问字段；Harvard/分离地址空间用目标 ROM 引用。组件需要 8 位 octet 或 `uint8_t` 时声明 ABI，无法提供该语义的目标在解析或编译中拒绝该组件。[组件 SDK](link-v1.md) · [8051 地址空间契约](../../platform/contracts/memory/8051/xp_mcs51_rom.h)
+编写可移植数据格式时，定义线上的 octet 顺序、长度与校验。用显式编码和解码访问字段；Harvard/分离地址空间用目标 ROM 引用。组件需要 8 位 octet 或 `uint8_t` 时声明 ABI，无法提供该语义的目标在解析或编译中拒绝该组件。[组件 SDK](link-v1.md) · [8051 ROM Provider 接口](../../platform/providers/bsp/mcs51-rom/include/xp_mcs51_rom.h)
 
 ## 标识和文件名
 
