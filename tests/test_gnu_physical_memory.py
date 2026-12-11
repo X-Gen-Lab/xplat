@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from xplat_engine.backends import gnu
+from xplat_engine.build import check_budget
 from xplat_engine.common import build_env
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,89 @@ def region(space, origin, size, usage="sram"):
 
 
 class PhysicalAddresses(unittest.TestCase):
+    def test_unmapped_elf_cannot_supply_a_freestanding_ram_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "main.c").write_text("volatile char input[64]; int main(void) { return input[0]; }")
+            subprocess.run(["gcc", "main.c", "-o", "app.elf"], cwd=work, check=True)
+            layout = plan({})
+            layout.update(target="external", domain="bare", budget={"static_ram_bytes": 1024})
+            layout["build"]["config"]["memory_regions"] = {}
+            args = layout, work, {"objdump": "objdump"}, build_env()
+
+            resources = gnu.inspect(*args)
+            self.assertIn("unresolved", resources["physical_bank_accounting"])
+            bss = next(row for row in resources["sections"] if row["name"] == ".bss")
+            self.assertGreaterEqual(bss["size"], 64)
+            self.assertFalse(bss["placements"])
+            with self.assertRaisesRegex(ValueError, "cannot measure required budget static_ram_bytes"):
+                check_budget(layout, resources)
+
+            layout["domain"] = "posix"
+            resources = gnu.inspect(*args)
+            self.assertGreaterEqual(resources["static_ram_bytes"], 64)
+            check_budget(layout, resources)
+
+    @unittest.skipUnless(shutil.which("arm-none-eabi-gcc") and shutil.which("arm-none-eabi-objdump"),
+                         "GNU Arm cross-compiler required")
+    def test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "main.c").write_text(
+                '__attribute__((section(".second"))) char second[4096];\n'
+                '__attribute__((section(".fast"))) char fast[96];\n'
+                '__attribute__((section(".mirror"))) char mirror[96];\n'
+                'int main(void) { return 0; }\n')
+            (work / "component.json").write_text(json.dumps({
+                "schema": 2, "kind": "component", "id": "memory.consumer", "version": "1.0.0",
+                "sources": ["main.c"], "headers": [], "dependencies": [],
+                "requires": {}, "provides": {}, "uses": [],
+            }))
+            target = json.loads((ROOT / "hardware/targets/g474-bare.json").read_text())
+            target.update(id="memory-g474", sources=["@xplat/ports/g474/startup.c"], files={"linker": "memory.ld"})
+            target["config"]["memory_regions"]["ram"].extend(["SRAM2", "CCM", "CCM_ALIAS"])
+            (work / "target.json").write_text(json.dumps(target))
+            project = {"schema": 2, "name": "memory-g474", "target": "memory-g474", "profile": "standard",
+                       "application": "memory.consumer", "manifests": ["component.json"],
+                       "target_manifests": ["target.json"], "providers": {}}
+            script = (ROOT / "ports/g474/g474.ld").read_text().replace(
+                "    RAM (rwx)", "    SRAM2 (rw) : ORIGIN = 0x20014000, LENGTH = 16K\n"
+                "    CCM (rw) : ORIGIN = 0x10000000, LENGTH = 32K\n"
+                "    CCM_ALIAS (rw) : ORIGIN = 0x20018000, LENGTH = 32K\n    RAM (rwx)")
+
+            def build(sections, budget):
+                (work / "project.json").write_text(json.dumps(dict(project, budget=budget)))
+                (work / "memory.ld").write_text(script.replace("    ASSERT", sections + "\n    ASSERT"))
+                cli = [sys.executable, ROOT / "xplat.py"]
+                subprocess.run([*cli, "configure"], cwd=work, capture_output=True, check=True)
+                return subprocess.run([*cli, "build", "--locked"], cwd=work, capture_output=True, text=True)
+
+            fast = "    .fast (NOLOAD) : { KEEP(*(.fast)) } >CCM"
+            mirror = "    .mirror (NOLOAD) : { KEEP(*(.mirror)) } >CCM_ALIAS"
+            second = "    .second (NOLOAD) : { KEEP(*(.second)) } >SRAM2"
+            limited = build(fast, {"static_ram_bytes": 0})
+            self.assertNotEqual(limited.returncode, 0)
+            self.assertIn("measured 96 bytes exceeds budget 0", limited.stderr)
+
+            linked = build(second + "\n" + mirror, {"static_ram_bytes": 4192})
+            self.assertEqual(linked.returncode, 0, linked.stderr)
+            current = work / "build/memory-g474/current"
+            saved = current.resolve()
+            report = json.loads((current / "resources.json").read_bytes())
+            self.assertEqual(report["static_ram_bytes"], 4192)
+            sections = {row["name"]: row for row in report["sections"]}
+            self.assertEqual(sections[".second"]["placements"], [
+                dict(kind="VMA", address=0x20014000, size=4096, space="unified",
+                     window="sram2", bank="sram2", offset=0, role="ram")])
+            self.assertEqual(sections[".mirror"]["placements"], [
+                dict(kind="VMA", address=0x20018000, size=96, space="unified",
+                     window="ccm-bus-alias", bank="ccm", offset=0, role="ram")])
+
+            double = build(fast + "\n" + mirror, {})
+            self.assertNotEqual(double.returncode, 0)
+            self.assertIn("overlap in physical bank ccm", double.stderr)
+            self.assertEqual(current.resolve(), saved)
+
     def test_second_physical_ram_bank_is_in_the_linked_budget(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)

@@ -364,5 +364,5 @@ def inspect(plan, image, tools, env):
               "stack_reservation_bytes": None, "heap_reservation_bytes": None,
               "stack_peak_bytes": None, "heap_peak_bytes": None}
     if native_config(plan)["framework"] == "esp-idf":
-        return {**report, "flash_bytes": (image / "app.bin").stat().st_size, "scope": "ESP-IDF application binary"}
+        return {**report, "application_bytes": (image / "app.bin").stat().st_size, "scope": "ESP-IDF application binary"}
     return {**report, "executable_bytes": elf.stat().st_size, "scope": "Zephyr native-sim process"}

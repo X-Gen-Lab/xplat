@@ -11,6 +11,7 @@ import unittest
 
 from ports.esp32s3.qemu_probe import finish_model
 from xplat_engine.backends import native
+from xplat_engine.build import check_budget
 from xplat_engine.executors import esp32s3_qemu
 
 
@@ -124,7 +125,7 @@ class NativeBackendTests(unittest.TestCase):
             (image / "program.c").write_text("volatile char buffer[64]; int main(void) { return buffer[0]; }")
             subprocess.run(["gcc", "program.c", "-o", "app.elf"], cwd=image, check=True)
             (image / "app.bin").write_bytes(b"fixture")
-            for framework, metric in (("zephyr", "executable_bytes"), ("esp-idf", "flash_bytes")):
+            for framework, metric in (("zephyr", "executable_bytes"), ("esp-idf", "application_bytes")):
                 cfg = dict(framework=framework, sdk_commit="0" * 40, board="fixture", requires=[])
                 usage = native.inspect({"build": {"config": cfg, "files": {}}}, image,
                                        {"objdump": shutil.which("objdump")}, os.environ)
@@ -134,7 +135,10 @@ class NativeBackendTests(unittest.TestCase):
                 self.assertGreaterEqual(bss["size"], 64)
                 self.assertEqual(bss["file_payload_bytes"], 0)
                 self.assertIn("unresolved", usage["physical_bank_accounting"])
-                self.assertNotIn("static_ram_bytes", usage)
+                for field in ("flash_bytes", "static_ram_bytes"):
+                    self.assertNotIn(field, usage)
+                    with self.assertRaisesRegex(ValueError, f"cannot measure required budget {field}"):
+                        check_budget({"budget": {field: 1000000}}, usage)
                 self.assertIsNone(usage["stack_peak_bytes"])
 
     def test_source_inventory_rejects_missing_or_extra_project_unit(self):

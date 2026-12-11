@@ -360,7 +360,12 @@ def inspect(plan, image, tools, env):
     high_water = {region: region[0] for region in regions}
     occupied = {}
     sections = []
-    totals = {"static_ram_bytes": 0, "load_bytes": 0}
+    totals = {"load_bytes": 0}
+    process = not windows and not regions and plan.get("domain") == "posix"
+    if process:
+        totals["static_ram_bytes"] = 0
+    elif not windows:
+        totals["physical_bank_accounting"] = "unresolved: no hardware memory map"
     for section in allocated_elf_sections(tools["objdump"], image / "app.elf", env):
         sections.append(section)
         name, size, vma, lma = (section[key] for key in ("name", "size", "vma", "lma"))
@@ -368,13 +373,15 @@ def inspect(plan, image, tools, env):
         loaded = "LOAD" in flags
         if loaded:
             totals["load_bytes"] += size
-        if not windows and not regions:
+        if process:
             # A process image has permissions but no physical bank inventory.
             section["category"] = "process-readonly" if "READONLY" in flags else "process-writable"
             if "READONLY" not in flags:
                 totals["static_ram_bytes"] += size
             continue
         section["category"] = "loaded" if loaded else "zero-fill-or-reservation"
+        if not windows and not regions:
+            continue
         for kind, address in (("VMA", vma), ("LMA", lma)):
             if kind == "LMA" and (not loaded or vma == lma):
                 continue
@@ -423,8 +430,10 @@ def inspect(plan, image, tools, env):
             allocated = union_size((lo, hi) for lo, hi, _, kind, _, _ in occupied.get(bank, ()) if kind == role)
             charges.append(dict(bank=bank, role=role, charged_bytes=extent, allocated_bytes=allocated,
                                 padding_bytes=extent - allocated))
-        for role, field in (("ram", "static_ram_bytes"), ("flash", "flash_bytes")):
-            totals[field] = sum(bank["charged_bytes"] for bank in charges if bank["role"] == role)
+        if windows:
+            for role, field in (("ram", "static_ram_bytes"), ("flash", "flash_bytes")):
+                if any(region[2] == role for region in regions):
+                    totals[field] = sum(bank["charged_bytes"] for bank in charges if bank["role"] == role)
     symbols = subprocess.check_output([tools["objdump"], "-t", "app.elf"], cwd=image, env=env, text=True)
     heap = {"malloc", "calloc", "realloc", "free", "aligned_alloc", "pvPortMalloc", "vPortFree",
             "_malloc_r", "_calloc_r", "_realloc_r", "_free_r", "__brkval", "__flp"}

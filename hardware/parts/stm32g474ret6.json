@@ -28,6 +28,13 @@
       "origin": 268435456,
       "size": 32768,
       "usage": "sram"
+    },
+    "ccm-bus-alias": {
+      "space": "unified",
+      "origin": 536969216,
+      "size": 32768,
+      "usage": "sram",
+      "alias_of": "ccm"
     }
   },
   "pins": [
