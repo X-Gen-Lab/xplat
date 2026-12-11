@@ -16,7 +16,7 @@ from unittest.mock import patch
 import zipfile
 
 from xplat_engine import build as backend
-from xplat_engine.executors import host
+from xplat_engine.executors import host, validate_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +154,7 @@ class CompositionBuildTests(unittest.TestCase):
                        {"level": "model", "passed": True, "samples": float("nan")},
                        {"level": "host", "exit_code": 0},
                        {"level": "host", "passed": True, "vector_sha256": "1" * 64, "observations": []},
+                       {"level": "host", "passed": True, "sample_count": 0, "observations": []},
                        {"level": "host", "passed": True, "observations": [{"case": "partial"}]},
                        {"level": "host", "passed": True, "target": "another-target", "samples": [7]},
                        {"level": "physical", "passed": True, "observations": [7]},
@@ -164,6 +165,8 @@ class CompositionBuildTests(unittest.TestCase):
                     self.invoke("test", locked=True)
                 self.assertEqual((self.out / "current").resolve(), image)
                 self.assertFalse((self.out / ".xplat-tested-image.json").exists())
+
+        validate_report({"level": "model", "passed": True, "observations": {"bytes": [0]}}, require_status=True)
 
     def test_executor_must_not_change_the_tested_payload(self):
         self.invoke("test")

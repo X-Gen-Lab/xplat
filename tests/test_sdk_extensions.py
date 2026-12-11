@@ -251,6 +251,17 @@ class StreamTransferTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unexpected trailing application output"):
             posix_capture(steps, app, os.environ)
 
+    def test_silent_stream_capture_is_an_observation(self):
+        (self.consumer / "app/main.c").write_text(
+            "#include <stdio.h>\nint main(void) { while (getchar() != EOF) {} return 0; }\n")
+        (self.consumer / "vectors.json").write_text(json.dumps(
+            {"schema": 1, "steps": [{"input": "00", "output": "", "wait_ms": 100}]}))
+        cli = [sys.executable, ROOT / "xplat.py"]
+        subprocess.run([*cli, "test"], cwd=self.consumer, capture_output=True, check=True)
+        subprocess.run([*cli, "verify", "--require-test"], cwd=self.consumer, capture_output=True, check=True)
+        evidence = json.loads((self.consumer / "build/host/current/test-result.json").read_bytes())
+        self.assertEqual(evidence["captures"], [""])
+
     @unittest.skipUnless(shutil.which("avr-gcc") and
                          (Path(os.environ.get("XPLAT_SIMAVR_PREFIX", "/usr")) / "include/simavr/sim_avr.h").is_file(),
                          "requires avr-gcc and libsimavr-dev")
