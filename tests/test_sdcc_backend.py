@@ -1,13 +1,17 @@
 """Real 8051 object, image and instruction-model checks when the tools exist."""
 import json
+import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from xplat_engine.backends import sdcc
+from xplat_engine.common import build_env
 from xplat_engine.executors import ucsim
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,6 +121,33 @@ class ConsumerTests(unittest.TestCase):
                     self.assertIn("SDCC", failure.stderr)
                     self.assertFalse((dest / "platform.lock").exists())
                     self.assertFalse((dest / "current").exists())
+
+    @unittest.skipUnless(SDCC and SIM, "requires SDCC and uCsim's 8052 instruction engine")
+    def test_linker_must_only_search_the_staged_runtime_libraries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project, out = root / "consumer", root / "out"
+            shutil.copytree(ROOT / "examples/8051", project)
+            library = root / "runtime"
+            library.mkdir()
+            standard = next(path / "mcs51.lib" for path in sdcc.search_paths(SDCC, build_env())["libdir"]
+                            if (path / "mcs51.lib").is_file())
+            shutil.copyfile(standard, library / standard.name)
+            wrapper = root / "sdcc"
+            enable = root / "use-local-runtime"
+            wrapper.write_text(f'#!/bin/sh\nif [ -f {shlex.quote(str(enable))} ]; then\n'
+                               '  for arg do case "$arg" in --nostdlib) '
+                               f'exec {shlex.quote(SDCC)} --lib-path {shlex.quote(str(library))} "$@";; esac; done\n'
+                               f'fi\nexec {shlex.quote(SDCC)} "$@"\n')
+            wrapper.chmod(0o755)
+            path = str(root) + os.pathsep + os.environ["PATH"]
+            with patch.dict(os.environ, PATH=path):
+                self.invoke(project / "project.json", out, "build")
+                previous = (out / "current").resolve()
+                enable.touch()
+                refused = self.invoke(project / "project.json", out, "build", "--locked", success=False)
+                self.assertIn("undeclared object or library inputs", refused.stderr)
+                self.assertEqual((out / "current").resolve(), previous)
 
     @unittest.skipUnless(SDCC and SIM, "requires SDCC and uCsim's 8052 instruction engine")
     def test_replay_relocation_and_last_good_image(self):

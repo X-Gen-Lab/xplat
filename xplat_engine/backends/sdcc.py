@@ -1,21 +1,39 @@
 """Build Intel HEX from the frozen MCS-51 plan with SDCC's small memory model."""
-import hashlib
 import itertools
+import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs as source_inputs
+from xplat_engine.common import require, sha
+from xplat_engine.tool_inputs import ToolFiles
 from xplat_engine.toolchain import freeze_preprocessed
 
 LIBRARIES = ("mcs51", "libsdcc", "libint", "liblong", "libfloat")
 TARGET_MODE = ("-mmcs51", "--model-small")
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def run_driver(sdcc, arguments, work, env, observed, helpers):
+    """Run SDCC and verify the subprocesses it actually invoked."""
+    output = subprocess.check_output([sdcc, "-V", *arguments], cwd=work, env=env, text=True)
+    programs, data = [], []
+    for line in output.splitlines():
+        if line.startswith("+ "):
+            words = shlex.split(line[2:])
+            require(words, "malformed SDCC driver trace")
+            location = Path(words[0])
+            if os.path.dirname(words[0]):
+                location = work / location
+            programs.append(observed.executable(location))
+        else:
+            data.append(line)
+    require(programs == list(helpers), "SDCC driver selected unexpected helper programs")
+    observed.verify()
+    return "\n".join(data)
 
 
 def layout_flags(plan):
@@ -67,7 +85,7 @@ def search_paths(sdcc, env):
     return groups
 
 
-def compiler_abi(sdcc, env):
+def compiler_abi(sdcc, env, observed, helpers):
     """Read ABI constants from an image generated with the production compiler mode."""
     source = """#include <limits.h>
 #if !defined(__SDCC_mcs51) || !defined(__SDCC_MODEL_SMALL)
@@ -84,8 +102,8 @@ void main(void) {}
     with tempfile.TemporaryDirectory(prefix="xplat-sdcc-abi-") as temp:
         work = Path(temp)
         (work / "abi.c").write_text(source, encoding="ascii")
-        subprocess.run([sdcc, *TARGET_MODE, "--std-c99", "--out-fmt-ihx",
-                        "-o", "abi.ihx", "abi.c"], cwd=work, env=env, check=True)
+        run_driver(sdcc, [*TARGET_MODE, "--std-c99", "--out-fmt-ihx", "-o", "abi.ihx", "abi.c"],
+                   work, env, observed, (helpers["sdcpp"], helpers["sdas8051"], helpers["sdld"]))
         image = ihex_image(work / "abi.ihx")
     widths = ("c_byte_bits", "generic_pointer_bits", "code_pointer_bits", "data_pointer_bits",
               "idata_pointer_bits", "xdata_pointer_bits")
@@ -151,24 +169,27 @@ def probe(plan, env):
         if path is None:
             raise ValueError(f"missing SDCC small-model runtime: {filename}")
         libraries[filename] = path
-    abi = compiler_abi(sdcc, env)
-    validate_abi(plan, abi)
-    records = {"version": version, "abi": abi, "helpers": {k: digest(p) for k, p in helpers.items()},
-               "libraries": {k: digest(p) for k, p in libraries.items()}}
-    return {"sdcc": sdcc, "assembler": helpers["sdas8051"], "include": groups.get("includedir", []),
+    observed = ToolFiles(env)
+    selected = {name: observed.program(path) for name, path in helpers.items()}
+    records = {"version": version, "helpers": {k: value["sha256"] for k, value in selected.items()},
+               "host_runtime": {k: value["runtime"] for k, value in selected.items()},
+               "libraries": {k: observed.digest(p) for k, p in libraries.items()}}
+    records["abi"] = compiler_abi(sdcc, env, observed, helpers)
+    validate_abi(plan, records["abi"])
+    return {"sdcc": sdcc, "helpers": helpers, "observed": observed, "include": groups.get("includedir", []),
             "libraries": libraries, "library_hashes": records["libraries"]}, records
 
 
 def prepare(plan, stage, tools, env):
-    flags = [*TARGET_MODE, "--std-c99", "--opt-code-size"]
-    includes = ["-I" + key for key in plan["include_dirs"]]
+    flags = [*TARGET_MODE, "--std-c99", "--opt-code-size", *["-I" + key for key in plan["include_dirs"]]]
+    observed = tools["observed"]
+    preprocessor = (tools["helpers"]["sdcpp"],)
     allowed = source_inputs(plan, stage)
     compiler_inputs = {}
     (stage / "objects-sdcc").mkdir()
     prepared = []
     for index, source in enumerate(plan["sources"]):
-        command = [tools["sdcc"], *flags, *includes]
-        dep = subprocess.check_output([*command, "-M", source], cwd=stage, env=env, text=True)
+        dep = run_driver(tools["sdcc"], [*flags, "-M", source], stage, env, observed, preprocessor)
         _, separator, names = dep.replace("\\\n", " ").partition(":")
         if not separator:
             raise ValueError(f"SDCC produced no dependency list for {source}")
@@ -179,13 +200,12 @@ def prepare(plan, stage, tools, env):
                 continue
             for number, root in enumerate(tools["include"]):
                 if path.is_relative_to(root):
-                    compiler_inputs[f"system/{number}/{path.relative_to(root).as_posix()}"] = digest(path)
+                    compiler_inputs[f"system/{number}/{path.relative_to(root).as_posix()}"] = observed.digest(path)
                     break
             else:
                 raise ValueError(f"undeclared SDCC compiler input: {name} for {source}; check module dependencies")
         output = Path("objects-sdcc") / f"unit{index}.i"
-        with (stage / output).open("wb") as dest:
-            subprocess.run([*command, "-E", source], cwd=stage, env=env, stdout=dest, check=True)
+        run_driver(tools["sdcc"], [*flags, "-E", source, "-o", output], stage, env, observed, preprocessor)
         compiler_inputs["translation/" + source] = freeze_preprocessed(stage / output, tools["include"])
         prepared.append(output)
     # Give the linker relocatable, locked library paths. Its map then names
@@ -194,7 +214,7 @@ def prepare(plan, stage, tools, env):
     libdir.mkdir()
     for name, path in tools["libraries"].items():
         data = path.read_bytes()
-        if hashlib.sha256(data).hexdigest() != tools["library_hashes"][name]:
+        if sha(data) != tools["library_hashes"][name]:
             raise ValueError(f"SDCC runtime changed during configuration: {name}")
         (libdir / name).write_bytes(data)
     return prepared, compiler_inputs
@@ -211,7 +231,7 @@ def build(plan, stage, prepared, tools, env):
         absolute_ram_definitions((stage / assembly).read_text())
         if re.search(rb"(?im)^\s*\.(?:include|incbin)\b", (stage / assembly).read_bytes()):
             raise ValueError("undeclared assembler input in SDCC source")
-        subprocess.run([tools["assembler"], "-plosgffw", obj, assembly], cwd=stage, env=env, check=True)
+        subprocess.run([tools["helpers"]["sdas8051"], "-plosgffw", obj, assembly], cwd=stage, env=env, check=True)
         objects.append(obj)
         for symbol, record in re.findall(r"^S (\S+) (Ref|Def)[0-9A-Fa-f]+$", (stage / obj).read_text(), re.M):
             symbols.append((key, symbol, "U" if record == "Ref" else "D"))
@@ -219,14 +239,24 @@ def build(plan, stage, prepared, tools, env):
     # Keep the linker's response and intermediate files outside the published image.
     work = stage / "linked-sdcc"
     work.mkdir()
-    subprocess.run([tools["sdcc"], *TARGET_MODE, "--out-fmt-ihx", *layout_flags(plan),
-                    "--nostdlib", "--lib-path", "sdcc-lib", "-o", "linked-sdcc/app.ihx", *objects,
-                    *["-l" + name for name in LIBRARIES]], env=env, cwd=stage, check=True)
+    run_driver(tools["sdcc"], [*TARGET_MODE, "--out-fmt-ihx", *layout_flags(plan),
+                             "--nostdlib", "--lib-path", "sdcc-lib", "-o", "linked-sdcc/app.ihx", *objects,
+                             *["-l" + name for name in LIBRARIES]], stage, env, tools["observed"],
+               (tools["helpers"]["sdld"],))
+    link_inputs = (work / "app.lk").read_text().splitlines()
+    libraries = [line for line in link_inputs if line.startswith(("-k", "-l"))]
+    inputs = [line for line in link_inputs if line and not line.startswith("-")]
+    require(libraries == ["-k sdcc-lib", *["-l " + name for name in LIBRARIES]]
+            and inputs == [str(obj) for obj in objects], "SDCC linker used undeclared object or library inputs")
     image = stage / "image"
     image.mkdir()
     for source, dest in (("app.ihx", "app.ihx"), ("app.map", "link.map"), ("app.mem", "memory.mem")):
         (work / source).rename(image / dest)
     return image
+
+
+def verify_inputs(plan, stage, prepared, tools, env):
+    tools["observed"].verify()
 
 
 def ihex_image(path):
