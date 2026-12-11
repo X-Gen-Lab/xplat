@@ -218,9 +218,9 @@ class StreamTransferTests(unittest.TestCase):
 
     def run_vectors(self, target, runner):
         command = [sys.executable, str(ROOT / "xplat.py")]
-        subprocess.run([*command, "configure", "--target", target], cwd=self.consumer, check=True, capture_output=True)
-        subprocess.run([*command, "test", "--target", target, "--locked"], cwd=self.consumer,
-                       check=True, capture_output=True)
+        for operation in (("configure", "--target", target), ("test", "--target", target, "--locked")):
+            process = subprocess.run([*command, *operation], cwd=self.consumer, capture_output=True, text=True)
+            self.assertEqual(process.returncode, 0, f"{' '.join(operation)}\n{process.stdout}{process.stderr}")
         image = self.consumer / "build" / target / "current"
         evidence = json.loads((image / "test-result.json").read_bytes())
         self.assertEqual(evidence["runner"], runner)

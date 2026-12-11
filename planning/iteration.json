@@ -476,6 +476,14 @@
       "problem": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
       "evidence": "tests/test_native_backend.py",
       "state": "FIXED"
+    },
+    {
+      "id": "REC-DIRECT-ORIGIN",
+      "severity": "P2",
+      "task": "XP-051",
+      "problem": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED"
     }
   ],
   "qualification_scope": {
