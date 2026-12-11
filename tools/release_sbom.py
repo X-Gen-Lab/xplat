@@ -28,7 +28,7 @@ from xplat_engine.notices import gnu_linked_files, sdcc_linked_objects
 from xplat_engine.product import _encoded, _verify, load_product
 
 from release_layout import Layout, sdk_members, summaries, target_evidence, unpack_sdk
-from release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records
+from release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records, validate_tested_inventory
 from xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS
 
 
@@ -185,6 +185,7 @@ def check_proof(src, members, inv, proof):
     require(matrix["format"] == "xplat-software-matrix-v1" and matrix["physical_runs"] == 0
             and set(matrix["targets"]) == {r[0] for r in (*TARGETS, RISCV)} | NATIVE.keys(), "incomplete software verification matrix")
     rows = matrix["targets"]
+    targets = {row[0]: (row[2], row[4]) for row in (*TARGETS, RISCV)}
     expected_set = tracked | {"revision.json", "core-coverage.json", "matrix/inventory.json",
                               "sdk-consumer.json", "product-consumer.json", "distribution-toolchain.json"}
     for target, row in rows.items():
@@ -200,12 +201,15 @@ def check_proof(src, members, inv, proof):
                 and lock["plan_sha256"] == sha(members[prefix + "build-ir.json"]) and row["execution"] == level
                 and json_data(members[prefix + "test-result.json"])["level"] == level, "matrix identity drift: " + target)
         require(lock["inputs"] == plan["inputs"], "execution inputs disagree with lock: " + target)
-        example = dict((r[0], r[2]) for r in (*TARGETS, RISCV)).get(target)
         if target in NATIVE:
             example = NATIVE[target][0]
             records = {name: members[prefix + name] for name in RECORDS}
             # The reviewed Git tree identifies the historical format, independently of receipt fields.
             validate_native_records(target, row, records, src.commit, src.blob, legacy=src.layout.version == "0.4.0")
+        else:
+            example, firmware = targets[target]
+            if src.layout.version != "0.4.0":
+                validate_tested_inventory(target, row["artifact_sha256"], firmware)
         for key, digest in lock["engine"].items():
             expected(src.blob(key), digest, "matrix engine " + key)
         for key, digest in plan["inputs"].items():

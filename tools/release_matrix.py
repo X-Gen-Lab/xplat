@@ -14,6 +14,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from xplat_engine.build import IMAGE_FORMAT, inspect_bundle
 from xplat_engine.executors import validate_report
 from xplat_engine.manifest import unique_keys
 
@@ -53,6 +54,21 @@ def document(raw):
     return json.loads(raw, object_pairs_hook=unique_keys)
 
 
+def validate_tested_inventory(target, files, firmware):
+    required = {*RECORDS, firmware, "link.map", "composition.json", "manifest.json"}
+    require(required <= files.keys() and all(
+        Path(name).name == name and isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+        for name, value in files.items()), f"{target}: incomplete tested image inventory")
+    manifest = {"format": IMAGE_FORMAT, "files": {k: v for k, v in files.items() if k != "manifest.json"}}
+    require(sha256(encoded(manifest)).hexdigest() == files["manifest.json"],
+            f"{target}: tested image manifest mismatch")
+
+
+def image_inventory(current):
+    manifest = inspect_bundle(current)["manifest"]
+    return {**manifest["files"], "manifest.json": digest(current / "manifest.json")}
+
+
 def validate_native_records(target, row, records, revision, source, *, legacy=False):
     """Check target, model observations, and portable image hashes against the reviewed source."""
     require(target in NATIVE and row.get("source_revision") == revision and row.get("execution") == "model",
@@ -61,12 +77,10 @@ def validate_native_records(target, row, records, revision, source, *, legacy=Fa
     required = {*RECORDS, "app.elf", "link.map", "composition.json", "manifest.json"}
     if target == "esp32s3-idf":
         required.update(("app.bin", "partition-table.bin", "bootloader.bin", "flasher_args.json"))
-    require(set(files) == required and all(isinstance(d, str) and re.fullmatch("[0-9a-f]{64}", d)
-                                          for d in files.values()), f"{target}: incomplete native image inventory")
+    require(files.keys() == required, f"{target}: incomplete native image inventory")
     require(set(records) == set(RECORDS) and all(sha256(raw).hexdigest() == files[k] for k, raw in records.items()),
             f"{target}: native record digest mismatch")
-    manifest = {"format": "xplat-build-image-v2", "files": {k: v for k, v in files.items() if k != "manifest.json"}}
-    require(sha256(encoded(manifest)).hexdigest() == files["manifest.json"], f"{target}: image manifest mismatch")
+    validate_tested_inventory(target, files, NATIVE[target][1])
     plan = document(records["build-ir.json"])
     lock = document(records["platform.lock"])
     registered = document(source(f"hardware/targets/{target}.json"))
@@ -127,7 +141,7 @@ def _write_native_receipt(target, current, destination, revision):
         stage.rename(destination)
 
 
-def capture_native(target, current, destination):
+def capture_native(target, current, destination, artifacts=None):
     """Execute the selected Git revision and optionally compare an earlier native build."""
     require(target in NATIVE, "unknown native release target")
     require(not destination.exists(), f"native receipt already exists: {destination}")
@@ -150,9 +164,11 @@ def capture_native(target, current, destination):
                 return {p.name: digest(p) for p in directory.iterdir() if p.is_file()}
             require(inventory(current) == inventory(produced), f"{target}: reference differs from fresh native run")
         _write_native_receipt(target, produced, destination, revision)
+        if artifacts is not None:
+            shutil.copytree(produced, artifacts / target)
 
 
-def run(out, riscv=False, native=None):
+def run(out, riscv=False, native=None, artifacts=None):
     out.mkdir(parents=True, exist_ok=True)
     matrix = {}
     common = {}
@@ -166,13 +182,11 @@ def run(out, riscv=False, native=None):
             cli = [sys.executable, ROOT / "xplat.py"]
             subprocess.run([*cli, "configure", *args], check=True, cwd=consumer)
             subprocess.run([*cli, "build", *args, "--locked"], check=True, cwd=consumer)
-            current = dest / "current"
-            files = {p.name: digest(p) for p in sorted(current.iterdir()) if p.is_file()}
-            required = {firmware, "platform.lock", "build-ir.json", "resources.json", "link.map", "manifest.json"}
-            require(required <= files.keys(), f"{target} missing required output {sorted(required - files.keys())}")
+            current = (dest / "current").resolve(strict=True)
+            built = image_inventory(current)
             ir = json.loads((current / "build-ir.json").read_bytes())
             lock = json.loads((current / "platform.lock").read_bytes())
-            require(ir["target"] == target and ir["profile"] == profile and lock["plan_sha256"] == files["build-ir.json"],
+            require(ir["target"] == target and ir["profile"] == profile and lock["plan_sha256"] == built["build-ir.json"],
                     f"{target}: incorrect target/profile or IR/lock binding")
             if example == "communication":
                 app_sources = {key: ir["inputs"][key] for key in ir["sources"] if key.startswith("project/")}
@@ -182,16 +196,22 @@ def run(out, riscv=False, native=None):
                 require(common == app_sources, f"{target}: communication sources diverged")
             action = "test" if level == "host" else "simulate"
             subprocess.run([*cli, action, *args, "--locked"], check=True, cwd=consumer)
-            current = dest / "current"
+            current = (dest / "current").resolve(strict=True)
+            files = image_inventory(current)
+            validate_tested_inventory(target, files, firmware)
             report = json.loads((current / "test-result.json").read_bytes())
+            validate_report(report, require_status=True)
             require(report.get("level") == level, f"{target}: expected {level} execution, received {report}")
-            for name in required - {"manifest.json"}:
-                require(files[name] == digest(current / name), f"{target}: model used different inputs or firmware for {name}")
+            payload = files.keys() - {"manifest.json", "test-result.json"}
+            require({name: files[name] for name in payload} ==
+                    {name: built[name] for name in built.keys() - {"manifest.json"}},
+                    f"{target}: execution used different build outputs")
             result = out / target
             result.mkdir(exist_ok=True)
-            files["test-result.json"] = digest(current / "test-result.json")
             for name in RECORDS:
                 shutil.copyfile(current / name, result / name)
+            if artifacts is not None:
+                shutil.copytree(current, artifacts / target)
             matrix[target] = {"board": ir["board"], "revision": ir["revision"], "image": ir["image"],
                               "execution": level, "artifact_sha256": files}
     if native is not None:
@@ -224,13 +244,14 @@ if __name__ == "__main__":
     parser.add_argument("--native-evidence", type=Path)
     parser.add_argument("--capture-native", choices=sorted(NATIVE), help="rebuild and run the native target from HEAD")
     parser.add_argument("--current", type=Path, help="optional previous native output to compare against the fresh run")
+    parser.add_argument("--artifacts", type=Path, help="save full images actually executed locally to this directory")
     parser.add_argument("--with-ch32", action="store_true", help="also exercise the documented RV32 CPU/memory model")
     args = parser.parse_args()
     try:
         if args.capture_native:
-            capture_native(args.capture_native, args.current, args.out)
+            capture_native(args.capture_native, args.current, args.out, args.artifacts)
             sys.exit(0)
-        validated = run(args.out, args.with_ch32, args.native_evidence)
+        validated = run(args.out, args.with_ch32, args.native_evidence, args.artifacts)
         print("Qualified software configurations:", ", ".join(validated["targets"]))
     except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as error:
         sys.exit(f"Matrix failed: {error}")
