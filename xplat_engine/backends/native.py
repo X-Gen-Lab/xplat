@@ -206,6 +206,32 @@ def cmake_inputs(build_dir, project, sdk):
     return sha(encoded(files))
 
 
+def kconfig_values(fragment):
+    values = {}
+    for raw in fragment.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        disabled = re.fullmatch(r"# (CONFIG_\w+) is not set", line)
+        if disabled:
+            values[disabled[1]] = "n"
+        elif line and not line.startswith("#"):
+            match = re.fullmatch(r"(CONFIG_\w+)=(.*)", line)
+            require(match, f"invalid native Kconfig assignment in {fragment.name}: {line}")
+            value = match[2].strip()
+            if re.fullmatch(r"[+-]?[0-9]+", value):
+                value = int(value, 10)
+            elif re.fullmatch(r"0[xX][0-9a-fA-F]+", value):
+                value = int(value, 16)
+            values[match[1]] = value
+    return values
+
+
+def check_kconfig(fragment, effective):
+    selected = kconfig_values(effective)
+    for name, value in kconfig_values(fragment).items():
+        actual = selected.get(name, "n")  # Kconfig omits symbols with disabled dependencies.
+        require(value == actual, f"native Kconfig {name}: requested {value!r}, effective {actual!r}")
+
+
 def prepare(plan, stage, tools, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -251,6 +277,8 @@ def prepare(plan, stage, tools, env):
     subprocess.run(args, check=True, env=native)
     units = project_units(stage, build_dir, plan["sources"], tools["cc"])
     config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
+    if conf:
+        check_kconfig(stage / conf, config_file)
     inputs = {"configuration": file_hash(config_file), "source_units": sorted(units.values()),
               "cmake_inputs_sha256": cmake_inputs(build_dir, project, tools["sdk"])}
     if idf:

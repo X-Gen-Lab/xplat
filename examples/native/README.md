@@ -5,13 +5,15 @@
 | `zephyr` | Zephyr v4.2.0，`native_sim/native/64`，Linux x86-64 | 真实 Zephyr 内核运行 XPlat Link v1 解码器，校验载荷三个字节后打印 `XPlat native received abc` 并退出 |
 | `esp32s3` | ESP-IDF v5.4.2，ESP32-S3，Espressif QEMU | 编译现有网关、启动引导和分区表，在模拟 UART 重放五组冻结向量，包含坏 CRC 的无回复时限 |
 
-两个仓外示例使用同一组组件清单。XPlat 解析并快照可达的应用和组件源码，将源码、头文件搜索路径及配置交给 CMake。原生 SDK 负责启动、内核和驱动。Zephyr 启动标识取 SDK 提交的前 12 位。ESP-IDF 从应用组件取得产品版本，生成配置中的 SDK 版本与产品版本入锁。Backend 核对 SDK 提交、子模块状态、本机工具摘要、Python 包版本清单摘要、Kconfig 结果及实际编译单元，构建后从 Ninja 读取编译器记录的头文件依赖。声明的 SDK 必须是干净的 Git checkout。
+两个仓外示例使用同一组组件清单。XPlat 解析并快照可达的应用和组件源码，将源码、头文件搜索路径及配置交给 CMake。原生 SDK 负责启动、内核和驱动。Zephyr 启动标识取 SDK 提交的前 12 位。ESP-IDF 从应用组件取得产品版本，生成配置中的 SDK 版本与产品版本入锁。声明的 SDK 使用干净的 Git checkout。Backend 核对 SDK 提交、子模块、实际编译单元和编译器工具，并通过 CMake File API 记录本次配置读取的 SDK 文件与 CMake 模块摘要。锁还记录原生 Python 环境中已安装发行包的版本和文件内容摘要。构建后，Backend 从 Ninja 读取各编译单元的头文件依赖。
 
-两条路径都通过模型执行验收。Zephyr 记录宿主模拟器可执行文件大小，ESP32-S3 记录应用镜像长度。实板中断延迟、DMA 电气行为、运行栈峰值和量产资格需要对应的实物测试。产品声明的静态 RAM 限额在本后端取得度量前会被拒绝。
+Zephyr 每次在私有构建目录重新探测工具能力。对于目标声明的 Kconfig 文件，Backend 将显式赋值与 SDK 生成的最终配置逐项比较。板级依赖把请求的值改为另一个值时，`configure` 会指出符号、请求值和生效值并终止。`simulate --locked` 核对执行器身份。ESP32-S3 的执行器核对 QEMU 程序和启动 ROM 摘要，记录每个 UART 用例的实际回显或静默时长，并检查模型进程正常结束。
+
+两条路径都通过模型执行验收。`resources.json` 提供 ELF 已分配段的地址、大小和加载标志。Zephyr 另记录宿主模拟器可执行文件大小，ESP32-S3 另记录应用镜像长度。物理内存区映射仍由原生 SDK 管理。实板中断延迟、DMA 电气行为、运行栈峰值和量产资格需要对应的实物测试。产品声明的静态 RAM 限额在本后端取得度量前会被拒绝。
 
 ## 从空目录复验
 
-在 XPlat 工作树根目录执行。发行模型使用 Ubuntu 24.04 x86-64、Git、GNU C/C++、binutils、Make、CPython 3.12.16（含 venv）、unzip、tar 和 curl。Espressif 模型还使用系统 SDL2 和 libslirp 运行库。两个 SDK 使用单独的环境目录及锁。
+在 XPlat 工作树根目录执行。发行模型使用 Ubuntu 24.04 x86-64、Git、GNU C/C++、binutils、Make、CPython 3.12.16（含 venv）、unzip、tar 和 curl。首次准备依赖需要对应上游或已核验的归档缓存。此组合的 Python 构建与 SDK 依赖均有归档摘要。Espressif 模型还使用系统 SDL2 和 libslirp 运行库。两个 SDK 使用单独的环境目录及锁。
 
 ```sh
 sdk=$(mktemp -d)

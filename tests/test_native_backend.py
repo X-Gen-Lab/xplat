@@ -57,6 +57,17 @@ class NativeBackendTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "undeclared native CMake input"):
                 native.cmake_inputs(build, project, root / "sdk")
 
+    def test_requested_kconfig_must_take_effect(self):
+        with tempfile.TemporaryDirectory() as work:
+            fragment = Path(work) / "prj.conf"
+            effective = Path(work) / ".config"
+            fragment.write_text('CONFIG_PRINTK=n\nCONFIG_PORT=0x010\nCONFIG_NAME="bus 1"\nCONFIG_UNUSED=n\n')
+            effective.write_text('# CONFIG_PRINTK is not set\nCONFIG_PORT=16\nCONFIG_NAME="bus 1"\n')
+            native.check_kconfig(fragment, effective)
+            effective.write_text('CONFIG_PRINTK=y\nCONFIG_PORT=16\nCONFIG_NAME="bus 1"\n')
+            with self.assertRaisesRegex(ValueError, "CONFIG_PRINTK: requested 'n', effective 'y'"):
+                native.check_kconfig(fragment, effective)
+
     def test_model_shutdown_failure_invalidates_observations(self):
         handler = ("import signal,sys; signal.signal(signal.SIGTERM, lambda *_: sys.exit(17)); "
                    "print('ready', flush=True); signal.pause()")
