@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from engineering.scripts import ecosystem
-from engineering.scripts import registry
+from xplat_engine.catalog import registry
 
 
 class UpstreamPackageTests(unittest.TestCase):

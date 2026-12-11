@@ -13,7 +13,7 @@ if not __package__:
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
 from engineering.scripts import ecosystem
-from engineering.scripts import registry
+from xplat_engine.catalog import registry
 
 ROOT = Path(__file__).resolve().parents[2]
 

@@ -11,7 +11,7 @@ scratch=$(mktemp -d)
 sample=docs/engineering/registry-example
 cache=engineering/records/registry/cache
 for release in first second; do
-  python3 engineering/scripts/registry.py restore --registry "$cache" \
+  python3 xplat.py registry restore --registry "$cache" \
     --lock "engineering/records/registry/$release.lock" --dest "$scratch/$release"
 done
 cc -std=c99 -Werror -I "$scratch/first/sample.saturate/include" \
@@ -29,9 +29,9 @@ cc -std=c99 -Werror -DCHECK_ADD -I "$scratch/second/sample.saturate/include" \
 work=$(mktemp -d)
 sample=docs/engineering/registry-example
 for version in 1.0.0 1.1.0; do
-  python3 engineering/scripts/registry.py publish --registry "$work/cache" \
+  python3 xplat.py registry publish --registry "$work/cache" \
     --recipe "$sample/$version/recipe.json"
-  python3 engineering/scripts/registry.py lock --registry "$work/cache" \
+  python3 xplat.py registry lock --registry "$work/cache" \
     --request "$sample/request.json" --lock "$work/$version.lock"
 done
 ```
@@ -48,13 +48,13 @@ done
 
 ```sh
 work=$(mktemp -d)
-python3 engineering/scripts/registry.py publish --registry "$work/cache" --source-dir . \
+python3 xplat.py registry publish --registry "$work/cache" --source-dir . \
   --recipe docs/engineering/registry-example/foundation-codec-recipe.json
 echo '{"schema":1,"name":"codec.consumer","dependencies":{"foundation.codec":"0.1.0"}}' \
   > "$work/request.json"
-python3 engineering/scripts/registry.py lock --registry "$work/cache" \
+python3 xplat.py registry lock --registry "$work/cache" \
   --request "$work/request.json" --lock "$work/components.lock"
-python3 engineering/scripts/registry.py restore --registry "$work/cache" \
+python3 xplat.py registry restore --registry "$work/cache" \
   --lock "$work/components.lock" --dest "$work/vendor"
 ```
 

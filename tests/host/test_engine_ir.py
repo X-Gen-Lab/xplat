@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from engineering.scripts.composition import resolve
+from xplat_engine.resolver import resolve
 from xplat_engine.resolver import effective_abi
 
 ROOT = Path(__file__).resolve().parents[2]

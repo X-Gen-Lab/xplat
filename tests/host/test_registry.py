@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOL = ROOT / "engineering/scripts/registry.py"
+TOOL = ROOT / "xplat.py"
 
 
 def write_json(path, value):
@@ -29,7 +29,7 @@ class RegistryTests(unittest.TestCase):
         self.request_for({"sample.value": "^1.0.0"})
 
     def command(self, action, *args):
-        return [sys.executable, str(TOOL), action, "--registry", str(self.store),
+        return [sys.executable, str(TOOL), "registry", action, "--registry", str(self.store),
                 *map(str, args)]
 
     def call(self, action, *args, success=True):

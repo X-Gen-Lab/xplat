@@ -5,7 +5,8 @@ import shutil
 import tempfile
 import unittest
 
-from engineering.scripts.composition import read_document, resolve
+from xplat_engine.model.manifest import read_document
+from xplat_engine.resolver import resolve
 
 
 class CompositionTests(unittest.TestCase):

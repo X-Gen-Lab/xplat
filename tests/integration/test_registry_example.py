@@ -22,7 +22,7 @@ class OfflineConsumer(unittest.TestCase):
             request = SAMPLE / "request.json"
 
             def registry(action, directory, *args):
-                subprocess.run([sys.executable, ROOT / "engineering/scripts/registry.py", action,
+                subprocess.run([sys.executable, ROOT / "xplat.py", "registry", action,
                                 "--registry", directory, *args], cwd=root, check=True)
 
             for version, label in (("1.0.0", "first"), ("1.1.0", "second")):

@@ -3,14 +3,78 @@
   "iteration": "0.5.0",
   "baseline": "0ec6385cc63e63ac491b93bfad8d736032773e41",
   "tasks": [
-    {"id":"M0","depends_on":[],"state":"VERIFIED","acceptance":"Read real remote refs, eligibility and artifacts; verify recovery checks from an isolated checkout."},
-    {"id":"M1","depends_on":["M0"],"state":"IN_PROGRESS","acceptance":"Read and attribute every tracked file; record dependency evidence, migration and review decisions."},
-    {"id":"M2","depends_on":["M1"],"state":"IN_PROGRESS","acceptance":"Move each owner and exercise source, wheel and platform data through normal entry points."},
-    {"id":"M3","depends_on":["M2"],"state":"IN_PROGRESS","acceptance":"Use one Host resolver and build lifecycle; check backend, executor, product and workload boundaries."},
-    {"id":"M4","depends_on":["M2"],"state":"IN_PROGRESS","acceptance":"Co-locate device modules with declarations, test contracts and preserve actual target execution."},
-    {"id":"M5","depends_on":["M3","M4"],"state":"PLANNED","acceptance":"Separate examples and products; verify distinct distribution closures, SBOM and controlled evidence."},
-    {"id":"M6","depends_on":["M3","M4"],"state":"IN_PROGRESS","acceptance":"Verify tracked layout, architecture, dependencies, manifests, public API and docs in CI."},
-    {"id":"M7","depends_on":["M5","M6"],"state":"PLANNED","acceptance":"Exercise the exact candidate in independent worktrees, execute the eight targets and compare isolated rebuilds."},
-    {"id":"M8","depends_on":["M7"],"state":"PLANNED","acceptance":"Record source, verification, migration and candidate readiness. Require the existing authorization and independent sign-off gates for release."}
+    {
+      "id": "M0",
+      "depends_on": [],
+      "state": "VERIFIED",
+      "acceptance": "Read real remote refs, eligibility and artifacts; verify recovery checks from an isolated checkout."
+    },
+    {
+      "id": "M1",
+      "depends_on": [
+        "M0"
+      ],
+      "state": "VERIFIED",
+      "acceptance": "Read and attribute every tracked file; record dependency evidence, migration and review decisions."
+    },
+    {
+      "id": "M2",
+      "depends_on": [
+        "M1"
+      ],
+      "state": "IMPLEMENTED",
+      "acceptance": "Move each owner and exercise source, wheel and platform data through normal entry points."
+    },
+    {
+      "id": "M3",
+      "depends_on": [
+        "M2"
+      ],
+      "state": "IMPLEMENTED",
+      "acceptance": "Use one Host resolver and build lifecycle; check backend, executor, product and workload boundaries."
+    },
+    {
+      "id": "M4",
+      "depends_on": [
+        "M2"
+      ],
+      "state": "IMPLEMENTED",
+      "acceptance": "Co-locate device modules with declarations, test contracts and preserve actual target execution."
+    },
+    {
+      "id": "M5",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "state": "IMPLEMENTED",
+      "acceptance": "Separate examples and products; verify distinct distribution closures, SBOM and controlled evidence."
+    },
+    {
+      "id": "M6",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "state": "IMPLEMENTED",
+      "acceptance": "Verify tracked layout, architecture, dependencies, manifests, public API and docs in CI."
+    },
+    {
+      "id": "M7",
+      "depends_on": [
+        "M5",
+        "M6"
+      ],
+      "state": "IN_PROGRESS",
+      "acceptance": "Exercise the exact candidate in independent worktrees, execute the eight targets and compare isolated rebuilds."
+    },
+    {
+      "id": "M8",
+      "depends_on": [
+        "M7"
+      ],
+      "state": "BLOCKED",
+      "acceptance": "Record source, verification, migration and candidate readiness. Require the existing authorization and independent sign-off gates for release."
+    }
   ]
 }
