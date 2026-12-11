@@ -769,6 +769,34 @@
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "6b709571e7ca4a35f3987cebd05fcf992dccc41b"
+    },
+    {
+      "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
+      "evidence": "tests/test_registered_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "946be3aa31d3035b054872ca5320e59a71de7c69"
+    },
+    {
+      "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+      "severity": "P1",
+      "task": "XP-051",
+      "problem": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
+      "evidence": "tests/test_native_backend.py",
+      "state": "FIXED",
+      "invariants": [
+        "INV-01",
+        "INV-02"
+      ],
+      "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
+      "fix_candidate": "3fe76c099e309533e5c45ce0dc5c5b49ccb928d4"
     }
   ],
   "qualification_scope": {

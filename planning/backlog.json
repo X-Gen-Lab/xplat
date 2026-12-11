@@ -1022,7 +1022,7 @@
         "docs/releases/0.4.1.md",
         "evidence/v0.4.1/convergence.md"
       ],
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "XP-051",
@@ -1040,7 +1040,7 @@
         "docs/releases/0.4.1.md",
         "evidence/v0.4.1/convergence.md"
       ],
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "XP-052",
@@ -1058,7 +1058,7 @@
         "docs/releases/0.4.1.md",
         "evidence/v0.4.1/convergence.md"
       ],
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "XP-053",
