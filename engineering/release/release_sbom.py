@@ -26,6 +26,7 @@ if not __package__:
 
 from engineering.release.rc_inventory import KERNEL, KERNEL_COMMIT, KERNEL_HASH, REPO_URL, UNKNOWN, expected, identifier, json_data, package, relative, require
 from xplat_engine.model.archive_inputs import _read
+from xplat_engine.model.build import IR_FORMAT, LOCK_FORMAT
 from xplat_engine.verification.notices import gnu_linked_files, sdcc_linked_objects
 from xplat_engine.product import _encoded, _verify, load_product
 
@@ -355,7 +356,7 @@ def robot(src, inv, product, archive, members, matrix, origin, kernel):
         prefix = f"images/{image}/"
         ir = json_data(members[prefix + "build-ir.json"])
         lock = json_data(members[prefix + "platform.lock"])
-        require(ir["format"] == "xplat-build-ir-v1" and lock["format"] == "xplat-build-lock-v2"
+        require(ir["format"] == IR_FORMAT and lock["format"] == LOCK_FORMAT
                 and lock["inputs"] == ir["inputs"], "source locks disagree: " + image)
         sid = inv.pkg("Image", image, image, manifest["version"], details=f"{ir['board']}@{ir['revision']}; {ir['target']}/{ir['profile']}")
         inv.relations.add((product, "CONTAINS", sid))
@@ -375,7 +376,7 @@ def robot(src, inv, product, archive, members, matrix, origin, kernel):
         for key, digest in lock["engine"].items():
             expected(src.blob(key), digest, "locked engine " + key)
         for record in lock["plugins"].values():
-            expected(src.blob(record["module"].replace(".", "/") + ".py"), record["sha256"], "locked plugin")
+            expected(src.blob("host/src/" + record["module"].replace(".", "/") + ".py"), record["sha256"], "locked plugin")
         require(set(ir["modules"]) == set(ir["packages"]), "selected module inventory mismatch")
         for name, data in ir["packages"].items():
             path = source(data["manifest"])

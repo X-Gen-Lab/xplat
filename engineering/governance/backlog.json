@@ -44,6 +44,11 @@
       "id": "V04-R",
       "title": "v0.4 软件恢复",
       "description": "收敛原终审及后续缺陷，授权与签收按候选独立核验。"
+    },
+    {
+      "milestone": "V05",
+      "title": "v0.5.0 Architecture Consolidation",
+      "description": "按 M0–M8 收敛工作区、边界、平台、构建、证据与交付。正式资格按同一 Git 修订审阅。"
     }
   ],
   "tasks": [
@@ -116,7 +121,7 @@
         "能离线检查拟同步内容"
       ],
       "evidence": [
-        "本地 .github、engineering/governance/backlog.json、治理文档",
+        "本地 .github、planning/backlog.json、治理文档",
         "配置校验结果"
       ],
       "role": "AI 项目负责人",
@@ -177,7 +182,7 @@
       ],
       "evidence": [
         "资产清单、产品方授权引用与历史向量或范围决议",
-        "engineering/governance/upstream-assets.json 与 docs/engineering/reuse.md（已到位，历史样本及授权仍待补齐）",
+        "planning/upstream-assets.json 与 docs/engineering/reuse.md（已到位，历史样本及授权仍待补齐）",
         "发起人确认历史协议与 Boot 尚未设计；受委托的负责人在 docs/engineering/new-product-baseline.md 定义首版范围与上游再分发边界"
       ],
       "role": "AI 发布工程师",
@@ -200,7 +205,7 @@
         "板号、接线、工具版本、串口抓取、刷写日志",
         "产品约束和分区评审记录",
         "发起人确认当前没有实物台架；板号、实测约束、烧录回读和物理串口记录待取得。",
-        "docs/engineering/serial-bench.md 与 engineering/records/bench/serial-pty/ 已交付采集工具和合成负例；实物为零。"
+        "docs/engineering/serial-bench.md 与 evidence/bench/serial-pty/ 已交付采集工具和合成负例；实物为零。"
       ],
       "role": "AI BSP 工程师",
       "state": "blocked"
@@ -241,7 +246,7 @@
       ],
       "evidence": [
         "组件清单、独立构建日志、协议与边界测试",
-        "docs/guides/foundation-components.md 与 engineering/records/g1/xp010 记录五个组件、双实例、仓外安装及五端线向量；持久互操作范围见 XP-007 决定"
+        "sdk/foundation.md 与 evidence/g1/xp010 记录五个组件、双实例、仓外安装及五端线向量；持久互操作范围见 XP-007 决定"
       ],
       "role": "AI SDK 工程师",
       "state": "done"
@@ -262,7 +267,7 @@
       ],
       "evidence": [
         "三端锁、ELF/map 摘要、构建日志及烧写器参数",
-        "engineering/records/xp011-integrated/replay.json：7 种目标和应用配置在第二源码树逐工件匹配，四个基础配置与三个运行时，19 个载荷。烧录计划与拒绝路径已测，物理烧录归 XP-008/013。"
+        "evidence/xp011-integrated/replay.json：7 种目标和应用配置在第二源码树逐工件匹配，四个基础配置与三个运行时，19 个载荷。烧录计划与拒绝路径已测，物理烧录归 XP-008/013。"
       ],
       "role": "AI 工具工程师",
       "state": "done"
@@ -284,7 +289,7 @@
       ],
       "evidence": [
         "适配器源码、跨端契约日志、AVR 链接图",
-        "engineering/records/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；examples/communication/runtime.md 可重放。"
+        "evidence/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；runtime/README.md 可重放。"
       ],
       "role": "AI BSP 工程师",
       "state": "done"
@@ -305,7 +310,7 @@
       ],
       "evidence": [
         "同源摘要、串口轨迹、板修订、对照基线表、栈和时序实测",
-        "七个工程目标/变体指纹见 engineering/records/preview-targets/，串口工位支持五向量，等待两块实物、约定负载和栈余量测量。"
+        "七个工程目标/变体指纹见 evidence/preview-targets/，串口工位支持五向量，等待两块实物、约定负载和栈余量测量。"
       ],
       "role": "AI 独立验证工程师",
       "state": "blocked"
@@ -346,7 +351,7 @@
       ],
       "evidence": [
         "索引快照、锁文件、离线及负向结果",
-        "engineering/records/registry/ 记录两个版本、真实无网络命名空间恢复及独立 C99 消费者；同一 CLI 可运行 registry publish/lock/restore。"
+        "evidence/registry/ 记录两个版本、真实无网络命名空间恢复及独立 C99 消费者；同一 CLI 可运行 registry publish/lock/restore。"
       ],
       "role": "AI 工具工程师",
       "state": "done"
@@ -368,7 +373,7 @@
       ],
       "evidence": [
         "硬件来源/修订表、所有权图、正负实例与诊断",
-        "platform/hardware/reference-boards.json、engineering/scripts/resources.py 与六项回归覆盖实例、独占 GPIO/DMA/计数器和共享基频，实物板修订待登记。"
+        "hardware/reference-boards.json、tools/resources.py 与六项回归覆盖实例、独占 GPIO/DMA/计数器和共享基频，实物板修订待登记。"
       ],
       "role": "AI 架构工程师",
       "state": "blocked"
@@ -431,7 +436,7 @@
       ],
       "evidence": [
         "两个板的分区表、容量核算、状态表与签名策略",
-        "platform/hardware/update-layouts.json、engineering/governance/update_layouts.py 与原生分区回读验证已交付，实际 G4 DBANK、实物 S3 容量和恢复入口待验。"
+        "hardware/update-layouts.json、tools/update_layouts.py 与原生分区回读验证已交付，实际 G4 DBANK、实物 S3 容量和恢复入口待验。"
       ],
       "role": "AI 更新工程师",
       "state": "blocked"
@@ -452,7 +457,7 @@
       ],
       "evidence": [
         "独立 ELF/map、状态日志、拒绝向量与恢复镜像",
-        "examples/hardware/g474-boot/ 独立构建 Boot、App、Recovery 和 UFI1 封套；真实 NOR 驱动的实板写入及电源故障试验等待工位。"
+        "ports/g474boot/ 独立构建 Boot、App、Recovery 和 UFI1 封套；真实 NOR 驱动的实板写入及电源故障试验等待工位。"
       ],
       "role": "AI 更新工程师",
       "state": "blocked"
@@ -472,7 +477,7 @@
       ],
       "evidence": [
         "S3 OTA 配置、板号、实板重启与回滚记录",
-        "examples/native/esp32s3-ota/、engineering/records/ota-s3/ 记录 IDF 原生 RSA/PSS 真镜像、QEMU 试运行、自检拒绝、回退及重新冷启动。实际模组和生产信任配置待验。"
+        "ports/esp32s3/ota/、evidence/ota-s3/ 记录 IDF 原生 RSA/PSS 真镜像、QEMU 试运行、自检拒绝、回退及重新冷启动。实际模组和生产信任配置待验。"
       ],
       "role": "AI BSP 工程师",
       "state": "blocked"
@@ -514,7 +519,7 @@
       ],
       "evidence": [
         "三板接线及抓取、版本矩阵、产品清单和事务日志",
-        "tests/system/models/fleet/ 与 engineering/records/g4/xp023/ 可复现三节点的 CRC、断链重试与混合版本事务；物理遥控、底盘、网关联调待验。"
+        "fleet/ 与 evidence/g4/xp023/ 可复现三节点的 CRC、断链重试与混合版本事务；物理遥控、底盘、网关联调待验。"
       ],
       "role": "AI 集成工程师",
       "state": "blocked"
@@ -534,7 +539,7 @@
       ],
       "evidence": [
         "工位脚本版本、工位模拟测试、读回与重试记录样本",
-        "engineering/scripts/factory.py 与 engineering/records/factory/s3-crash-recovery.txt 验证三镜像、追溯、重启恢复和重复拒绝，实际工位与序列号试产待验。"
+        "tools/factory.py 与 evidence/factory/s3-crash-recovery.txt 验证三镜像、追溯、重启恢复和重复拒绝，实际工位与序列号试产待验。"
       ],
       "role": "AI 工厂集成工程师",
       "state": "blocked"
@@ -556,7 +561,7 @@
       "evidence": [
         "G4 决议、L6 报告、小批履历、实测速率与成本回测",
         "SQLite 工位已支持每台单独追溯，获准批次、实物产线节拍和首测良率待提供。",
-        "factory.py report 与 engineering/records/factory/batch-model.json 已演练五个目录工位单元、部分未完成和首测分母；现场样本、批准阈值与工厂接收待提供。"
+        "factory.py report 与 evidence/factory/batch-model.json 已演练五个目录工位单元、部分未完成和首测分母；现场样本、批准阈值与工厂接收待提供。"
       ],
       "role": "AI 独立验证工程师",
       "state": "blocked"
@@ -620,7 +625,7 @@
       ],
       "evidence": [
         "G5 决议、获授权签名、发布记录及接收凭证",
-        "engineering/quality/check_gates.py --production 对当前资料返回非零。正式生产信任根、批准范围、工厂签收和维护承诺待验。"
+        "tools/check_gates.py --production 对当前资料返回非零。正式生产信任根、批准范围、工厂签收和维护承诺待验。"
       ],
       "role": "AI 项目负责人",
       "state": "blocked"
@@ -642,7 +647,7 @@
       ],
       "evidence": [
         "docs/engineering/platform-blueprint.md 与 examples/composition/ 给出仓外建项与复跑方法。",
-        "engineering/records/xp029-composition/README.md 给出六个 ELF 的摘要、Host 与两个芯片模型的执行观测和 AVR 静态内存差额。",
+        "evidence/xp029-composition/README.md 给出六个 ELF 的摘要、Host 与两个芯片模型的执行观测和 AVR 静态内存差额。",
         "tests/test_composition*.py 与双构建器工作流核验能力选择、拒绝路径、锁定输入、静态链接与可复现产物。"
       ],
       "role": "AI 平台构建负责人",
@@ -664,7 +669,7 @@
         "在 Host、simavr、G4 模型回放已冻结的 link-v1 向量和超时用例，比较输出、锁、符号与段大小；实物结果归 XP-013。"
       ],
       "evidence": [
-        "examples/communication/README.md 与 engineering/records/xp030-link/results.json。",
+        "examples/communication/README.md 与 evidence/xp030-link/results.json。",
         "同一仓外应用在 POSIX、simavr ATmega328P 与 Renode STM32G474 FreeRTOS 的实际 I/O、超时和恢复结果；物理 HIL 另行验收。"
       ],
       "role": "AI SDK 与运行时工程师",
@@ -684,7 +689,7 @@
         "同计数器频率不兼容、独占通道冲突或触发链无法满足时，诊断指出板卡修订和申请者；合法共享有正向用例。"
       ],
       "evidence": [
-        "examples/hardware/dual-uart/project.json、engineering/records/v03/m3/README.md 与 tests/test_hardware_composition.py。",
+        "examples/hardware/dual-uart/project.json、evidence/v03/m3/README.md 与 tests/test_hardware_composition.py。",
         "G474 固件在 Renode 的两个独立 USART 报告了实际字节和波特率分频，互换逻辑路由后结果随之互换；参数冲突与 ABI 错配在 configure 拒绝。"
       ],
       "role": "AI 硬件描述与解析器工程师",
@@ -704,7 +709,7 @@
         "在该目标的指令模拟器回放已知向量，并用链接报告区分 CODE、DATA 与 XDATA；无法支持的能力在配置时有诊断。"
       ],
       "evidence": [
-        "engineering/records/v0.3/xp032/record.json",
+        "evidence/v0.3/xp032/record.json",
         "examples/8051/README.md",
         "examples/riscv/README.md"
       ],
@@ -725,7 +730,7 @@
       ],
       "evidence": [
         "docs/v0.3/architecture.md",
-        "engineering/governance/v0.3.json"
+        "planning/v0.3.json"
       ],
       "role": "AI 架构负责人",
       "state": "done"
@@ -762,8 +767,8 @@
         "分别核对 Nexus、XLink、Universal Boot 的公开接口/格式；离线恢复和篡改拒绝有证据。"
       ],
       "evidence": [
-        "engineering/records/v03-ecosystem/consumer.json",
-        "engineering/records/v03-native/models.json",
+        "evidence/v03-ecosystem/consumer.json",
+        "evidence/v03-native/models.json",
         "examples/ecosystem/README.md"
       ],
       "role": "AI 集成工程师",
@@ -785,8 +790,8 @@
         "重复打包一致；错板、工件被改及中途失败均拒绝发布。"
       ],
       "evidence": [
-        "products/robot-lab/README.md",
-        "engineering/records/v03-product/independent.json",
+        "examples/robot/README.md",
+        "evidence/v03-product/independent.json",
         "tests/test_product_composition.py"
       ],
       "role": "AI 产品工程师",
@@ -806,8 +811,8 @@
       ],
       "evidence": [
         "docs/v0.3/acceptance.md",
-        "engineering/records/v03-release/candidate.json",
-        "engineering/history/v03_release.py",
+        "evidence/v03-release/candidate.json",
+        "tools/v03_release.py",
         ".github/workflows/reproducibility.yml"
       ],
       "role": "AI 发布负责人",
@@ -826,8 +831,8 @@
       ],
       "evidence": [
         "docs/vision.md",
-        "engineering/governance/iteration.json",
-        "engineering/records/v0.4/baseline.md"
+        "planning/iteration.json",
+        "evidence/v0.4/baseline.md"
       ],
       "role": "Chief Architect",
       "state": "DONE"
@@ -845,7 +850,7 @@
       ],
       "evidence": [
         "docs/roadmap.md",
-        "engineering/documentation/build_docs.py"
+        "tools/build_docs.py"
       ],
       "role": "Documentation Engineer",
       "state": "DONE"
@@ -882,7 +887,7 @@
       ],
       "evidence": [
         "docs/development/host-migration.md",
-        "host/src/xplat_engine/cli.py"
+        "xplat_engine/cli.py"
       ],
       "role": "Host Engineer",
       "state": "DONE"
@@ -900,7 +905,7 @@
       ],
       "evidence": [
         "docs/specifications/universal-sdk.md",
-        "platform/contracts/core/rt_memory.h"
+        "contracts/core/rt_memory.h"
       ],
       "role": "Embedded Engineer",
       "state": "DONE"
@@ -918,7 +923,7 @@
         "从仓外声明新设备类型和 Provider，所需硬件和能力接受显式校验；冲突/缺失明确失败。"
       ],
       "evidence": [
-        "host/src/xplat_engine/devices.py",
+        "xplat_engine/devices.py",
         "tests/test_sdk_extensions.py"
       ],
       "role": "Hardware Engineer",
@@ -957,7 +962,7 @@
       ],
       "evidence": [
         "docs/specifications/universal-sdk.md",
-        "tests/device/runtime/Makefile"
+        "runtime/Makefile"
       ],
       "role": "Embedded Engineer",
       "state": "DONE"
@@ -1000,8 +1005,8 @@
       ],
       "evidence": [
         "docs/development/governance.md",
-        "engineering/governance/governance.py",
-        "engineering/release/software_release.py"
+        "tools/governance.py",
+        "tools/software_release.py"
       ],
       "role": "Release Manager",
       "state": "DONE"
@@ -1020,7 +1025,7 @@
       ],
       "evidence": [
         "docs/releases/0.4.1.md",
-        "engineering/records/v0.4.1/convergence.md"
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "REVIEW"
     },
@@ -1038,7 +1043,7 @@
       ],
       "evidence": [
         "docs/releases/0.4.1.md",
-        "engineering/records/v0.4.1/convergence.md"
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "REVIEW"
     },
@@ -1056,7 +1061,7 @@
       ],
       "evidence": [
         "docs/releases/0.4.1.md",
-        "engineering/records/v0.4.1/convergence.md"
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "REVIEW"
     },
@@ -1074,7 +1079,7 @@
       ],
       "evidence": [
         "docs/releases/0.4.1.md",
-        "engineering/records/v0.4.1/convergence.md"
+        "evidence/v0.4.1/convergence.md"
       ],
       "state": "BLOCKED"
     },
@@ -1095,8 +1100,162 @@
       ],
       "evidence": [
         "docs/releases/0.4.1.md",
-        "engineering/records/v0.4.1/convergence.md"
+        "evidence/v0.4.1/convergence.md"
       ],
+      "state": "BLOCKED"
+    },
+    {
+      "id": "M0",
+      "title": "保留并复验恢复基线",
+      "milestone": "V05",
+      "area": "recovery",
+      "depends_on": [],
+      "acceptance": [
+        "保留并复验恢复基线"
+      ],
+      "evidence": [
+        "docs/releases/0.5.0-baseline.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M1",
+      "title": "核对全仓文件归属和依赖",
+      "milestone": "V05",
+      "area": "architecture",
+      "depends_on": [
+        "M0"
+      ],
+      "acceptance": [
+        "核对全仓文件归属和依赖"
+      ],
+      "evidence": [
+        "docs/architecture/constitution.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M2",
+      "title": "校验工作区、安装和数据布局",
+      "milestone": "V05",
+      "area": "layout",
+      "depends_on": [
+        "M1"
+      ],
+      "acceptance": [
+        "校验工作区、安装和数据布局"
+      ],
+      "evidence": [
+        "host/packaging/files.txt"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M3",
+      "title": "收敛 Host 装配及验证事务",
+      "milestone": "V05",
+      "area": "host",
+      "depends_on": [
+        "M2"
+      ],
+      "acceptance": [
+        "收敛 Host 装配及验证事务"
+      ],
+      "evidence": [
+        "docs/architecture/host-engine.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M4",
+      "title": "收敛设备契约组件与 Provider",
+      "milestone": "V05",
+      "area": "device",
+      "depends_on": [
+        "M2"
+      ],
+      "acceptance": [
+        "收敛设备契约组件与 Provider"
+      ],
+      "evidence": [
+        "platform/targets/host.json"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M5",
+      "title": "核对产品、SDK 和工件闭包",
+      "milestone": "V05",
+      "area": "delivery",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "acceptance": [
+        "核对产品、SDK 和工件闭包"
+      ],
+      "evidence": [
+        "engineering/release/release_layout.py"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M6",
+      "title": "执行架构、文档与依赖门禁",
+      "milestone": "V05",
+      "area": "quality",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "acceptance": [
+        "执行架构、文档与依赖门禁"
+      ],
+      "evidence": [
+        "engineering/quality/check_architecture.py"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M7",
+      "title": "独立验证同修订八目标及双重建",
+      "milestone": "V05",
+      "area": "qa",
+      "depends_on": [
+        "M5",
+        "M6"
+      ],
+      "acceptance": [
+        "独立验证同修订八目标及双重建"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/recovery-qa.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "TESTING"
+    },
+    {
+      "id": "M8",
+      "title": "独立签收与正式发行授权",
+      "milestone": "V05",
+      "area": "release",
+      "depends_on": [
+        "M7"
+      ],
+      "acceptance": [
+        "独立签收与正式发行授权"
+      ],
+      "evidence": [
+        "engineering/governance/distribution-authorization.json"
+      ],
+      "role": "XPlat 维护角色",
       "state": "BLOCKED"
     }
   ]

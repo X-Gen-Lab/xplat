@@ -30,7 +30,9 @@ class InventoryTests(unittest.TestCase):
         self.git("config", "user.email", "test@localhost")
         for file in (KERNEL, "licenses/FreeRTOS-Kernel.txt", "platform/components/frame.demo/component.json"):
             (self.repo / file).parent.mkdir(parents=True)
-            shutil.copyfile(ROOT / file, self.repo / file)
+            source = ("tests/fixtures/history/frame-demo.json"
+                      if file.endswith("frame.demo/component.json") else file)
+            shutil.copyfile(ROOT / source, self.repo / file)
         rows = []
         for variant in VARIANTS:
             target, mode = variant.rsplit("-", 1)

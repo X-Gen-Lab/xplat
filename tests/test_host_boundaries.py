@@ -50,7 +50,7 @@ class HostBoundaryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             project = work / "project.json"
-            shutil.copyfile(ROOT / "examples/host.json", project)
+            shutil.copyfile(ROOT / "tests/fixtures/history/host-project.json", project)
             cmd = [sys.executable, ROOT / "xplat.py", "configure", "--project", project,
                    "--out-dir", work / "out"]
             result = subprocess.run(cmd, cwd=work, text=True, capture_output=True)

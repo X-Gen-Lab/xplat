@@ -22,6 +22,8 @@ else
 fi
 python3 engineering/governance/github_plan.py --preview-file "$work/github-preview.md"
 python3 engineering/quality/check_gates.py
+python3 host/packaging/xplat_dist.py
+python3 engineering/quality/check_architecture.py
 if [[ -e .git ]]; then
     python3 engineering/governance/governance.py validate
 fi

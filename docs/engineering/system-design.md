@@ -37,7 +37,7 @@
 
 ## 3. 一次解析的输入、输出和失败行为
 
-**已有 Host 入口。** examples/host.json 选择 frame.demo。组件清单声明 checksum.crc16 和 host.console 主版本 1，独占 stdio.stdout。platform/contracts/host-v1.json 为它们列出 crc.bitwise@1.0.0 与 libc.stdio@1.0.0 及绑定源文件。CLI 按项目、组件清单和 catalog 检查选择，构建 Host 应用并形成锁。这里的 crc.bitwise 名称描述已编入 SDK 的实现。要引入第二实现，还需实现源码绑定切换，并以相同向量验证两者的产物。[当前组件清单](../../platform/components/frame.demo/component.json) · [当前 Host catalog](../../platform/contracts/host-v1.json) · [示例工程](../../examples/host.json)
+**已有 Host 入口。** examples/host.json 选择 frame.demo。组件清单声明 checksum.crc16 和 host.console 主版本 1，独占 stdio.stdout。platform/contracts/host-v1.json 为它们列出 crc.bitwise@1.0.0 与 libc.stdio@1.0.0 及绑定源文件。CLI 按项目、组件清单和 catalog 检查选择，构建 Host 应用并形成锁。这里的 crc.bitwise 名称描述已编入 SDK 的实现。要引入第二实现，还需实现源码绑定切换，并以相同向量验证两者的产物。[当前组件清单](../../tests/fixtures/history/frame-demo.json) · [当前 Host catalog](../../tests/fixtures/history/host-catalog.json) · [示例工程](../../tests/fixtures/history/host-project.json)
 
 **下一批后端的目标流程。**
 

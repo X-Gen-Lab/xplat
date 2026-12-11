@@ -14,12 +14,12 @@ BUILD_FILES = ("pyproject.toml", "setup.py", "README.md", "xplat.py", "host/pack
 SOURCE_ROOTS = (
     "host/src/xplat_engine", "platform", "licenses", "products/robot-lab",
     "examples/8051", "examples/communication", "examples/composition",
-    "examples/ecosystem", "examples/getting-started", "examples/hardware",
-    "examples/native", "examples/riscv", "examples/stream-transfer",
+    "examples/ecosystem", "examples/getting-started",
+    "examples/hardware/dual-uart", "examples/hardware/pin-output",
+    "examples/native/zephyr", "examples/native/esp32s3", "examples/riscv", "examples/stream-transfer",
     "tests/vectors/link-v1.json",
 )
 SOURCE_ONLY = {
-    "platform/contracts/host-v1.json",
     "platform/dependencies/cache/g474boot-sources.tar.gz",
 }
 
