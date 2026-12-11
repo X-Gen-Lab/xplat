@@ -36,6 +36,8 @@ class DevicePlanTests(unittest.TestCase):
             read(EXAMPLE / "app/component.json"), read(ROOT / "providers/hardware/stm32g4-uart/provider.json")]}
 
     def resolve(self):
+        # Each edited consumer manifest starts an independent resolution, as in the public CLI.
+        self.inputs = Inputs(self.inputs.roots["project"], self.inputs.roots["platform"])
         return devices.resolve_hardware(self.product, TARGET, self.modules, self.inputs)
 
     def test_board_graph_binding_resources_and_init_order(self):
@@ -188,7 +190,7 @@ class DevicePlanTests(unittest.TestCase):
                     route["pins"]["cts"] = route["pins"].pop("rx")
                 path.write_text(json.dumps(board))
                 with self.assertRaisesRegex(ValueError, "contract-v1.*link.*USART2.*" + pattern):
-                    load_hardware(self.product,TARGET,self.inputs)
+                    self.resolve()
 
     def test_duplicate_provider_selectors_and_part_excluded_dma_source(self):
         self.inputs = Inputs(self.root, self.root)
