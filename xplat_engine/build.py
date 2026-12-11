@@ -76,10 +76,23 @@ def stage_plan(plan, paths, roots, stage, epoch):
 
 
 def engine_fingerprint():
+    from importlib.machinery import SourceFileLoader
+    from importlib.util import cache_from_source
+
     package = Path(__file__).resolve().parent
-    return {"xplat_engine/" + path.relative_to(package).as_posix(): file_hash(path)
-            for path in sorted(package.rglob("*.py"))
-            if "_platform" not in path.relative_to(package).parts}
+    identity = {}
+    for path in sorted(package.rglob("*.py")):
+        member = path.relative_to(package)
+        if "_platform" in member.parts:
+            continue
+        source = path.read_bytes()
+        if Path(cache_from_source(str(path))).is_file():
+            name = ".".join(("xplat_engine", *member.with_suffix("").parts))
+            loader = SourceFileLoader(name, str(path))
+            require(loader.get_code(name) == loader.source_to_code(source, str(path)),
+                    f"engine bytecode cache differs from installed source: {member}; rebuild the Python cache")
+        identity["xplat_engine/" + member.as_posix()] = sha(source)
+    return identity
 
 
 def inventory(directory):
