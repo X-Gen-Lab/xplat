@@ -47,6 +47,25 @@ class PluginInputTests(unittest.TestCase):
                 self.assertNotEqual(before["files"], after["files"])
                 self.assertEqual(before["commands"], after["commands"])
 
+    def test_command_uses_the_child_process_search_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stage = root / "stage"
+            stage.mkdir()
+            shim = root / "echo"
+            shim.write_text("#!/bin/sh\nprintf 'registered command'\n")
+            shim.chmod(0o755)
+            with patch.dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"]):
+                guard = PluginActions({"sample_plugin"}, ())
+                guard.configure({"commands": {"echo": "echo"}})
+                plugin = {"__name__": "sample_plugin"}
+                exec('import subprocess\n'
+                     'def run(plan, stage, env):\n'
+                     '    return subprocess.check_output(["echo", "system command"], env=env)\n', plugin)
+                with self.assertRaisesRegex(ValueError, "undeclared plugin command"):
+                    guard.call(plugin["run"], {}, stage, {})
+                self.assertEqual(guard.call(plugin["run"], {}, stage, build_env()), b"registered command")
+
     def test_unregistered_file_is_distinct_from_staged_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

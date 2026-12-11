@@ -4,6 +4,7 @@ from contextvars import ContextVar
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 
 from .common import build_env, require, sha
@@ -54,10 +55,15 @@ def audit(event, args):
     env = {os.fsdecode(k): os.fsdecode(v) for k, v in env.items()}
     require(all(key in inputs.child_environment and value == inputs.child_environment[key]
                 for key, value in env.items()), "undeclared plugin command environment")
-    if os.path.isabs(name):
-        path = Path(name).resolve()
+    cwd = args[2] if event == "subprocess.Popen" else None
+    parent = Path(os.fsdecode(cwd)).resolve() if cwd is not None else Path.cwd()
+    if os.path.dirname(name):
+        path = (parent / name).resolve()
     else:
-        path = inputs.observed.executable(name)
+        search = os.pathsep.join(str(parent / directory) for directory in os.get_exec_path(env))
+        selected = shutil.which(name, path=search)
+        require(selected, f"missing plugin command in child search path: {name}")
+        path = Path(selected).resolve()
     require(path in inputs.commands or (stage and path.is_relative_to(stage)), f"undeclared plugin command: {name}")
     if path in inputs.commands:
         inputs.observed.digest(path)
