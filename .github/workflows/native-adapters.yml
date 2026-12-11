@@ -41,6 +41,17 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12.16'
+      - name: Register the pinned Python runtime in the container
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The container mounts the hosted tool cache outside CPython's built-in
+          # library path. XPlat launches its tools with a clean environment.
+          python_lib=$(python3 -I -c 'from pathlib import Path; import sys; print(Path(sys.base_prefix) / "lib")')
+          test -f "$python_lib/libpython3.12.so.1.0"
+          printf '%s\n' "$python_lib" > /etc/ld.so.conf.d/xplat-native-python.conf
+          ldconfig
+          env -u LD_LIBRARY_PATH python3 -I -c 'import sys; assert sys.version_info[:3] == (3, 12, 16)'
       - name: Check the native source revision
         shell: bash
         run: |
