@@ -138,6 +138,9 @@
           "type": "integer",
           "minimum": 1
         },
+        "alias_of": {
+          "$ref": "#/$defs/id"
+        },
         "usage": {
           "enum": [
             "flash",

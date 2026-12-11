@@ -30,6 +30,19 @@ class TargetLayoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "iram"):
             sdcc.layout_flags(plan)
 
+    def test_intel_hex_refuses_incomplete_overlapping_or_corrupt_images(self):
+        data, eof = ":0100020007F6", ":00000001FF"
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "image.ihx"
+            image.write_text(data + "\n" + eof)
+            self.assertEqual(sdcc.ihex_image(image), {2: 7})
+            for rows, error in (([data], "incomplete"), ([data, data, eof], "overlapping"),
+                                ([data[:-1] + "7", eof], "checksum"), ([eof, data], "framing")):
+                with self.subTest(rows=rows):
+                    image.write_text("\n".join(rows))
+                    with self.assertRaisesRegex(ValueError, error):
+                        sdcc.ihex_image(image)
+
     def test_wrong_symbol_and_memory_type_are_rejected(self):
         text = "D:   00000001  _status        app\nC:   000000A0  _halt  app\n"
         self.assertEqual(ucsim.symbol(text, "C", "halt"), 0xA0)
@@ -143,6 +156,57 @@ class ConsumerTests(unittest.TestCase):
             observed = self.invoke(config, first, "test", "--locked", success=False)
             self.assertIn("xp_test_status was 0xa5, expected 0x63", observed.stderr)
             self.assertEqual(image.resolve(), saved)
+
+    @unittest.skipUnless(SDCC, "requires the SDCC linker map, relocatable objects and final Intel HEX")
+    def test_absolute_and_paged_storage_in_their_own_address_spaces(self):
+        code = """const __code __at(0x0400) unsigned char lookup[] = {7, 9};
+volatile __xdata __at(0x0040) unsigned char absolute[3] = {11, 12};
+volatile __pdata unsigned char paged[7];
+volatile __idata __at(0x0080) unsigned char upper[2] = {13, 14};
+void main(void) { paged[0] = lookup[0]; absolute[1] = upper[1]; }
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project, out = root / "consumer", root / "out"
+            shutil.copytree(ROOT / "examples/8051", project)
+            source, config = project / "check.c", project / "project.json"
+            manifest = json.loads(config.read_bytes())
+            source.write_text(code)
+            self.invoke(config, out, "build")
+            saved = (out / "current").resolve()
+            report = json.loads((saved / "resources.json").read_bytes())
+            self.assertEqual(report["flash_bytes"], 0x402)
+            self.assertLess(report["flash_load_bytes"], report["flash_bytes"])
+            self.assertEqual(report["xdata_bytes"], 3)
+            self.assertEqual(report["pdata_bytes"], 7)
+            self.assertEqual(report["xram_extent_bytes"], 0x43)
+            self.assertEqual(report["static_ram_bytes"], report["iram_bytes"] + 0x43)
+            self.assertEqual(report["xram_padding_bytes"], 0x43 - 10)
+            self.assertTrue(any(row["space"] == "idata" and row["address"] == 0x80 and
+                                row["size"] == 2 for row in report["sections"]))
+            self.assertIsNone(report["stack_peak_bytes"])
+            self.assertGreater(report["stack_available_bytes"], 0)
+            for old, new, expected in (
+                ("0x0400", "0x3000", r"SDCC .* outside flash"),
+                ("0x0040", "0x0240", r"SDCC .* outside external_ram"),
+                ("void main", "volatile __xdata __at(0x0041) unsigned char collision[2] = {15};\nvoid main",
+                 "overlapping SDCC allocations"),
+                (" = {11, 12}", "", "allocation size unresolved"),
+            ):
+                with self.subTest(change=new):
+                    source.write_text(code.replace(old, new))
+                    self.invoke(config, out, "configure")
+                    failure = self.invoke(config, out, "build", "--locked", success=False)
+                    self.assertRegex(failure.stderr, expected)
+                    self.assertEqual((out / "current").resolve(), saved)
+            source.write_text(code)
+            for field in ("static_ram_bytes", "flash_bytes"):
+                with self.subTest(field=field):
+                    config.write_text(json.dumps(dict(manifest, budget={field: report[field] - 1})))
+                    self.invoke(config, out, "configure")
+                    failure = self.invoke(config, out, "build", "--locked", success=False)
+                    self.assertIn(f"measured {report[field]} bytes exceeds budget", failure.stderr)
+                    self.assertEqual((out / "current").resolve(), saved)
 
     @unittest.skipUnless(SDCC, "requires SDCC to inspect linked allocator definitions")
     def test_linked_allocator_obeys_nano_policy(self):

@@ -88,6 +88,26 @@ class NativeBackendTests(unittest.TestCase):
                     selected = subprocess.check_output([gcc, "-print-prog-name=" + name], text=True).strip()
                     self.assertEqual(programs[name], Path(shutil.which(selected)).resolve())
 
+    @unittest.skipUnless(shutil.which("gcc") and shutil.which("objdump"), "native GNU ELF required")
+    def test_native_report_identifies_sections_and_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp)
+            (image / "program.c").write_text("volatile char buffer[64]; int main(void) { return buffer[0]; }")
+            subprocess.run(["gcc", "program.c", "-o", "app.elf"], cwd=image, check=True)
+            (image / "app.bin").write_bytes(b"fixture")
+            for framework, metric in (("zephyr", "executable_bytes"), ("esp-idf", "flash_bytes")):
+                cfg = dict(framework=framework, sdk_commit="0" * 40, board="fixture", requires=[])
+                usage = native.inspect({"build": {"config": cfg, "files": {}}}, image,
+                                       {"objdump": shutil.which("objdump")}, os.environ)
+                expected = (image / ("app.elf" if framework == "zephyr" else "app.bin")).stat().st_size
+                self.assertEqual(usage[metric], expected)
+                bss = next(row for row in usage["sections"] if row["name"] == ".bss")
+                self.assertGreaterEqual(bss["size"], 64)
+                self.assertEqual(bss["file_payload_bytes"], 0)
+                self.assertIn("unresolved", usage["physical_bank_accounting"])
+                self.assertNotIn("static_ram_bytes", usage)
+                self.assertIsNone(usage["stack_peak_bytes"])
+
     def test_source_inventory_rejects_missing_or_extra_project_unit(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)

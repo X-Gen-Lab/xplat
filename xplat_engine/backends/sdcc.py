@@ -1,5 +1,6 @@
 """Build Intel HEX from the frozen MCS-51 plan with SDCC's small memory model."""
 import hashlib
+import itertools
 from pathlib import Path
 import re
 import shutil
@@ -38,6 +39,8 @@ def layout_flags(plan):
         region = regions.get(name) if isinstance(name, str) else None
         if not isinstance(region, dict) or region.get("space") != space:
             raise ValueError(f"SDCC {role} needs a {space} region, got {name!r}")
+        if "alias_of" in region:
+            raise ValueError(f"SDCC cannot account an aliased {role} selection: {name}")
         origin, size = region.get("origin"), region.get("size")
         if (type(origin) is not int or type(size) is not int or origin < 0 or size <= 0
                 or origin + size > maximum or (origin_flag is None and origin != 0)):
@@ -83,14 +86,7 @@ void main(void) {}
         (work / "abi.c").write_text(source, encoding="ascii")
         subprocess.run([sdcc, *TARGET_MODE, "--std-c99", "--out-fmt-ihx",
                         "-o", "abi.ihx", "abi.c"], cwd=work, env=env, check=True)
-        image = {}
-        for line in (work / "abi.ihx").read_text(encoding="ascii").splitlines():
-            record = bytes.fromhex(line.removeprefix(":"))
-            if len(record) < 5 or len(record) != record[0] + 5 or sum(record) % 256:
-                raise ValueError("invalid Intel HEX in the SDCC ABI probe")
-            if record[3] == 0:
-                origin = int.from_bytes(record[1:3], "big")
-                image.update(enumerate(record[4:-1], origin))
+        image = ihex_image(work / "abi.ihx")
     widths = ("c_byte_bits", "generic_pointer_bits", "code_pointer_bits", "data_pointer_bits",
               "idata_pointer_bits", "xdata_pointer_bits")
     try:
@@ -212,6 +208,7 @@ def build(plan, stage, prepared, tools, env):
         with (stage / source).open("rb") as preprocessed:
             subprocess.run([tools["sdcc"], "--c1mode", *TARGET_MODE, "--std-c99",
                             "--opt-code-size", "-o", assembly], stdin=preprocessed, cwd=stage, env=env, check=True)
+        absolute_ram_definitions((stage / assembly).read_text())
         if re.search(rb"(?im)^\s*\.(?:include|incbin)\b", (stage / assembly).read_bytes()):
             raise ValueError("undeclared assembler input in SDCC source")
         subprocess.run([tools["assembler"], "-plosgffw", obj, assembly], cwd=stage, env=env, check=True)
@@ -232,26 +229,154 @@ def build(plan, stage, prepared, tools, env):
     return image
 
 
+def ihex_image(path):
+    image = {}
+    base = 0
+    complete = False
+    for line in path.read_text(encoding="ascii").splitlines():
+        if not line.startswith(":") or complete:
+            raise ValueError("invalid Intel HEX framing")
+        record = bytes.fromhex(line[1:])
+        if len(record) < 5 or len(record) != record[0] + 5 or sum(record) % 256:
+            raise ValueError("invalid Intel HEX length or checksum")
+        address = int.from_bytes(record[1:3], "big")
+        kind, payload = record[3], record[4:-1]
+        if kind == 0:
+            for offset, value in enumerate(payload, base + address):
+                if offset in image:
+                    raise ValueError(f"overlapping Intel HEX load at 0x{offset:x}")
+                image[offset] = value
+        elif kind in (2, 4) and address == 0 and len(payload) == 2:
+            base = int.from_bytes(payload, "big") << (4 if kind == 2 else 16)
+        elif kind == 1 and not address and not payload:
+            complete = True
+        else:
+            raise ValueError(f"unsupported 8051 Intel HEX record {kind}")
+    if not complete or not image:
+        raise ValueError("incomplete 8051 Intel HEX image")
+    return image
+
+
+def absolute_ram_definitions(assembly):
+    # SDCC emits uninitialized absolute RAM objects as an equate, with no
+    # allocation size in the object, map or .mem. Do not silently count zero.
+    attributes, area = set(), ""
+    for line in assembly.splitlines():
+        selected = re.match(r"\s*\.area\s+(\S+)\s+\(([^)]+)\)", line, re.I)
+        if selected:
+            area = selected[1]
+            attributes = set(selected[2].upper().split(","))
+        equate = re.match(r"\s*(_\w+)\s*=\s*0x([\da-f]+)\s*(?:;|$)", line, re.I)
+        if equate and attributes & {"DATA", "XDATA", "BIT"}:
+            address = int(equate[2], 16)
+            # 8051 special-function registers and bits occupy a separate I/O space.
+            if area == "RSEG" and "ABS" in attributes and 0x80 <= address <= 0xff:
+                continue
+            raise ValueError(f"SDCC absolute RAM symbol {equate[1]} at 0x{address:x}: allocation size unresolved")
+
+
+def linked_areas(image, link_map):
+    """Recover actual origins of the ASxxxx absolute areas printed at zero in the map."""
+    absolute = {}
+    header = r"(?m)^A (\S+) size ([\da-f]+) flags ([\da-f]+) addr ([\da-f]+)$"
+    for obj in sorted((image.parent / "objects-sdcc").glob("*.rel")):
+        for name, length, flags, origin in re.findall(header, obj.read_text(), re.I):
+            if int(flags, 16) & 8 and int(length, 16):
+                absolute.setdefault(name, []).append((int(origin, 16), int(length, 16)))
+    # Multi-page symbol tables repeat the area header verbatim.
+    row = r"(?m)^(\S+)[ \t]+([\da-f]+)\s+([\da-f]+) = +\d+\. bytes \(([^)]+)\)"
+    for name, base, count, attrs in sorted(set(re.findall(row, link_map, re.I))):
+        length = int(count, 16)
+        if length:
+            flags = set(attrs.split(","))
+            parts = absolute.get(name, []) if "ABS" in flags else [(int(base, 16), length)]
+            if sum(size for _, size in parts) != length:
+                raise ValueError(f"unresolved absolute SDCC area {name}")
+            for address, size in parts:
+                yield name, address, address + size, flags
+
+
 def inspect(plan, image, tools, env):
     report = (image / "memory.mem").read_text()
-    cells = re.findall(r"(?m)^0x[0-9a-fA-F]+:\|([^\r\n]+)\|\s*$", report)
-    if not cells:
-        raise ValueError("missing SDCC internal RAM allocation map")
-    # DSEG's reported extent includes bank and overlay reservations. The memory
-    # chart marks each byte exactly once, including the register banks.
-    internal = sum(cell not in (" ", "S") for row in cells for cell in row.split("|"))
-    sizes = {}
-    for key, area in (("flash_bytes", "ROM/EPROM/FLASH"), ("xdata_bytes", "EXTERNAL RAM"),
-                      ("pdata_bytes", "PAGED EXT. RAM")):
-        pattern = rf"(?m)^\s*{re.escape(area)}\s+(?:(?:0x\w+)\s+(?:0x\w+)\s+)?(\d+)\s+\d+\s*$"
-        found = re.search(pattern, report)
-        if not found:
-            raise ValueError(f"missing SDCC resource measurement: {area}")
-        sizes[key] = int(found.group(1))
+    memory = plan["hardware"]["memory"]
+    selection = plan["build"]["config"]["memory"]
+    sections = []
+
+    def bank_range(role, name, start, end, category):
+        window = selection[role]
+        bank = memory[window]
+        if not bank["origin"] <= start < end <= bank["origin"] + bank["size"]:
+            raise ValueError(f"SDCC {name} [0x{start:x},0x{end:x}) outside {window}")
+        sections.append(dict(name=name, address=start, size=end - start, category=category,
+                             space=bank["space"], bank=window))
+
+    # The internal map overlays register banks, direct and indirect data in
+    # the same physical low RAM. Each cell belongs to one static object or pool.
+    cells = {}
+    for origin, row in re.findall(r"(?m)^0x([0-9a-fA-F]+):\|([^\r\n]+)\|\s*$", report):
+        for address, cell in enumerate(row.split("|"), int(origin, 16)):
+            if len(cell) != 1 or cell not in "0123TabcdefghijklmnopqrstuvwxyzBQISA " or address in cells:
+                raise ValueError("invalid SDCC internal RAM allocation map")
+            cells[address] = cell
+    if not set(range(memory[selection["iram"]]["size"])) <= cells.keys():
+        raise ValueError("incomplete SDCC internal RAM allocation map")
+    internal = stack = 0
+    for kind, run in itertools.groupby(sorted(cells), key=cells.get):
+        addresses = list(run)
+        if kind == " ":
+            continue
+        if addresses[-1] - addresses[0] + 1 != len(addresses):
+            raise ValueError("noncontiguous SDCC internal RAM map")
+        category = "stack-available" if kind == "S" else "static"
+        bank_range("iram", kind, addresses[0], addresses[-1] + 1, category)
+        if kind == "S":
+            stack += len(addresses)
+        else:
+            internal += len(addresses)
+
     link_map = (image / "link.map").read_text()
-    # Match linked definitions, including the SDCC small-model heap anchors.
+    sizes = {"xdata_bytes": 0, "pdata_bytes": 0}
+    external, absolute_internal, code_areas = [], [], []
+    for name, start, end, flags in linked_areas(image, link_map):
+        if "CODE" in flags:
+            bank_range("code", name, start, end, "linker-area")
+            code_areas.append((start, end))
+        elif "XDATA" in flags:
+            bank_range("xram", name, start, end, "static")
+            external.append((start, end))
+            sizes["pdata_bytes" if "PAG" in flags else "xdata_bytes"] += end - start
+        elif "ABS" in flags:
+            if "BIT" in flags or any(cells.get(address) != "A" for address in range(start, end)):
+                raise ValueError(f"unresolved absolute SDCC internal RAM area {name}")
+            absolute_internal.append((start, end))
+    for ranges in (code_areas, external, absolute_internal):
+        ordered = sorted(ranges)
+        if any(right[0] < left[1] for left, right in zip(ordered, ordered[1:])):
+            raise ValueError("overlapping SDCC allocations in the same address space")
+    # Check the linker's summary independently. It reports the correct external
+    # byte count even when its displayed range ignores an absolute area origin.
+    for key, area in (("xdata_bytes", "EXTERNAL RAM"), ("pdata_bytes", "PAGED EXT. RAM")):
+        row = rf"(?m)^[ \t]*{re.escape(area)}[ \t]+(?:0x[\da-f]+[ \t]+0x[\da-f]+[ \t]+)?(\d+)[ \t]+\d+[ \t]*$"
+        summary = re.search(row, report, re.I)
+        if not summary or int(summary[1]) != sizes[key]:
+            raise ValueError(f"inconsistent SDCC {area} allocation report")
+
+    # The flashed addresses and the linked CODE areas are independent evidence.
+    loaded = sorted(ihex_image(image / "app.ihx"))
+    for _, run in itertools.groupby(enumerate(loaded), key=lambda item: item[1] - item[0]):
+        addresses = [address for _, address in run]
+        bank_range("code", "Intel HEX", addresses[0], addresses[-1] + 1, "load")
+    if not set(loaded) <= {address for start, end in code_areas for address in range(start, end)}:
+        raise ValueError("Intel HEX contains bytes outside linked SDCC CODE areas")
+    code = memory[selection["code"]]
+    sizes["flash_bytes"] = max(end for _, end in code_areas) - code["origin"]
+    sizes["flash_load_bytes"] = len(loaded)
+    origin = memory[selection["xram"]]["origin"]
+    sizes["xram_extent_bytes"] = max((end for _, end in external), default=origin) - origin
+    sizes["xram_padding_bytes"] = sizes["xram_extent_bytes"] - sizes["xdata_bytes"] - sizes["pdata_bytes"]
     heap = r"(?m)^(?:C:|D:)?[ \t]+[0-9A-Fa-f]+[ \t]+(_(?:malloc|calloc|realloc|free)|___sdcc_heap(?:_(?:free|init|size))?)(?=\s|$)"
     sizes["heap_symbols"] = sorted(set(re.findall(heap, link_map)))
     sizes["iram_bytes"] = internal
-    sizes["static_ram_bytes"] = internal + sizes["xdata_bytes"] + sizes["pdata_bytes"]
-    return sizes
+    sizes["static_ram_bytes"] = internal + sizes["xram_extent_bytes"]
+    return {**sizes, "sections": sections, "stack_available_bytes": stack,
+            "stack_peak_bytes": None, "heap_peak_bytes": None}

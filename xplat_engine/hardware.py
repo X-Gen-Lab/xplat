@@ -52,7 +52,7 @@ def memory_map(soc, board, arch, where, part=None):
     for table in (soc["memory"], (part or {}).get("memory", {}), board.get("memory", {})):
         for key, region in obj(table, where + " memory").items():
             name(key, where)
-            fields(region, ("space", "origin", "size"), ("usage",), where + " memory " + key)
+            fields(region, ("space", "origin", "size"), ("usage", "alias_of"), where + " memory " + key)
             require(key not in regions and region["space"] in arch["address_spaces"],
                     f"{where}: duplicate region or unknown address space for {key}")
             require(region.get("usage", "other") in ("flash", "sram", "other"), f"{where}: invalid usage on {key}")
@@ -63,6 +63,15 @@ def memory_map(soc, board, arch, where, part=None):
                     require(start + length <= used["origin"] or used["origin"] + used["size"] <= start,
                             f"{where}: overlapping memory {other} and {key} in {region['space']}")
             regions[key] = region
+    for key, region in regions.items():
+        if "alias_of" in region:
+            target = region["alias_of"]
+            require(isinstance(target, str) and target in regions and target != key,
+                    f"{where}: unknown or self-referential memory alias {key}")
+            primary = regions[target]
+            require("alias_of" not in primary and primary["size"] == region["size"] and
+                    "usage" in region and primary.get("usage") == region["usage"],
+                    f"{where}: memory alias {key} needs an equally sized primary bank of the same usage")
     return regions
 
 

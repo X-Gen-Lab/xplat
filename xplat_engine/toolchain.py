@@ -61,3 +61,21 @@ def fingerprint(tools, env):
         require(location, f"missing compiler helper: {key} ({name})")
         result[key] = {"sha256": file_hash(Path(location))}
     return result
+
+
+def allocated_elf_sections(objdump, elf, env):
+    """Read allocated BFD sections in wide format, including separate load addresses."""
+    raw = subprocess.check_output([objdump, "-h", "-w", elf.name], cwd=elf.parent, env=env, text=True)
+    for line in raw.splitlines():
+        cols = line.strip().split(None, 7)
+        if not cols or not cols[0].isdigit():
+            continue
+        require(len(cols) == 8, "cannot decode GNU ELF section: " + line)
+        name, size, vma, lma = cols[1], int(cols[2], 16), int(cols[3], 16), int(cols[4], 16)
+        flags = set(cols[7].split(", "))
+        if not size or "ALLOC" not in flags:
+            continue
+        loaded = "LOAD" in flags
+        section = dict(name=name, size=size, vma=vma, lma=lma, alignment=cols[6], flags=sorted(flags),
+                       file_payload_bytes=size if loaded else 0, placements=[])
+        yield section

@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs, distribution_identity
-from xplat_engine.toolchain import object_symbols
+from xplat_engine.toolchain import allocated_elf_sections, object_symbols
 from xplat_engine.common import encoded, file_hash, sha
 from xplat_engine.manifest import fields
 
@@ -130,7 +130,7 @@ def probe(plan, env):
         record[role] = {"sha256": file_hash(tools[role]), "version": subprocess.check_output(
             [tools[role], "--version"], text=True, env=env).splitlines()[0]}
     programs = compiler_programs(tools, env)
-    tools["nm"] = programs["nm"]
+    tools.update(nm=programs["nm"], objdump=programs["objdump"])
     record["compiler_programs"] = {role: file_hash(path) for role, path in programs.items()}
     record.update(python_identity(tools["python"], env))
     return tools, record
@@ -326,6 +326,14 @@ def build(plan, stage, prepared, tools, env):
 
 
 def inspect(plan, image, tools, env):
+    elf = image / "app.elf"
+    sections = list(allocated_elf_sections(tools["objdump"], elf, env))
+    require(sections, "native ELF has no observable allocated sections")
+    for section in sections:
+        section["category"] = "loaded" if "LOAD" in section["flags"] else "zero-fill-or-reservation"
+    report = {"sections": sections, "physical_bank_accounting": "unresolved: native SDK owns placement",
+              "stack_reservation_bytes": None, "heap_reservation_bytes": None,
+              "stack_peak_bytes": None, "heap_peak_bytes": None}
     if native_config(plan)["framework"] == "esp-idf":
-        return {"flash_bytes": (image / "app.bin").stat().st_size, "scope": "ESP-IDF application binary"}
-    return {"executable_bytes": (image / "app.elf").stat().st_size, "scope": "Zephyr native-sim process"}
+        return {**report, "flash_bytes": (image / "app.bin").stat().st_size, "scope": "ESP-IDF application binary"}
+    return {**report, "executable_bytes": elf.stat().st_size, "scope": "Zephyr native-sim process"}
