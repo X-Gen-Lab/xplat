@@ -7,7 +7,8 @@ import re
 import tempfile
 import zipfile
 
-from .common import build_env, encoded, file_hash, file_lock, require, revoke_test_outputs, sha
+from .common import (begin_test, build_env, complete_test, encoded, file_hash, file_lock,
+                     invalidate_test, read_test_proof, require, revoke_test_outputs, sha)
 from .manifest import read_document, unique_keys
 from .resolver import resolve
 from .backends import plugin
@@ -158,23 +159,23 @@ def output_lock(out, *, shared=False):
     return file_lock(out / OUTPUT_LOCK, shared=shared)
 
 
-def tested_image(out):
+def tested_image(out, owner=None):
     """Read the current qualification while the caller holds this output's lock."""
-    proof = out / TEST_PROOF
-    require(proof.is_file() and not proof.is_symlink(), "no successful current test; run test again")
-    entry = read_json(proof)
+    entry = read_test_proof(out / TEST_PROOF, owner)
     generation = entry.get("image", "")
     require(isinstance(generation, str) and re.fullmatch(r"image-[a-f0-9]{64}", generation),
             "invalid tested image identity")
     image = out / "generations" / generation
     require(image.is_dir() and not image.is_symlink(), "missing tested image generation")
-    inspect_bundle(image)
+    verified = inspect_bundle(image)
     require(generation == "image-" + sha(encoded(inventory(image))), "tested image generation differs")
     require(file_hash(out / "platform.lock") == file_hash(image / "platform.lock"),
             "tested image belongs to a different lock")
+    require(file_hash(out / "build-ir.json") == verified["lock"]["plan_sha256"],
+            "tested image belongs to a different build IR")
     report = read_json(image / "test-result.json")
-    validate_report(report, require_status=True)
-    return image, report
+    validate_report(report, plan=verified["ir"], require_status=True)
+    return image, report, entry["attempt"]
 
 
 def read_frozen(out, args, project_root, project_path):
@@ -270,8 +271,7 @@ def run(args, project_path, platform_root):
     require(command in {"configure", "build", "test", "simulate", "package"}, f"unknown composition action: {command}")
     with output_lock(out), ExitStack() as cleanup:
         proof = out / TEST_PROOF
-        if execute:
-            proof.unlink(missing_ok=True)
+        attempt = begin_test(proof, project_path) if execute else None
         stage = Path(cleanup.enter_context(tempfile.TemporaryDirectory(dir=out)))
         if args.locked or (command != "configure" and (out / "platform.lock").exists()):
             plan, prior = read_frozen(out, args, roots["project"], project_path)
@@ -323,12 +323,16 @@ def run(args, project_path, platform_root):
             if execute:
                 before = inventory(image)
                 result = getattr(executor, "execute", executor)(plan, image, roots["platform"], env)
-                validate_report(result, require_status=True)
+                require(encoded(plan) == ir_bytes, "executor changed the frozen build IR")
+                validate_report(result, plan=plan, require_status=True)
                 if test_tool_identity is not None:
                     require(test_tool_identity(plan, env) == header["tools"]["executor"],
                             "executor tools changed during the test")
                 require(all(p.is_file() and not p.is_symlink() for p in image.iterdir()) and
                         inventory(image) == before, "executor changed the tested image")
+                for key in plan["test"].get("files", {}).values():
+                    require(file_hash(stage / key) == plan["inputs"][key],
+                            f"executor changed a staged test input: {key}")
                 (image / "test-result.json").write_bytes(encoded(result))
             (image / "platform.lock").write_bytes(lock)
             (image / "build-ir.json").write_bytes(ir_bytes)
@@ -339,9 +343,11 @@ def run(args, project_path, platform_root):
         verify_inputs = getattr(backend, "verify_inputs", None)
         if verify_inputs is not None:
             verify_inputs(plan, stage, prepared, tools, env)
+        current_lock = out / "platform.lock"
+        if not execute and current_lock.is_file() and current_lock.read_bytes() != lock:
+            invalidate_test(proof)
         bundle = publish(out, stage, ir_bytes, lock, image)
         if execute:
-            pending = stage / "tested-image"
-            pending.write_bytes(encoded({"image": bundle.name, "owner": str(project_path.resolve())}))
-            os.replace(pending, proof)
+            complete_test(proof, attempt, {"image": bundle.name})
     print(f"{command} {target} OK: {out / ('platform.lock' if command == 'configure' else 'current')}")
+    return attempt["attempt"] if execute else None

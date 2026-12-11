@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from uuid import uuid4
 
 
 def require(condition, message):
@@ -57,6 +58,47 @@ def file_lock(path, *, shared=False):
         yield
 
 
+def _attempt_path(proof):
+    return proof.with_suffix(".attempt.json")
+
+
+def invalidate_test(proof):
+    """Revoke the current attempt while holding its output lock."""
+    _attempt_path(proof).unlink(missing_ok=True)
+    proof.unlink(missing_ok=True)
+
+
+def begin_test(proof, owner):
+    """Give each attempt an identity separate from the reproducible evidence it may produce."""
+    invalidate_test(proof)
+    attempt = {"owner": str(owner.resolve()), "attempt": uuid4().hex}
+    publish(_attempt_path(proof), encoded(attempt))
+    return attempt
+
+
+def complete_test(proof, attempt, evidence):
+    """Commit the receipt bytes to the attempt only after a complete test."""
+    data = encoded({**attempt, **evidence})
+    publish(proof, data)
+    publish(_attempt_path(proof), encoded({**attempt, "proof_sha256": sha(data)}))
+
+
+def read_test_proof(proof, owner=None):
+    """Check the local success receipt against the latest attempt under the output lock."""
+    anchor = _attempt_path(proof)
+    diagnostic = "no successful current test; run test again"
+    require(all(path.is_file() and not path.is_symlink() for path in (proof, anchor)), diagnostic)
+    attempt = json.loads(anchor.read_bytes())
+    data = proof.read_bytes()
+    require(isinstance(attempt, dict) and attempt.get("proof_sha256") == sha(data), diagnostic)
+    record = json.loads(data)
+    require(isinstance(record, dict) and all(isinstance(record.get(key), str) and
+            record[key] and record[key] == attempt.get(key) for key in ("owner", "attempt")), diagnostic)
+    require(owner is None or record["owner"] == str(owner.resolve()),
+            "the current test belongs to another project")
+    return record
+
+
 def revoke_test_outputs(owner, selected, proof_name, lock_name):
     """Revoke testing eligibility even if malformed input prevents selecting a default output."""
     parent = owner.parent / "build"
@@ -68,15 +110,18 @@ def revoke_test_outputs(owner, selected, proof_name, lock_name):
         return
     for out in outputs:
         proof = out / proof_name
-        if not proof.is_file() or proof.is_symlink():
+        lock = out / lock_name
+        if not out.is_dir() or not (lock.is_file() or proof.is_file()):
             continue
-        with file_lock(out / lock_name):
+        with file_lock(lock):
             if selected is not None:
-                proof.unlink(missing_ok=True)
+                invalidate_test(proof)
             else:
                 try:
-                    matches = json.loads(proof.read_bytes()).get("owner") == str(owner.resolve())
+                    anchor = _attempt_path(proof)
+                    state = anchor if anchor.is_file() else proof
+                    matches = json.loads(state.read_bytes()).get("owner") == str(owner.resolve())
                 except (OSError, ValueError, AttributeError):
                     matches = False
                 if matches:
-                    proof.unlink()
+                    invalidate_test(proof)

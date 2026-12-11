@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+from xplat_engine import product
 from xplat_engine.product import action, load_product
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,16 +54,22 @@ class ProductCompositionTests(unittest.TestCase):
         self.act("configure")
         self.act("build", locked=True)
         self.act("test", locked=True)
-        archive = self.act("package", locked=True)
+        with patch("xplat_engine.backends.gnu.build", side_effect=AssertionError("product rebuilt its image")):
+            archive = self.act("package", locked=True)
         self.act("verify", archive=archive)
         with zipfile.ZipFile(archive) as verified:
             proof = json.loads(verified.read("inventory.json"))["verification"]
             self.assertEqual({k: v["level"] for k, v in proof.items()}, {"console": "host", "sensor": "host"})
         before = archive.read_bytes()
+        proof_file = self.out / product.PRODUCT_PROOF
+        previous_proof = proof_file.read_bytes()
         failed = {"level": "host", "exit_code": 23, "passed": False}
         with patch("xplat_engine.executors.host.execute", return_value=failed):
             with self.assertRaisesRegex(ValueError, "executor"):
                 self.act("test", locked=True)
+        with self.assertRaisesRegex(ValueError, "successful current test"):
+            self.act("package", locked=True)
+        proof_file.write_bytes(previous_proof)
         with self.assertRaisesRegex(ValueError, "successful current test"):
             self.act("package", locked=True)
         self.assertEqual(archive.read_bytes(), before)
@@ -97,6 +104,12 @@ class ProductCompositionTests(unittest.TestCase):
                 dest.writestr(name, data+b"!" if name.endswith("app.elf") else data)
         with self.assertRaisesRegex(ValueError, "digest|inventory"):
             self.act("verify", archive=damaged)
+        rewritten = self.root / "rewritten.zip"
+        rewritten.write_bytes(before)
+        with zipfile.ZipFile(rewritten, "a") as bundle:
+            bundle.comment = b"repacked for transfer"
+        with self.assertRaisesRegex(ValueError, "archive digest mismatch"):
+            self.act("verify", archive=rewritten)
         self.spec["images"][0]["board"] = "wrong-board"
         self.write()
         with self.assertRaisesRegex(ValueError, "lock"):
@@ -108,11 +121,13 @@ class ProductCompositionTests(unittest.TestCase):
     def test_packaging_requires_latest_success_and_keeps_previous_release_verifiable(self):
         project = self.root / "consumer"
         shutil.copytree(ROOT / "examples/composition", project)
+        console = self.root / "console"
+        shutil.copytree(project, console)
         for row in self.spec["images"]:
-            row["project"] = "consumer/project.json"
+            row["project"] = ("console" if row["id"] == "console" else "consumer") + "/project.json"
         self.write()
         flag = self.root / "fail"
-        source = project / "app/main.c"
+        source = console / "app/main.c"
         source.write_text('#include <stdio.h>\nint main(void) { return fopen("' + flag.as_posix() +
                           '", "r") ? 7 : 0; }\n')
         self.act("configure")
@@ -140,6 +155,35 @@ class ProductCompositionTests(unittest.TestCase):
             cli = subprocess.run([sys.executable, "-m", "xplat_engine", "verify", "--product", str(self.product),
                                   "--archive", str(archive), *options], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(cli.returncode, 0, cli.stderr)
+
+    def test_member_attempt_must_belong_to_the_complete_product_test(self):
+        self.write()
+        self.act("test")
+        archive = self.act("package", locked=True)
+        original = archive.read_bytes()
+        store = self.out / "configurations" / hashlib.sha256((self.out / "product.lock").read_bytes()).hexdigest()
+        cli = [sys.executable, ROOT / "xplat.py", "test", "--locked", "--out-dir", store / "sensor",
+               "--project", ROOT / "examples/composition/project.json"]
+        subprocess.run(cli, check=True, capture_output=True)
+        with self.assertRaisesRegex(ValueError, "generations or attempts differ"):
+            self.act("package", locked=True)
+        run_member = product._run
+
+        def run_then_replace(row, path, root, directory, command, **kwargs):
+            attempt = run_member(row, path, root, directory, command, **kwargs)
+            if row["id"] == "sensor":
+                subprocess.run(cli, check=True, capture_output=True)
+            return attempt
+
+        with patch.object(product, "_run", side_effect=run_then_replace):
+            with self.assertRaisesRegex(ValueError, "superseded during the product test"):
+                self.act("test", locked=True)
+        with self.assertRaisesRegex(ValueError, "successful current test"):
+            self.act("package", locked=True)
+        self.assertEqual(archive.read_bytes(), original)
+        self.act("verify", archive=archive)
+        self.act("test", locked=True)
+        self.assertEqual(self.act("package", locked=True).read_bytes(), original)
 
     def test_locked_notice_travels_with_the_product_and_verifies_offline(self):
         self.spec["images"] = self.spec["images"][1:]

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+from .common import file_hash
 from .manifest import Inputs, ProjectError, _parse_document, read_document
 from .resolver import PROFILES, resolve
 from .paths import platform_root
@@ -30,7 +31,7 @@ def _emit(data, output=None):
             draft_path.unlink(missing_ok=True)
 
 
-def _bundle(args, path):
+def _bundle(args, path, root):
     if args.out_dir:
         out = args.out_dir
     elif path:
@@ -41,7 +42,8 @@ def _bundle(args, path):
         out = path.parent / "build" / target
     else:
         raise ProjectError("specify --out-dir or select a project")
-    from .build import OUTPUT_LOCK, inspect_bundle, output_lock, tested_image
+    out = out.resolve()
+    from .build import OUTPUT_LOCK, input_path, inspect_bundle, output_lock, tested_image
     verify = getattr(args, "command", None) == "verify"
     locked = verify and (out / OUTPUT_LOCK).is_file()
     with output_lock(out, shared=True) if locked else nullcontext():
@@ -51,7 +53,12 @@ def _bundle(args, path):
             result["test_current"] = False
         if locked:
             try:
-                qualified, _ = tested_image(out)
+                qualified, _, _ = tested_image(out, path)
+                if path is not None:
+                    roots = {"project": path.parent.resolve(), "platform": root.resolve()}
+                    for key, digest in result["ir"]["inputs"].items():
+                        if file_hash(input_path(key, roots)) != digest:
+                            raise ProjectError(f"lock input digest changed: {key}")
                 result["test_current"] = qualified == image
             except (ValueError, OSError):
                 pass  # Integrity verification can also inspect a historical generation.
@@ -148,7 +155,7 @@ def read_command(command, argv, root):
                 raise ProjectError("select a project to filter its components by target or profile")
             _emit(_component_inventory(root))
         elif command in ("inspect", "verify"):
-            result = _bundle(args, path)
+            result = _bundle(args, path, root)
             if command == "verify":
                 if args.require_test and not result["test_current"]:
                     raise ProjectError("the selected image has no successful current test")
@@ -176,9 +183,21 @@ def read_command(command, argv, root):
     return 0
 
 
+def _revoke_project_test(path, out):
+    from .build import OUTPUT_LOCK, TEST_PROOF
+    from .common import revoke_test_outputs
+    owners = [path] if path else [Path.cwd() / name for name in ("project.json", "project.yaml", "project.yml")]
+    for owner in owners[:1] if out else owners:
+        revoke_test_outputs(owner, out, TEST_PROOF, OUTPUT_LOCK)
+
+
 def project_action(args, root, allow_reference_default):
     if args.product:
         if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
+            if args.command == "test":
+                from .common import revoke_test_outputs
+                from .product import PRODUCT_LOCK_FILE, PRODUCT_PROOF
+                revoke_test_outputs(args.product.resolve(), args.out_dir, PRODUCT_PROOF, PRODUCT_LOCK_FILE)
             raise ProjectError("--product accepts no single-target or project overrides")
         return product_action(args, root)
     path = None
@@ -197,11 +216,7 @@ def project_action(args, root, allow_reference_default):
                 raise ProjectError("YAML projects require composition schema 2")
     except (OSError, ValueError):
         if args.command in {"test", "simulate"}:
-            from .build import OUTPUT_LOCK, TEST_PROOF
-            from .common import revoke_test_outputs
-            owners = [path] if path else [Path.cwd() / name for name in ("project.json", "project.yaml", "project.yml")]
-            for owner in owners[:1] if args.out_dir else owners:
-                revoke_test_outputs(owner, args.out_dir, TEST_PROOF, OUTPUT_LOCK)
+            _revoke_project_test(path, args.out_dir)
         raise
     if project is not None and project["schema"] == 2:
         if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
@@ -209,6 +224,8 @@ def project_action(args, root, allow_reference_default):
         from .build import run
         run(args, path, root)
         return
+    if args.command in {"test", "simulate"}:
+        _revoke_project_test(path, args.out_dir)
     from .legacy import reference_action
     reference_action(args, path, project)
 

@@ -16,6 +16,7 @@ from unittest.mock import patch
 import zipfile
 
 from xplat_engine import build as backend
+from xplat_engine.executors import host
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,6 +152,11 @@ class CompositionBuildTests(unittest.TestCase):
                        {"level": "host", "command": "test"}, {"level": "model", "passed": True, "samples": []},
                        {"level": "host", "passed": True, "executor": "probe", "observations": {"vectors": []}},
                        {"level": "model", "passed": True, "samples": float("nan")},
+                       {"level": "host", "exit_code": 0},
+                       {"level": "host", "passed": True, "vector_sha256": "1" * 64, "observations": []},
+                       {"level": "host", "passed": True, "observations": [{"case": "partial"}]},
+                       {"level": "host", "passed": True, "target": "another-target", "samples": [7]},
+                       {"level": "physical", "passed": True, "observations": [7]},
                        {"level": "host", "exit_code": 23}, {"level": "host", "exit_code": False},
                        {"level": "host", "exit_code": 0, "passed": False}):
             with self.subTest(report=report), patch("xplat_engine.executors.host.execute", return_value=report):
@@ -165,12 +171,58 @@ class CompositionBuildTests(unittest.TestCase):
 
         def changed(plan, image, platform_root, env):
             (image / "app.elf").write_bytes(b"changed after execution")
-            return {"level": "host", "exit_code": 0}
+            return {"level": "host", "exit_code": 0, "observed": {"kind": "process-exit"}}
 
         with patch("xplat_engine.executors.host.execute", side_effect=changed):
             with self.assertRaisesRegex(ValueError, "executor changed the tested image"):
                 self.invoke("test", locked=True)
         self.assertEqual((self.out / "current").resolve(), previously_tested)
+
+    def test_current_test_binds_project_attempt_and_live_inputs(self):
+        self.invoke("test")
+        proof = self.out / backend.TEST_PROOF
+        saved = proof.read_bytes()
+        cli = [sys.executable, ROOT / "xplat.py", "verify", "--out-dir", self.out.name, "--require-test"]
+
+        def verify(*options):
+            return subprocess.run([*cli, *options], cwd=self.root, capture_output=True, text=True)
+
+        self.assertEqual(verify("--project", self.project).returncode, 0)
+        other = self.root / "other"
+        other.mkdir()
+        shutil.copyfile(self.project, other / self.project.name)
+        self.assertNotEqual(verify("--project", other / self.project.name).returncode, 0)
+        original = self.provider.read_bytes()
+        self.provider.write_bytes(b"int check(void) { return 23; }")
+        self.assertNotEqual(verify("--project", self.project).returncode, 0)
+        self.assertEqual(verify().returncode, 0)  # The output-only check uses the archived inputs.
+        self.provider.write_bytes(original)
+
+        execute = host.execute
+
+        def missing_image(plan, image, root, env):
+            (image / "app.elf").unlink()
+            return execute(plan, image, root, env)
+
+        with patch.object(host, "execute", side_effect=missing_image):
+            with self.assertRaises(FileNotFoundError):
+                self.invoke("test", locked=True)
+        proof.write_bytes(saved)
+        self.assertNotEqual(verify().returncode, 0)
+        self.invoke("test", locked=True)
+        self.assertEqual(verify().returncode, 0)
+        proof.write_bytes(saved)
+        self.assertNotEqual(verify().returncode, 0)
+
+    def test_schema_change_before_running_revokes_previous_qualification(self):
+        self.invoke("test")
+        self.project.write_text('{"schema":1}')
+        cli = [sys.executable, ROOT / "xplat.py"]
+        args = ["--project", self.project, "--out-dir", self.out]
+        self.assertNotEqual(subprocess.run([*cli, "test", *args], capture_output=True).returncode, 0)
+        self.project.write_text("{}")
+        self.assertNotEqual(subprocess.run([*cli, "verify", *args, "--require-test"],
+                                           capture_output=True).returncode, 0)
 
     def test_host_signal_and_timeout_disqualify_superseded_observation(self):
         flag = self.root / "action"

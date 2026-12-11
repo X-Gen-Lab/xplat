@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import time
 
-from xplat_engine.executors import program_identity
+from xplat_engine.executors import program_identity, test_process, wait_for_exit
 from xplat_engine.executors.link_avr import compile_probe, tool_identity as simavr_identity
 from xplat_engine.link_probes import probe_file
 from xplat_engine.fixture import model_access
@@ -44,32 +44,25 @@ def steps_for(plan, image):
 
 def posix_capture(steps, elf, env):
     captures = []
-    with subprocess.Popen([elf], cwd=elf.parent, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-        try:
-            for step in steps:
-                proc.stdin.write(bytes.fromhex(step["input"]))
-                proc.stdin.flush()
-                end = time.monotonic() + step["wait_ms"] / 1000
-                output = bytearray()
-                while True:
-                    timeout = end - time.monotonic()
-                    if timeout <= 0 or not select.select([proc.stdout], [], [], timeout)[0]:
-                        break
-                    block = os.read(proc.stdout.fileno(), 65 - len(output))
-                    if not block:
-                        raise ValueError("stream consumer exited during replay")
-                    output.extend(block)
-                    if len(output) > 64:
-                        raise ValueError("stream consumer exceeded the output limit")
-                captures.append(output.hex())
-            proc.stdin.close()
-            status = proc.wait(timeout=5)
-            trailing = select.select([proc.stdout], [], [], 0)[0] and os.read(proc.stdout.fileno(), 1)
-            if status or trailing:
-                raise ValueError("unexpected stream output or exit on EOF")
-        finally:
-            if proc.poll() is None:
-                proc.kill()
+    with test_process([elf], cwd=elf.parent, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+        for step in steps:
+            proc.stdin.write(bytes.fromhex(step["input"]))
+            proc.stdin.flush()
+            end = time.monotonic() + step["wait_ms"] / 1000
+            output = bytearray()
+            while True:
+                timeout = end - time.monotonic()
+                if timeout <= 0 or not select.select([proc.stdout], [], [], timeout)[0]:
+                    break
+                block = os.read(proc.stdout.fileno(), 65 - len(output))
+                if not block:
+                    raise ValueError("stream consumer exited during replay")
+                output.extend(block)
+                if len(output) > 64:
+                    raise ValueError("stream consumer exceeded the output limit")
+            captures.append(output.hex())
+        proc.stdin.close()
+        wait_for_exit(proc, observe_eof=True)
     return captures
 
 
@@ -143,4 +136,5 @@ def execute(plan, image, platform_root, env):
     if captures != expected:
         raise ValueError(f"{runner} stream outputs {captures}, expected {expected}")
     return {"passed": True, "level": "host" if runner == "posix" else "model", "runner": runner,
-            "vectors_sha256": plan["inputs"][plan["test"]["files"]["vectors"]], "captures": captures}
+            "vectors_sha256": plan["inputs"][plan["test"]["files"]["vectors"]],
+            "sample_count": len(captures), "captures": captures}

@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from xplat_engine.executors.stream_vectors import steps_for
+from xplat_engine.executors.stream_vectors import posix_capture, steps_for
 from xplat_engine.executors.link_avr import compile_probe
 from xplat_engine.resolver import resolve
 
@@ -235,6 +235,21 @@ class StreamTransferTests(unittest.TestCase):
         broken = subprocess.run([elf], input=wire + b"!", capture_output=True, timeout=5)
         self.assertEqual(broken.stdout, wire)
         self.assertNotEqual(broken.returncode, 0)
+
+    def test_posix_capture_waits_for_end_of_observation(self):
+        app = self.root / "app.elf"
+        app.write_text("#!/usr/bin/env python3\n"
+                       "import os, time\n"
+                       "os.write(1, os.read(0, 1))\n"
+                       "assert os.read(0, 1) == b''\n"
+                       "if os.fork() == 0:\n"
+                       "    time.sleep(0.25)\n"
+                       "    os.write(1, b'late')\n"
+                       "    os._exit(23)\n")
+        app.chmod(0o700)
+        steps = [{"input": "61", "wait_ms": 100, "output": "61"}]
+        with self.assertRaisesRegex(ValueError, "unexpected trailing application output"):
+            posix_capture(steps, app, os.environ)
 
     @unittest.skipUnless(shutil.which("avr-gcc") and
                          (Path(os.environ.get("XPLAT_SIMAVR_PREFIX", "/usr")) / "include/simavr/sim_avr.h").is_file(),

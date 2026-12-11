@@ -9,6 +9,7 @@ import subprocess
 import termios
 import time
 
+from xplat_engine.executors import test_process, wait_for_exit
 from xplat_engine.link_probes import probe_file
 
 
@@ -41,11 +42,11 @@ def _wait_for_read(pipe):
 
 def execute(plan, image, platform_root, env):
     vectors = probe_file(plan, image, "vectors", "tests/vectors/link-v1.json").read_bytes()
+    cases = json.loads(vectors)["vectors"]
     observations = []
-    child = subprocess.Popen([image / "app.elf"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                             cwd=image.parent, env=env, bufsize=0)
-    try:
-        for item in json.loads(vectors)["vectors"]:
+    with test_process([image / "app.elf"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                      cwd=image.parent, env=env, bufsize=0) as child:
+        for item in cases:
             wire = bytes.fromhex(item["wire"])
             child.stdin.write(wire)
             if item["payload"] is None:
@@ -58,7 +59,7 @@ def execute(plan, image, platform_root, env):
                 if wire != received:
                     raise ValueError(f"{item['id']}: response {received.hex()}")
             observations.append({"case": item["id"], "echo": received.hex()})
-        frame = bytes.fromhex(next(v["wire"] for v in json.loads(vectors)["vectors"] if v["id"] == "abc"))
+        frame = bytes.fromhex(next(v["wire"] for v in cases if v["id"] == "abc"))
         child.stdin.write(frame[:2])
         _wait_for_read(child.stdin)
         time.sleep(0.150)
@@ -66,16 +67,9 @@ def execute(plan, image, platform_root, env):
         child.stdin.close()
         if _receive(child.stdout, len(frame)) != frame:
             raise ValueError("timeout recovery produced the wrong frame")
-        if child.wait(timeout=5) or child.stdout.read():
-            raise ValueError("stale fragment was echoed or application failed on EOF")
+        status = wait_for_exit(child, observe_eof=True)
         observations.extend(({"case": "stale-prefix", "echo": ""}, {"case": "after-timeout", "echo": frame.hex()}))
-    finally:
-        if child.poll() is None:
-            child.kill()
-            child.wait()
-        child.stdout.close()
-        child.stdin.close()
     for obs in observations:
         print(f"PASS {obs['case']} echo=[{obs['echo']}]")
-    return {"passed": True, "level": "host", "model": "linux-posix", "vectors_sha256": hashlib.sha256(vectors).hexdigest(),
-            "observations": observations}
+    return {"passed": True, "level": "host", "model": "linux-posix", "exit_code": status,
+            "vectors_sha256": hashlib.sha256(vectors).hexdigest(), "observations": observations}
