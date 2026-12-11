@@ -13,7 +13,7 @@
 | G4 多板与试产 | XP-023 在独立 Host 节点间运行真实 C 帧协议和版本协调器。XP-024 工位用 SQLite 绑定批次、身份和固件，恢复写入、读回、测试与返工。XP-025 报表可核对首测分母、恢复次数、返工和逐台结果 | 实板复测混合版本、失联、重试和所有必选节点确认。XP-025 依据获批试产批次与样本量评估实测节拍、首测良率和现场追溯。 |
 | G5 发布与维护 | XP-026 已有两台 GitHub 托管运行器的交叉重建及可核对的 SPDX 工件清单。工程预览随附代码历史、构建锁和校验值 | XP-026 冻结真实候选与经确认的板级组合。XP-027 用同一候选重跑承诺矩阵并演练恢复。XP-028 在独立生产身份及接收单位授权下签发交接。 |
 
-直接重放各专业交付可查阅 [G474 Boot 与授权恢复](../../platform/ports/g474boot/README.md)、[S3 原生 OTA](../../platform/ports/esp32s3/ota/README.md)、[三节点业务与事务](../../tests/system/models/fleet/README.md) 和 [工位与批次报告](factory.md)。主线规则、服务端权限及 CI 的实际状态见 [GitHub 管理](github-sync.md)。
+直接重放各专业交付可查阅 [G474 Boot 与授权恢复](../../examples/hardware/g474-boot/README.md)、[S3 原生 OTA](../../examples/native/esp32s3-ota/README.md)、[三节点业务与事务](../../tests/system/models/fleet/README.md) 和 [工位与批次报告](factory.md)。主线规则、服务端权限及 CI 的实际状态见 [GitHub 管理](github-sync.md)。
 
 ## 接手顺序
 

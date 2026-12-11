@@ -30,7 +30,7 @@ class OwnershipTests(unittest.TestCase):
         spec = self.example('composition')
         spec['profile'] = 'standard'
         test = {'executor': 'stream-vectors', 'runner': 'renode', 'files': {
-            'board': '@xplat/platform/ports/g474/simulation/nucleo-g474re.repl', 'vectors': 'quiet.json'}}
+            'board': '@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl', 'vectors': 'quiet.json'}}
         spec['tests'] = {'g474-bare': test}
         (self.project / 'quiet.json').write_text('{"schema":1,"steps":[{"input":"01","wait_ms":10,"output":""}]}')
         plan = self.solve(spec, 'g474-bare')

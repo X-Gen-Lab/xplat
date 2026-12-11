@@ -6,7 +6,6 @@ import configparser
 import csv
 from datetime import datetime, timezone
 from email.parser import BytesParser
-from functools import lru_cache
 import hashlib
 import io
 import json
@@ -30,7 +29,7 @@ from xplat_engine.archive_inputs import _read
 from xplat_engine.notices import gnu_linked_files, sdcc_linked_objects
 from xplat_engine.product import _encoded, _verify, load_product
 
-from engineering.release.release_layout import Layout, sdk_members, summaries, target_evidence, unpack_sdk
+from engineering.release.release_layout import Source, sdk_sources, summaries, target_evidence, unpack_sdk
 from engineering.release.release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records, validate_tested_inventory
 from host.packaging.xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, wheel_path
 
@@ -55,25 +54,6 @@ def read_zip(data):
                     stat.S_IFMT(item.external_attr >> 16) in (0, stat.S_IFREG), "unexpected ZIP member: " + name)
             members[name] = archive.read(item)
         return members
-
-
-class Source:
-    def __init__(self, revision):
-        self.commit = self.git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
-        self.location = f"git+{REPO_URL}.git@{self.commit}"
-        self.epoch = int(self.git("show", "-s", "--format=%ct", self.commit))
-        self.layout = Layout.read(self.blob)
-
-    @staticmethod
-    def git(*args):
-        return subprocess.check_output(["git", "-C", ROOT, *args], stderr=subprocess.PIPE)
-
-    @lru_cache(maxsize=None)
-    def blob(self, name):
-        try:
-            return self.git("show", self.commit + ":" + relative(name))
-        except subprocess.CalledProcessError as error:
-            raise ValueError(f"missing source at {self.commit}: {name}") from error
 
 
 class Inventory:
@@ -447,9 +427,10 @@ def generate(revision, assets, destination):
     proof = read_zip(snapshots[names.proof])
     matrix = check_proof(src, proof, inv, packages[names.proof])
     sdk_files = unpack_sdk(snapshots[names.sdk], names.sdk.removesuffix(".tar.gz"))
-    require(set(sdk_files) == set(sdk_members(src.blob)), "C SDK source inventory differs")
+    sdk_authorities = sdk_sources(src.blob)
+    require(set(sdk_files) == set(sdk_authorities), "C SDK source inventory differs")
     for path, data in sdk_files.items():
-        require(data == src.blob(path), "C SDK source drift: " + path)
+        require(data == src.blob(sdk_authorities[path]), "C SDK source drift: " + path)
         inv.file("c-sdk/" + path, data, packages[names.sdk])
     require(snapshots["release-notes.md"] == src.blob(names.notes), "release notes differ from source")
     tools = json_data(proof["distribution-toolchain.json"])
@@ -465,7 +446,7 @@ def generate(revision, assets, destination):
     require(sdk["archive_sha256"] == sha(snapshots[names.sdk]) and sdk["executed"] is True and
             re.fullmatch("[a-f0-9]{64}", sdk["link_demo_stdout_sha256"]) and
             sdk["link_demo_stdout_sha256"] == sdk["installed_demo_stdout_sha256"] and
-            sdk["suites"] == ["sdk/test", "platform/components/stream-transfer/test", "installed-static-library"],
+            sdk["suites"] == ["sdk/test", "components/stream-transfer/test", "installed-static-library"],
             "invalid C SDK consumer receipt")
     require(product == {"archive_sha256": sha(snapshots[names.product]), "images": 4,
                         "verified_from_installed_wheel": True}, "invalid product consumer receipt")

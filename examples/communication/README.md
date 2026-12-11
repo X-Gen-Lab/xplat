@@ -1,6 +1,6 @@
 # 将 Link 服务装配到三个执行域
 
-产品目录中的 `app/main.c` 分配一组 RX/TX 缓冲及服务上下文，将有界工作函数交给执行器。所有目标共用该文件。`link.session` 按 `transport.stream@1`、`time.monotonic@1`、`gpio.activity@1` 和 `wire.link-v1.packet@1` 选择实现。产品使用 `execution.work@1` 进入 POSIX 事件循环、AVR 超级循环或 FreeRTOS 静态任务。五条 UART 向量来自仓库冻结的参考产品 link-v1。[组件实现](../../platform/runtime/common/) · [向量](../../tests/vectors/link-v1.json)
+产品目录中的 `app/main.c` 分配一组 RX/TX 缓冲及服务上下文，将有界工作函数交给执行器。所有目标共用该文件。`link.session` 按 `transport.stream@1`、`time.monotonic@1`、`gpio.activity@1` 和 `wire.link-v1.packet@1` 选择实现。产品使用 `execution.work@1` 进入 POSIX 事件循环、AVR 超级循环或 FreeRTOS 静态任务。五条 UART 向量来自仓库冻结的参考产品 link-v1。[组件实现](../../platform/components/link.session/) · [向量](../../tests/vectors/link-v1.json)
 
 从平台源码根目录建立仓外工程。可将下列命令的 `host` 换成 `avr` 或 `g474-freertos`。目录名 `$consumer` 可以包含空格。每个目标使用自己的输出目录和构建锁。
 

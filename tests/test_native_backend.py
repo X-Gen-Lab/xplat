@@ -1,6 +1,7 @@
 """Native providers must consume the exact source closure and pinned clean SDK."""
 import json
 import os
+import runpy
 from pathlib import Path
 import shlex
 import shutil
@@ -9,7 +10,6 @@ import sys
 import tempfile
 import unittest
 
-from platform.ports.esp32s3.qemu_probe import finish_model
 from xplat_engine.backends import native
 from xplat_engine.build import check_budget
 from xplat_engine.common import build_env
@@ -144,7 +144,8 @@ class NativeBackendTests(unittest.TestCase):
         with subprocess.Popen([sys.executable, "-c", handler], stdout=subprocess.PIPE, text=True) as child:
             self.assertEqual(child.stdout.readline().strip(), "ready")
             with self.assertRaisesRegex(RuntimeError, "shutdown: 17"):
-                finish_model(child)
+                probe = Path(__file__).resolve().parents[1] / "platform/providers/native/esp-idf/tests/qemu_probe.py"
+                runpy.run_path(str(probe))["finish_model"](child)
 
     def test_qemu_lock_includes_the_selected_rom(self):
         from unittest.mock import patch

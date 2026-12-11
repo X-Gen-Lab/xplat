@@ -25,7 +25,7 @@ python3 engineering/quality/check_gates.py
 if [[ -e .git ]]; then
     python3 engineering/governance/governance.py validate
 fi
-python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --verify-idf platform/ports/esp32s3/ota/partitions.csv
+python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --verify-idf examples/native/esp32s3-ota/partitions.csv
 
 for run in first second; do
     out="$work/$run/host"
@@ -38,7 +38,7 @@ done
 cmp "$work/first/host/current/host-demo.zip" "$work/second/host/current/host-demo.zip"
 sha256sum "$work/first/host/current/host-demo.zip"
 
-make -C platform/runtime BUILD="$work/runtime" test
+make -C tests/device/runtime BUILD="$work/runtime" test
 python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s tests/system/models/update -v
 python3 engineering/history/recovery.py regressions

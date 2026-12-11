@@ -4,11 +4,11 @@
   "id": "link.codec",
   "version": "1.0.0",
   "sources": [
-    "../../../sdk/src/xplat_link.c",
-    "../../../runtime/common/link_packet.c"
+    "src/xplat_link.c",
+    "src/link_packet.c"
   ],
   "headers": [
-    "../../../sdk/include/xplat_link.h"
+    "include/xplat_link.h"
   ],
   "dependencies": [
     "foundation.crc16",

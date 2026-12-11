@@ -47,7 +47,7 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 
 ## 使用有界流传输
 
-引入 `io.stream-transfer` 及其依赖。调用者初始化 `xp_transfer_t op = {0}`，再调用 `xp_transfer_read` 或 `xp_transfer_write`，传入缓冲区、总长度、起始毫秒快照和超时时长。随后在任务或主循环中反复调用 `xp_transfer_step(&op, port, now_ms, budget)`。同一上下文由单个执行者串行驱动，整个操作使用同一端口。独立上下文可以交错推进。[公共头文件](../../platform/components/stream-transfer/xp_transfer.h)
+引入 `io.stream-transfer` 及其依赖。调用者初始化 `xp_transfer_t op = {0}`，再调用 `xp_transfer_read` 或 `xp_transfer_write`，传入缓冲区、总长度、起始毫秒快照和超时时长。随后在任务或主循环中反复调用 `xp_transfer_step(&op, port, now_ms, budget)`。同一上下文由单个执行者串行驱动，整个操作使用同一端口。独立上下文可以交错推进。[公共头文件](../../platform/components/stream-transfer/include/xp_transfer.h)
 
 | 返回值 | 对调用者的约定 |
 | --- | --- |

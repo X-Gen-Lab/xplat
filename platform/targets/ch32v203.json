@@ -50,10 +50,10 @@
     "executor": null
   },
   "sources": [
-    "../providers/hardware/ch32v203/startup.c"
+    "../providers/bsp/ch32v203/src/startup.c"
   ],
   "files": {
-    "linker": "../providers/hardware/ch32v203/ch32v203.ld"
+    "linker": "../providers/bsp/ch32v203/linker/ch32v203.ld"
   },
   "abi": {
     "architecture_id": "rv32imac",

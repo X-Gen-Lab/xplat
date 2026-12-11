@@ -6,9 +6,9 @@
   "application": "product.link",
   "manifests": [
     "app/component.json",
-    "@xplat/platform/runtime/common/component.json",
+    "@xplat/platform/components/link.session/component.json",
     "@xplat/platform/components/adapters/link-v1/component.json",
-    "@xplat/platform/sdk/include/crc16-component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
     "@xplat/platform/contracts/core/component.json",
     "@xplat/platform/contracts/io/component.json",
     "@xplat/platform/contracts/time/component.json",
@@ -28,9 +28,9 @@
       "fixture": {"scope": "model", "shared": {"uart.USART0": "uart-peer", "gpio.PB5": "observe"}},
       "files": {
         "vectors": "@xplat/tests/vectors/link-v1.json",
-        "uart-probe": "@xplat/platform/ports/avr/uart_sim.c",
-        "activity-probe": "@xplat/platform/runtime/tests/avr_activity.c",
-        "replay": "@xplat/platform/ports/avr/check_uart.py"
+        "uart-probe": "@xplat/platform/providers/runtime/avr/tests/uart_sim.c",
+        "activity-probe": "@xplat/platform/providers/runtime/avr/tests/avr_activity.c",
+        "replay": "@xplat/platform/providers/runtime/avr/tests/check_uart.py"
       }
     },
     "g474-freertos": {
@@ -38,8 +38,8 @@
       "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer", "gpio.PA5": "observe"}},
       "files": {
         "vectors": "@xplat/tests/vectors/link-v1.json",
-        "board": "@xplat/platform/ports/g474/simulation/nucleo-g474re.repl",
-        "probe": "@xplat/platform/runtime/tests/g474_renode.py"
+        "board": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl",
+        "probe": "@xplat/platform/providers/bsp/stm32g474/model/g474_renode.py"
       }
     }
   }

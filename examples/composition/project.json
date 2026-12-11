@@ -8,9 +8,9 @@
     "app/component.json",
     "telemetry/component.json",
     "@xplat/platform/contracts/service/crc16/component.json",
-    "@xplat/platform/sdk/include/crc16-component.json",
-    "@xplat/platform/providers/checksum/bitwise/provider.json",
-    "@xplat/platform/providers/checksum/nibble/provider.json"
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/providers/service/checksum/bitwise/provider.json",
+    "@xplat/platform/providers/service/checksum/nibble/provider.json"
   ],
   "providers": {
     "checksum.crc16": "crc.bitwise"

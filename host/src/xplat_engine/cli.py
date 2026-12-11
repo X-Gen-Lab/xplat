@@ -90,7 +90,7 @@ def _hardware_inventory(root, project_path):
 def _component_inventory(root):
     rows = []
     inputs = Inputs(root, root)
-    for directory in ("platform/components", "platform/contracts", "platform/providers", "platform/runtime", "platform/sdk"):
+    for directory in ("platform/components", "platform/contracts", "platform/providers"):
         for path in sorted((root / directory).rglob("*.json")):
             data = read_document(path)
             if (not isinstance(data, dict) or data.get("schema") != 2

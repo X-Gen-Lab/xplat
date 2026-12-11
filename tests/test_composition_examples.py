@@ -22,8 +22,8 @@ class CompositionExampleTest(unittest.TestCase):
                     command = ["cc", "-std=c99", "-Wall", "-Wextra", "-Werror",
                                "-pedantic", "-Os", "-I", CRC_CONTRACT]
                     if provider == "bitwise":
-                        command.extend(["-I", ROOT / "platform/sdk/include"])
-                    command.extend([ROOT / f"platform/providers/checksum/{provider}/crc16.c",
+                        command.extend(["-I", ROOT / "platform/components/foundation.crc16/include"])
+                    command.extend([ROOT / f"platform/providers/service/checksum/{provider}/src/crc16.c",
                                     CRC_CONTRACT / "tests/contract.c",
                                     "-o", executable])
                     subprocess.run(command, check=True)

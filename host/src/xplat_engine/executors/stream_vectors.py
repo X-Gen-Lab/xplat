@@ -71,7 +71,7 @@ def model_capture(runner, steps, plan, image, env):
         work = Path(tmp)
         elf = image / "app.elf"
         if runner == "simavr":
-            source = probe_file(plan, image, "probe", "platform/ports/avr/uart_sim.c")
+            source = probe_file(plan, image, "probe", "platform/providers/runtime/avr/tests/uart_sim.c")
             executable = work / "probe"
             compile_probe(source, executable, env)
             records = bytearray()
@@ -81,7 +81,7 @@ def model_capture(runner, steps, plan, image, env):
             output = subprocess.check_output([executable, elf, "--timed-replay"], input=records, env=env,
                                              timeout=60).decode()
             return [line[8:] for line in output.splitlines() if line.startswith("capture ")]
-        board = probe_file(plan, image, "board", "platform/ports/g474/simulation/nucleo-g474re.repl")
+        board = probe_file(plan, image, "board", "platform/providers/bsp/stm32g474/model/nucleo-g474re.repl")
         shutil.copy2(board, work / "board.repl")
         shutil.copy2(elf, work / "app.elf")
         commands = ["mach create", "machine LoadPlatformDescription @board.repl", "sysbus LoadELF @app.elf",

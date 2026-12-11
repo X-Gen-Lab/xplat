@@ -58,7 +58,7 @@
 | uff_engine_open、uff_update_begin、uff_update_write、uff_update_end | Boot 拥有持久化事务状态、布局与安全计数器；App 仅通过其 SDK 报告确认 | 使用 upstream 的镜像工具/签名生成匹配 UFI1，意外复位后按持久化进度继续。主机上的产品 ZIP 验签与设备 Boot 验签各有证据 |
 | find_package(Nexus CONFIG REQUIRED)、nexus_add_platform(ASSEMBLY …) | 作为独立构建后端消费上游 CMake SDK。外部产品决定采用 platform 或 runtime 导出 | 上游 C11 与本地受限 C99 可位于不同目标。跨边界用显式 C 接口和统一 ABI 选项，枚举宽度、结构对齐、浮点 ABI、内存模型有差异则从源码分别构建 |
 
-接口定义及参数以相应修订的公开头为准。板级私有扩展可绑定到单个后端；跨进程、跨板和跨镜像接口序列化明确宽度、字节序、单位和错误值。首轮公开接口可以直接在下列源码及上游头中找到。[本地帧接口](../../platform/sdk/include/xplat_link.h) · [Nexus UART](https://github.com/X-Gen-Lab/nexus/blob/8b4f02e2148182da67cd1b037222ce8b9206484e/io/include/nexus/io/uart.h) · [XGen Link](https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/include/xgl/xgl.h) · [UFF 更新引擎](https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/include/uff/update.h)
+接口定义及参数以相应修订的公开头为准。板级私有扩展可绑定到单个后端；跨进程、跨板和跨镜像接口序列化明确宽度、字节序、单位和错误值。首轮公开接口可以直接在下列源码及上游头中找到。[本地帧接口](../../platform/components/adapters/link-v1/include/xplat_link.h) · [Nexus UART](https://github.com/X-Gen-Lab/nexus/blob/8b4f02e2148182da67cd1b037222ce8b9206484e/io/include/nexus/io/uart.h) · [XGen Link](https://github.com/X-Gen-Lab/xgen-link/blob/a1ce1dfa72107274345722fa8aaafaf9fa8e0da4/include/xgl/xgl.h) · [UFF 更新引擎](https://github.com/X-Gen-Lab/universal-boot/blob/80816ea110b42855a0f8d4f79ba28f0a16803562/include/uff/update.h)
 
 ## 5. 迁移、兼容和供应链
 

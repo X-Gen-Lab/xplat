@@ -31,7 +31,7 @@ def tool_identity(plan, env):
 def execute(plan, image, platform_root, env):
     model_access(plan, ("esp32-s3-devkitc-1", "contract-v1"), peer=("uart.UART1",), observe=("uart.UART0",))
     files = plan["test"].get("files", {})
-    if set(files) != {"probe", "vectors"} or files.get("probe") != "platform/platform/ports/esp32s3/qemu_probe.py":
+    if set(files) != {"probe", "vectors"} or files.get("probe") != "platform/platform/providers/native/esp-idf/tests/qemu_probe.py":
         raise ProjectError("ESP32-S3 executor requires the shipped UART probe")
     model = model_tools(env)
     if model.keys() != {"qemu", "rom"}:

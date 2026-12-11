@@ -17,18 +17,19 @@ PYTHON_MODULES = tuple("host/src/xplat_engine/" + name + ".py" for name in (
     "resolver", "devices", "hardware", "resource_claims", "device_binding"))
 PYTHON_TESTS = ("test_composition.py", "test_engine_ir.py", "test_hardware_composition.py",
                 "test_v03_coverage_cases.py", "test_sdk_extensions.py")
-C_SOURCES = ("platform/sdk/src/xplat_link.c", "platform/runtime/common/session.c",
-             "platform/runtime/common/link_packet.c", "platform/runtime/common/link_work.c", "platform/components/stream-transfer/xp_transfer.c")
+C_SOURCES = ("platform/components/adapters/link-v1/src/xplat_link.c", "platform/components/link.session/src/session.c",
+             "platform/components/adapters/link-v1/src/link_packet.c", "platform/components/link.session/src/link_work.c", "platform/components/stream-transfer/src/xp_transfer.c")
 C_CONTRACTS = {
     "platform/components/stream-transfer/tests/test_transfer.c": ("xp_transfer",),
-    "platform/sdk/tests/link_contracts.c": ("xplat_link",),
-    "platform/runtime/tests/test_session.c": ("session", "link_packet", "xplat_link"),
-    "platform/runtime/tests/test_link_work.c": ("link_work", "session", "link_packet", "xplat_link"),
-    "platform/runtime/tests/test_packet_api.c": ("link_packet", "xplat_link"),
+    "platform/components/adapters/link-v1/tests/link_contracts.c": ("xplat_link",),
+    "platform/components/link.session/tests/test_session.c": ("session", "link_packet", "xplat_link"),
+    "platform/components/link.session/tests/test_link_work.c": ("link_work", "session", "link_packet", "xplat_link"),
+    "platform/components/adapters/link-v1/tests/test_packet_api.c": ("link_packet", "xplat_link"),
     "tests/coverage/test_refusal_paths.c": ("session", "link_packet", "xplat_link"),
 }
-INCLUDES = ("platform/sdk/include", "platform/runtime/common", "platform/contracts/core", "platform/contracts/time", "platform/contracts/io",
-            "platform/contracts/device", "platform/contracts/execution", "platform/components/stream-transfer")
+INCLUDES = ("platform/components/adapters/link-v1/include", "platform/components/foundation.crc16/include",
+            "platform/components/link.session/include", "platform/contracts/core", "platform/contracts/time", "platform/contracts/io",
+            "platform/contracts/device", "platform/contracts/execution", "platform/components/stream-transfer/include")
 REPORT_FORMAT = "xplat-core-coverage-v1"
 
 

@@ -4,11 +4,11 @@
   "id": "runtime.posix",
   "version": "1.0.1",
   "sources": [
-    "../../../runtime/linux/executor.c",
-    "../../../runtime/linux/port.c"
+    "src/executor.c",
+    "src/port.c"
   ],
   "headers": [
-    "../../../runtime/linux/port.h"
+    "include/port.h"
   ],
   "dependencies": [
     "contract.core",

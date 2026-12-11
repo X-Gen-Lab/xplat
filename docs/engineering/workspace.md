@@ -50,4 +50,4 @@ openocd -f board/esp32s3-builtin.cfg
 idf.py gdb
 ```
 
-GDB 中可以用 `break app_main`、`monitor reset halt` 和 `continue` 观察应用入口。两条实板调试流程仍待在登记的板修订、探针及固件上实测。[G474 端口](../../platform/ports/g474/README.md) · [ESP32-S3 端口](../../platform/ports/esp32s3/README.md)
+GDB 中可以用 `break app_main`、`monitor reset halt` 和 `continue` 观察应用入口。两条实板调试流程仍待在登记的板修订、探针及固件上实测。[G474 端口](../../examples/hardware/g474-link/README.md) · [ESP32-S3 端口](../../examples/native/esp32s3/idf/README.md)

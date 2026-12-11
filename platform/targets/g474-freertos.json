@@ -54,16 +54,16 @@
     "executor": null
   },
   "sources": [
-    "../ports/g474/startup.c",
-    "@xplat/platform/ports/g474/freestanding.c",
-    "@xplat/platform/providers/runtime/freertos/default_irq.c"
+    "../providers/bsp/stm32g474/src/startup.c",
+    "@xplat/platform/providers/runtime/freertos/src/freestanding.c",
+    "@xplat/platform/providers/runtime/freertos/src/default_irq.c"
   ],
   "files": {
-    "linker": "../ports/g474/g474.ld"
+    "linker": "../providers/bsp/stm32g474/linker/g474.ld"
   },
   "revision": "contract-v1",
   "headers": [
-    "@xplat/platform/ports/g474/FreeRTOSConfig.h"
+    "@xplat/platform/providers/runtime/freertos/include/FreeRTOSConfig.h"
   ],
   "manifests": [
     "@xplat/platform/providers/runtime/freertos/provider.json"

@@ -46,7 +46,7 @@ flowchart TD
 | `host/src/xplat_engine/` | 已安装 Python 包。清单、目标、依赖、资源、设备、后端和执行器构成 Host 代码；入口由包元数据声明。[安装入口](../../pyproject.toml) · [Host 迁移与职责](../development/host-migration.md) |
 | `platform/contracts/`、`sdk/`、`platform/components/` | 版本化契约、可独立使用的头与实现、组件/上游适配清单。新公共能力先定义行为，再增加测试和真实实现。[技术规范](../specifications/README.md) · [Universal SDK 契约](../specifications/universal-sdk.md) |
 | `platform/hardware/{architectures,cores,socs,parts,boards,targets}/`、`platform/profiles/` | 架构与板修订提供硬件事实；Target 选择 ABI、执行域、工具和后端；Profile 定义资源策略。引用关系随实际硬件组合，简单模拟目标可直接给出 SoC。[硬件格式](../../platform/schemas/hardware.schema.json) |
-| `platform/providers/`、`platform/ports/`、`platform/runtime/` | 契约的具体实现、BSP 与原生工程、执行适配和有界服务。板级实现可依赖上游 SDK；可移植组件只依赖公开契约。[运行时](../../platform/runtime/README.md) |
+| `platform/providers/`、`platform/ports/`、`platform/runtime/` | 契约的具体实现、BSP 与原生工程、执行适配和有界服务。板级实现可依赖上游 SDK；可移植组件只依赖公开契约。[运行时](../../examples/communication/runtime.md) |
 | `platform/schemas/`、`platform/dependencies/`、`host/packaging/` | 机器可读的字段定义、锁定的包缓存和分发清单。第三方包按来源与许可进入闭包。[分发边界](../../host/packaging/README.md) |
 | `examples/`、`tests/system/models/fleet/`、`tests/system/models/update/` | 可复制的消费者产品、历史多板示范、故障和升级模型。产品特定拓扑不进入通用 Resolver。[产品清单](../../products/robot-lab/product.json) |
 | `tests/`、`tools/`、`.github/workflows/` | 契约/集成回归、仓库级检查与历史交付工具、独立 CI。CLI 的最终参数以实际安装版本为准。[贡献入口](../../CONTRIBUTING.md) |

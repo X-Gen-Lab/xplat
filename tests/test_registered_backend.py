@@ -196,9 +196,9 @@ class RegisteredBackendTests(unittest.TestCase):
             project = root / "padded"
             self.command(root, "init", project, "--template", "component")
             target = json.loads((ROOT / "platform/targets/g474-bare.json").read_bytes())
-            target.update(id="padded-g474", sources=["@xplat/platform/ports/g474/startup.c"], files={"linker": "memory.ld"})
+            target.update(id="padded-g474", sources=["@xplat/platform/providers/bsp/stm32g474/src/startup.c"], files={"linker": "memory.ld"})
             (project / "target.json").write_text(json.dumps(target))
-            script = (ROOT / "platform/ports/g474/g474.ld").read_text().replace(".text : {", ".text ALIGN(2048) : {")
+            script = (ROOT / "platform/providers/bsp/stm32g474/linker/g474.ld").read_text().replace(".text : {", ".text ALIGN(2048) : {")
             (project / "memory.ld").write_text(script)
             config = project / "project.json"
             product = json.loads(config.read_bytes())

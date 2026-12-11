@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "product.gateway",
+  "version": "0.3.0",
+  "sources": [
+    "src/gateway.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "link.codec"
+  ],
+  "requires": {},
+  "provides": {},
+  "hardware_claims": [
+    {"resource": "uart.UART1"},
+    {"resource": "gpio.GPIO17"},
+    {"resource": "gpio.GPIO18"},
+    {"resource": "irq.UART1"},
+    {"resource": "clock.apb", "frequency_hz": 80000000}
+  ],
+  "uses": []
+}

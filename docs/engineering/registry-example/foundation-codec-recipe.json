@@ -5,6 +5,6 @@
   "manifest": "platform/components/foundation.codec/component.json",
   "dependencies": {},
   "files": {
-    "include/xplat_codec.h": "platform/sdk/include/xplat_codec.h"
+    "include/xplat_codec.h": "platform/components/foundation.codec/include/xplat_codec.h"
   }
 }

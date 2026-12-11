@@ -63,13 +63,13 @@ class PhysicalAddresses(unittest.TestCase):
                 "requires": {}, "provides": {}, "uses": [],
             }))
             target = json.loads((ROOT / "platform/targets/g474-bare.json").read_text())
-            target.update(id="memory-g474", sources=["@xplat/platform/ports/g474/startup.c"], files={"linker": "memory.ld"})
+            target.update(id="memory-g474", sources=["@xplat/platform/providers/bsp/stm32g474/src/startup.c"], files={"linker": "memory.ld"})
             target["config"]["memory_regions"]["ram"].extend(["SRAM2", "CCM", "CCM_ALIAS"])
             (work / "target.json").write_text(json.dumps(target))
             project = {"schema": 2, "name": "memory-g474", "target": "memory-g474", "profile": "standard",
                        "application": "memory.consumer", "manifests": ["component.json"],
                        "target_manifests": ["target.json"], "providers": {}}
-            script = (ROOT / "platform/ports/g474/g474.ld").read_text().replace(
+            script = (ROOT / "platform/providers/bsp/stm32g474/linker/g474.ld").read_text().replace(
                 "    RAM (rwx)", "    SRAM2 (rw) : ORIGIN = 0x20014000, LENGTH = 16K\n"
                 "    CCM (rw) : ORIGIN = 0x10000000, LENGTH = 32K\n"
                 "    CCM_ALIAS (rw) : ORIGIN = 0x20018000, LENGTH = 32K\n    RAM (rwx)")

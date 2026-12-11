@@ -17,9 +17,9 @@ if not __package__:
     checkout = Path(__file__).resolve().parents[2]
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
-from engineering.release.release_layout import build_sdk, sdk_members, summaries, target_evidence, unpack_sdk
+from engineering.release.release_layout import Source, build_sdk, sdk_sources, summaries, target_evidence, unpack_sdk
 from engineering.release.release_matrix import encoded
-from engineering.release.release_sbom import Source, generate
+from engineering.release.release_sbom import generate
 
 
 def run(args, directory, env):
@@ -40,7 +40,7 @@ def exercise_sdk(src, assets, names, work, env, epoch):
     def blob(name):
         return (src / name).read_bytes()
     root = names.sdk.removesuffix(".tar.gz")
-    archive = build_sdk(blob, sdk_members(blob), root, epoch)
+    archive = build_sdk(blob, sdk_sources(blob), root, epoch)
     (assets / names.sdk).write_bytes(archive)
     consumer = work / "standalone-c-sdk"
     for name, data in unpack_sdk(archive, root).items():
@@ -48,7 +48,7 @@ def exercise_sdk(src, assets, names, work, env, epoch):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     run(["make", "-C", "sdk", "test"], consumer, env)
-    run(["make", "-C", "platform/components/stream-transfer", "test"], consumer, env)
+    run(["make", "-C", "components/stream-transfer", "test"], consumer, env)
     executable = consumer / "demo"
     run(["make", "-C", "sdk", "app", "OUT=" + str(executable)], consumer, env)
     built = subprocess.check_output([executable], cwd=consumer, env=env)
@@ -56,7 +56,7 @@ def exercise_sdk(src, assets, names, work, env, epoch):
     run(["make", "-C", "sdk", "install", "PREFIX=" + str(prefix)], consumer, env)
     # The second program sees only the destination prefix, just as a downstream product does.
     source = work / "host_demo.c"
-    shutil.copyfile(consumer / "platform/sdk/examples/host_demo.c", source)
+    shutil.copyfile(consumer / "sdk/examples/host_demo.c", source)
     run(["cc", "-std=c99", "-Werror", "-I", prefix / "include", source, "-L", prefix / "lib",
          "-lxplat_link", "-o", work / "installed-demo"], work, env)
     installed = subprocess.check_output([work / "installed-demo"], cwd=work, env=env)
@@ -65,7 +65,7 @@ def exercise_sdk(src, assets, names, work, env, epoch):
     return {"archive_sha256": sha256(archive).hexdigest(), "executed": True,
             "link_demo_stdout_sha256": sha256(built).hexdigest(),
             "installed_demo_stdout_sha256": sha256(installed).hexdigest(),
-            "suites": ["sdk/test", "platform/components/stream-transfer/test", "installed-static-library"]}
+            "suites": ["sdk/test", "components/stream-transfer/test", "installed-static-library"]}
 
 
 def verify(revision, assets):

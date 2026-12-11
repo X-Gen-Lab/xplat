@@ -10,7 +10,7 @@
 | g474-bare 或 g474-freertos | STM32G474RE PA2/TX → RX，PA3/RX ← TX（USART2，AF7） | 115200，8N1 | 确认同一板号、跳线及板载 ST-LINK VCP 路由。外接适配器时只使一个发送器驱动 MCU RX |
 | esp32s3 | ESP32-S3 GPIO17/TX → RX，GPIO18/RX ← TX（UART1） | 115200，8N1 | 业务口与原生控制台/下载口分别记录。确认模组、板修订及引脚复用 |
 
-所有连接使用适配的逻辑 UART 电平及共同地线。供电按板卡和工位接线图，记录电压、地线、适配器编号和实际跳线；USB 适配器的电源脚保持工位设计规定的状态。程序使用无硬件流控的请求/应答节奏。核对实际图纸和原生端口说明后操作。[AVR](../../platform/ports/avr/README.md) · [G474](../../platform/ports/g474/README.md) · [S3](../../platform/ports/esp32s3/README.md)
+所有连接使用适配的逻辑 UART 电平及共同地线。供电按板卡和工位接线图，记录电压、地线、适配器编号和实际跳线；USB 适配器的电源脚保持工位设计规定的状态。程序使用无硬件流控的请求/应答节奏。核对实际图纸和原生端口说明后操作。[AVR](../../examples/hardware/avr-link/README.md) · [G474](../../examples/hardware/g474-link/README.md) · [S3](../../examples/native/esp32s3/idf/README.md)
 
 ## 采集一份报告
 

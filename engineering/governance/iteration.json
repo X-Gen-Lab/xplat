@@ -226,7 +226,7 @@
       "severity": "P2",
       "task": "XP-052",
       "problem": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
-      "evidence": "platform/runtime/tests/test_linux_port.c",
+      "evidence": "platform/providers/runtime/posix/tests/test_linux_port.c",
       "state": "FIXED"
     },
     {
@@ -250,7 +250,7 @@
       "severity": "P2",
       "task": "XP-054",
       "problem": "独立 C SDK 文档让用户运行归档不存在的脚本",
-      "evidence": "platform/sdk/foundation.md",
+      "evidence": "docs/guides/foundation-components.md",
       "state": "FIXED"
     },
     {
@@ -386,7 +386,7 @@
       "severity": "P2",
       "task": "XP-052",
       "problem": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
-      "evidence": "platform/ports/g474boot/renode-fixture.json",
+      "evidence": "examples/hardware/g474-boot/renode-fixture.json",
       "state": "FIXED"
     },
     {
@@ -418,7 +418,7 @@
       "severity": "P1",
       "task": "XP-050",
       "problem": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
-      "evidence": "platform/ports/esp32s3/qemu_probe.py",
+      "evidence": "platform/providers/native/esp-idf/tests/qemu_probe.py",
       "state": "FIXED"
     },
     {

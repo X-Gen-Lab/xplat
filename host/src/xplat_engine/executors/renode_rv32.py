@@ -31,7 +31,7 @@ def tool_identity(plan, env):
 def execute(plan, image, platform_root, env):
     model_access(plan, ("ch32v203c8t6-flash-ref", "cpu-memory-v1"))
     test = plan["test"]
-    model = "platform/platform/providers/hardware/ch32v203/cpu-memory.repl"
+    model = "platform/platform/providers/bsp/ch32v203/model/cpu-memory.repl"
     if test.get("files") != {"model": model}:
         raise ValueError("expected the registered CH32 CPU/memory model")
     probes = test.get("probes")

@@ -33,7 +33,7 @@ class DevicePlanTests(unittest.TestCase):
         self.product["claims"] = read(RESERVATIONS)
         self.inputs = Inputs(self.root, ROOT)
         self.modules = {m["id"]: m for m in [
-            read(EXAMPLE / "app/component.json"), read(ROOT / "platform/providers/hardware/stm32g4-uart/provider.json")]}
+            read(EXAMPLE / "app/component.json"), read(ROOT / "platform/providers/device/stm32g4-uart/provider.json")]}
 
     def resolve(self):
         # Each edited consumer manifest starts an independent resolution, as in the public CLI.

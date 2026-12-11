@@ -6,8 +6,8 @@
   "application": "example.rom.check",
   "manifests": [
     "component.json",
-    "@xplat/platform/contracts/memory/8051/component.json",
-    "@xplat/platform/sdk/include/crc16-component.json"
+    "@xplat/platform/providers/bsp/mcs51-rom/provider.json",
+    "@xplat/platform/components/foundation.crc16/component.json"
   ],
   "providers": {},
   "tests": {

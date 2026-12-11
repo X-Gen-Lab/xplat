@@ -57,8 +57,8 @@ class ReleaseTests(unittest.TestCase):
 
     def test_standalone_archive_bytes_are_reproducible_and_paths_are_relative(self):
         source = {"platform/sdk/include/frame.h": b"contract", "VERSION": b"4.2.1"}
-        archive = build_sdk(source.__getitem__, sorted(source), "xplat-sdk-4.2.1", 17)
-        self.assertEqual(archive, build_sdk(source.__getitem__, sorted(source), "xplat-sdk-4.2.1", 17))
+        archive = build_sdk(source.__getitem__, {name: name for name in source}, "xplat-sdk-4.2.1", 17)
+        self.assertEqual(archive, build_sdk(source.__getitem__, {name: name for name in source}, "xplat-sdk-4.2.1", 17))
         self.assertEqual(unpack_sdk(archive, "xplat-sdk-4.2.1"), source)
 
     def test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware(self):

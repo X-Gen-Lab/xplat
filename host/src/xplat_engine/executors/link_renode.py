@@ -16,11 +16,12 @@ def tool_identity(plan, env):
 def execute(plan, image, platform_root, env):
     model_access(plan, ("nucleo-g474re", "contract-v1"), peer=("uart.USART2",), observe=("gpio.PA5",),
                  clocks=(("cpu", 16000000), ("apb1", 16000000)))
-    probe_file(plan, image, "board", "platform/ports/g474/simulation/nucleo-g474re.repl")
-    probe_file(plan, image, "vectors", "tests/vectors/link-v1.json")
-    script = probe_file(plan, image, "probe", "platform/runtime/tests/g474_renode.py")
+    board = probe_file(plan, image, "board", "platform/providers/bsp/stm32g474/model/nucleo-g474re.repl")
+    vectors = probe_file(plan, image, "vectors", "tests/vectors/link-v1.json")
+    script = probe_file(plan, image, "probe", "platform/providers/bsp/stm32g474/model/g474_renode.py")
     renode = os.environ.get("RENODE", "renode")
-    result = subprocess.check_output([sys.executable, script, image / "app.elf", "--renode", renode],
+    result = subprocess.check_output([sys.executable, script, image / "app.elf", "--renode", renode,
+                                      "--board", board, "--vectors", vectors],
                                      env=env, text=True, timeout=100)
     print(result, end="")
     version = subprocess.check_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]

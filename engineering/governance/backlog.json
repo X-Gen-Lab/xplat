@@ -241,7 +241,7 @@
       ],
       "evidence": [
         "组件清单、独立构建日志、协议与边界测试",
-        "platform/sdk/foundation.md 与 engineering/records/g1/xp010 记录五个组件、双实例、仓外安装及五端线向量；持久互操作范围见 XP-007 决定"
+        "docs/guides/foundation-components.md 与 engineering/records/g1/xp010 记录五个组件、双实例、仓外安装及五端线向量；持久互操作范围见 XP-007 决定"
       ],
       "role": "AI SDK 工程师",
       "state": "done"
@@ -284,7 +284,7 @@
       ],
       "evidence": [
         "适配器源码、跨端契约日志、AVR 链接图",
-        "engineering/records/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；platform/runtime/README.md 可重放。"
+        "engineering/records/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；examples/communication/runtime.md 可重放。"
       ],
       "role": "AI BSP 工程师",
       "state": "done"
@@ -452,7 +452,7 @@
       ],
       "evidence": [
         "独立 ELF/map、状态日志、拒绝向量与恢复镜像",
-        "platform/ports/g474boot/ 独立构建 Boot、App、Recovery 和 UFI1 封套；真实 NOR 驱动的实板写入及电源故障试验等待工位。"
+        "examples/hardware/g474-boot/ 独立构建 Boot、App、Recovery 和 UFI1 封套；真实 NOR 驱动的实板写入及电源故障试验等待工位。"
       ],
       "role": "AI 更新工程师",
       "state": "blocked"
@@ -472,7 +472,7 @@
       ],
       "evidence": [
         "S3 OTA 配置、板号、实板重启与回滚记录",
-        "platform/ports/esp32s3/ota/、engineering/records/ota-s3/ 记录 IDF 原生 RSA/PSS 真镜像、QEMU 试运行、自检拒绝、回退及重新冷启动。实际模组和生产信任配置待验。"
+        "examples/native/esp32s3-ota/、engineering/records/ota-s3/ 记录 IDF 原生 RSA/PSS 真镜像、QEMU 试运行、自检拒绝、回退及重新冷启动。实际模组和生产信任配置待验。"
       ],
       "role": "AI BSP 工程师",
       "state": "blocked"
@@ -957,7 +957,7 @@
       ],
       "evidence": [
         "docs/specifications/universal-sdk.md",
-        "platform/runtime/Makefile"
+        "tests/device/runtime/Makefile"
       ],
       "role": "Embedded Engineer",
       "state": "DONE"

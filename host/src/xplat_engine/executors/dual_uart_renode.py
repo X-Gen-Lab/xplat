@@ -16,7 +16,7 @@ def execute(plan, image, platform_root, env):
     model_access(plan, ("nucleo-g474re", "contract-v1"), observe=("uart.USART1", "uart.USART2"),
                  clocks=(("cpu", 16000000), ("apb1", 16000000), ("apb2", 16000000)))
     roles = {"probe": "platform/examples/hardware/dual-uart/check_model.py",
-             "board": "platform/platform/ports/g474/simulation/nucleo-g474re.repl"}
+             "board": "platform/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"}
     if plan["test"].get("files") != roles:
         raise ValueError("dual-uart-renode needs the locked platform probe and G474 model")
     files = {}

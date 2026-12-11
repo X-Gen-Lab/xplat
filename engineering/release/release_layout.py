@@ -1,17 +1,18 @@
 """Names and contents of source-controlled software release assets."""
 from dataclasses import dataclass
+from functools import lru_cache
 import gzip
 import io
 import json
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import re
+import subprocess
+import sys
 import tarfile
 
-import sys
-from pathlib import Path
+CHECKOUT = Path(__file__).resolve().parents[2]
 if not __package__:
-    checkout = Path(__file__).resolve().parents[2]
-    sys.path[:0] = [str(checkout), str(checkout / "host/src")]
+    sys.path[:0] = [str(CHECKOUT), str(CHECKOUT / "host/src")]
 
 from xplat_engine.executors import validate_report
 
@@ -24,7 +25,11 @@ class Layout:
 
     @classmethod
     def read(cls, blob):
-        manifest = json.loads(blob("products/robot-lab/product.json"))
+        try:
+            raw = blob("products/robot-lab/product.json")
+        except (OSError, KeyError, ValueError):
+            raw = blob("examples/robot/product.json")
+        manifest = json.loads(raw)
         version = blob("VERSION").decode("ascii").strip()
         for value in (version, manifest["version"]):
             if not re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", value):
@@ -75,23 +80,88 @@ class Layout:
         return {*self.assets, self.spdx, "SHA256SUMS"}
 
 
-def sdk_members(blob):
-    """Use the reviewed Python distribution inventory for sources shared by both products."""
-    sources = blob("host/packaging/files.txt").decode().splitlines()
-    names = {n for n in sources if n.startswith(("sdk/", "platform/contracts/", "platform/components/stream-transfer/"))}
-    return sorted(names | {"VERSION", "host/packaging/sdk-README.md"})
+class Source:
+    def __init__(self, revision):
+        self.commit = self.git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
+        self.location = f"git+https://github.com/X-Gen-Lab/xplat.git@{self.commit}"
+        self.epoch = int(self.git("show", "-s", "--format=%ct", self.commit))
+        self.layout = Layout.read(self.blob)
+
+    @staticmethod
+    def git(*args):
+        return subprocess.check_output(["git", "-C", CHECKOUT, *args], stderr=subprocess.PIPE)
+
+    @lru_cache(maxsize=None)
+    def blob(self, name):
+        if not check_path(name):
+            raise ValueError("invalid source path: " + name)
+        try:
+            return self.git("show", self.commit + ":" + name)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f"missing source at {self.commit}: {name}") from error
 
 
-def build_sdk(blob, names, root, epoch):
+def sdk_sources(blob):
+    """Map each SDK archive member to its authoritative source at the same revision."""
+    try:
+        authorities = blob("host/packaging/files.txt").decode().splitlines()
+    except (OSError, KeyError, ValueError):
+        sources = blob("distribution/files.txt").decode().splitlines()
+        names = {n for n in sources if n.startswith(("sdk/", "contracts/", "components/stream-transfer/"))}
+        return {name: name for name in sorted(names | {"VERSION", "distribution/sdk-README.md"})}
+
+    modules = ("platform/contracts/", "platform/components/stream-transfer/")
+    members = {
+        path.removeprefix("platform/"): path for path in authorities if path.startswith(modules)
+    }
+    # The CLI may omit device test sources and native Makefiles. Select
+    # everything the archive's own build requires from the same Git revision.
+    for name in ("Makefile", "component.json", "src/xp_transfer.c", "include/xp_transfer.h",
+                 "tests/test_transfer.c"):
+        path = "components/stream-transfer/" + name
+        members[path] = "platform/" + path
+    members.update({
+        "VERSION": "VERSION",
+        "distribution/sdk-README.md": "host/packaging/sdk-README.md",
+        "sdk/Makefile": "host/packaging/c-sdk/Makefile",
+        "docs/specifications/link-v1.md": "docs/specifications/link-v1.md",
+        "docs/guides/foundation-components.md": "docs/guides/foundation-components.md",
+        "sdk/examples/host_demo.c": "examples/getting-started/link-v1/host_demo.c",
+        "sdk/include/xplat_link.h": "platform/components/adapters/link-v1/include/xplat_link.h",
+        "sdk/src/xplat_link.c": "platform/components/adapters/link-v1/src/xplat_link.c",
+        "providers/bsp/mcs51-rom/provider.json": "platform/providers/bsp/mcs51-rom/provider.json",
+        "providers/bsp/mcs51-rom/include/xp_mcs51_rom.h": "platform/providers/bsp/mcs51-rom/include/xp_mcs51_rom.h",
+        "sdk/tests/link_contracts.c": "platform/components/adapters/link-v1/tests/link_contracts.c",
+    })
+    for component in ("codec", "crc16", "fsm", "logger", "ringbuffer"):
+        module = f"platform/components/foundation.{component}"
+        header = f"xplat_{component}.h"
+        members[f"sdk/include/{header}"] = f"{module}/include/{header}"
+        test = f"{component}_test.c"
+        members[f"sdk/tests/{test}"] = f"{module}/tests/{test}"
+    return dict(sorted(members.items()))
+
+
+def build_sdk(blob, sources, root, epoch):
+    if not check_path(root) or "/" in root:
+        raise ValueError(f"invalid C SDK archive root: {root}")
     buffer = io.BytesIO()
     with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, mtime=epoch) as stream:
         with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as tar:
-            for name in names:
-                data = blob(name)
+            for name, source in sorted(sources.items()):
+                if not check_path(name) or not check_path(source):
+                    raise ValueError(f"invalid C SDK archive path: {name} from {source}")
+                data = blob(source)
                 info = tarfile.TarInfo(f"{root}/{name}")
                 info.size, info.mode, info.mtime = len(data), 0o644, epoch
                 tar.addfile(info, io.BytesIO(data))
     return buffer.getvalue()
+
+
+def check_path(name):
+    path = PurePosixPath(name)
+    return (path.parts and not path.is_absolute() and path.as_posix() == name
+            and ".." not in path.parts and "\\" not in name and ":" not in name)
 
 
 def unpack_sdk(data, root):
@@ -99,10 +169,8 @@ def unpack_sdk(data, root):
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
         for member in tar:
             name = member.name.removeprefix(root + "/")
-            path = PurePosixPath(name)
             if (member.name == name or not member.isfile() or member.type != tarfile.REGTYPE
-                    or not path.parts or path.is_absolute() or path.as_posix() != name
-                    or ".." in path.parts or "\\" in name or ":" in name or name in files):
+                    or not check_path(name) or name in files):
                 raise ValueError(f"unexpected C SDK archive member: {member.name}")
             files[name] = tar.extractfile(member).read()
     return files

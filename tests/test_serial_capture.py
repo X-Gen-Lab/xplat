@@ -31,7 +31,7 @@ class SerialCaptureTests(unittest.TestCase):
     def setUpClass(cls):
         cls.build = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.build.cleanup)
-        subprocess.run(["make", "-C", ROOT / "platform/runtime", "host", f"BUILD={cls.build.name}"],
+        subprocess.run(["make", "-C", ROOT / "tests/device/runtime", "host", f"BUILD={cls.build.name}"],
                        check=True, stdout=subprocess.DEVNULL)
         cls.peer = Path(cls.build.name) / "linux-event-loop"
 

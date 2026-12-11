@@ -62,7 +62,7 @@ routes["link"], routes["extension"] = routes["extension"], routes["link"]
 save(Path("board.json"), board)
 target = load(sdk / "platform/targets/g474-bare.json")
 target.update(id="lab-g474-bare", board=board["id"], revision=board["revision"],
-              sources=["@xplat/platform/ports/g474/startup.c"], files={"linker": "@xplat/platform/ports/g474/g474.ld"})
+              sources=["@xplat/platform/providers/bsp/stm32g474/src/startup.c"], files={"linker": "@xplat/platform/providers/bsp/stm32g474/linker/g474.ld"})
 save(Path("target.json"), target)
 project = load(Path("project.json"))
 project.update(target=target["id"], target_manifests=["target.json"])
@@ -85,7 +85,7 @@ xplat build --locked
 provider_work=$(mktemp -d)
 cp -R "$XPLAT_SOURCE/examples/composition" "$provider_work/project"
 cd "$provider_work/project"
-cp -R "$XPLAT_SOURCE/providers/checksum/bitwise" lab-crc
+cp -R "$XPLAT_SOURCE/platform/providers/service/checksum/bitwise" lab-crc
 python3 - <<'PY'
 import json
 from pathlib import Path

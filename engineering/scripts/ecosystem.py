@@ -20,7 +20,7 @@ from xplat_engine.common import encoded, file_hash, publish, sha
 from xplat_engine.manifest import ProjectError, fields, identifier, release_version, unique_keys
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = ROOT / "platform/components/adapters/upstream.lock.json"
+LOCK = ROOT / "platform/dependencies/upstream.lock.json"
 
 
 def require(test, message):

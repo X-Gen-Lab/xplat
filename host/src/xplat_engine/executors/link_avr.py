@@ -48,9 +48,9 @@ def execute(plan, image, platform_root, env):
     model_access(plan, ("atmega328p-16mhz-ref", "contract-v1"), peer=("uart.USART0",), observe=("gpio.PB5",),
                  clocks=(("cpu", 16000000),))
     vectors = probe_file(plan, image, "vectors", "tests/vectors/link-v1.json")
-    replay_source = probe_file(plan, image, "uart-probe", "platform/ports/avr/uart_sim.c")
-    timeout_source = probe_file(plan, image, "activity-probe", "platform/runtime/tests/avr_activity.c")
-    replay_script = probe_file(plan, image, "replay", "platform/ports/avr/check_uart.py")
+    replay_source = probe_file(plan, image, "uart-probe", "platform/providers/runtime/avr/tests/uart_sim.c")
+    timeout_source = probe_file(plan, image, "activity-probe", "platform/providers/runtime/avr/tests/avr_activity.c")
+    replay_script = probe_file(plan, image, "replay", "platform/providers/runtime/avr/tests/check_uart.py")
     elf = image / "app.elf"
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)

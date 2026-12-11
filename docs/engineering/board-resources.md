@@ -8,7 +8,7 @@
 | nucleo-g474re | STM32G474RET6，HSI16 | USART2，PA3 RX / PA2 TX，AF7 | PA5，DMA1 通道 1/2，TIM1 比较通道 1–4 |
 | esp32-s3-devkitc-1 | ESP32-S3，ESP-IDF 管理初始化 | UART1，GPIO18 RX / GPIO17 TX | 本次登记上述串口和引脚 |
 
-器件与接线依据见 [Microchip ATmega328P](https://www.microchip.com/en-us/product/ATmega328P)、[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)、[ESP32-S3-DevKitC-1 指南](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)。已构建固件实际选脚见 [AVR](../../platform/ports/avr/README.md)、[G474](../../platform/ports/g474/README.md)、[S3](../../platform/ports/esp32s3/README.md)。
+器件与接线依据见 [Microchip ATmega328P](https://www.microchip.com/en-us/product/ATmega328P)、[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)、[ESP32-S3-DevKitC-1 指南](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)。已构建固件实际选脚见 [AVR](../../examples/hardware/avr-link/README.md)、[G474](../../examples/hardware/g474-link/README.md)、[S3](../../examples/native/esp32s3/idf/README.md)。
 
 ## 从计划生成分配报告
 

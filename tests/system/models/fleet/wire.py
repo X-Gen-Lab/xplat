@@ -13,8 +13,9 @@ class NativeWire:
     def __init__(self, folder):
         library = folder / "fleet-link.so"
         subprocess.run(["cc", "-std=c99", "-Wall", "-Wextra", "-Werror", "-Os",
-                        "-shared", "-fPIC", "-I", ROOT / "platform/sdk/include",
-                        ROOT / "platform/sdk/src/xplat_link.c", ROOT / "tests/system/models/fleet/link_host.c",
+                        "-shared", "-fPIC", "-I", ROOT / "platform/components/adapters/link-v1/include",
+                            "-I", ROOT / "platform/components/foundation.crc16/include",
+                        ROOT / "platform/components/adapters/link-v1/src/xplat_link.c", ROOT / "tests/system/models/fleet/link_host.c",
                         "-o", library], check=True)
         self.lib = ctypes.CDLL(str(library))
         types = {

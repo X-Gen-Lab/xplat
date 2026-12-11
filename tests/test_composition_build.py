@@ -408,13 +408,13 @@ class CompositionBuildTests(unittest.TestCase):
             self.skipTest("no G474 cross compiler installed")
         self.target = "g474-bare"
         platform = self.root / "board-files"
-        for name in ("platform/ports/g474/startup.c", "platform/ports/g474/g474.ld"):
+        for name in ("platform/providers/bsp/stm32g474/src/startup.c", "platform/providers/bsp/stm32g474/linker/g474.ld"):
             dest = platform / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)
         self.invoke("build", root=platform)
         current = (self.out / "current").resolve()
-        for name in ("platform/ports/g474/g474.ld", "platform/ports/g474/startup.c"):
+        for name in ("platform/providers/bsp/stm32g474/linker/g474.ld", "platform/providers/bsp/stm32g474/src/startup.c"):
             with self.subTest(name=name):
                 path = platform / name
                 original = path.read_bytes()

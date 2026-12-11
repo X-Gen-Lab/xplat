@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PORT = ROOT / "platform/ports/g474boot"
+PORT = ROOT / "examples/hardware/g474-boot"
 EVIDENCE = ROOT / "engineering/records/g474boot"
 
 

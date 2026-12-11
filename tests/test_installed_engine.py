@@ -49,7 +49,7 @@ class InstalledEngineTests(unittest.TestCase):
                 self.assertFalse(empty_out.exists())
             entries = json.loads(run([cli, "component", "list"]))
             selected = next(item for item in entries if item["id"] == "crc.nibble")
-            self.assertIn("platform/platform/providers/checksum/nibble/crc16.c", selected["sources"])
+            self.assertIn("platform/platform/providers/service/checksum/nibble/src/crc16.c", selected["sources"])
             registry = json.loads(run([cli, "hardware", "list"]))
             self.assertIn("avr", {row["id"] for row in registry["targets"]})
             self.assertIn("g474-bare", run([cli, "target", "list"]))

@@ -1,6 +1,6 @@
 # 由产品清单绑定两路 USART
 
-仓外应用 `product.diagnostics` 有两个逻辑口 `debug` 和 `motor`，各自声明同步 UART v1 的参数。应用通过生成的头文件使用这两个名称。G474 平台 Provider 实际设置 RCC、GPIO 复用、USART BRR 与 CR1，并向已选串口写入一个 ASCII 字节。[产品清单](project.json) · [业务组件](app/component.json) · [G474 Provider](../../../platform/providers/hardware/stm32g4-uart/uart.c)
+仓外应用 `product.diagnostics` 有两个逻辑口 `debug` 和 `motor`，各自声明同步 UART v1 的参数。应用通过生成的头文件使用这两个名称。G474 平台 Provider 实际设置 RCC、GPIO 复用、USART BRR 与 CR1，并向已选串口写入一个 ASCII 字节。[产品清单](project.json) · [业务组件](app/component.json) · [G474 Provider](../../../platform/providers/device/stm32g4-uart/src/uart.c)
 
 | 逻辑口 | 产品实例 | 板路由 | 引脚 | 输入时钟与目标波特率 | 模型观测 |
 |---|---|---|---|---|---|
@@ -35,4 +35,4 @@ SoC 包按外设信号登记可选引脚与 AF，Board 从这些候选中选择�
 
 产品也可以显式保留 DMA 请求路由、定时器通道及 ADC 触发源。定时器检查共享计数器频率和可产生该频率的实际预分频与计数周期。触发源须出现在该 SoC 的可达边上并有已分配的定时器。该范围提供配置和所有权检查。PWM 输出、ADC 采样和 DMA 传输需要各自的驱动实现及运行证据。[正反例数据](../../../tests/fixtures/hardware/control-reservations.json) · [资源与实例测试](../../../tests/test_hardware_composition.py)
 
-本演示的 `contract-v1` 使用工程连线约定。Renode 的寄存器和字节结果用于功能验证。真实线速、电气复用、跳线、时序和实物修订留给 HIL 测量。板级事实依据包括既有 G474 端口、ST 的定时器/ADC/DMAMUX 路由和该具体封装的复用表。[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) · [STM32G474RE 数据手册](https://www.st.com/resource/en/datasheet/stm32g474re.pdf) · [现有板级模型](../../../platform/ports/g474/simulation/nucleo-g474re.repl)
+本演示的 `contract-v1` 使用工程连线约定。Renode 的寄存器和字节结果用于功能验证。真实线速、电气复用、跳线、时序和实物修订留给 HIL 测量。板级事实依据包括既有 G474 端口、ST 的定时器/ADC/DMAMUX 路由和该具体封装的复用表。[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) · [STM32G474RE 数据手册](https://www.st.com/resource/en/datasheet/stm32g474re.pdf) · [现有板级模型](../../../platform/providers/bsp/stm32g474/model/nucleo-g474re.repl)

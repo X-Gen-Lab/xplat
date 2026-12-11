@@ -30,7 +30,7 @@
     "executor": "esp32s3-qemu",
     "fixture": {"scope": "model", "shared": {"uart.UART0": "observe", "uart.UART1": "uart-peer"}},
     "files": {
-      "probe": "@xplat/platform/ports/esp32s3/qemu_probe.py",
+      "probe": "@xplat/platform/providers/native/esp-idf/tests/qemu_probe.py",
       "vectors": "@xplat/tests/vectors/link-v1.json"
     }
   },

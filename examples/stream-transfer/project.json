@@ -28,7 +28,7 @@
       "fixture": {"scope": "model", "shared": {"uart.USART0": "uart-peer"}},
       "files": {
         "vectors": "vectors.json",
-        "probe": "@xplat/platform/ports/avr/uart_sim.c"
+        "probe": "@xplat/platform/providers/runtime/avr/tests/uart_sim.c"
       }
     },
     "g474-freertos": {
@@ -37,7 +37,7 @@
       "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer"}},
       "files": {
         "vectors": "vectors.json",
-        "board": "@xplat/platform/ports/g474/simulation/nucleo-g474re.repl"
+        "board": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
       }
     }
   }

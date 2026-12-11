@@ -4,7 +4,7 @@
   "id": "runtime.freertos",
   "version": "2.0.0",
   "sources": [
-    "../../../runtime/g474/executor.c"
+    "src/executor.c"
   ],
   "headers": [],
   "dependencies": [
