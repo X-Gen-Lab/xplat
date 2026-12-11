@@ -43,6 +43,21 @@ class OfflineDocsTests(unittest.TestCase):
         self.assertFalse(any("Private scratch" in page["text"] for page in index))
         self.assertEqual(self.build().returncode, 0)
 
+    def test_historical_records_remain_raw_link_targets(self):
+        relative = "engineering/records/historical.md"
+        record = self.repo / relative
+        record.parent.mkdir(parents=True)
+        record.write_text("# Observation archived verbatim\n\n[Original relative target](../../old-location.md)\n")
+        (self.repo / "README.md").write_text(f"# Guide\n\n[Archived record]({relative})\n")
+        subprocess.run(["git", "add", relative, "README.md"], cwd=self.repo, check=True)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.repo, text=True).strip()
+
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"/blob/{revision}/{relative}", (self.out / "index.html").read_text())
+        self.assertFalse((self.out / "engineering/records/historical.html").exists())
+        self.assertNotIn("Observation archived verbatim", (self.out / "search-index.js").read_text())
+
     def test_live_schema_and_cli_reference_and_help_restriction(self):
         (self.repo / "platform/schemas").mkdir(parents=True)
         schema = {"title": "Demo schema", "properties": {"kind": {"const": "rule"}}, "required": ["liveField"]}
