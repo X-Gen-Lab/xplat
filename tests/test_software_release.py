@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from engineering.release.c_sdk import write_archive
 from engineering.release.release_checks import latest, required_checks
 from engineering.release.release_matrix import _write_native_receipt, encoded, validate_native_records
 from engineering.release.release_layout import Layout, build_sdk, summaries, unpack_sdk
@@ -60,6 +61,16 @@ class ReleaseTests(unittest.TestCase):
         archive = build_sdk(source.__getitem__, {name: name for name in source}, "xplat-sdk-4.2.1", 17)
         self.assertEqual(archive, build_sdk(source.__getitem__, {name: name for name in source}, "xplat-sdk-4.2.1", 17))
         self.assertEqual(unpack_sdk(archive, "xplat-sdk-4.2.1"), source)
+
+    def test_sdk_archive_destination_is_exclusive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            destination = folder / "sdk.tar.gz"
+            write_archive(destination, b"first archive")
+            with self.assertRaises(FileExistsError):
+                write_archive(destination, b"later archive")
+            self.assertEqual(destination.read_bytes(), b"first archive")
+            self.assertEqual(list(folder.iterdir()), [destination])
 
     def test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware(self):
         revision = "a" * 40

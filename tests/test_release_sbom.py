@@ -5,6 +5,8 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+
+from engineering.release.release_layout import Layout
 from zipfile import ZipFile, ZipInfo
 
 from engineering.release import release_sbom as sbom
@@ -87,7 +89,7 @@ class InventoryTests(unittest.TestCase):
     def test_analyzed_file_group_has_spdx_verification_code(self):
         class Source:
             epoch = 0
-            layout = sbom.Layout("1.0.0", "robot", "1.0.0")
+            layout = Layout("1.0.0", "robot", "1.0.0")
         inv = sbom.Inventory()
         asset = inv.pkg("Asset", "firmware", "Firmware files", "1")
         inv.file("one.bin", b"one", asset)
