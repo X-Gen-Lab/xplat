@@ -27,7 +27,9 @@ python -c "from importlib.metadata import distribution; print(distribution('xpla
 | M5 外部组件 | 通过固定提交和文件摘要在消费者工作区恢复 | `components/adapters/upstream.lock.json` 记录 Nexus、XLink、Universal Boot 的原始来源与许可状态。XLink 已登记为 `NOASSERTION`，本发行闭包只收录本仓适配器与引用。 |
 | 上游交付件与证据 | 通过发布资产或固定提交的仓库查阅 | `evidence/` 下的二进制与记录位于原仓。ESP-IDF 原生后端需要的工具版本清单随 SDK 安装。生态复验脚本从原仓 `evidence/g474boot/` 读取 `app.ufi`、`recovery.ufi` 和 `test-public.sec1`。 |
 
-仓库当前尚未声明 XPlat 自有源码的发行许可，供应链报告使用 `NOASSERTION`。表中列出的第三方许可适用于对应上游材料。
+目前无法核验 XPlat 自有源码和产物的对外授权文件，**公开发行保持 BLOCKED**。SPDX 对自有内容使用 `NOASSERTION`。表中列出的第三方许可适用于对应上游材料。仓库内的代码评审、候选的本地重建和校验可以继续。
+
+解除限制需要权利人或其授权代表提供可核验的文件，明确签发主体及权限、覆盖的版本或文件、许可的交付形式（源码、SDK、安装包和固件等）、下游使用与再分发条件。发行负责人将文件版本或摘要及适用范围归档；独立审查人员核对文件与候选实际内容，再验证相应 SPDX 声明、随包通知和发布门。任何豁免也需要有权主体给出覆盖范围和条件。
 
 新增 SDK 或 Host 模块时，先将应发布的文件加入 Git 索引，运行 `python xplat_dist.py --update` 并一同评审清单变更。运行 `python xplat_dist.py` 检查登记情况。源码归档使用已经评审的清单，构建全过程可在没有 Git 的机器上运行。调试用的 editable 安装按 Python 惯例指向开发者工作目录。
 
