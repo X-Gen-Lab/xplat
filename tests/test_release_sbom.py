@@ -65,6 +65,25 @@ class InventoryTests(unittest.TestCase):
         self.assertNotIn(("bare", "STATIC_LINK", archive), inv.relations)
         self.assertIn(("uses-div", "STATIC_LINK", archive), inv.relations)
 
+    def test_native_python_dependencies_bind_installed_versions_to_target_evidence(self):
+        inv = sbom.Inventory()
+        proof = inv.pkg("Asset", "verification.zip", "Verification ZIP", "0.4.1")
+        packages = [{"distribution": "PyYAML", "version": "6.0.4", "sha256": "a" * 64}]
+        records = {name: name.encode() for name in sbom.RECORDS}
+        lock = {"tools": {"python_distributions": packages,
+                          "python_packages_sha256": sbom.sha(sbom.encoded([("PyYAML", "6.0.4")]))}}
+        sbom.native_python_dependencies(inv, proof, "esp32s3-idf", "b" * 40, records, lock)
+        installed, = [p for p in inv.packages.values() if p["name"] == "pyyaml"]
+        target, = [p for p in inv.packages.values() if p["name"] == "esp32s3-idf execution records"]
+        self.assertEqual(installed["checksums"][0]["checksumValue"], "a" * 64)
+        self.assertEqual(installed["externalRefs"][0]["referenceLocator"], "pkg:pypi/pyyaml@6.0.4")
+        self.assertIn((installed["SPDXID"], "BUILD_DEPENDENCY_OF", target["SPDXID"]), inv.relations)
+        self.assertIn((proof, "CONTAINS", target["SPDXID"]), inv.relations)
+        self.assertNotIn((proof, "CONTAINS", installed["SPDXID"]), inv.relations)
+        packages[0]["version"] = "6.0.3"
+        with self.assertRaisesRegex(ValueError, "installed Python package inventory"):
+            sbom.native_python_dependencies(inv, proof, "esp32s3-idf", "b" * 40, records, lock)
+
     def test_analyzed_file_group_has_spdx_verification_code(self):
         class Source:
             epoch = 0

@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from urllib.parse import quote
 from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,12 +81,15 @@ class Inventory:
         self.relations = set()
         self.extracted = {}
 
-    def pkg(self, kind, key, name, version, *, location=UNKNOWN, declared=UNKNOWN, details="", digest=None):
+    def pkg(self, kind, key, name, version, *, location=UNKNOWN, declared=UNKNOWN, details="", digest=None,
+            external_refs=()):
         sid = identifier(kind, key)
         record = package(sid, name, version, location, declared, details)
         if digest is not None:
             require(isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest), "invalid SHA-256 for " + name)
             record["checksums"] = [{"algorithm": "SHA256", "checksumValue": digest}]
+        if external_refs:
+            record["externalRefs"] = list(external_refs)
         require(self.packages.setdefault(sid, record) == record, "inconsistent package " + name)
         return sid
 
@@ -176,6 +180,36 @@ def check_distributions(src, wheel, sdist):
     require(files["PKG-INFO"] == wheel[info + "METADATA"], "wheel/sdist metadata drift")
 
 
+def native_python_dependencies(inv, proof, target, revision, records, lock):
+    tools = lock["tools"]
+    packages = tools["python_distributions"]
+    require(isinstance(packages, list) and packages and all(isinstance(p, dict)
+            and set(p) == {"distribution", "version", "sha256"} for p in packages),
+            f"{target}: invalid installed Python package inventory")
+    environment = [(p["distribution"], p["version"]) for p in packages]
+    require(sha(encoded(environment)) == tools["python_packages_sha256"],
+            f"{target}: installed Python package inventory differs from lock")
+    target_id = inv.pkg("NativeVerification", target, f"{target} execution records", revision)
+    inv.relations.add((proof, "CONTAINS", target_id))
+    for name, raw in records.items():
+        inv.file(f"verification/matrix/{target}/{name}", raw, target_id)
+
+    seen = set()
+    for package in packages:
+        name, version, digest = package["distribution"], package["version"], package["sha256"]
+        require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name)
+                and isinstance(version, str) and version.strip() and isinstance(digest, str),
+                f"{target}: invalid installed Python package identity")
+        normalized = re.sub(r"[-_.]+", "-", name).lower()
+        require(normalized not in seen, f"{target}: duplicate installed Python package: {name}")
+        seen.add(normalized)
+        purl = f"pkg:pypi/{normalized}@{quote(version, safe='')}"
+        ref = {"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": purl}
+        sid = inv.pkg("NativePython", purl + ":" + digest, normalized, version, digest=digest,
+                      details="Installed Python distribution fingerprint from a native build lock.", external_refs=(ref,))
+        inv.relations.add((sid, "BUILD_DEPENDENCY_OF", target_id))
+
+
 def check_proof(src, members, inv, proof):
     revision = json_data(members["revision.json"])
     require(revision["revision"] == src.commit and revision["version"] == src.layout.version and revision["physical_runs"] == 0,
@@ -186,6 +220,7 @@ def check_proof(src, members, inv, proof):
             and set(matrix["targets"]) == {r[0] for r in (*TARGETS, RISCV)} | NATIVE.keys(), "incomplete software verification matrix")
     rows = matrix["targets"]
     targets = {row[0]: (row[2], row[4]) for row in (*TARGETS, RISCV)}
+    legacy = src.layout.version == "0.4.0"
     expected_set = tracked | {"revision.json", "core-coverage.json", "matrix/inventory.json",
                               "sdk-consumer.json", "product-consumer.json", "distribution-toolchain.json"}
     for target, row in rows.items():
@@ -205,10 +240,12 @@ def check_proof(src, members, inv, proof):
             example = NATIVE[target][0]
             records = {name: members[prefix + name] for name in RECORDS}
             # The reviewed Git tree identifies the historical format, independently of receipt fields.
-            validate_native_records(target, row, records, src.commit, src.blob, legacy=src.layout.version == "0.4.0")
+            validate_native_records(target, row, records, src.commit, src.blob, legacy=legacy)
+            if not legacy:
+                native_python_dependencies(inv, proof, target, src.commit, records, lock)
         else:
             example, firmware = targets[target]
-            if src.layout.version != "0.4.0":
+            if not legacy:
                 validate_tested_inventory(target, row["artifact_sha256"], firmware)
         for key, digest in lock["engine"].items():
             expected(src.blob(key), digest, "matrix engine " + key)
