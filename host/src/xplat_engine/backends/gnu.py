@@ -8,11 +8,17 @@ import subprocess
 import sys
 import tempfile
 
-from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
-from xplat_engine.common import file_hash, require, sha
-from xplat_engine.gnu_driver import trace_driver
-from xplat_engine.tool_inputs import ToolFiles
-from xplat_engine.toolchain import allocated_elf_sections, fingerprint, freeze_preprocessed, object_symbols, system_includes
+from xplat_engine.backends.inputs import check_symbol_dependencies, compiler_inputs
+from xplat_engine.infrastructure.files import file_hash, require, sha
+from xplat_engine.backends.gnu_driver import trace_driver
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
+from xplat_engine.infrastructure.toolchain import (
+    allocated_elf_sections,
+    fingerprint,
+    freeze_preprocessed,
+    object_symbols,
+    system_includes,
+)
 
 
 def validate(plan):

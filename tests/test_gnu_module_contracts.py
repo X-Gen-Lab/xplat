@@ -9,10 +9,11 @@ import sys
 import tempfile
 import unittest
 
-from xplat_engine.backends import check_symbol_dependencies, gnu
-from xplat_engine.common import build_env
-from xplat_engine.gnu_driver import trace_driver
-from xplat_engine.tool_inputs import ToolFiles
+from xplat_engine.backends.inputs import check_symbol_dependencies
+from xplat_engine.backends import gnu
+from xplat_engine.infrastructure.toolchain import build_env
+from xplat_engine.backends.gnu_driver import trace_driver
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
 
 ROOT = Path(__file__).resolve().parents[1]
 

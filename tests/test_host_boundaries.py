@@ -12,18 +12,21 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "host/src"
 
 
 class HostBoundaryTests(unittest.TestCase):
     def test_core_imports_only_packaged_implementations(self):
         modules = {}
-        for path in sorted((ROOT / "host/src/xplat_engine").rglob("*.py")):
-            relative = path.relative_to(ROOT / "host/src").with_suffix("")
+        for path in sorted((SOURCE / "xplat_engine").rglob("*.py")):
+            relative = path.relative_to(SOURCE).with_suffix("")
             if "_platform" in relative.parts:
                 continue
             name = ".".join(relative.parts).removesuffix(".__init__")
             modules[name] = path
         dependencies = {key: set() for key in modules}
+        self.assertIn("xplat_engine.build", modules)
+        self.assertIn("xplat_engine.plugins.discovery", modules)
         for owner, path in modules.items():
             package = owner if path.name == "__init__.py" else owner.rpartition(".")[0]
             for node in ast.walk(ast.parse(path.read_text())):
@@ -61,7 +64,7 @@ class HostBoundaryTests(unittest.TestCase):
             engine = work / "engine"
             data = work / "sdk"
             project = work / "consumer"
-            shutil.copytree(ROOT / "host/src/xplat_engine", engine / "xplat_engine",
+            shutil.copytree(SOURCE / "xplat_engine", engine / "xplat_engine",
                             ignore=shutil.ignore_patterns("_platform", "__pycache__"))
             for name in ("platform", "examples/composition"):
                 shutil.copytree(ROOT / name, data / name)
@@ -83,7 +86,7 @@ class HostBoundaryTests(unittest.TestCase):
             run("configure", cwd=project)
             lock_file = project / "build/host/platform.lock"
             lock = json.loads(lock_file.read_bytes())
-            self.assertIn("host/src/xplat_engine/build.py", lock["engine"])
+            self.assertIn("host/src/xplat_engine/build/frozen.py", lock["engine"])
             self.assertTrue(all(name.startswith("host/src/xplat_engine/") for name in lock["engine"]))
             sentinel.unlink()
             run("target", "list", cwd=project)
@@ -99,6 +102,6 @@ class HostBoundaryTests(unittest.TestCase):
                                                 images=[image])))
             run("configure", "--product", product, cwd=project)
             run("build", "--locked", "--product", product, cwd=project)
-            module = engine / "xplat_engine/build.py"
+            module = engine / "xplat_engine/build/frozen.py"
             module.write_bytes(module.read_bytes() + b"\n")
             self.assertIn("lock mismatch: engine", run("build", "--locked", cwd=project, success=False))

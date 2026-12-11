@@ -11,7 +11,7 @@ from xplat_engine.workspace import (
     doctor,
     init_component,
     init_project,
-    main,
     show_catalog,
     target_rows,
 )
+from xplat_engine.cli.workspace import main

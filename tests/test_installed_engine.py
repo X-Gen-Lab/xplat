@@ -66,7 +66,7 @@ class InstalledEngineTests(unittest.TestCase):
             self.assertEqual(json.loads((work / "consumer/project.json").read_text())["schema"], 2)
             consumer = work / "consumer"
             ir = json.loads(run([cli, "resolve"], consumer))
-            self.assertEqual(ir["format"], "xplat-build-ir-v1")
+            self.assertEqual(ir["format"], "xplat-build-ir-v2")
             chosen = json.loads(run([cli, "component", "list"], consumer))
             self.assertEqual([row["id"] for row in chosen], ir["modules"])
             self.assertEqual(ir, json.loads(run([sys.executable, ROOT / "xplat.py", "resolve"], consumer)))

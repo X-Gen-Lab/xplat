@@ -7,8 +7,8 @@ import tarfile
 import tempfile
 import unittest
 
-from xplat_engine.archive_inputs import archive_files, resolve_archives, stage_archives
-from xplat_engine.manifest import Inputs
+from xplat_engine.model.archive_inputs import archive_files, resolve_archives, stage_archives
+from xplat_engine.model.manifest import Inputs
 
 
 class SourceArchiveTests(unittest.TestCase):

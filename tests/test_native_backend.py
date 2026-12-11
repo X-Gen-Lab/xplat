@@ -11,10 +11,10 @@ import tempfile
 import unittest
 
 from xplat_engine.backends import native
-from xplat_engine.build import check_budget
-from xplat_engine.common import build_env
-from xplat_engine.executors import esp32s3_qemu
-from xplat_engine.tool_inputs import ToolFiles
+from xplat_engine.model.build import check_budget
+from xplat_engine.infrastructure.toolchain import build_env
+from xplat_engine.verification.executors import esp32s3_qemu
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
 
 
 class NativeBackendTests(unittest.TestCase):

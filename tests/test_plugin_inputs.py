@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from xplat_engine.common import build_env
-from xplat_engine.plugin_actions import PluginActions
+from xplat_engine.infrastructure.toolchain import build_env
+from xplat_engine.plugins.actions import PluginActions
 
 
 class PluginInputTests(unittest.TestCase):

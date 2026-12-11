@@ -37,6 +37,6 @@ XPLAT_INPUTS = {
 
 外部 Backend 或 Executor 若依赖其他 Python 发行包，应在 wheel 的 `Requires-Dist` 声明实际使用的依赖。从本地 wheel 仓安装 `xplat-engine[plugins]` 可启用 PEP 508 解析。工程锁记录当前环境、入口及其所选 extras 对应的各级依赖版本与安装文件摘要。依赖变化后需重新 configure。插件如用额外的本机编译器、SDK 或模型，仍须由后端探测实际工具或由执行器记录实际运行环境。
 
-执行器的 `execute(plan, image, platform_root, env)` 返回 JSON 对象。成功需要与计划相符的执行级别、实际观测和明确状态（布尔值 `passed: true` 或进程退出整数 `exit_code: 0`）。两项同时出现时均须成功。模型回执需要真实模型观测，工具摘要和退出状态本身只标识运行。纯宿主退出测试使用 `observed` 中的 `kind: process-exit` 和实际 `exit_code`。预期失败的子用例可在各自观测中记录非零状态。失败、超时、信号终止和解析异常应抛出错误。执行器可提供 `tool_identity(plan, env)` 将工具身份纳入锁。测试期间镜像只读。默认 Host 测试超时为 30 秒，可在相应测试项中用整数 `timeout_seconds` 设置为 1 至 3600 秒。[回执检查](../../host/src/xplat_engine/executors/__init__.py)
+执行器的 `execute(plan, image, platform_root, env)` 返回 JSON 对象。成功需要与计划相符的执行级别、实际观测和明确状态（布尔值 `passed: true` 或进程退出整数 `exit_code: 0`）。两项同时出现时均须成功。模型回执需要真实模型观测，工具摘要和退出状态本身只标识运行。纯宿主退出测试使用 `observed` 中的 `kind: process-exit` 和实际 `exit_code`。预期失败的子用例可在各自观测中记录非零状态。失败、超时、信号终止和解析异常应抛出错误。执行器可提供 `tool_identity(plan, env)` 将工具身份纳入锁。测试期间镜像只读。默认 Host 测试超时为 30 秒，可在相应测试项中用整数 `timeout_seconds` 设置为 1 至 3600 秒。[回执检查](../../host/src/xplat_engine/verification/receipts.py)
 
-测试事务开始即撤销该输出目录的当前资格。失败保留上一代镜像和已发布归档。单镜像 `verify` 校验镜像字节，需要当前成功回执时增加 `--require-test`。同时指定 `--project` 时还核对工程归属及当前文件输入。产品在一次测试中绑定每个成员的本次回执及镜像，封包重验冻结输入并直接使用这些镜像。历史归档以独立可信摘要验证原始记录。实物和生产资格另行核验。[单镜像事务](../../host/src/xplat_engine/build.py) · [产品验证](../../host/src/xplat_engine/product.py)
+测试事务开始即撤销该输出目录的当前资格。失败保留上一代镜像和已发布归档。单镜像 `verify` 校验镜像字节，需要当前成功回执时增加 `--require-test`。同时指定 `--project` 时还核对工程归属及当前文件输入。产品在一次测试中绑定每个成员的本次回执及镜像，封包重验冻结输入并直接使用这些镜像。历史归档以独立可信摘要验证原始记录。实物和生产资格另行核验。[单镜像事务](../../host/src/xplat_engine/build/__init__.py) · [产品验证](../../host/src/xplat_engine/product/__init__.py)

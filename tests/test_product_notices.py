@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 import unittest
 
-from xplat_engine.common import sha
-from xplat_engine.notices import validate_image_notices
+from xplat_engine.infrastructure.files import sha
+from xplat_engine.verification.notices import validate_image_notices
 
 
 LICENSES = Path(__file__).resolve().parents[1] / "licenses"

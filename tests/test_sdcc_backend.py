@@ -11,8 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from xplat_engine.backends import sdcc
-from xplat_engine.common import build_env
-from xplat_engine.executors import ucsim
+from xplat_engine.infrastructure.toolchain import build_env
+from xplat_engine.verification.executors import ucsim
 
 ROOT = Path(__file__).resolve().parents[1]
 SDCC = shutil.which("sdcc")

@@ -8,10 +8,10 @@ import shutil
 import subprocess
 import tempfile
 
-from xplat_engine.backends import check_symbol_dependencies, compiler_inputs as source_inputs
-from xplat_engine.common import require, sha
-from xplat_engine.tool_inputs import ToolFiles
-from xplat_engine.toolchain import freeze_preprocessed
+from xplat_engine.backends.inputs import check_symbol_dependencies, compiler_inputs as source_inputs
+from xplat_engine.infrastructure.files import require, sha
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
+from xplat_engine.infrastructure.toolchain import freeze_preprocessed
 
 LIBRARIES = ("mcs51", "libsdcc", "libint", "liblong", "libfloat")
 TARGET_MODE = ("-mmcs51", "--model-small")

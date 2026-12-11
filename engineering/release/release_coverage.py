@@ -14,7 +14,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 MIN_PERCENT = 90
 PYTHON_MODULES = tuple("host/src/xplat_engine/" + name + ".py" for name in (
-    "resolver", "devices", "hardware", "resource_claims", "device_binding"))
+    "catalog/hardware", "catalog/modules", "model/device_binding", "model/hardware", "model/modules",
+    "resolver/__init__", "resolver/capabilities", "resolver/device_binding", "resolver/devices",
+    "resolver/resource_claims"))
 PYTHON_TESTS = ("test_composition.py", "test_engine_ir.py", "test_hardware_composition.py",
                 "test_v03_coverage_cases.py", "test_sdk_extensions.py")
 C_SOURCES = ("platform/components/adapters/link-v1/src/xplat_link.c", "platform/components/link.session/src/session.c",

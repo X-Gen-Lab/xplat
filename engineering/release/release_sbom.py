@@ -25,8 +25,8 @@ if not __package__:
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
 from engineering.release.rc_inventory import KERNEL, KERNEL_COMMIT, KERNEL_HASH, REPO_URL, UNKNOWN, expected, identifier, json_data, package, relative, require
-from xplat_engine.archive_inputs import _read
-from xplat_engine.notices import gnu_linked_files, sdcc_linked_objects
+from xplat_engine.model.archive_inputs import _read
+from xplat_engine.verification.notices import gnu_linked_files, sdcc_linked_objects
 from xplat_engine.product import _encoded, _verify, load_product
 
 from engineering.release.release_layout import Source, sdk_sources, summaries, target_evidence, unpack_sdk

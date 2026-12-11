@@ -8,9 +8,9 @@ import sys
 import tempfile
 import unittest
 
-from xplat_engine import devices
-from xplat_engine.hardware import check_rule, load_hardware, memory_map
-from xplat_engine.manifest import Inputs
+from xplat_engine.resolver import devices
+from xplat_engine.catalog.hardware import check_rule, load_hardware, memory_map
+from xplat_engine.model.manifest import Inputs
 from xplat_engine.resolver import resolve
 
 ROOT = Path(__file__).resolve().parents[1]

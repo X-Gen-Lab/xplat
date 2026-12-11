@@ -16,8 +16,8 @@ if not __package__:
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
 from engineering.scripts import registry
-from xplat_engine.common import encoded, file_hash, publish, sha
-from xplat_engine.manifest import ProjectError, fields, identifier, release_version, unique_keys
+from xplat_engine.infrastructure.files import encoded, file_hash, publish, sha
+from xplat_engine.model.manifest import ProjectError, fields, identifier, release_version, unique_keys
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = ROOT / "platform/dependencies/upstream.lock.json"

@@ -14,7 +14,7 @@ CHECKOUT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(CHECKOUT), str(CHECKOUT / "host/src")]
 
-from xplat_engine.executors import validate_report
+from xplat_engine.verification.receipts import validate_report
 
 
 @dataclass(frozen=True)

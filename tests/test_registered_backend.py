@@ -13,8 +13,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from xplat_engine.backends import dependency_identities
-from xplat_engine.plugin_inputs import direct_origin_matches
+from xplat_engine.plugins.identity import dependency_identities
+from xplat_engine.plugins.inputs import direct_origin_matches
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,9 +38,9 @@ class RegisteredBackendTests(unittest.TestCase):
             (entry / "entry_points.txt").write_text("[xplat.backends]\nboard-input = board_backend\n")
             with (entry / "RECORD").open("a") as record:
                 record.write(f"{entry.name}/entry_points.txt,,\n")
-            env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), str(root)]))
-            command = ("from xplat_engine.backends import plugin\n"
-                       "backend, identity = plugin('backends', 'board-input')\n"
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT / "host/src"), str(root)]))
+            command = ("from xplat_engine.plugins.discovery import select_plugin\n"
+                       "backend, identity = select_plugin('backends', 'board-input', 'xplat_engine.backends', ())\n"
                        "print(backend.read(), sorted(identity.get('dependencies', {})))\n")
 
             for preload in ("", "import calibration_data\n"):
@@ -82,7 +82,7 @@ class RegisteredBackendTests(unittest.TestCase):
             packages = {"backend": install("backend", ["driver[calibration]>=1"]),
                         "driver": install("driver", ['gain; extra == "calibration"', 'absent; extra == "unused"']),
                         "gain": install("gain", ["backend"])}
-            with patch("xplat_engine.backends.metadata.distribution", side_effect=packages.__getitem__):
+            with patch("xplat_engine.plugins.identity.metadata.distribution", side_effect=packages.__getitem__):
                 first = dependency_identities(packages["backend"], [])
                 self.assertEqual(set(first), {"driver", "gain"})
                 (root / "gain.py").write_text("VALUE = 2\n")

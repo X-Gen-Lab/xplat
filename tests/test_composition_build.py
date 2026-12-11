@@ -16,7 +16,10 @@ from unittest.mock import patch
 import zipfile
 
 from xplat_engine import build as backend
-from xplat_engine.executors import host, validate_report
+from xplat_engine.model.build import IR_FORMAT
+from xplat_engine.verification.executors import host
+from xplat_engine.verification.images import inspect_bundle
+from xplat_engine.verification.receipts import validate_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,7 +59,7 @@ class CompositionBuildTests(unittest.TestCase):
             key = (descriptor.parent / reference).resolve().relative_to(ROOT).as_posix()
             support[role] = "platform/" + key
             paths["platform/" + key] = platform_root / key
-        plan = {"format": "xplat-build-ir-v1", "project_file": "project/project.json",
+        plan = {"format": IR_FORMAT, "project_file": "project/project.json",
                 "name": "app-test", "target": target, "board": data["board"], "test": data["test"],
                 "profile": overrides.get("profile") or "host", "modules": ["app", "test.check"],
                 "providers": {"test.check": "selected"}, "sources": sources,
@@ -160,7 +163,7 @@ class CompositionBuildTests(unittest.TestCase):
                        {"level": "physical", "passed": True, "observations": [7]},
                        {"level": "host", "exit_code": 23}, {"level": "host", "exit_code": False},
                        {"level": "host", "exit_code": 0, "passed": False}):
-            with self.subTest(report=report), patch("xplat_engine.executors.host.execute", return_value=report):
+            with self.subTest(report=report), patch("xplat_engine.verification.executors.host.execute", return_value=report):
                 with self.assertRaisesRegex(ValueError, "executor"):
                     self.invoke("test", locked=True)
                 self.assertEqual((self.out / "current").resolve(), image)
@@ -176,7 +179,7 @@ class CompositionBuildTests(unittest.TestCase):
             (image / "app.elf").write_bytes(b"changed after execution")
             return {"level": "host", "exit_code": 0, "observed": {"kind": "process-exit"}}
 
-        with patch("xplat_engine.executors.host.execute", side_effect=changed):
+        with patch("xplat_engine.verification.executors.host.execute", side_effect=changed):
             with self.assertRaisesRegex(ValueError, "executor changed the tested image"):
                 self.invoke("test", locked=True)
         self.assertEqual((self.out / "current").resolve(), previously_tested)
@@ -312,6 +315,25 @@ class CompositionBuildTests(unittest.TestCase):
                 self.invoke("build")
         self.assertFalse((self.out / "current").exists())
 
+    def test_backend_cannot_change_the_frozen_plan(self):
+        from xplat_engine.backends import gnu
+
+        self.invoke("build")
+        previous = (self.out / "current").resolve()
+        lock = (self.out / "platform.lock").read_bytes()
+        prepare = gnu.prepare
+
+        def change_target(plan, *args):
+            result = prepare(plan, *args)
+            plan["target"] = "unexpected"
+            return result
+
+        with patch.object(gnu, "prepare", side_effect=change_target):
+            with self.assertRaisesRegex(ValueError, "backend changed the frozen build IR"):
+                self.invoke("configure")
+        self.assertEqual((self.out / "current").resolve(), previous)
+        self.assertEqual((self.out / "platform.lock").read_bytes(), lock)
+
     def test_concurrent_package_and_failed_execution_preserve_complete_generation(self):
         self.provider.write_text("int check(void) {return 9;}\n")
         self.invoke("configure")
@@ -337,10 +359,10 @@ class CompositionBuildTests(unittest.TestCase):
         self.invoke("build", resolver=forbidden)
         self.assertEqual((self.out / "build-ir.json").read_bytes(),
                          (self.out / "current/build-ir.json").read_bytes())
-        self.assertEqual(backend.inspect_bundle(self.out / "current")["ir"]["name"], "app-test")
+        self.assertEqual(inspect_bundle(self.out / "current")["ir"]["name"], "app-test")
         (self.out / "current/app.elf").write_bytes(b"changed image")
         with self.assertRaisesRegex(ValueError, "digest"):
-            backend.inspect_bundle(self.out / "current")
+            inspect_bundle(self.out / "current")
 
     def test_backend_must_supply_an_image_payload(self):
         from xplat_engine.backends import gnu

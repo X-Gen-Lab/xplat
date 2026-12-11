@@ -17,9 +17,10 @@ if not __package__:
     checkout = Path(__file__).resolve().parents[2]
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
-from xplat_engine.build import IMAGE_FORMAT, inspect_bundle
-from xplat_engine.executors import validate_report
-from xplat_engine.manifest import unique_keys
+from xplat_engine.model.build import IMAGE_FORMAT
+from xplat_engine.verification.images import inspect_bundle
+from xplat_engine.verification.receipts import validate_report
+from xplat_engine.model.manifest import unique_keys
 
 # This is the release verification matrix. Target registration is in hardware packages.
 TARGETS = (

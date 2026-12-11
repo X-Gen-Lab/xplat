@@ -8,8 +8,8 @@ import tempfile
 import unittest
 
 from xplat_engine.backends import gnu
-from xplat_engine.build import check_budget
-from xplat_engine.common import build_env
+from xplat_engine.model.build import check_budget
+from xplat_engine.infrastructure.toolchain import build_env
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -206,7 +206,7 @@ class PhysicalAddresses(unittest.TestCase):
                 measure(wrapped)
 
     def test_alias_metadata_requires_an_equal_primary_bank(self):
-        from xplat_engine.hardware import memory_map
+        from xplat_engine.catalog.hardware import memory_map
 
         banks = {"a": region("u", 0, 64), "b": dict(region("u", 128, 64), alias_of="a")}
 

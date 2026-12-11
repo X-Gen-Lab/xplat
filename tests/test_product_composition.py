@@ -64,7 +64,7 @@ class ProductCompositionTests(unittest.TestCase):
         proof_file = self.out / product.PRODUCT_PROOF
         previous_proof = proof_file.read_bytes()
         failed = {"level": "host", "exit_code": 23, "passed": False}
-        with patch("xplat_engine.executors.host.execute", return_value=failed):
+        with patch("xplat_engine.verification.executors.host.execute", return_value=failed):
             with self.assertRaisesRegex(ValueError, "executor"):
                 self.act("test", locked=True)
         with self.assertRaisesRegex(ValueError, "successful current test"):

@@ -10,8 +10,8 @@ import sys
 import tempfile
 import unittest
 
-from xplat_engine.executors.stream_vectors import posix_capture, steps_for
-from xplat_engine.executors.link_avr import compile_probe
+from xplat_engine.verification.executors.stream_vectors import posix_capture, steps_for
+from xplat_engine.verification.executors.link_avr import compile_probe
 from xplat_engine.resolver import resolve
 
 

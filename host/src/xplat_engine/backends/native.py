@@ -10,11 +10,18 @@ import subprocess
 import sys
 import tempfile
 
-from xplat_engine.backends import check_symbol_dependencies, compiler_inputs, distribution_identity
-from xplat_engine.tool_inputs import ToolFiles
-from xplat_engine.toolchain import allocated_elf_sections, object_symbols, run_text, system_includes
-from xplat_engine.common import build_env, encoded, file_hash, require, sha
-from xplat_engine.manifest import fields
+from xplat_engine.backends.inputs import check_symbol_dependencies, compiler_inputs
+from xplat_engine.plugins.identity import distribution_identity
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
+from xplat_engine.infrastructure.toolchain import (
+    allocated_elf_sections,
+    object_symbols,
+    run_text,
+    system_includes,
+)
+from xplat_engine.infrastructure.toolchain import build_env
+from xplat_engine.infrastructure.files import encoded, file_hash, require, sha
+from xplat_engine.model.manifest import fields
 
 
 RUNTIME_FILES = ("crt0.o", "crt1.o", "Scrt1.o", "crti.o", "crtn.o", "crtbegin.o", "crtbeginS.o", "crtend.o",

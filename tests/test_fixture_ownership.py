@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from xplat_engine.executors import renode_rv32, stream_vectors, ucsim
+from xplat_engine.verification.executors import renode_rv32, stream_vectors, ucsim
 from xplat_engine.resolver import resolve
 
 ROOT = Path(__file__).resolve().parents[1]

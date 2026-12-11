@@ -21,9 +21,10 @@ import zlib
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
-from xplat_engine.devices import resolve_hardware
-from xplat_engine.fixture import declaration, model_access
-from xplat_engine.manifest import Inputs
+from xplat_engine.resolver.devices import resolve_hardware
+from xplat_engine.model.fixture import declaration
+from xplat_engine.verification.fixture import model_access
+from xplat_engine.model.manifest import Inputs
 
 FIXTURE = Path(__file__).with_name("renode-fixture.json")
 BOARD = ROOT / "platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"

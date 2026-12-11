@@ -64,7 +64,7 @@ class EngineIRTests(ProductFixture):
 
     def test_external_target_and_namespaced_headers_reach_the_ir(self):
         plan, paths = resolve(self.path, self.sdk)
-        self.assertEqual(plan["format"], "xplat-build-ir-v1")
+        self.assertEqual(plan["format"], "xplat-build-ir-v2")
         self.assertEqual(plan["target"], "ambient-lab")
         self.assertEqual(plan["build"]["backend"], "gnu")
         self.assertEqual((plan["board"], plan["domain"], plan["image"]), ("sensor-v2", "posix", "app"))
@@ -79,7 +79,7 @@ class EngineIRTests(ProductFixture):
         self.assertEqual(json.loads(cli.stdout)["target"], "ambient-lab")
 
     def test_nan_and_yaml_dates_cannot_enter_a_lock(self):
-        from xplat_engine.manifest import read_document
+        from xplat_engine.model.manifest import read_document
         write(self.product / "numeric.json", '{"ratio":NaN}')
         with self.assertRaisesRegex(ValueError, "non-finite"):
             read_document(self.product / "numeric.json")
