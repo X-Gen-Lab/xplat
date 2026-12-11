@@ -50,7 +50,8 @@ ESP-IDF v5.4.2 与官方 Xtensa GCC 14.2.0 已实际编译链接本工程，生�
 装有 Espressif QEMU esp_develop_9.0.0_20240606 后，从仓库根目录执行回放：
 
 ```sh
-python3 platform/providers/native/esp-idf/tests/qemu_probe.py --qemu qemu-system-xtensa
+python3 platform/providers/native/esp-idf/tests/qemu_probe.py --qemu qemu-system-xtensa \
+  --evidence engineering/records/esp32s3
 ```
 
 实板刷写、物理串口互通、真实栈堆峰值与现场 OTA 尚待验证。此开发工程采用 IDF 默认单应用分区。产品 OTA、安全启动与签名密钥配置需要单独实现和签收。

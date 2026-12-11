@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-archive="../../dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
+archive="../../../platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
 printf '%s  %s\n' 31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea "$archive" | sha256sum -c -
 mkdir -p build
 if [ -e build/FreeRTOS-Kernel ]; then

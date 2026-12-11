@@ -1,6 +1,6 @@
 # XP-006 协议共同输入与五组运行证据
 
-本次归档冻结示例协议 `link-v1` 的五条 UART 观测输入。它们取自 simavr、Renode 和 ESP32-S3 QEMU 已有的探针，受测设备继续使用归档工件。共同核心为 `platform/sdk/src/xplat_link.c`，SHA-256 为 `60b916faf757721c91e9d09b3208ea6721d9b9fb98970a5c684a912447d72ef9`。历史产品 xgen-link 的互操作性在 XP-007 单独追踪。
+本次归档冻结示例协议 `link-v1` 的五条 UART 观测输入。它们取自 simavr、Renode 和 ESP32-S3 QEMU 已有的探针，受测设备继续使用归档工件。共同核心为 `platform/components/adapters/link-v1/src/xplat_link.c`，SHA-256 为 `60b916faf757721c91e9d09b3208ea6721d9b9fb98970a5c684a912447d72ef9`。历史产品 xgen-link 的互操作性在 XP-007 单独追踪。
 
 ## 冻结的输入
 
@@ -36,9 +36,10 @@ MSP430 候选单列为目标对象编译证据。16 位 ABI 接收状态 10 B；
 
 ```sh
 python3 tests/test_link_vectors.py -v
-python3 platform/ports/g474/simulation/check_uart.py --renode renode --vectors tests/vectors/link-v1.json
-python3 platform/ports/esp32s3/qemu_probe.py --qemu qemu-system-xtensa --vectors tests/vectors/link-v1.json
-make -C platform/ports/avr golden-sim
+python3 platform/providers/bsp/stm32g474/model/check_uart.py --renode renode --vectors tests/vectors/link-v1.json
+python3 platform/providers/native/esp-idf/tests/qemu_probe.py --qemu qemu-system-xtensa \
+  --evidence engineering/records/esp32s3 --vectors tests/vectors/link-v1.json
+make -C examples/hardware/avr-link golden-sim
 ```
 
 Host 测试逐项比较 C 解码事件、负载和再编码结果。Renode 和 QEMU 比较串口输出，记录仿真探针观察到的行为；超时表示有限窗口内没有输出。AVR 的 golden-sim 入口将共享 JSON 送入模拟 USART0，并检验归档 ELF 对错帧的拒绝和后续帧回显。五个运行配置各通过五个向量，共 25 项结果。实板验收须保存板卡编号、镜像摘要、探针配置、物理串口捕获和采样时间。
