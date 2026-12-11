@@ -323,6 +323,7 @@ xplat_engine/executors/stream_vectors.py
 xplat_engine/executors/ucsim.py
 xplat_engine/executors/zephyr_native.py
 xplat_engine/fixture.py
+xplat_engine/gnu_driver.py
 xplat_engine/hardware.py
 xplat_engine/legacy.py
 xplat_engine/link_probes.py
