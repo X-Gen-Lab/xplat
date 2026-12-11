@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import signal
 import socket
 import subprocess
 import tempfile
@@ -24,6 +25,16 @@ def flash_image(evidence):
         image[start:start + len(data)] = data
         end = start + len(data)
     return image
+
+
+def finish_model(process):
+    status = process.poll()
+    if status is not None:
+        raise RuntimeError(f"ESP32-S3 model exited before the probe finished: {status}")
+    process.terminate()
+    status = process.wait(timeout=5)
+    if status not in (0, -signal.SIGTERM):
+        raise RuntimeError(f"ESP32-S3 model failed during shutdown: {status}")
 
 
 def probe(qemu, evidence, vector_file=None, rom=None):
@@ -92,12 +103,10 @@ def probe(qemu, evidence, vector_file=None, rom=None):
                         pass
                     else:
                         raise RuntimeError(f"unexpected trailing data or EOF {extra!r}")
+                finish_model(process)
                 print("esp32s3 QEMU reached app_main; UART1 replay passed")
             finally:
-                process.terminate()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
+                if process.poll() is None:
                     process.kill()
                     process.wait()
     return observations

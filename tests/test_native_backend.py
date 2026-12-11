@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 
+from ports.esp32s3.qemu_probe import finish_model
 from xplat_engine.backends import native
 from xplat_engine.executors import esp32s3_qemu
 
@@ -55,6 +56,14 @@ class NativeBackendTests(unittest.TestCase):
             data.write_text(json.dumps({"inputs": [{"path": str(root / "unregistered.cmake")}]}))
             with self.assertRaisesRegex(ValueError, "undeclared native CMake input"):
                 native.cmake_inputs(build, project, root / "sdk")
+
+    def test_model_shutdown_failure_invalidates_observations(self):
+        handler = ("import signal,sys; signal.signal(signal.SIGTERM, lambda *_: sys.exit(17)); "
+                   "print('ready', flush=True); signal.pause()")
+        with subprocess.Popen([sys.executable, "-c", handler], stdout=subprocess.PIPE, text=True) as child:
+            self.assertEqual(child.stdout.readline().strip(), "ready")
+            with self.assertRaisesRegex(RuntimeError, "shutdown: 17"):
+                finish_model(child)
 
     def test_qemu_lock_includes_the_selected_rom(self):
         from unittest.mock import patch

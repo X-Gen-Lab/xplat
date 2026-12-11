@@ -241,7 +241,7 @@ def prepare(plan, stage, tools, env):
                f'target_compile_options(native_simulator INTERFACE {prefix_maps})\n'
                f'target_sources(app PRIVATE {source_list})\ntarget_include_directories(app PRIVATE {include_list})\n')
         args.extend(["-DBOARD=" + config["board"], "-DPython3_EXECUTABLE=" + str(tools["python"]),
-                     "-DBUILD_VERSION=" + config["sdk_commit"][:12],
+                     "-DBUILD_VERSION=" + config["sdk_commit"][:12], "-DUSER_CACHE_DIR=" + str(stage / "zephyr-cache"),
                      "-DZEPHYR_MODULES=", "-DZEPHYR_EXTRA_MODULES="])
         (project / "prj.conf").write_bytes((stage / conf).read_bytes() if conf else b"")
     (project / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.20)\n" + top)
