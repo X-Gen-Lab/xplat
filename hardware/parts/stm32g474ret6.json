@@ -35,7 +35,8 @@
     "gpio.PA2",
     "gpio.PA3",
     "gpio.PA5",
-    "gpio.PA9"
+    "gpio.PA9",
+    "gpio.PC13"
   ],
   "peripherals": [
     "uart.USART1",

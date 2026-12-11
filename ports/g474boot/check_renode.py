@@ -8,15 +8,24 @@ idle-controller register values. It does not model Flash programming pulses.
 import argparse
 import gzip
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import struct
+import sys
 import subprocess
 import tempfile
 import zlib
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from xplat_engine.devices import resolve_hardware
+from xplat_engine.fixture import declaration, model_access
+from xplat_engine.manifest import Inputs
+
+FIXTURE = Path(__file__).with_name("renode-fixture.json")
 BOARD = ROOT / "ports/g474/simulation/nucleo-g474re.repl"
 BOOT = ROOT / "evidence/g474boot/boot.elf.gz"
 HEADER = struct.Struct("<4sBBHI")
@@ -34,6 +43,36 @@ debugId: Memory.ArrayMemory @ sysbus 0xe0042000
     size: 0x100
 flashSize: Memory.ArrayMemory @ sysbus 0x1fff75e0
     size: 0x4'''
+
+
+def model_setup(raw):
+    spec = json.loads(raw)
+    if set(spec) != {"board", "revision", "test", "firmware_claims", "reset_registers"}:
+        raise ValueError("unexpected G474 startup fixture fields")
+    target = {"board": spec["board"], "revision": spec["revision"], "id": "g474boot-reference",
+              "hardware_claims": spec["firmware_claims"]}
+    test = spec["test"]
+    if test.get("executor") != "g474boot-status":
+        raise ValueError("wrong G474 boot fixture executor")
+    plan = resolve_hardware({}, target, {}, Inputs(ROOT, ROOT), fixture=declaration(test))
+    model_access(dict(plan, **target, test=test), ("nucleo-g474re", "contract-v1"), peer=("uart.USART2",),
+                 clocks=(("cpu", 16000000), ("apb1", 16000000)))
+    flash = plan["hardware"]["memory"]["flash"]
+    # Only these named, missing model facts may be established before the CPU starts.
+    # Code/RAM, PC, status, and flash contents are outside this register table.
+    registers = {"DBGMCU_IDCODE": (0xe0042000, 32), "FLASH_SIZE_KIB": (0x1fff75e0, 16),
+                 "RCC_CR": (0x40021000, 32), "RCC_CFGR": (0x40021008, 32), "FLASH_OPTR": (0x40022020, 32)}
+    values = spec["reset_registers"]
+    if set(values) != set(registers) | {"CPUID"} or any(type(v) is not int or not 0 <= v <= 0xffffffff
+                                                       for v in values.values()):
+        raise ValueError("invalid G474 reset-register fixture")
+    if values["FLASH_SIZE_KIB"] * 1024 != flash["size"]:
+        raise ValueError("G474 modeled flash size differs from the selected part")
+    commands = [f'sysbus SetHookAfterPeripheralRead nvic0 "if offset == 0xd00: value = {values["CPUID"]:#x}"']
+    for name, (address, width) in registers.items():
+        size = "Word" if width == 16 else "DoubleWord"
+        commands.append(f"sysbus Write{size} {address:#x} {values[name]:#x}")
+    return plan["verification"], flash, commands
 
 
 def request(command, tag):
@@ -64,6 +103,8 @@ def run(elf, renode):
     firmware = elf.read_bytes()
     if elf.suffix == ".gz":
         firmware = gzip.decompress(firmware)
+    fixture = FIXTURE.read_bytes()
+    permissions, flash, reset = model_setup(fixture)
     template = BOARD.read_text()
     if template.count(RCC_MODEL) != 1:
         raise ValueError("unexpected base board RCC model")
@@ -72,17 +113,12 @@ def run(elf, renode):
         boot = folder / "boot.elf"
         boot.write_bytes(firmware)
         (folder / "board.repl").write_text(template.replace(RCC_MODEL, REGISTERS))
-        (folder / "erased.bin").write_bytes(b"\xff" * 524288)
+        (folder / "erased.bin").write_bytes(b"\xff" * flash["size"])
         capture = folder / "uart.bin"
         commands = [
             "mach create", "machine LoadPlatformDescription @board.repl",
-            "sysbus LoadBinary @erased.bin 0x08000000", "sysbus LoadELF @boot.elf",
-            "cpu0 VectorTableOffset 0x08000000",
-            # The stock NVIC for this cortex-m4f reports a Cortex-M7 CPUID.
-            'sysbus SetHookAfterPeripheralRead nvic0 "if offset == 0xd00: value = 0x410fc241"',
-            "sysbus WriteDoubleWord 0xe0042000 0x469", "sysbus WriteWord 0x1fff75e0 512",
-            "sysbus WriteDoubleWord 0x40021000 0x500", "sysbus WriteDoubleWord 0x40021008 5",
-            "sysbus WriteDoubleWord 0x40022020 0x400000", 'emulation RunFor "0.1"',
+            f"sysbus LoadBinary @erased.bin {flash['origin']:#x}", "sysbus LoadELF @boot.elf",
+            f"cpu0 VectorTableOffset {flash['origin']:#x}", *reset, 'emulation RunFor "0.1"',
             f"usart2 CreateFileBackend @{capture} true",
         ]
         for command, tag in [(1, 32), (4, 33)]:
@@ -108,7 +144,10 @@ def run(elf, renode):
 
     print(subprocess.check_output([executable, "--version"], text=True).splitlines()[0])
     print("Uncompressed Boot ELF SHA-256:", hashlib.sha256(firmware).hexdigest())
-    print("Fixture: blank 512 KiB flash; model CPUID 0x410fc241, device 0x469, HSI16, DBANK=1, BFB2=0.")
+    print("Startup fixture SHA-256:", hashlib.sha256(fixture).hexdigest())
+    print("Board model SHA-256:", hashlib.sha256(template.encode()).hexdigest())
+    print("Model assumptions:", json.dumps(json.loads(fixture)["reset_registers"], sort_keys=True))
+    print("Model fixture permissions:", json.dumps(permissions, sort_keys=True))
     print("UART2 captured", len(received), "bytes:", received.hex())
     print("PASS DEVICE_INFO request=32 vendor=0x58504c54 product=0x474 component=1 hw=1 boot=1.0.0-rc.1")
     print("PASS STATUS request=33 idle, no confirmed slot, zero attempts, floor, transaction, offsets and digests")

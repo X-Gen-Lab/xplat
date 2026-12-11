@@ -20,7 +20,8 @@
     "gpio.PA3": 3,
     "gpio.PA5": 5,
     "gpio.PA9": 9,
-    "gpio.PA10": 10
+    "gpio.PA10": 10,
+    "gpio.PC13": 45
   },
   "interrupts": {"irq.SVCALL": 11, "irq.PENDSV": 14, "irq.SYSTICK": 15, "irq.USART2": 54},
   "dma": {

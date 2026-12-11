@@ -203,6 +203,7 @@ ports/g474boot/g474_port.c
 ports/g474boot/libc.c
 ports/g474boot/model.c
 ports/g474boot/package.py
+ports/g474boot/renode-fixture.json
 ports/g474boot/sources.lock.json
 ports/g474boot/sources.py
 profiles/advanced.json

@@ -1,0 +1,11 @@
+{
+  "board": "nucleo-g474re", "revision": "contract-v1",
+  "test": {"executor": "g474boot-status", "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer"}}},
+  "firmware_claims": [
+    {"resource": "uart.USART2"}, {"resource": "gpio.PA2"}, {"resource": "gpio.PA3"},
+    {"resource": "gpio.PC13"}, {"resource": "timer.SYSTICK"},
+    {"resource": "clock.cpu", "frequency_hz": 16000000}, {"resource": "clock.apb1", "frequency_hz": 16000000}
+  ],
+  "reset_registers": {"CPUID": 1091551809, "DBGMCU_IDCODE": 1129, "FLASH_SIZE_KIB": 512,
+                      "RCC_CR": 1280, "RCC_CFGR": 5, "FLASH_OPTR": 4194304}
+}

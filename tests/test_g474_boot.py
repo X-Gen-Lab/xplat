@@ -1,6 +1,7 @@
 """Check the archived development images against the product's actual slot ABI."""
 import hashlib
 import json
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -11,6 +12,29 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PORT = ROOT / "ports/g474boot"
 EVIDENCE = ROOT / "evidence/g474boot"
+
+
+class ModelFixtureTests(unittest.TestCase):
+    def test_reset_registers_and_uart_access_are_limited_to_boot_probe(self):
+        probe = runpy.run_path(str(PORT / "check_renode.py"))
+        raw = probe["FIXTURE"].read_bytes()
+        permissions, flash, commands = probe["model_setup"](raw)
+        self.assertEqual(permissions["shared"], {"uart.USART2": {"access": "uart-peer", "owner": "target.g474boot-reference"}})
+        self.assertEqual(flash["size"], 512 * 1024)
+        self.assertEqual(len(commands), 6)
+        for key in ("PC", "SRAM", "FLASH_PAYLOAD"):
+            bad = json.loads(raw)
+            bad["reset_registers"][key] = 0
+            with self.assertRaisesRegex(ValueError, "reset-register fixture"):
+                probe["model_setup"](json.dumps(bad))
+        bad = json.loads(raw)
+        bad["reset_registers"]["FLASH_SIZE_KIB"] = 256
+        with self.assertRaisesRegex(ValueError, "flash size differs"):
+            probe["model_setup"](json.dumps(bad))
+        bad = json.loads(raw)
+        bad["test"]["fixture"]["shared"]["uart.USART2"] = "observe"
+        with self.assertRaisesRegex(ValueError, "missing uart-peer"):
+            probe["model_setup"](json.dumps(bad))
 
 
 class BootArtifacts(unittest.TestCase):

@@ -47,3 +47,5 @@ python3 ports/g474boot/build.py --public-key evidence/g474boot/test-public.sec1 
 - CMake 分别生成 Boot、App 与恢复应用的 ELF 和 map。归档链接值可追溯至编译器和固定源码。RAM 高水位、最坏执行时间、连续供电扰动与 Flash 耐久度都尚无实体测量。应用确认消息代表工程自检，整机运行成功以产品验收为准。
 
 设备核心源自 [Universal Boot 固定提交](https://github.com/X-Gen-Lab/universal-boot/tree/80816ea110b42855a0f8d4f79ba28f0a16803562)，密码原语源自 [BearSSL 固定提交](https://www.bearssl.org/gitweb/?p=BearSSL;a=commit;h=8ef7680081c61b486622f2d983c0d3d21e83caad)，离线制品工具源自 [Universal Boot Tools 固定提交](https://github.com/X-Gen-Lab/universal-boot-tools/tree/7ba214cfd89ef5e867381e737cdb1c948faf4b9e)。本地源缓存保留工程实际使用的未修改文件和上游 MIT 文本。G4 寄存器参考 ST 的 STM32G474xx CMSIS 头，其核对字节 SHA-256 为 98dddc4a283294e8204116767baf11d9b0cb8e42155da034bfba2528f0aa3d75。GNU 编译器运行库适用随包保留的 GPLv3 和 GCC Runtime Library Exception。发布包用于工程验证，生产发布和密钥授权另行办理。
+
+`check_renode.py` 的启动前提与授权来自 [Renode 夹具](renode-fixture.json)。它用 G474 的板级资源求解 UART2 对端、启动代码占用的引脚、时钟与定时器。命名寄存器表只允许在 CPU 启动前设定模型缺失的身份、时钟与 Flash 选项信息。CPUID 读值由启动时安装的模型钩子提供。脚本记录夹具与模型摘要，随后只从 UART2 观测 DEVICE_INFO 和 STATUS。该记录依赖列出的虚拟硬件状态；真实芯片身份、振荡器、选项位及 Flash 时序需要工位测量。
