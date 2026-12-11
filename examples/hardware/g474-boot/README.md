@@ -22,7 +22,7 @@ Linux 需 Python 3.11+、OpenSSL 3、CMake 3.22+、Ninja、GCC 和带标准 C �
 
 ```sh
 python3 examples/hardware/g474-boot/build.py --out build/g474-qualification
-python3 -m unittest discover -s tests -p 'test_g474_boot.py' -v
+python3 -m unittest discover -s tests -t . -p 'test_g474_boot.py' -v
 python3 examples/hardware/g474-boot/check_renode.py --renode renode
 ```
 

@@ -35,7 +35,7 @@ MSP430 候选单列为目标对象编译证据。16 位 ABI 接收状态 10 B；
 从工程根目录执行。Host 只需 GCC 与 Python 标准库；模型验证分别要求 Renode 1.17.1、Espressif QEMU esp_develop_9.0.0_20240606 或 simavr 1.6。三个 MCU 入口均可回放已有工件。
 
 ```sh
-python3 tests/test_link_vectors.py -v
+python3 tests/device/test_link_vectors.py -v
 python3 platform/providers/bsp/stm32g474/model/check_uart.py --renode renode --vectors tests/vectors/link-v1.json
 python3 platform/providers/native/esp-idf/tests/qemu_probe.py --qemu qemu-system-xtensa \
   --evidence engineering/records/esp32s3 --vectors tests/vectors/link-v1.json

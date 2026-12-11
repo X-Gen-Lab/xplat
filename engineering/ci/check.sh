@@ -41,6 +41,6 @@ cmp "$work/first/host/current/host-demo.zip" "$work/second/host/current/host-dem
 sha256sum "$work/first/host/current/host-demo.zip"
 
 make -C tests/device/runtime BUILD="$work/runtime" test
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -t . -v
 python3 -m unittest discover -s tests/system/models/update -v
 python3 engineering/history/recovery.py regressions

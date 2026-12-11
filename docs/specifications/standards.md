@@ -32,10 +32,10 @@
 | 对象 | 身份及变化的处理 |
 |---|---|
 | 平台发行 | 维护者按 SemVer 发布 X.Y.Z，安装包元数据、Git 标签和发行清单应指向同一软件版本。在承诺稳定的接口上作兼容修复升 patch，兼容扩展升 minor，破坏兼容性升 major。0.x 的兼容窗口和迁移逐次在版本说明公布。[平台版本](../../VERSION) · [安装元数据](../../pyproject.toml) |
-| 软件组件与 Provider | 各自的 `id + version` 标识不可变发布，修复也产生新版本与摘要。离线注册表支持三段稳定版本和 caret：`^1.2.3` 允许到下个主版本之前，`^0.2.3` 允许到 0.3.0 之前，`^0.0.3` 仅选 0.0.3。变更约束后重新求解并生成包锁。[离线求解和恢复](../engineering/registry.md) · [版本约束回归](../../tests/test_registry.py) |
+| 软件组件与 Provider | 各自的 `id + version` 标识不可变发布，修复也产生新版本与摘要。离线注册表支持三段稳定版本和 caret：`^1.2.3` 允许到下个主版本之前，`^0.2.3` 允许到 0.3.0 之前，`^0.0.3` 仅选 0.0.3。变更约束后重新求解并生成包锁。[离线求解和恢复](../engineering/registry.md) · [版本约束回归](../../tests/host/test_registry.py) |
 | 公共 C API / ABI | 能力由 ID 和契约主版本选择。函数签名、类型布局、返回/所有权/并发语义、不兼容的 ABI 变化须登记新契约及消费者迁移范围，分别编译链接运行旧/新契约。[CRC v1](../../platform/contracts/service/crc16/xplat_checksum_crc16.h) |
 | Manifest | 每类文件的 `schema` 选择数据格式。更改必填项、字段含义或默认行为时，记录旧输入可重放或被明确拒绝的条件。[组合](../../platform/schemas/composition.schema.json) · [产品](../../platform/schemas/product.schema.json) |
-| Build IR / Lock | IR 的 `format` 标识装配数据表示，锁的 `format` 标识重放规则；工具链指纹和源摘要另行锁定。未知格式要求迁移或重新 configure；已知格式的工具或输入漂移会让锁定构建失败。[构建锁回归](../../tests/test_composition_build.py) |
+| Build IR / Lock | IR 的 `format` 标识装配数据表示，锁的 `format` 标识重放规则；工具链指纹和源摘要另行锁定。未知格式要求迁移或重新 configure；已知格式的工具或输入漂移会让锁定构建失败。[构建锁回归](../../tests/integration/test_composition_build.py) |
 | Hardware Package | 当前嵌入平台或工程的硬件描述按文件路径、Schema、内容摘要进入工程锁。变更路由事实、内存或时钟时重新 configure 并做目标回归。单独发布的硬件包版本由发布者管理；本基线的硬件 Schema 未要求独立 SemVer 字段。[硬件 Schema](../../platform/schemas/hardware.schema.json) |
 | Board | `Board.id + revision` 标记 PCB 或工程修订。一个硬件包可描述不同修订。改实际布线须另给修订与相应测量；工程修订只能继承相符范围内的软件证据。[具体修订](../../platform/hardware/boards/nucleo-g474re/contract-v1.json) |
 | Product | 产品所有者给出独立的 `id + version`。成员镜像、工具或锁变化按候选重新验证并核对工件摘要，平台升级可继续消费同一产品版本。[四板清单](../../products/robot-lab/product.json) |

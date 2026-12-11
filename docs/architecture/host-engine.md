@@ -20,6 +20,6 @@ Host Engine 在开发机和 CI 上处理静态装配、构建和测试。源码�
 
 ## 后端和执行器
 
-后端入口组是 `xplat.backends`，执行器入口组是 `xplat.executors`。扩展通过安装的 wheel 注册，入口及依赖文件的身份纳入锁。GNU、SDCC 和原生 SDK 后端通过同一个构建合同操作暂存输入。构建服务比较阶段前后的冻结 IR，在状态发布前拒绝计划修改。外部后端可以复用现有 GNU 后端的编译和检查逻辑。[后端协议](../../host/src/xplat_engine/backends/__init__.py) · [仓外后端](../../tests/test_registered_backend.py)
+后端入口组是 `xplat.backends`，执行器入口组是 `xplat.executors`。扩展通过安装的 wheel 注册，入口及依赖文件的身份纳入锁。GNU、SDCC 和原生 SDK 后端通过同一个构建合同操作暂存输入。构建服务比较阶段前后的冻结 IR，在状态发布前拒绝计划修改。外部后端可以复用现有 GNU 后端的编译和检查逻辑。[后端协议](../../host/src/xplat_engine/backends/__init__.py) · [仓外后端](../../tests/integration/test_registered_backend.py)
 
 执行器在已经链接的镜像上取得宿主或模型观察。进入新尝试时撤销当前资格，成功回执同时绑定该次尝试、镜像文件摘要和冻结 IR。发生失败或中断时，已发布镜像仍可用于历史检查。只有当前成功且未被替换的成员镜像能进入产品封包。[执行与回执](../../host/src/xplat_engine/verification/execution.py) · [产品事务](../../host/src/xplat_engine/product/__init__.py)

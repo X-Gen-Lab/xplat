@@ -35,4 +35,4 @@ python3 engineering/history/v03_coverage.py --output build/qualification/core-co
 | Session 与执行器 | 短写保持未发数据，时钟回绕时帧间隙超时回到等待状态，传输失联清除会话，编码缓冲区违规返回故障且不得写端口。调度器分别核对等待读、等待写、结束与失败。 |
 | 覆盖率门 | 9/10 达标，显示值四舍五入到 90.00% 仍低于阈值的原始分数失败，空计数或缺失计数失败。 |
 
-完整命令与纳入测量的测试文件由脚本维护。[覆盖率门](../../engineering/history/v03_coverage.py) · [构建策略拒绝用例](../../tests/test_v03_coverage_cases.py) · [帧和会话故障用例](../../tests/coverage/test_refusal_paths.c)
+完整命令与纳入测量的测试文件由脚本维护。[覆盖率门](../../engineering/history/v03_coverage.py) · [构建策略拒绝用例](../../tests/qualification/test_v03_coverage_cases.py) · [帧和会话故障用例](../../tests/coverage/test_refusal_paths.c)

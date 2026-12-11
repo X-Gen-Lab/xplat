@@ -162,7 +162,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
-      "evidence": "tests/test_composition_build.py",
+      "evidence": "tests/integration/test_composition_build.py",
       "state": "FIXED"
     },
     {
@@ -170,7 +170,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
-      "evidence": "tests/test_installed_engine.py",
+      "evidence": "tests/integration/test_installed_engine.py",
       "state": "FIXED"
     },
     {
@@ -178,7 +178,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
-      "evidence": "tests/test_registered_backend.py",
+      "evidence": "tests/integration/test_registered_backend.py",
       "state": "FIXED"
     },
     {
@@ -186,7 +186,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
-      "evidence": "tests/test_gnu_physical_memory.py",
+      "evidence": "tests/device/test_gnu_physical_memory.py",
       "state": "FIXED"
     },
     {
@@ -194,7 +194,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
-      "evidence": "tests/test_gnu_physical_memory.py",
+      "evidence": "tests/device/test_gnu_physical_memory.py",
       "state": "FIXED"
     },
     {
@@ -202,7 +202,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
-      "evidence": "tests/test_gnu_module_contracts.py",
+      "evidence": "tests/device/test_gnu_module_contracts.py",
       "state": "FIXED"
     },
     {
@@ -210,7 +210,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
-      "evidence": "tests/test_gnu_module_contracts.py",
+      "evidence": "tests/device/test_gnu_module_contracts.py",
       "state": "FIXED"
     },
     {
@@ -218,7 +218,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
-      "evidence": "tests/test_hardware_composition.py",
+      "evidence": "tests/device/test_hardware_composition.py",
       "state": "FIXED"
     },
     {
@@ -226,7 +226,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
-      "evidence": "tests/test_hardware_composition.py",
+      "evidence": "tests/device/test_hardware_composition.py",
       "state": "FIXED"
     },
     {
@@ -234,7 +234,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED"
     },
     {
@@ -242,7 +242,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
-      "evidence": "tests/test_product_notices.py",
+      "evidence": "tests/integration/test_product_notices.py",
       "state": "FIXED"
     },
     {
@@ -258,7 +258,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
-      "evidence": "tests/test_software_release.py",
+      "evidence": "tests/qualification/test_software_release.py",
       "state": "FIXED"
     },
     {
@@ -274,7 +274,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
-      "evidence": "tests/test_native_python_inputs.py",
+      "evidence": "tests/host/test_native_python_inputs.py",
       "state": "FIXED"
     },
     {
@@ -330,7 +330,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "测试预检查早退仍让上一轮成功取得封包资格。",
-      "evidence": "tests/test_product_composition.py",
+      "evidence": "tests/system/test_product_composition.py",
       "state": "FIXED"
     },
     {
@@ -338,7 +338,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
-      "evidence": "tests/test_composition_build.py",
+      "evidence": "tests/integration/test_composition_build.py",
       "state": "FIXED"
     },
     {
@@ -346,7 +346,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
-      "evidence": "tests/test_product_composition.py",
+      "evidence": "tests/system/test_product_composition.py",
       "state": "FIXED"
     },
     {
@@ -370,7 +370,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
-      "evidence": "tests/test_registered_backend.py",
+      "evidence": "tests/integration/test_registered_backend.py",
       "state": "FIXED"
     },
     {
@@ -394,7 +394,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
-      "evidence": "tests/test_gnu_physical_memory.py",
+      "evidence": "tests/device/test_gnu_physical_memory.py",
       "state": "FIXED"
     },
     {
@@ -402,7 +402,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
-      "evidence": "tests/test_sdcc_backend.py",
+      "evidence": "tests/device/test_sdcc_backend.py",
       "state": "FIXED"
     },
     {
@@ -410,7 +410,7 @@
       "severity": "P2",
       "task": "M4",
       "problem": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED"
     },
     {
@@ -418,7 +418,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
-      "evidence": "tests/test_fixture_ownership.py",
+      "evidence": "tests/device/test_fixture_ownership.py",
       "state": "FIXED"
     },
     {
@@ -426,7 +426,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
-      "evidence": "tests/test_fixture_ownership.py",
+      "evidence": "tests/device/test_fixture_ownership.py",
       "state": "FIXED"
     },
     {
@@ -434,7 +434,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
-      "evidence": "tests/test_fixture_ownership.py",
+      "evidence": "tests/device/test_fixture_ownership.py",
       "state": "FIXED"
     },
     {
@@ -450,7 +450,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED"
     },
     {
@@ -458,7 +458,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED"
     },
     {
@@ -466,7 +466,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED"
     },
     {
@@ -482,7 +482,7 @@
       "severity": "P2",
       "task": "M8",
       "problem": "不同模型元组的旧收据可被早期组装步骤错误归类。",
-      "evidence": "tests/test_software_release.py",
+      "evidence": "tests/qualification/test_software_release.py",
       "state": "FIXED"
     },
     {
@@ -490,7 +490,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
-      "evidence": "tests/test_product_notices.py",
+      "evidence": "tests/integration/test_product_notices.py",
       "state": "FIXED"
     },
     {
@@ -498,7 +498,7 @@
       "severity": "P1",
       "task": "M7",
       "problem": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
-      "evidence": "tests/test_hardware_composition.py",
+      "evidence": "tests/device/test_hardware_composition.py",
       "state": "FIXED"
     },
     {
@@ -514,7 +514,7 @@
       "severity": "P1",
       "task": "M7",
       "problem": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
-      "evidence": "tests/test_plugin_inputs.py",
+      "evidence": "tests/host/test_plugin_inputs.py",
       "state": "FIXED"
     },
     {
@@ -522,7 +522,7 @@
       "severity": "P1",
       "task": "M7",
       "problem": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
-      "evidence": "tests/test_software_release.py",
+      "evidence": "tests/qualification/test_software_release.py",
       "state": "FIXED"
     },
     {
@@ -530,7 +530,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED"
     },
     {
@@ -538,7 +538,7 @@
       "severity": "P2",
       "task": "M3",
       "problem": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
-      "evidence": "tests/test_registered_backend.py",
+      "evidence": "tests/integration/test_registered_backend.py",
       "state": "FIXED"
     },
     {
@@ -554,7 +554,7 @@
       "severity": "P1",
       "task": "M7",
       "problem": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
-      "evidence": "tests/test_release_matrix.py",
+      "evidence": "tests/qualification/test_release_matrix.py",
       "state": "FIXED",
       "invariants": [
         "INV-05",
@@ -568,7 +568,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
-      "evidence": "tests/test_gnu_physical_memory.py",
+      "evidence": "tests/device/test_gnu_physical_memory.py",
       "state": "FIXED",
       "invariants": [
         "INV-04",
@@ -582,7 +582,7 @@
       "severity": "P1",
       "task": "M4",
       "problem": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
-      "evidence": "tests/test_gnu_physical_memory.py",
+      "evidence": "tests/device/test_gnu_physical_memory.py",
       "state": "FIXED",
       "invariants": [
         "INV-04",
@@ -596,7 +596,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
-      "evidence": "tests/test_gnu_module_contracts.py",
+      "evidence": "tests/device/test_gnu_module_contracts.py",
       "state": "FIXED",
       "invariants": [
         "INV-01",
@@ -610,7 +610,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
-      "evidence": "tests/test_gnu_module_contracts.py",
+      "evidence": "tests/device/test_gnu_module_contracts.py",
       "state": "FIXED",
       "invariants": [
         "INV-02"
@@ -623,7 +623,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "阶段回执在已审实现发生变化后仍能让工作包通过",
-      "evidence": "tests/test_governance.py",
+      "evidence": "tests/qualification/test_governance.py",
       "state": "FIXED",
       "invariants": [
         "INV-06",
@@ -637,7 +637,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "恢复版本的开放 P3 未参与放行阻塞判定",
-      "evidence": "tests/test_governance.py",
+      "evidence": "tests/qualification/test_governance.py",
       "state": "FIXED",
       "invariants": [
         "INV-07"
@@ -650,7 +650,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
-      "evidence": "tests/test_software_release.py",
+      "evidence": "tests/qualification/test_software_release.py",
       "state": "FIXED",
       "invariants": [
         "INV-05",
@@ -665,7 +665,7 @@
       "severity": "P2",
       "task": "M8",
       "problem": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
-      "evidence": "tests/test_release_sbom.py",
+      "evidence": "tests/qualification/test_release_sbom.py",
       "state": "FIXED",
       "invariants": [
         "INV-02",
@@ -680,7 +680,7 @@
       "severity": "P1",
       "task": "M8",
       "problem": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
-      "evidence": "tests/test_product_notices.py",
+      "evidence": "tests/integration/test_product_notices.py",
       "state": "FIXED",
       "invariants": [
         "INV-07"
@@ -708,7 +708,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
-      "evidence": "tests/test_product_composition.py",
+      "evidence": "tests/system/test_product_composition.py",
       "state": "FIXED",
       "invariants": [
         "INV-05",
@@ -722,7 +722,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
-      "evidence": "tests/test_composition_build.py",
+      "evidence": "tests/integration/test_composition_build.py",
       "state": "FIXED",
       "invariants": [
         "INV-05",
@@ -736,7 +736,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
-      "evidence": "tests/test_composition_build.py",
+      "evidence": "tests/integration/test_composition_build.py",
       "state": "FIXED",
       "invariants": [
         "INV-05"
@@ -749,7 +749,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
-      "evidence": "tests/test_composition_build.py",
+      "evidence": "tests/integration/test_composition_build.py",
       "state": "FIXED",
       "invariants": [
         "INV-05"
@@ -762,7 +762,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
-      "evidence": "tests/test_sdcc_backend.py",
+      "evidence": "tests/device/test_sdcc_backend.py",
       "state": "FIXED",
       "invariants": [
         "INV-01",
@@ -776,7 +776,7 @@
       "severity": "P1",
       "task": "M7",
       "problem": "发行支持摘要接受只含模型元数据的当前回执",
-      "evidence": "tests/test_software_release.py",
+      "evidence": "tests/qualification/test_software_release.py",
       "state": "FIXED",
       "invariants": [
         "INV-05",
@@ -790,7 +790,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "模型版本子进程存在无超时或继承未锁定父环境的路径",
-      "evidence": "tests/test_rv32.py",
+      "evidence": "tests/device/test_rv32.py",
       "state": "FIXED",
       "invariants": [
         "INV-02",
@@ -804,7 +804,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED",
       "invariants": [
         "INV-01",
@@ -818,7 +818,7 @@
       "severity": "P2",
       "task": "M4",
       "problem": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
-      "evidence": "tests/test_fixture_ownership.py",
+      "evidence": "tests/device/test_fixture_ownership.py",
       "state": "FIXED",
       "invariants": [
         "INV-03",
@@ -832,7 +832,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
-      "evidence": "tests/test_registered_backend.py",
+      "evidence": "tests/integration/test_registered_backend.py",
       "state": "FIXED",
       "invariants": [
         "INV-01",
@@ -846,7 +846,7 @@
       "severity": "P1",
       "task": "M3",
       "problem": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
-      "evidence": "tests/test_native_backend.py",
+      "evidence": "tests/device/test_native_backend.py",
       "state": "FIXED",
       "invariants": [
         "INV-01",

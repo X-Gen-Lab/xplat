@@ -22,7 +22,7 @@ flowchart LR
 | **Hardware**，芯片/BSP 与板包作者 | Architecture、Core、SoC、Part、Board、产品实例请求 → 设备绑定、资源分配、初始化顺序和 C 代码 | 芯片作者登记外设与路由选项，板作者选择可达连线，产品绑定逻辑口。构建时生成静态对象，驱动在所属域初始化和操作外设。新板可随仓外目标注册。 | 双 UART 重新路由可改变实际串口和 BRR。两个通道请求同一计数器的不同频率时报告申请者。DMA、ADC 路由预留另外验证实际驱动。[设备资源示例](../../examples/hardware/dual-uart/README.md) |
 | **Runtime**，执行域 Provider 作者 | 有界工作函数、借用的上下文与时钟 → 调用工作函数、唤醒或终态 | 裸机主循环、POSIX 事件循环、FreeRTOS 任务分别持有调度。注册新执行能力要定义空闲、超时回绕、唤醒、ISR 上下文与终止行为。 | 同一 Link 组件在 Linux、AVR、G474 FreeRTOS 跑相同向量、丢弃和超时恢复。[执行契约](../../platform/contracts/execution/rt_execution.h) · [复跑](../../examples/communication/README.md) |
 | **Components**，组件发布者 | 显式依赖、能力和版本、配置、调用者资源 → 独立算法、协议或系统服务 | 组件发布源和测试，实例状态归消费者；通过 `component.json` 提供依赖边和真实翻译单元。上游适配器声明来源和所需语言、ABI、许可。 | 切换 CRC Provider，验证同一业务值和不同链接映像；Nano 拒绝超出声明策略的实现。[组件消费](../../examples/composition/README.md) · [上游接入](../../examples/ecosystem/README.md) |
-| **Engine**，Host 平台维护者 | 清单、硬件包、已安装后端和工具 → 可达依赖、Build IR、锁、映像、资源报告 | `resolve` 检查依赖与资源；`configure` 探测工具，冻结输入；后端按计划构建并检查输出。新目标经描述注册，新后端经受信的已安装插件进入。 | 仓外目标及后端可独立参与编译。未知能力、输入漂移或不兼容插件要给出诊断。[IR 回归](../../tests/test_engine_ir.py) · [注册后端](../../tests/test_registered_backend.py) |
+| **Engine**，Host 平台维护者 | 清单、硬件包、已安装后端和工具 → 可达依赖、Build IR、锁、映像、资源报告 | `resolve` 检查依赖与资源；`configure` 探测工具，冻结输入；后端按计划构建并检查输出。新目标经描述注册，新后端经受信的已安装插件进入。 | 仓外目标及后端可独立参与编译。未知能力、输入漂移或不兼容插件要给出诊断。[IR 回归](../../tests/host/test_engine_ir.py) · [注册后端](../../tests/integration/test_registered_backend.py) |
 | **Engineering**，工程工具及发布维护者 | 用户操作、冻结镜像、测试计划及通过回执 → 工程目录、产品包、证据、发行工件 | CLI 调用工程能力；测试执行器驱动适用的 Host、模型或工位，按元组记录结果。产品定义节点和镜像依赖。维护人按发布门复核，工位按授权操作。 | 重建四板的每个成员，将映像摘要和执行回执绑定进封包；拒绝被篡改或未通过的包。[四板产品](../../products/robot-lab/README.md) · [发布资格](../engineering/qualification.md) |
 
 ### 代码依赖与执行所有权

@@ -66,4 +66,4 @@ python3 engineering/scripts/registry.py restore --registry "$work/cache" \
 unshare -Urn python3 -m unittest discover -s tests -p 'test_registry*.py' -v
 ```
 
-[两个快照与锁、实测输出](../../engineering/records/registry/) · [发布/锁定/还原契约](../../tests/test_registry.py) · [独立消费者回归](../../tests/test_registry_example.py)
+[两个快照与锁、实测输出](../../engineering/records/registry/) · [发布/锁定/还原契约](../../tests/host/test_registry.py) · [独立消费者回归](../../tests/integration/test_registry_example.py)

@@ -73,7 +73,7 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 ```sh
 make -C platform/components/stream-transfer test
 make -C tests/device/runtime sdk-sanitize HOST_CC=gcc
-python3 -m unittest discover -v -s tests -p test_sdk_extensions.py
+python3 -m unittest discover -v -s tests -t . -p test_sdk_extensions.py
 ```
 
 仓外客户也可在有锁定平台的环境中直接执行完整产品测试。例如 `examples/stream-transfer` 的副本可用下面的命令复测 G474。另两个目标使用 `host`、`avr`。在 `examples/hardware/pin-output` 的副本运行同样的 `avr` 命令，即可观测 PORTB 与 DDRB。
@@ -93,4 +93,4 @@ xplat test --locked --target g474-freertos
 | AVR 与 G474 业务 | AVR-GCC/Arm GCC 交叉编译，分别在 simavr USART0、Renode USART2 分两段注入同一记录，检查第一段的静默和第二段结束后的实际输出 |
 | 拒绝路径 | 无效头文件导出及冲突、未声明静态契约、越界参数、遗漏引脚和参数、非法 C 名称 |
 
-MCU 测试需要对应编译器及模型。在工具缺席时 Python 用例显示 `skipped`，发布流水线应对承诺目标提供这些工具并核实实际执行。物理电平、中断延迟、外设电气特性、硬实时和量产资格由独立实板验收覆盖。[模型及负向测试](../../tests/test_sdk_extensions.py)
+MCU 测试需要对应编译器及模型。在工具缺席时 Python 用例显示 `skipped`，发布流水线应对承诺目标提供这些工具并核实实际执行。物理电平、中断延迟、外设电气特性、硬实时和量产资格由独立实板验收覆盖。[模型及负向测试](../../tests/device/test_sdk_extensions.py)

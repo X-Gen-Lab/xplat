@@ -35,4 +35,4 @@ python3 "$sdk_dir/xplat.py" inspect --out-dir build/at89s52 --memory
 | 故意损坏校验字 | 0x5A | 0x29B1 |
 | 声明长度 17，超过容量 16 | 0xE1 | 拒绝后跳过计算 |
 
-在真实工具可用的环境执行 `python3 -m unittest discover -s tests -p test_sdcc_backend.py`。回归用例验证 ABI 拒绝、真实链接的堆入口、仓外路径搬迁、向量变更导致锁失效、故意给错预期后保留上一份成功镜像。Nano 的堆检查读取最终链接表中标准分配函数及 SDCC 的堆符号。静态 RAM 数值包括内部寄存器组、静态分配及外部对象；运行栈峰值需要另测。
+在真实工具可用的环境执行 `python3 -m unittest discover -s tests -t . -p test_sdcc_backend.py`。回归用例验证 ABI 拒绝、真实链接的堆入口、仓外路径搬迁、向量变更导致锁失效、故意给错预期后保留上一份成功镜像。Nano 的堆检查读取最终链接表中标准分配函数及 SDCC 的堆符号。静态 RAM 数值包括内部寄存器组、静态分配及外部对象；运行栈峰值需要另测。

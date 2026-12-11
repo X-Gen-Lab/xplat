@@ -9,7 +9,7 @@
 ```sh
 python3 engineering/governance/github_plan.py
 python3 engineering/governance/github_plan.py --preview-file /tmp/xplat-github-preview.md
-python3 -m unittest discover -s tests -p test_github_plan.py -v
+python3 -m unittest discover -s tests -t . -p test_github_plan.py -v
 ```
 
 第一条输出按依赖排序的 Markdown，第二条将相同内容写入指定文件。通过 `--backlog FILE` 可检查另一份清单。工具验证任务及里程碑的字段、任务依赖、里程碑引用、标题与 ID 唯一性、验收条件与证据的非空列表。既有里程碑保留其立项状态。V04 使用七个明确阶段，定义与晋级条件见[工程治理](../development/governance.md)。所有 ID 采用稳定的 ASCII 标识，`area` 采用小写字母、数字和连字符。变更一项需求时沿用其 ID，以便后续关联 Issue。循环会列出受阻的任务 ID 并返回非零。

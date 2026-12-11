@@ -1,6 +1,6 @@
 # ADR-0008 执行器的硬件所有权和 UART 契约
 
-状态为 Proposed，2026-12-10。来源为 v0.4.0 独立终审。实施涉及 AVR 裸机、STM32G474 FreeRTOS 和 Host Resolver。[回归用例](../../tests/test_hardware_composition.py)
+状态为 Proposed，2026-12-10。来源为 v0.4.0 独立终审。实施涉及 AVR 裸机、STM32G474 FreeRTOS 和 Host Resolver。[回归用例](../../tests/device/test_hardware_composition.py)
 
 ## 决策依据
 

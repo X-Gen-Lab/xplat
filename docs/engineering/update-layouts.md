@@ -34,7 +34,7 @@ AVR 的首版恢复责任在外部 ISP 工位。需要核实目标签名和时�
 
 ```sh
 python3 engineering/governance/update_layouts.py
-python3 -m unittest discover -s tests -p test_update_layouts.py
+python3 -m unittest discover -s tests -t . -p test_update_layouts.py
 python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --idf-csv > partitions.csv
 python3 "$IDF_PATH/components/partition_table/gen_esp32part.py" --flash-size 2MB partitions.csv partitions.bin
 python3 "$IDF_PATH/components/partition_table/gen_esp32part.py" partitions.bin decoded.csv

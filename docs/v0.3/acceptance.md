@@ -43,18 +43,18 @@ xplat verify --product product.json --archive robot-lab-0.3.0.zip --sha256 "$TRU
 
 | 发布项 | 可复验的交付与失败条件 |
 |---|---|
-| 仓外组件 | 安装 wheel 后，`xplat init` 产生仓外 C 工程。测试另外编写新的能力与应用，链接、执行并核对 ELF。[用例](../../tests/test_composition_examples.py) |
-| 仓外 Target | 外部硬件和目标描述直接注册；架构、实例或银行不匹配时配置或链接检查失败。[用例](../../tests/test_engine_ir.py) |
-| 可扩展后端 | 外部 Python 后端通过 `xplat.backends` 注册，实际编译使用冻结 IR；缺失插件或重复注册有诊断。[用例](../../tests/test_registered_backend.py) |
+| 仓外组件 | 安装 wheel 后，`xplat init` 产生仓外 C 工程。测试另外编写新的能力与应用，链接、执行并核对 ELF。[用例](../../tests/integration/test_composition_examples.py) |
+| 仓外 Target | 外部硬件和目标描述直接注册；架构、实例或银行不匹配时配置或链接检查失败。[用例](../../tests/host/test_engine_ir.py) |
+| 可扩展后端 | 外部 Python 后端通过 `xplat.backends` 注册，实际编译使用冻结 IR；缺失插件或重复注册有诊断。[用例](../../tests/integration/test_registered_backend.py) |
 | 同源业务 | Linux、AVR、G474 FreeRTOS 共用同一应用源摘要和协议向量。矩阵比较实际编译输入和执行结果。[入口](../../engineering/history/v03_matrix.py) |
-| 能力拒绝 | 缺少契约、主版本不兼容、类型/数值不符、ABI 谎报在配置阶段拒绝。[Resolver](../../tests/test_composition.py) · [SDCC](../../tests/test_sdcc_backend.py) |
-| 资源申请者 | 给出冲突引脚/AF、DMA、父计数器、时钟、触发链和具体申请者。实际 UART 交换有寄存器与通信证据。[资源用例](../../tests/test_hardware_composition.py) |
-| 源码可达性 | 已解析图决定源和库；替换 CRC 改变 ELF，未选 Provider 不参与链接。链接后复核物理运行和装载地址及预算。[链接检查](../../tests/test_gnu_physical_memory.py) |
-| 锁漂移 | 源、头文件、工具、选定 SDK、生成输入及插件均追溯。变动时终止锁定构建，保留最近成功产物。[用例](../../tests/test_composition_build.py) |
+| 能力拒绝 | 缺少契约、主版本不兼容、类型/数值不符、ABI 谎报在配置阶段拒绝。[Resolver](../../tests/host/test_composition.py) · [SDCC](../../tests/device/test_sdcc_backend.py) |
+| 资源申请者 | 给出冲突引脚/AF、DMA、父计数器、时钟、触发链和具体申请者。实际 UART 交换有寄存器与通信证据。[资源用例](../../tests/device/test_hardware_composition.py) |
+| 源码可达性 | 已解析图决定源和库；替换 CRC 改变 ELF，未选 Provider 不参与链接。链接后复核物理运行和装载地址及预算。[链接检查](../../tests/device/test_gnu_physical_memory.py) |
+| 锁漂移 | 源、头文件、工具、选定 SDK、生成输入及插件均追溯。变动时终止锁定构建，保留最近成功产物。[用例](../../tests/integration/test_composition_build.py) |
 | 工件追溯 | 每个产品成员带板/修订、IR、锁、映像、map、测量与通过回执。完整 ZIP 支持无源码离线验证。[参考产品](../../products/robot-lab/) |
 | 证据分级 | 回执给出 Host、模型或物理级别；发布包的 `revision.json` 记录实物执行数。生产资格有独立台账。[资格记录](../../engineering/governance/qualification.json) |
 | 独立重建 | 两个 GitHub 作业分别安装固定快照的编译工具、重建历史七种配置、六种静态组合及新目标矩阵并比较摘要。发行包由干净 Git 检出生成。[工作流](../../.github/workflows/reproducibility.yml) |
-| 发布阻塞与回归 | 覆盖 pinmux、DMA、段越界、错误 ABI、失败复测、旧回执、替换 ZIP 和篡改外部依赖；复测失败保留上次发布。每个核心 Python/C 文件单独达到 90% 门槛。[产品负例](../../tests/test_product_composition.py) · [覆盖率](coverage.md) |
+| 发布阻塞与回归 | 覆盖 pinmux、DMA、段越界、错误 ABI、失败复测、旧回执、替换 ZIP 和篡改外部依赖；复测失败保留上次发布。每个核心 Python/C 文件单独达到 90% 门槛。[产品负例](../../tests/system/test_product_composition.py) · [覆盖率](coverage.md) |
 
 Nexus CRC、XLink Compact 与 Universal Boot 镜像的外部消费在独立工程中复核。随包给出各上游的使用范围与许可记录。固定 XLink 源码提交没有顶层许可声明，XPlat 分发相应适配器与锁。[生态消费](../../examples/ecosystem/) · [核验回执](../../engineering/records/v03-ecosystem/)
 

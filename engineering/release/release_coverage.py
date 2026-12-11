@@ -17,8 +17,9 @@ PYTHON_MODULES = tuple("host/src/xplat_engine/" + name + ".py" for name in (
     "catalog/hardware", "catalog/modules", "model/device_binding", "model/hardware", "model/modules",
     "resolver/__init__", "resolver/capabilities", "resolver/device_binding", "resolver/devices",
     "resolver/resource_claims"))
-PYTHON_TESTS = ("test_composition.py", "test_engine_ir.py", "test_hardware_composition.py",
-                "test_v03_coverage_cases.py", "test_sdk_extensions.py")
+PYTHON_TESTS = ("tests/host/test_composition.py", "tests/host/test_engine_ir.py",
+                "tests/device/test_hardware_composition.py", "tests/qualification/test_v03_coverage_cases.py",
+                "tests/device/test_sdk_extensions.py")
 C_SOURCES = ("platform/components/adapters/link-v1/src/xplat_link.c", "platform/components/link.session/src/session.c",
              "platform/components/adapters/link-v1/src/link_packet.c", "platform/components/link.session/src/link_work.c", "platform/components/stream-transfer/src/xp_transfer.c")
 C_CONTRACTS = {
@@ -61,11 +62,11 @@ def python_coverage(work):
     rc.write_text("[run]\nbranch = True\ninclude =\n" +
                   "".join(f"    {name}\n" for name in PYTHON_MODULES), encoding="utf-8")
     env = dict(os.environ, COVERAGE_FILE=str(work / "python.coverage"), COVERAGE_RCFILE=str(rc))
-    for pattern in PYTHON_TESTS:
-        if not (ROOT / "tests" / pattern).is_file():
-            raise ValueError(f"missing Python contract suite: {pattern}")
+    for source in PYTHON_TESTS:
+        if not (ROOT / source).is_file():
+            raise ValueError(f"missing Python contract suite: {source}")
         run([sys.executable, "-m", "coverage", "run", "--append", "-m", "unittest", "discover",
-             "-s", "tests", "-p", pattern], ROOT, env)
+             "-s", "tests", "-p", Path(source).name], ROOT, env)
     data = work / "python.json"
     run([sys.executable, "-m", "coverage", "json", "-o", data], ROOT, env)
     files = json.loads(data.read_text())["files"]
@@ -152,7 +153,7 @@ def main(argv=None):
         report = {
             "format": REPORT_FORMAT, "level": "host", "minimum_per_file": MIN_PERCENT,
             "tools": {"python": sys.version.split()[0], "coverage.py": coverage_version, **c_tools},
-            "suites": [*("tests/" + name for name in PYTHON_TESTS), *C_CONTRACTS],
+            "suites": [*PYTHON_TESTS, *C_CONTRACTS],
             "files": rows, "passed": all(row["passed"] for row in rows),
         }
         emit(report, args.output)

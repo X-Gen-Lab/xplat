@@ -34,7 +34,7 @@ xplat inspect --target host --memory
 xplat verify --target host --require-test
 ```
 
-读取 `build/host/current/build-ir.json`、`resources.json` 和 `test-result.json`。可在临时工程修改一个已经选中的 C 源字节，再执行 `build --locked`，应看到输入漂移失败。重新 configure 后再构建、执行和验收。交叉目标还需相应工具与执行器。[锁与 IR](../v0.3/host-engine.md) · [锁定回归](../../tests/test_composition_build.py)
+读取 `build/host/current/build-ir.json`、`resources.json` 和 `test-result.json`。可在临时工程修改一个已经选中的 C 源字节，再执行 `build --locked`，应看到输入漂移失败。重新 configure 后再构建、执行和验收。交叉目标还需相应工具与执行器。[锁与 IR](../v0.3/host-engine.md) · [锁定回归](../../tests/integration/test_composition_build.py)
 
 ## 6. 移植一个板级硬件包
 

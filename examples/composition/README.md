@@ -17,7 +17,7 @@ build/composition-host/current/app.elf
 Host 应用在 CRC 命中预期值时返回 0。两种实现共享一组独立的 C99 契约测试，覆盖 `123456789 → 0x29b1` 的每一个分段位置、空输入、指针错误、独立寄存器及含全部 256 种字节值的二进制输入。另一个测试在仓库外构建同一产品的两种配置，运行后检查 ELF 中的实现符号及查找表。
 
 ```sh
-python3 -m unittest discover -s tests -p test_composition_examples.py -v
+python3 -m unittest discover -s tests -t . -p test_composition_examples.py -v
 ```
 
 ## 在 MCU 指令模型中运行

@@ -47,8 +47,8 @@ GNU 后端按选定的机器选项探测 C 字节宽度、大小端和普通指�
 GNU 板包可在目标的 `files` 中登记链接脚本引用的地址表、汇编器嵌入的数据等支持文件。`linker` 指向主链接脚本，GNU ld 可从该脚本所在的暂存目录按相对名查找已登记的邻接文件。显式引用其他暂存输入时使用 IR 中的 `project/…` 或 `platform/…` 名称。GNU 工具会核查实际读取的汇编和链接输入，锁定的 GNU 运行库包括驱动器和系统链接脚本间接选入的文件。
 
 ```sh
-python3 -m unittest discover -s tests -p 'test_host_boundaries.py' -v
-python3 -m unittest discover -s tests -p 'test_installed_engine.py' -v
+python3 -m unittest discover -s tests -t . -p 'test_host_boundaries.py' -v
+python3 -m unittest discover -s tests -t . -p 'test_installed_engine.py' -v
 python3 engineering/history/replay_targets.py --runtime --evidence /tmp/xplat-replay/evidence --assets /tmp/xplat-replay/assets
 bash engineering/ci/check.sh
 ```

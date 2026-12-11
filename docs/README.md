@@ -15,7 +15,7 @@
 
 ```sh
 python3 engineering/documentation/build_docs.py --out build/docs
-python3 -m unittest discover -s tests -p test_docs.py -v
+python3 -m unittest discover -s tests -t . -p test_docs.py -v
 ```
 
 构建器从 Git 索引发现 Markdown，读取当前工作树内容。新增页面先加入 Git 索引。源码中的相对链接指向仓库内已登记文件，标题片段必须匹配渲染后的标题。搜索可同时输入多个词，范围包括中文正文、CLI 帮助、被引用的契约头与 Schema。静态站内收录 Markdown 和直接引用的文本源文件；缺少 README 的目录、二进制以及外部材料链接到固定提交或原始发布者。CI 上传同一份可离线打开的站点。简单流程图使用 Mermaid 的 `flowchart LR` 或 `flowchart TD`，每行一个 `A["标签"] --> B["标签"]` 有向边。GitHub 原生显示图，离线构建用同一组边生成 SVG。

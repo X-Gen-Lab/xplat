@@ -15,4 +15,4 @@
 
 ## 复验与成本
 
-保留上一次镜像和产品 ZIP，消耗与实际产生的内容代相关。当前测试标记是本地可变资格状态，归档保留其回执字节及内容摘要。在并发测试、测试中断、产品成员校验失败、恶意缓存漂移及完整离线验包的用例中复验。原样候选与晋级命令的实际返回码决定资格。[工程接口](../specifications/cli.md) · [执行回归](../../tests/test_composition_build.py) · [产品回归](../../tests/test_product_composition.py)
+保留上一次镜像和产品 ZIP，消耗与实际产生的内容代相关。当前测试标记是本地可变资格状态，归档保留其回执字节及内容摘要。在并发测试、测试中断、产品成员校验失败、恶意缓存漂移及完整离线验包的用例中复验。原样候选与晋级命令的实际返回码决定资格。[工程接口](../specifications/cli.md) · [执行回归](../../tests/integration/test_composition_build.py) · [产品回归](../../tests/system/test_product_composition.py)

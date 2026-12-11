@@ -36,8 +36,8 @@ python3 engineering/scripts/serial_capture.py --fixture "$BENCH_CONFIG" --output
 在仓库根目录执行。测试把已编译的 Linux C 事件循环接到 PTY master，从 slave 运行同一采集程序；另一次独立进程故意回显 CRC 错帧，另一进程在收到首个字节后退出。还会测无响应超时、固件摘要失败、普通文件/PTY 冒充真实 USB 端口和报告保护。
 
 ```sh
-python3 tests/test_serial_capture.py --save-synthetic-dir "$(mktemp -d)" -v
-python3 -m unittest discover -s tests -p test_serial_identity.py -v
+python3 tests/system/test_serial_capture.py --save-synthetic-dir "$(mktemp -d)" -v
+python3 -m unittest discover -s tests -t . -p test_serial_identity.py -v
 ```
 
 PTY 报告显式标为 `source=synthetic-pty`；回显全部通过的报告也有 `hil_qualified=false`。合成 sysfs 正向用例核查的是 USB 定位逻辑。当前实际采集证据均来自这些软件自检。[原始报告与测试](../../engineering/records/bench/serial-pty)

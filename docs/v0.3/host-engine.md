@@ -53,9 +53,9 @@ xplat configure --target lab-sensor
 xplat test --target lab-sensor --locked
 ```
 
-目标通过 ID 选择受信任的构建与测试插件。随平台提供的实现位于 `xplat_engine.backends` 和 `xplat_engine.executors`。独立 wheel 可用 Python 入口组 `xplat.backends` 或 `xplat.executors` 注册。目标文件的 `config` 由选中插件按自身字段验证。GNU 插件按 IR 的目标三元组、编译及链接参数、输出类型和文件角色实际执行。已安装插件的身份进入工程锁。[后端接口](../../host/src/xplat_engine/backends/__init__.py) · [外部插件与预算回归](../../tests/test_registered_backend.py)
+目标通过 ID 选择受信任的构建与测试插件。随平台提供的实现位于 `xplat_engine.backends` 和 `xplat_engine.executors`。独立 wheel 可用 Python 入口组 `xplat.backends` 或 `xplat.executors` 注册。目标文件的 `config` 由选中插件按自身字段验证。GNU 插件按 IR 的目标三元组、编译及链接参数、输出类型和文件角色实际执行。已安装插件的身份进入工程锁。[后端接口](../../host/src/xplat_engine/backends/__init__.py) · [外部插件与预算回归](../../tests/integration/test_registered_backend.py)
 
-目标和产品都能声明候选组件、Provider 选择及测试。产品显式 Provider 选择优先，目标仅为可达能力提供默认实现。模块 `abi` 要求可以表达字节位宽、固定端序或地址空间集合，硬件和具体编译器须能共同满足它。模块可通过 `include_dirs` 导出有命名空间的头，如 `weather/status.h` 和 `bus/status.h` 可共存，重复导出同一逻辑名的不同头会报错。声明的 `flash_bytes`、`static_ram_bytes` 预算取 Profile、目标和产品各层上限的最小值。编译后超预算会拒绝发布本次镜像。[清单 Schema](../../platform/schemas/composition.schema.json) · [隔离安装测试](../../tests/test_installed_engine.py)
+目标和产品都能声明候选组件、Provider 选择及测试。产品显式 Provider 选择优先，目标仅为可达能力提供默认实现。模块 `abi` 要求可以表达字节位宽、固定端序或地址空间集合，硬件和具体编译器须能共同满足它。模块可通过 `include_dirs` 导出有命名空间的头，如 `weather/status.h` 和 `bus/status.h` 可共存，重复导出同一逻辑名的不同头会报错。声明的 `flash_bytes`、`static_ram_bytes` 预算取 Profile、目标和产品各层上限的最小值。编译后超预算会拒绝发布本次镜像。[清单 Schema](../../platform/schemas/composition.schema.json) · [隔离安装测试](../../tests/integration/test_installed_engine.py)
 
 
 ## 查询、烧录和调试
@@ -66,7 +66,7 @@ xplat test --target lab-sensor --locked
 
 ### GNU 链接地址与硬件容量
 
-有物理存储定义的 GNU 目标会逐段检查已链接 ELF。每个已分配段的运行地址（VMA）和每个可加载段的装载地址（LMA）都须落在选中的 SoC、Part 或板载存储区内。相邻且用途与地址空间相同的存储区可连续使用。该检查可拒绝链接脚本位置正确但板卡容量不足的镜像，也可以定位总量未超预算、装载地址却落在空洞的段。栈峰值与动态分配另行测量。[链接后检查](../../host/src/xplat_engine/backends/gnu.py) · [仓外工程回归](../../tests/test_gnu_physical_memory.py)
+有物理存储定义的 GNU 目标会逐段检查已链接 ELF。每个已分配段的运行地址（VMA）和每个可加载段的装载地址（LMA）都须落在选中的 SoC、Part 或板载存储区内。相邻且用途与地址空间相同的存储区可连续使用。该检查可拒绝链接脚本位置正确但板卡容量不足的镜像，也可以定位总量未超预算、装载地址却落在空洞的段。栈峰值与动态分配另行测量。[链接后检查](../../host/src/xplat_engine/backends/gnu.py) · [仓外工程回归](../../tests/device/test_gnu_physical_memory.py)
 
 使用多个地址空间的 GNU 目标在后端配置的 `bfd_offsets` 中为每个物理地址空间声明 ELF/BFD 编址偏移。ATmega328P 的代码空间使用零偏移，数据与 EEPROM 空间分别使用 `0x800000`、`0x810000`。芯片的地址起点与容量取自硬件包。单一地址空间默认使用零偏移。[AVR 工具链配置](../../platform/targets/avr.json) · [AVR 硬件容量](../../platform/hardware/socs/atmega328p.json)
 

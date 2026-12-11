@@ -648,7 +648,7 @@
       "evidence": [
         "docs/engineering/platform-blueprint.md 与 examples/composition/ 给出仓外建项与复跑方法。",
         "evidence/xp029-composition/README.md 给出六个 ELF 的摘要、Host 与两个芯片模型的执行观测和 AVR 静态内存差额。",
-        "tests/test_composition*.py 与双构建器工作流核验能力选择、拒绝路径、锁定输入、静态链接与可复现产物。"
+        "tests/host/test_composition.py, tests/integration/test_composition*.py 与双构建器工作流核验能力选择、拒绝路径、锁定输入、静态链接与可复现产物。"
       ],
       "role": "AI 平台构建负责人",
       "state": "done"
@@ -689,7 +689,7 @@
         "同计数器频率不兼容、独占通道冲突或触发链无法满足时，诊断指出板卡修订和申请者；合法共享有正向用例。"
       ],
       "evidence": [
-        "examples/hardware/dual-uart/project.json、evidence/v03/m3/README.md 与 tests/test_hardware_composition.py。",
+        "examples/hardware/dual-uart/project.json、evidence/v03/m3/README.md 与 tests/device/test_hardware_composition.py。",
         "G474 固件在 Renode 的两个独立 USART 报告了实际字节和波特率分频，互换逻辑路由后结果随之互换；参数冲突与 ABI 错配在 configure 拒绝。"
       ],
       "role": "AI 硬件描述与解析器工程师",
@@ -748,7 +748,7 @@
         "锁定构建按已配置 IR 执行，任何相关输入变化均拒绝且保留上次成功工件。"
       ],
       "evidence": [
-        "docs/v0.3/host-engine.md，tests/test_installed_engine.py 及构建 IR、后端、外部消费者回归。",
+        "docs/v0.3/host-engine.md，tests/integration/test_installed_engine.py 及构建 IR、后端、外部消费者回归。",
         "Host/AVR/G4 三个真实工具链、独立 wheel 消费、目标注册、后端来源、静态预算、冻结输入和失败保留。"
       ],
       "role": "AI 构建工程师",
@@ -792,7 +792,7 @@
       "evidence": [
         "examples/robot/README.md",
         "evidence/v03-product/independent.json",
-        "tests/test_product_composition.py"
+        "tests/system/test_product_composition.py"
       ],
       "role": "AI 产品工程师",
       "state": "done"
@@ -924,7 +924,7 @@
       ],
       "evidence": [
         "xplat_engine/devices.py",
-        "tests/test_sdk_extensions.py"
+        "tests/device/test_sdk_extensions.py"
       ],
       "role": "Hardware Engineer",
       "state": "DONE"
@@ -942,7 +942,7 @@
         "实际编译并运行生成的静态绑定，不支持的绑定或不合法资源在构建前被拒绝。"
       ],
       "evidence": [
-        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py",
         "docs/specifications/universal-sdk.md"
       ],
       "role": "Hardware Engineer",
@@ -982,7 +982,7 @@
       ],
       "evidence": [
         "docs/specifications/universal-sdk.md",
-        "tests/test_sdk_extensions.py"
+        "tests/device/test_sdk_extensions.py"
       ],
       "role": "Component Engineer",
       "state": "DONE"

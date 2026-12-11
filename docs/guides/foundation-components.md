@@ -27,7 +27,7 @@ cc -std=c99 -I/tmp/xplat-sdk/include sdk/examples/host_demo.c \
 make -C sdk test
 ```
 
-在同版本的源码检出根目录执行 `PYTHONPATH=host/src:. python3 tests/test_foundation.py -v` 可复跑独立消费者测试。该测试为每个组件创建空目录，仅放入单个已安装头文件和调用方测试源码，逐一编译运行。协议消费者链接安装出的库并运行交错双实例测试。额外的关闭日志链接用例在 `-O0` 下引用外部 sink 和计算参数：关闭日志时链接成功，开启后报告两个尚未提供的符号。
+在同版本的源码检出根目录执行 `PYTHONPATH=host/src:. python3 tests/device/test_foundation.py -v` 可复跑独立消费者测试。该测试为每个组件创建空目录，仅放入单个已安装头文件和调用方测试源码，逐一编译运行。协议消费者链接安装出的库并运行交错双实例测试。额外的关闭日志链接用例在 `-O0` 下引用外部 sink 和计算参数：关闭日志时链接成功，开启后报告两个尚未提供的符号。
 
 ## 验证范围
 

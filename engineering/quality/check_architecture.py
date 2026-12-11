@@ -183,6 +183,8 @@ def check_distribution(root, tracked, issues, exceptions):
 
 def check_test_discovery(root, tracked, issues):
     roots = set()
+    tests = PurePosixPath("tests")
+    collisions = sorted(name for name in ROOTS if tests / name / "__init__.py" in tracked)
     if CHECK_RUNNER in tracked:
         for line in (root / CHECK_RUNNER).read_text(encoding="utf-8").splitlines():
             if not line.lstrip().startswith(("python3 -m unittest discover ", "python -m unittest discover ")):
@@ -190,8 +192,15 @@ def check_test_discovery(root, tracked, issues):
             arguments = shlex.split(line, comments=True)
             for switch in ("-s", "--start-directory"):
                 if switch in arguments and arguments.index(switch) + 1 < len(arguments):
-                    roots.add(PurePosixPath(arguments[arguments.index(switch) + 1]))
-    if PurePosixPath("tests") not in roots:
+                    start = PurePosixPath(arguments[arguments.index(switch) + 1])
+                    roots.add(start)
+                    if start == tests and collisions:
+                        levels = {arguments[arguments.index(flag) + 1] for flag in ("-t", "--top-level-directory")
+                                  if flag in arguments and arguments.index(flag) + 1 < len(arguments)}
+                        if "." not in levels:
+                            issues.append(f"ARCH-26 {CHECK_RUNNER}: set unittest -t . for test packages that "
+                                          f"shadow repository names: {', '.join(collisions)}")
+    if tests not in roots:
         issues.append(f"ARCH-26 {CHECK_RUNNER}: include a unittest discovery pass rooted at tests")
     for path in sorted(tracked):
         if not path.is_relative_to("tests") or not path.match("test_*.py"):
