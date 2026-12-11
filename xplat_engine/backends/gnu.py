@@ -162,9 +162,12 @@ def prepare(plan, stage, tools, env):
     allowed = compiler_inputs(plan, stage)
     (stage / "obj").mkdir()
     headers = {}
-    options = subprocess.check_output([gcc, *flags, "-Q", "--help=target", "--help=optimizers", "--help=common",
+    options = subprocess.check_output([gcc, *flags, "-Q", "--help=target", "--help=optimizers", "--help=common", "--help=c",
                                        "-S", "-x", "c", os.devnull, "-o", os.devnull], env=env, cwd=stage)
     headers["decisions/gnu-options"] = sha(options)
+    macros = subprocess.check_output([gcc, *flags, "-dM", "-E", "-x", "c", "-"],
+                                     input=b"", env=env, cwd=stage)
+    headers["decisions/gnu-macros"] = sha(b"\n".join(sorted(macros.splitlines())))
     for index, source in enumerate(sources):
         dep = Path("obj") / f"{index}.d"
         argv = [gcc, *flags, *includes, "-E", "-fno-canonical-system-headers", "-MD", "-MT", "unit", "-MF", dep,

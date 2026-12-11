@@ -31,7 +31,10 @@ def file_hash(path):
 
 def build_env():
     # Ignore implicit make flags, compiler overrides and include paths from the shell.
-    return {"PATH": os.environ.get("PATH", os.defpath), "LC_ALL": "C",
+    # PATH lookups keep their caller-relative meaning when a tool changes to the build stage.
+    path = os.pathsep.join(os.path.abspath(entry or os.curdir)
+                           for entry in os.environ.get("PATH", os.defpath).split(os.pathsep))
+    return {"PATH": path, "LC_ALL": "C",
             "SOURCE_DATE_EPOCH": "315532800"}
 
 
