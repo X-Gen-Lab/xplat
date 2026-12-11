@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import signal
 import subprocess
@@ -109,6 +110,39 @@ class CompositionBuildTests(unittest.TestCase):
         self.invoke("configure")
         self.invoke("build", locked=True)
         self.assertEqual(subprocess.run([self.out / "current/app.elf"]).returncode, 23)
+
+    def test_stage_specific_driver_options_are_frozen(self):
+        wrapper = self.root / "board-cc"
+        defaults = self.root / "board-defaults"
+        compiler = shlex.quote(shutil.which("gcc"))
+        for phase, switch, expression in (
+                ("obj/*.i", '"-f${gain}char"', "(char)-1 < 0 ? 17 : 23"),
+                ("-Wl,-Map,image/link.map", '"-Wl,--defsym,reading=$gain"', "(int)(unsigned long)reading")):
+            with self.subTest(phase=phase):
+                self.out = self.root / ("compiler" if phase.startswith("obj") else "linker")
+                first, second = ("signed-", "unsigned-") if phase.startswith("obj") else ("17", "23")
+                wrapper.write_text(f"#!/bin/sh\nread -r gain < {shlex.quote(str(defaults))}\n"
+                                   f'for word do case "$word" in {phase}) exec {compiler} {switch} "$@";; esac; done\n'
+                                   f'exec {compiler} "$@"\n')
+                wrapper.chmod(0o755)
+                self.provider.write_text(f"extern char reading[]; int check(void) {{ return {expression}; }}\n")
+                def board(*args, **kwargs):
+                    plan, paths = self.resolved(*args, **kwargs)
+                    plan["build"]["config"]["tools"]["gcc"] = wrapper.name
+                    return plan, paths
+                with patch.dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ["PATH"]):
+                    defaults.write_text(first + "\n")
+                    self.invoke("build", resolver=board)
+                    image = self.out / "current"
+                    initial = image.resolve()
+                    self.assertEqual(subprocess.run([image / "app.elf"]).returncode, 17)
+                    defaults.write_text(second + "\n")
+                    with self.assertRaisesRegex(ValueError, "lock mismatch"):
+                        self.invoke("build", locked=True)
+                    self.assertEqual(image.resolve(), initial)
+                    self.invoke("configure", resolver=board)
+                    self.invoke("build", locked=True)
+                    self.assertEqual(subprocess.run([image / "app.elf"]).returncode, 23)
 
     def test_executor_must_supply_a_successful_observation(self):
         self.invoke("test")

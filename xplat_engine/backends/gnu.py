@@ -10,6 +10,7 @@ import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs
 from xplat_engine.common import file_hash, require, sha
+from xplat_engine.gnu_driver import ToolFiles, trace_driver
 from xplat_engine.toolchain import allocated_elf_sections, fingerprint, freeze_preprocessed, object_symbols
 
 
@@ -75,7 +76,14 @@ def probe(plan, env):
     tools["nm"] = Path(nm).resolve()
     triple = subprocess.check_output([gcc, "-dumpmachine"], text=True, env=env).strip()
     require(fnmatchcase(triple, config["triple"]), f"compiler target mismatch for {plan['target']}: {triple}")
+    observed = ToolFiles(env)
     records = fingerprint(dict(tools, python=Path(sys.executable)), env)
+    records["host_runtime"] = {role: observed.program(path) for role, path in tools.items()}
+    records["host_runtime"]["python"] = observed.program(Path(sys.executable))
+    for role in ("cc1", "as", "ld", "collect2"):
+        name = subprocess.check_output([gcc, "-print-prog-name=" + role], text=True, env=env).strip()
+        records["host_runtime"][role] = observed.program(observed.executable(name))
+    tools["observed"] = observed
     records["compiler_target"] = triple
     records["compiler_abi"] = compiler_abi(gcc, config["abi"], plan.get("abi", {}), env)
     records["gcc_specs_sha256"] = sha(subprocess.check_output([gcc, "-dumpspecs"], env=env))
@@ -85,7 +93,7 @@ def probe(plan, env):
         path = Path(subprocess.check_output([gcc, *config["abi"], "-print-file-name=" + lib],
                                             text=True, env=env).strip())
         require(path.is_absolute() and path.is_file(), f"missing compiler runtime input: {lib}")
-        runtime_paths[path.resolve()] = records["runtime_files"][lib] = file_hash(path)
+        runtime_paths[path.resolve()] = records["runtime_files"][lib] = observed.digest(path)
     # The driver adds CRT files/libraries, and lib*.so can itself be a linker
     # script. Probe the configured toolchain defaults even on older AVR BFD
     # releases which have no --dependency-file.
@@ -96,16 +104,24 @@ def probe(plan, env):
         inputs = link_inputs(gcc, config, work, ["probe.o"], ["-Wl,-e,main"], "probe.elf", env)
         for path in sorted(inputs - {work / "probe.o"}):
             if path not in runtime_paths:
-                digest = runtime_paths[path] = file_hash(path)
+                digest = runtime_paths[path] = observed.digest(path)
                 records["runtime_files"][f"implicit/{digest}/{path.name}"] = digest
     tools["linker_inputs"] = runtime_paths
     return tools, records
 
 
-def link_inputs(gcc, config, work, objects, link_flags, output, env):
-    args = [gcc, *config["abi"], *config["ldflags"], *link_flags, *objects, "-Wl,--gc-sections,--verbose",
-            *["-l" + name for name in config["libs"]], "-o", output]
-    trace = subprocess.check_output(args, cwd=work, env=env, text=True)
+def link_command(gcc, config, objects, link_flags, output):
+    return [gcc, *config["abi"], *config["ldflags"], "-save-temps=obj", *link_flags, *objects,
+            "-Wl,--gc-sections,--verbose", *["-l" + name for name in config["libs"]], "-o", output]
+
+
+def link_inputs(gcc, config, work, objects, link_flags, output, env, *, observed=None, expected=None):
+    args = link_command(gcc, config, objects, link_flags, output)
+    if observed is None:
+        trace = subprocess.check_output(args, cwd=work, env=env, text=True)
+    else:
+        actual, trace = trace_driver(args, work, env, observed, [("collect2", "ld")], execute=True)
+        require(actual == expected, "GNU linker driver command changed after configure")
     opened = re.findall(r"^(?:opened script file (.+)|attempt to open (.+) succeeded)$", trace, re.M)
     inputs = {(work / (script or binary)).resolve() for script, binary in opened}
     require(all((work / name).resolve() in inputs for name in objects), "missing GNU linker input trace")
@@ -145,6 +161,18 @@ def dependency_names(file):
     # GCC quotes spaces and hashes for Make and spells a literal dollar as $$.
     return [re.sub(r"\\([\s#])", r"\1", token).replace("$$", "$")
             for token in re.findall(r"(?:\\.|[^\s\\])+", body)]
+
+
+def compile_command(gcc, flags, index):
+    return [gcc, *flags, "-save-temps=obj", f"-Wa,--MD,obj/{index}.as.d", "-c", f"obj/{index}.i", "-o", f"obj/{index}.o"]
+
+
+def board_link_flags(plan):
+    linker = plan["build"]["files"].get("linker")
+    flags = ["-Wl,-Map,image/link.map"]
+    if linker is not None:
+        flags.extend(["-L" + str(Path(linker).parent), "-T" + linker])
+    return flags
 
 
 def prepare(plan, stage, tools, env):
@@ -188,12 +216,22 @@ def prepare(plan, stage, tools, env):
             else:
                 raise ValueError(f"undeclared compiler input: {name} for {source}; check module dependencies")
         headers["translation/" + source] = freeze_preprocessed(stage / f"obj/{index}.i", system)
-    return flags, headers
+        command = compile_command(gcc, flags, index)
+        decision, _ = trace_driver(command, stage, env, tools["observed"], [("cc1",), ("as",)])
+        headers["driver/" + source] = decision
+    objects = [f"obj/{index}.o" for index in range(len(sources))]
+    # Older GCC drivers check that linker arguments exist even in print-only mode.
+    for obj in objects:
+        (stage / obj).touch()
+    command = link_command(gcc, config, objects, board_link_flags(plan), "image/app.elf")
+    headers["decisions/gnu-link"], _ = trace_driver(command, stage, env, tools["observed"], [("collect2", "ld")])
+    return (flags, headers), headers
 
 
 def build(plan, stage, prepared, tools, env):
     gcc = tools["gcc"]
     config = plan["build"]["config"]
+    flags, decisions = prepared
     output = stage / "image"
     output.mkdir()
     objects = {}
@@ -201,8 +239,9 @@ def build(plan, stage, prepared, tools, env):
     for index, source in enumerate(plan["sources"]):
         obj = f"obj/{index}.o"
         dep = f"obj/{index}.as.d"
-        subprocess.run([gcc, *prepared, "-save-temps=obj", "-Wa,--MD," + dep, "-c", f"obj/{index}.i",
-                        "-o", obj], cwd=stage, env=env, check=True)
+        command = compile_command(gcc, flags, index)
+        actual, _ = trace_driver(command, stage, env, tools["observed"], [("cc1",), ("as",)], execute=True)
+        require(actual == decisions["driver/" + source], f"GNU compiler driver command changed for {source}")
         assembly = f"obj/{index}.s"
         names = dependency_names(stage / dep)
         require(assembly in names, f"missing GNU assembler input trace for {source}")
@@ -213,18 +252,20 @@ def build(plan, stage, prepared, tools, env):
             require((stage / name).resolve() in support, f"undeclared GNU assembler input: {name}")
         objects[obj] = source
     check_symbol_dependencies(plan, object_symbols(tools["nm"], objects, stage, env))
-    linker = plan["build"]["files"].get("linker")
-    link = ["-Wl,-Map,image/link.map"]
-    if linker is not None:
-        link += ["-L" + str(Path(linker).parent), "-T" + linker]
-    used = link_inputs(gcc, config, stage, objects, link, "image/app.elf", env)
+    used = link_inputs(gcc, config, stage, objects, board_link_flags(plan), "image/app.elf", env,
+                       observed=tools["observed"], expected=decisions["decisions/gnu-link"])
     staged = {stage / name for name in (*objects, *plan["build"]["files"].values())}
     for path in used - staged:
         require(path in tools["linker_inputs"], f"undeclared GNU linker input: {path}")
         require(file_hash(path) == tools["linker_inputs"][path], f"GNU linker input changed: {path}")
     for filename, switches in config["outputs"].items():
         subprocess.run([tools["objcopy"], *switches, "app.elf", filename], cwd=output, env=env, check=True)
+    verify_inputs(plan, stage, prepared, tools, env)
     return output
+
+
+def verify_inputs(plan, stage, prepared, tools, env):
+    tools["observed"].verify()
 
 
 def physical_windows(plan):
