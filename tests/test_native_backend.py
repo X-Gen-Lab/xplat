@@ -29,7 +29,16 @@ class NativeBackendTests(unittest.TestCase):
             module = site / "sensor.py"
             module.write_text("gain = 1\n")
             before = native.python_identity(python, os.environ)
+            stamp = module.stat()
+            read_gain = ["-c", "import sensor; print(sensor.gain)"]
+            self.assertEqual(subprocess.check_output([python, "-I", *read_gain], text=True).strip(), "1")
             module.write_text("gain = 2\n")
+            # Installers can preserve mtime, leaving a timestamp cache with the same source size.
+            os.utime(module, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+            stage = Path(work) / "stage"
+            stage.mkdir()
+            build = native.native_env({"framework": "zephyr"}, stage, {"sdk": Path(work)}, os.environ)
+            self.assertEqual(subprocess.check_output([python, *read_gain], env=build, text=True).strip(), "2")
             after = native.python_identity(python, os.environ)
             self.assertEqual(before["python_packages_sha256"], after["python_packages_sha256"])
             self.assertNotEqual(before["python_distributions"], after["python_distributions"])

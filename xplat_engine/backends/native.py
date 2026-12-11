@@ -137,7 +137,8 @@ def probe(plan, env):
 
 
 def native_env(config, stage, tools, env):
-    result = dict(env, HOME=str(stage / "home"), PYTHONDONTWRITEBYTECODE="1")
+    result = dict(env, HOME=str(stage / "home"), PYTHONDONTWRITEBYTECODE="1",
+                  PYTHONPYCACHEPREFIX=str(stage / "pycache"))
     (stage / "home").mkdir(exist_ok=True)
     if config["framework"] == "esp-idf":
         result.update(IDF_PATH=str(tools["sdk"]), IDF_COMPONENT_MANAGER="0", IDF_TARGET=config["board"],
