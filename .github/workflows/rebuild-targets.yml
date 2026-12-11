@@ -94,6 +94,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Checkout can use a temporary HOME. Later container steps use the
+          # runner's original Git configuration and a host-owned checkout.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           revision=$(git rev-parse HEAD)
           [[ "$revision" == "$GITHUB_SHA" ]]
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
@@ -159,7 +162,6 @@ jobs:
           RECEIPT_PREFIX: native-${{ inputs.builder }}
         run: |
           set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           receipts="$RUNNER_TEMP/native-evidence"
           for target in esp32s3-idf zephyr-native; do mv "$receipts/$RECEIPT_PREFIX-$target" "$receipts/$target"; done
           python3 tools/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
