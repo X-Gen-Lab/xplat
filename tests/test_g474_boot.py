@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from engineering.governance import update_layouts
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PORT = ROOT / "examples/hardware/g474-boot"
@@ -45,8 +47,6 @@ class BootArtifacts(unittest.TestCase):
             for name, digest in release["sha256"].items():
                 self.assertEqual(hashlib.sha256((EVIDENCE / name).read_bytes()).hexdigest(),
                                  digest, name)
-            sys.path.insert(0, str(ROOT / "tools"))
-            import update_layouts
             profile = next(p for p in update_layouts.load()["profiles"] if p["id"] == update_layouts.G4)
             geometry = update_layouts.validate(profile)
             for name, counter in [("app", 6), ("recovery", 7)]:
