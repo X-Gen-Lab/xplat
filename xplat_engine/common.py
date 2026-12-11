@@ -1,4 +1,6 @@
 """Portable byte encodings and deterministic environment for Host tools."""
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -43,3 +45,35 @@ def publish(path, data):
             os.replace(temporary, path)
         finally:
             temporary.unlink(missing_ok=True)
+
+
+@contextmanager
+def file_lock(path, *, shared=False):
+    with path.open("r" if shared else "a") as gate:
+        fcntl.flock(gate, fcntl.LOCK_SH if shared else fcntl.LOCK_EX)
+        yield
+
+
+def revoke_test_outputs(owner, selected, proof_name, lock_name):
+    """Revoke testing eligibility even if malformed input prevents selecting a default output."""
+    parent = owner.parent / "build"
+    if selected is not None:
+        outputs = [selected.resolve()]
+    elif parent.is_dir():
+        outputs = sorted(p for p in parent.iterdir() if p.is_dir() and not p.is_symlink())
+    else:
+        return
+    for out in outputs:
+        proof = out / proof_name
+        if not proof.is_file() or proof.is_symlink():
+            continue
+        with file_lock(out / lock_name):
+            if selected is not None:
+                proof.unlink(missing_ok=True)
+            else:
+                try:
+                    matches = json.loads(proof.read_bytes()).get("owner") == str(owner.resolve())
+                except (OSError, ValueError, AttributeError):
+                    matches = False
+                if matches:
+                    proof.unlink()

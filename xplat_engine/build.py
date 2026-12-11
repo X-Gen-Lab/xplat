@@ -1,6 +1,5 @@
 """Freeze resolved inputs, execute a registered backend and publish an image atomically."""
-import fcntl
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -8,7 +7,7 @@ import re
 import tempfile
 import zipfile
 
-from .common import build_env, encoded, file_hash, require, sha
+from .common import build_env, encoded, file_hash, file_lock, require, revoke_test_outputs, sha
 from .manifest import read_document, unique_keys
 from .resolver import resolve
 from .backends import plugin
@@ -142,11 +141,8 @@ def publish(out, stage, plan, lock, image):
     return bundle
 
 
-@contextmanager
 def output_lock(out, *, shared=False):
-    with (out / OUTPUT_LOCK).open("r" if shared else "a") as gate:
-        fcntl.flock(gate, fcntl.LOCK_SH if shared else fcntl.LOCK_EX)
-        yield
+    return file_lock(out / OUTPUT_LOCK, shared=shared)
 
 
 def tested_image(out):
@@ -243,17 +239,22 @@ def inspect_bundle(path):
 def run(args, project_path, platform_root):
     project_path = Path(project_path)
     roots = {"project": project_path.parent.resolve(), "platform": Path(platform_root).resolve()}
+    command = args.command
+    execute = command in {"test", "simulate"}
     out = args.out_dir
     if out is None:
-        selected = getattr(args, "target", None) or read_document(project_path).get("target")
-        require(isinstance(selected, str) and re.fullmatch(r"[a-z][a-z0-9._-]*", selected),
-                "invalid default output target")
+        try:
+            selected = getattr(args, "target", None) or read_document(project_path).get("target")
+            require(isinstance(selected, str) and re.fullmatch(r"[a-z][a-z0-9._-]*", selected),
+                    "invalid default output target")
+        except (OSError, ValueError):
+            if execute:
+                revoke_test_outputs(project_path, None, TEST_PROOF, OUTPUT_LOCK)
+            raise
         out = roots["project"] / "build" / selected
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    command = args.command
     require(command in {"configure", "build", "test", "simulate", "package"}, f"unknown composition action: {command}")
-    execute = command in {"test", "simulate"}
     with output_lock(out), ExitStack() as cleanup:
         proof = out / TEST_PROOF
         if execute:
@@ -325,6 +326,6 @@ def run(args, project_path, platform_root):
         bundle = publish(out, stage, ir_bytes, lock, image)
         if execute:
             pending = stage / "tested-image"
-            pending.write_bytes(encoded({"image": bundle.name}))
+            pending.write_bytes(encoded({"image": bundle.name, "owner": str(project_path.resolve())}))
             os.replace(pending, proof)
     print(f"{command} {target} OK: {out / ('platform.lock' if command == 'configure' else 'current')}")

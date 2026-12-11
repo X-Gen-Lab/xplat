@@ -2,10 +2,12 @@
 import hashlib
 import json
 import shutil
+import signal
 import subprocess
 import sys
 from pathlib import Path
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -155,3 +157,66 @@ class ProductCompositionTests(unittest.TestCase):
         self.act("verify", archive=archive, expected_sha256=trusted)
         with self.assertRaisesRegex(ValueError, "missing project"):
             self.act("configure")
+
+    def test_concurrent_packaging_after_interrupted_product_test(self):
+        project = self.root / "sensor"
+        shutil.copytree(ROOT / "examples/composition", project)
+        self.spec["images"] = [row for row in self.spec["images"] if row["id"] == "sensor"]
+        self.spec["images"][0]["project"] = "sensor/project.json"
+        self.write()
+        stall, ready = self.root / "stall", self.root / "ready"
+        (project / "app/main.c").write_text(
+            "#define _POSIX_C_SOURCE 200809L\n#include <stdio.h>\n#include <time.h>\n#include <unistd.h>\n"
+            f'int main(void) {{ if (access("{stall}", F_OK)) return 0;\n'
+            f' FILE *marker = fopen("{ready}", "w"); if (!marker) return 2; fclose(marker);\n'
+            " struct timespec delay = {1, 0}; for (;;) nanosleep(&delay, 0); }\n")
+        self.act("configure")
+        self.act("test", locked=True)
+        archive = self.act("package", locked=True)
+        old = archive.read_bytes()
+        stall.touch()
+        cli = [sys.executable, ROOT / "xplat.py"]
+        args = ["--product", self.product, "--out-dir", self.out, "--locked"]
+        with subprocess.Popen([*cli, "test", *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as test:
+            try:
+                deadline = time.monotonic() + 8
+                while not ready.is_file() and test.poll() is None and time.monotonic() < deadline:
+                    time.sleep(0.02)
+                self.assertTrue(ready.is_file())
+                with subprocess.Popen([*cli, "package", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE) as pack:
+                    try:
+                        with self.assertRaises(subprocess.TimeoutExpired):
+                            pack.wait(timeout=0.2)
+                        test.send_signal(signal.SIGINT)
+                        self.assertNotEqual(test.wait(timeout=5), 0)
+                        _, error = pack.communicate(timeout=5)
+                        self.assertNotEqual(pack.returncode, 0)
+                        self.assertIn(b"successful current test", error)
+                    finally:
+                        if pack.poll() is None:
+                            pack.kill()
+            finally:
+                if test.poll() is None:
+                    test.send_signal(signal.SIGINT)
+        self.assertEqual(archive.read_bytes(), old)
+        self.act("verify", archive=archive)
+
+    def test_default_product_output_revokes_proof_before_member_validation(self):
+        project = self.root / "external"
+        shutil.copytree(ROOT / "examples/composition", project)
+        for row in self.spec["images"]:
+            row["project"] = "external/project.json"
+        self.out = None
+        self.write()
+        self.act("test")
+        archive = self.act("package", locked=True)
+        old = archive.read_bytes()
+        manifest = project / "project.json"
+        before = manifest.read_bytes()
+        manifest.unlink()
+        with self.assertRaisesRegex(ValueError, "missing project"):
+            self.act("test", locked=True)
+        manifest.write_bytes(before)
+        with self.assertRaisesRegex(ValueError, "successful current test"):
+            self.act("package", locked=True)
+        self.assertEqual(archive.read_bytes(), old)

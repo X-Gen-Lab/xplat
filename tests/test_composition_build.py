@@ -6,7 +6,9 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -113,6 +115,7 @@ class CompositionBuildTests(unittest.TestCase):
         image = (self.out / "current").resolve()
         for report in (None, {}, {"level": "host"}, {"level": "model", "passed": True},
                        {"level": "host", "command": "test"}, {"level": "model", "passed": True, "samples": []},
+                       {"level": "host", "passed": True, "executor": "probe", "observations": {"vectors": []}},
                        {"level": "model", "passed": True, "samples": float("nan")},
                        {"level": "host", "exit_code": 23}, {"level": "host", "exit_code": False},
                        {"level": "host", "exit_code": 0, "passed": False}):
@@ -136,8 +139,6 @@ class CompositionBuildTests(unittest.TestCase):
         self.assertEqual((self.out / "current").resolve(), previously_tested)
 
     def test_host_signal_and_timeout_disqualify_superseded_observation(self):
-        import signal
-
         flag = self.root / "action"
         self.provider.write_text(
             "#include <signal.h>\n#include <stdio.h>\nint check(void) {\n"

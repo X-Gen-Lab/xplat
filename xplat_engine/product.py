@@ -1,7 +1,6 @@
 """Compose named board images into one reproducible product package."""
 import argparse
 from contextlib import ExitStack
-import fcntl
 from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
@@ -11,10 +10,14 @@ import re
 import tempfile
 from zipfile import BadZipFile, ZIP_STORED, ZipFile, ZipInfo
 
+from .common import file_lock, revoke_test_outputs
 from .manifest import _parse_document
 from .executors import validate_report
 
 PRODUCT_RECEIPT = "xplat-product-build-v2"
+PRODUCT_PROOF = ".xplat-product-test.json"
+PRODUCT_LOCK = ".xplat-product.lock"
+IDENTIFIER = re.compile(r"[a-z][a-z0-9._-]{0,63}")
 
 
 def _require(condition, message):
@@ -46,8 +49,7 @@ def load_product(path, root, raw=None, *, verify_only=False):
     _require(isinstance(product, dict) and set(product) - {"notices"} == {"schema", "kind", "id", "version", "images"}
              and type(product["schema"]) is int and product["schema"] == 1
              and product["kind"] == "product", "expected a product schema 1 document")
-    identifier = re.compile(r"[a-z][a-z0-9._-]{0,63}")
-    _require(isinstance(product["id"], str) and identifier.fullmatch(product["id"]), "invalid product id")
+    _require(isinstance(product["id"], str) and IDENTIFIER.fullmatch(product["id"]), "invalid product id")
     _require(isinstance(product["version"], str) and re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", product["version"]),
              "invalid product version")
     _require(isinstance(product["images"], list) and product["images"], "expected product images")
@@ -62,7 +64,7 @@ def load_product(path, root, raw=None, *, verify_only=False):
     for row in product["images"]:
         _require(isinstance(row, dict) and set(row) == fields, "invalid product image fields")
         for key in sorted(fields - {"project", "depends_on"}):
-            _require(isinstance(row[key], str) and identifier.fullmatch(row[key]), f"invalid image {key}")
+            _require(isinstance(row[key], str) and IDENTIFIER.fullmatch(row[key]), f"invalid image {key}")
         key, node = row["id"], row["node"]
         pair = (node, row["image"])
         _require(key not in by_id and pair not in identities, f"duplicate image identity {key}, {pair}")
@@ -273,22 +275,30 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
     """Configure component projects, build their locked images and publish a complete product."""
     path, root = Path(product_path).resolve(), Path(platform_root).resolve()
     _require(command in {"configure", "build", "test", "package", "verify"}, f"unsupported product action {command}")
-    if out_dir is None or command != "test":
-        spec = path.read_bytes()
-        product, rows = load_product(path, root, spec, verify_only=command == "verify")
     if command == "verify" and expected_sha256 is not None:
         _require(archive is not None, "detached verification needs --archive")
+        product, rows = load_product(path, root, verify_only=True)
         return _verify_detached(Path(archive), expected_sha256, _encoded(product), rows)
-    out = Path(out_dir or path.parent / "build" / product["id"]).resolve()
+    product_id = None
+    if out_dir is None:
+        try:
+            descriptor = _parse_document(path.read_bytes(), path.suffix.lower(), path)
+            product_id = descriptor.get("id") if isinstance(descriptor, dict) else None
+            _require(isinstance(product_id, str) and IDENTIFIER.fullmatch(product_id), "invalid product id")
+        except (OSError, ValueError):
+            if command == "test":
+                revoke_test_outputs(path, None, PRODUCT_PROOF, PRODUCT_LOCK)
+            raise
+    out = Path(out_dir or path.parent / "build" / product_id).resolve()
     out.mkdir(parents=True, exist_ok=True)
     lock_file, receipt_file = out / "product.lock", out / "product-build.json"
-    proof = out / ".xplat-product-test.json"
-    with (out / ".xplat-product.lock").open("a") as gate, ExitStack() as images_locked:
-        fcntl.flock(gate, fcntl.LOCK_EX)
+    proof = out / PRODUCT_PROOF
+    with file_lock(out / PRODUCT_LOCK), ExitStack() as images_locked:
         if command == "test":
             proof.unlink(missing_ok=True)
-            spec = path.read_bytes()
-            product, rows = load_product(path, root, spec)
+        spec = path.read_bytes()
+        product, rows = load_product(path, root, spec, verify_only=command == "verify")
+        _require(product_id is None or product["id"] == product_id, "product changed before the operation")
         canonical = _encoded(product)
         name = product["id"] + "-" + product["version"]
         if command == "verify":
@@ -327,10 +337,12 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
             images[key] = files = _file_inventory(image)
             if report is not None:
                 observations[key] = {"level": report["level"], "report": report, "inputs": _image_identity(files)}
-        receipt = _encoded({"format": PRODUCT_RECEIPT, "lock_sha256": _digest(raw),
-                            "images": images, "verification": observations})
+        record = {"format": PRODUCT_RECEIPT, "lock_sha256": _digest(raw),
+                  "images": images, "verification": observations}
+        receipt = _encoded(record)
         if command == "package":
-            _require(proof.read_bytes() == receipt, "tested generations differ; run a complete product test")
+            _require(json.loads(proof.read_bytes()) == {"owner": str(path), "receipt": record},
+                     "tested generations differ; run a complete product test")
             with tempfile.TemporaryDirectory(dir=out) as temp:
                 draft = Path(temp) / "product.zip"
                 with ZipFile(draft, "w") as bundle:
@@ -346,5 +358,5 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                 _publish_package(out, name, draft, receipt)
         _atomic(receipt_file, receipt)
         if command == "test":
-            _atomic(proof, receipt)
+            _atomic(proof, _encoded({"owner": str(path), "receipt": record}))
         return result if command == "package" else receipt_file

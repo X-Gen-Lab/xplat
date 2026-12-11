@@ -181,22 +181,34 @@ def project_action(args, root, allow_reference_default):
         if any(getattr(args, field, None) for field in ("project", "target", "profile", "board", "revision", "runtime")):
             raise ProjectError("--product accepts no single-target or project overrides")
         return product_action(args, root)
-    path = find_project(args.project)
-    if path is None and not allow_reference_default:
-        raise ProjectError("no project manifest; run from the project directory or select the manifest with --project")
+    path = None
     project = None
-    if path is not None:
-        # Early reference projects used JSON in files with consumer-selected names.
-        suffix = path.suffix.lower()
-        project = _parse_document(path.read_bytes(), suffix if suffix in (".yaml", ".yml") else ".json", path)
-        if isinstance(project, dict) and project.get("schema") == 2:
-            if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
-                raise ProjectError("composition targets do not accept --board, --revision or --runtime")
-            from .build import run
-            run(args, path, root)
-            return
-        if path.suffix.lower() in (".yaml", ".yml"):
-            raise ProjectError("YAML projects require composition schema 2")
+    try:
+        path = find_project(args.project)
+        if path is None and not allow_reference_default:
+            raise ProjectError("no project manifest; run from the project directory or select the manifest with --project")
+        if path is not None:
+            # Historical schema 1 consumers can select their own JSON filename.
+            suffix = path.suffix.lower()
+            project = _parse_document(path.read_bytes(), suffix if suffix in (".yaml", ".yml") else ".json", path)
+            if not isinstance(project, dict) or type(project.get("schema")) is not int or project["schema"] not in (1, 2):
+                raise ProjectError("expected project schema 1 or 2")
+            if suffix in (".yaml", ".yml") and project["schema"] != 2:
+                raise ProjectError("YAML projects require composition schema 2")
+    except (OSError, ValueError):
+        if args.command in {"test", "simulate"}:
+            from .build import OUTPUT_LOCK, TEST_PROOF
+            from .common import revoke_test_outputs
+            owners = [path] if path else [Path.cwd() / name for name in ("project.json", "project.yaml", "project.yml")]
+            for owner in owners[:1] if args.out_dir else owners:
+                revoke_test_outputs(owner, args.out_dir, TEST_PROOF, OUTPUT_LOCK)
+        raise
+    if project is not None and project["schema"] == 2:
+        if any(getattr(args, field, None) for field in ("board", "revision", "runtime")):
+            raise ProjectError("composition targets do not accept --board, --revision or --runtime")
+        from .build import run
+        run(args, path, root)
+        return
     from .legacy import reference_action
     reference_action(args, path, project)
 
