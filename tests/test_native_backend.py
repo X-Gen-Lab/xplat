@@ -12,10 +12,31 @@ import unittest
 from ports.esp32s3.qemu_probe import finish_model
 from xplat_engine.backends import native
 from xplat_engine.build import check_budget
+from xplat_engine.common import build_env
 from xplat_engine.executors import esp32s3_qemu
+from xplat_engine.tool_inputs import ToolFiles
 
 
 class NativeBackendTests(unittest.TestCase):
+    def test_native_system_headers_are_portable_and_guarded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            first, second = work / "first", work / "relocated"
+            first.mkdir()
+            (first / "native.h").write_text("#define GAIN 17\n")
+            (first / "optional.h").symlink_to("native.h")
+            shutil.copytree(first, second, symlinks=True)
+            observed = ToolFiles(build_env())
+            initial, paths = native.include_inputs([first], observed)
+            self.assertEqual(paths, {first / "native.h"})
+            self.assertEqual(initial, native.include_inputs([second], observed)[0])
+            (second / "native.h").write_text("#define GAIN 23\n")
+            with self.assertRaisesRegex(ValueError, "tool input changed"):
+                observed.verify()
+            self.assertNotEqual(initial, native.include_inputs([second], ToolFiles(build_env()))[0])
+            (first / "optional.h").unlink()
+            self.assertNotEqual(initial, native.include_inputs([first], observed)[0])
+
     def test_python_package_drift_with_the_same_version(self):
         with tempfile.TemporaryDirectory() as work:
             envdir = Path(work) / "env"
@@ -173,6 +194,28 @@ class NativeBackendTests(unittest.TestCase):
             (build / "compile_commands.json").write_text(json.dumps(rows))
             with self.assertRaisesRegex(ValueError, "undeclared compiler"):
                 native.project_units(root, build, ["project/app.c"], Path("/usr/bin/true"))
+
+    def test_project_compiler_arguments_preserve_options_and_relocation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            compiler = root / "tools/bin/gcc"
+            tools = {"sdk": root / "sdk", "cc": compiler}
+            plan = {"sources": ["project/app.c"]}
+
+            def configured(folder, option):
+                stage = root / folder
+                build = stage / "native-build"
+                build.mkdir(parents=True, exist_ok=True)
+                source = stage / plan["sources"][0]
+                row = dict(directory=str(build), file=str(source), output="obj.o",
+                           arguments=[str(compiler), option, f"-ffile-prefix-map={stage}=/XPLAT",
+                                      "-c", str(source), "-o", "obj.o"])
+                (build / "compile_commands.json").write_text(json.dumps([row]))
+                return native.configured_units(plan, stage, tools, build)
+
+            initial = configured("first", "-DGAIN=17")
+            self.assertEqual(initial, configured("relocated", "-DGAIN=17"))
+            self.assertNotEqual(initial, configured("relocated", "-DGAIN=23"))
 
     @unittest.skipUnless(shutil.which("cmake"), "CMake is required for the launcher fixture")
     def test_cmake_launchers_lock_the_real_program(self):

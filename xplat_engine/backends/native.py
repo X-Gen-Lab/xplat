@@ -11,14 +11,10 @@ import sys
 import tempfile
 
 from xplat_engine.backends import check_symbol_dependencies, compiler_inputs, distribution_identity
-from xplat_engine.toolchain import allocated_elf_sections, object_symbols
-from xplat_engine.common import encoded, file_hash, sha
+from xplat_engine.tool_inputs import ToolFiles
+from xplat_engine.toolchain import allocated_elf_sections, object_symbols, run_text, system_includes
+from xplat_engine.common import build_env, encoded, file_hash, require, sha
 from xplat_engine.manifest import fields
-
-
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
 
 
 def cmake_string(text):
@@ -26,9 +22,12 @@ def cmake_string(text):
     return "[=[" + text + "]=]"
 
 
-def sdk_identity(sdk, commit):
+def sdk_identity(sdk, commit, env=None):
+    if env is None:
+        env = build_env()
+
     def git(*args):
-        return subprocess.check_output(["git", "-C", sdk, *args], text=True).strip()
+        return run_text(["git", "-C", sdk, *args], env)
     head = git("rev-parse", "HEAD")
     require(head == commit, f"native SDK commit {head} differs from declared {commit}")
     require(not git("status", "--porcelain", "--untracked-files=normal", "--ignore-submodules=none"),
@@ -109,29 +108,68 @@ def python_identity(python, env):
     return record
 
 
+def include_inputs(roots, observed):
+    """Lock search order, names and bytes, including optional headers and symlinks."""
+    files = set()
+    inventory = []
+
+    def visit(root, folder, parents, members):
+        real = folder.resolve()
+        require(real not in parents, f"cyclic native compiler include directory: {folder}")
+        for path in sorted(folder.iterdir()):
+            if path.is_dir():
+                visit(root, path, parents | {real}, members)
+            elif path.is_file():
+                resolved = path.resolve()
+                files.add(resolved)
+                members[path.relative_to(root).as_posix()] = observed.digest(resolved)
+
+    for root in roots:
+        members = {}
+        visit(root, root, set(), members)
+        inventory.append(sha(encoded(members)))
+    return inventory, files
+
+
+def compiler_include_roots(tools, env):
+    roots = system_includes(tools["cc"], [], env)
+    roots.extend(system_includes(tools["cxx"], [], env, language="c++"))
+    sysroot = run_text([tools["cc"], "-print-sysroot"], env)
+    if sysroot:
+        roots.extend(path for base in ("include", "sys-include", "usr/include")
+                     if (path := Path(sysroot) / base).is_dir())
+    return list(dict.fromkeys(roots))
+
+
 def probe(plan, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
     var = "IDF_PATH" if idf else "ZEPHYR_BASE"
     require(os.environ.get(var), f"{var} must point to the pinned native SDK")
     sdk = Path(os.environ[var]).resolve()
-    record = {"sdk": sdk_identity(sdk, config["sdk_commit"])}
+    record = {"sdk": sdk_identity(sdk, config["sdk_commit"], env)}
     prefix = "xtensa-" + config["board"] + "-elf-" if idf else ""
     names = {"cmake": "cmake", "ninja": "ninja", "python": os.getenv("XPLAT_NATIVE_PYTHON", sys.executable),
-             "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd"}
+             "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd",
+             "git": "git"}
     if not idf:
         names["make"] = "make"  # Zephyr builds its native simulator runner with Make.
-    tools = {"sdk": sdk}
+    observed = ToolFiles(env)
+    tools = {"sdk": sdk, "sdk_record": record["sdk"], "observed": observed}
     for role, name in names.items():
         binary = shutil.which(name, path=env["PATH"])
         require(binary, f"missing native {role}: {name}")
         # Keep the interpreter's venv symlink when invoking it.
         tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
-        record[role] = {"sha256": file_hash(tools[role]), "version": subprocess.check_output(
-            [tools[role], "--version"], text=True, env=env).splitlines()[0]}
+        record[role] = dict(observed.program(tools[role]), version=run_text([tools[role], "--version"], env).splitlines()[0])
     programs = compiler_programs(tools, env)
     tools.update(nm=programs["nm"], objdump=programs["objdump"])
-    record["compiler_programs"] = {role: file_hash(path) for role, path in programs.items()}
+    compiler_ids = {role: observed.program(path) for role, path in programs.items()}
+    record["compiler_programs"] = {role: info["sha256"] for role, info in compiler_ids.items()}
+    record["compiler_runtime"] = {role: info["runtime"] for role, info in compiler_ids.items()}
+    include_roots = compiler_include_roots(tools, env)
+    include_digests, tools["system_headers"] = include_inputs(include_roots, observed)
+    tools["include_digests"] = record["compiler_include_dirs"] = include_digests
     record.update(python_identity(tools["python"], env))
     return tools, record
 
@@ -150,7 +188,7 @@ def native_env(config, stage, tools, env):
     return result
 
 
-def project_units(stage, build, sources, compiler=None):
+def project_units(stage, build, sources, compiler=None, commands=None):
     rows = json.loads((build / "compile_commands.json").read_bytes())
     selected = set(sources)
     units = {}
@@ -165,6 +203,9 @@ def project_units(stage, build, sources, compiler=None):
         if compiler is not None:
             require(argv and Path(argv[0]).resolve() == compiler.resolve(),
                     f"native SDK selected an undeclared compiler for {key}")
+        if commands is not None:
+            require(argv, f"missing native compiler arguments for {key}")
+            commands[key] = [str(directory), *argv]
         if row.get("output"):
             obj = row["output"]
         else:
@@ -177,6 +218,21 @@ def project_units(stage, build, sources, compiler=None):
     require(found == selected,
             f"native source closure differs: missing={sorted(selected-found)}, extra={sorted(found-selected)}")
     return units
+
+
+def normalize_paths(contents, stage, tools):
+    roots = [(stage, b"/XPLAT"), (tools["sdk"], b"/XPLAT_SDK"),
+             (tools["cc"].resolve().parent.parent, b"/XPLAT_TOOLCHAIN")]
+    for root, label in sorted(roots, key=lambda entry: len(str(entry[0])), reverse=True):
+        path = os.fsencode(root)
+        contents = contents.replace(path + b"/", label + b"/").replace(path + b"=", label + b"=")
+    return contents
+
+
+def configured_units(plan, stage, tools, build_dir):
+    commands = {}
+    units = project_units(stage, build_dir, plan["sources"], tools["cc"], commands)
+    return units, sha(normalize_paths(encoded(commands), stage, tools))
 
 
 def cmake_inputs(build_dir, project, sdk):
@@ -276,50 +332,49 @@ def prepare(plan, stage, tools, env):
     query.mkdir(parents=True)
     (query / "cmakeFiles-v1").touch()
     subprocess.run(args, check=True, env=native)
-    units = project_units(stage, build_dir, plan["sources"], tools["cc"])
+    units, commands = configured_units(plan, stage, tools, build_dir)
     config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
     if conf:
         check_kconfig(stage / conf, config_file)
     inputs = {"configuration": file_hash(config_file), "source_units": sorted(units.values()),
+              "source_commands_sha256": commands,
               "cmake_inputs_sha256": cmake_inputs(build_dir, project, tools["sdk"])}
     if idf:
         # The IDF embeds its own Git description and an optional Kconfig product version.
         manifest = json.loads((build_dir / "project_description.json").read_bytes())
         inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"])
-    return (build_dir, native, units), inputs
+    return (build_dir, native, units, commands), inputs
 
 
 def audit_includes(plan, stage, tools, build_dir, units, env):
     # Ninja records dependencies from the actual compiler invocations. The SDK
     # owns native-generated sources. Component headers must be in the frozen IR.
     allowed = compiler_inputs(plan, stage)
-    result = subprocess.run([tools["cc"], "-E", "-v", "-x", "c", "-"], input="", text=True, env=env,
-                            capture_output=True, check=True)
-    paths = result.stderr.partition("#include <...> search starts here:")[2].partition("End of search list.")[0]
-    system = [Path(p.strip()).resolve() for p in paths.splitlines() if p.strip()]
-    roots = [tools["sdk"], build_dir, *system]
-    if native_config(plan)["framework"] == "esp-idf":
-        # ESP-IDF CMake adds Xtensa-specific sysroot includes.
-        sysroot = subprocess.check_output([tools["cc"], "-print-sysroot"], text=True, env=env).strip()
-        if sysroot and Path(sysroot).is_dir():
-            roots.append(Path(sysroot).resolve())
     for obj, source in units.items():
         deps = subprocess.check_output([tools["ninja"], "-C", build_dir, "-t", "deps", obj], text=True, env=env)
         require("#deps" in deps and "deps not found" not in deps, f"missing native compiler dependencies for {source}")
         for line in deps.splitlines():
             if line.startswith("    "):
                 path = (build_dir / line.strip()).resolve()
-                require(path in allowed[source] or any(path.is_relative_to(root) for root in roots),
+                require(path in allowed[source] or path in tools["system_headers"] or
+                        path.is_relative_to(tools["sdk"]) or path.is_relative_to(build_dir),
                         f"undeclared native compiler input: {path} for {source}; check module dependencies")
 
 
+def verify_inputs(plan, stage, prepared, tools, env):
+    build_dir, _, units, commands = prepared
+    require(configured_units(plan, stage, tools, build_dir) == (units, commands),
+            "native compiler commands changed during build")
+    roots = compiler_include_roots(tools, env)
+    digests, _ = include_inputs(roots, tools["observed"])
+    require(digests == tools["include_digests"], "native compiler header search or contents changed during build")
+    require(sdk_identity(tools["sdk"], native_config(plan)["sdk_commit"], env) == tools["sdk_record"],
+            "native SDK identity changed during build")
+    tools["observed"].verify()
+
+
 def copy_link_map(source, destination, stage, tools):
-    contents = source.read_bytes()
-    roots = [(stage, b"/XPLAT"), (tools["sdk"], b"/XPLAT_SDK"),
-             (tools["cc"].resolve().parent.parent, b"/XPLAT_TOOLCHAIN")]
-    for root, label in sorted(roots, key=lambda entry: len(str(entry[0])), reverse=True):
-        contents = contents.replace(os.fsencode(root) + b"/", label + b"/")
-    destination.write_bytes(contents)
+    destination.write_bytes(normalize_paths(source.read_bytes(), stage, tools))
 
 
 def idf_images(build_dir, image):
@@ -338,7 +393,7 @@ def idf_images(build_dir, image):
 
 
 def build(plan, stage, prepared, tools, env):
-    build_dir, native, units = prepared
+    build_dir, native, units, _ = prepared
     subprocess.run([tools["cmake"], "--build", build_dir, "--parallel", "4"], env=native, check=True)
     audit_includes(plan, stage, tools, build_dir, units, native)
     check_symbol_dependencies(plan, object_symbols(tools["nm"], units, build_dir, native))
