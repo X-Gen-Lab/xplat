@@ -19,7 +19,7 @@ def _path(name):
     return name
 
 
-def _read(raw, prefix, requested):
+def read_members(raw, prefix, requested):
     wanted = {prefix + "/" + name: name for name in requested}
     found = {}
     seen = set()
@@ -74,7 +74,7 @@ def resolve_archives(entries, target_origin, target_directory, inputs):
                 _require(name.endswith(suffix) and name not in selected, f"{ident}: invalid or repeated {kind} {name}")
                 selected.append(name)
                 result[kind].append(f"archive/{ident}/{name}")
-        members = _read(raw, prefix, selected)
+        members = read_members(raw, prefix, selected)
         result["archives"].append({"id": ident, "file": key, "prefix": prefix, "sha256": digest,
                                    "members": {k: hashlib.sha256(v).hexdigest() for k, v in sorted(members.items())}})
     return result
@@ -95,7 +95,7 @@ def stage_archives(plan, stage):
                  f"invalid archive id {ident!r}")
         raw = (stage / key).read_bytes()
         _require(hashlib.sha256(raw).hexdigest() == entry["sha256"], f"{ident}: staged archive digest mismatch")
-        members = _read(raw, _path(entry["prefix"]), [_path(name) for name in entry["members"]])
+        members = read_members(raw, _path(entry["prefix"]), [_path(name) for name in entry["members"]])
         for name, data in members.items():
             _require(hashlib.sha256(data).hexdigest() == entry["members"][name],
                      f"{ident}: archive member digest mismatch: {name}")

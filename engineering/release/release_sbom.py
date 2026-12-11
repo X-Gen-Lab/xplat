@@ -25,12 +25,12 @@ if not __package__:
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
 from engineering.release.rc_inventory import KERNEL, KERNEL_COMMIT, KERNEL_HASH, REPO_URL, UNKNOWN, expected, identifier, json_data, package, relative, require
-from xplat_engine.model.archive_inputs import _read
+from xplat_engine.model.archive_inputs import read_members
 from xplat_engine.model.build import IR_FORMAT, LOCK_FORMAT
 from xplat_engine.verification.notices import gnu_linked_files, sdcc_linked_objects
-from xplat_engine.product import _encoded, _verify, load_product
+from xplat_engine.product import canonical_json, load_product, verify_snapshot
 
-from engineering.release.release_layout import Source, sdk_sources, summaries, target_evidence, unpack_sdk
+from engineering.release.release_layout import Source, platform_sources, sdk_sources, summaries, target_evidence, unpack_sdk
 from engineering.release.release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records, validate_tested_inventory
 from host.packaging.xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, wheel_path
 
@@ -104,7 +104,7 @@ class Inventory:
                   "relationships": [{"spdxElementId": a, "relationshipType": b, "relatedSpdxElement": c}
                                     for a, b, c in sorted(self.relations)],
                   "hasExtractedLicensingInfos": list(self.extracted.values())}
-        result["documentNamespace"] = REPO_URL + "/spdx/" + sha(_encoded(result))
+        result["documentNamespace"] = REPO_URL + "/spdx/" + sha(canonical_json(result))
         return (json.dumps(result, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode()
 
     def notices(self, target, *names):
@@ -205,7 +205,8 @@ def check_proof(src, members, inv, proof):
     targets = {row[0]: (row[2], row[4]) for row in (*TARGETS, RISCV)}
     legacy = src.layout.version == "0.4.0"
     expected_set = tracked | {"revision.json", "core-coverage.json", "matrix/inventory.json",
-                              "sdk-consumer.json", "product-consumer.json", "distribution-toolchain.json"}
+                              "sdk-consumer.json", "platform-consumer.json", "product-consumer.json",
+                              "distribution-toolchain.json"}
     for target, row in rows.items():
         prefix = f"matrix/{target}/"
         for filename in RECORDS:
@@ -261,7 +262,7 @@ def shipped_archives(src, inv, assets):
                      "also contains file-specific BSD-3-Clause, MIT AND BSD-3-Clause and Apache-2.0 terms. "
                      "See individual file headers.")
     inv.notices(kernel, "FreeRTOS-Kernel.txt")
-    for name in (src.layout.wheel, src.layout.sdist):
+    for name in (src.layout.wheel, src.layout.sdist, src.layout.platform):
         inv.relations.add((assets[name], "CONTAINS", kernel))
     return kernel
 
@@ -330,12 +331,12 @@ def linked_inputs(src, inv, sid, lock, link_map):
 def robot(src, inv, product, archive, members, matrix, origin, kernel):
     template = src.blob("products/robot-lab/product.json")
     manifest, rows = load_product(ROOT / "products/robot-lab/product.json", ROOT, template, verify_only=True)
-    canonical = _encoded(manifest)
+    canonical = canonical_json(manifest)
     require(len(rows) == 4 and {r["id"] for r in rows} == {"remote-app", "controller-app", "sensor-check", "io-app"},
             "expected four robot images")
     raw_lock = members["product.lock"]
     require(json_data(raw_lock)["descriptor_sha256"] == sha(canonical), "product descriptor drift")
-    _verify(io.BytesIO(archive), raw_lock, canonical, rows, members["inventory.json"],
+    verify_snapshot(io.BytesIO(archive), raw_lock, canonical, rows, members["inventory.json"],
             read_notice=lambda name: src.blob("licenses/" + name))
     product_notices = "notices" in json_data(src.blob("platform/schemas/product.schema.json"))["properties"]
     if product_notices:
@@ -391,7 +392,7 @@ def robot(src, inv, product, archive, members, matrix, origin, kernel):
             require(source(entry["file"]) == KERNEL and entry["sha256"] == KERNEL_HASH
                     and entry["prefix"].endswith(KERNEL_COMMIT), "unknown compiled source archive")
             raw = src.blob(KERNEL)
-            extracted = _read(raw, entry["prefix"], list(entry["members"]))
+            extracted = read_members(raw, entry["prefix"], list(entry["members"]))
             for path, digest in entry["members"].items():
                 expected(extracted[path], digest, path)
             prefix_key = "archive/" + entry["id"] + "/"
@@ -433,6 +434,17 @@ def generate(revision, assets, destination):
     for path, data in sdk_files.items():
         require(data == src.blob(sdk_authorities[path]), "C SDK source drift: " + path)
         inv.file("c-sdk/" + path, data, packages[names.sdk])
+    platform_files = unpack_sdk(snapshots[names.platform], names.platform.removesuffix(".tar.gz"))
+    platform_authorities = platform_sources(src.blob)
+    require(set(platform_files) == set(platform_authorities), "platform data inventory differs")
+    for path, data in platform_files.items():
+        require(data == src.blob(platform_authorities[path]), "platform data drift: " + path)
+        inv.file("platform-bundle/" + path, data, packages[names.platform])
+    platform = json_data(proof["platform-consumer.json"])
+    require(platform.keys() == {"archive_sha256", "host_image_sha256", "executed"}
+            and platform["archive_sha256"] == sha(snapshots[names.platform])
+            and platform["executed"] is True and re.fullmatch("[a-f0-9]{64}", platform["host_image_sha256"]),
+            "invalid relocated platform consumer receipt")
     require(snapshots["release-notes.md"] == src.blob(names.notes), "release notes differ from source")
     tools = json_data(proof["distribution-toolchain.json"])
     require(tools["source_date_epoch"] == src.epoch and tools["wheel_umask"] == "022" and

@@ -24,7 +24,7 @@ class QualificationTests(unittest.TestCase):
         self.directory = Path(scratch.name)
         self.backlog = json.loads((ROOT / "engineering/governance/backlog.json").read_text())
         for task in self.backlog["tasks"]:
-            if task["milestone"].startswith("V04"):
+            if not task["id"].startswith("XP-") or task["milestone"].startswith("V04"):
                 task["state"] = "TODO"
                 continue
             task["state"] = "done" if int(task["id"][3:]) <= 6 else "planned"
@@ -112,7 +112,7 @@ class QualificationTests(unittest.TestCase):
 
     def complete(self):
         for task in self.backlog["tasks"]:
-            if task["milestone"].startswith("V04"):
+            if not task["id"].startswith("XP-") or task["milestone"].startswith("V04"):
                 task["state"] = "TODO"
                 continue
             task["state"] = "done"

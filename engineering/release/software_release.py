@@ -17,7 +17,7 @@ if not __package__:
     checkout = Path(__file__).resolve().parents[2]
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
-from engineering.release.release_layout import Source, build_sdk, sdk_sources, summaries, target_evidence, unpack_sdk
+from engineering.release.release_layout import Source, build_sdk, platform_sources, sdk_sources, summaries, target_evidence, unpack_sdk
 from engineering.release.release_matrix import encoded
 from engineering.release.release_sbom import generate
 
@@ -66,6 +66,28 @@ def exercise_sdk(src, assets, names, work, env, epoch):
             "link_demo_stdout_sha256": sha256(built).hexdigest(),
             "installed_demo_stdout_sha256": sha256(installed).hexdigest(),
             "suites": ["sdk/test", "components/stream-transfer/test", "installed-static-library"]}
+
+
+def exercise_platform(source, assets, names, work, cli, env):
+    root = names.platform.removesuffix(".tar.gz")
+    payload = build_sdk(source.blob, platform_sources(source.blob), root, source.epoch)
+    (assets / names.platform).write_bytes(payload)
+    data = work / "relocated-platform"
+    for name, raw in unpack_sdk(payload, root).items():
+        target = data / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+    consumer = work / "relocated-platform-consumer"
+    trial = dict(env, XPLAT_ROOT=str(data))
+    run([cli, "init", consumer, "--template", "host"], work, trial)
+    run([cli, "configure"], consumer, trial)
+    run([cli, "test", "--locked"], consumer, trial)
+    verified = subprocess.check_output([cli, "verify", "--require-test"], cwd=consumer, env=trial)
+    record = json.loads(verified)
+    if record.get("verified") is not True or record.get("test_current") is not True:
+        raise ValueError("relocated platform failed the installed Host execution check")
+    return {"archive_sha256": sha256(payload).hexdigest(), "host_image_sha256": record["files"]["app.elf"],
+            "executed": True}
 
 
 def verify(revision, assets):
@@ -150,6 +172,7 @@ def assemble(work, native):
     run([sys.executable, "engineering/release/release_coverage.py", "--output", evidence / "core-coverage.json"], src, env)
     shutil.copytree(src / "licenses", evidence / "licenses")
     sdk_receipt = exercise_sdk(src, assets, names, work, consumer_env, epoch)
+    platform_receipt = exercise_platform(source, assets, names, work, cli, consumer_env)
     images = json.loads(shipped.read_bytes())["images"]
     product_receipt = {"archive_sha256": sha256(product_asset.read_bytes()).hexdigest(), "images": len(images),
                        "verified_from_installed_wheel": True}
@@ -157,6 +180,7 @@ def assemble(work, native):
         "source_date_epoch": epoch, "wheel_umask": "022", "python": sys.version.split()[0],
         "packages": {pkg: version(pkg) for pkg in ("build", "pip", "setuptools", "wheel")}}))
     (evidence / "sdk-consumer.json").write_bytes(encoded(sdk_receipt))
+    (evidence / "platform-consumer.json").write_bytes(encoded(platform_receipt))
     (evidence / "product-consumer.json").write_bytes(encoded(product_receipt))
     (evidence / "revision.json").write_bytes(encoded({"revision": rev, "version": names.version,
         "physical_runs": 0, "scope": "software engineering release"}))

@@ -12,7 +12,7 @@
 配置、构建、执行和验证事务，发布包从实际运行过的镜像构成。
 
 [系统不变量](system-invariants.md) · [Host Engine](../architecture/host-engine.md)
-· [产品模型](product-composition.md)
+· [产品模型](product-system.md)
 
 ## 工件与权利
 

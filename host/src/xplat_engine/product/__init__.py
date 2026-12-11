@@ -34,7 +34,8 @@ PRODUCT_PROOF = ".xplat-product-test.json"
 PRODUCT_LOCK_FILE = ".xplat-product.lock"
 
 
-def _encoded(value):
+def canonical_json(value):
+    """Encode the stable product and inventory JSON used by delivery verification."""
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
 
@@ -71,7 +72,7 @@ def _configure(path, root, out, product_hash, canonical, rows, notices):
                 "descriptor_sha256": _digest(canonical), "images": images}
         if notices:
             lock["notices"] = notices
-        raw = _encoded(lock)
+        raw = canonical_json(lock)
         dest = store / _digest(raw)
         if dest.exists():
             _require(images == [_configuration(row, dest / row["id"]) for row in rows], "damaged product configuration")
@@ -81,7 +82,7 @@ def _configure(path, root, out, product_hash, canonical, rows, notices):
 
 
 def _image_identity(files):
-    return _digest(_encoded({name: value for name, value in files.items()
+    return _digest(canonical_json({name: value for name, value in files.items()
                              if name not in {"manifest.json", "test-result.json"}}))
 
 
@@ -92,7 +93,7 @@ def _zip_file(archive, name, data):
     archive.writestr(info, data, compress_type=ZIP_STORED)
 
 
-def _verify(archive_path, raw_lock, canonical_product, rows, reference, *, read_notice=None, issuing=False):
+def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, *, read_notice=None, issuing=False):
     """Check the closed member set against the local build receipt and frozen IR."""
     receipt = json.loads(reference)
     _require(receipt.get("format") in {"xplat-product-build-v1", PRODUCT_RECEIPT},
@@ -197,7 +198,7 @@ def _verify_archive(path, expected, canonical, rows, read_notice, reference=None
         config = json.loads(raw)
         _require(config.get("format") in LOCK_FORMATS and config.get("descriptor_sha256") == _digest(canonical),
                  "product descriptor or lock mismatch")
-        _verify(archive, raw, canonical, rows, receipt if reference is None else reference,
+        verify_snapshot(archive, raw, canonical, rows, receipt if reference is None else reference,
                 read_notice=read_notice)
     except (KeyError, BadZipFile) as error:
         raise ValueError(f"invalid product archive: {error}") from error
@@ -236,7 +237,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
     if command == "verify" and expected_sha256 is not None:
         _require(archive is not None, "detached verification needs --archive")
         product, rows = load_product(path, root, verify_only=True)
-        return _verify_archive(Path(archive), expected_sha256, _encoded(product), rows, read_notice)
+        return _verify_archive(Path(archive), expected_sha256, canonical_json(product), rows, read_notice)
     product_id = None
     if out_dir is None:
         try:
@@ -254,7 +255,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
         spec = path.read_bytes()
         product, rows = load_product(path, root, spec, verify_only=command == "verify")
         _require(product_id is None or product["id"] == product_id, "product changed before the operation")
-        canonical = _encoded(product)
+        canonical = canonical_json(product)
         name = product["id"] + "-" + product["version"]
         if command == "verify":
             store = out / "packages"
@@ -293,7 +294,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                 members[key] = member_attempt
         record = {"format": PRODUCT_RECEIPT, "lock_sha256": _digest(raw),
                   "images": images, "verification": observations}
-        receipt = _encoded(record)
+        receipt = canonical_json(record)
         if command == "package":
             _require(qualification.get("receipt") == record and qualification.get("members") == members,
                      "tested generations or attempts differ; run a complete product test")
@@ -308,7 +309,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                     for key, files in sorted(images.items()):
                         for filename in sorted(files):
                             _zip_file(bundle, f"images/{key}/{filename}", (snapshots[key] / filename).read_bytes())
-                _verify(draft, raw, canonical, rows, receipt, read_notice=read_notice, issuing=True)
+                verify_snapshot(draft, raw, canonical, rows, receipt, read_notice=read_notice, issuing=True)
                 _atomic(receipt_file, receipt)
                 return _publish_package(out, name, draft, receipt)
         _atomic(receipt_file, receipt)

@@ -55,6 +55,10 @@ class Layout:
         return f"xplat-sdk-{self.version}.tar.gz"
 
     @property
+    def platform(self):
+        return f"xplat-platform-{self.version}.tar.gz"
+
+    @property
     def product(self):
         return f"{self.product_id}-{self.product_version}.zip"
 
@@ -72,7 +76,7 @@ class Layout:
 
     @property
     def assets(self):
-        return (self.wheel, self.sdist, self.sdk, self.product, self.proof,
+        return (self.wheel, self.sdist, self.sdk, self.platform, self.product, self.proof,
                 "support-matrix.json", "qualification.json", "release-notes.md")
 
     @property
@@ -99,6 +103,18 @@ class Source:
             return self.git("show", self.commit + ":" + name)
         except subprocess.CalledProcessError as error:
             raise ValueError(f"missing source at {self.commit}: {name}") from error
+
+
+def platform_sources(blob):
+    """Project the reviewed installed data closure without Python implementation files."""
+    inventory = blob("host/packaging/files.txt").decode().splitlines()
+    if not inventory or inventory != sorted(set(inventory)):
+        raise ValueError("invalid platform distribution inventory")
+    files = {"VERSION": "VERSION"}
+    for name in inventory:
+        if not name.startswith("host/src/xplat_engine/"):
+            files[name] = name
+    return files
 
 
 def sdk_sources(blob):
