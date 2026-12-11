@@ -1,6 +1,6 @@
 # Universal SDK 设备与流传输契约
 
-本文使用两个可独立复制到仓外的产品说明 v0.4 的设备端边界。第一个产品用 ATmega328P 的 PB1 和 PB5 检验设备实例的装配、初始化和寄存器行为。第二个产品在三种执行环境里运行同一份四字节回显程序。
+本文使用两个可独立复制到仓外的产品说明当前设备端边界。第一个产品用 ATmega328P 的 PB1 和 PB5 检验设备实例的装配、初始化和寄存器行为。第二个产品在三种执行环境里运行同一份四字节回显程序。
 
 ## 从已有代码迁移
 
@@ -72,7 +72,7 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 
 ```sh
 make -C platform/components/stream-transfer test
-make -C runtime sdk-sanitize HOST_CC=gcc
+make -C tests/device/runtime sdk-sanitize HOST_CC=gcc
 python3 -m unittest discover -v -s tests -p test_sdk_extensions.py
 ```
 
