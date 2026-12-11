@@ -31,19 +31,30 @@ sys.exit(not (release.get("ID") == "ubuntu" and release.get("VERSION_ID") == "24
         "$venv/bin/python" -m pip install --disable-pip-version-check -q "$@"
         return
     fi
-    local builddir
+    local builddir archives build_lock sdk_lock
     builddir=$(mktemp -d "$root/wheels.XXXXXX")
     trap 'rm -rf "$builddir"' EXIT
+    archives="$root/python-archives"
+    build_lock="$repo/tools/ci/wheel-build-python312-ubuntu24.txt"
+    sdk_lock="$repo/tools/ci/$framework-python312-ubuntu24.txt"
+    "$venv/bin/python" -I "$repo/tools/ci/native-python-inputs.py" --cache "$archives" "$build_lock" "$sdk_lock"
+    # Both PEP 517 hooks and installations see only the verified local archives.
+    unset PIP_FIND_LINKS
+    export PIP_CONFIG_FILE=/dev/null PIP_NO_INDEX=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+    export SOURCE_DATE_EPOCH=315532800 PYTHONHASHSEED=0
     "$venv/bin/python" -m venv "$builddir/venv"
     local builder="$builddir/venv/bin/python"
-    "$builder" -m pip install --disable-pip-version-check -q --no-deps --require-hashes --only-binary=:all: \
-        -r "$repo/tools/ci/wheel-build-python312-ubuntu24.txt"
-    "$builder" -m pip wheel --disable-pip-version-check -q --no-cache-dir --use-pep517 --no-build-isolation \
-        --no-deps --require-hashes -r "$repo/tools/ci/$framework-python312-ubuntu24.txt" -w "$builddir/out"
-    "$venv/bin/python" -m pip install --disable-pip-version-check -q --no-index --no-deps "$builddir/out/"*.whl
+    "$builder" -I -m pip install -q --find-links "$archives" --no-deps --require-hashes --only-binary=:all: -r "$build_lock"
+    "$builder" -I -m pip wheel -q --find-links "$archives" --no-build-isolation \
+        --no-deps --require-hashes -r "$sdk_lock" -w "$builddir/out"
+    # Resolving by name avoids machine-local direct_url.json entries for the wheel directory.
+    awk '!/^#/ && NF {print $1}' "$sdk_lock" > "$builddir/versions.txt"
+    "$builder" -I -m pip --python "$venv/bin/python" install -q --find-links "$builddir/out" \
+        --no-deps --no-compile --force-reinstall -r "$builddir/versions.txt"
     # The archived environment must also satisfy the selected SDK's own constraints.
-    "$venv/bin/python" -m pip install --disable-pip-version-check -q --no-index --no-deps "$@"
-    "$venv/bin/python" -m pip check
+    "$venv/bin/python" -I -m pip install -q --no-deps "$@"
+    "$venv/bin/python" -I -m pip check
+    "$venv/bin/python" -I "$repo/tools/ci/native-python-inputs.py" --verify-installed "$sdk_lock"
 )
 
 if [[ "$framework" == zephyr ]]; then

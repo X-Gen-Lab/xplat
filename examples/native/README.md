@@ -11,7 +11,7 @@
 
 ## 从空目录复验
 
-在 XPlat 工作树根目录执行，主机需要 Linux x86-64、Git、GCC、binutils、Python 3.12（含 venv）、unzip、tar 和 curl。首次准备依赖需要访问对应上游。Espressif 模型还使用系统 SDL2 和 libslirp 运行库。两个 SDK 使用单独的环境目录及锁。
+在 XPlat 工作树根目录执行。发行模型使用 Ubuntu 24.04 x86-64、Git、GNU C/C++、binutils、Make、CPython 3.12.16（含 venv）、unzip、tar 和 curl。Espressif 模型还使用系统 SDL2 和 libslirp 运行库。两个 SDK 使用单独的环境目录及锁。
 
 ```sh
 sdk=$(mktemp -d)
@@ -27,3 +27,11 @@ cat "$work/result/current/test-result.json"
 在新 shell 中将准备命令的参数换成 `esp-idf`，示例目录换成 `examples/native/esp32s3`，即可运行 ESP32-S3。CI 将 SDK 重定位到第二个目录，为每种框架在两个独立产品目录各构建和执行一次，并逐文件比较完整输出。第二份 Zephyr 同时取回上游标签并验证其指向约定提交。链接图将本机的 SDK、工具链与工作目录前缀映射为固定路径，保留地址、符号和目标文件信息。Zephyr 还实际编译一个引用外部未声明头文件的应用，检查发布入口拒绝该产物。各次产物中的 `platform.lock`、`build-ir.json`、`resources.json`、`test-result.json` 和 `manifest.json` 可用于核对输入、结果和镜像摘要。ESP32-S3 的工件还包含 `app.bin`、`bootloader.bin`、`partition-table.bin` 及其烧写偏移。
 
 首次引入的源码必须声明在组件或目标中。ESP-IDF 本例的 `sdkconfig.defaults` 固定可复现构建选项，直接依赖的原生组件由 `config.requires` 指定。Zephyr 由应用的 Kconfig 和目标 board 选择内核功能。平台级接入边界及测试输入可查阅 [ESP32-S3 目标](../../hardware/targets/esp32s3-idf.json) 与 [Zephyr 目标](../../hardware/targets/zephyr-native.json)。
+
+## 复建宿主依赖与适用范围
+
+上述发行宿主使用各框架清单中的原始 PyPI 文件。准备脚本按固定 HTTPS 地址下载并逐件校验 SHA-256，保存到 SDK 目录的 `python-archives/`。接着在关闭 pip 索引的临时环境中安装固定的 pip 26.3 和构建工具、将源归档构建成 wheel，再安装到目标 venv。最后检查实际包名、版本的完整集合、包间依赖及原生 SDK 的约束。其他宿主组合沿用 SDK 对该主机的依赖选择。[Zephyr 输入](../../tools/ci/zephyr-python312-ubuntu24.txt) · [ESP-IDF 输入](../../tools/ci/esp-idf-python312-ubuntu24.txt) · [构建工具](../../tools/ci/wheel-build-python312-ubuntu24.txt)
+
+离线复装时，预置 SDK 和工具链，并将构建工具及相应框架的原始 wheel、源归档放入本地目录。从包含这些文件的机器运行 `PIP_NO_INDEX=1 PIP_FIND_LINKS=/path/to/archives bash tools/ci/native-environment.sh zephyr "$sdk"`。缺件或校验失败时脚本退出。`v0.4.0` 的历史复建使用对应标签及其已有记录，历史回执保留原依赖身份。
+
+ESP-IDF v5.4.2 的宿主约束保留 `cryptography 44.0.3`、`ecdsa 0.19.2` 和 `urllib3 1.26.20`。已知受影响功能包括部分证书及密文处理、P-256 私钥签名以及部分 HTTP 场景。此模型运行本仓已固定的工程与输入，禁用 IDF 组件管理，托管运行使用只读仓库权限。涉及外部网络输入或生产密钥的用途需由产品安全负责人另审。SDK 维护者负责在上游约束允许后迁移依赖并重跑两个原生模型与两条独立发行构建。相关公告按所用版本复核。[PyCA 公告](https://osv.dev/vulnerability/GHSA-537c-gmf6-5ccf) · [python-ecdsa 公告](https://osv.dev/vulnerability/GHSA-wj6h-64fc-37mp) · [urllib3 公告](https://osv.dev/vulnerability/GHSA-8988-9cw3-xx77)
