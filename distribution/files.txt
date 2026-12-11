@@ -332,6 +332,7 @@ xplat_engine/link_probes.py
 xplat_engine/manifest.py
 xplat_engine/notices.py
 xplat_engine/paths.py
+xplat_engine/plugin_actions.py
 xplat_engine/plugin_inputs.py
 xplat_engine/product.py
 xplat_engine/reference.py
@@ -341,5 +342,6 @@ xplat_engine/resolver.py
 xplat_engine/resource_claims.py
 xplat_engine/sdk/__init__.py
 xplat_engine/targets.py
+xplat_engine/tool_inputs.py
 xplat_engine/toolchain.py
 xplat_engine/workspace.py
