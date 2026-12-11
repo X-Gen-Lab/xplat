@@ -50,3 +50,10 @@ class ProductNoticesTests(unittest.TestCase):
             validate_image_notices(notice, "8051", plan, lock, selected, {})
         with self.assertRaisesRegex(ValueError, "SDCC object lacks reviewed notice terms"):
             validate_image_notices(notice, "8051", plan, lock, "sdcc-lib/mcs51.lib   [ extra.rel ]", {})
+
+    def test_unknown_linked_sdcc_runtime_requires_reviewed_notice_identity(self):
+        plan = {"build": {"backend": "sdcc"}}
+        lock = {"tools": {"libraries": {"mcs51.lib": "f" * 64}}}
+        selected = "sdcc-lib/mcs51.lib        [ crtstart.rel ]\n"
+        with self.assertRaisesRegex(ValueError, "SDCC runtime archive lacks reviewed notice terms: mcs51.lib"):
+            validate_image_notices(notice, "8051", plan, lock, selected, {})

@@ -44,10 +44,10 @@ def validate_image_notices(read_notice, image, plan, lock, link_map, notices):
         for obj, lib in objects.items():
             matching = [r for r in inventory["versions"] if lib in r["libraries"] and
                         tools["libraries"].get(lib) == r["libraries"][lib]]
-            if matching:
-                require(any(r["objects"].get(obj, {}).get("library") == lib for r in matching),
-                        f"{image}: SDCC object lacks reviewed notice terms: {lib}({obj})")
-                required.update(("SDCC-MCS51-runtime.json", *inventory["license_texts"]))
+            require(matching, f"{image}: SDCC runtime archive lacks reviewed notice terms: {lib}")
+            require(any(r["objects"].get(obj, {}).get("library") == lib for r in matching),
+                    f"{image}: SDCC object lacks reviewed notice terms: {lib}({obj})")
+            required.update(("SDCC-MCS51-runtime.json", *inventory["license_texts"]))
 
     missing = sorted(name for name in required if notices.get(name) != sha(read_notice(name)))
     require(not missing, f"{image}: product must include the reviewed notices from @xplat/licenses/: {', '.join(missing)}")
