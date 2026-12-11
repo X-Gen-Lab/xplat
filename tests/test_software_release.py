@@ -88,10 +88,12 @@ class ReleaseTests(unittest.TestCase):
 
     def test_governance_public_entry_can_delegate_to_verify_without_recursion(self):
         layout = Layout("4.2.1", "robot", "1.2.3")
-        governance = mock.Mock()
-        with tempfile.TemporaryDirectory() as work, mock.patch("engineering.release.software_release.Source") as source, \
-                mock.patch("engineering.release.software_release.generate") as generate, \
-                mock.patch("engineering.release.software_release.run") as invoke, mock.patch("engineering.governance.governance", governance):
+        with (tempfile.TemporaryDirectory() as work,
+              mock.patch("engineering.release.software_release.Source") as source,
+              mock.patch("engineering.release.software_release.generate") as generate,
+              mock.patch("engineering.release.software_release.run") as invoke,
+              mock.patch("engineering.governance.governance.check") as check,
+              mock.patch("engineering.governance.governance.verify_assets") as verify_assets):
             assets = Path(work)
             for name in layout.published:
                 (assets / name).write_bytes(b"verified")
@@ -99,8 +101,8 @@ class ReleaseTests(unittest.TestCase):
             source.return_value.commit = "a" * 40
             generate.side_effect = lambda revision, directory, dest: dest.write_bytes(b"verified")
             verify("HEAD", assets)
-            governance.check.assert_called_once_with(ROOT, "a" * 40, "release")
-            governance.verify_assets.assert_called_once_with(assets, {"version": "4.2.1"}, "a" * 40)
+            check.assert_called_once_with(ROOT, "a" * 40, "release")
+            verify_assets.assert_called_once_with(assets, {"version": "4.2.1"}, "a" * 40)
             invoke.assert_not_called()
 
     def test_staging_requires_latest_successful_main_push_for_each_workflow(self):
