@@ -84,6 +84,10 @@ def receipt_path(plan, role):
     return f"evidence/governance/v{version}/{role}.json"
 
 
+def stage_receipt_path(plan, task, role):
+    return str(PurePosixPath(receipt_path(plan, role)).parent / "stages" / task / (role + ".json"))
+
+
 def distribution_authorization(tree, plan):
     """Read the rights decision committed with this candidate."""
     path = plan.get("distribution_authorization")
@@ -105,11 +109,12 @@ def distribution_authorization(tree, plan):
     return decision["state"]
 
 
-def same_reviewed_content(source, selected, plan):
+def same_reviewed_content(source, selected, plan, stages=()):
     git(selected.root, "merge-base", "--is-ancestor", source.revision, selected.revision)
     if source.revision == selected.revision:
         return
     allowed = {receipt_path(plan, role) for role in EVALUATORS}
+    allowed.update(stage_receipt_path(plan, task, role) for task in stages for role in ("review", "qa"))
     differences = {name for name in source.files.keys() | selected.files.keys()
                    if source.files.get(name) != selected.files.get(name)} - allowed
     require(not differences - {BACKLOG}, "reviewed inputs changed: " + ", ".join(sorted(differences - {BACKLOG})))
@@ -189,36 +194,14 @@ def policy(tree, previous):
                 f"invalid defect: {item['id']}")
         require(tree.read(item["evidence"]).strip(), f"missing defect evidence: {item['id']}")
         if item["state"] == "RISK_ACCEPTED":
-            require(item["severity"] == "P2" and tree.read(item["disposition"]).strip(),
+            disposition = item.get("disposition")
+            require(item["severity"] in {"P2", "P3"} and disposition and tree.read(disposition).strip(),
                     f"missing authorized risk disposition: {item['id']}")
         seen.add(item["id"])
     return plan, tasks, all_tasks
 
 
-def stage_receipt_path(plan, task, role):
-    return str(PurePosixPath(receipt_path(plan, role)).parent / "stages" / task / (role + ".json"))
-
-
-def stage_inputs(source, tree, plan, task):
-    git(tree.root, "merge-base", "--is-ancestor", source.revision, tree.revision)
-    old_plan = source.data(PLAN)
-    for field in ("schema", "version", "milestone", "baseline", "roles", "authorities", "qualification_scope"):
-        require(old_plan[field] == plan[field], f"reviewed stage policy changed: {field}")
-    path = plan.get("distribution_authorization")
-    if path is not None:
-        require(path == old_plan.get("distribution_authorization") and source.read(path) == tree.read(path),
-                "reviewed authorization decision changed")
-    def applicable(snapshot):
-        return {k: v for k, v in snapshot["criteria"].items() if task["id"] in v["tasks"]}
-    require(applicable(old_plan) == applicable(plan), "reviewed stage criteria changed")
-    old_task = next((t for t in source.data(BACKLOG)["tasks"] if t["id"] == task["id"]), None)
-    require(old_task and old_task["state"] in {"REVIEW", "DONE"} and dict(old_task, state="DONE") == task,
-            f"reviewed stage definition changed: {task['id']}")
-    for name in task["evidence"]:
-        require(source.read(name) == tree.read(name), f"reviewed stage evidence changed: {name}")
-
-
-def receipt(role, tree, plan, get_tree, task=None):
+def receipt(role, tree, plan, get_tree, task=None, stages=()):
     path = stage_receipt_path(plan, task["id"], role) if task else receipt_path(plan, role)
     doc = tree.data(path)
     require(set(doc) == {"schema", "role", "actor", "source_revision", "outcome", "checks"} and doc["schema"] == 1
@@ -226,10 +209,7 @@ def receipt(role, tree, plan, get_tree, task=None):
     require(doc["actor"] == plan["roles"][EVALUATORS[role]], f"wrong {role} actor")
     require(COMMIT.fullmatch(doc["source_revision"]), f"invalid {role} source revision")
     source = get_tree(doc["source_revision"])
-    if task:
-        stage_inputs(source, tree, plan, task)
-    else:
-        same_reviewed_content(source, tree, plan)
+    same_reviewed_content(source, tree, plan, stages)
     expected = ({"review", "qa"} if role == "release" else
                 {k for k, row in plan["criteria"].items() if row["evaluator"] == role
                  and (not task or task["id"] in row["tasks"])})
@@ -267,8 +247,7 @@ def check(root, revision, action):
     if rights is None:
         open_blockers = [d["id"] for d in plan["defects"] if d["state"] == "OPEN" and d["severity"] in ("P0", "P1")]
     else:
-        open_blockers = [d["id"] for d in plan["defects"] if d["severity"] in ("P0", "P1", "P2")
-                         and d["state"] not in {"CLOSED", "RISK_ACCEPTED"}]
+        open_blockers = [d["id"] for d in plan["defects"] if d["state"] not in {"CLOSED", "RISK_ACCEPTED"}]
     blocked_done = [d["id"] for d in plan["defects"] if d["id"] in open_blockers and d["task"] in done]
     require(not blocked_done, f"completed tasks have open blockers: {blocked_done}")
     roles = set()
@@ -277,7 +256,7 @@ def check(root, revision, action):
             applicable = {row["evaluator"] for row in plan["criteria"].values() if key in row["tasks"]}
             for role in sorted(applicable, key=tuple(EVALUATORS).index):
                 if len(done) < len(tasks) and stage_receipt_path(plan, key, role) in tree.files:
-                    receipt(role, tree, plan, at, tasks[key])
+                    receipt(role, tree, plan, at, tasks[key], tasks)
                 else:
                     roles.add(role)
     if action in {"candidate", "release"}:

@@ -117,6 +117,28 @@ class PromotionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "P2-risk"):
             self.gate("candidate")
 
+    def test_recovery_requires_p3_closure_or_recorded_risk_disposition(self):
+        defect = dict(id="P3-risk", state="OPEN", severity="P3", task=self.task_ids[0],
+                      problem="fixture problem", evidence="evidence/testing/result.txt")
+        self.plan["defects"] = [defect]
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        self.assertIn("P3-risk", self.gate("status")["blockers"])
+        with self.assertRaisesRegex(ValueError, "P3-risk"):
+            self.gate("candidate")
+
+        defect["state"] = "RISK_ACCEPTED"
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "authorized risk disposition"):
+            self.gate("validate")
+
+        defect["disposition"] = "evidence/testing/risk-disposition.txt"
+        self.write(defect["disposition"], b"Synthetic disposition for the unit-test tree only.")
+        self.write("planning/iteration.json", self.plan)
+        self.commit()
+        self.assertNotIn("P3-risk", self.gate("validate")["blockers"])
+
     def test_absent_receipt_missing_evidence_and_spurious_task(self):
         with self.assertRaisesRegex(ValueError, "review.json"):
             self.gate("candidate")
@@ -218,15 +240,17 @@ class PromotionTests(unittest.TestCase):
             self.write(gate.stage_receipt_path(self.plan, task["id"], role), rec)
         task["state"] = "DONE"
         self.write("planning/backlog.json", self.backlog)
-        self.write("unrelated.c", b"int later_stage;")
-        self.commit()
+        accepted = self.commit()
         self.assertEqual(self.gate("status")["accepted"], [task["id"]])
         with self.assertRaisesRegex(ValueError, "review.json"):
             self.gate("candidate")
-        self.write(task["evidence"][0], b"scope changed after signoff")
-        self.commit()
-        with self.assertRaisesRegex(ValueError, "stage evidence changed"):
-            self.gate("status")
+        for name in (task["evidence"][0], "new.c", ".github/workflows/changed.yml"):
+            with self.subTest(changed=name):
+                self.git("reset", "--hard", accepted)
+                self.write(name, b"scope changed after signoff")
+                self.commit()
+                with self.assertRaisesRegex(ValueError, "reviewed inputs changed"):
+                    self.gate("status")
 
     def test_assets_require_correct_revision_scope_inventory_and_two_builds(self):
         revision = self.approve()
