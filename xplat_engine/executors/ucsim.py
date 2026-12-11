@@ -5,6 +5,8 @@ import re
 import shutil
 import subprocess
 
+from xplat_engine.fixture import model_access
+
 SPACES = {
     "data":  ("", "iram", {"DSEG", "OSEG"}),
     "idata": ("", "iram", {"ISEG"}),
@@ -61,7 +63,31 @@ def replay_cases(config, stage):
     return cases
 
 
-def run_case(case, config, link_map, region, runner, image, env):
+def fixture_buffers(plan, image, link_map, region):
+    access = model_access(plan)
+    result = {}
+    # The linker supplies an XDATA address. The owner's assembler declaration supplies
+    # the exact object extent, including the case where it is the final symbol in XSEG.
+    for name, grant in access["write_buffers"].items():
+        owner_sources = plan["packages"][grant["owner"]]["sources"]
+        sizes = []
+        pattern = rf"(?m)^_{re.escape(name)}::[ \t]*\n[ \t]+\.ds[ \t]+([0-9]+)[ \t]*$"
+        for index, source in enumerate(plan["sources"]):
+            if source in owner_sources:
+                asm = image.parent / "objects-sdcc" / f"unit{index}.asm"
+                sizes.extend(int(value) for value in re.findall(pattern, asm.read_text()))
+        base = symbol(link_map, "D", name, SPACES["xdata"][2])
+        if len(sizes) != 1 or not 0 < grant["bytes"] <= sizes[0]:
+            raise ValueError(f"{name}: fixture grant exceeds or lacks the owner's compiled XDATA object")
+        if base < region["origin"] or base + sizes[0] > region["origin"] + region["size"]:
+            raise ValueError(f"{name}: fixture object exceeds the selected XDATA region")
+        if any(first < base + sizes[0] and base < last for first, last in result.values()):
+            raise ValueError(f"{name}: overlapping fixture input objects")
+        result[name] = (base, base + grant["bytes"])
+    return result
+
+
+def case_commands(case, config, link_map, buffers):
     stop = symbol(link_map, "C", config.get("stop"))
     commands = []
     stops = []
@@ -72,9 +98,12 @@ def run_case(case, config, link_map, region, runner, image, env):
         data = transfer["bytes"]
         if not isinstance(data, list) or not data or not all(octet(item) for item in data):
             raise ValueError("uCsim vectors must contain octets")
-        base = symbol(link_map, "D", transfer["symbol"], SPACES["xdata"][2])
-        if base < region["origin"] or base + len(data) > region["origin"] + region["size"]:
-            raise ValueError("uCsim vector exceeds the selected XDATA region")
+        name = transfer["symbol"]
+        if not isinstance(name, str) or name not in buffers:
+            raise ValueError(f"uCsim vector needs a firmware-granted XDATA fixture buffer: {name!r}")
+        base, end = buffers[name]
+        if len(data) > end - base:
+            raise ValueError(f"uCsim vector exceeds the {end - base}-byte fixture grant for {name}")
         ready = symbol(link_map, "C", config.get("ready"))
         stops.append(ready)
         digits = " ".join(f"0x{i:02x}" for i in data)
@@ -93,11 +122,18 @@ def run_case(case, config, link_map, region, runner, image, env):
             raise ValueError("invalid uCsim observation space or octet")
         prefix, memory, areas = SPACES[space]
         address = symbol(link_map, prefix, name, areas)
+        if space == "xdata" and any(first <= address < end for first, end in buffers.values()):
+            raise ValueError(f"{name}: observations cannot alias a fixture input")
         if name in expected:
             raise ValueError(f"duplicate uCsim observation: {name}")
         expected[name] = value
         commands.append(f"expression /x {memory}[0x{address:x}]")
     commands.append("quit")
+    return commands, stops, expected
+
+
+def run_case(case, config, prepared, runner, image, env):
+    commands, stops, expected = prepared
     try:
         run = subprocess.run([runner, "-q", "-b", "-t", config["cpu"], "-c", "-", "app.ihx"],
                              input="\n".join(commands) + "\n", text=True, cwd=image, env=env,
@@ -126,8 +162,13 @@ def execute(plan, image, platform_root, env):
     runner = Path(runner).resolve()
     link_map = (image / "link.map").read_text()
     region = plan["hardware"]["memory"][plan["build"]["config"]["memory"]["xram"]]
-    cases = [run_case(case, config, link_map, region, runner, image, env)
-             for case in replay_cases(config, image.parent)]
+    upper_iram = plan["hardware"]["core"]["capabilities"].get("indirect_upper_iram")
+    if upper_iram is True and config["cpu"] not in ("C52", "52"):
+        raise ValueError("the linked 8052 core requires the C52 uCsim CPU model")
+    buffers = fixture_buffers(plan, image, link_map, region)
+    cases = replay_cases(config, image.parent)
+    prepared = [case_commands(case, config, link_map, buffers) for case in cases]
+    cases = [run_case(case, config, script, runner, image, env) for case, script in zip(cases, prepared)]
     version = subprocess.check_output([runner, "-v"], text=True, env=env, stderr=subprocess.STDOUT).strip()
     return {"passed": True, "level": "model", "executor": "ucsim", "version": version.rsplit(": ", 1)[-1],
             "executable_sha256": hashlib.sha256(runner.read_bytes()).hexdigest(), "cpu": config["cpu"], "cases": cases}

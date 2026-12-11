@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from xplat_engine.common import file_hash
+from xplat_engine.fixture import model_access
 from xplat_engine.manifest import ProjectError
 
 
@@ -28,6 +29,7 @@ def tool_identity(plan, env):
 
 
 def execute(plan, image, platform_root, env):
+    model_access(plan, ("esp32-s3-devkitc-1", "contract-v1"), peer=("uart.UART1",), observe=("uart.UART0",))
     files = plan["test"].get("files", {})
     if set(files) != {"probe", "vectors"} or files.get("probe") != "platform/ports/esp32s3/qemu_probe.py":
         raise ProjectError("ESP32-S3 executor requires the shipped UART probe")
@@ -35,6 +37,9 @@ def execute(plan, image, platform_root, env):
     if model.keys() != {"qemu", "rom"}:
         raise ProjectError("ESP32-S3 executor requires Espressif qemu-system-xtensa and its boot ROM")
     stage = image.parent
+    config = (stage / "native-project/sdkconfig").read_text().splitlines()
+    if "CONFIG_ESP_CONSOLE_UART_DEFAULT=y" not in config or "CONFIG_ESP_CONSOLE_UART_NUM=0" not in config:
+        raise ProjectError("ESP32-S3 fixture requires the native default UART0 boot console")
     vectors = stage / files["vectors"]
     observations = stage / "esp32s3-observations.json"
     result = subprocess.run([sys.executable, "-I", stage / files["probe"], "--qemu", model["qemu"],

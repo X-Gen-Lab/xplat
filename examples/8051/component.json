@@ -3,5 +3,6 @@
   "sources": ["check.c"], "headers": [],
   "dependencies": ["foundation.crc16"], "uses": [],
   "requires": {"memory.rom.octets": 1}, "provides": {},
+  "fixture_inputs": {"xp_packet": {"space": "xdata", "bytes": 19}},
   "abi": {"c_byte_bits": 8, "address_spaces": ["code", "data", "idata", "xdata"]}
 }

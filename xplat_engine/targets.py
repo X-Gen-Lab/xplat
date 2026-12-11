@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from .manifest import ProjectError, identifier, schema, strings
+from .manifest import ProjectError, fields, identifier, schema, strings
 
 
 @dataclass
@@ -39,6 +39,14 @@ def incompatible_abi(requires, abi):
     return None
 
 
+def hardware_claims(data, owner):
+    claims = data.get("hardware_claims", [])
+    if not isinstance(claims, list):
+        raise ProjectError(f"{owner}: hardware_claims must be a list")
+    for claim in claims:
+        fields(claim, {"resource"}, f"{owner} hardware_claims", {"frequency_hz", "requires", "source", "request"})
+
+
 def test_plan(spec, owner):
     if not isinstance(spec, dict) or "executor" not in spec:
         raise ProjectError(f"{owner}: test must declare an executor (or null)")
@@ -51,7 +59,7 @@ def target_declaration(inputs, name, origin, directory):
     data, owner = doc.data, doc.key
     schema(data, {"schema", "kind", "id", "board", "domain", "image", "backend", "config", "test"},
            1, owner, {"abi", "revision", "hardware", "manifests", "providers", "sources", "headers",
-                      "files", "archives", "include_dirs", "budget", "owner"})
+                      "files", "archives", "include_dirs", "budget", "owner", "hardware_claims"})
     if data["kind"] != "target":
         raise ProjectError(f"{owner}: expected kind target")
     for key in ("id", "board", "domain", "image", "backend"):
@@ -66,6 +74,7 @@ def target_declaration(inputs, name, origin, directory):
         raise ProjectError(f"{owner}: hardware must reference a board manifest")
     if not isinstance(data["config"], dict):
         raise ProjectError(f"{owner}: config must be an object")
+    hardware_claims(data, owner)
     test_plan(data["test"], owner)
     abi_properties(data.get("abi", {}), owner)
     for field in ("manifests", "sources", "headers", "include_dirs"):

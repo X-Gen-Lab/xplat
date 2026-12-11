@@ -53,8 +53,8 @@ class EngineIRTests(ProductFixture):
         provider = dict(schema=2, kind="provider", id="wire", version="1.0.0", sources=[],
                         headers=[], dependencies=[], uses=[], requires={}, provides={"sample": 1})
         for updates, message in [
-                ({"hardware_claims": 5}, "list on a provider"),
-                ({"kind": "component", "hardware_claims": []}, "list on a provider"),
+                ({"hardware_claims": 5}, "must be a list"),
+                ({"kind": "component", "hardware_claims": [{"resource": "gpio.TEST"}]}, "need a hardware package"),
                 ({"hardware_claims": [{"resource": "gpio.TEST", "owner": "other"}]}, "unknown.*owner"),
                 ({"hardware_claims": [{"resource": "gpio.TEST"}]}, "resource claims need a hardware package")]:
             with self.subTest(updates=updates):

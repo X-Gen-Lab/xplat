@@ -28,9 +28,8 @@
     {"resource": "gpio.PA2"},
     {"resource": "gpio.PA3"},
     {"resource": "gpio.PA5"},
-    {"resource": "timer.SYSTICK"},
-    {"resource": "clock.apb1", "frequency_hz": 16000000},
-    {"resource": "clock.cpu", "frequency_hz": 16000000}
+    {"resource": "irq.USART2"},
+    {"resource": "clock.apb1", "frequency_hz": 16000000}
   ],
   "uses": [
     "threads"

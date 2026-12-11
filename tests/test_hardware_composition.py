@@ -404,10 +404,11 @@ class HardwareCLITests(unittest.TestCase):
                 spec = read(project)
                 plan, _ = resolve(project, ROOT, target=target)
                 for resource in (pin, timer):
-                    self.assertEqual(plan["resource_assignments"][resource]["owner"], provider)
+                    owner = "target.g474-freertos" if resource == "timer.SYSTICK" else provider
+                    self.assertEqual(plan["resource_assignments"][resource]["owner"], owner)
                     spec["hardware"] = {"claims": [{"resource": resource, "owner": "product"}]}
                     project.write_text(json.dumps(spec))
-                    with self.assertRaisesRegex(ValueError, rf"{resource}: {provider} conflicts with product"):
+                    with self.assertRaisesRegex(ValueError, rf"{resource}: {owner} conflicts with product"):
                         resolve(project, ROOT, target=target)
                 self.assertEqual(plan["resource_assignments"]["clock." + clock]["owners"], [provider])
                 board = plan["hardware"]["board"]

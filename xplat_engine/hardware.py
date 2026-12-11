@@ -109,6 +109,10 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
     for pin, selector in indexed(soc["pins"], "gpio", where).items():
         integer(selector, 0, 65535, where + " " + pin)
     require(len(set(soc["pins"].values())) == len(soc["pins"]), f"{where}: duplicate pin selector")
+    interrupts = indexed(soc.get("interrupts", {}), "irq", where)
+    for key, vector in interrupts.items():
+        integer(vector, 0, 65535, where + " " + key)
+    require(len(set(interrupts.values())) == len(interrupts), f"{where}: duplicate interrupt selector")
     timer_ids = {"timer." + key for key in obj(soc["timers"], where + " timers")}
     for channel, route in indexed(soc["dma"], "dma", where).items():
         fields(route, ("requests",), (), where + " " + channel)
@@ -140,7 +144,9 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
             integer(presc, 1, 65536, where + " prescalers")
     selectors = {}
     for peripheral, spec in obj(soc["peripherals"], where).items():
-        require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", peripheral), f"{where}: invalid peripheral")
+        require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", peripheral) and
+                peripheral.partition(".")[0] not in ("gpio", "clock", "timer", "dma", "irq", "trigger"),
+                f"{where}: invalid or reserved peripheral resource {peripheral}")
         fields(spec, ("contract", "selector", "clock", "parameters", "pinmux"), ("provider", "baud_divider"), where + " " + peripheral)
         require(isinstance(spec["contract"], str) and re.fullmatch(r"[a-z][a-z0-9_.-]*@[1-9][0-9]*", spec["contract"])
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid contract or clock for {peripheral}")
@@ -241,7 +247,7 @@ def load_hardware(product_hw, target, inputs):
         part = read("part", board["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
         require(isinstance(part["package"], str) and part["package"], f"{where}: missing part package")
     soc = read("soc", (part or board)["soc"],
-               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"))
+               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts",))
     core = read("core", soc["core"], ("architecture", "capabilities"))
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))

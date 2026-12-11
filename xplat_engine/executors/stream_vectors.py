@@ -12,6 +12,7 @@ import time
 
 from xplat_engine.executors.link_avr import compile_probe
 from xplat_engine.link_probes import probe_file
+from xplat_engine.fixture import model_access
 from xplat_engine.manifest import read_document
 
 
@@ -117,9 +118,14 @@ def model_capture(runner, steps, plan, image, env):
 def execute(plan, image, platform_root, env):
     runner = plan["test"].get("runner")
     roles = {"posix": {"vectors"}, "simavr": {"vectors", "probe"}, "renode": {"vectors", "board"}}
-    if (set(plan["test"]) != {"executor", "runner", "files"} or not isinstance(runner, str) or runner not in roles
+    if (set(plan["test"]) - {"fixture"} != {"executor", "runner", "files"} or not isinstance(runner, str) or runner not in roles
             or set(plan["test"].get("files", {})) != roles[runner]):
         raise ValueError("stream-vectors expects posix, simavr or renode and its locked input roles")
+    if runner == "simavr":
+        model_access(plan, ("atmega328p-16mhz-ref", "contract-v1"), peer=("uart.USART0",), clocks=(("cpu", 16000000),))
+    elif runner == "renode":
+        model_access(plan, ("nucleo-g474re", "contract-v1"), peer=("uart.USART2",),
+                     clocks=(("cpu", 16000000), ("apb1", 16000000)))
     steps = steps_for(plan, image)
     captures = (posix_capture(steps, image / "app.elf", env) if runner == "posix"
                 else model_capture(runner, steps, plan, image, env))

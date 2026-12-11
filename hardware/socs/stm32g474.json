@@ -22,6 +22,7 @@
     "gpio.PA9": 9,
     "gpio.PA10": 10
   },
+  "interrupts": {"irq.SVCALL": 11, "irq.PENDSV": 14, "irq.SYSTICK": 15, "irq.USART2": 54},
   "dma": {
     "dma.DMA1_CH1": {
       "requests": [

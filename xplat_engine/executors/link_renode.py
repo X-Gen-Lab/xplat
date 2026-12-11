@@ -6,7 +6,11 @@ import sys
 from xplat_engine.link_probes import probe_file
 
 
+from xplat_engine.fixture import model_access
+
 def execute(plan, image, platform_root, env):
+    model_access(plan, ("nucleo-g474re", "contract-v1"), peer=("uart.USART2",), observe=("gpio.PA5",),
+                 clocks=(("cpu", 16000000), ("apb1", 16000000)))
     probe_file(plan, image, "board", "ports/g474/simulation/nucleo-g474re.repl")
     probe_file(plan, image, "vectors", "tests/vectors/link-v1.json")
     script = probe_file(plan, image, "probe", "runtime/tests/g474_renode.py")

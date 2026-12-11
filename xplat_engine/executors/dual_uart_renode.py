@@ -5,7 +5,11 @@ import subprocess
 import sys
 
 
+from xplat_engine.fixture import model_access
+
 def execute(plan, image, platform_root, env):
+    model_access(plan, ("nucleo-g474re", "contract-v1"), observe=("uart.USART1", "uart.USART2"),
+                 clocks=(("cpu", 16000000), ("apb1", 16000000), ("apb2", 16000000)))
     roles = {"probe": "platform/examples/hardware/dual-uart/check_model.py",
              "board": "platform/ports/g474/simulation/nucleo-g474re.repl"}
     if plan["test"].get("files") != roles:

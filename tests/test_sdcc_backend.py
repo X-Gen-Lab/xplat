@@ -56,7 +56,7 @@ class TargetLayoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             fixture = Path(work)
             with self.assertRaisesRegex(ValueError, "probe symbol"):
-                ucsim.run_case({"id": "invalid"}, {}, "", {}, None, fixture, {})
+                ucsim.case_commands({"id": "invalid"}, {}, "", {})
             (fixture / "vectors.json").write_text(json.dumps({
                 "schema": 1, "cases": [{"id": "one", "write": {}, "expect": []}] * 2}))
             with self.assertRaisesRegex(ValueError, "duplicate"):

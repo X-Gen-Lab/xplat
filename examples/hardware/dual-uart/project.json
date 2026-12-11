@@ -43,6 +43,7 @@
   "tests": {
     "g474-bare": {
       "executor": "dual-uart-renode",
+      "fixture": {"scope": "model", "shared": {"uart.USART1": "observe", "uart.USART2": "observe"}},
       "files": {
         "probe": "@xplat/examples/hardware/dual-uart/check_model.py",
         "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl"

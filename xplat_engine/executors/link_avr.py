@@ -8,6 +8,8 @@ import tempfile
 from xplat_engine.link_probes import probe_file
 
 
+from xplat_engine.fixture import model_access
+
 def compile_probe(source, output, env):
     """Build a host observation program against the selected simavr installation."""
     prefix = Path(env.get("XPLAT_SIMAVR_PREFIX", os.environ.get("XPLAT_SIMAVR_PREFIX", "/usr"))).resolve()
@@ -23,6 +25,8 @@ def compile_probe(source, output, env):
 
 
 def execute(plan, image, platform_root, env):
+    model_access(plan, ("atmega328p-16mhz-ref", "contract-v1"), peer=("uart.USART0",), observe=("gpio.PB5",),
+                 clocks=(("cpu", 16000000),))
     vectors = probe_file(plan, image, "vectors", "tests/vectors/link-v1.json")
     replay_source = probe_file(plan, image, "uart-probe", "ports/avr/uart_sim.c")
     timeout_source = probe_file(plan, image, "activity-probe", "runtime/tests/avr_activity.c")

@@ -6,16 +6,23 @@ import tempfile
 
 from xplat_engine.executors.link_avr import compile_probe
 from xplat_engine.link_probes import probe_file
+from xplat_engine.fixture import model_access
 
 
 def execute(plan, image, platform_root, env):
     spec = plan["test"]
     port = spec.get("port")
-    if set(spec) != {"executor", "port", "ddr", "value", "files"} or set(spec["files"]) != {"probe"}:
+    if set(spec) - {"fixture"} != {"executor", "port", "ddr", "value", "files"} or set(spec["files"]) != {"probe"}:
         raise ValueError("avr-pins expects one locked observer")
     if port not in ("B", "C", "D") or any(type(spec.get(k)) is not int or not 0 <= spec[k] <= 255
                                           for k in ("ddr", "value")):
         raise ValueError("avr-pins expects ATmega328P port B/C/D and octet ddr/value")
+    permit = model_access(plan, ("atmega328p-16mhz-ref", "contract-v1"), clocks=(("cpu", 16000000),))
+    pins = [key for key in (*permit["shared"], *permit["owns"]) if re.fullmatch(rf"gpio[.]P{port}[0-7]", key)]
+    model_access(plan, observe=pins)
+    mask = sum(1 << int(pin[-1]) for pin in pins)
+    if not mask or (spec["ddr"] | spec["value"]) & ~mask:
+        raise ValueError(f"port {port}: expected bits outside observed fixture pins")
     source = probe_file(plan, image, "probe", "examples/hardware/pin-output/probe.c")
     with tempfile.TemporaryDirectory(prefix="xplat-port-") as tmp:
         probe = Path(tmp) / "probe"
@@ -25,7 +32,7 @@ def execute(plan, image, platform_root, env):
     if len(readings) != 1:
         raise ValueError(f"simavr returned no unique port {port} observation")
     direction, latch, cycles = readings[0]
-    ddr, value = int(direction, 16), int(latch, 16)
+    ddr, value = int(direction, 16) & mask, int(latch, 16) & mask
     if (ddr, value) != (spec["ddr"], spec["value"]):
         raise ValueError(f"observed DDR{port}={ddr:#04x}, PORT{port}={value:#04x}, "
                          f"expected {spec['ddr']:#04x}, {spec['value']:#04x}")

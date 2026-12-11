@@ -12,5 +12,12 @@
   ],
   "requires": {},
   "provides": {},
+  "hardware_claims": [
+    {"resource": "uart.UART1"},
+    {"resource": "gpio.GPIO17"},
+    {"resource": "gpio.GPIO18"},
+    {"resource": "irq.UART1"},
+    {"resource": "clock.apb", "frequency_hz": 80000000}
+  ],
   "uses": []
 }

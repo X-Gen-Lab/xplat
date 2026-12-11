@@ -5,6 +5,7 @@ import re
 from .device_binding import static_initializer, uart_initializer
 from .hardware import check_rule, fields, integer, load_hardware, name, obj, require, scalar, tokens
 from .resource_claims import reserve
+from .fixture import permissions
 
 
 def matches(value, rule):
@@ -178,7 +179,8 @@ def allocate_claims(claims, model, where, allocations, bases):
             triggers[resource] = source.rsplit(".", 1)[0]
         else:
             fields(claim, ("owner", "resource"), (), at)
-            require(resource in soc["pins"] or resource in soc["peripherals"], f"{at}: unknown resource")
+            require(resource in soc["pins"] or resource in soc["peripherals"] or resource in soc.get("interrupts", {}),
+                    f"{at}: unknown resource")
         reserve(where, resource, owner, frequency, allocations, bases)
         allocations[resource].update(extra)
     for sink, parent in triggers.items():
@@ -224,7 +226,7 @@ def generate(devices, bindings, order, where):
     return {"generated/xp_devices.h": "\n".join(header), "generated/xp_devices.c": "\n".join(source)}
 
 
-def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None):
+def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None, fixture=None):
     model = model if model is not None else load_hardware(product_hw, target, inputs)
     board = model["board"]
     where = f"{board['id']}@{board['revision']}"
@@ -238,7 +240,14 @@ def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None
     require(isinstance(claims, list), f"{where}: expected resource claims list")
     provider_claims = [dict(claim, owner=owner) for owner, module in sorted(selected_modules.items())
                        for claim in module.get("hardware_claims", [])]
-    allocate_claims([*provider_claims, *claims], model, where, allocations, timers)
+    target_claims = [dict(claim, owner="target." + target["id"]) for claim in target.get("hardware_claims", [])]
+    fixture_claims = []
+    if fixture:
+        collides = fixture["id"] in devices or any(isinstance(entry, dict) and entry.get("owner") == fixture["id"]
+                    for entry in (*provider_claims, *target_claims, *claims))
+        require(not collides, f"{where}: firmware owner collides with {fixture['id']}")
+        fixture_claims = [dict(claim, owner=fixture["id"]) for claim in fixture["claims"]]
+    allocate_claims([*target_claims, *provider_claims, *claims, *fixture_claims], model, where, allocations, timers)
     edges = {key: row["after"] for key, row in devices.items()}
     for key, deps in edges.items():
         require(set(deps) <= devices.keys(), f"{where} {key}: unknown init dependencies {sorted(set(deps) - devices.keys())}")
@@ -246,6 +255,7 @@ def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None
         order = list(TopologicalSorter(edges).static_order())
     except CycleError as error:
         raise ValueError(f"{where}: initialization cycle {' -> '.join(error.args[1])}") from error
-    return {"hardware": model, "device_bindings": {"instances": devices, "ports": bindings},
+    return {**({"verification": permissions(fixture, allocations, selected_modules)} if fixture else {}),
+            "hardware": model, "device_bindings": {"instances": devices, "ports": bindings},
             "resource_assignments": dict(sorted(allocations.items())), "initialization": order,
             "generated": generate(devices, bindings, order, where)}

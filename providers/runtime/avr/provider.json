@@ -29,6 +29,7 @@
     {"resource": "gpio.PD1"},
     {"resource": "gpio.PB5"},
     {"resource": "timer.TC0"},
+    {"resource": "irq.TIMER0_COMPA"},
     {"resource": "clock.cpu", "frequency_hz": 16000000}
   ],
   "uses": []

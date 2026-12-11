@@ -25,6 +25,7 @@
     "avr": {
       "executor": "stream-vectors",
       "runner": "simavr",
+      "fixture": {"scope": "model", "shared": {"uart.USART0": "uart-peer"}},
       "files": {
         "vectors": "vectors.json",
         "probe": "@xplat/ports/avr/uart_sim.c"
@@ -33,6 +34,7 @@
     "g474-freertos": {
       "executor": "stream-vectors",
       "runner": "renode",
+      "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer"}},
       "files": {
         "vectors": "vectors.json",
         "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl"

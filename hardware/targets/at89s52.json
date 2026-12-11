@@ -13,5 +13,5 @@
     "generic_pointer_bits": 24, "code_pointer_bits": 16, "data_pointer_bits": 8,
     "idata_pointer_bits": 8, "xdata_pointer_bits": 16
   },
-  "test": {"executor": "ucsim", "cpu": "C52", "stop": "xp_test_halt", "status": "xp_test_status", "pass_value": 165}
+  "test": {"executor": "ucsim", "fixture": {"scope": "model"}, "cpu": "C52", "stop": "xp_test_halt", "status": "xp_test_status", "pass_value": 165}
 }

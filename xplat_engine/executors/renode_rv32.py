@@ -5,7 +5,26 @@ import shutil
 import subprocess
 
 
+from xplat_engine.fixture import model_access
+
+def linked_ram_address(plan, link_map, name, width):
+    # The GNU backend uses one section per C data object. Require the link map's
+    # input-section extent and its exported symbol to agree before reading RAM.
+    pattern = (rf"(?m)^ [.]s?(?:bss|data)[.]{re.escape(name)}\s+0x([0-9a-fA-F]+)\s+"
+               rf"0x([0-9a-fA-F]+)\s+[^\n]+\n[ \t]+0x([0-9a-fA-F]+)[ \t]+{re.escape(name)}$")
+    matches = re.findall(pattern, link_map)
+    if len(matches) != 1:
+        raise ValueError(f"{name}: RV32 probe needs a unique linked C data object")
+    start, size, address = (int(value, 16) for value in matches[0])
+    if start != address or width // 8 > size or not any(
+            region.get("usage") == "sram" and region["origin"] <= start and
+            start + size <= region["origin"] + region["size"] for region in plan["hardware"]["memory"].values()):
+        raise ValueError(f"{name}: RV32 probe exceeds the linked RAM object")
+    return address
+
+
 def execute(plan, image, platform_root, env):
+    model_access(plan, ("ch32v203c8t6-flash-ref", "cpu-memory-v1"))
     test = plan["test"]
     model = "platform/providers/hardware/ch32v203/cpu-memory.repl"
     if test.get("files") != {"model": model}:
@@ -15,6 +34,7 @@ def execute(plan, image, platform_root, env):
         raise ValueError("expected between one and sixteen symbol probes")
     commands = ["mach create", "machine LoadPlatformDescription @board.repl",
                 "sysbus LoadELF @app.elf", 'emulation RunFor "0.002"']
+    link_map = (image / "link.map").read_text()
     expected = {}
     for name, constraint in sorted(probes.items()):
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) or not isinstance(constraint, list) or len(constraint) != 2:
@@ -23,7 +43,8 @@ def execute(plan, image, platform_root, env):
         getters = {8: "ReadByte", 16: "ReadWord", 32: "ReadDoubleWord"}
         if type(width) is not int or width not in getters or type(value) is not int or not 0 <= value < 2**width:
             raise ValueError(f"invalid width or value for {name}")
-        commands.append(f'sysbus {getters[width]} `sysbus GetSymbolAddress "{name}"`')
+        address = linked_ram_address(plan, link_map, name, width)
+        commands.append(f"sysbus {getters[width]} 0x{address:x}")
         expected[name] = value
     renode = shutil.which("renode", path=env["PATH"])
     if not renode:

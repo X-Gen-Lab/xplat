@@ -18,6 +18,7 @@
   "tests": {
     "ch32v203": {
       "executor": "renode_rv32",
+      "fixture": {"scope": "model"},
       "files": {
         "model": "@xplat/providers/hardware/ch32v203/cpu-memory.repl"
       },

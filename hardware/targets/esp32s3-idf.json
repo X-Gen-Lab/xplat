@@ -3,9 +3,10 @@
   "kind": "target",
   "id": "esp32s3-idf",
   "board": "esp32-s3-devkitc-1",
-  "revision": "native-v1",
+  "revision": "contract-v1",
   "domain": "native-owned",
   "image": "app",
+  "owner": "native-owned",
   "backend": "native",
   "config": {
     "framework": "esp-idf",
@@ -17,11 +18,17 @@
       "esp_common"
     ]
   },
+  "hardware_claims": [
+    {"resource": "uart.UART0"},
+    {"resource": "gpio.GPIO43"},
+    {"resource": "gpio.GPIO44"}
+  ],
   "files": {
     "kconfig": "@xplat/providers/native/esp-idf/sdkconfig.defaults"
   },
   "test": {
     "executor": "esp32s3-qemu",
+    "fixture": {"scope": "model", "shared": {"uart.UART0": "observe", "uart.UART1": "uart-peer"}},
     "files": {
       "probe": "@xplat/ports/esp32s3/qemu_probe.py",
       "vectors": "@xplat/tests/vectors/link-v1.json"

@@ -33,6 +33,7 @@
     "gpio.PD1": 25,
     "gpio.PB5": 13
   },
+  "interrupts": {"irq.TIMER0_COMPA": 14},
   "dma": {},
   "timers": {
     "TC0": {

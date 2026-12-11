@@ -7,7 +7,8 @@ import re
 from .device_binding import check_descriptors
 from .manifest import (Inputs, ProjectError, contracts, fields, identifier, identifiers, release_version,
                        schema, strings)
-from .targets import (TargetCatalog, abi_properties, declaration, incompatible_abi,
+from .fixture import declaration as fixture_declaration
+from .targets import (TargetCatalog, abi_properties, declaration, hardware_claims, incompatible_abi,
                       test_plan)
 
 
@@ -40,7 +41,7 @@ def _catalog(project, target, inputs):
             module = declaration(inputs, ref, owner.origin, owner.path.parent, f"{owner.key} manifest {ref}")
             data, key = module.data, module.key
             schema(data, MODULE_FIELDS, 2, key,
-                   {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims"})
+                   {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims", "fixture_inputs"})
             name = data["id"]
             identifier(name, key)
             where = f"{key} ({name})"
@@ -57,13 +58,15 @@ def _catalog(project, target, inputs):
                 identifiers(data[field], f"{where} {field}")
             for field in ("requires", "provides"):
                 contracts(data[field], f"{where} {field}")
-            if "hardware_claims" in data:
-                claims = data["hardware_claims"]
-                if data["kind"] != "provider" or not isinstance(claims, list):
-                    raise ProjectError(f"{where}: hardware_claims must be a list on a provider")
-                for claim in claims:
-                    fields(claim, {"resource"}, f"{where} hardware_claims",
-                           {"frequency_hz", "requires", "source", "request"})
+            hardware_claims(data, where)
+            fixture_inputs = data.get("fixture_inputs", {})
+            if not isinstance(fixture_inputs, dict):
+                raise ProjectError(f"{where}: fixture_inputs must name firmware buffers")
+            for symbol, buffer in fixture_inputs.items():
+                fields(buffer, {"space", "bytes"}, f"{where} fixture input {symbol}")
+                if (not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol) or buffer["space"] != "xdata"
+                        or type(buffer["bytes"]) is not int or not 1 <= buffer["bytes"] <= 65536):
+                    raise ProjectError(f"{where}: invalid XDATA fixture input {symbol}")
             check_descriptors(data, where)
             abi_properties(data.get("abi", {}), where)
             if not isinstance(data.get("device_requires", {}), dict):
@@ -317,12 +320,16 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         _, key, source = inputs.reference(ref, desc.origin, desc.path.parent, desc.key)
         inputs.record(key, source)
         support[role] = key
+    test_owner = project_doc if target_spec["id"] in choices else desc
+    test = dict(choices.get(target_spec["id"], target_spec["test"]))
+    fixture = fixture_declaration(test)
     product_hardware = {"device_bindings": {}, "resource_assignments": [], "initialization": [], "generated": {}}
     if hardware is not None:
         from .devices import resolve_hardware
         product_hardware = resolve_hardware(project.get("hardware", {}), target_spec,
-                                            {m.data["id"]: m.data for m in modules}, inputs, model=hardware)
-    elif any(module.data.get("device_requires") or module.data.get("hardware_claims") for module in modules):
+                                            {m.data["id"]: m.data for m in modules}, inputs, model=hardware, fixture=fixture)
+    elif fixture or target_spec.get("hardware_claims") or any(
+            m.data.get("device_requires") or m.data.get("hardware_claims") for m in modules):
         raise ProjectError(f"{project_doc.key}: device requirements and resource claims need a hardware package")
     for key in product_hardware["generated"]:
         if not re.fullmatch(r"generated/[A-Za-z0-9_-]+\.[ch]", key):
@@ -338,8 +345,6 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         for field in ("sources", "headers"):
             files[field].extend(result[field])
         search.update(result.get("include_dirs", [str(PurePosixPath(k).parent) for k in result["headers"]]))
-    test_owner = project_doc if target_spec["id"] in choices else desc
-    test = dict(choices.get(target_spec["id"], target_spec["test"]))
     if "files" in test:
         if not isinstance(test["files"], dict):
             raise ProjectError(f"{test_owner.key}: test files must map roles to paths")

@@ -25,6 +25,7 @@
     },
     "avr": {
       "executor": "link_avr",
+      "fixture": {"scope": "model", "shared": {"uart.USART0": "uart-peer", "gpio.PB5": "observe"}},
       "files": {
         "vectors": "@xplat/tests/vectors/link-v1.json",
         "uart-probe": "@xplat/ports/avr/uart_sim.c",
@@ -34,6 +35,7 @@
     },
     "g474-freertos": {
       "executor": "link_renode",
+      "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer", "gpio.PA5": "observe"}},
       "files": {
         "vectors": "@xplat/tests/vectors/link-v1.json",
         "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl",

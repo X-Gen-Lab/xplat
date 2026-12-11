@@ -220,16 +220,12 @@
         "device_requires": {
           "type": "object"
         },
-        "hardware_claims": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "allOf": [
-              {"$ref": "hardware.schema.json#/$defs/claimFields"},
-              {"not": {"required": ["owner"]}}
-            ]
-          }
+        "fixture_inputs": {
+          "type": "object", "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+          "additionalProperties": {"type": "object", "required": ["space", "bytes"], "additionalProperties": false,
+            "properties": {"space": {"const": "xdata"}, "bytes": {"type": "integer", "minimum": 1, "maximum": 65536}}}
         },
+        "hardware_claims": {"$ref": "#/$defs/moduleClaims"},
         "device_bindings": {
           "type": "object",
           "propertyNames": {
@@ -269,9 +265,14 @@
             }
           }
         }
-      },
-      "if": {"required": ["hardware_claims"]},
-      "then": {"properties": {"kind": {"const": "provider"}}}
+      }
+    },
+    "moduleClaims": {
+      "type": "array", "uniqueItems": true,
+      "items": {"allOf": [
+        {"$ref": "hardware.schema.json#/$defs/claimFields"},
+        {"not": {"required": ["owner"]}}
+      ]}
     },
     "profile": {
       "type": "object",
@@ -374,6 +375,16 @@
             }
           ]
         },
+        "fixture": {
+          "type": "object", "required": ["scope"], "additionalProperties": false,
+          "properties": {
+            "scope": {"const": "model"},
+            "shared": {"type": "object", "additionalProperties": {"enum": ["observe", "uart-peer"]}},
+            "claims": {"$ref": "#/$defs/moduleClaims"},
+            "write_buffers": {"type": "object", "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+              "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 65536}}
+          }
+        },
         "files": {
           "$ref": "#/$defs/files"
         }
@@ -426,6 +437,7 @@
         "hardware": {
           "$ref": "#/$defs/path"
         },
+        "hardware_claims": {"$ref": "#/$defs/moduleClaims"},
         "abi": {
           "$ref": "#/$defs/abi"
         },

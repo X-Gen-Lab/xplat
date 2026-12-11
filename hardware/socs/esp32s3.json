@@ -10,12 +10,19 @@
     }
   },
   "pins": {
+    "gpio.GPIO43": 43,
+    "gpio.GPIO44": 44,
     "gpio.GPIO17": 17,
     "gpio.GPIO18": 18
   },
+  "interrupts": {"irq.UART1": 27},
   "dma": {},
   "timers": {},
   "peripherals": {
+    "uart.UART0": {
+      "contract": "device.uart@1", "selector": 0, "clock": "apb", "parameters": {},
+      "pinmux": {"tx": {"gpio.GPIO43": [0]}, "rx": {"gpio.GPIO44": [0]}}
+    },
     "uart.UART1": {
       "contract": "device.uart@1",
       "selector": 1,

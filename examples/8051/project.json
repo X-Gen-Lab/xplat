@@ -13,6 +13,7 @@
   "tests": {
     "at89s52": {
       "executor": "ucsim",
+      "fixture": {"scope": "model", "write_buffers": {"xp_packet": 19}},
       "cpu": "C52",
       "ready": "xp_test_ready",
       "stop": "xp_test_halt",

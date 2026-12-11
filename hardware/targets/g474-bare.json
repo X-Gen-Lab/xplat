@@ -52,6 +52,12 @@
   "test": {
     "executor": null
   },
+  "hardware_claims": [
+    {"resource": "irq.SVCALL"},
+    {"resource": "irq.PENDSV"},
+    {"resource": "irq.SYSTICK"},
+    {"resource": "irq.USART2"}
+  ],
   "sources": [
     "../../ports/g474/startup.c"
   ],
