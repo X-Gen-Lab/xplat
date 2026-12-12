@@ -16,12 +16,23 @@ from xplat_engine.backends.native.toolchain import probe_runtime
 from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, publish, require, sha
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import build_env
-from xplat_engine.model.native_sdk import IDF_TOOLS, RELEASES, activate, installation, registry_root, runtime_layout
+from xplat_engine.model.native_sdk import IDF_TOOLS, RELEASES, activate, installation, registration, registry_root, runtime_layout
 
 
 def list_sdks():
-    return [{"name": name, **release, "installed": (registry_root() / (name + ".json")).is_file()}
-            for name, release in RELEASES.items()]
+    """Read registration envelopes without running tools. Inspection probes the runtime."""
+    entries = []
+    for name, release in RELEASES.items():
+        row = {"name": name, **release, "installed": False, "status": "absent"}
+        if os.path.lexists(registry_root() / (name + ".json")):
+            try:
+                record = installation(name)
+            except (OSError, ValueError) as error:
+                row.update(status="invalid", error=str(error))
+            else:
+                row.update(status="registered", installed=True, identity_sha256=record["sha256"])
+        entries.append(row)
+    return entries
 
 
 def archive_digest(sdk, commit, env):
@@ -77,6 +88,11 @@ def idf_tools(root, sdk, env):
         match = re.search(tool["version_regex"], output)
         require(match and match[1] == release["name"], f"{name}: installed tool differs from SDK recommendation")
         item["version"] = match[1]
+        if name.endswith("-gdb") or name == "openocd-esp32":
+            patterns = ("bin/*-gdb*", "lib/xtensa_*.so") if name.endswith("-gdb") else ("share/openocd/scripts/**/*",)
+            item["files"] = {p.relative_to(root / name).as_posix(): observed.digest(p)
+                             for pattern in patterns for p in sorted((root / name).glob(pattern)) if p.is_file()}
+            require(item["files"], f"missing installed support files: {name}")
         if name.startswith("qemu-"):
             item["roms"] = {p.name: observed.digest(p) for p in sorted((root / name).rglob("esp*rom*.bin"))}
     observed.verify()
@@ -93,19 +109,20 @@ def observe(name, root):
     require((python.parent / "cmake").is_file() and (python.parent / "ninja").is_file(),
             f"{name}: install CMake and Ninja in the prepared Python environment")
     profiles, fingerprints = {}, {}
+    observed = ToolFiles(env)
     for board in release["targets"]:
         # Several RISC-V targets share exactly the same SDK tool definition and ABI probe.
         # Their target-specific compiler flags are checked against each configured plan.
         profile = sha(encoded(target_toolchain(sdk, board))) if framework == "esp-idf" else board
         if profile not in profiles:
             config = dict(framework=framework, sdk_commit=release["commit"], board=board)
-            tools, record = probe_runtime({"build": {"config": config}}, env, sdk, python, root / "tools")
+            tools, record = probe_runtime({"build": {"config": config}}, env, sdk, python, root / "tools",
+                                          observed=observed)
             if framework == "esp-idf":
                 require(tools["cc"].resolve().is_relative_to(root) and tools["cxx"].resolve().is_relative_to(root),
                         f"{name}: target {board} needs both compilers inside the prepared runtime")
                 require(not any(ref.startswith("-") for ref in record["sdk"]["gitlinks"]),
                         f"{name}: initialize IDF submodules before installing")
-            tools["observed"].verify()
             profiles[profile] = record
         fingerprints[board] = sha(encoded(profiles[profile]))
     if framework == "esp-idf":
@@ -117,7 +134,7 @@ def observe(name, root):
     base = next(iter(profiles.values()))
     compilers = {key: {name: record[name] for name in ("cc", "cxx", "ld", "compiler_programs", "sdk_toolchain")
                        if name in record} for key, record in profiles.items()}
-    return {
+    result = {
         "release": release, "version": version, "framework": framework,
         "host": [platform.system(), platform.machine()], "sdk": base["sdk"],
         "git_archive_sha256": archive_digest(sdk, release["commit"], env),
@@ -129,6 +146,8 @@ def observe(name, root):
         "sdk_tools": idf_tools(root, sdk, env) if framework == "esp-idf" else {},
         "cmake": base["cmake"], "ninja": base["ninja"], "compilers": compilers, "toolchains": fingerprints,
     }
+    observed.verify()
+    return result
 
 
 def copy_runtime(source, root, name):
@@ -161,13 +180,13 @@ def install(name, source, in_place=False):
     home.mkdir(parents=True, exist_ok=True)
     dest = home / (name + ".json")
     with file_lock(home / ("." + name + ".lock")):
-        require(not dest.exists(), f"{name} is already installed in {home}. Use sdk inspect to verify it")
+        require(not os.path.lexists(dest), f"{name} is already installed in {home}. Use sdk inspect to verify it")
         root = source if in_place else Path(tempfile.mkdtemp(prefix=name + "-", dir=home))
         try:
             if not in_place:
                 copy_runtime(source, root, name)
             identity = observe(name, root)
-            document = dict(schema=1, root=str(root), identity=identity, sha256=sha(encoded(identity)))
+            document = registration(root, identity)
             publish(dest, encoded(document))
             return {"name": name, "root": str(root), "sha256": document["sha256"]}
         except BaseException:
