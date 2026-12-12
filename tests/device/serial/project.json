@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "name": "serial-loop",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "app.serial",
+  "manifests": [
+    "component.json",
+    "@xplat/platform/contracts/device/serial/component.json",
+    "@xplat/platform/providers/device/cube-serial/provider.json"
+  ],
+  "providers": {"device.serial": "cube.serial"},
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "fixture": {"scope": "model"},
+      "files": {"model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"},
+      "probes": {"steps": [32, 6]}
+    }
+  }
+}

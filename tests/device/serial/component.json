@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "app.serial",
+  "version": "1.0.0",
+  "sources": ["app.c"],
+  "headers": [],
+  "dependencies": ["contract.serial"],
+  "requires": {"device.serial": 1},
+  "provides": {},
+  "uses": []
+}
