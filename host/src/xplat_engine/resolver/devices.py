@@ -220,7 +220,8 @@ def allocate_claims(claims, model, where, allocations, bases):
             triggers[resource] = source.rsplit(".", 1)[0]
         else:
             fields(claim, ("owner", "resource"), (), at)
-            require(resource in soc["pins"] or resource in soc["peripherals"] or resource in soc.get("interrupts", {}),
+            require(resource in soc["pins"] or resource in soc["peripherals"]
+                    or resource in soc.get("controllers", []) or resource in soc.get("interrupts", {}),
                     f"{at}: unknown resource")
         reserve(where, resource, owner, frequency, allocations, bases)
         allocations[resource].update(extra)

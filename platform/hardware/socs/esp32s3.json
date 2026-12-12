@@ -99,16 +99,8 @@
     "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1},
     "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1}
   },
+  "controllers": ["adc.ADC1", "mcpwm.CAPTURE0", "twai.TWAI0"],
   "peripherals": {
-    "adc.ADC1": {
-      "contract": "device.idf-adc@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
-    },
-    "mcpwm.CAPTURE0": {
-      "contract": "device.idf-capture@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
-    },
-    "twai.TWAI0": {
-      "contract": "device.idf-twai@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
-    },
     "uart.UART0": {
       "contract": "device.idf-uart@1",
       "provider": "esp-idf.io",

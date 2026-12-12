@@ -62,7 +62,9 @@ class OnboardTests(unittest.TestCase):
                 self.solve()
 
     def test_sdmmc_and_audio_can_coexist_with_ethernet(self):
-        av = {"provides": {}, "device_bindings": {}}
+        resources = ["usb.OTG_HS", "mipi.CSI", "mipi.DSI", "irq.USB_OTG", "irq.CSI", "irq.DSI",
+                     "irq.CSI_BRIDGE", "irq.DSI_BRIDGE", "isp.ISP", "irq.ISP", "ldo.LDO3", "ldo.LDO4"]
+        av = {"provides": {}, "device_bindings": {}, "hardware_claims": [{"resource": r} for r in resources]}
         self.modules["esp-idf.p4-av"] = av
         for route, suffix, pins, params, expected in (
                 ("audio", "i2s", "mclk bclk ws dout din", {"sample_rate": 16000}, [0, 13, 12, 10, 9, 11, 16000]),
@@ -81,6 +83,9 @@ class OnboardTests(unittest.TestCase):
             instance = result["device_bindings"]["instances"][route]
             self.assertEqual(instance["binding"]["values"], expected)
             self.assertEqual(result["resource_assignments"]["irq." + suffix.upper() + "0"], {"owner": route})
+
+        for resource in resources:
+            self.assertEqual(result["resource_assignments"][resource], {"owner": "esp-idf.p4-av"})
 
     def test_dynamic_allocations_are_budgeted_without_claiming_specific_channels(self):
         self.modules["esp-idf.emac"]["hardware_claims"] = [{"resource": "dma.DW_GDMA", "requires": {"units": 2}}]

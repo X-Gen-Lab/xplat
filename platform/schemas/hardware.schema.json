@@ -468,6 +468,7 @@
           }
         },
         "capabilities": {"$ref": "#/$defs/core/properties/capabilities"},
+        "controllers": {"type": "array", "items": {"$ref": "#/$defs/resource"}, "uniqueItems": true},
         "sdk_pools": {
           "type": "object", "propertyNames": {"pattern": "^(dma|irq|timer|rmt|pcnt)[.][A-Za-z0-9_]+$"},
           "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 65535}
