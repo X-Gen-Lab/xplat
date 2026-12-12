@@ -229,6 +229,13 @@ def load_hardware(product_hw, target, inputs):
     module = None
     if "module" in board:
         module = read("module", board["module"], ("part", "pins", "storage", "antenna"), ("reserved", "clocks"))
+        # Inherit only clocks physically supplied by the module. Explicit
+        # board values remain valid assertions and all clocks face SoC limits.
+        clocks = obj(board["clocks"], where + " board clocks")
+        for clock, hz in obj(module.get("clocks", {}), where + " module clocks").items():
+            integer(hz, 1, 2**32 - 1, f"{where} module clock {clock}")
+            actual = clocks.setdefault(clock, hz)
+            require(actual == hz, f"{where}: {clock}={actual!r} differs from {module['id']} clock {hz} Hz")
     part = None
     if module or "part" in board:
         part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))

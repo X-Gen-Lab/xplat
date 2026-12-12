@@ -4,7 +4,7 @@
   "id": "esp32-c5-devkitc-1",
   "revision": "v1.2",
   "module": "../../modules/esp32-c5-wroom-1-n8r8.json",
-  "clocks": {"apb": 40000000, "xtal": 48000000},
+  "clocks": {"apb": 40000000},
   "connectors": {
     "j1": {
       "3": "gpio.GPIO2",

@@ -4,7 +4,7 @@
   "id": "esp32-s2-saola-1",
   "revision": "v1.2",
   "module": "../../modules/esp32-s2-wrover.json",
-  "clocks": {"apb": 80000000, "xtal": 40000000},
+  "clocks": {"apb": 80000000},
   "connectors": {
     "j2": {
       "2": "gpio.GPIO0",
