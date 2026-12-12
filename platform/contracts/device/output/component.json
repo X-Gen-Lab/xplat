@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.output",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": ["xp_output.h"],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}
