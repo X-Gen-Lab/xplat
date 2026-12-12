@@ -4,6 +4,7 @@
 #include "gateway.h"
 #include "nvs_flash.h"
 #include "soc/soc_caps.h"
+#include "update.h"
 #include "xp_connection.h"
 #include "xp_devices.h"
 #include "xp_idf_network.h"
@@ -214,8 +215,21 @@ void app_main(void) {
     const xp_idf_stream bus = {&xp_port_robot_esp_bus, xp_idf_uart_read,
                                xp_idf_uart_write};
     esp_err_t startup = start(&task);
+    const esp_partition_t* running = esp_ota_get_running_partition();
+    esp_ota_img_states_t state;
+    bool pending = running &&
+                   esp_ota_get_state_partition(running, &state) == ESP_OK &&
+                   state == ESP_OTA_IMG_PENDING_VERIFY;
+    printf("OTA running=%s trial=%d healthy=%d\n",
+           running ? running->label : "none", pending, startup == ESP_OK);
+    fflush(stdout);
     esp_err_t trial = xp_idf_ota_resolve_trial(startup == ESP_OK);
     if (startup == ESP_OK && trial == ESP_OK) {
+        if (pending)
+            printf("OTA confirmed=%s\n", running->label);
+        esp_err_t update = robot_update_staged();
+        if (update != ESP_OK)
+            printf("OTA rejected error=%d\n", update);
         printf("Gateway ready nodes=%u timeout=%u\n", ROBOT_NODES,
                task.gateway.config.timeout_ms);
         printf("Gateway heap=%" PRIu32 " minimum=%" PRIu32 " stack_free=%u\n",

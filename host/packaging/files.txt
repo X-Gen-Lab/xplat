@@ -445,6 +445,8 @@ products/esp-robot-gateway/host-system.json
 products/esp-robot-gateway/host.json
 products/esp-robot-gateway/idf/component.json
 products/esp-robot-gateway/idf/main.c
+products/esp-robot-gateway/idf/update.c
+products/esp-robot-gateway/idf/update.h
 products/esp-robot-gateway/integrations.md
 products/esp-robot-gateway/linux/component.json
 products/esp-robot-gateway/linux/main.c
@@ -480,6 +482,7 @@ products/esp-robot-gateway/tests/openeth/openeth.c
 products/esp-robot-gateway/tests/openeth/openeth.py
 products/esp-robot-gateway/tests/openeth/prepare.py
 products/esp-robot-gateway/tests/openeth/sdkconfig.defaults
+products/esp-robot-gateway/tests/ota.py
 products/esp-robot-gateway/tests/product.py
 products/esp-robot-gateway/tests/shared.py
 products/esp-robot-gateway/tests/telemetry.json
