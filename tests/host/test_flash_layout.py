@@ -53,3 +53,29 @@ class FlashLayout(unittest.TestCase):
         self.rows[1]["bytes"] -= 32
         with self.assertRaisesRegex(ValueError, "two sufficiently"):
             self.validate()
+
+    def test_vendor_app_role_chip_elf_and_payload(self):
+        from xplat_engine.model.flash import validate_image
+        header = bytearray(24)
+        header[0], header[1], header[12], header[23] = 0xe9, 1, 5, 1
+        data = bytearray(256)
+        struct.pack_into("<I", data, 0, 0xabcd5432)
+        data[144:176] = hashlib.sha256(b"ELF").digest()
+        raw = header + struct.pack("<II", 0x3c000020, len(data)) + data + bytearray(16)
+        raw[-1] = 0xef
+        for byte in data:
+            raw[-1] ^= byte
+        raw.extend(hashlib.sha256(raw).digest())
+        expected = data[144:176].hex()
+        validate_image(raw, 5, app_elf_sha256=expected)
+        for chip, elf in [(5, None), (5, "0" * 64), (9, expected)]:
+            with self.assertRaises(ValueError):
+                validate_image(raw, chip, app_elf_sha256=elf)
+        for offset in (0, 1, 23, 29, 32, 90, -35, -33, -5):
+            changed = bytearray(raw)
+            changed[offset] ^= 1
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                validate_image(changed, 5, app_elf_sha256=expected)
+        for truncated in [raw[:32], raw[:10], raw + b"extra"]:
+            with self.assertRaises(ValueError):
+                validate_image(truncated, 5, app_elf_sha256=expected)

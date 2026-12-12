@@ -112,3 +112,24 @@ class ComponentPlan(unittest.TestCase):
         files["lib.c"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "checksums differ"):
             verify_registry(self.root, row)
+
+    def test_product_cannot_override_physical_default_or_unknown_disabled_symbol(self):
+        from xplat_engine.backends.native.configuration import check_idf_config, merged_defaults
+        (self.root / "base").write_text("CONFIG_LIMIT=0x10\n")
+        (self.root / "board").write_text("CONFIG_LIMIT=0x10\n")
+        (self.root / "feature").write_text("CONFIG_LIMIT=40\n")
+        layers = [{"owner": owner, "file": file} for owner, file in (
+            ("kconfig", "base"), ("board_defaults", "board"), ("product", "feature"))]
+        plan = {"esp_idf": {"layers": layers, "partitions": None, "overrides": ["CONFIG_LIMIT"]}}
+        with self.assertRaisesRegex(ValueError, "board_defaults"):
+            merged_defaults(plan, self.root)
+        layers.pop(1)
+        self.assertEqual(merged_defaults(plan, self.root)["CONFIG_LIMIT"], 40)
+        layers.pop()
+        plan["esp_idf"]["overrides"] = []
+        self.assertEqual(merged_defaults(plan, self.root, literals=True)["CONFIG_LIMIT"], "0x10")
+        (self.root / "base").write_text("# CONFIG_UNKNOWN is not set\n")
+        (self.root / "native-project").mkdir()
+        (self.root / "native-project/sdkconfig").write_text("")
+        with self.assertRaisesRegex(ValueError, "unknown Kconfig symbol"):
+            check_idf_config(plan, self.root, [])

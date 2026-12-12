@@ -7,7 +7,7 @@ import subprocess
 
 from xplat_engine.infrastructure.files import encoded, file_hash, require
 from xplat_engine.model.build import read_json
-from xplat_engine.model.flash import capacity, validate_layout
+from xplat_engine.model.flash import capacity, validate_image, validate_layout
 
 
 def idf_images(build_dir, image):
@@ -20,6 +20,9 @@ def idf_images(build_dir, image):
     settings = dict(args["flash_settings"])
     if settings["flash_size"] == "keep":
         settings["flash_size"] = config["ESPTOOLPY_FLASHSIZE"]
+    require(settings.get("flash_mode") == config["ESPTOOLPY_FLASHMODE"] and
+            settings.get("flash_freq") == config["ESPTOOLPY_FLASHFREQ"],
+            "flasher mode or clock differs from SDK configuration")
     roles = {}
     for role, item in args.items():
         if isinstance(item, dict) and "offset" in item and "file" in item:
@@ -54,6 +57,9 @@ def idf_images(build_dir, image):
         require(file_hash(image / entry["file"]) == entry["sha256"], "image changed during collection")
     require(description["app_elf"] == "xplat_native.elf", "wrong application ELF")
     shutil.copyfile(build_dir / description["app_elf"], image / "app.elf")
+    chip_id = config["IDF_FIRMWARE_CHIP_ID"]
+    validate_image((image / "bootloader.bin").read_bytes(), chip_id)
+    validate_image((image / "app.bin").read_bytes(), chip_id, app_elf_sha256=file_hash(image / "app.elf"))
     shutil.copyfile(build_dir.parent / "native-project/sdkconfig", image / "sdkconfig")
     (image / "flasher_args.json").write_bytes(encoded({"flash_settings": settings, "flash_files": flat}))
     (image / "flash-plan.json").write_bytes(encoded({"schema": 1, "chip": chip, "flash_settings": settings,
@@ -81,6 +87,9 @@ def inspect(plan, image, tools, env, report):
     # Do not add alias, dummy or load-copy section sizes to the physical totals.
     ram = {name: area["used"] for name, area in banks.items() if name in ("IRAM", "DRAM", "DIRAM")}
     segments = report["sections"]
+    loads = [s for s in segments if "LOAD" in s["flags"] and s["name"].startswith(
+        (".data", ".iram", ".dram", ".rtc", ".lp_", ".sram", ".ext_ram"))]
+    copies = {s["name"]: s["file_payload_bytes"] for s in loads}
     report.update(scope="ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
                   flash_bytes=sum(item["bytes"] for item in flash["images"]),
                   flash_capacity_bytes=capacity(flash["flash_settings"]["flash_size"]),
@@ -91,8 +100,9 @@ def inspect(plan, image, tools, env, report):
                   rtc_sections={s["name"]: s["size"] for s in segments if s["name"].startswith(".rtc")},
                   psram_bytes=plan.get("hardware", {}).get("storage", {}).get("psram_bytes"),
                   psram_enabled=config.get("SPIRAM", False),
-                  initialized_ram_copy_bytes=sum(s["file_payload_bytes"] for s in segments
-                                                 if s["name"].startswith((".data", ".dram", ".rtc.data"))),
+                  ram_load_segments=copies, ram_load_bytes=sum(copies.values()),
+                  ram_code_copy_bytes=sum(s["file_payload_bytes"] for s in loads if "CODE" in s["flags"]),
+                  initialized_ram_copy_bytes=sum(s["file_payload_bytes"] for s in loads if "DATA" in s["flags"]),
                   size_tool_image_bytes=layout["total_size"])
     if ram and all(name.startswith("Flash") or name in ram for name in banks):
         report["static_ram_bytes"] = sum(ram.values())

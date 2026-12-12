@@ -95,3 +95,31 @@ def validate_layout(entries, table, settings, raw_config):
         require(len(slots) >= 2 and all(p["bytes"] >= by_role["app"]["bytes"] for p in slots),
                 "rollback requires two sufficiently large OTA slots")
     return rows
+
+
+def validate_image(raw, chip_id, *, app_elf_sha256=None):
+    """Validate standard IDF images before packaging. Signed OTA has its own verifier."""
+    require(len(raw) >= 24 and raw[0] == 0xe9 and 1 <= raw[1] <= 16 and raw[23] == 1,
+            "missing ESP image header, segments or appended hash")
+    require(struct.unpack_from("<H", raw, 12)[0] == chip_id, "ESP image chip ID mismatch")
+    position, checksum = 24, 0xef
+    for index in range(raw[1]):
+        require(position + 8 <= len(raw), "truncated ESP image segment header")
+        size, = struct.unpack_from("<I", raw, position + 4)
+        position += 8
+        require(size % 4 == 0 and position + size <= len(raw), "truncated or invalid ESP image segment")
+        if index == 0:
+            app = size >= 256 and raw[position:position + 4] == struct.pack("<I", 0xabcd5432)
+            require(app == (app_elf_sha256 is not None), "ESP application descriptor does not match its role")
+            if app:
+                # esp_app_desc_t.app_elf_sha256 begins exactly 144 bytes into the descriptor.
+                require(raw[position + 144:position + 176].hex() == app_elf_sha256,
+                        "ESP application ELF digest mismatch")
+        for byte in raw[position:position + size]:
+            checksum ^= byte
+        position += size
+    end = (position + 16) & ~15
+    require(end + 32 == len(raw), "unexpected ESP image length or unsupported signature extension")
+    require(raw[position:end - 1] == bytes(end - 1 - position) and raw[end - 1] == checksum,
+            "ESP image padding or checksum mismatch")
+    require(hashlib.sha256(raw[:end]).digest() == raw[end:], "ESP image SHA-256 mismatch")

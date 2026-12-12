@@ -22,7 +22,7 @@ def native_config(plan):
     return config
 
 
-def kconfig_values(fragment):
+def kconfig_values(fragment, *, literals=False):
     values = {}
     for raw in fragment.read_text(encoding="utf-8-sig").splitlines():
         line = raw.strip()
@@ -33,9 +33,9 @@ def kconfig_values(fragment):
             match = re.fullmatch(r"(CONFIG_\w+)=(.*)", line)
             require(match, f"invalid native Kconfig assignment in {fragment.name}: {line}")
             value = match[2].strip()
-            if re.fullmatch(r"[+-]?[0-9]+", value):
+            if not literals and re.fullmatch(r"[+-]?[0-9]+", value):
                 value = int(value, 10)
-            elif re.fullmatch(r"0[xX][0-9a-fA-F]+", value):
+            elif not literals and re.fullmatch(r"0[xX][0-9a-fA-F]+", value):
                 value = int(value, 16)
             name = match[1]
         else:
@@ -52,20 +52,26 @@ def check_kconfig(fragment, effective):
         require(value == actual, f"native Kconfig {name}: requested {value!r}, effective {actual!r}")
 
 
-def merged_defaults(plan, stage):
+def merged_defaults(plan, stage, *, literals=False):
     """An explicit product override may replace a feature default, never a physical constraint."""
     options = plan["esp_idf"]
     overrides = set(options["overrides"])
-    result, owners = {}, {}
+    result, owners, raw = {}, {}, {}
     for layer in options["layers"]:
         owner = layer["owner"]
-        for symbol, value in kconfig_values(stage / layer["file"]).items():
+        path = stage / layer["file"]
+        if literals:
+            raw.update(kconfig_values(path, literals=True))
+        for symbol, value in kconfig_values(path).items():
             if symbol in owners and result[symbol] != value:
                 old = owners[symbol]
                 require(owner == "product" and symbol in overrides and old not in ("board_defaults", "soc_defaults"),
                         f"Kconfig conflict {symbol}: {old} and {owner} ({layer['file']})")
                 overrides.remove(symbol)
-            owners.setdefault(symbol, owner)
+            if owner in ("soc_defaults", "board_defaults"):
+                owners[symbol] = owner
+            else:
+                owners.setdefault(symbol, owner)
             result[symbol] = value
     require(not overrides, f"unused Kconfig overrides: {sorted(overrides)}")
     if options["partitions"]:
@@ -74,7 +80,7 @@ def merged_defaults(plan, stage):
             require(result.setdefault(symbol, value) == value, f"partition input conflicts with {symbol}")
     else:
         require(result.get("CONFIG_PARTITION_TABLE_CUSTOM") != "y", "missing frozen partition table")
-    return result
+    return {**result, **raw} if literals else result
 
 
 def check_idf_console(hardware, selected):

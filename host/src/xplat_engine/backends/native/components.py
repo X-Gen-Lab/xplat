@@ -64,7 +64,7 @@ def write_project(plan, stage, tools, args):
             part, stage, directory, prefix_map=f"-ffile-prefix-map={stage}=/XPLAT"))
     if spec["partitions"]:
         shutil.copyfile(stage / spec["partitions"], project / "partitions.csv")
-    values = merged_defaults(plan, stage)
+    values = merged_defaults(plan, stage, literals=True)
     (project / "sdkconfig.defaults").write_text("".join(f"{key}={val}\n" for key, val in values.items()))
     args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
                  "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"],
