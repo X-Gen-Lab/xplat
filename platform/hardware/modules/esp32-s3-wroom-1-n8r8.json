@@ -3,7 +3,7 @@
   "kind": "module",
   "id": "esp32-s3-wroom-1-n8r8",
   "part": "../parts/esp32-s3r8.json",
-  "storage": {"flash_bytes": 8388608, "psram_bytes": 8388608},
+  "storage": {"flash_bytes": 8388608, "psram_bytes": 8388608, "psram_mode": "octal"},
   "antenna": "pcb",
   "pins": [
     "gpio.GPIO0",

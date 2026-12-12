@@ -59,6 +59,25 @@ class ConsoleTests(unittest.TestCase):
             self.check()
         self.check(ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG='n')
 
+    def test_psram_must_use_the_module_bus_even_when_auto_detecting_density(self):
+        for chip, mode in [("esp32s3-idf55", "OCT"), ("esp32s2-idf", "QUAD"),
+                           ("esp32c5-idf", "QUAD"), ("esp32p4-idf", "HEX")]:
+            with self.subTest(chip=chip):
+                self.plan = self.load(chip)
+                options = dict(SPIRAM="y", SPIRAM_TYPE_AUTO="y", ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG="n")
+                self.check(**options, **{"SPIRAM_MODE_" + mode: "y"})
+                wrong = "OCT" if mode == "QUAD" else "QUAD"
+                for mismatch in ({}, {"SPIRAM_MODE_" + wrong: "y"}):
+                    with self.assertRaisesRegex(ValueError, "PSRAM.*SPIRAM_MODE_" + mode):
+                        self.check(**options, **mismatch)
+
+    def test_density_and_bus_constraints_are_independent(self):
+        with self.assertRaisesRegex(ValueError, "density"):
+            self.check(SPIRAM="y", SPIRAM_MODE_OCT="y", SPIRAM_TYPE_ESPPSRAM16="y")
+        self.plan = self.load('esp32c3-idf')
+        with self.assertRaisesRegex(ValueError, "without PSRAM"):
+            self.check(SPIRAM="y", SPIRAM_MODE_QUAD="y")
+
     def test_legacy_s3_protects_uart0_and_usb(self):
         self.plan = self.load('esp32s3-idf')
         self.check()

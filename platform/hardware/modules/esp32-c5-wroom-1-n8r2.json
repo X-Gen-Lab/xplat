@@ -3,7 +3,7 @@
   "kind": "module",
   "id": "esp32-c5-wroom-1-n8r2",
   "part": "../parts/esp32-c5hr2.json",
-  "storage": {"flash_bytes": 8388608, "psram_bytes": 2097152},
+  "storage": {"flash_bytes": 8388608, "psram_bytes": 2097152, "psram_mode": "quad"},
   "antenna": "pcb",
   "pins": [
     "gpio.GPIO0",

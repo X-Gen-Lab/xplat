@@ -4,7 +4,7 @@
   "id": "esp32-p4-function-ev-board",
   "revision": "v1.4",
   "part": "../../parts/esp32-p4-rev1.json",
-  "storage": {"flash_bytes": 16777216, "psram_bytes": 33554432},
+  "storage": {"flash_bytes": 16777216, "psram_bytes": 33554432, "psram_mode": "hex"},
   "clocks": {"apb": 90000000, "xtal": 40000000},
   "connectors": {
     "j1": {
