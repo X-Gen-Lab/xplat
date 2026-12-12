@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "diagnostic.io",
+  "version": "1.0.0",
+  "sources": ["devices.c"],
+  "headers": [],
+  "dependencies": ["contract.core"],
+  "requires": {"diagnostics.idf-instrument": 1},
+  "provides": {},
+  "uses": [],
+  "device_requires": {
+    "host": {"contract": "device.idf-uart@1", "params": {"baudrate": 115200}},
+    "peer": {"contract": "device.idf-uart@1", "params": {"baudrate": 115200}},
+    "strobe": {"contract": "device.idf-gpio@1", "params": {"output": true}},
+    "sense": {"contract": "device.idf-gpio@1", "params": {"output": false}},
+    "left": {"contract": "device.idf-i2c@1", "params": {}},
+    "right": {"contract": "device.idf-i2c@1", "params": {}},
+    "front": {"contract": "device.idf-spi@1", "params": {}},
+    "back": {"contract": "device.idf-spi@1", "params": {}},
+    "indicator": {"contract": "device.idf-pwm@1", "params": {}}
+  },
+  "esp_idf": {"priv_requires": ["esp_timer", "freertos"]}
+}
