@@ -37,7 +37,7 @@ def module_closures(plan):
                     pending.extend(managed[edge]["requires"])
     return closures
 
-def compiler_inputs(plan, stage):
+def compiler_inputs(plan, stage, *, managed_exports=None):
     """Map each translation unit to the staged files its module may consume."""
     packages = _packages(plan)
     headers = {stage / key for key in plan["headers"]}
@@ -53,7 +53,10 @@ def compiler_inputs(plan, stage):
         private = tuple(stage / path for path in part.get("priv_include_dirs", ()))
         # Even a relative include can cross the component boundary. Exclude every
         # nested private header from direct and transitive consumers.
-        published[name] = {header for header in owned if not any(root in header.parents for root in private)}
+        exposed = {header for header in owned if not any(root in header.parents for root in private)}
+        if managed_exports is not None and name in spec.get("managed", {}):
+            exposed = {header for header in exposed if any(root in header.parents for root in managed_exports[name])}
+        published[name] = exposed
     closures = module_closures(plan)
 
     def allowed(name):

@@ -100,6 +100,37 @@ class ComponentPlan(unittest.TestCase):
                 self.assertEqual(self.root / "private/internal/lib.h" in access[source], source == "lib.c")
                 self.assertIn(self.root / "include/api.h", access[source])
 
+    def test_managed_private_implementation_header_is_not_exported(self):
+        from xplat_engine.backends.inputs import compiler_inputs
+        from xplat_engine.backends.native.input_audit import managed_exports
+        vendor = self.root / "deps/a__lib"
+        wrapper = self.root / "native-project/components/a__lib"
+        (vendor / "include").mkdir(parents=True)
+        wrapper.mkdir(parents=True)
+        (wrapper / "include").symlink_to(vendor / "include", target_is_directory=True)
+        headers = ["deps/a__lib/private.h", "deps/a__lib/include/api.h"]
+        plan = {"modules": ["app"], "application": "app", "module_graph": {"app": []},
+                "packages": {"app": {"headers": [], "sources": ["app.c"]}},
+                "esp_idf": {"components": {"main": {"requires": [], "priv_requires": ["a__lib"]}},
+                            "managed": {"a__lib": {"root": "deps/a__lib", "headers": headers, "sources": ["lib.c"],
+                                                   "requires": [], "priv_requires": []}}},
+                "headers": headers, "sources": ["app.c", "lib.c"]}
+
+        def access(paths):
+            row = {"build_component_info": {"a__lib": {"include_dirs": paths}}}
+            (self.root / "project_description.json").write_text(json.dumps(row))
+            exports = managed_exports(plan, self.root, self.root)
+            return compiler_inputs(plan, self.root, managed_exports=exports)
+
+        result = access(["include"])
+        self.assertNotIn(vendor / "private.h", result["app.c"])
+        self.assertIn(vendor / "include/api.h", result["app.c"])
+        self.assertIn(vendor / "private.h", result["lib.c"])
+        self.assertIn(vendor / "private.h", access(["."])["app.c"])
+        self.assertNotIn(vendor / "include/api.h", access([])["app.c"])
+        with self.assertRaisesRegex(ValueError, "include escapes"):
+            access([".."])
+
     def test_registry_edges_must_reproduce_the_vendor_manifest(self):
         from xplat_engine.model.idf import _vendor_edges
         url = "https://components.espressif.com"
