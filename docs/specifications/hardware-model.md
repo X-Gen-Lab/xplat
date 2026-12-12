@@ -54,3 +54,27 @@ python3 engineering/quality/check_stm32_hardware.py --packs "$PACK_DIR" > hardwa
 - `irq.*` 的 `requires.priority` 为未移位 NVIC 数值。调用内核的中断声明 `kernel: true`，数值不得低于 Target 声明的 `kernel_priority_min`。同一时间基准的计数器和中断不得分属不同所有者。
 - G474 上 `adc.ADC1` 的 `requires.channel: 1` 同时独占 PA0。申请 `trigger.ADC1_INJECTED` 必须有有效触发源和已分配的计数器。DMA 申请继续使用 `request`，分配结果给出 mux 与 selector。
 - 有独立链接布局的 SDK 目标仅由 `layout` 决定静态窗口。其他目标可用 `memory.<name>` 及 `requires` 的 `bank`、`offset`、`bytes` 预留物理范围；DMA 预留可再指定 `width`，可缓存区必须同时声明 `cache: "maintenance"` 并按完整缓存行分配。预留用于解析冲突，实际段地址仍需在链接后验证。缓存清理和失效由驱动在交接缓冲区时执行。
+
+## 烧录与调试计划
+
+在源码检出根，先为 G474 安装已登记的 SDK，再在新的临时目录准备可复核的计划。探针序号仅作格式示例。
+
+```sh
+work=$(mktemp -d)
+python3 xplat.py build --project examples/stm32/project.json --target g474-cube --out-dir "$work/out"
+python3 xplat.py flash --target g474-cube --out-dir "$work/out" --probe openocd \
+    --device ABCD123400001234ABCD1234 --dry-run
+python3 xplat.py debug --target g474-cube --out-dir "$work/out" --probe renode \
+    --device nucleo-g474re --export-dir "$work/model" --dry-run
+```
+
+[探针表](../../platform/hardware/stm32-probes.json)按完整型号选择适配器。ST-LINK 的 24 位十六进制序号适用于 [OpenOCD](https://openocd.org/doc/html/Flash-Programming.html) 和 [STM32CubeProgrammer](https://www.st.com/resource/en/user_manual/dm00403500-stm32cubeprogrammer-stmicroelectronics.pdf)。[J-Link](https://kb.segger.com/J-Link_Commander) 使用十进制序号。前两种烧录工具分别选用 `openocd` 和 `cubeprogrammer`，J-Link 使用 `jlink`。OpenOCD 与 J-Link 也能导出 GDB 调试计划。模型调试使用 `renode` 以及板号，要求测试配置已锁定对应模型。
+
+CLI 校验当前不可变镜像、配置锁、Target、芯片、分区表、向量和二进制摘要。默认角色是 `app`，其他镜像需显式提供 `--role`。输出中的擦除区间按物理块向上取整，右端不含。可选的 `--export-dir` 须是构建目录之外的新目录，含 `operation.json`、固件及对应脚本。调试目录也含 VS Code 的 cppdbg 配置，需先启动计划对应的 GDB Server。模型联调可从该目录在两个终端分别执行以下命令。按 [Renode GDB 文档](https://renode.readthedocs.io/en/latest/debugging/gdb.html)连接后，在 GDB 中用 `break main` 和 `continue` 观察固件。
+
+```sh
+renode --disable-gui --console -p debug.resc
+arm-none-eabi-gdb -nx -iex 'set auto-load off' app.elf -ex 'target remote 127.0.0.1:3333'
+```
+
+所有 STM32 工位计划返回 `PLAN_ONLY` 并拒绝 `--execute`。生成计划不会打开端口，也不证明适配器版本、器件标识、保护状态、Bank 选项、读回或上板行为已通过。真实工位需独立核验这些条件并取得授权。

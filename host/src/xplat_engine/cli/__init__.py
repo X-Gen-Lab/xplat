@@ -167,7 +167,7 @@ def dispatch(argv, root=None):
     parser = argparse.ArgumentParser(prog="xplat", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for operation in ("flash", "monitor", "debug"):
-        commands.add_parser(operation, help=f"plan or run an ESP-IDF {operation} operation")
+        commands.add_parser(operation, help=f"plan {operation} or run an authorized ESP-IDF operation")
     commands.add_parser("idf", help="export or prepare ESP-IDF components")
     descriptions = {"resolve": "resolve a project into a frozen build plan", "graph": "show component dependencies",
                     "inspect": "inspect a built image or its memory use", "hardware": "list hardware descriptions",

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "parts": {
+    "stm32f103rbt6": {"openocd": "stm32f1x", "jlink": "STM32F103RB"},
+    "stm32f407vgt6": {"openocd": "stm32f4x", "jlink": "STM32F407VG"},
+    "stm32g071rbt6": {"openocd": "stm32g0x", "jlink": "STM32G071RB"},
+    "stm32g474ret6": {"openocd": "stm32g4x", "jlink": "STM32G474RE"},
+    "stm32h743zit6": {"openocd": "stm32h7x_dual_bank", "jlink": "STM32H743ZI"},
+    "stm32u575zit6q": {"openocd": "stm32u5x", "jlink": "STM32U575ZI"}
+  }
+}
