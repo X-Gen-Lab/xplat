@@ -313,8 +313,8 @@
       "id": "SUP-07",
       "severity": "P2",
       "task": "M8",
-      "problem": "受测原生构建环境中，4 种 Python 包版本命中已知公告，部分更新受 ESP-IDF 5.4.2 的版本上限约束",
-      "evidence": "engineering/ci/ci/native-environment.sh",
+      "problem": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "evidence": "engineering/ci/ci/run-native-offline.sh",
       "state": "BLOCKED"
     },
     {
@@ -887,7 +887,7 @@
     }
   ],
   "qualification_scope": {
-    "software": "v0.4.1 软件恢复候选",
+    "software": "v0.5.0 软件工程候选",
     "physical_hil": "BLOCKED",
     "production": "BLOCKED",
     "prerequisites": "engineering/governance/qualification.json"

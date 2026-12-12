@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the work graph and promote exactly the reviewed software and artifacts."""
 import argparse
+from datetime import date, datetime, timezone
 from functools import lru_cache
 import hashlib
 import json
@@ -278,7 +279,59 @@ def check(root, revision, action):
                 physical_hil=plan["qualification_scope"]["physical_hil"], production=plan["qualification_scope"]["production"])
 
 
-def verify_assets(directory, plan, revision):
+ACCEPTANCES = {"architect", "reviewer", "qa", "release_manager", "project_owner"}
+
+
+def asset_manifest(directory):
+    """Canonical, detached identity of the payloads. SHA256SUMS has its own commitment."""
+    rows = [{"name": path.name, "size": path.stat().st_size, "sha256": sha(path.read_bytes())}
+            for path in sorted(directory.iterdir()) if path.name != "SHA256SUMS"]
+    return (json.dumps(rows, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def verify_acceptance(root, revision, version, assets, run):
+    """Check the later, reviewed decision tree against the exact bytes being promoted.
+
+    The protected main workflow supplies the evidence commit. Its approval and
+    the approvers' authority must be confirmed by the project, not by this parser.
+    """
+    evidence = os.environ.get("XPLAT_APPROVAL_REVISION", "")
+    require(COMMIT.fullmatch(evidence) and revision != evidence, "later acceptance commit required")
+    git(root, "merge-base", "--is-ancestor", revision, evidence)
+    tree = Tree(root, evidence)
+    doc = tree.data(f"engineering/records/governance/v{version}/acceptance.json")
+    identity = {"candidate_commit": revision, "candidate_tree": git(root, "rev-parse", revision + "^{tree}").decode().strip(),
+                "asset_manifest_digest": sha(asset_manifest(assets))}
+    require(doc["version"] == version and doc["repository"] == "X-Gen-Lab/xplat"
+            and doc["sha256sums_digest"] == sha((assets / "SHA256SUMS").read_bytes())
+            and doc["workflow_run_id"] == run, "approval does not identify these builds")
+    require(doc["distribution_authorization"] == "APPROVED" and doc["supply_chain"] == "ACCEPTED"
+            and doc["release_authorization"] == "APPROVED", "outstanding project decisions")
+    today = datetime.now(timezone.utc).date()
+    require(isinstance(doc["residual_risks"], list), "invalid residual risks")
+    for risk in doc["residual_risks"]:
+        require(risk["owner"].strip() and risk["id"].strip() and risk["decision"] == "ACCEPTED"
+                and date.fromisoformat(risk["expires"]) >= today, "expired or undecided risk")
+    dispositions = {d["id"] for d in Tree(root, revision).data(PLAN)["defects"] if d["state"] == "RISK_ACCEPTED"}
+    require({d["id"] for d in doc["residual_risks"]} == dispositions
+            and len(dispositions) == len(doc["residual_risks"]), "risk disposition differs from candidate")
+    rows = doc["acceptances"]
+    require(isinstance(rows, dict) and set(rows) == ACCEPTANCES, "missing approval role")
+    actors = {}
+    for role, row in rows.items():
+        require(all(row[key] == value for key, value in identity.items()), f"{role} approval identity mismatch")
+        require(row["decision"] == "APPROVED" and row["qualification_scope"] == "software"
+                and row["review_scope"].strip() and row["approver"].strip()
+                and date.fromisoformat(row["decision_date"]) <= today, f"missing or invalid {role} approval")
+        actors[role] = row["approver"].strip().casefold()
+        record = row["evidence"]
+        body = tree.read(record["path"])
+        require(body.strip() and sha(body) == record["sha256"], f"unverified {role} decision evidence")
+    require(len({actors[r] for r in ("architect", "reviewer", "qa", "release_manager")}) == 4,
+            "engineering acceptance roles must be independent")
+
+
+def verify_assets(directory, plan, revision, *, root=ROOT):
     require(directory.is_dir() and not directory.is_symlink(), "missing regular asset directory")
     files = {}
     for member in directory.iterdir():
@@ -312,6 +365,7 @@ def verify_assets(directory, plan, revision):
     first = pair["first"]
     require(set(first) == {"sha256sums_sha256", "inventory_sha256"} and DIGEST.fullmatch(first["inventory_sha256"])
             and first["sha256sums_sha256"] == sha(sums), "independent builders do not identify these assets")
+    verify_acceptance(root, revision, plan["version"], directory, run)
 
 
 def main():

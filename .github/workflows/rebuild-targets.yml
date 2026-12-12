@@ -149,9 +149,9 @@ jobs:
             list="$RUNNER_TEMP/$target.sha256"
             (cd "$assets" && sha256sum *.whl xplat-platform-*.tar.gz) | cmp - "$list"
           done
-          python3 tests/independent/field_meter_qa.py --wheel "$assets"/*.whl --out "$RUNNER_TEMP/field-meter.json"
-          python3 tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl --out "$RUNNER_TEMP/installed"
-          python3 tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl \
+          "$RUNNER_TEMP/release-python/bin/python" tests/independent/field_meter_qa.py --wheel "$assets"/*.whl --out "$RUNNER_TEMP/field-meter.json"
+          "$RUNNER_TEMP/release-python/bin/python" tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl --out "$RUNNER_TEMP/installed"
+          "$RUNNER_TEMP/release-python/bin/python" tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl \
             --bundle "$assets"/xplat-platform-*.tar.gz --out "$RUNNER_TEMP/relocated"
       - name: Read rights decision for a publishable bundle
         id: rights

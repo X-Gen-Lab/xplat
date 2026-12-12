@@ -19,12 +19,15 @@ jobs:
   compare:
     name: Compare independent firmware locks and bytes
     needs: [first, second]
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - name: Require identical target inventories from both runners
         shell: bash
         env:
+          FIRST_STATUS: ${{ needs.first.result }}
+          SECOND_STATUS: ${{ needs.second.result }}
           FIRST: ${{ needs.first.outputs.inventory }}
           SECOND: ${{ needs.second.outputs.inventory }}
           SUMS_FIRST: ${{ needs.first.outputs.sums_digest }}
@@ -33,6 +36,7 @@ jobs:
           REVISION_SECOND: ${{ needs.second.outputs.revision }}
         run: |
           set -euo pipefail
+          [[ "$FIRST_STATUS" == success && "$SECOND_STATUS" == success ]]
           [[ "$REVISION_FIRST" =~ ^[a-f0-9]{40}$ && "$REVISION_FIRST" == "$REVISION_SECOND" && "$REVISION_FIRST" == "$GITHUB_SHA" ]]
           [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
           [[ "$SUMS_FIRST" =~ ^[a-f0-9]{64}$ && "$SUMS_FIRST" == "$SUMS_SECOND" ]]

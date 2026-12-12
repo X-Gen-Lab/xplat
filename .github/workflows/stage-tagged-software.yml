@@ -48,6 +48,7 @@ jobs:
           gh run download "$run" --name xplat-software-release --dir "$bundle"
           gh run download "$run" --name xplat-independent-rebuild --dir "$RUNNER_TEMP/rebuild"
           export XPLAT_REBUILD_RUN_ID="$run" XPLAT_REBUILD_RECEIPT="$RUNNER_TEMP/rebuild/builders.json"
+          export XPLAT_APPROVAL_REVISION="$GITHUB_SHA"
           python3 engineering/release/software_release.py --revision "$commit" --verify "$bundle"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"

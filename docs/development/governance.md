@@ -69,10 +69,12 @@ python3 engineering/governance/governance.py candidate --revision HEAD
 # 从相同修订成功的双重建 CI 下载的回执和 run ID
 export XPLAT_REBUILD_RECEIPT=/path/to/builders.json
 export XPLAT_REBUILD_RUN_ID=123456
+# 批准记录所在的受控 main 后继提交，当前检出仍为被晋级的候选
+export XPLAT_APPROVAL_REVISION=$(git rev-parse origin/main)
 python3 engineering/release/software_release.py --revision HEAD --verify /path/to/qualified-assets
 ```
 
-复建原生发行环境需 Ubuntu 24.04 x86-64、GNU C/C++、Binutils、Make、Git 和原生 CI 所列模型库。托管原生作业和发行组装使用固定 Ubuntu 镜像以及同一套签名软件包快照安装脚本。原生编译头目录、运行库与 SDK 内容仍由工程锁复核。CI 选用 CPython 3.12.16，GitHub Actions 对应的 Ubuntu 解释器归档 SHA-256 为 `dec61ed20cd3e71143f1642ef9966945dea8ae4f3e96b306205a710da4f2191a`。激活该解释器后，在当前提交分别准备 SDK 并运行以下命令。[原生 CI](../../.github/workflows/native-adapters.yml) · [软件包快照](../../engineering/ci/ci/ubuntu-snapshot.sh) · [CPython 发行归档](https://github.com/actions/python-versions/releases/tag/3.12.16-40260402378)
+复建原生发行环境需 Ubuntu 24.04 x86-64、GNU C/C++、Binutils、Make、Git 和原生 CI 所列模型库。托管原生作业和发行组装使用固定 Ubuntu 镜像以及同一套签名软件包快照安装脚本。原生编译头目录、运行库与 SDK 内容仍由工程锁复核。CI 选用 CPython 3.12.16，GitHub Actions 对应的 Ubuntu 解释器归档 SHA-256 为 `dec61ed20cd3e71143f1642ef9966945dea8ae4f3e96b306205a710da4f2191a`。在临时 Linux x86-64 工位使用 Docker、专用非 root 账号与不含凭据的独立检出。安装容器从受信输入取包，执行容器断网、只读挂载运行时与源码，使用临时目录及独占输出。[原生 CI](../../.github/workflows/native-adapters.yml) · [软件包快照](../../engineering/ci/ci/ubuntu-snapshot.sh) · [CPython 发行归档](https://github.com/actions/python-versions/releases/tag/3.12.16-40260402378)
 
 该宿主组合的安装脚本按各框架清单中的 PyPI 版本和 SHA-256 下载 wheel 或源归档，以单独冻结的 PEP 517 环境构建源归档，再离线安装，并复核厂商 SDK 的依赖约束。为离线恢复，可以预先缓存清单对应的 PyPI 文件并设置 pip 的 `PIP_NO_INDEX` 与 `PIP_FIND_LINKS`。其他宿主组合继续按 SDK 需求选择本机依赖，其安装结果以实际锁为准。[Zephyr Python 清单](../../engineering/ci/ci/zephyr-python312-ubuntu24.txt) · [ESP-IDF Python 清单](../../engineering/ci/ci/esp-idf-python312-ubuntu24.txt) · [构建依赖](../../engineering/ci/ci/wheel-build-python312-ubuntu24.txt)
 
@@ -81,11 +83,12 @@ work=$(mktemp -d)
 for pair in zephyr:zephyr-native esp-idf:esp32s3-idf; do
     framework=${pair%%:*}
     target=${pair#*:}
-    bash engineering/ci/ci/native-environment.sh "$framework" "$work/$framework"
-    (
-        . "$work/$framework/environment"
-        python3 engineering/release/release_matrix.py --capture-native "$target" --out "$work/receipts/$target"
-    )
+    bash engineering/ci/ci/provision-native.sh "$framework" "$work/$framework"
+    mkdir "$work/result-$framework"
+    bash engineering/ci/ci/run-native-offline.sh "$work/$framework" "$PWD" "$work/result-$framework" \
+        bash engineering/ci/ci/replay-native.sh "$framework"
+    mkdir -p "$work/receipts"
+    mv "$work/result-$framework/native-receipt" "$work/receipts/$target"
 done
 bash engineering/ci/ci/release-python.sh "$work/release-python" "$work/release-wheel-cache"
 XPLAT_PACKAGING_PYTHON="$work/release-python/bin/python" \
@@ -99,3 +102,13 @@ XPLAT_PACKAGING_PYTHON="$work/release-python/bin/python" \
 验证器要求被审提交是候选的祖先。受审树的唯一允许差异是当版的三份签收记录，及本迭代中 REVIEW 到 DONE 的状态登记。对 backlog 作字段级比较；任务内容、依赖或任何其他源码、文档、测试、工作流、计划的变动均须重新审查。候选资产的提交号、实测证据和 SHA256SUMS 在晋级时另外核验，以解决签收文件与自身 Git 提交号的循环依赖。归档复验所需的受审提交须存在于 Git 历史中。
 
 通过 Release Gate 后，主线合并、注解标签、公开资产和 GitHub 记录分别核验。拿到二进制、运行模型、具备上板资格或允许量产分别对应不同结论。源码库中的规则模板只有经 GitHub 读回为生效才可声称强制执行。[GitHub 同步和主线规则](../engineering/github-sync.md)
+
+## 绑定最终发行决定
+
+[准备脚本](../../engineering/ci/ci/provision-native.sh)接收框架名和新目录，产出只供本次构建使用的运行时。联网安装只接触引导脚本和 CA，解释器、工具和 Python 包须与固定摘要相符，SDK 须与声明的 Git 提交一致。不得在此工位提供签名材料或生产凭据。[断网入口](../../engineering/ci/ci/run-native-offline.sh)接收运行时、独立检出、专用输出目录和命令。任何非零退出均废弃本次输出，换空目录重建。首构建器额外运行安装与外移数据测试，消费摘要必须与组装结果相等。发行组装另需固定的跨编译、仿真和覆盖率工具，参见[双重建](../../.github/workflows/rebuild-targets.yml)。
+
+真实身份与授权由项目在受保护的 main 上复核。技术回执、签收、风险处置和公开发行授权分别取证。在已经满足原治理门的候选后继提交里，放入 `engineering/records/governance/v<完整版本>/acceptance.json` 及实际决定依据。文档含 repository、version、字符串 workflow_run_id、sha256sums_digest、distribution_authorization、supply_chain、release_authorization、residual_risks 和 acceptances。风险项逐一匹配该版台账的 RISK_ACCEPTED，含 id、owner、decision 和有效至当日 UTC 的 expires。无例外时为空数组。风险接受依据随候选中的 disposition 留档。
+
+五项签收键为 architect、reviewer、qa、release_manager、project_owner。每项含 candidate_commit、candidate_tree、asset_manifest_digest、review_scope、qualification_scope、approver、decision、decision_date 和 evidence。证据含相对 Git 路径 path 和实际 sha256。日期为 ISO 日历日期。仅 software 范围适用。分发、正式发行和角色决定须为 APPROVED，供应链及例外须为 ACCEPTED。实施方不得代签。签收证据须能查回实际有权人和原始决定。机器验证字段、版本、内容和摘要，审批真伪仍由项目核验。
+
+[晋级校验器](../../engineering/governance/governance.py)中的 `asset_manifest` 将 SHA256SUMS 以外的文件按名称排序，生成含 name、sha256、size 的紧凑 JSON 数组，键排序，末尾一个 LF。签收绑定该数组完整字节的 SHA-256。正式上传只接收受控 main 读出的后继证据及同一 SHA 的托管双构建。审批变更后重验，禁止用旧回执放行新资产。

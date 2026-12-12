@@ -11,6 +11,7 @@ for path in "$runtime" "$source_dir" "$out"; do
     [[ "$path" != / && "$path" != *,* ]]
 done
 [[ "$out/" != "$runtime/"* && "$out/" != "$source_dir/"* ]]
+[[ "$runtime/" != "$out/"* && "$source_dir/" != "$out/"* ]]
 # No job environment, writable tool cache, home, workspace parent or Docker socket is shared.
 exec docker run --pull=never --rm --network none --read-only --cap-drop ALL \
     --security-opt no-new-privileges --user "$(id -u):$(id -g)" \

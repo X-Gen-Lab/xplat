@@ -271,10 +271,15 @@ class PromotionTests(unittest.TestCase):
                         source_revision=revision, workflow_run_id="41", builders=dict(first=build, second=build.copy()))
 
         def verify():
-            gate.verify_assets(assets, self.plan, revision)
+            gate.verify_assets(assets, self.plan, revision, root=self.root)
         receipt = seal()
         self.write("builders.json", receipt)
         with patch.dict(os.environ, XPLAT_REBUILD_RECEIPT=str(self.root / "builders.json"), XPLAT_REBUILD_RUN_ID="41"):
+            with patch.dict(os.environ, XPLAT_APPROVAL_REVISION=""):
+                with self.assertRaisesRegex(ValueError, "acceptance commit"):
+                    verify()
+            packet = self.decision_fixture(revision, assets)
+            os.environ["XPLAT_APPROVAL_REVISION"] = self.commit_packet(packet)
             verify()
             receipt["builders"]["second"]["inventory_sha256"] = "b" * 64
             self.write("builders.json", receipt)
@@ -295,3 +300,49 @@ class PromotionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "qualification"):
                     verify()
                 qualification[key] = old
+
+    def commit_packet(self, packet):
+        self.write(f"engineering/records/governance/v{self.plan['version']}/acceptance.json", packet)
+        return self.commit()
+
+    def decision_fixture(self, revision, assets):
+        # Deliberately synthetic, scoped to the temporary Git repository.
+        rows = {}
+        for role in gate.ACCEPTANCES:
+            record = f"engineering/records/testing/{role}-fixture.txt"
+            raw = b"unit-test fixture only " + role.encode()
+            self.write(record, raw)
+            rows[role] = dict(candidate_commit=revision, candidate_tree=self.git("rev-parse", revision + "^{tree}"),
+                              asset_manifest_digest=sha(gate.asset_manifest(assets)), review_scope="test fixture",
+                              qualification_scope="software", approver="test-" + role,
+                              decision="APPROVED", decision_date="2001-01-01",
+                              evidence=dict(path=record, sha256=sha(raw)))
+        return dict(version=self.plan["version"], repository="X-Gen-Lab/xplat", workflow_run_id="41",
+                    sha256sums_digest=sha((assets / "SHA256SUMS").read_bytes()), acceptances=rows,
+                    distribution_authorization="APPROVED", supply_chain="ACCEPTED", release_authorization="APPROVED",
+                    residual_risks=[])
+
+    def test_later_decisions_are_bound_to_the_actual_candidate_and_builds(self):
+        revision = self.approve()
+        assets = self.root / "assets"
+        self.write("assets/fixture", b"fixture")
+        self.write("assets/SHA256SUMS", b"fixture manifest")
+        for key, value in (("candidate_commit", self.source), ("candidate_tree", "f" * 40),
+                           ("asset_manifest_digest", "0" * 64), ("decision", "PENDING"),
+                           ("qualification_scope", "physical"), ("approver", "test-reviewer"),
+                           ("decision_date", "2999-01-01"),
+                           ("evidence", {"path": "VERSION", "sha256": "f" * 64})):
+            packet = self.decision_fixture(revision, assets)
+            packet["acceptances"]["qa"][key] = value
+            with self.subTest(key=key), patch.dict(os.environ, XPLAT_APPROVAL_REVISION=self.commit_packet(packet)):
+                with self.assertRaises(ValueError):
+                    gate.verify_acceptance(self.root, revision, self.plan["version"], assets, "41")
+        for key, value in (("distribution_authorization", "PENDING"), ("release_authorization", "PENDING"),
+                           ("supply_chain", "BLOCKED"), ("workflow_run_id", "42"), ("sha256sums_digest", "e" * 64),
+                           ("residual_risks", [{"id": "fixture", "owner": "test", "decision": "ACCEPTED",
+                                                "expires": "2000-01-01"}])):
+            packet = self.decision_fixture(revision, assets)
+            packet[key] = value
+            with self.subTest(key=key), patch.dict(os.environ, XPLAT_APPROVAL_REVISION=self.commit_packet(packet)):
+                with self.assertRaises(ValueError):
+                    gate.verify_acceptance(self.root, revision, self.plan["version"], assets, "41")

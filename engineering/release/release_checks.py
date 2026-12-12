@@ -2,6 +2,7 @@
 """Select the latest complete main push checks for one exact software release commit."""
 import argparse
 import json
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -53,6 +54,31 @@ def require_job_results(workflow, revision, run_id, response):
             raise ValueError(f"{workflow}: required job did not succeed for run {run_id} at {revision}: {name}")
 
 
+def require_main_rules(effective):
+    """Require the live PR and CI protections before staging any release."""
+    policy = Path(__file__).resolve().parents[1] / "governance/main-ruleset.json"
+    expected = json.loads(policy.read_bytes())["rules"]
+    if not isinstance(effective, list):
+        raise ValueError("missing main rules")
+    for rule in expected:
+        candidates = [item for item in effective if item.get("type") == rule["type"]]
+        if not candidates:
+            raise ValueError(f"missing effective main rule: {rule['type']}")
+        if rule["type"] == "pull_request":
+            if not any(row.get("parameters", {}).get("dismiss_stale_reviews_on_push") is True
+                       and row["parameters"].get("required_review_thread_resolution") is True
+                       and row["parameters"].get("allowed_merge_methods") == ["merge"]
+                       and row["parameters"].get("required_approving_review_count", -1)
+                       >= rule["parameters"]["required_approving_review_count"] for row in candidates):
+                raise ValueError("effective main PR rules are weaker than required")
+        elif rule["type"] == "required_status_checks":
+            required = rule["parameters"]["required_status_checks"]
+            if not any(row.get("parameters", {}).get("strict_required_status_checks_policy") is True
+                       and all(check in row["parameters"].get("required_status_checks", []) for check in required)
+                       for row in candidates):
+                raise ValueError("missing strict GitHub Actions checks on main")
+
+
 def required_checks(repository, revision):
     if not re.fullmatch(r"[a-f0-9]{40}", revision) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repository):
         raise ValueError("invalid repository or revision")
@@ -67,6 +93,8 @@ def required_checks(repository, revision):
         require_job_results(workflow, revision, run_id, json.loads(result))
         ids[workflow] = run_id
         print(f"{workflow}: https://github.com/{repository}/actions/runs/{run_id}", file=sys.stderr)
+    rules = subprocess.check_output(["gh", "api", "-X", "GET", f"repos/{repository}/rules/branches/main"], text=True)
+    require_main_rules(json.loads(rules))
     return ids
 
 

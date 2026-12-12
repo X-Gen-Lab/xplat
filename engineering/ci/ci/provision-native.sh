@@ -6,7 +6,7 @@ runtime=${2:?new runtime directory}
 [[ "$framework" == esp-idf || "$framework" == zephyr ]]
 mkdir "$runtime"
 image=ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
-docker run -i --rm \
+docker run -i --rm --tmpfs /opt:rw,exec,nosuid,nodev,size=6g \
     -v "$(realpath "$(dirname "$0")"):/provision/engineering/ci/ci:ro" \
     -v /etc/ssl/certs/ca-certificates.crt:/tmp/xplat-bootstrap-ca.pem:ro \
     "$image" bash -seu -o pipefail -- "$framework" <<'BOOTSTRAP' | tar -C "$runtime" --no-same-owner -xf -

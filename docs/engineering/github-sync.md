@@ -40,6 +40,28 @@ python3 engineering/governance/github_plan.py --apply --repo OWNER/REPO
 
 ## 主线规则与仓库权限
 
-`engineering/governance/main-ruleset.json` 定义 main 的 GitHub 规则集，禁止删除和非快进改写，采用保留提交历史的 PR 合并，要求 GitHub Actions 的 `Host contracts and product package` 与 `Compare independent firmware locks and bytes` 两项通过。AI 复核按确切提交在 PR 留档。
+[主线规则模板](../../engineering/governance/main-ruleset.json)适用于 main，禁止删除和非快进改写，要求 PR、解决讨论、推送后撤销旧审查及更新到最新基线。模板没有旁路账号。单维护者阶段设置零张强制 GitHub 人工批准票，仍需独立工程 Review 和 QA。确认第二名具备合并审查资格的维护者并实测通过后，再把批准票数改为一。架构变更须附 ADR 或现有决定、模块负责人意见和准确的受审 SHA。
 
-2026-12-11 读回结果为 `main.protected=false`，仓库及 main 生效规则均为空，受限分支保护端点返回 HTTP 403 `Resource not accessible by integration`。SUP-05 需要有 Administration 写权限的仓库维护者部署并读回实际保护。启用独立账号审批前需确认可用审批人，设置必需检查前从实际执行结果读回名称及身份。现有 JSON 是拟应用规则，生效状态以 GitHub 为准。[拟应用规则](../../engineering/governance/main-ruleset.json) · [恢复证据](../../engineering/records/v0.4.1/convergence.md) · [仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)
+| 必需 GitHub Actions 检查 | 保证范围 |
+| --- | --- |
+| Host contracts and product package | 布局、依赖、契约、模型、产品和历史回放 |
+| Build searchable docs and check links | 离线文档生成及链接 |
+| upstream | 固定外部组件实际消费 |
+| Compare independent firmware locks and bytes | 两次完整构建、原生模型、安装及重定位、SDK、逐件摘要 |
+
+四项都绑定 GitHub Actions 应用 15368。比较任务在前置任务失败或跳过时必须失败。正式晋级另查[十个实际作业](../../engineering/release/release_checks.py)及有效规则。单独的[授权工作流](../../.github/workflows/qualification.yml)用于签收和分发资格，不能作为日常合并必需检查。
+
+实际生效需要管理员获得明确变更授权。先在同仓的授权 PR 核对检查名和应用，确认没有另一条同名或冲突规则，保存旧配置。无旧规则时才执行下方创建命令。已有规则改用审核过的差异和对应 ID，切勿重复创建。
+
+```sh
+repo=X-Gen-Lab/xplat
+gh api "repos/$repo/rulesets"
+gh api "repos/$repo/branches/main"
+gh api "repos/$repo/commits/$PR_HEAD/check-runs" --jq '.check_runs[] | [.name,.app.id,.conclusion]'
+# 只在项目方批准后由管理员执行
+gh api --method POST "repos/$repo/rulesets" --input engineering/governance/main-ruleset.json
+gh api "repos/$repo/rulesets/$ID"
+gh api "repos/$repo/rules/branches/main"
+```
+
+记录变更人、规则 ID、旁路范围、应用 ID 与各项返回值。采用 GitHub 规则洞察和受控测试 PR 观察缺失检查、过期分支、新提交和正常通过场景。禁止对 main 做破坏性试推。确认标签创建、更新、删除、同名 Release 及 Actions 写权限另有审计。未读回或存在旁路时保留 SUP-05。回退必须经授权恢复变更前记录。参考[仓库规则设置](https://github.com/X-Gen-Lab/xplat/settings/rules)与[恢复证据](../../engineering/records/v0.4.1/convergence.md)。

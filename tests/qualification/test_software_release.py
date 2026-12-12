@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 from engineering.release.c_sdk import write_archive
-from engineering.release.release_checks import latest, required_checks
+from engineering.release.release_checks import REQUIRED_JOBS, latest, require_main_rules, required_checks
 from engineering.release.release_matrix import _write_native_receipt, encoded, validate_native_records
 from engineering.release.release_layout import Layout, build_sdk, summaries, unpack_sdk
 from engineering.release.software_release import verify
@@ -115,6 +115,30 @@ class ReleaseTests(unittest.TestCase):
             check.assert_called_once_with(ROOT, "a" * 40, "release")
             verify_assets.assert_called_once_with(assets, {"version": "4.2.1"}, "a" * 40)
             invoke.assert_not_called()
+
+    def test_live_merge_rules_require_all_four_technical_signals(self):
+        path = ROOT / "engineering/governance/main-ruleset.json"
+        rules = json.loads(path.read_bytes())["rules"]
+        require_main_rules(rules)
+        checks = next(r for r in rules if r["type"] == "required_status_checks")
+        contexts = checks["parameters"]["required_status_checks"]
+        self.assertEqual(len(contexts), len(REQUIRED_JOBS))
+        for jobs in REQUIRED_JOBS.values():
+            self.assertEqual(sum(c["context"] in jobs and c["integration_id"] == 15368 for c in contexts), 1)
+        for rule in rules:
+            with self.assertRaisesRegex(ValueError, "missing effective"):
+                require_main_rules([item for item in rules if item != rule])
+        for key, value in (("dismiss_stale_reviews_on_push", False), ("strict_required_status_checks_policy", False),
+                           ("integration_id", 0), ("context", "Software candidate authorization and sign-off")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                changed = json.loads(path.read_bytes())["rules"]
+                for item in changed:
+                    params = item.get("parameters", {})
+                    if key in params:
+                        params[key] = value
+                    if key in {"integration_id", "context"} and "required_status_checks" in params:
+                        params["required_status_checks"][0][key] = value
+                require_main_rules(changed)
 
     def test_staging_requires_latest_successful_main_push_for_each_workflow(self):
         repo, rev = "X-Gen-Lab/xplat", "1" * 40
