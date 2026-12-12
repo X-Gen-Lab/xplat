@@ -1,3 +1,5 @@
+#include <stdbool.h>
+
 #include "qrcode.h"
 #include <stdio.h>
 
