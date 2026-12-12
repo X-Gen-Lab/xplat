@@ -6,7 +6,9 @@ from xplat_engine.resolver.device_binding import static_initializer, uart_initia
 from xplat_engine.catalog.hardware import check_rule, load_hardware
 from xplat_engine.catalog.pinmux import peripheral
 from xplat_engine.model.hardware import fields, integer, name, obj, require, scalar, tokens
-from xplat_engine.resolver.resource_claims import budget_pool, check_claimants, reserve
+from xplat_engine.resolver.resource_claims import (
+    budget_pool, check_claimants, check_interrupts, irq_options, reserve, reserve_window,
+)
 from xplat_engine.resolver.fixture import permissions
 
 
@@ -162,7 +164,8 @@ def timer_counts(spec, clock_hz, frequency, where):
     raise ValueError(f"{where}: unavailable divider for {frequency} Hz at {clock_hz} Hz")
 
 
-def allocate_claims(claims, model, where, allocations, bases):
+def allocate_claims(claims, model, where, allocations, bases, target):
+    windows = {}
     soc = model["soc"]
     triggers = {}
     dma_requests = {}
@@ -205,7 +208,7 @@ def allocate_claims(claims, model, where, allocations, bases):
                 require("frequency_hz" not in claim, f"{at}: frequency_hz needs a timer channel")
             match_requirements(options, claim.get("requires", {}), at)
         elif resource in soc["dma"]:
-            fields(claim, ("owner", "resource", "request"), (), at)
+            fields(claim, ("owner", "resource", "request"), ("requires",), at)
             request = claim["request"]
             require(isinstance(request, str) and request in soc["dma"][resource]["requests"],
                     f"{at}: unroutable DMA request {request!r}")
@@ -217,6 +220,30 @@ def allocate_claims(claims, model, where, allocations, bases):
                                  f"{owner} on {resource}")
             dma_requests[request] = owner, resource
             extra["request"] = request
+            route = soc["dma"][resource]
+            if "mux" in route:
+                extra.update(mux=route["mux"], selector=soc["dma_mux"][route["mux"]][request])
+            if "selector" in route:
+                extra["selector"] = route["selector"]
+            if "requires" in claim:
+                require("controller" in route, f"{at}: no DMA controller declared")
+                extra["buffer"] = reserve_window(model, target, claim, windows, at, controller=route["controller"])
+        elif resource.startswith("memory."):
+            fields(claim, ("owner", "resource", "requires"), (), at)
+            name(resource.removeprefix("memory."), at)
+            extra["window"] = reserve_window(model, target, claim, windows, at)
+        elif resource in soc.get("interrupts", {}) and "requires" in claim:
+            fields(claim, ("owner", "resource", "requires"), (), at)
+            extra = irq_options(claim, soc, target, at)
+        elif resource in soc.get("adc_channels", {}) and "requires" in claim:
+            fields(claim, ("owner", "resource", "requires"), (), at)
+            opts = claim["requires"]
+            fields(opts, ("channel",), (), at)
+            channel = integer(opts["channel"], 0, 65535, at + " channel")
+            pin = soc["adc_channels"][resource].get(str(channel))
+            require(pin in soc["pins"], f"{at}: unavailable ADC channel {channel}")
+            reserve(where, pin, owner, None, allocations, bases)
+            extra.update(channel=channel, pin=pin)
         elif resource in soc["triggers"]:
             fields(claim, ("owner", "resource", "source"), (), at)
             source = claim["source"]
@@ -231,6 +258,7 @@ def allocate_claims(claims, model, where, allocations, bases):
                     f"{at}: unknown resource")
         reserve(where, resource, owner, frequency, allocations, bases)
         allocations[resource].update(extra)
+    check_interrupts(model, allocations, where)
     for sink, parent in triggers.items():
         require(parent in bases or parent in allocations,
                 f"{where} {allocations[sink]['owner']} {sink}: unallocated trigger source {parent}")
@@ -300,7 +328,7 @@ def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None
         for claim in fixture_claims:
             require(isinstance(claim["resource"], str) and claim["resource"] not in model["soc"].get("sdk_pools", {}),
                     f"{where}: {fixture['id']} cannot claim an SDK pool")
-    allocate_claims([*target_claims, *provider_claims, *claims, *fixture_claims], model, where, allocations, timers)
+    allocate_claims([*target_claims, *provider_claims, *claims, *fixture_claims], model, where, allocations, timers, target)
     edges = {key: row["after"] for key, row in devices.items()}
     for key, deps in edges.items():
         require(set(deps) <= devices.keys(), f"{where} {key}: unknown init dependencies {sorted(set(deps) - devices.keys())}")

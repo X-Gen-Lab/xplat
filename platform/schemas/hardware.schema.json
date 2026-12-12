@@ -362,6 +362,7 @@
       ],
       "properties": {
         "divider_owner": {"const": "sdk"},
+        "interrupt": {"$ref": "#/$defs/resource"},
         "channels": {
           "type": "array",
           "items": {
@@ -517,6 +518,20 @@
           "type": "object", "propertyNames": {"pattern": "^irq[.][A-Za-z0-9_]+$"},
           "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 65535}
         },
+        "adc_channels": {
+          "type": "object", "propertyNames": {"pattern": "^adc[.][A-Za-z0-9_]+$"},
+          "additionalProperties": {
+            "type": "object", "minProperties": 1, "propertyNames": {"pattern": "^(0|[1-9][0-9]*)$"},
+            "additionalProperties": {"$ref": "#/$defs/resource"}
+          }
+        },
+        "dma_mux": {
+          "type": "object", "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {
+            "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/resource"},
+            "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 65535}
+          }
+        },
         "dma": {
           "type": "object",
           "propertyNames": {
@@ -529,6 +544,9 @@
               "requests"
             ],
             "properties": {
+              "controller": {"$ref": "#/$defs/id"},
+              "mux": {"$ref": "#/$defs/id"},
+              "selector": {"type": "integer", "minimum": 0, "maximum": 65535},
               "requests": {
                 "type": "array",
                 "items": {

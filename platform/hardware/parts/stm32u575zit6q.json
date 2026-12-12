@@ -21,7 +21,8 @@
           "blocks": 128,
           "bytes": 8192
         }
-      ]
+      ],
+      "security": "nonsecure"
     },
     "sram1": {
       "space": "unified",
@@ -31,7 +32,8 @@
       "dma": [
         "gpdma1"
       ],
-      "executable": true
+      "executable": true,
+      "security": "nonsecure"
     },
     "sram2": {
       "space": "unified",
@@ -41,7 +43,8 @@
       "dma": [
         "gpdma1"
       ],
-      "executable": true
+      "executable": true,
+      "security": "nonsecure"
     },
     "sram3": {
       "space": "unified",
@@ -51,7 +54,8 @@
       "dma": [
         "gpdma1"
       ],
-      "executable": true
+      "executable": true,
+      "security": "nonsecure"
     },
     "sram4": {
       "space": "unified",
@@ -61,7 +65,8 @@
       "dma": [
         "gpdma1"
       ],
-      "executable": true
+      "executable": true,
+      "security": "nonsecure"
     }
   },
   "pins": [

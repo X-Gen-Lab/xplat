@@ -82,21 +82,46 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         integer(vector, 0, 65535, where + " " + key)
     require(len(set(interrupts.values())) == len(interrupts), f"{where}: duplicate interrupt selector")
     timer_ids = {"timer." + key for key in obj(soc["timers"], where + " timers")}
+    controllers = set(tokens(soc.get("controllers", []), where + " controllers"))
+    for adc, channels in indexed(soc.get("adc_channels", {}), "adc", where).items():
+        require(adc in controllers and obj(channels, where), f"{where}: unknown ADC or empty channel list")
+        for number, pin in channels.items():
+            require(re.fullmatch(r"0|[1-9][0-9]*", number) and isinstance(pin, str) and pin in die_pins,
+                    f"{where}: invalid {adc} channel {number} or pin")
+    muxes = obj(soc.get("dma_mux", {}), where + " DMA selectors")
+    for mux, signals in muxes.items():
+        name(mux, where)
+        require(obj(signals, where), f"{where}: empty DMA mux {mux}")
+        for request, selector in signals.items():
+            integer(selector, 0, 65535, f"{where} {mux} {request} selector")
+        require(len(set(signals.values())) == len(signals), f"{where}: duplicate selector on {mux}")
     for channel, route in indexed(soc["dma"], "dma", where).items():
-        fields(route, ("requests",), (), where + " " + channel)
+        fields(route, ("requests",), ("controller", "mux", "selector"), where + " " + channel)
+        if "controller" in route:
+            name(route["controller"], where)
+        if "selector" in route:
+            integer(route["selector"], 0, 65535, where + " DMA selector")
+        if "mux" in route:
+            require(name(route["mux"], where) in muxes and "selector" not in route,
+                    f"{where}: unknown or conflicting DMA mux on {channel}")
         requests = tokens(route["requests"], where + " " + channel)
         active = []
         for request in requests:
             endpoint, dot, signal = request.rpartition(".")
-            require(dot and re.fullmatch(r"[A-Za-z0-9_]+", signal) and endpoint in die_peripherals | timer_ids,
+            require(dot and re.fullmatch(r"[A-Za-z0-9_]+", signal) and endpoint in die_peripherals | timer_ids | controllers,
                     f"{where} {channel}: unknown DMA request {request}")
-            if endpoint in soc["peripherals"] or endpoint in timer_ids:
+            if "mux" in route:
+                require(request in muxes[route["mux"]], f"{where}: no DMA selector for {request}")
+            if endpoint in soc["peripherals"] or endpoint in timer_ids | controllers:
                 active.append(request)
         route["requests"] = active
     for timer, spec in obj(soc["timers"], where).items():
         require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
-        fields(spec, ("channels", "clock", "parameters"), ("prescalers", "divider_owner", "complementary"),
+        fields(spec, ("channels", "clock", "parameters"), ("prescalers", "divider_owner", "complementary", "interrupt"),
                where + " " + timer)
+        if "interrupt" in spec:
+            require(isinstance(spec["interrupt"], str) and spec["interrupt"] in interrupts,
+                    f"{where}: unknown timer interrupt for {timer}")
         channels = tokens(spec["channels"], where + " " + timer)
         require(all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid channels or clock for {timer}")
@@ -251,7 +276,8 @@ def load_hardware(product_hw, target, inputs):
         part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
         require(isinstance(part["package"], str) and part["package"], f"{where}: missing part package")
     soc = read("soc", (part or board)["soc"],
-               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools", "capabilities", "controllers"))
+               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools",
+               "capabilities", "controllers", "dma_mux", "adc_channels"))
     core = read("core", soc["core"], ("architecture", "capabilities"))
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))

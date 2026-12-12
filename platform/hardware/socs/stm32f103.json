@@ -37,7 +37,14 @@
     "irq.USART2": 54,
     "irq.EXTI15_10": 56
   },
-  "dma": {},
+  "dma": {
+    "dma.DMA1_CH1": {
+      "controller": "dma1",
+      "requests": [
+        "adc.ADC1.regular"
+      ]
+    }
+  },
   "timers": {
     "SYSTICK": {
       "channels": [],
@@ -48,7 +55,8 @@
       "prescalers": [
         1,
         8
-      ]
+      ],
+      "interrupt": "irq.SYSTICK"
     }
   },
   "peripherals": {},

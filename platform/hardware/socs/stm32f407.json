@@ -41,7 +41,15 @@
     "irq.TIM6_DAC": 70,
     "irq.TIM7": 71
   },
-  "dma": {},
+  "dma": {
+    "dma.DMA2_STREAM0": {
+      "controller": "dma2",
+      "requests": [
+        "adc.ADC1.regular"
+      ],
+      "selector": 0
+    }
+  },
   "timers": {
     "SYSTICK": {
       "channels": [],
@@ -52,7 +60,8 @@
       "prescalers": [
         1,
         8
-      ]
+      ],
+      "interrupt": "irq.SYSTICK"
     }
   },
   "peripherals": {},
