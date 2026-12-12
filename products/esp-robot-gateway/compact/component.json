@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.compact",
+  "version": "1.0.0",
+  "sources": ["receive.c"],
+  "headers": [],
+  "dependencies": ["robot.submit", "robot.gateway", "contract.crc16"],
+  "requires": {"checksum.crc16": 1, "protocol.velocity.compact": 1},
+  "provides": {},
+  "uses": []
+}
