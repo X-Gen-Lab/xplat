@@ -90,7 +90,7 @@ def component_members(src):
     for name in ("CMakeLists.txt", "main/CMakeLists.txt", "main/component.json", "main/frame.cpp"):
         result[name] = src.blob(f"examples/native/esp-family/{name}")
     result["sdkconfig.defaults"] = src.blob("platform/providers/native/esp-idf/sdkconfig.defaults")
-    result["INTEGRATION.md"] = src.blob("docs/guides/esp-idf.md")
+    result["INTEGRATION.md"] = src.blob("engineering/release/esp-idf-component.md")
     for name, data in result.items():
         if "/tree/platform/" in name:
             require(data == src.blob(name.split("/tree/platform/", 1)[1]), "modified SDK source: " + name)
