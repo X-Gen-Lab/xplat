@@ -9,6 +9,7 @@ import shutil
 import signal
 import struct
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -23,6 +24,38 @@ FACTORY_FILES = {0: "bootloader/bootloader.bin", 0x8000: "partition_table/partit
                  0xe000: "ota_data_initial.bin", 0x10000: "xplat_s3_ota.bin"}
 
 
+def sources():
+    here = Path(__file__).resolve().parent
+    provider = here.parents[2] / "platform/providers/native/esp-idf/ota"
+    return {str(path.relative_to(here.parents[2])): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in [provider / "src/ota.c", provider / "include/xp_idf_ota.h",
+                         provider / "provider.json", here / "partitions.csv", here / "build.py", here / "check.py",
+                         here / "sdkconfig.defaults", here / "CMakeLists.txt", here / "main/main.c",
+                         here / "main/CMakeLists.txt"]}
+
+
+def verify_signature(public, image, *, reject=False):
+    command = [sys.executable, "-m", "espsecure", "verify_signature", "--version", "2",
+               "--keyfile", str(public), str(image)]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    log = result.stdout + result.stderr
+    if reject:
+        if (result.returncode == 0 or "Signature block 0 is not signed by the supplied key" not in log or
+                "Signature could not be verified with the provided key" not in log or "Traceback" in log):
+            raise ValueError(f"expected native signer mismatch: {log}")
+    elif result.returncode != 0:
+        raise ValueError(f"{image.name} signature verification failed: {log}")
+    print(f"PASS {image.name} {'rejected' if reject else 'verified'} by {public.name}", flush=True)
+
+
+def check_public(path, expected):
+    public = path.read_bytes().splitlines()
+    if (len(public) < 3 or public[0] != b"-----BEGIN PUBLIC KEY-----" or
+            public[-1] != b"-----END PUBLIC KEY-----" or
+            hashlib.sha256(base64.b64decode(b"".join(public[1:-1]), validate=True)).hexdigest() != expected):
+        raise ValueError("engineering key identity differs from manifest")
+
+
 def make_flash(build):
     factory = build / "factory"
     native = json.loads((factory / "flasher_args.json").read_bytes())
@@ -31,12 +64,14 @@ def make_flash(build):
             SDK_COMMITS[manifest["idf"]] != manifest["sdk_commit"] or manifest["rollback"] is not True or
             manifest["signed_update"] != "RSA-3072 engineering"):
         raise ValueError("unexpected model, SDK or signed update policy")
-    public = (build / "engineering-public.pem").read_bytes().splitlines()
-    if (len(public) < 3 or public[0] != b"-----BEGIN PUBLIC KEY-----" or
-            public[-1] != b"-----END PUBLIC KEY-----" or
-            hashlib.sha256(base64.b64decode(b"".join(public[1:-1]), validate=True)).hexdigest() !=
-            manifest["test_signer_spki_sha256"]):
-        raise ValueError("engineering key identity differs from manifest")
+    if manifest.get("source_sha256") != sources():
+        raise ValueError("OTA source identity differs from manifest")
+    public = build / "engineering-public.pem"
+    check_public(public, manifest["test_signer_spki_sha256"])
+    other = manifest["other_ready"]
+    check_public(build / "other-public.pem", other["signer_spki_sha256"])
+    if other["signer_spki_sha256"] == manifest["test_signer_spki_sha256"]:
+        raise ValueError("expected independent OTA engineering identities")
     if native["flash_settings"]["flash_size"] not in ("2MB", "keep") or manifest["flash_bytes"] != FLASH:
         raise ValueError("expected registered 2 MiB geometry")
     offsets = {int(k, 0): v for k, v in native["flash_files"].items()}
@@ -71,6 +106,15 @@ def make_flash(build):
                 hashlib.sha256(data[:-4096]).hexdigest() != expected["payload_sha256"] or
                 hashlib.sha256(data).hexdigest() != expected["sha256"]):
             raise ValueError(f"{stage} image identity or size mismatch")
+    foreign = (build / "other-ready.bin").read_bytes()
+    ready = (build / "ready.bin").read_bytes()
+    sector = bytes.fromhex(other["sha256"]) + foreign[-4096:]
+    base = (build / "base.bin").read_bytes()
+    if (hashlib.sha256(foreign).hexdigest() != other["sha256"] or
+            foreign[:-4096] != ready[:-4096] or foreign == ready or
+            sector != (build / "other-sector.bin").read_bytes() or sector not in base or
+            ready not in base or (build / "reject.bin").read_bytes() not in ready):
+        raise ValueError("embedded candidate or alternate signing sector mismatch")
     image = bytearray(b"\xff" * FLASH)
     for offset, limit in [(0, 0x8000), (0x8000, 0x9000), (0xe000, 0x10000), (0x10000, 0x100000)]:
         data = (factory / offsets[offset]).read_bytes()
@@ -81,17 +125,21 @@ def make_flash(build):
         if offset == 0x10000 and data != (build / "base.bin").read_bytes():
             raise ValueError("base image differs from factory bytes")
         image[offset:offset+len(data)] = data
+    for stage in ["base", "ready", "reject"]:
+        verify_signature(public, build / f"{stage}.bin")
+    verify_signature(build / "other-public.pem", build / "other-ready.bin")
+    verify_signature(public, build / "other-ready.bin", reject=True)
     print("PASS generated native table, MD5, image sizes/identities and 2 MiB layout", flush=True)
     return bytes(image)
 
 
-def wait_for_run(qemu, flash, log, expected):
+def wait_for_run(qemu, rom, flash, log, expected):
     expected = ("XP021 " + expected).encode()
-    cmd = [qemu, "-machine", "esp32s3", "-accel", "tcg,thread=single", "-display", "none", "-monitor", "none",
+    cmd = [qemu, "-L", str(rom.parent), "-machine", "esp32s3", "-accel", "tcg,thread=single", "-display", "none", "-monitor", "none",
            "-serial", f"file:{log}", "-drive", f"file={flash},if=mtd,format=raw"]
     with subprocess.Popen(cmd, stdout=subprocess.DEVNULL) as proc:
         try:
-            deadline = time.monotonic() + 480
+            deadline = time.monotonic() + 900
             while time.monotonic() < deadline and proc.poll() is None:
                 if log.exists() and expected in log.read_bytes():
                     proc.terminate()
@@ -115,10 +163,14 @@ def markers(log):
 
 
 def verify_store(build, raw, rejected):
+    if len(raw) != FLASH:
+        raise ValueError("persistent OTA flash size changed")
     for stage, slot in [("ready", "ota_1"), ("reject", "ota_0")]:
         signed = (build / f"{stage}.bin").read_bytes()
         if raw[SLOTS[slot]:SLOTS[slot]+len(signed)] != signed:
             raise ValueError(f"persisted {slot} differs from signed {stage} image")
+        if raw[SLOTS[slot]+len(signed):SLOTS[slot]+SIZE] != b"\xff" * (SIZE-len(signed)):
+            raise ValueError(f"persisted {slot} contains trailing data")
     observed = {}
     for offset in [0xe000, 0xf000]:
         seq, state, crc = struct.unpack_from("<I20xII", raw, offset)
@@ -130,6 +182,7 @@ def verify_store(build, raw, rejected):
         raise ValueError(f"persisted OTA states {observed}")
     if raw[0x1f0000:] != b"\xff" * 0x10000:
         raise ValueError("reserved tail was modified")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def main():
@@ -137,8 +190,15 @@ def main():
     ap.add_argument("build", type=Path)
     ap.add_argument("--records", type=Path, help="save all raw UART0 captures")
     ap.add_argument("--qemu", default="qemu-system-xtensa")
+    ap.add_argument("--rom", type=Path, help="path to esp32s3_rev0_rom.bin from the selected QEMU installation")
     args = ap.parse_args()
-    version = subprocess.check_output([args.qemu, "--version"], text=True).splitlines()[0]
+    qemu = Path(shutil.which(args.qemu) or args.qemu).resolve(strict=True)
+    rom = args.rom or qemu.parents[1] / "share/qemu/esp32s3_rev0_rom.bin"
+    if rom.name != "esp32s3_rev0_rom.bin":
+        raise ValueError("expected ESP32-S3 ROM filename")
+    identities = {path: hashlib.sha256(path.read_bytes()).hexdigest()
+                  for path in (qemu, rom, args.build / "manifest.json")}
+    version = subprocess.check_output([qemu, "--version"], text=True).splitlines()[0]
     print(version, flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         flash, log = Path(tmp) / "flash.bin", Path(tmp) / "uart0.log"
@@ -147,40 +207,45 @@ def main():
         desc = json.loads((args.build / "manifest.json").read_bytes())["stages"]
         expected = ["boot=base slot=ota_0 state=valid",
                     "cancelled incomplete invalid-write wrong-digest boot=unchanged",
+                    "other-signer=ESP_ERR_OTA_VALIDATE_FAILED boot-slot=ota_0",
                     "no-signature=ESP_ERR_OTA_VALIDATE_FAILED boot-slot=ota_0",
                     f"selected=ota_1 bytes={desc['ready']['size']}",
                     "boot=ready slot=ota_1 state=pending", "confirmed=ota_1 state=valid",
                     f"selected=ota_0 bytes={desc['reject']['size']}",
                     "boot=reject slot=ota_0 state=pending", "self-test=failed rollback=requested",
                     "boot=ready slot=ota_1 state=valid", "settled=ota_1 state=valid rejected=ota_0 state=invalid"]
-        wait_for_run(args.qemu, flash, log, expected[-1])
+        wait_for_run(qemu, rom, flash, log, expected[-1])
         actual = markers(log)
         if actual != expected:
             raise RuntimeError(f"native state sequence differs: {actual}")
         print("\n".join(actual))
-        verify_store(args.build, flash.read_bytes(), 3)
+        snapshots = {}
+        snapshots["update"] = verify_store(args.build, flash.read_bytes(), 3)
         # A new process uses the same persistent flash, checking the actual boot
         # decision after removing the emulated CPU and its RAM.
         cold_log = Path(tmp) / "cold.log"
-        wait_for_run(args.qemu, flash, cold_log, expected[-1])
+        wait_for_run(qemu, rom, flash, cold_log, expected[-1])
         if markers(cold_log) != expected[-2:]:
             raise RuntimeError("cold boot did not retain the stable slot")
-        verify_store(args.build, flash.read_bytes(), 3)
+        snapshots["cold"] = verify_store(args.build, flash.read_bytes(), 3)
         # Stop a second, fresh boot during the pending trial. No writes by
         # the host to otadata. IDF itself must mark the slot ABORTED.
         trial_log = Path(tmp) / "trial.log"
         recovery_log = Path(tmp) / "recovery.log"
         flash.write_bytes(fresh)
-        wait_for_run(args.qemu, flash, trial_log, expected[-4])
+        wait_for_run(qemu, rom, flash, trial_log, expected[-4])
         if markers(trial_log) != expected[:-3]:
             raise RuntimeError("did not stop the second trial before confirmation")
-        verify_store(args.build, flash.read_bytes(), 1)
+        snapshots["trial"] = verify_store(args.build, flash.read_bytes(), 1)
         recovered = [expected[-2], expected[-1].replace("invalid", "aborted")]
-        wait_for_run(args.qemu, flash, recovery_log, recovered[-1])
+        wait_for_run(qemu, rom, flash, recovery_log, recovered[-1])
         if markers(recovery_log) != recovered:
             raise RuntimeError("interrupted trial was not rolled back")
-        verify_store(args.build, flash.read_bytes(), 4)
+        snapshots["recovery"] = verify_store(args.build, flash.read_bytes(), 4)
         print("PASS interrupted pending trial automatically recovered from persistent flash")
+        if (any(hashlib.sha256(path.read_bytes()).hexdigest() != digest
+                for path, digest in identities.items()) or make_flash(args.build) != fresh):
+            raise ValueError("model tools or OTA inputs changed during the run")
         if args.records:
             args.records.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(log, args.records / "update-uart0.log")
@@ -189,6 +254,8 @@ def main():
             shutil.copyfile(recovery_log, args.records / "recovery-uart0.log")
             report = {
                 "scope": "esp32s3-qemu-signed-ota", "qemu": version, "accel": "tcg,thread=single",
+                "flash_sha256": snapshots,
+                "qemu_sha256": identities[qemu], "rom_sha256": identities[rom],
                 "check_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "manifest_sha256": hashlib.sha256((args.build / "manifest.json").read_bytes()).hexdigest(),
                 "uart0_sha256": {name: hashlib.sha256((args.records / name).read_bytes()).hexdigest()

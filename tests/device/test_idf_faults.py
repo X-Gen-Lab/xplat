@@ -33,3 +33,6 @@ class IDFProviderFaults(unittest.TestCase):
 
     def test_smp_publication_quiescence_and_reuse(self):
         self.exercise("runtime", "execution.c", ["esp_timer.h", "freertos/FreeRTOS.h", "freertos/task.h"])
+
+    def test_native_flash_abort_and_rollback_failures(self):
+        self.exercise("ota", "ota.c", ["esp_ota_ops.h", "sdkconfig.h", "mbedtls/sha256.h"])

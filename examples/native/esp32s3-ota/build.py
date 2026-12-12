@@ -9,13 +9,39 @@ import subprocess
 import sys
 import tempfile
 
-from check import SDK_COMMITS
+from check import SDK_COMMITS, sources, verify_signature
 
 HERE = Path(__file__).resolve().parent
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def identity(key, public):
+    subprocess.run(["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt",
+                    "rsa_keygen_bits:3072", "-out", key], check=True, stderr=subprocess.DEVNULL)
+    public.write_bytes(subprocess.check_output(["openssl", "pkey", "-in", key, "-pubout"]))
+    der = subprocess.check_output(["openssl", "pkey", "-in", key, "-pubout", "-outform", "DER"])
+    return hashlib.sha256(der).hexdigest()
+
+
+def other_signer(payload, output, temporary):
+    key = Path(temporary) / "other-key.pem"
+    public = output / "other-public.pem"
+    signer = identity(key, public)
+    image = output / "other-ready.bin"
+    subprocess.run([sys.executable, "-m", "espsecure", "sign_data", "--version", "2",
+                    "--keyfile", str(key), "--output", str(image), str(payload)], check=True)
+    verify_signature(public, image)
+    verify_signature(output / "engineering-public.pem", image, reject=True)
+    if image.read_bytes()[:-4096] != payload.read_bytes():
+        raise ValueError("untrusted candidate must use the identical ready payload")
+    # Only the final sector differs. Embed the SHA-256 of this exact image
+    # and its signature, keeping the base application within its OTA slot.
+    (output / "other-sector.bin").write_bytes(
+        bytes.fromhex(digest(image)) + image.read_bytes()[-4096:])
+    return {"signer_spki_sha256": signer, "sha256": digest(image)}
 
 
 def build(output):
@@ -30,25 +56,11 @@ def build(output):
         raise ValueError(f"unexpected ESP-IDF {version} {revision}")
     record = {"idf": version, "sdk_commit": revision, "target": "esp32s3", "flash_bytes": 2 * 1024 * 1024,
               "rollback": True, "signed_update": "RSA-3072 engineering", "stages": {}}
-    provider = HERE.parents[2] / "platform/providers/native/esp-idf/ota"
-    def sources():
-        return {str(path.relative_to(HERE.parents[2])): digest(path)
-                for path in [provider / "src/ota.c", provider / "include/xp_idf_ota.h",
-                             provider / "provider.json", HERE / "partitions.csv", HERE / "build.py", HERE / "check.py",
-                             HERE / "sdkconfig.defaults", HERE / "CMakeLists.txt", HERE / "main/main.c",
-                             HERE / "main/CMakeLists.txt"]}
-
     record["source_sha256"] = sources()
     work = output / "build"
     with tempfile.TemporaryDirectory() as temporary:
         key = Path(temporary) / "test-key.pem"
-        subprocess.run(["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt",
-                        "rsa_keygen_bits:3072", "-out", key], check=True, stderr=subprocess.DEVNULL)
-        public = subprocess.check_output(["openssl", "pkey", "-in", key, "-pubout"])
-        (output / "engineering-public.pem").write_bytes(public)
-        public_der = subprocess.check_output(["openssl", "pkey", "-in", key, "-pubout",
-                                               "-outform", "DER"])
-        record["test_signer_spki_sha256"] = hashlib.sha256(public_der).hexdigest()
+        record["test_signer_spki_sha256"] = identity(key, output / "engineering-public.pem")
         keys = Path(temporary) / "key.defaults"
         keys.write_text(f'CONFIG_SECURE_BOOT_SIGNING_KEY="{key}"\n')
         candidate = ""
@@ -57,7 +69,7 @@ def build(output):
                              f"SDKCONFIG={work / 'sdkconfig'}", "-D",
                              f"SDKCONFIG_DEFAULTS={HERE / 'sdkconfig.defaults'};{keys}",
                              "-D", f"XPLAT_STAGE={stage}", "-D", f"XPLAT_CANDIDATE={candidate}",
-                             "reconfigure"]
+                             "-D", f"XPLAT_OTHER={output / 'other-sector.bin'}", "reconfigure"]
             subprocess.run(command, cwd=HERE, check=True)
             subprocess.run(["cmake", "--build", str(work)], cwd=HERE, check=True)
             if sources() != record["source_sha256"]:
@@ -69,8 +81,9 @@ def build(output):
             payload = work / "xplat_s3_ota-unsigned.bin"
             if payload.read_bytes() != image.read_bytes()[:-4096]:
                 raise ValueError(f"{stage} signing altered the IDF payload")
-            subprocess.run([sys.executable, "-m", "espsecure", "verify_signature", "--version", "2",
-                            "--keyfile", str(output / "engineering-public.pem"), str(image)], check=True)
+            verify_signature(output / "engineering-public.pem", image)
+            if stage == "ready":
+                record["other_ready"] = other_signer(payload, output, temporary)
             record["stages"][stage] = {"size": image.stat().st_size, "sha256": digest(image),
                                        "payload_sha256": digest(payload)}
             candidate = str(image)
