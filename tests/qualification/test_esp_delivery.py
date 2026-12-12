@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from engineering.release.esp_matrix import check_flash_settings
 from engineering.release.esp_delivery import (
     archive, check_attempts, cold_builds, distinct_outputs, firmware_members, read_zip, sha, targets,
 )
@@ -65,6 +66,16 @@ class ESPDelivery(unittest.TestCase):
         b["builds"]["esp32-idf"]["attempt"] = a["builds"]["esp32-idf"]["attempt"]
         with self.assertRaisesRegex(ValueError, "repeated execution"):
             check_attempts(matrix, [a, b])
+
+    def test_delivery_rejects_an_inconsistent_spi_plan_or_disabled_gateway_rollback(self):
+        config = {"ESPTOOLPY_FLASHMODE": '"dio"', "ESPTOOLPY_FLASHFREQ": '"80m"', "ESPTOOLPY_FLASHSIZE": '"4MB"'}
+        flash = {"chip": "esp32c3", "flash_settings": {"flash_mode": "dio", "flash_freq": "80m", "flash_size": "4MB"}}
+        with self.assertRaisesRegex(ValueError, "rollback"):
+            check_flash_settings(config, flash, None, "robot.esp")
+        for field, value in (("flash_mode", "qio"), ("flash_freq", "40m"), ("flash_size", "2MB")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "SPI settings"):
+                altered = {**flash, "flash_settings": {**flash["flash_settings"], field: value}}
+                check_flash_settings(config, altered, None, "robot.esp")
 
     def test_stable_archive_and_drift(self):
         image = self.base / "example/current"

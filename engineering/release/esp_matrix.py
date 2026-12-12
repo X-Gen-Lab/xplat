@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from uuid import uuid4
 
@@ -16,9 +17,10 @@ if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
 from engineering.quality.verify_idf_payload import audit
-from engineering.release.rc_inventory import relative
-from xplat_engine.backends.native.firmware import ram_usage
-from xplat_engine.model.flash import validate_layout, validate_image
+from xplat_engine.backends.native.firmware import flash_header, ram_usage
+from xplat_engine.build.frozen import engine_fingerprint
+from xplat_engine.resolver import resolve
+from xplat_engine.model.flash import capacity, validate_layout, validate_image
 from engineering.release.release_matrix import digest, document, encoded, require
 from xplat_engine.model.build import verify_input_digests
 from xplat_engine.verification.images import inspect_bundle, tested_image
@@ -39,6 +41,30 @@ def targets(project):
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def sdk_layout(image, chip, python):
+    """Recreate the IDF-size inputs in a private directory without trusting build paths."""
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        for name in ("link.map", "app.elf"):
+            (work / name).symlink_to((image / name).resolve(strict=True))
+        description = dict(target=chip, app_elf="app.elf", build_dir=str(work), build_component_info={})
+        (work / "project_description.json").write_bytes(encoded(description))
+        data = subprocess.check_output([python, "-I", "-m", "esp_idf_size", "--ng", "--format", "json2",
+                                        work / "link.map"])
+    return document(data)
+
+
+def check_flash_settings(config, flash, python, application):
+    settings = flash["flash_settings"]
+    mode = "dout" if config.get("BOOTLOADER_FLASH_DC_AWARE") == "y" else json.loads(config["ESPTOOLPY_FLASHMODE"])
+    require(mode == settings["flash_mode"] and json.loads(config["ESPTOOLPY_FLASHFREQ"]) == settings["flash_freq"]
+            and json.loads(config["ESPTOOLPY_FLASHSIZE"]) == settings["flash_size"],
+            "SPI settings disagree with sdkconfig")
+    if application == "robot.esp":
+        require(config.get("BOOTLOADER_APP_ROLLBACK_ENABLE") == "y", "gateway requires rollback")
+    return flash_header(python, None, flash["chip"], settings)
 
 
 def audit_idf(image, ir, lock, usage, files):
@@ -77,8 +103,19 @@ def audit_idf(image, ir, lock, usage, files):
             sum(row["bytes"] for row in flash["images"]) == usage["flash_bytes"], f"{target}: partition mismatch")
     chip_id = int(config["IDF_FIRMWARE_CHIP_ID"], 0)
     boot = (image / "bootloader.bin").read_bytes()
-    validate_image(boot, chip_id, spi_header=boot[2:4])
-    validate_image((image / "app.bin").read_bytes(), chip_id, spi_header=boot[2:4], app_elf_sha256=files["app.elf"])
+    python = os.environ.get("XPLAT_NATIVE_PYTHON", sys.executable)
+    header = check_flash_settings(config, flash, python, ir["application"])
+    validate_image(boot, chip_id, spi_header=header)
+    validate_image((image / "app.bin").read_bytes(), chip_id, spi_header=header, app_elf_sha256=files["app.elf"])
+    layout = sdk_layout(image, chip, python)
+    require(layout["total_size"] == usage["size_tool_image_bytes"] and
+            {row["name"]: row for row in layout["layout"]} == usage["banks"] and
+            usage["application_bytes"] == (image / "app.bin").stat().st_size and
+            usage["flash_capacity_bytes"] == capacity(settings["flash_size"]) and
+            usage["partition_reserved_bytes"] == sum(row["bytes"] for row in rows) and
+            usage["main_task_stack_bytes"] == int(config["ESP_MAIN_TASK_STACK_SIZE"]) and
+            usage["psram_bytes"] == ir["hardware"]["storage"].get("psram_bytes") and
+            usage["psram_enabled"] == (config.get("SPIRAM") == "y"), f"{target}: inaccurate resource report")
     computed = ram_usage(usage["banks"], usage["sections"])
     require("static_ram_bytes" in computed and all(usage[k] == v for k, v in computed.items()),
             f"{target}: inconsistent IDF memory report")
@@ -92,8 +129,8 @@ def measure(image, project, target, level):
     require(ir["target"] == target and ir["project_file"] == "project/" + project.name and
             ir["application"] == document(project.read_bytes())["application"], f"{target}: wrong project")
     verify_input_digests(lock["inputs"], {"platform": ROOT, "project": project.parent})
-    require(lock["engine"] and all(digest(ROOT / relative(path)) == expected
-                                   for path, expected in lock["engine"].items()), f"{target}: engine changed")
+    plan, _ = resolve(project, ROOT, target=target)
+    require(ir == plan and lock["engine"] == engine_fingerprint(), f"{target}: incomplete inputs or changed engine")
     report = bundle.get("test")
     require((not report if level == "build" else report and report["level"] == level),
             f"{target}: incorrect execution tier")
