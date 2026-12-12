@@ -19,6 +19,14 @@ def sdcc_linked_objects(link_map):
 
 def validate_image_notices(read_notice, image, plan, lock, link_map, notices):
     required = set()
+    sdk = plan["build"].get("source_sdk")
+    if sdk and sdk.get("adapter") == "stm32cube":
+        catalog = json.loads(read_notice("Cube-Notices.json"))
+        for device in sdk["identity"]["release"]["components"].values():
+            digest = device["license"]["sha256"]
+            require(digest in catalog and sha(catalog[digest].encode()) == digest,
+                    f"{image}: missing SDK notice for {device['source']}")
+        required.add("Cube-Notices.json")
     if plan.get("archives"):
         sources = json.loads(read_notice("source-archive-notices.json"))
         for archive in plan["archives"]:

@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.power",
+  "version": "0.7.0",
+  "sources": [
+    "endpoint/endpoint.c",
+    "power/main.c"
+  ],
+  "headers": [
+    "endpoint/endpoint.h"
+  ],
+  "dependencies": [
+    "robot.drive",
+    "contract.periodic",
+    "contract.serial",
+    "contract.output",
+    "link.codec"
+  ],
+  "requires": {
+    "execution.periodic": 1,
+    "device.serial": 1,
+    "device.output": 1
+  },
+  "provides": {},
+  "uses": []
+}

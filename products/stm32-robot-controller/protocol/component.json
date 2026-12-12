@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.drive",
+  "version": "0.7.0",
+  "sources": [
+    "drive.c"
+  ],
+  "headers": [
+    "drive.h"
+  ],
+  "dependencies": [
+    "contract.crc16",
+    "link.codec",
+    "foundation.fsm"
+  ],
+  "requires": {
+    "checksum.crc16": 1,
+    "protocol.velocity.compact": 1
+  },
+  "provides": {},
+  "uses": []
+}

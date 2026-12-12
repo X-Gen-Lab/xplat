@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "name": "robot-chassis",
+  "target": "h743-cube-freertos",
+  "profile": "standard",
+  "application": "robot.chassis",
+  "manifests": [
+    "chassis.component.json",
+    "protocol/component.json",
+    "vendor/nexus.algorithms.crc/module.json",
+    "vendor/xlink.compact/module.json",
+    "@xplat/platform/contracts/service/crc16/component.json",
+    "@xplat/platform/providers/service/checksum/nexus-crc/provider.json",
+    "@xplat/platform/providers/service/xlink-velocity/provider.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/components/foundation.fsm/component.json",
+    "@xplat/platform/contracts/device/serial/component.json",
+    "@xplat/platform/providers/device/cube-serial/provider.json"
+  ],
+  "providers": {
+    "checksum.crc16": "crc.nexus",
+    "protocol.velocity.compact": "velocity.xlink",
+    "device.serial": "cube.serial"
+  },
+  "tests": {
+    "h743-cube-freertos": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl"
+      },
+      "probes": {
+        "node_observation": [
+          32,
+          512
+        ],
+        "node_heartbeat": [
+          32,
+          3
+        ]
+      }
+    }
+  }
+}

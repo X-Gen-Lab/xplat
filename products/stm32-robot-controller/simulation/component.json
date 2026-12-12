@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.scenario",
+  "version": "0.7.0",
+  "sources": [
+    "main.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "robot.drive",
+    "robot.gateway",
+    "link.codec"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

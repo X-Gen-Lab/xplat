@@ -1,0 +1,73 @@
+{
+  "schema": 2,
+  "name": "robot-left",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "robot.left",
+  "manifests": [
+    "left.component.json",
+    "protocol/component.json",
+    "vendor/nexus.algorithms.crc/module.json",
+    "vendor/xlink.compact/module.json",
+    "@xplat/platform/contracts/service/crc16/component.json",
+    "@xplat/platform/providers/service/checksum/nexus-crc/provider.json",
+    "@xplat/platform/providers/service/xlink-velocity/provider.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/components/foundation.fsm/component.json",
+    "@xplat/platform/contracts/device/serial/component.json",
+    "@xplat/platform/providers/device/cube-serial/provider.json",
+    "@xplat/platform/contracts/device/motor/component.json",
+    "@xplat/platform/providers/device/g4-motor/provider.json"
+  ],
+  "providers": {
+    "checksum.crc16": "crc.nexus",
+    "protocol.velocity.compact": "velocity.xlink",
+    "device.serial": "cube.serial",
+    "device.motor": "g4.motor"
+  },
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "node_observation": [
+          32,
+          772
+        ],
+        "node_heartbeat": [
+          32,
+          3
+        ]
+      }
+    }
+  },
+  "layout": {
+    "partitions": {
+      "boot": {
+        "offset": 0,
+        "size": 65536
+      },
+      "app": {
+        "offset": 65536,
+        "size": 212992,
+        "reserved_prefix": 512
+      },
+      "staging": {
+        "offset": 278528,
+        "size": 212992
+      },
+      "journals": {
+        "offset": 491520,
+        "size": 4096
+      }
+    }
+  }
+}

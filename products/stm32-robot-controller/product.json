@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "product",
+  "id": "stm32-robot-controller",
+  "version": "0.7.0",
+  "notices": {
+    "FreeRTOS-Kernel-attribution.txt": "@xplat/licenses/FreeRTOS-Kernel-attribution.txt",
+    "FreeRTOS-Kernel.txt": "@xplat/licenses/FreeRTOS-Kernel.txt",
+    "GCC-runtime-exception.txt": "@xplat/licenses/GCC-runtime-exception.txt",
+    "GPL-3.txt": "@xplat/licenses/GPL-3.txt",
+    "Nexus-LICENSE.txt": "vendor/nexus.algorithms.crc/LICENSE",
+    "XLink-Compact.json": "vendor/xlink.compact/source.json",
+    "Cube-Notices.json": "@xplat/licenses/Cube-Notices.json"
+  },
+  "images": [
+    {
+      "id": "power-app",
+      "node": "power",
+      "image": "app",
+      "target": "g071-cube",
+      "profile": "standard",
+      "board": "stm32g071rb-ref",
+      "revision": "contract-v1",
+      "project": "power.json",
+      "depends_on": []
+    },
+    {
+      "id": "left-app",
+      "node": "left",
+      "image": "app",
+      "target": "g474-cube",
+      "profile": "standard",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "project": "left.json",
+      "depends_on": []
+    },
+    {
+      "id": "right-app",
+      "node": "right",
+      "image": "app",
+      "target": "g474-cube",
+      "profile": "standard",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "project": "right.json",
+      "depends_on": []
+    },
+    {
+      "id": "chassis-app",
+      "node": "chassis",
+      "image": "app",
+      "target": "h743-cube-freertos",
+      "profile": "standard",
+      "board": "stm32h743zi-ref",
+      "revision": "contract-v1",
+      "project": "chassis.json",
+      "depends_on": [
+        "power-app",
+        "left-app",
+        "right-app"
+      ]
+    },
+    {
+      "id": "gateway-app",
+      "node": "gateway",
+      "image": "app",
+      "target": "esp32s3-idf55",
+      "profile": "advanced",
+      "board": "esp32-s3-devkitc-1",
+      "revision": "v1.1",
+      "project": "@xplat/products/esp-robot-gateway/project.json",
+      "depends_on": [
+        "chassis-app"
+      ]
+    },
+    {
+      "id": "linux-app",
+      "node": "linux",
+      "image": "app",
+      "target": "host",
+      "profile": "host",
+      "board": "linux-x86-64",
+      "revision": "contract-v1",
+      "project": "host.json",
+      "depends_on": [
+        "gateway-app"
+      ]
+    }
+  ]
+}
