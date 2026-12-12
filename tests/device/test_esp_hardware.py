@@ -161,6 +161,11 @@ class EspConsumerTests(unittest.TestCase):
         self.assertEqual(external["device_bindings"]["instances"]["peer"]["pins"], {"tx": 4, "rx": 5})
         for path in ("board.json", "target.json", "station.defaults"):
             self.assertIn("project/" + path, external["inputs"])
+        self.save("shadow.json", board)
+        self.project["hardware"]["board"] = "shadow.json"
+        with self.assertRaisesRegex(ValueError, "shadow.json.*target.*board.json"):
+            self.solve()
+        self.project["hardware"]["board"] = "./board.json"
         board["routes"]["uart1"]["pins"]["tx"] = "gpio.GPIO6"
         self.save("board.json", board)
         self.assertNotEqual(plan["inputs"]["project/board.json"], self.solve()["inputs"]["project/board.json"])

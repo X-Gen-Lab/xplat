@@ -98,17 +98,23 @@ def check_idf_console(hardware, selected):
             and number == soc["peripherals"][instance]["selector"],
             f"{where} conflicts with CONFIG_ESP_CONSOLE_UART_NUM={number!r}")
     # Both the bootloader and app resolve -1 to UART0's direct IO MUX pad.
-    default = soc["peripherals"]["uart.UART0"]["pinmux"]
+    default = soc["peripherals"].get("uart.UART0", {}).get("pinmux", {})
     for signal, pin in route["pins"].items():
         symbol = f"CONFIG_ESP_CONSOLE_UART_{signal.upper()}_GPIO"
         actual = selected.get(symbol) if custom else -1
-        matches = pin in default[signal] if actual == -1 else actual == soc["pins"][pin]
+        matches = pin in default.get(signal, {}) if actual == -1 else actual == soc["pins"][pin]
         require(matches, f"{where} needs {pin}, effective {symbol}={actual!r}")
     if selected.get("CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG") == "y":
         pads = soc["gpio_matrix"].get("usb_serial_jtag")
         require(pads, f"{where}: secondary USB console has no declared pins")
+        # A hidden connector can reserve a USB pad on a legacy board. An
+        # unrelated peripheral or a module's unavailable pad cannot supply it.
+        allowed = {f"board.{board['id']}.{role}" for role in ("usb", "no-connector")}
+        wired = {pin for key in board.get("onboard", []) for pin in board["routes"][key]["pins"].values()}
         for pin in pads:
-            require(pin in hardware.get("reserved", {}), f"{where}: secondary USB console needs reserved {pin}")
+            owners = hardware.get("reserved", {}).get(pin, [])
+            require(owners and set(owners) <= allowed and pin not in wired,
+                    f"{where}: secondary USB console needs reserved {pin}, owners {owners}")
 
 
 def check_idf_config(plan, stage, menu):

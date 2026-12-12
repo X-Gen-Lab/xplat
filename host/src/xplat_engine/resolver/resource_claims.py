@@ -1,5 +1,23 @@
 """Exclusive resources and shared timer bases, scoped to a board instance."""
-from xplat_engine.model.hardware import fields, integer, require
+from xplat_engine.model.hardware import fields, integer, name, obj, require
+
+
+def check_claimants(where, allocations, model, target, modules, product, claims):
+    """Keep device and product identities distinct from pre-existing resource owners."""
+    protected = {owner for owners in model.get("reserved", {}).values() for owner in owners}
+    protected.update(item["owner"] for item in allocations.values())
+    if "id" in target:
+        protected.add("target." + target["id"])
+    for owner, module in sorted(modules.items()):
+        if module.get("hardware_claims"):
+            require(owner not in protected, f"{where}: module uses protected owner {owner}")
+            protected.add(owner)
+    for owner in obj(product.get("devices", {}), where + " devices"):
+        require(owner not in protected, f"{where}: logical device uses protected owner {owner}")
+    for claim in claims:
+        owner = name(obj(claim, where + " claim").get("owner"), where)
+        require(owner not in protected, f"{where}: resource claim uses protected owner {owner}")
+    return protected
 
 
 def budget_pool(where, claim, pool):

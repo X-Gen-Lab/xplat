@@ -59,6 +59,23 @@ class ConsoleTests(unittest.TestCase):
             self.check()
         self.check(ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG='n')
 
+    def test_usb_secondary_cannot_borrow_another_device_reservation(self):
+        # A reserved pad is not necessarily dedicated to USB.
+        hardware = self.plan["hardware"]
+        hardware["reserved"]["gpio.GPIO19"] = ["board.esp32-s3-devkitc-1.led"]
+        with self.assertRaisesRegex(ValueError, "USB.*GPIO19.*led"):
+            self.check()
+        self.check(ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG="n")
+
+    def test_custom_uart_pins_do_not_need_a_uart0_on_the_package(self):
+        soc = self.plan["hardware"]["soc"]
+        self.plan["hardware"]["board"]["console"] = "uart1"
+        del soc["peripherals"]["uart.UART0"]
+        options = dict(ESP_CONSOLE_UART_NUM=1, ESP_CONSOLE_UART_DEFAULT="n", ESP_CONSOLE_UART_CUSTOM="y")
+        self.check(**options, ESP_CONSOLE_UART_TX_GPIO=17, ESP_CONSOLE_UART_RX_GPIO=18)
+        with self.assertRaisesRegex(ValueError, "console.*UART1.*GPIO17"):
+            self.check(**options, ESP_CONSOLE_UART_TX_GPIO=-1, ESP_CONSOLE_UART_RX_GPIO=-1)
+
     def test_psram_must_use_the_module_bus_even_when_auto_detecting_density(self):
         for chip, mode in [("esp32s3-idf55", "OCT"), ("esp32s2-idf", "QUAD"),
                            ("esp32c5-idf", "QUAD"), ("esp32p4-idf", "HEX")]:

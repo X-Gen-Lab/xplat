@@ -51,17 +51,24 @@ PYTHONPATH=host/src python3 -m unittest tests.device.test_esp_hardware tests.dev
 从解析结果的 `hardware.board.routes` 选路由，在产品 `hardware.devices` 申请实例，在 `hardware.bindings` 把组件端口指向实例。九块板都提供 `uart1`、`gpio1`、`gpio2`、`i2c0`、`spi2`、`pwm0`。候选路由可能复用相同引脚。例如 C3 的 `uart1` 与 `spi2` 均使用 GPIO10，不能同时启用。ESP32 的 GPIO34 只允许输入。完整消费方式见[仓外测试][consumer]。
 
 - 查看 `device_bindings.instances` 和 `generated/xp_devices.c` 核实物理选择器及生成常量。查看 `resource_assignments` 确认引脚、外设、IRQ、时钟与计时器的持有者。UART、SPI、I²C 实例自动占用对应 IRQ。PWM 将低速 LEDC 通道和同号计时器整组交给一个实例，分频交由 SDK。
-- `console` 在九个参考目标上占用 UART0 与直连 TX/RX。SDK 的实际 `sdkconfig` 必须匹配。自定义 TX/RX 的 -1 按 IDF 的 UART0 直连引脚解析。USB 串行/JTAG 副控制台启用时，其差分对也必须预留。
+- `console` 在九个参考目标上占用 UART0 与直连 TX/RX。SDK 的实际 `sdkconfig` 必须匹配。自定义 TX/RX 的 -1 按 IDF 的 UART0 直连引脚解析。USB 串行/JTAG 副控制台启用时，须在板上用 `reserved.usb` 预留差分对。其他板载外设或模组内部占用的引脚无法借给 USB。旧板上按未引出处理的专用线路仍可使用。
 - `storage.flash_bytes` 和 `storage.psram_bytes` 使用字节。安装 PSRAM 时声明 `psram_mode`。例如 S3 N8R8 开启外部 RAM 必须同时设置 `CONFIG_SPIRAM=y` 与 `CONFIG_SPIRAM_MODE_OCT=y`。密度自动探测无法纠正总线宽度。
 - P4 的 `ethernet` 连接 IP101GRI，RMII 数据和 50 MHz 参考时钟输入使用 IO MUX，MDC、MDIO、复位使用矩阵。板上 `audio` 连接 I²S0，`sdcard` 使用 SDMMC slot 0 四位线路。即使没选驱动，专用线路仍由板卡持有。无线需要外置 ESP32-C6-MINI-1、SDIO 与配套固件。P4 自身没有无线电，H2 没有 Wi-Fi。
 - SDK 动态池只能登记容量请求，例如 `{"resource":"dma.DW_GDMA","requires":{"units":2}}`。P4 的 DW-GDMA 按通道计，AHB/AXI GDMA 按收发对计。S3 的 RMT TX/RX 按硬件通道计，PCNT 按单元计。累计超过容量会拒绝解析。驱动仍需处理运行时竞争、通道限制和初始化失败。
 
 ## 增加仓外板
 
-1. 复制最接近的 [板描述][board]和 [Target][target]到项目。给二者填写相同的新板名及修订，另给 Target 唯一的 `id`。将 Target 的 `hardware` 指向本地板描述，将 `files.board_defaults` 指向本地配置文件。
+1. 复制最接近的 [板描述][board]和 [Target][target]到项目。给二者填写相同的新板名及修订，另给 Target 唯一的 `id`。将 Target 的 `hardware` 指向本地板描述，将 `files.board_defaults` 指向本地配置文件。若产品同时指定 `hardware.board`，两处引用必须指向同一份文件。
 2. 用 `@xplat/platform/hardware/modules/esp32-s3-wroom-1-n8r8.json` 这样的引用复用已核定模组。按原理图填写 `connectors`、`reserved`、`console` 和 `routes`。如果仅在原修订上增加信号组合，可在产品 `hardware.extensions` 引用 `board-extension`。矩阵板扩展只允许增添路由。
 3. 在项目设置 `"target_manifests":["target.json"]`，将 `target` 改为新 ID，执行 `xplat resolve --project project.json`。核对 `inputs` 中的板、Target、模组和配置摘要。修改一条路线后重新解析，检查摘要和生成绑定都已更新。[可执行示例][consumer]还演示了改用被 PSRAM 占用的引脚时如何拒绝。
 
+## 选择仓外设备驱动
+
+把本地驱动的 Provider 清单加入产品 `manifests`。以 UART 为例，Provider 在 `provides` 声明 `"device.idf-uart": 1`，在 `device_bindings` 为 `device.idf-uart@1` 给出头文件、类型、初始化函数与选择器、收发引脚、波特率的字段顺序。若有多个可用驱动，在产品 `providers` 指定 `"device.idf-uart": "station.driver"`。清单参考[默认 UART 驱动][io]，[仓外用例][consumer]覆盖驱动切换和缺少静态绑定时的诊断。
+
+产品只改 `board.routes` 即可重新布线。重新配置前用 `xplat configure --locked` 验证旧锁能识别板文件变化。再执行 `xplat configure` 和 `xplat build --locked`，对照锁文件、生成绑定、ELF 中的实例值和固件摘要。模拟器可检查驱动调用和实例内容，实际引脚电平、信号完整性与外设响应需要实物验证。
+
+[io]: ../../platform/providers/native/esp-idf/io/provider.json
 [board]: ../../platform/hardware/boards/esp32-s3-devkitc-1/v1.1.json
 [target]: ../../platform/targets/esp32s3-idf55.json
 [consumer]: ../../tests/device/test_esp_hardware.py

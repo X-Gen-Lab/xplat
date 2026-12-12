@@ -63,7 +63,7 @@ def check_route(soc, key, route, where):
     spec = peripheral(soc, instance, at)
     pins = obj(route["pins"], at)
     require(pins and all(isinstance(p, str) and p in soc["pins"] for p in pins.values())
-            and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}")
+            and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}: {pins}")
     function = integer(route["function"], 0, 65535, at)
     matrix = soc.get("gpio_matrix", {})
     via_matrix = function == matrix.get("function")
