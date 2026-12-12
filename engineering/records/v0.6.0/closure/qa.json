@@ -1,0 +1,2398 @@
+{
+  "actor": "qa",
+  "assets": {
+    "generic": {
+      "SHA256SUMS": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9",
+      "qualification.json": "f0bfb7066b1da80c4b97106ba815999376effc3d94ec7415f430e965f9e596d6",
+      "release-notes.md": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5",
+      "robot-lab-0.3.1.zip": "b7f7c6bda7eb01c51fb9ac5229cdadb910d9a34231a0e5e39eb311e01a107827",
+      "support-matrix.json": "2bb99c6c0501f79941c238ec066bb0003a6f0e8eb17897222e7445c78d48ecfd",
+      "xplat-platform-0.6.0.tar.gz": "b2aaad40087bc102aa6e8c4e6400863e87e5549118f58d469fd4f95e90361988",
+      "xplat-sdk-0.6.0.tar.gz": "55235ade3a81869b325a8833a23a08de76f3085be713846a083006c0915b7c88",
+      "xplat-v0.6.0-verification.zip": "25bb5fa89b0e00337e08fd5bdb661faead8adf58a3716af9af6dfb3069eea6bb",
+      "xplat-v0.6.0.spdx.json": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95",
+      "xplat_engine-0.6.0-py3-none-any.whl": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb",
+      "xplat_engine-0.6.0.tar.gz": "2dc96b1ee9f788cf3f9e75f9a19004db5c5e0471e48d9facbc1bf0816a13361e"
+    },
+    "generic_spdx": {
+      "files": 1565,
+      "packages": 168
+    },
+    "native": {
+      "SHA256SUMS": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54",
+      "esp-robot-gateway-0.6.0.zip": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361",
+      "xplat-esp-evidence-0.6.0.zip": "95388f83da982fa64c3dfb569657650d474a3640be86a6c4c1277180c4342e32",
+      "xplat-esp-firmware-0.6.0.zip": "2a1d60c42f2a8ccc15b9fc0fb87e2cd37af1ece1d7b3b67f01db3d1b44834e6b",
+      "xplat-idf-sdk-0.6.0.zip": "616170ea2265e7935f06f02ffb2e63460a66f73971bd3a75ce71c1bac618a40d",
+      "xplat-managed-recovery-0.6.0.zip": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c",
+      "xplat-native-0.6.0.spdx.json": "3a17ebbff095031dd90a5b85f9716937ee607550fbfc8938cd966d58170c2f81"
+    },
+    "native_spdx": {
+      "files": 386,
+      "id": "SPDX-2.3",
+      "packages": 76,
+      "relationships": 532
+    }
+  },
+  "authorizations": {
+    "physical_runs": 0,
+    "release": false,
+    "risk_acceptance": false,
+    "stage_receipts_included": false
+  },
+  "boundaries": {
+    "Distribution Authorization": "BLOCKED",
+    "Functional Safety Certification": "OUT_OF_SCOPE",
+    "Physical HIL": "NOT_EVALUATED",
+    "Physical Peripheral Behavior": "NOT_EVALUATED",
+    "Physical Power-loss Recovery": "NOT_EVALUATED",
+    "Production": "OUT_OF_SCOPE",
+    "Project Approval": "BLOCKED",
+    "Public Release Qualification": "BLOCKED",
+    "RF Qualification": "NOT_EVALUATED"
+  },
+  "cases": {
+    "all-cli": {
+      "evidence": {
+        "command-help-105718317994/managed-qr.log": "4b0e502c58fe710c29ac028a1a53504d28ed8e04b77f64b2cc00d81d4b0b96b7",
+        "command-help-105718317994/result.json": "72c5e57f2122c9f87eb3af118ab542a46f97ea8a61373f75c1b4b32fc7c2515e",
+        "command-help-105746259812/managed-qr.log": "84861ac167b9c40f071bcee566cba35deeed3338d047a44da05aa4e25e8788fb",
+        "command-help-105746259812/result.json": "455996b4e5e06c8ebaca516f2062e1c24603eea3bcdeddb0235c9921c74fc825",
+        "command-help-105818641182/result.json": "ab68228b43ade8336512eca4bbfa86676fceb3395b2049027954b740ef1185d3",
+        "logs/full-cli-1.log": "e87c326166a30bae80f9e7230ff7f69dfdfe86348f7ed867f1a6ccaae3603ef4",
+        "logs/full-cli-2.log": "4aea24442af92cb324e7a246248dcc803e0fd39569cd4728248d8d8b121ae85a",
+        "logs/full-cli-3.log": "4b9498312e1bbdb4fdaf1c74564f9f345d49c61e77fcd5a1d0c065a8332822c9"
+      },
+      "observed": "20 项均有调用与帮助记录。缺 PyYAML 时 YAML 清单被拒，移除原生解释器设置后缺少 idf_component_tools 也被拒。按指南使用带 PyYAML 的 wheel 环境并保留原生解释器，两份缓存逐文件核验成功。",
+      "procedure": "run/full-cli.py 在脱库安装的 CLI 上逐项运行指令指定的 20 个 --help 入口，链接已执行的成功实操证据，另由 idf prepare --from-cache 恢复真实 QR 和触摸屏依赖。",
+      "verified": true
+    },
+    "baseline": {
+      "evidence": {
+        "baseline-checked.json": "fc3554b9c94ceead5e14868cb9b413151166c27ace6d709542fcb567c86ecdb7",
+        "logs/architecture-1.log": "8f33e9c4269d35e7a547fedf48bc8647e4df6e50e5bdc88c56ee7d371ab684f5",
+        "logs/baseline-check-1.log": "8f06a1d204b8250f1ca16f8eeb0a6d9d8c49ec466ce8a3200f277eb5f39fad72"
+      },
+      "observed": "基线至冻结版变更 161 文件。10 阶段的 62 份源引用逐项复核，其中 40 份改变。48 组实现要求连续覆盖第 94–1575 行，关联 20 组工作和 27 类交付。架构校验涉及 1,193 个受控文件、93 个主机模块与 266 条依赖关系。",
+      "procedure": "run/check-baseline.py 核验 3 份设计与执行指令摘要、旧版 Git 字节、追踪表、交付槽位、阻塞项和被替换版本差异。check_architecture.py 检查正式候选。",
+      "verified": true
+    },
+    "catalog": {
+      "evidence": {
+        "baseline-checked.json": "fc3554b9c94ceead5e14868cb9b413151166c27ace6d709542fcb567c86ecdb7",
+        "logs/official-hardware-1.log": "b7a811b1073e72369b2c6c74cc3a1532cfb94e8d5c222cce940dea4ce891e3e2"
+      },
+      "observed": "IDF 5.5.6 固定提交的 9 芯片目录均通过静态断言，保留每款芯片的引脚、路由和中断统计。实板特性不在本项内。",
+      "procedure": "engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\" 直接编译对照 SDK 的 SoC、引脚、资源和中断头文件。",
+      "verified": true
+    },
+    "cli": {
+      "evidence": {
+        "cli-audit.json": "01ef3c8aa442c1be4cf6699cc70b9622242d4c1052b0928aef03f4d813f2e65e",
+        "e2e1/events.json": "53330bcbcd5d8bc1f4d4ebecd34f18bb2875d4f3400e9afd7bd39adbe28a1578",
+        "guides/negative-events.json": "126f381ab803111fc191e176e6f74776fb76fdd011f2444ecf3a95afc5a59cb3",
+        "logs/version-matrix.log": "5e6aabf3d4b093ce1c704cac3cbaab84250a6619bdf1fad49178c654e87ab9b9"
+      },
+      "observed": "76 次主流程调用，45 成功、29 个预期拒绝和 2 个补充观察返回非零。无未处理异常。另复验 52 条恢复、17 条外部版本、10 条指南检查，覆盖工程新建、模板、平台缺失及损坏、错误根目录与版本、SDK 注册损坏、仓外 G474 板卡和 CRC Provider。程序无 --version 选项，版本从安装元数据辨认。",
+      "procedure": "候选 sdist 重建 wheel，离线新环境安装。consumer.py、recovery.py、run/version-matrix.py、run/guide-negative.py 与 run/cli-audit.py 从含空格及中文路径执行。",
+      "verified": true
+    },
+    "component": {
+      "evidence": {
+        "R2/B55/component.json": "d007748162788cf0c818afddea18dbc6aa8c7767c56c99f50e3769bdbc7080db",
+        "R2/B55/component/result.json": "e7318bb8e840443fd349501f25e6acfc2ba3c3a40a0f9cb77129eb924d5eb0e9",
+        "component-verified.json": "ee01af513cba60779d215e8b23291ad233ea7ab854a50eeaf6eb3dac185ddd92"
+      },
+      "observed": "官方 Component SDK 以独立 C3 原生 CMake 工程实际编译，核对 4 个导出符号、两端实建文件和原始链接映射。",
+      "procedure": "engineering/ci/flagship.py build --steps component，运行 run/check-consumers.py component 直接读取产物。",
+      "verified": true
+    },
+    "component-esp32": {
+      "evidence": {
+        "standalone-esp32-103150100217/build.log": "f171641583c856c55b89e9311023f3420792139fac5f27184e27701ee7348cbc",
+        "standalone-esp32-103150100217/configure.log": "6944fd37dca83d92081e1e2b426eccaf2a75a021cbbe901ca7ab561c0f97889b",
+        "standalone-esp32-103150100217/driver.log": "f4ec87087895e4eee3b7e51fd78e2daa5b094e560697dd242303b65176d78b92",
+        "standalone-esp32-103150100217/qa.json": "589803f8e2653eaff0c218ca1cf596db209f7a0c1eb29abd7b50fd6b7de1542f",
+        "standalone-esp32-103150100217/result.json": "36f4599ba4230ab951f574210ebdaa7c10642d4051abd85a9ac2a250d0215f51"
+      },
+      "observed": "esp32 逐项比对 36 个归档成员及实建文件，链接 4 个约定符号，BIN 芯片 ID 0、嵌入的 ELF 哈希及镜像摘要正确。未作物理执行。",
+      "procedure": "run/standalone.sh esp32 通过 engineering/quality/check_idf_sdk.py --archive 独立导入已交付的 ZIP，在临时裸 CMake 工程编译 C 和 C++。",
+      "verified": true
+    },
+    "component-esp32s3": {
+      "evidence": {
+        "standalone-esp32s3-103843017939/build.log": "a469392e09759132bba9b44ee9dbfbbcc0fd099cf9582278dec680e08e6b04fc",
+        "standalone-esp32s3-103843017939/configure.log": "1b1679e21b87aba4a6fd0e5adef1b2cc604c4372b60fa1c8aaf2f08255e92c87",
+        "standalone-esp32s3-103843017939/driver.log": "404ec237a08c5b8ff0717b3ba59306e7ace6606d62cdbb2fe52f02661f3ad83c",
+        "standalone-esp32s3-103843017939/qa.json": "a9cb7e4fa7e5005ea3983cd0c61889783f2f01664c3afec7991cfa637123f8d4",
+        "standalone-esp32s3-103843017939/result.json": "037ea51539e7b9a9bcfdf6a6cfb69d3b9492c75a8a788f14b3f4c87defb44825"
+      },
+      "observed": "esp32s3 逐项比对 36 个归档成员及实建文件，链接 4 个约定符号，BIN 芯片 ID 9、嵌入的 ELF 哈希及镜像摘要正确。未作物理执行。",
+      "procedure": "run/standalone.sh esp32s3 通过 engineering/quality/check_idf_sdk.py --archive 独立导入已交付的 ZIP，在临时裸 CMake 工程编译 C 和 C++。",
+      "verified": true
+    },
+    "coverage": {
+      "evidence": {
+        "coverage.json": "2ac0f9f9613a21d4763deeb972e6b44ea2eea0bfcda86400efa50f1293e33a81",
+        "logs/read-coverage-1.log": "2ac6cfde7e506e172dfbc1fb6b517fafc1003033250b9100931abc94bc3b7df7"
+      },
+      "observed": "11 个 Python 文件按分支、5 个 C 文件按行度量。每文件最低 95.83%，门槛 90%。范围限指定文件。",
+      "procedure": "对本次选定覆盖范围逐文件复算并检查阈值。",
+      "verified": true
+    },
+    "device": {
+      "evidence": {
+        "device/commands.json": "d4d96ab981c15e42a126ad3da3fc229cca870361b73567ed1463362870c47f75",
+        "device/result.json": "31d29e506596a39c609ca8154cd7d3de69435f2fbb9f54d91ddadddd88f624e3",
+        "devices-pair.json": "a6c1f46995308246dd60eddb5d393525572ba7b5f7d80e573eb0235fb5e98c2c"
+      },
+      "observed": "13 个主机 C 故障用例。S3 与 P4 的两端实建文件 26 项、链接符号 32 个均核对，能力限定为实建或受控主机测试。",
+      "procedure": "engineering/quality/check_idf_devices.py --suite devices 以及 run/proof-device.py devices。",
+      "verified": true
+    },
+    "family-pair": {
+      "evidence": {
+        "R2/B55/family.json": "7194f05291dd59fb3690a211ffcf7cb97dec3863d51b84d7e82e2c79d0579612",
+        "R2/B55/family/builds.json": "b39f5ad6f1079b033dc1d7dd040cfffddf89ef58ac436f9dee70bafd38792d60",
+        "events.tsv": "f92c49deac0af116ebc2202be27b9862e8f6f1a689b3d4ccdc1873d1c238983a",
+        "family-pair.json": "6136d98a055e44c6dd5ce281e0945a6bd5a6e514ff4af9836120b5760a177754"
+      },
+      "observed": "family 九芯片中 ESP32、C3、S3 使用软件模型，其余六颗为构建级。每端 120 个独立文件，共 46,308,652 字节，比对一致。未对缺失的可选内存字段赋零。",
+      "procedure": "engineering/ci/flagship.py build，B 侧使用 sdist 自建 wheel、私有 HOME 和全新检出。run/read-matrix.py 对比 A/B 实际文件、ELF、BIN、分区和 RAM 计量。",
+      "verified": true
+    },
+    "gateway-host": {
+      "evidence": {
+        "checked-gateway-host.json": "1780f992cbf60b9143f48310675dfefd582e09eac5727719f3cf0104a124ae39",
+        "gateway-host-20261212T104253205824227/acceptance.json": "04ec9071f491a38930664d80bc6470c77bc368e81978b8f7393f7df9f49c486d"
+      },
+      "observed": "Linux 子系统独立打包、恢复依赖消费、Compact 和 Boot 模型执行共 8 步。",
+      "procedure": "products/esp-robot-gateway/tests/acceptance.py --suite host --suite ecosystem，再次核对日志和产物。",
+      "verified": true
+    },
+    "gateway-models": {
+      "evidence": {
+        "checked-gateway-models.json": "d59741f0279e52bbf21eab4ab0eaa60b1ef0771b676d70b0974b75aa59775743",
+        "gateway-models-20261212T104643088628794/acceptance.json": "2a571019840e6485f2a5cdb619e880077c5b2b2c50b5c777219735ea215362d3",
+        "gateway-ota-uart.json": "e4a1e104280de96579a2877dc0bba826e46aa4531205f6ea9effce2a327f3768",
+        "model-affinity.json": "e89513eabab8099857e13e975cc7b370e5cca74d02a3f38db15aa33bd7a6a945",
+        "model-observed-104219855081/events.json": "e9bd59306a1973c1bafc2aff5f29a45d05ec794281374a244fe225e6518c53f3"
+      },
+      "observed": "从 B 包和相同 S3 当前目录执行联合、Peer、UART、NVS 及 OTA。默认 QEMU 在两个逻辑 CPU 上运行，9 项 UART、13 项 NVS 和 11 个 OTA 状态均观察到。全部 11 次临时 UART 原文复核通过。",
+      "procedure": "products/esp-robot-gateway/tests/acceptance.py --suite models，再次核对日志和产物。",
+      "verified": true
+    },
+    "gateway-pair": {
+      "evidence": {
+        "R2/B55/gateway.json": "311b043bb533d5809b1282fe0480e53fb4a45516a086cbbd1519178781af18a5",
+        "R2/B55/gateway/builds.json": "12c89f356adae1081e475011cd0ea0f86bed0a8c38da8d239c955359d7df1092",
+        "events.tsv": "f92c49deac0af116ebc2202be27b9862e8f6f1a689b3d4ccdc1873d1c238983a",
+        "gateway-pair.json": "a803b196f0c5c053b2a7d73faac98ec02c5dc1b34833845fc0dff8d172740dae"
+      },
+      "observed": "gateway 九芯片中 ESP32、C3、S3 使用软件模型，其余六颗为构建级。Gateway 另含 Linux。每端 137 个独立文件，共 152,262,806 字节，比对一致。未对缺失的可选内存字段赋零。",
+      "procedure": "engineering/ci/flagship.py build，B 侧使用 sdist 自建 wheel、私有 HOME 和全新检出。run/read-matrix.py 对比 A/B 实际文件、ELF、BIN、分区和 RAM 计量。",
+      "verified": true
+    },
+    "gateway-product": {
+      "evidence": {
+        "R2/B55/joint.json": "79e436244a48da1d37239db24b4c0427558f6b917daaff36442c4e70bb82fc39",
+        "R2/B55/product/evidence.json": "7b1a96daa2e89f00cca3765c42ebb8b17427c9ca9c5407e7ec7649324f32aa23",
+        "checked-gateway-product.json": "8e92862c49a0c054975241abb79caf398f42ced32aa708a3c38e8cba7c44f382"
+      },
+      "observed": "两端各 13 步，其中 5 次预期拒绝。两端均实际联合运行，成员失败时阻止新包，既有有效包仍可独立验证。",
+      "procedure": "engineering/ci/flagship.py build --steps product joint 和 run/gateway-records.py product。",
+      "verified": true
+    },
+    "gateway-received": {
+      "evidence": {
+        "offline-product-esp-robot-gateway-100625079370/qa.json": "7148bb0e938a21fa9439c584e44ba9a7015caf58c2edd7b8957542a75ee579f4"
+      },
+      "observed": "esp-robot-gateway 原包与还原后均被接受。错误摘要、缺信任上下文、修改固件后重算摘要、截断 ZIP 后重算摘要均被拒。",
+      "procedure": "run/offline-product.py 仅提供实际产品 ZIP 与独立摘要，通过仓外安装态验证并作变异对照。",
+      "verified": true
+    },
+    "gateway-services": {
+      "evidence": {
+        "checked-gateway-services.json": "8eb95013909ce8446a35f26a41513d8c25da7a2a7066c6f065cae35374ed6126",
+        "closure/product-proof/ef6304ac5bd3/services/acceptance.json": "bfbb9108239798b91f8081afbc0682f967b080269e3e88f8f4d96559e491c22d"
+      },
+      "observed": "只读复核产品专项的 5 个实建与 5 个验证。S3 配网拒绝缺失的站点记录，P4 Ethernet、C5/C6/H2 Thread 仅核实构建。",
+      "procedure": "产品专项原始材料由 run/gateway-records.py services 重新核验。",
+      "verified": true
+    },
+    "history-examples": {
+      "evidence": {
+        "historical/20261212T095927Z/checks.json": "76a1780eab09e435a2e6e2878eb96752e6d117c55f87d593f7be097cfb729f98",
+        "historical/events.tsv": "f1cc7f9e45a851e5c99225611cf51b74373b88bc0ca4122f77b15db8f48c8c3b",
+        "logs/history-examples-20261212T095926262271496.log": "635a30b967dafb8924ee7e9f2de5fd622d390eb2e66f008a905ed8100ffc3f4a"
+      },
+      "observed": "12 次调用，其中 2 个拒绝，原始材料和变更后恢复均实际检查。",
+      "procedure": "run/history.sh examples 重做历史指南、外部工具变更、编译缓存及离线产品对照。",
+      "verified": true
+    },
+    "hosted": {
+      "evidence": {
+        "R2/hosted/live/ef6304a/artifacts.json": "29a7442ef13cf6175e1e39bc0947eace016a2aa3481e45e2b529b07da7dce77d",
+        "R2/hosted/live/ef6304a/finished.json": "f62d5c865a18f8a0e4774e76ceb162cdbb136a248e7019bab15829beafce10b1",
+        "R2/hosted/live/ef6304a/jobs.json": "fa68a7caf8524008890db3a1243152bb8172369d93192b3437aa4859922e62f6",
+        "hosted-final.json": "9cc55963cab636df8bbe92cca4a5c8f784420695ed22cdf762fa102e2c816dcf",
+        "hosted-push.json": "c6f0ac76ce56db15de60cdc6ccbe0a1f3d9bd3beb54b7d9949f3e6ca1216be94"
+      },
+      "observed": "托管重建 48959764914 共 7 个独立执行器，5 份归档、4 份原生回执。推送运行 48959764497、48959764499 正确。8 个不匹配反例拒绝。托管两侧清单相同，宿主 Debian 与托管 Ubuntu 有工具和原生差异，两环境之间不作逐字节承诺。",
+      "procedure": "run/check-hosted.py 和 run/check-push.py 从主架构下载的原始 API 元数据与 5 个 ZIP 校验任务、执行者、脚本步骤、归档哈希和原生输入，通过仓库消费者拒绝混用。",
+      "verified": true
+    },
+    "instrument": {
+      "evidence": {
+        "closure/device-proof/instrument/check_instrument.py": "887ef3735bb720c439b6ebd235f9a05a23723a2376c3aab72c45a644f6fb89d9",
+        "closure/device-proof/instrument/instrument_tests.c": "caa3f687b6033f768fb43e2dc08128370b826d319dfd56cf84371ea7ace4e495",
+        "instrument/observations.log": "81d6f03936329eeb1c6aafaac19e5e67d1632da2aa909ca929e5647f7b9676cc",
+        "instrument/result.json": "9688a05efafc05add1449c0417a836cc614a498c7187b93e7ea54fed8dccd0b4",
+        "logs/instrument-1.log": "83bb9d18aaeff52570afc6e3252a6bbafba6355e661247b11e74edd9c6ca4958"
+      },
+      "observed": "77 项观察逐字节一致，1 个正常重复、53 个恢复路径与 23 个隔离路径。测试替身仅用于主机状态机及错误返回，不推断实际总线、IRQ 或时序。",
+      "procedure": "另在 B 检出独立运行设备专项 check_instrument.py，使用 ASan/UBSan 与受控 C 回调，核验源文件和两端原始输出。",
+      "verified": true
+    },
+    "managed": {
+      "evidence": {
+        "R2/B55/managed.json": "a7697a5659cc0f2e47741f0df67b6888c91c75b4f292dfa74c242dbc9ebf80db",
+        "R2/B55/managed/result.json": "7498e02440388b356519df2bd2c7870857b46e34f96c007fb6e7548d711c3c48",
+        "managed-verified.json": "9080812d459fd219c91f919692b8dd9cf5dacb54c8e0cd4770c01530ebb9d9b2"
+      },
+      "observed": "仓外 QR 和 LCD touch 两套真实依赖工程的锁、实建文件及 C3 模型回执相符。未评价物理触摸屏。",
+      "procedure": "engineering/ci/flagship.py build --steps managed，运行 run/check-consumers.py managed 直接读取产物。",
+      "verified": true
+    },
+    "native-delivery": {
+      "evidence": {
+        "R2/paired/A/SHA256SUMS": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54",
+        "R2/paired/B/SHA256SUMS": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54",
+        "R2/paired/comparison.json": "07e0dba1870911834ed9166b00fa467649c1c8b71af7b5a0b329281846add8bb",
+        "native-delivery.json": "3bb88451b8cb956f0ede0b5254fd9c616e0b5f317fedd205868c7a7dab8f019e",
+        "native.tsv": "7f05932ed438a788cf35fca64a23f046e1b0ce7391f2ce1e5d9aee9f9e2a6306",
+        "negative-native-104500645031/result.json": "4373a18a634ec7ece37a749745b8075734925854065ed65b82b8274140842b75"
+      },
+      "observed": "7 份专项资产在两端一致。固件 257 项及 38 个厂商文件经独立重算，原生 SPDX 386 文件、76 包、532 关系。错误摘要、多余文件、SBOM 漂移、重算清单的错误 SBOM 与变异 SDK 全部拒绝。",
+      "procedure": "run/native-flow.sh verify-A compare verify-B、negative 分别运行正式 esp_delivery.py --verify、独立文件与 SPDX 校验、临时副本变异。",
+      "verified": true
+    },
+    "network": {
+      "evidence": {
+        "checked-gateway-network.json": "763dbbd815bd51e16f1224f6462a9f638bc34f252035e51e1fe40607852f6826",
+        "closure/product-proof/ef6304ac5bd3/network/acceptance.json": "89411b40bddff54151b95d8f41c4ad6ebe7340522909c1f8fc45a49c881b3c8b",
+        "gateway-network-20261212T105929264889012/acceptance.json": "529424fc3e350975ffdb6e28442b2fdb87a45bd3fbe56c709646788cbd565508",
+        "network-pair.json": "27e7ed463123b0e55d7fd42f8e7ec2bf89d99520866f697f43c969f77f5143f5"
+      },
+      "observed": "A/B 各自 14 份实建文件相同。QEMU 每侧独立两次启动，每次六轮 MQTT 循环，堆起止均为 321400 字节。",
+      "procedure": "products/esp-robot-gateway/tests/acceptance.py --suite network 和 run/gateway-records.py 复核原文。",
+      "verified": true
+    },
+    "offline-docs": {
+      "evidence": {
+        "guides/6.log": "193d609c1d6b8b4569c143f880bcfeb28f5b5c87f4a95172c2ebe05e41a7db23",
+        "guides/7.log": "f7599f520f2c1df5b165b42ee21cf2ef7f472c6c086124a9e450e385e140a533",
+        "logs/extra-docs-20261212T093520761844781.log": "7419abbeeeea53a157387f19133e428789c9fbb7a01af4428ca17f55506dd19f",
+        "offline-docs.json": "997fcfecdfed2ffcb50de8a11b6c93995987449ece2036efcd12e8c6ac3e993d"
+      },
+      "observed": "341 页，2,499 条本地引用和资源定位，10 条帮助路径，零外发请求。",
+      "procedure": "使用 B 的离线站点检查索引、搜索、站内链接与静态资料，照指南执行板卡和 Provider 命令。",
+      "verified": true
+    },
+    "old-eight": {
+      "evidence": {
+        "R2/B8/assets/SHA256SUMS": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9",
+        "R2/B8/events.tsv": "722e2ef86cbadd49b07861813315c47d8730f399f6738ce921e969b5d000ffc8",
+        "R2/B8/field-meter.json": "1a7a394b577bbe68432b0a091728c015d1e56a36c3b23d621a3c601313e3b24c",
+        "R2/B8/independent-audit.json": "3b65ebe4e6c77b3d757bd175c1539bf2c93952f2a11ecf29329909fade6195a5",
+        "R2/B8/substitution-refusals.json": "ad5228ff3ddb957e2b9961d3cf5930bfb62d736c390adbc81ee83e5e04692191",
+        "independent-reproducibility.json": "51de0330ed6f24a595d9d42b5ac2c8da8d9fae72da0a69f0534c0971de6d427c"
+      },
+      "observed": "八目标两链 75 份产物相同，11 份通用资产一致。B 的安装态与重定位态各复验 8 目标。通用 SPDX 有 1,565 个文件与 168 个包。7 次替换拒绝，6 个外部计量板反例拒绝。原版公开授权门返回 BLOCKED。",
+      "procedure": "old-eight.sh B 依次运行 13 个阶段。详见 R2/B8/events.tsv 的命令阶段与原始日志摘要。复核通用发行包、SBOM、安装、异地重定位及独立比较。",
+      "verified": true
+    },
+    "openeth": {
+      "evidence": {
+        "checked-gateway-openeth.json": "c7109b8ac84d96462e9607af487d238e771bf8ee02cbbde5a7c07d3b562287e7",
+        "closure/product-proof/ef6304ac5bd3/openeth/acceptance.json": "4a99a6e173d14feef6c25844d3df11daf5fa1ceffc778570b6716cca344d7d38",
+        "gateway-openeth-20261212T110310499686930/acceptance.json": "7bb2196c6bed8b1a208ea8ef188e6ad18beebf3fc27ec67ecb04cb5a9528b87e",
+        "network-pair.json": "27e7ed463123b0e55d7fd42f8e7ec2bf89d99520866f697f43c969f77f5143f5"
+      },
+      "observed": "OpenETH 软件模型经主机回环执行 TCP、UDP、MQTT、无效信任拒绝和重启恢复。两侧业务观测逐项相同。临时测试证书和回环端口造成测试镜像差异，该镜像不属于发行固件。",
+      "procedure": "products/esp-robot-gateway/tests/acceptance.py --suite openeth 和 run/gateway-records.py 复核原文。",
+      "verified": true
+    },
+    "ota54": {
+      "evidence": {
+        "ota54-20261212T104745885346414-negative.json": "9ac9de8b0e6bbcae9ac5d484e440f8980e72d9610dfeba32b9ea06649a5a20d3",
+        "ota54-20261212T104745885346414/qa.json": "e3bec0afed6fc28206ff940cac3a9909824ffd83a33d31dda2747d9d95680f2c",
+        "ota54-20261212T104745885346414/records/evidence.json": "910920d35bac967dd9180378c122cfe0fd2643be51baf3bc034cf171e1802ae6",
+        "ota54-20261212T104745885346414/result.json": "46ec3d76300d1fc5cc81b86991007a56c57c4e0c94ecedd743bcc31082963250",
+        "ota54-media.json": "16fda74dfb7f2be2a9b82b60833ca02f3d6a7b6d0cc2d4422a5bcfe733cc250d",
+        "ota54-pair.json": "87f7e5541c9b6490ec0f2923ed129279d901554d1b6b05318f13f88aeec640cc"
+      },
+      "observed": "5.4.2 的 4 个真实 UART 终态与 2 MiB 持久介质逐轮一致。18 个变异反例拒绝。两端使用不同临时签名身份，比较状态与结构，不主张封签产物相同。",
+      "procedure": "run/ota.sh ota54 在 QEMU 实际运行签名固件。run/check-ota.py、run/proof-device.py 与专项 audit-persistent-ota.py 独立重算。",
+      "verified": true
+    },
+    "ota55": {
+      "evidence": {
+        "ota55-20261212T103224040805387-negative.json": "e3c6493619801909c0fe14b7488384b2aeec0884291e65f98e3839971d7965a3",
+        "ota55-20261212T103224040805387/qa.json": "bbc8a219f0f3ddff8ce70de3c0ae6536d4eb151814c47b4d837b5583f6a796b1",
+        "ota55-20261212T103224040805387/records/evidence.json": "5a8f3466a7d91b122847cd9c9d7a9160c42c3a00eee88382f2e5c40442463b42",
+        "ota55-20261212T103224040805387/result.json": "1e0056e5e37435cef2b801141bae4cce4dbe66edb286c44772375dffd758764d",
+        "ota55-media.json": "1b2cccf398abf6765955fb47829a65d2d338d8e738a8bcfebb23eb2c38654e2a",
+        "ota55-pair.json": "2946cd469e0b56c8effefb2fb45e063340da5b63837f050bf13246d4718b5336"
+      },
+      "observed": "5.5.6 的 4 个真实 UART 终态与 2 MiB 持久介质逐轮一致。18 个变异反例拒绝。两端使用不同临时签名身份，比较状态与结构，不主张封签产物相同。",
+      "procedure": "run/ota.sh ota55 在 QEMU 实际运行签名固件。run/check-ota.py、run/proof-device.py 与专项 audit-persistent-ota.py 独立重算。",
+      "verified": true
+    },
+    "owner": {
+      "evidence": {
+        "owner-100829837577/qa.json": "3eeacae19df441f3e8b22cfc71d783e8bfde7836f12fd90b950afa7b50a58675",
+        "run/owner-check.py": "0d9202017ab55026c493ca0879a115e5fa250ec31fa1d0f09896e55924338176",
+        "run/owner-shim.h": "b7e98323b945b7f492f0b6757c6cfd5ce20b4bab325397f1298801b19d54706c"
+      },
+      "observed": "67 例通过。配网 31、Thread 22、Ethernet 14。观察初始化中断、资源释放与停止重试。替身不证明真实 SDK 内部等待上限和物理协议行为。",
+      "procedure": "run/owner-check.py 与 run/owner-shim.h 使用主机 C 替身受控注入失败。",
+      "verified": true
+    },
+    "posix": {
+      "evidence": {
+        "logs/history-posix-20261212T101204677390706.log": "c1085282d92a5562b1c90a6186bdc6d8b3977ad4109c6e37b3224b114acfbbbf"
+      },
+      "observed": "5 组向量各 4,000 次，88,000 个输出字节及 EOF 一致。",
+      "procedure": "run/history.sh posix 调用实际 Linux 非阻塞管道。",
+      "verified": true
+    },
+    "robot-lab": {
+      "evidence": {
+        "offline-product-robot-lab-095609106272/qa.json": "f077cdfabc9260173526f927e747bfee04301b5d02d6acc4dee3d483fd47a42f"
+      },
+      "observed": "robot-lab 原包与还原后均被接受。错误摘要、缺信任上下文、修改固件后重算摘要、截断 ZIP 后重算摘要均被拒。",
+      "procedure": "run/offline-product.py 仅提供实际产品 ZIP 与独立摘要，通过仓外安装态验证并作变异对照。",
+      "verified": true
+    },
+    "runtime": {
+      "evidence": {
+        "R2/B55/runtime.json": "8cae98dea455b8005c484f1896a12352f07daa99e2dcc60f2bc6c3a1e339ad4c",
+        "R2/B55/runtime/result.json": "00b9c7699070d488ba8edb8755eac02fa7862b211da25aa34726089250e646de",
+        "runtime-verified.json": "e9702c2f2c4cc728d09332e0abd5f1c2df2fe510d57003aed93335a43641ae0d"
+      },
+      "observed": "ESP32-C3 和 S3 的真实 Runtime 工程在两端构建并通过模型。独立读取 SDK 身份、文件与执行记录。",
+      "procedure": "engineering/ci/flagship.py build --steps runtime，运行 run/check-consumers.py runtime 直接读取产物。",
+      "verified": true
+    },
+    "sdk54": {
+      "evidence": {
+        "offline-54/qa.json": "394a20cc177f24563eb493995e5bc79e4e11ed68f2f890d4f86f186b4a239694",
+        "offline-54/supply/doctor.log": "80f1d0a6b5f8f57afaf73eeb47ca6a9e065723b184aedbd2b7b506e669ddcb7c",
+        "offline-54/supply/result.json": "221cd77f9d905e9e83522f387848839de48ea9f19bf100c4539ef8d4e7e71238"
+      },
+      "observed": "65 个缓存文件，61 个 Python wheel。登记、检查、诊断、重复登记拒绝及位置漂移拒绝与恢复成功。临时树在验证后释放。",
+      "procedure": "run/restore.sh esp-idf@5.4.2 从只读离线缓存恢复到新临时树，经 check_sdk_supply.py 与独立 wheel CLI 双重检查。",
+      "verified": true
+    },
+    "sdk55": {
+      "evidence": {
+        "offline-55/comparison.json": "308069d0e451913417f9f5a4429623888f54258359f2f11d71a3274011ef4152",
+        "offline-55/inputs.json": "6e2ca0aa30957dbea3f5339a66231544fdd14a5eb8c2c6b2b157e8621d993dfa",
+        "offline-55/qa.json": "1a106b231a2c07812453ddeb3a6d18fb2ec569265157aec8636805b716fcac10"
+      },
+      "observed": "74 项输入与 64 个 Python wheel，独立注册、inspect、doctor、位置漂移拒绝和恢复成功。可移植身份与专项实测一致。未第三次解压 5.5.6。",
+      "procedure": "run/verify-idf55.py 对冻结仓的工具及归档锁逐文件核验。使用 SDK 专项刚从冷缓存还原的完整 5.5.6 树，在 B 的独立登记目录、wheel 与 CLI 复验。",
+      "verified": true
+    },
+    "shared": {
+      "evidence": {
+        "shared-inventory.json": "4b303de12276fb9a917481f8f66c5120d846810a806af19331ae65180b3920dc"
+      },
+      "observed": "S3 的 15 项和 Linux 的 8 项一致，50 个错误清单被拒。",
+      "procedure": "run/shared-inventory.py 校验矩阵和 Gateway 包的 S3、Linux 共用镜像，执行缺项、错项和变异负例。",
+      "verified": true
+    },
+    "station": {
+      "evidence": {
+        "logs/extra-station-20261212T094319230451480.log": "356cbb3bfeb23076ea28b5937be77fee2c022bd605e9edde2ee8e6e5e7c23909",
+        "station/qa.json": "62bf086306bf95fb9d149e88f32984e46bf38faab1e54663c7ebf9efe0229921"
+      },
+      "observed": "6 个计划被接受，9 个配置或字节变更被拒，原输出未变。未执行设备操作。",
+      "procedure": "station-qa.py 针对 C3 运行已安装 CLI 的 flash、monitor、debug 计划及参数漂移。",
+      "verified": true
+    },
+    "strict": {
+      "evidence": {
+        "logs/repeated-strict.log": "ceecb67c0a046880afcb6037d76c8c4335c55cd5b8aa566d6d27620edfa2967f",
+        "logs/serial-strict-20261212T095250425250061.log": "0a99e363a7f89a24dafd2830d4abd93e45aea5a976ab6f41cd3444d0d5f7ea07",
+        "run/repeat-strict.sh": "baddf38386db9ecf62ea64cfe4a5dde6d7f74fab6310e530c2bddba619e04749",
+        "serial-wrapper-event.json": "74db62349282583b14c5aa738f60bde37505115ce6c82c27b30a6961c198262d",
+        "serial-wrapper-note.txt": "a5915943f067bace8372194aaeeb58313c01541d3f638ecbc4ba6d7926624f0f",
+        "strict-inputs.sha256": "0690a5606a86ff5ec887ab7f4e5b3bf595db5a8527c33f32752c13a524600c07",
+        "strict-repeat-env.txt": "ba8236416ad57d0756a8e1b0129b889eb82d8b6dcbfb98b80b57eed6e798e24c",
+        "strict-repeat.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "strict.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+      },
+      "observed": "452、7 和 62 个测试通过，共 521 项，零跳过。第一次同样完成 521 项，但外层采集脚本在命令结束后返回 127。该失败另存，第二次全新完整执行退出 0，用其原文作为缺陷回归索引。",
+      "procedure": "run/repeat-strict.sh 以新 clone、HOME、TMPDIR、共享模型锁及 XPLAT_REQUIRE_ALL_TESTS=1 执行原始 engineering/ci/check.sh。",
+      "verified": true
+    },
+    "supply": {
+      "evidence": {
+        "supply-handoff-checked.json": "be527d020c9a8cdb87d4cd6271da22e2abae2ae89e0d0a0324e13139a844defe"
+      },
+      "observed": "内部 SUP-07 交接 160 成员一致。风险授权与托管长期保管不在此技术结论内。",
+      "procedure": "run/recheck-supply.py 核对上游提供的受信摘要，临时解包并检查完整清单，执行 verify.py，回读本次 B 侧 3 份登记材料。",
+      "verified": true
+    },
+    "transfer": {
+      "evidence": {
+        "historical/transfer-mutation.json": "a727a55515cfae6fbd059228f0a6dc0ea07a9b1c1c255bfcec232cfe01bdc076",
+        "logs/history-transfer-20261212T095921354092357.log": "1de888f43a643bdc690fb4e36f59e3097a7bc41ff13f0126e694e08075328305"
+      },
+      "observed": "正确实现通过。将部分传输错误报告为完成的临时对照触发断言，退出 -6。",
+      "procedure": "run/history.sh transfer 对原 C 测试和临时错误传输对照分别执行。",
+      "verified": true
+    },
+    "zephyr-sdk": {
+      "evidence": {
+        "offline-z/qa.json": "9b75d2019bb8e037af1449d0759e9be743f458a518236bf67ea0efd06948957e",
+        "offline-z/supply/doctor.log": "499ab483c3857b9fe25143a62469f8872b48adfe0ebfacb4f9484437eff07292",
+        "offline-z/supply/result.json": "7c5c5de95cbbe0d7823e08ced3fcabbd844facc0967a96d68e432b8361b0aaff"
+      },
+      "observed": "42 个缓存文件，41 个 Python wheel。登记、检查、诊断、重复登记拒绝及位置漂移拒绝与恢复成功。临时树在验证后释放。",
+      "procedure": "run/restore.sh zephyr@4.2.0 从只读离线缓存恢复到新临时树，经 check_sdk_supply.py 与独立 wheel CLI 双重检查。",
+      "verified": true
+    },
+    "zephyr-stale": {
+      "evidence": {
+        "historical/20261212T103428Z/zephyr.json": "971b96b04980eb07280a899418ea048479ae59efc1cdd8e0c22769f81ea9af9e",
+        "historical/20261212T103428Z/zephyr.log": "81037105eeeda905c2276959c4efe33029ae4508573bcabcfa45d3a6e2e93bde"
+      },
+      "observed": "官方重新编译及模拟后拒绝过期清单，未产生回执。",
+      "procedure": "run/history.sh zephyr 为只读的 Zephyr 4.2.0 建立一次性目录，向参考清单追加换行后跑正式 release_matrix.py --capture-native。",
+      "verified": true
+    }
+  },
+  "checked_utc": "2026-12-12T11:06:17.149612+00:00",
+  "decision": "Technical regression rechecked",
+  "defect_summary": {
+    "boundary": "95 个历史已关闭项与 28 个当前修复项均有冻结源复验。FIXED 在原始台账中保留原值。此处不修改缺陷状态，也不代签 Reviewer。",
+    "count": 126,
+    "external": [
+      "SUP-04",
+      "SUP-05",
+      "SUP-07"
+    ],
+    "source_by_severity": {
+      "P1": 92,
+      "P2": 34
+    },
+    "source_by_state": {
+      "BLOCKED": 3,
+      "CLOSED": 95,
+      "FIXED": 28
+    },
+    "technical_rechecks": 123
+  },
+  "defects": {
+    "actor": "qa",
+    "counts": {
+      "candidate": 28,
+      "external": 3,
+      "historical": 71,
+      "prior-v06": 24
+    },
+    "ledger_sha256": "520ad44f280e9c8fb5724dc1a975a9141c609dff2ac9570e3ec08aa9e581f012",
+    "prior_outer_exit": 127,
+    "prior_strict_log_sha256": "0a99e363a7f89a24dafd2830d4abd93e45aea5a976ab6f41cd3444d0d5f7ea07",
+    "proof_index_sha256": "bb0facfc1d610ab2f19d561f3d5278e9730f8a5951ee8fa215cbfd3224d3b0c8",
+    "rows": [
+      {
+        "decision": "Technical regression rechecked",
+        "id": "CI-OFFLINE-MOUNT-CHECK",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_native_bootstrap.py:test_each_offline_mount_failure_stops_the_worker": 593
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "ENG-EXEC",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_composition_build.py:test_executor_must_supply_a_successful_observation": 455,
+          "tests/integration/test_composition_build.py:test_host_signal_and_timeout_disqualify_superseded_observation": 456
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "ENG-ENTRY",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_installed_engine.py:test_clean_install_executes_from_outside_checkout": 514
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "ENG-PLUGIN",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_registered_backend.py:test_external_target_and_installed_plugin_without_core_changes": 522,
+          "tests/integration/test_registered_backend.py:test_plugin_dependencies_include_transitive_extras_and_file_changes": 524
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "H1",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_module_contracts.py:test_gnu_compiler_detects_incompatible_byte_order_and_representation": 219
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "H2",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_physical_memory.py:test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks": 226,
+          "tests/device/test_gnu_physical_memory.py:test_second_physical_ram_bank_is_in_the_linked_budget": 233
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "H3",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_module_contracts.py:test_sibling_header_and_strong_symbol_need_a_declared_dependency": 222
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "H4",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_module_contracts.py:test_board_table_and_embedded_blob_are_frozen_inputs": 217
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "DEV-RESOURCE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_hardware_composition.py:test_reserved_gpio_and_peripheral_claims": 249,
+          "tests/device/test_hardware_composition.py:test_runtime_owns_its_wired_resources_and_clock": 260
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "DEV-UART",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_hardware_composition.py:test_missing_instance_provider_and_wrong_contract": 245,
+          "tests/device/test_hardware_composition.py:test_static_uart_alongside_executor_with_distinct_uart": 261
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "NAT-1",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_cmake_launchers_lock_the_real_program": 300,
+          "tests/device/test_native_backend.py:test_compiler_identity_follows_launchers_to_gnu_programs": 301,
+          "tests/device/test_native_backend.py:test_project_compiler_must_match_locked_tool": 313
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "SUP-01",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_product_notices.py:test_archive_identity_requires_reviewed_bytes_despite_local_name": 517,
+          "tests/integration/test_product_notices.py:test_linked_runtime_requires_notices_only_for_selected_inputs": 518
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "SUP-02",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "hosted",
+          "old-eight"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "SUP-03",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "zephyr-stale"
+        ]
+      },
+      {
+        "decision": "External prerequisite, no authorization",
+        "id": "SUP-04",
+        "phase": "external",
+        "severity": "P1",
+        "state_at_source": "BLOCKED"
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "SUP-06",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_native_python_inputs.py:test_offline_archive_hash_and_missing_input_fail_before_caching": 408
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "DEV-POSIX",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "posix"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "QA-TX-TEST",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "transfer"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "DOC-COVER",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "coverage"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "DOC-SDK",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "history-examples"
+        ]
+      },
+      {
+        "decision": "External prerequisite, no authorization",
+        "id": "SUP-07",
+        "phase": "external",
+        "severity": "P2",
+        "state_at_source": "BLOCKED"
+      },
+      {
+        "decision": "External prerequisite, no authorization",
+        "id": "SUP-05",
+        "phase": "external",
+        "severity": "P2",
+        "state_at_source": "BLOCKED"
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-STALE-TEST",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/system/test_product_composition.py:test_default_product_output_revokes_proof_before_member_validation": 661,
+          "tests/system/test_product_composition.py:test_packaging_requires_latest_success_and_keeps_previous_release_verifiable": 742
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-EMPTY-OBSERVATION",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_composition_build.py:test_executor_must_not_change_the_tested_payload": 454,
+          "tests/integration/test_composition_build.py:test_executor_must_supply_a_successful_observation": 455
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-ARCHIVE-READ",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/system/test_product_composition.py:test_external_product_round_trip_and_atomic_failure": 739
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-MODEL-TOOLS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "history-examples"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-DRIVER-DECISIONS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_composition_build.py:test_optional_header_decision_is_locked_without_an_include_dependency": 493,
+          "tests/integration/test_composition_build.py:test_stage_specific_driver_options_are_frozen": 499
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-PLUGIN-IMPORT",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_registered_backend.py:test_external_target_and_installed_plugin_without_core_changes": 522
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-PLUGIN-INPUTS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_plugin_inputs.py:test_command_uses_the_child_process_search_path": 409,
+          "tests/host/test_plugin_inputs.py:test_direct_board_command_and_external_calibration": 410,
+          "tests/host/test_plugin_inputs.py:test_unregistered_file_is_distinct_from_staged_output": 411
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-ENGINE-CACHE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "history-examples"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-MEMORY-WINDOWS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_physical_memory.py:test_alias_metadata_requires_an_equal_primary_bank": 223,
+          "tests/device/test_gnu_physical_memory.py:test_physical_aliases_padding_and_reserved_storage": 229,
+          "tests/device/test_gnu_physical_memory.py:test_second_physical_ram_bank_is_in_the_linked_budget": 233
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-8051-ABSOLUTE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_sdcc_backend.py:test_absolute_and_paged_storage_in_their_own_address_spaces": 324
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-ACCOUNTING",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_native_report_identifies_sections_and_scope": 307
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-FIXTURE-UART",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_fixture_ownership.py:test_model_uart_needs_existing_endpoint_and_explicit_peer_access": 203
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-FIXTURE-XDATA",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_fixture_ownership.py:test_fixture_cannot_grant_itself_another_module_output_or_excess_bytes": 200,
+          "tests/device/test_fixture_ownership.py:test_xdata_input_cannot_double_as_observation": 206
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-IRQ-OWNERSHIP",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_fixture_ownership.py:test_irqs_follow_handlers_and_weak_uart_fallback": 202,
+          "tests/device/test_fixture_ownership.py:test_native_boot_console_and_gateway_cannot_be_reallocated": 204
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-BOOT-PREALLOCATION",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_g474_boot.py:test_reset_registers_and_uart_access_are_limited_to_boot_probe": 215
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-INPUTS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_cmake_configuration_binds_the_modules_it_read": 299,
+          "tests/device/test_native_backend.py:test_python_package_drift_with_the_same_version": 314,
+          "tests/device/test_native_backend.py:test_qemu_lock_includes_the_selected_rom": 315,
+          "tests/device/test_native_backend.py:test_sdk_identity_rejects_wrong_commit_and_dirty_files": 317
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-CACHE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "zephyr-stale"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-CONFIG",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_postflight_rechecks_native_configuration_and_tools": 311,
+          "tests/device/test_native_backend.py:test_requested_kconfig_must_take_effect": 316
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-EXIT",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_model_shutdown_failure_invalidates_observations": 305
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-ROUTING",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_software_release.py:test_partial_native_receipt_can_be_retried_at_the_same_destination": 638
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NOTICE-CLOSURE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_product_notices.py:test_archive_identity_requires_reviewed_bytes_despite_local_name": 517,
+          "tests/integration/test_product_notices.py:test_linked_runtime_requires_notices_only_for_selected_inputs": 518
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-INTEGRATION-FIXTURES",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_hardware_composition.py:test_external_board_imports_installed_part_and_strict_board_parent": 240,
+          "tests/device/test_hardware_composition.py:test_external_product_resolves_new_instances_and_reports_negative": 257,
+          "tests/device/test_hardware_composition.py:test_resource_clock_trigger_timer_dma_rejections_name_owners": 250,
+          "tests/device/test_hardware_composition.py:test_runtime_owns_its_wired_resources_and_clock": 260,
+          "tests/device/test_hardware_composition.py:test_static_uart_alongside_executor_with_distinct_uart": 261
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-INTEGRATION-LOCK",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/system/test_product_composition.py:test_external_product_round_trip_and_atomic_failure": 739,
+          "tests/system/test_product_composition.py:test_packaging_requires_latest_success_and_keeps_previous_release_verifiable": 742
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-PLUGIN-PATH",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_plugin_inputs.py:test_command_uses_the_child_process_search_path": 409
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-RELEASE-ENTRY",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_software_release.py:test_release_entry_is_callable_from_a_clean_interpreter": 640
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-PYC",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_python_package_drift_with_the_same_version": 314
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-DIRECT-ORIGIN",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_registered_backend.py:test_direct_url_checks_archive_hash_revision_and_source_subdirectory": 521
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-RUNNER-CHECKOUT",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "hosted"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-MATRIX-TESTED-IMAGE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_release_matrix.py:test_host_inventory_identifies_the_image_and_manifest_that_ran": 610
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-G474-CCM-ALIAS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_physical_memory.py:test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks": 226
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-UNRESOLVED-BUDGET",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_physical_memory.py:test_numeric_ram_budget_requires_a_matching_physical_bank": 228,
+          "tests/device/test_gnu_physical_memory.py:test_unmapped_elf_cannot_supply_a_freestanding_ram_budget": 234
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-GNU-LINKER-PHASE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_module_contracts.py:test_collect2_linker_selected_by_a_board_driver_is_locked": 218
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-WEAK-DEPENDENCY",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_gnu_module_contracts.py:test_a_strong_definition_overrides_a_reachable_weak_default": 216,
+          "tests/device/test_gnu_module_contracts.py:test_optional_hooks_and_target_startup_are_outside_component_edges": 221,
+          "tests/device/test_gnu_module_contracts.py:test_sibling_header_and_strong_symbol_need_a_declared_dependency": 222
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-STAGE-REVISION",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_governance.py:test_source_and_task_acceptance_cannot_drift": 584,
+          "tests/qualification/test_governance.py:test_status_and_done_require_current_evidence_and_local_blocker_resolution": 586
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-P3-QUALIFICATION",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_governance.py:test_recovery_requires_p3_closure_or_recorded_risk_disposition": 580
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-HOSTED-JOBS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_software_release.py:test_staging_requires_latest_successful_main_push_for_each_workflow": 642,
+          "tests/qualification/test_software_release.py:test_successful_workflow_needs_actual_required_job_results": 644
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-SBOM",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_release_sbom.py:test_native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence": 624
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-SDCC-NOTICE-IDENTITY",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_product_notices.py:test_unknown_linked_sdcc_runtime_requires_reviewed_notice_identity": 519
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-DOC-CONSUMER",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "history-examples",
+          "robot-lab"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-TEST-ATTEMPT",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/system/test_product_composition.py:test_concurrent_packaging_after_interrupted_product_test": 660,
+          "tests/system/test_product_composition.py:test_member_attempt_must_belong_to_the_complete_product_test": 741,
+          "tests/system/test_product_composition.py:test_packaging_requires_latest_success_and_keeps_previous_release_verifiable": 742
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-TEST-OWNER",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_composition_build.py:test_current_test_binds_project_attempt_and_live_inputs": 452,
+          "tests/integration/test_composition_build.py:test_current_verification_checks_the_test_owners_live_sources": 453
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-EXEC-OBSERVATION-SCOPE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_composition_build.py:test_executor_must_supply_a_successful_observation": 455
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-POSIX-OUTPUT-EOF",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_sdk_extensions.py:test_posix_capture_waits_for_end_of_observation": 345
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-SDCC-LINK-INPUTS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_sdcc_backend.py:test_linker_must_only_search_the_staged_runtime_libraries": 327,
+          "tests/device/test_sdcc_backend.py:test_replay_relocation_and_last_good_image": 328
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-RELEASE-OBSERVATION",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/qualification/test_software_release.py:test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware": 634
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-MODEL-VERSION-BOUNDS",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_rv32.py:test_model_and_wrong_expected_value": 322
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-COMPILER-CLOSURE",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_native_system_headers_are_portable_and_guarded": 309,
+          "tests/device/test_native_backend.py:test_nested_include_aliases_remain_visible_and_cycles_are_rejected": 310
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-ESP-UART-MUX",
+        "phase": "historical",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_fixture_ownership.py:test_native_boot_console_and_gateway_cannot_be_reallocated": 204
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/integration/test_registered_backend.py:test_python_plugin_requires_its_imported_wheel_even_when_preloaded": 525
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory": 302,
+          "tests/device/test_native_backend.py:test_native_runtime_follows_the_driver_and_rejects_other_link_inputs": 308
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "hosted",
+          "old-eight"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "REC-CI-NATIVE-PYTHON-LOADER",
+        "phase": "historical",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "hosted",
+          "old-eight"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-KCONFIG",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_duplicate_config_is_not_last_writer_wins": 387,
+          "tests/host/test_idf_components.py:test_product_cannot_override_physical_default_or_unknown_disabled_symbol": 394
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-FLASH",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_flash_layout.py:test_flash_offsets_capacity_and_role": 380,
+          "tests/host/test_flash_layout.py:test_valid_and_mutated_table": 382
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-ZEPHYR",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_matrix.py:test_sdk_owned_timer_does_not_offer_a_fictitious_static_divider": 297,
+          "tests/device/test_matrix.py:test_sdk_pool_requires_native_execution_and_ownership": 298
+        },
+        "supplemental": [
+          "old-eight"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-01",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_offline_registry_metadata_and_bytes": 392,
+          "tests/host/test_idf_components.py:test_registry_edges_must_reproduce_the_vendor_manifest": 395
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-02",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_offline_registry_metadata_and_bytes": 392,
+          "tests/host/test_idf_components.py:test_reject_ambiguous_role_or_missing_header": 396
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-03",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_managed_edges_have_header_and_link_owners": 390,
+          "tests/host/test_idf_components.py:test_managed_private_implementation_header_is_not_exported": 391
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-04",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_managed_edges_have_header_and_link_owners": 390,
+          "tests/host/test_idf_components.py:test_registry_edges_must_reproduce_the_vendor_manifest": 395
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-05",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_flash_layout.py:test_vendor_app_role_chip_elf_and_payload": 383,
+          "tests/qualification/test_idf_payload.py:test_resealed_wrong_bytes_and_mapping_fail": 589,
+          "tests/qualification/test_idf_payload.py:test_truncated_or_mismatched_images_fail": 592
+        },
+        "supplemental": [
+          "gateway-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-06",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_product_cannot_override_physical_default_or_unknown_disabled_symbol": 394
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-07",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_idf_console.py:test_density_and_bus_constraints_are_independent": 264,
+          "tests/device/test_idf_console.py:test_psram_must_use_the_module_bus_even_when_auto_detecting_density": 268
+        },
+        "supplemental": [
+          "gateway-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-08",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_idf_ram_physical_regions_and_load_copies_are_distinct": 303,
+          "tests/qualification/test_idf_payload.py:test_partial_ram_prefix_or_inconsistent_banks_fail": 588
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-09",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_station.py:test_execution_reprobes_native_inputs_and_requires_a_connection_marker": 400,
+          "tests/host/test_idf_station.py:test_helper_and_included_openocd_scripts_are_operation_inputs": 402
+        },
+        "supplemental": [
+          "station"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-10",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_station.py:test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board": 406
+        },
+        "supplemental": [
+          "station"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-11",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_station.py:test_helper_and_included_openocd_scripts_are_operation_inputs": 402,
+          "tests/host/test_idf_station.py:test_vendor_invocations_are_bound_to_chip_and_plan": 407
+        },
+        "supplemental": [
+          "station"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-IR-13",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_esp_hardware.py:test_all_nine_targets_feed_real_provider_and_input_hashes": 173,
+          "tests/host/test_workspace.py:test_inventory_rejects_unsupported_target_filter_and_invalid_module": 434
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-RR-01",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_offline_registry_metadata_and_bytes": 392,
+          "tests/host/test_idf_components.py:test_registry_edges_must_reproduce_the_vendor_manifest": 395
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-RR-02",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_managed_edges_have_header_and_link_owners": 390,
+          "tests/host/test_idf_components.py:test_registry_edges_must_reproduce_the_vendor_manifest": 395
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-RR-03",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_flash_layout.py:test_vendor_app_role_chip_elf_and_payload": 383,
+          "tests/qualification/test_esp_delivery.py:test_delivery_rejects_an_inconsistent_spi_plan_or_disabled_gateway_rollback": 562
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-OTA-RETRY",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_idf_faults.py:test_native_flash_abort_and_rollback_failures": 273,
+          "tests/device/test_idf_ota_probe.py:test_persistent_store_exact_images_crc_and_unused_bytes": 285
+        },
+        "supplemental": [
+          "ota54",
+          "ota55"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-C2-NANO",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_esp_idf.py:test_generated_nano_specs_are_portable_and_content_bound": 182,
+          "tests/device/test_native_backend.py:test_idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory": 302
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-PARTIAL",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/device/test_esp_hardware.py:test_all_nine_targets_feed_real_provider_and_input_hashes": 173,
+          "tests/device/test_esp_idf.py:test_mixed_c_and_cpp_use_their_own_driver_and_declared_abi": 183
+        },
+        "supplemental": [
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-RENODE",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {},
+        "supplemental": [
+          "old-eight",
+          "strict"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "CR-01",
+        "phase": "prior-v06",
+        "severity": "P2",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_vendor_public_dependency_key_order_is_not_semantic": 398
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "id": "V06-CI-GDB",
+        "phase": "prior-v06",
+        "severity": "P1",
+        "state_at_source": "CLOSED",
+        "strict_lines": {
+          "tests/host/test_idf_station.py:test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board": 406
+        },
+        "supplemental": [
+          "hosted",
+          "strict"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+        "id": "F14-R01",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/system/test_product_composition.py:test_detached_verification_rejects_incomplete_producer_output_even_with_matching_hashes": 738
+        },
+        "supplemental": [
+          "robot-lab",
+          "gateway-received"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+        "id": "F14-R02",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_private_headers_belong_only_to_the_declaring_component": 393
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "819cdb6336977a39a047f8f870192fe01cd978ab",
+        "id": "F14-R03",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/system/test_product_composition.py:test_all_frozen_inputs_are_rechecked_before_publishing_product_state": 659,
+          "tests/system/test_product_composition.py:test_member_attempt_must_belong_to_the_complete_product_test": 741
+        },
+        "supplemental": [
+          "gateway-product"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+        "id": "F15-ZIP",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/integration/test_composition_build.py:test_cli_rejects_truncated_composition_zip_without_traceback": 448
+        },
+        "supplemental": [
+          "robot-lab",
+          "gateway-received",
+          "cli"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "31acaa0f33a7733b4a32c0cddc43bd692c887afe",
+        "id": "F03-SELECT",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_esp_hardware.py:test_selected_external_provider_supplies_the_static_binding": 179
+        },
+        "supplemental": []
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+        "id": "F04-EDGES",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_registry_edges_must_reproduce_the_vendor_manifest": 395
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "83d83953707feef56b83e312864d6d23f79c141d",
+        "id": "F02-RAM",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_native_backend.py:test_idf_ram_physical_regions_and_load_copies_are_distinct": 303,
+          "tests/qualification/test_idf_payload.py:test_omitting_the_spm_bank_fails_even_after_recalculating_totals": 587,
+          "tests/qualification/test_idf_payload.py:test_partial_ram_prefix_or_inconsistent_banks_fail": 588,
+          "tests/qualification/test_idf_payload.py:test_split_sections_and_alignment_do_not_count_bss_or_padding_as_ram_payload": 591
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "d680da1a966a93642179a576a326164881d18824",
+        "id": "F14-R04",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_esp_qemu.py:test_receipts_bind_the_exact_machine_tools_console_and_every_vector": 195,
+          "tests/device/test_esp_qemu.py:test_requires_nonempty_output_and_uart_access": 196
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "7de553a7454a83ba8c159a50e3a69b26f506eb05",
+        "id": "F14-R05",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/qualification/test_esp_delivery.py:test_cold_receipts_cover_every_compilation_and_model_run": 560,
+          "tests/qualification/test_esp_delivery.py:test_identical_root_is_not_a_second_build": 563,
+          "tests/qualification/test_esp_delivery.py:test_independent_builds_reject_relinked_outputs_even_without_a_model": 564
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
+        "id": "F14-R06",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/qualification/test_esp_delivery.py:test_delivery_rejects_an_inconsistent_spi_plan_or_disabled_gateway_rollback": 562
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "e9dd4c0f5a8eb6348ee62c3e14959286fccdc414",
+        "id": "F14-R07",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/qualification/test_esp_delivery.py:test_component_maps_only_normalize_local_roots": 561
+        },
+        "supplemental": [
+          "component"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "7747bf3cad4666a34e19c297f4413198f42f6b40",
+        "id": "F10-DOCTOR",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_workspace.py:test_doctor_uses_resolved_target_and_keeps_explicit_override": 431
+        },
+        "supplemental": [
+          "cli"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+        "id": "F10-ROOT",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_workspace.py:test_platform_failure_preserves_help_and_revokes_test_eligibility": 437
+        },
+        "supplemental": [
+          "cli",
+          "all-cli"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+        "id": "F10-GUIDE",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {},
+        "supplemental": [
+          "cli",
+          "offline-docs",
+          "all-cli"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "bb9a7e3df603b5fe6dc5239f02841e6dd5319d37",
+        "id": "F01-SDK",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_sdk_registry.py:test_catalog_rejects_broken_records_and_location_drift_before_running_tools": 423,
+          "tests/host/test_sdk_registry.py:test_corrupt_registration_is_refused_by_inspect_and_consumer": 424
+        },
+        "supplemental": [
+          "sdk55",
+          "sdk54",
+          "zephyr-sdk"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "c8c73ece83a1bfc3f9fe7bd4436b562ba215c604",
+        "id": "F01-RETRY",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_sdk_registry.py:test_interrupted_restore_releases_only_the_new_destination": 427
+        },
+        "supplemental": [
+          "sdk54",
+          "zephyr-sdk"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "5e814f8b271570eb67825580cbc8f5f7df35ea5f",
+        "id": "F04-VENDOR",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/host/test_idf_components.py:test_managed_private_implementation_header_is_not_exported": 391
+        },
+        "supplemental": [
+          "managed"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "99cefda8b6ad624d327ef75aeb4dc5cc7f08ae5d",
+        "id": "F03-CLOCK",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_esp_hardware.py:test_module_crystal_survives_sdk_auto_detection": 177,
+          "tests/device/test_idf_console.py:test_fixed_crystal_matches_the_board_and_auto_detection_is_explicit": 265
+        },
+        "supplemental": [
+          "gateway-pair",
+          "family-pair",
+          "catalog"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "ea471ff708b6b8d9227adde89257aa65895e40cc",
+        "id": "F05-TASK",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_idf_faults.py:test_smp_publication_quiescence_and_reuse": 276
+        },
+        "supplemental": [
+          "device",
+          "runtime",
+          "instrument"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "0e17154dd3513ac894933d7fc43bb94152f5fb04",
+        "id": "F07-CLEAN",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_idf_faults.py:test_native_flash_abort_and_rollback_failures": 273
+        },
+        "supplemental": [
+          "device",
+          "ota54",
+          "ota55"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "0831023bb010fcae8b64d7f3e99ddc7b8a291177",
+        "id": "F05-IO",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_idf_faults.py:test_partial_driver_start_timeout_and_release_retry": 275
+        },
+        "supplemental": [
+          "device",
+          "instrument"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "a0a89b2eaeb174c9f08eb9ad1261dfd2dbd71e58",
+        "id": "F05-P4",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_idf_faults.py:test_p4_partial_start_usb_timeout_and_stop_failure": 274
+        },
+        "supplemental": [
+          "device",
+          "instrument"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "e24a0c7678b0b1a801811f7864aaadc5bbf0e528",
+        "id": "F07-MARKER",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_idf_ota_probe.py:test_only_standalone_uart_records": 284
+        },
+        "supplemental": [
+          "ota54",
+          "ota55"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
+        "id": "F06-IP",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/device/test_connectivity.py:test_deadline_backoff_cancellation_and_stale_notifications": 172,
+          "tests/system/test_esp_robot_gateway.py:test_host_product_network_recovery_and_failed_member": 648
+        },
+        "supplemental": [
+          "network",
+          "openeth"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "cf8f549d6bf6ceb7cc86be83a5e88fff78b96df0",
+        "id": "F06-OWNER",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {},
+        "supplemental": [
+          "owner"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "0ca6226a46c64e3acf3848dacbef645c29130421",
+        "id": "F06-NVS",
+        "phase": "candidate",
+        "severity": "P1",
+        "state_at_source": "FIXED",
+        "strict_lines": {},
+        "supplemental": [
+          "gateway-models"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "657ff8f433312d3d045bcae42f8d5ed9dba82b7b",
+        "id": "F10-METADATA",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/integration/test_installed_engine.py:test_clean_install_executes_from_outside_checkout": 514
+        },
+        "supplemental": [
+          "cli"
+        ]
+      },
+      {
+        "decision": "Technical regression rechecked",
+        "fix": "196fb5d4a04c8d43da52cb15bb2ace1236271d5d",
+        "id": "F12-SHARED",
+        "phase": "candidate",
+        "severity": "P2",
+        "state_at_source": "FIXED",
+        "strict_lines": {
+          "tests/qualification/test_esp_delivery.py:test_product_matches_the_complete_shared_image_inventory": 565
+        },
+        "supplemental": [
+          "shared",
+          "gateway-pair"
+        ]
+      }
+    ],
+    "scope": "Prior history contributes method names only. Current independent execution and additional raw checks govern each technical decision. No change to issue status or external authorizations.",
+    "source_revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+    "strict_path": "logs/repeated-strict.log",
+    "strict_sha256": "ceecb67c0a046880afcb6037d76c8c4335c55cd5b8aa566d6d27620edfa2967f",
+    "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+    "verified_utc": "2026-12-12T11:06:10.586585+00:00"
+  },
+  "environment": {
+    "host": "Linux x86-64 Debian 13，4 CPU 配额。A、B 位于同一云主机。B 独立 clone、HOME、TMPDIR、输出、安装目录和模型回执。共享预装工具链、固定 SDK 输入与只读缓存。",
+    "hosted": "GitHub Actions 运行及原始资产由主架构取得。QA 从原始元数据和 ZIP 作只读消费复验，没有触发远程写操作。",
+    "isolation": "QA 使用独立工作区从冻结 Git 对象重建。模型有时限的任务按共享锁串行执行。Gateway models 默认 QEMU 实际使用逻辑 CPU 2 和 4，其余串行回归使用 CPU 4。",
+    "paths": "cases.evidence 中的相对路径属于 independent-qa.zip。原始日志保留测试机的绝对路径，离线校验只需归档本身。"
+  },
+  "evidence": {
+    "bytes": 2273802,
+    "file": "independent-qa.zip",
+    "files": 1069,
+    "historical_qa_sha256": "e4619e38850b303886cfb9c78e83c789e6d111075d1c55f01ea6419f7bb57064",
+    "members": 1070,
+    "proof_index_sha256": "bb0facfc1d610ab2f19d561f3d5278e9730f8a5951ee8fa215cbfd3224d3b0c8",
+    "scope": "Raw QA receipts, script snapshots and original logs. Excludes SDK installations, caches, signing keys and large binary outputs. The separate technical report references this archive.",
+    "sha256": "a9fa7604bf31340ff3dbe9654823099670456598b6f0f02297fee6cd292ce857",
+    "sha256sums": "ac02f66872e81abe7e8c20fae2288fe7d3854a8287fdb63864837c5dee13f3c1",
+    "strict_log": "logs/repeated-strict.log",
+    "strict_sha256": "ceecb67c0a046880afcb6037d76c8c4335c55cd5b8aa566d6d27620edfa2967f",
+    "verification": "Verified 1069 files, 40 QA case groups, 521 strict tests and 126 ledger references.",
+    "verify": "外部先校验 independent-qa.zip 的 SHA-256。解压至新空目录后在归档根目录运行 python3 -I run/verify-qa.py。"
+  },
+  "f15": {
+    "Device 专项": [
+      "device",
+      "owner",
+      "instrument"
+    ],
+    "Gateway 产品": [
+      "gateway-product",
+      "gateway-host",
+      "gateway-received",
+      "shared"
+    ],
+    "OTA 模型": [
+      "ota54",
+      "ota55",
+      "gateway-models"
+    ],
+    "Runtime 专项": [
+      "runtime",
+      "transfer",
+      "posix"
+    ],
+    "SDK 恢复": [
+      "sdk54",
+      "sdk55",
+      "zephyr-sdk",
+      "supply"
+    ],
+    "九芯片构建": [
+      "gateway-pair",
+      "family-pair"
+    ],
+    "仓外 Provider": [
+      "cli",
+      "old-eight"
+    ],
+    "仓外板卡": [
+      "catalog",
+      "cli",
+      "old-eight"
+    ],
+    "全新安装": [
+      "cli",
+      "old-eight",
+      "all-cli"
+    ],
+    "冷构建": [
+      "old-eight",
+      "hosted",
+      "gateway-pair",
+      "family-pair"
+    ],
+    "原有 Robot Lab": [
+      "robot-lab",
+      "old-eight"
+    ],
+    "原生组件消费": [
+      "managed",
+      "component"
+    ],
+    "工程创建": [
+      "cli",
+      "all-cli"
+    ],
+    "文档操作路径": [
+      "offline-docs",
+      "all-cli",
+      "history-examples"
+    ],
+    "独立 Component SDK": [
+      "component",
+      "component-esp32",
+      "component-esp32s3"
+    ],
+    "独立验证": [
+      "baseline",
+      "native-delivery",
+      "strict",
+      "hosted",
+      "supply"
+    ],
+    "网络软件验证": [
+      "network",
+      "openeth",
+      "gateway-services"
+    ],
+    "负向场景": [
+      "cli",
+      "shared",
+      "station",
+      "owner",
+      "zephyr-stale",
+      "instrument",
+      "native-delivery"
+    ],
+    "资产解包": [
+      "old-eight",
+      "robot-lab",
+      "gateway-received",
+      "native-delivery",
+      "supply"
+    ],
+    "适用模型执行": [
+      "gateway-pair",
+      "family-pair",
+      "gateway-models",
+      "old-eight"
+    ]
+  },
+  "limitations": [
+    "软件模型仅覆盖对应机器及其可观察行为。C2、C5、C6、H2、P4、S2 在九芯片矩阵中为实建级。额外裸 CMake 的 ESP32 和 S3 验证未扩展对应实机资格。",
+    "服务与设备故障注入使用受控主机 API 替身。服务扩展示例为对专项真实文件的独立只读复核。5.5.6 的完整冷还原使用专项还原的同一临时树，B 自行检查输入和登记消费。其余两套由 B 自行冷还原。",
+    "托管与本地主机并非同一运行环境，托管两端及本地两端分别完成内部一致性检查。Ubuntu 和 Debian 之间的 Zephyr 产物及 S3 清单、工具锁存在差异。托管二次重建的条件省略步骤不列为测试零跳过的依据。",
+    "签名 OTA 使用临时工程身份，跨端签名和嵌套载荷不保证字节一致。比较对象是启动状态、回滚、持久介质重算、消息及签名校验。无生产签名、实机或实际断电。",
+    "网络使用软件模型与主机回环。未评价真实空口、电气特性、传感器、无线性能、外部生产基础设施或未指定的操作系统。"
+  ],
+  "observations": [
+    "基线与 942020c 的材料用于追溯。脱库元数据错版曾被接受，最终候选在安装目录及独立 Platform Bundle 上均已复验拒绝并恢复。",
+    "初始 SDK 负例因缺少 PyYAML 返回明确诊断。带 PyYAML 而去掉 XPLAT_NATIVE_PYTHON 后，组件管理器缺少 idf_component_tools。恢复固定原生解释器后两个真实依赖的离线准备成功。",
+    "首轮严格回归原始日志记录三组 521 项全部通过。外部采集脚本在运行中调整后，收尾读取偏移有误并返回 127。保留原始脚本、日志和终端摘录，随后用另一新检出和独立采集脚本完整重跑，退出 0。缺陷方法索引使用后一次日志。",
+    "QA 自检脚本曾把未声明的 C2 retention 当成零，亦曾假设托管第二端重复执行仅第一端适用的步骤。保留原始检查和修正版，以未声明字段和工作流条件为准。首次读取服务验收时仅完成 8 步，待全部 10 步完成后复核。",
+    "产品专项另有单逻辑 CPU 上的 QEMU 异常记录。B 的 Gateway 使用原始命令和时限、默认 QEMU、两逻辑 CPU。11 次真实 OTA 控制台输出与返回值一致。未把单逻辑 CPU 的异常运行记作通过。"
+  ],
+  "raw_archive_sha256": "a9fa7604bf31340ff3dbe9654823099670456598b6f0f02297fee6cd292ce857",
+  "role": "qa",
+  "schema": 1,
+  "scope": "仅限冻结源、已交付的软件资产和适用的软件验证。独立 QA 技术复验完成。阶段和整版治理签收、许可、组织授权、公开发行与风险接受另行判定。",
+  "source_revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "stages": {
+    "V06-M0": {
+      "cases": [
+        "baseline",
+        "strict",
+        "cli",
+        "old-eight",
+        "coverage"
+      ],
+      "criterion": "architecture_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M1": {
+      "cases": [
+        "sdk54",
+        "sdk55",
+        "zephyr-sdk",
+        "zephyr-stale",
+        "supply",
+        "hosted",
+        "managed"
+      ],
+      "criterion": "sdk_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M2": {
+      "cases": [
+        "catalog",
+        "cli",
+        "old-eight",
+        "strict",
+        "owner"
+      ],
+      "criterion": "hardware_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M3": {
+      "cases": [
+        "gateway-pair",
+        "family-pair",
+        "shared",
+        "native-delivery"
+      ],
+      "criterion": "build_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M4": {
+      "cases": [
+        "component",
+        "component-esp32",
+        "component-esp32s3",
+        "managed",
+        "all-cli",
+        "native-delivery"
+      ],
+      "criterion": "component_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M5": {
+      "cases": [
+        "runtime",
+        "device",
+        "instrument",
+        "transfer",
+        "posix",
+        "strict"
+      ],
+      "criterion": "device_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M6": {
+      "cases": [
+        "network",
+        "openeth",
+        "gateway-services",
+        "gateway-models",
+        "owner"
+      ],
+      "criterion": "service_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M7": {
+      "cases": [
+        "gateway-pair",
+        "family-pair",
+        "ota54",
+        "ota55",
+        "gateway-models",
+        "native-delivery"
+      ],
+      "criterion": "firmware_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M8": {
+      "cases": [
+        "cli",
+        "all-cli",
+        "station",
+        "strict",
+        "offline-docs"
+      ],
+      "criterion": "tools_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-M9": {
+      "cases": [
+        "gateway-host",
+        "gateway-product",
+        "gateway-received",
+        "gateway-models",
+        "shared",
+        "robot-lab",
+        "old-eight",
+        "gateway-services"
+      ],
+      "criterion": "product_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    },
+    "V06-QA": {
+      "cases": [
+        "old-eight",
+        "hosted",
+        "strict",
+        "native-delivery",
+        "sdk54",
+        "sdk55",
+        "zephyr-sdk",
+        "supply",
+        "coverage",
+        "history-examples",
+        "offline-docs"
+      ],
+      "criterion": "qualification_qa",
+      "scope": "冻结软件的技术复核，未在此签发治理回执。"
+    }
+  },
+  "status": "PASS",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}
