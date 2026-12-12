@@ -2,7 +2,7 @@
 
 你可以在自己的仓库编写 C 组件，在产品清单中选定板卡、执行环境和 Provider，由开发机生成构建计划、链接固件、执行测试并打包。小型 MCU 可以静态调用所选实现，高性能目标可以保留厂商 SDK 和 RTOS 的启动、调度及驱动所有权。[项目愿景](docs/vision.md) · [总体架构](docs/architecture/overview.md)
 
-当前源码是 0.6.0 工程候选。九款 ESP32 的原生接入、旧目标回归、实板与发行资格分别记录。[目标矩阵与限制](docs/releases/0.6.0.md) · [SDK 安装](docs/guides/sdk-install.md) · [新建 ESP-IDF 工程和迁移](docs/guides/esp-idf.md) · [多板网关](products/esp-robot-gateway/README.md) · [公开发行](https://github.com/X-Gen-Lab/xplat/releases)
+当前源码为 0.7.0 工程候选。可从六款 STM32 的仓外示例起步，或接入现有 Cube CMake、Zephyr、ESP-IDF 工程。[目标与迁移](docs/releases/0.7.0.md) · [STM32 快速开始与移植](docs/guides/stm32.md) · [安装 SDK](docs/guides/sdk-install.md) · [ESP-IDF 工程](docs/guides/esp-idf.md) · [六节点机器人](products/stm32-robot-controller/README.md) · [公开发行](https://github.com/X-Gen-Lab/xplat/releases)
 
 ## 在 Linux 上运行第一个工程
 

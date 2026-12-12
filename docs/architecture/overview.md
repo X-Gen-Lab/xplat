@@ -16,6 +16,8 @@ flowchart LR
 
 [原生 SDK 集成](../specifications/native-sdk.md)在构建后端内维护 IDF 和 Zephyr 的配置、工具及输入审计。组件导出从同一装配结果读取源文件。底层调度、驱动、启动与 Flash 回滚继续由 SDK 实现。[工程蓝图](../decisions/0012-native-sdk-integration.md)
 
+源代码型 SDK 由[注册表和适配器](../decisions/0014-source-sdk.md)向现有装配器提供已验证输入。XPlat 持有启动时，目标声明镜像与运行时，板级事实决定内存和路由，设备实现申请实际用到的 HAL/LL 模块。Cube CMake 或 Zephyr 持有启动时走原生入口。[选择所有者与扩展芯片](../guides/stm32.md)
+
 ### 六个子系统
 
 | 子系统与所有者 | 输入 → 输出 | 生命周期及扩展方式 | 可执行验收与失败行为 |

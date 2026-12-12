@@ -633,6 +633,7 @@ products/esp-robot-gateway/thread/join.c
 products/esp-robot-gateway/thread/sdkconfig.defaults
 products/robot-lab/README.md
 products/robot-lab/product.json
+products/stm32-robot-controller/README.md
 products/stm32-robot-controller/chassis.component.json
 products/stm32-robot-controller/chassis.json
 products/stm32-robot-controller/chassis/main.c
