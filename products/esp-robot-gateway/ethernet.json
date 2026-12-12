@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "name": "robot-ethernet",
+  "target": "esp32p4-idf",
+  "profile": "advanced",
+  "application": "robot.ethernet",
+  "manifests": ["ethernet/component.json", "@xplat/platform/providers/service/esp-ethernet/provider.json"],
+  "providers": {},
+  "hardware": {
+    "devices": {"lan": {"route": "ethernet", "params": {}}},
+    "bindings": {"robot.ethernet": {"uplink": "lan"}}
+  }
+}

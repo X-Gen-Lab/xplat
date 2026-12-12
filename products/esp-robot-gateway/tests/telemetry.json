@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "vectors": [
+    {
+      "id": "power",
+      "wire": "7e0c470101000001ffffffff00676a0c7e",
+      "payload": "470101000001ffffffff0067"
+    },
+    {
+      "id": "wrap",
+      "wire": "7e0c470101000001000000000066f0fd7e",
+      "payload": "470101000001000000000066"
+    },
+    {
+      "id": "duplicate",
+      "wire": "7e0c470101000001000000000066f0fd7e",
+      "payload": null
+    },
+    {
+      "id": "chassis",
+      "wire": "7e0c470102010007000000137d5e7d5d990b7e",
+      "payload": "470102010007000000137e7d"
+    },
+    {
+      "id": "sensor",
+      "wire": "7e0c47010302002a0000001f02bcaece7e",
+      "payload": "47010302002a0000001f02bc"
+    },
+    {
+      "id": "restart",
+      "wire": "7e0c47010200000800000000005b8d007e",
+      "payload": "47010200000800000000005b"
+    },
+    {
+      "id": "previous-boot",
+      "wire": "7e0c47010200000700000014000073d47e",
+      "payload": null
+    },
+    {
+      "id": "next",
+      "wire": "7e0c47010200000800000001005ccad77e",
+      "payload": "47010200000800000001005c"
+    }
+  ]
+}

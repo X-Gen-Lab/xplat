@@ -1,0 +1,10 @@
+{
+  "schema": 2,
+  "name": "robot-thread",
+  "target": "esp32h2-idf",
+  "profile": "advanced",
+  "application": "robot.thread",
+  "manifests": ["thread/component.json"],
+  "esp_idf": {"partitions": "partitions.csv"},
+  "providers": {}
+}
