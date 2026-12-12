@@ -1,6 +1,7 @@
 #include "esp_event.h"
 #include "esp_netif.h"
 #include "esp_wifi.h"
+#include "esp_wifi_default.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 #include "nvs_flash.h"
@@ -68,37 +69,95 @@ static esp_err_t enroll(void) {
     return status;
 }
 
+/* Only deallocate callback state once the event handler is detached. */
+static esp_err_t with_events(void) {
+    result = xEventGroupCreate();
+    if (!result)
+        return ESP_ERR_NO_MEM;
+    esp_event_handler_instance_t instance;
+    esp_err_t status = esp_event_handler_instance_register(
+        WIFI_PROV_EVENT, ESP_EVENT_ANY_ID, event, NULL, &instance);
+    if (status == ESP_OK) {
+        status = enroll();
+        esp_err_t release = esp_event_handler_instance_unregister(
+            WIFI_PROV_EVENT, ESP_EVENT_ANY_ID, instance);
+        if (release != ESP_OK)
+            return release;
+    }
+    vEventGroupDelete(result);
+    result = NULL;
+    return status;
+}
+
+static esp_err_t with_station(bool* attached) {
+    esp_netif_config_t cfg = ESP_NETIF_DEFAULT_WIFI_STA();
+    esp_netif_t* station = esp_netif_new(&cfg);
+    if (!station)
+        return ESP_ERR_NO_MEM;
+    esp_err_t status = esp_netif_attach_wifi_station(station);
+    if (status != ESP_OK) {
+        esp_netif_destroy(station);
+        return status;
+    }
+    *attached = true;
+    status = esp_wifi_set_default_wifi_sta_handlers();
+    wifi_init_config_t wifi = WIFI_INIT_CONFIG_DEFAULT();
+    if (status == ESP_OK)
+        status = esp_wifi_init(&wifi);
+    if (status == ESP_OK) {
+        status = with_events();
+        esp_err_t release = esp_wifi_stop();
+        if (release != ESP_OK && release != ESP_ERR_WIFI_NOT_STARTED)
+            return release;
+        release = esp_wifi_deinit();
+        if (release != ESP_OK)
+            return release;
+    }
+    esp_err_t release =
+        esp_wifi_clear_default_wifi_driver_and_handlers(station);
+    if (release != ESP_OK)
+        return release;
+    esp_netif_destroy(station);
+    *attached = false;
+    return status;
+}
+
 void app_main(void) {
-    ESP_ERROR_CHECK(nvs_flash_init());
-    esp_err_t status = station_input();
+    esp_err_t status = nvs_flash_init();
+    if (status != ESP_OK) {
+        printf("Enrollment NVS unavailable error=%d\n", status);
+        return;
+    }
+    status = station_input();
     if (status != ESP_OK) {
         if (status == ESP_ERR_NVS_NOT_FOUND)
             puts("Enrollment refused missing station record");
         else
             printf("Enrollment invalid record error=%d\n", status);
-        return;
+    } else {
+        status = esp_netif_init();
+        if (status == ESP_OK)
+            status = esp_event_loop_create_default();
+        if (status == ESP_OK) {
+            bool attached = false;
+            status = with_station(&attached);
+            if (attached) {
+                printf("Enrollment driver retained error=%d\n", status);
+                return;
+            }
+            esp_err_t release = esp_event_loop_delete_default();
+            if (release != ESP_OK) {
+                printf("Enrollment event release failed error=%d\n", release);
+                return;
+            }
+            if (result) {
+                vEventGroupDelete(result);
+                result = NULL;
+            }
+        }
+        printf("Enrollment completed status=%d\n", status);
     }
-    ESP_ERROR_CHECK(esp_netif_init());
-    ESP_ERROR_CHECK(esp_event_loop_create_default());
-    esp_netif_t* station = esp_netif_create_default_wifi_sta();
-    wifi_init_config_t wifi = WIFI_INIT_CONFIG_DEFAULT();
-    ESP_ERROR_CHECK(esp_wifi_init(&wifi));
-    result = xEventGroupCreate();
-    if (!result)
-        status = ESP_ERR_NO_MEM;
-    else {
-        ESP_ERROR_CHECK(esp_event_handler_register(
-            WIFI_PROV_EVENT, ESP_EVENT_ANY_ID, event, NULL));
-        status = enroll();
-        ESP_ERROR_CHECK(esp_event_handler_unregister(WIFI_PROV_EVENT,
-                                                     ESP_EVENT_ANY_ID, event));
-        vEventGroupDelete(result);
-    }
-    esp_err_t stopped = esp_wifi_stop();
-    if (stopped != ESP_OK && stopped != ESP_ERR_WIFI_NOT_STARTED)
-        ESP_ERROR_CHECK(stopped);
-    ESP_ERROR_CHECK(esp_wifi_deinit());
-    esp_netif_destroy_default_wifi(station);
-    ESP_ERROR_CHECK(esp_event_loop_delete_default());
-    printf("Enrollment completed status=%d\n", status);
+    esp_err_t release = nvs_flash_deinit();
+    if (release != ESP_OK)
+        printf("Enrollment storage release failed error=%d\n", release);
 }

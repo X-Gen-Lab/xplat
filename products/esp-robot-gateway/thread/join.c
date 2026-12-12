@@ -55,36 +55,68 @@ void app_main(void) {
     const esp_vfs_eventfd_config_t fds = {.max_fds = 3};
     otOperationalDatasetTlvs tlvs = {0};
     esp_err_t status = nvs_flash_init();
-    if (status == ESP_OK)
-        status = load_dataset(&tlvs);
     if (status != ESP_OK) {
-        printf("Thread dataset unavailable error=%d\n", status);
+        printf("Thread storage unavailable error=%d\n", status);
         return;
     }
-    ESP_ERROR_CHECK(esp_netif_init());
-    ESP_ERROR_CHECK(esp_event_loop_create_default());
-    ESP_ERROR_CHECK(esp_vfs_eventfd_register(&fds));
-    ESP_ERROR_CHECK(esp_event_handler_register(
-        OPENTHREAD_EVENT, OPENTHREAD_EVENT_ROLE_CHANGED, changed, NULL));
-    ESP_ERROR_CHECK(esp_openthread_start(&config));
+    status = load_dataset(&tlvs);
+    if (status != ESP_OK) {
+        printf("Thread dataset unavailable error=%d\n", status);
+        goto storage;
+    }
+    status = esp_netif_init();
+    if (status == ESP_OK)
+        status = esp_event_loop_create_default();
+    if (status != ESP_OK)
+        goto storage;
+    status = esp_vfs_eventfd_register(&fds);
+    if (status != ESP_OK)
+        goto loop;
+    esp_event_handler_instance_t handler;
+    status = esp_event_handler_instance_register(OPENTHREAD_EVENT,
+                                                 OPENTHREAD_EVENT_ROLE_CHANGED,
+                                                 changed, NULL, &handler);
+    if (status != ESP_OK)
+        goto descriptors;
+    status = esp_openthread_start(&config);
+    if (status != ESP_OK)
+        goto events;
     if (!esp_openthread_lock_acquire(pdMS_TO_TICKS(2000)))
         status = ESP_ERR_TIMEOUT;
     else {
         status = esp_openthread_auto_start(&tlvs);
         if (status != ESP_OK) {
             otInstance* instance = esp_openthread_get_instance();
-            if (otThreadSetEnabled(instance, false) != OT_ERROR_NONE ||
-                otIp6SetEnabled(instance, false) != OT_ERROR_NONE)
+            otError radio = otThreadSetEnabled(instance, false);
+            otError ip = otIp6SetEnabled(instance, false);
+            if (radio != OT_ERROR_NONE || ip != OT_ERROR_NONE)
                 status = ESP_ERR_INVALID_STATE;
         }
         esp_openthread_lock_release();
     }
-    if (status != ESP_OK) {
-        printf("Thread startup failed error=%d\n", status);
-        ESP_ERROR_CHECK(esp_openthread_stop());
-        ESP_ERROR_CHECK(esp_event_handler_unregister(
-            OPENTHREAD_EVENT, OPENTHREAD_EVENT_ROLE_CHANGED, changed));
-        ESP_ERROR_CHECK(esp_vfs_eventfd_unregister());
-        ESP_ERROR_CHECK(esp_event_loop_delete_default());
+    if (status == ESP_OK)
+        return; /* The OpenThread worker owns its services until shutdown. */
+    esp_err_t release = esp_openthread_stop();
+    if (release != ESP_OK) {
+        /* The native worker may still use its storage, eventfds and loop. */
+        printf("Thread worker retained status=%d release=%d\n", status,
+               release);
+        return;
     }
+events:
+    release = esp_event_handler_instance_unregister(
+        OPENTHREAD_EVENT, OPENTHREAD_EVENT_ROLE_CHANGED, handler);
+    if (release != ESP_OK)
+        printf("Thread handler release failed error=%d\n", release);
+descriptors:
+    release = esp_vfs_eventfd_unregister();
+    if (release != ESP_OK)
+        printf("Thread descriptors release failed error=%d\n", release);
+loop:
+    release = esp_event_loop_delete_default();
+    if (release != ESP_OK)
+        printf("Thread event release failed error=%d\n", release);
+storage:
+    release = nvs_flash_deinit();
+    printf("Thread startup failed error=%d storage=%d\n", status, release);
 }
