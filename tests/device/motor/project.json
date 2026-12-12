@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "name": "motor-probe",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "control",
+  "manifests": [
+    "component.json",
+    "@xplat/platform/contracts/device/motor/component.json",
+    "@xplat/platform/providers/device/g4-motor/provider.json"
+  ],
+  "providers": {
+    "device.motor": "g4.motor"
+  },
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "rejections": [
+          32,
+          63
+        ]
+      }
+    }
+  }
+}

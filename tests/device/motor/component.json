@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "control",
+  "version": "1.0.0",
+  "sources": [
+    "app.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.motor"
+  ],
+  "requires": {
+    "device.motor": 1
+  },
+  "provides": {},
+  "uses": []
+}

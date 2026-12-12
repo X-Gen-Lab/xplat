@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.motor",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": ["xp_motor.h"],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

@@ -24,3 +24,8 @@ class DeviceContracts(unittest.TestCase):
     def test_cooperative_wrap_overrun_and_reentry(self):
         self.exercise("cooperative", ["platform/contracts/execution/periodic", "tests/device/cooperative"],
                       "platform/providers/runtime/cortex-coop/src/periodic.c")
+
+    def test_motor_control_deadline_fault_latch_lease_and_two_axes(self):
+        self.exercise("motor", ["platform/contracts/device/motor",
+                                "platform/providers/device/g4-motor/include"],
+                      "platform/providers/device/g4-motor/src/loop.c")
