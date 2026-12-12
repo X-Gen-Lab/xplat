@@ -69,6 +69,7 @@
     "uart.USART2"
   ],
   "capabilities": {
-    "nvic_priority_bits": 4
+    "nvic_priority_bits": 4,
+    "cmsis_device": "STM32U575xx"
   }
 }

@@ -9,32 +9,61 @@
       "space": "unified",
       "origin": 134217728,
       "size": 524288,
-      "usage": "flash"
+      "usage": "flash",
+      "erase": [
+        {
+          "bank": 1,
+          "blocks": 128,
+          "bytes": 2048
+        },
+        {
+          "bank": 2,
+          "blocks": 128,
+          "bytes": 2048
+        }
+      ]
     },
     "sram1": {
       "space": "unified",
       "origin": 536870912,
       "size": 81920,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "dma1",
+        "dma2"
+      ],
+      "executable": true
     },
     "sram2": {
       "space": "unified",
       "origin": 536952832,
       "size": 16384,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "dma1",
+        "dma2"
+      ],
+      "executable": true
     },
     "ccm": {
       "space": "unified",
       "origin": 268435456,
       "size": 32768,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [],
+      "executable": true
     },
     "ccm-bus-alias": {
       "space": "unified",
       "origin": 536969216,
       "size": 32768,
       "usage": "sram",
-      "alias_of": "ccm"
+      "alias_of": "ccm",
+      "dma": [
+        "dma1",
+        "dma2"
+      ],
+      "executable": true
     }
   },
   "pins": [

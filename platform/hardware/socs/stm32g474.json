@@ -234,6 +234,7 @@
     "fdcan.FDCAN1"
   ],
   "capabilities": {
-    "nvic_priority_bits": 4
+    "nvic_priority_bits": 4,
+    "cmsis_device": "STM32G474xx"
   }
 }

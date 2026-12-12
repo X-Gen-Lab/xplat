@@ -9,13 +9,24 @@
       "space": "unified",
       "origin": 134217728,
       "size": 131072,
-      "usage": "flash"
+      "usage": "flash",
+      "erase": [
+        {
+          "bank": 1,
+          "blocks": 128,
+          "bytes": 1024
+        }
+      ]
     },
     "sram1": {
       "space": "unified",
       "origin": 536870912,
       "size": 20480,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "dma1"
+      ],
+      "executable": true
     }
   },
   "pins": [

@@ -10,7 +10,17 @@ def memory_map(soc, board, arch, where, part=None):
     for table in (soc["memory"], (part or {}).get("memory", {}), board.get("memory", {})):
         for key, region in obj(table, where + " memory").items():
             name(key, where)
-            fields(region, ("space", "origin", "size"), ("usage", "alias_of"), where + " memory " + key)
+            fields(region, ("space", "origin", "size"), ("usage", "alias_of", "dma", "cacheable", "executable", "erase",
+                                                             "security"), where + " memory " + key)
+            for attribute in ("cacheable", "executable"):
+                require(type(region.get(attribute, False)) is bool, f"{where}: invalid {attribute} on {key}")
+            for controller in tokens(region.get("dma", []), where + " DMA controllers"):
+                name(controller, where)
+            require(region.get("security", "shared") in ("shared", "secure", "nonsecure"),
+                    f"{where}: invalid security domain on {key}")
+            if "erase" in region:
+                require(region.get("usage") == "flash" and isinstance(region["erase"], list) and region["erase"],
+                        f"{where}: expected flash erase geometry on {key}")
             require(key not in regions and region["space"] in arch["address_spaces"],
                     f"{where}: duplicate region or unknown address space for {key}")
             require(region.get("usage", "other") in ("flash", "sram", "other"), f"{where}: invalid usage on {key}")

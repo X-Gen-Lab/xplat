@@ -2,6 +2,7 @@
 from pathlib import Path
 import unittest
 
+from xplat_engine.model.hardware import erase_boundaries
 from xplat_engine.model.manifest import Inputs
 from xplat_engine.resolver.devices import resolve_hardware
 
@@ -44,6 +45,8 @@ class HardwarePackages(unittest.TestCase):
                 self.assertEqual(caps["trustzone"], board == U5)
                 self.assertEqual(caps["dcache"], board == H7)
                 self.assertEqual(hw["memory"]["flash"]["size"], flash * 1024)
+                self.assertEqual(max(erase_boundaries(hw["memory"]["flash"])), flash * 1024)
+                self.assertTrue(hw["soc"]["capabilities"]["cmsis_device"].lower().startswith(chip[:9]))
                 self.assertEqual(sum(region["size"] for region in hw["memory"].values()
                                      if region["usage"] == "sram" and "alias_of" not in region), ram * 1024)
                 self.assertEqual(plan["resource_assignments"]["gpio.PA5"]["owner"], "app")
@@ -51,6 +54,20 @@ class HardwarePackages(unittest.TestCase):
                     resolve(board, [claim("gpio.PA13")])
         with self.assertRaisesRegex(ValueError, "unknown resource"):
             resolve("stm32g071rb-ref", [claim("fdcan.FDCAN1")])
+
+    def test_non_uniform_sectors_and_dual_bank(self):
+        flash = resolve("stm32f407vg-ref", [])["hardware"]["memory"]["flash"]
+        offsets = erase_boundaries(flash)
+        self.assertEqual(sorted(offsets)[:7], [n * 1024 for n in (0, 16, 32, 48, 64, 128, 256)])
+        self.assertNotIn(80 * 1024, offsets)
+        self.assertEqual(len(offsets), 13)
+        with self.assertRaisesRegex(ValueError, "erase geometry"):
+            erase_boundaries(dict(flash, size=4096 * 1024))
+        with self.assertRaisesRegex(ValueError, "erase bank"):
+            erase_boundaries(dict(flash, erase=[dict(flash["erase"][0], bank=2)]))
+        flash = resolve(G4, [])["hardware"]["memory"]["flash"]
+        self.assertEqual([row["bank"] for row in flash["erase"]], [1, 2])
+        self.assertEqual(len(erase_boundaries(flash)), 257)
 
     def test_adc_trigger_and_timer_owner(self):
         trigger = claim("trigger.ADC1_INJECTED", source="timer.TIM1.TRGO")

@@ -9,31 +9,59 @@
       "space": "unified",
       "origin": 134217728,
       "size": 2097152,
-      "usage": "flash"
+      "usage": "flash",
+      "erase": [
+        {
+          "bank": 1,
+          "blocks": 128,
+          "bytes": 8192
+        },
+        {
+          "bank": 2,
+          "blocks": 128,
+          "bytes": 8192
+        }
+      ]
     },
     "sram1": {
       "space": "unified",
       "origin": 536870912,
       "size": 196608,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "gpdma1"
+      ],
+      "executable": true
     },
     "sram2": {
       "space": "unified",
       "origin": 537067520,
       "size": 65536,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "gpdma1"
+      ],
+      "executable": true
     },
     "sram3": {
       "space": "unified",
       "origin": 537133056,
       "size": 524288,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "gpdma1"
+      ],
+      "executable": true
     },
     "sram4": {
       "space": "unified",
       "origin": 671088640,
       "size": 16384,
-      "usage": "sram"
+      "usage": "sram",
+      "dma": [
+        "gpdma1"
+      ],
+      "executable": true
     }
   },
   "pins": [
