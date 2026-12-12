@@ -9,7 +9,7 @@ from xplat_engine.plugins.discovery import select_plugin
 
 
 BUILTIN_EXECUTORS = frozenset({
-    "avr_pins", "dual_uart_renode", "esp32s3_qemu", "host", "link_avr", "link_posix", "link_renode",
+    "avr_pins", "dual_uart_renode", "esp32s3_qemu", "esp_qemu", "host", "link_avr", "link_posix", "link_renode",
     "renode_rv32", "stream_vectors", "ucsim", "zephyr_native",
 })
 

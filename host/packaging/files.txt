@@ -123,6 +123,7 @@ host/src/xplat_engine/verification/executors/__init__.py
 host/src/xplat_engine/verification/executors/avr_pins.py
 host/src/xplat_engine/verification/executors/dual_uart_renode.py
 host/src/xplat_engine/verification/executors/esp32s3_qemu.py
+host/src/xplat_engine/verification/executors/esp_qemu.py
 host/src/xplat_engine/verification/executors/host.py
 host/src/xplat_engine/verification/executors/link_avr.py
 host/src/xplat_engine/verification/executors/link_posix.py
