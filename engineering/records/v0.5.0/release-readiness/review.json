@@ -1,0 +1,427 @@
+{
+  "schema": "xplat-release-readiness-independent-review-v1",
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "candidate_source_archive_sha256": "a22f9043525955025731089bd502ef4c3edd9c28f9c7e71b27f1bed72426c344",
+  "review_role": "independent engineering reviewer",
+  "decision": "PASS",
+  "review_scope": "exact-source architecture continuity, release controls and canonical native-profile assets",
+  "qualification_scope": "software; POSIX and model observations",
+  "qualification_state": "TECHNICALLY QUALIFIED FOR THE REVIEWED SCOPE — RELEASE BLOCKED",
+  "formal_signoffs": [],
+  "physical_hil_runs": 0,
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED",
+  "candidate_selection": {
+    "profile": "native",
+    "source_evidence_commit": "b8c9fe2f0296ad10620c1abe5dac3e92e6422372",
+    "previous_technical_commit": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "original_scope_unchanged_paths": [
+      "host/",
+      "platform/",
+      "products/",
+      "examples/",
+      "licenses/",
+      "VERSION",
+      "setup.py",
+      "pyproject.toml",
+      "xplat.py",
+      "engineering/release/software_release.py"
+    ],
+    "changes_since_evidence_commit": [
+      "M\t.github/workflows/ci.yml",
+      "M\t.github/workflows/native-adapters.yml",
+      "A\t.github/workflows/qualification.yml",
+      "M\t.github/workflows/rebuild-targets.yml",
+      "M\t.github/workflows/reproducibility.yml",
+      "M\t.github/workflows/stage-tagged-software.yml",
+      "M\t.github/workflows/upstream-components.yml",
+      "M\tdocs/development/governance.md",
+      "M\tdocs/engineering/github-sync.md",
+      "A\tengineering/ci/ci/provision-native.sh",
+      "A\tengineering/ci/ci/replay-native.sh",
+      "A\tengineering/ci/ci/run-native-offline.sh",
+      "M\tengineering/governance/governance.py",
+      "M\tengineering/governance/iteration.json",
+      "M\tengineering/governance/main-ruleset.json",
+      "M\tengineering/release/release_checks.py",
+      "M\ttests/independent/installed_matrix.py",
+      "M\ttests/qualification/test_governance.py",
+      "M\ttests/qualification/test_native_bootstrap.py",
+      "M\ttests/qualification/test_software_release.py"
+    ],
+    "broad_profile_assets": "archived as diagnostic, excluded from selection"
+  },
+  "technical_controls": {
+    "focused_tests_passed": 40,
+    "discovery": {
+      "baseline": {
+        "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+        "current_discovered": 327,
+        "update_discovered": 7
+      },
+      "candidate": {
+        "revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+        "current_discovered": 330,
+        "update_discovered": 7
+      },
+      "new_tests": [
+        "tests.qualification.test_governance.PromotionTests.test_later_decisions_are_bound_to_the_actual_candidate_and_builds",
+        "tests.qualification.test_native_bootstrap.NativeBootstrapTests.test_each_offline_mount_failure_stops_the_worker",
+        "tests.qualification.test_software_release.ReleaseTests.test_live_merge_rules_require_all_four_technical_signals"
+      ],
+      "scope": "The discovery invocation counts current and update cases. Execution and historical counts use the separate QA logs."
+    },
+    "documentation": {
+      "documents": 94,
+      "source_references": 164
+    },
+    "r1_d": {
+      "disposition": "technical mitigation verified; supplier risk decision pending",
+      "defect": "CI-OFFLINE-MOUNT-CHECK",
+      "feda_invalid_mount_cases_reached_worker": 4,
+      "candidate_invalid_mount_cases_refused": 5,
+      "current_real_mount_observation": {
+        "mount_options": {
+          "/opt": [
+            "ro",
+            "relatime"
+          ],
+          "/out": [
+            "rw",
+            "relatime"
+          ],
+          "/relocated": [
+            "ro",
+            "relatime"
+          ],
+          "/src": [
+            "ro",
+            "relatime"
+          ],
+          "/tmp": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "relatime"
+          ],
+          "/usr": [
+            "ro",
+            "relatime"
+          ]
+        },
+        "network_interfaces": [
+          "lo"
+        ],
+        "uid": 1000
+      },
+      "esp_idf_installed_risk_inputs": {
+        "cryptography": "44.0.3",
+        "ecdsa": "0.19.2",
+        "urllib3": "1.26.20"
+      },
+      "native_receipts": {
+        "zephyr-native": {
+          "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+          "build_ir_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+          "lock_sha256": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+          "resources_sha256": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+          "test_result_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+          "native_receipt_sha256": "2c56d5ae444589f649b5ad4df7ac6684e57e84f9337bd78d87d05543eae7b754",
+          "observation": {
+            "observed": "XPlat native received abc",
+            "level": "model",
+            "model": "zephyr-native-sim",
+            "exit_code": 0
+          },
+          "app_elf_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+          "gcc_usr_include_sha256": "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229"
+        },
+        "esp32s3-idf": {
+          "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+          "build_ir_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+          "lock_sha256": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+          "resources_sha256": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+          "test_result_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+          "native_receipt_sha256": "cc2b3a1a678523e80abc974688122e7930ec3d99955781a19b4f3f3f36214fe0",
+          "observation": {
+            "level": "model",
+            "model": "esp32s3",
+            "exit_code": 0,
+            "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+          }
+        }
+      }
+    },
+    "r2": {
+      "local_rules_template": "PASS",
+      "historical_job_app_id": 15368,
+      "effective_state": "BLOCKED",
+      "remote_read_at": "2026-12-12T03:59:12Z",
+      "main": {
+        "contexts": [],
+        "name": "main",
+        "protected": false,
+        "sha": "4db10e24c194e0067cf8d677993f070834979829"
+      },
+      "effective_rules": [],
+      "administration_and_bypass_readback": "unavailable with current integration; authorized administrator required"
+    },
+    "r3": {
+      "status": "BLOCKED",
+      "exact_hosted_runs": 0,
+      "comparison_controls": {
+        "same_pass": {
+          "exit": 0,
+          "wrote_receipt": true
+        },
+        "failed_first": {
+          "exit": 1,
+          "wrote_receipt": false
+        },
+        "skipped_second": {
+          "exit": 1,
+          "wrote_receipt": false
+        },
+        "cancelled_second": {
+          "exit": 1,
+          "wrote_receipt": false
+        },
+        "wrong_revision": {
+          "exit": 1,
+          "wrote_receipt": false
+        },
+        "different_inventory": {
+          "exit": 1,
+          "wrote_receipt": false
+        },
+        "different_asset_sums": {
+          "exit": 1,
+          "wrote_receipt": false
+        }
+      },
+      "local_and_historical_hosted_results_are_separate": true
+    },
+    "r5": {
+      "detached_acceptance_binding_checks": "PASS",
+      "project_approvals": [],
+      "status": "PENDING"
+    }
+  },
+  "candidate_artifacts": {
+    "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+    "profile": "native",
+    "asset_count": 10,
+    "verification_scope": "software",
+    "build_a": {
+      "sha256sums_sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+      "asset_manifest_sha256": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d"
+    },
+    "build_b": {
+      "sha256sums_sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+      "asset_manifest_sha256": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d"
+    },
+    "byte_identical": true,
+    "assets": {
+      "qualification.json": {
+        "sha256": "6f03c68951cf552a68a0d893c9faf90a94fd29c867c9dcf87158acaa30cf47fc",
+        "size_bytes": 1300
+      },
+      "release-notes.md": {
+        "sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e",
+        "size_bytes": 1039
+      },
+      "robot-lab-0.3.1.zip": {
+        "sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+        "size_bytes": 428590
+      },
+      "support-matrix.json": {
+        "sha256": "ce774854a163d800a071634d1898985aa821aeaa5c11191ebae6058e281b3eea",
+        "size_bytes": 8790
+      },
+      "xplat-platform-0.5.0.tar.gz": {
+        "sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef",
+        "size_bytes": 2724643
+      },
+      "xplat-sdk-0.5.0.tar.gz": {
+        "sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21",
+        "size_bytes": 22621
+      },
+      "xplat-v0.5.0-verification.zip": {
+        "sha256": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945",
+        "size_bytes": 155959
+      },
+      "xplat-v0.5.0.spdx.json": {
+        "sha256": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369",
+        "size_bytes": 908523
+      },
+      "xplat_engine-0.5.0-py3-none-any.whl": {
+        "sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+        "size_bytes": 2939808
+      },
+      "xplat_engine-0.5.0.tar.gz": {
+        "sha256": "40f1a5ae34eb5cd226f9c14501199d6cdee416664196adbd67f2ced35a0ff9d6",
+        "size_bytes": 2829232
+      }
+    },
+    "physical_hil_runs": 0,
+    "target_count": 8,
+    "native_proofs": {
+      "zephyr-native": {
+        "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "build_ir_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+        "lock_sha256": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+        "resources_sha256": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+        "test_result_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "native_receipt_sha256": "2c56d5ae444589f649b5ad4df7ac6684e57e84f9337bd78d87d05543eae7b754",
+        "observation": {
+          "observed": "XPlat native received abc",
+          "level": "model",
+          "model": "zephyr-native-sim",
+          "exit_code": 0
+        },
+        "app_elf_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+        "gcc_usr_include_sha256": "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229"
+      },
+      "esp32s3-idf": {
+        "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+        "build_ir_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+        "lock_sha256": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+        "resources_sha256": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+        "test_result_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+        "native_receipt_sha256": "cc2b3a1a678523e80abc974688122e7930ec3d99955781a19b4f3f3f36214fe0",
+        "observation": {
+          "level": "model",
+          "model": "esp32s3",
+          "exit_code": 0,
+          "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+        }
+      }
+    },
+    "zephyr_first": {
+      "successful_model_executions": 4,
+      "undeclared_external_header_refused": true,
+      "receipts_equal_qa_both": true,
+      "asset_input_manifest_sha256": "aad49e7a4c8205a9752469974516457a90dfec4fa14f8acea46a7182234928c1",
+      "installed_wheel": {
+        "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+        "targets": {
+          "zephyr-native": {
+            "level": "model",
+            "payload_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          }
+        },
+        "physical_runs": 0
+      },
+      "relocated_platform_bundle": {
+        "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+        "targets": {
+          "zephyr-native": {
+            "level": "model",
+            "payload_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          }
+        },
+        "physical_runs": 0,
+        "platform_sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef"
+      }
+    },
+    "spdx": {
+      "version": "SPDX-2.3",
+      "packages": 167,
+      "files": 951,
+      "relationships": 1247,
+      "independent_reconstruction_byte_identical": true
+    },
+    "diagnostic": {
+      "profile": "broad",
+      "asset_count": 10,
+      "sha256sums_sha256": "bf286a251606daab0a6b886c98f21138f805c7ca8b7385fb96f94cfa8ec18a09",
+      "changed_assets": {
+        "xplat-v0.5.0-verification.zip": {
+          "old": {
+            "sha256": "ee92ba944cb073a1cb7c769ca8143c93b23bf604f225ee138a3c6004a1d61c2b",
+            "size_bytes": 155961
+          },
+          "new": {
+            "sha256": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945",
+            "size_bytes": 155959
+          }
+        },
+        "xplat-v0.5.0.spdx.json": {
+          "old": {
+            "sha256": "041df11e70b2d9e7ee14f0f3cc278c87b79a4d677685d6dd7b6f12aa883e314c",
+            "size_bytes": 908523
+          },
+          "new": {
+            "sha256": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369",
+            "size_bytes": 908523
+          }
+        }
+      },
+      "changed_verification_members": {
+        "matrix/inventory.json": [
+          "3e8a6cd407f323958e7541ab322db1a952fb9ae73e373c78551a36f7b0c8fc9a",
+          "a3bd6951580ff44d1ac65efbec89543ff5c6ee013e03c619e69a9bad97579819"
+        ],
+        "matrix/zephyr-native/platform.lock": [
+          "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+          "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9"
+        ]
+      },
+      "spdx_cardinality_changes": {}
+    }
+  },
+  "independent_c_sdk": {
+    "archive_sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21",
+    "archive_matches_candidate": true,
+    "installed_consumer_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+    "host_compiler": "Debian GCC 14.2.0"
+  },
+  "offline_robot_lab": {
+    "result": "PASS",
+    "verify_exit": 0,
+    "archive_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+    "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+    "nodes": [
+      "remote",
+      "controller",
+      "sensor",
+      "power-io"
+    ],
+    "qa_initial_probe": "exit 127; bare python3 unavailable in minimum native runtime",
+    "independent_probe_correction": "Load the pinned Zephyr runtime environment before the unchanged verification script"
+  },
+  "formal_promotion": {
+    "status": "BLOCKED",
+    "command_exit": 1,
+    "diagnostic": "public software distribution authorization BLOCKED",
+    "remaining": [
+      "effective GitHub governance and same-SHA hosted CI",
+      "authorized supply-chain risk disposition",
+      "rights-holder distribution authorization",
+      "actual project and release-manager approvals"
+    ]
+  },
+  "evidence": {
+    "profile_difference": {
+      "path": "profile-difference.json",
+      "sha256": "4c73d9b8737e4713a3f3233b6a54fdd7d7feaa0db1dee17970798c80fd4f82a7"
+    },
+    "recording_sha256": {
+      "reviewer_focused_suite": "8e6b69679c05e15b60494ea7ea1b533991889a390ad2604c138f92f21e9654d2",
+      "reviewer_mount_controls": "d7d37c2af3ed33339767b70eaae638f29efe8fc550712d9d785b2bc62670f7c4",
+      "reviewer_actual_container_mounts": "5201fa364447fa87961ffa2c9f17d25d4a0b359c442cafaeb9734ca056faa159",
+      "reviewer_technical_ci_controls": "0452f156d6fb4f260e70acf59e8c17764dbd88ecbb084269ea504f7416b68f39",
+      "reviewer_zephyr_first": "cd6dd8d968865990d18b78adcc7c7df3e8933ea690b2cf1265553214d804df44",
+      "reviewer_zephyr_consumer_manifest": "aad49e7a4c8205a9752469974516457a90dfec4fa14f8acea46a7182234928c1",
+      "reviewer_exact_source_c_sdk": "f6ea223bed1c7015e06f2b2c4be05051c7e2e98321f8376c6c35e8ab34e6beb2",
+      "reviewer_native_profile_asset_checks": "6e7fb2ad66f350cf9709ec9781a5feb88293973ec87e03fc34c00a954e208428",
+      "reviewer_offline_robot_archive": "3068972962ce39de93cc6b9ffb57a3b6092e8bcb930958a7216390f21168f49e",
+      "reviewer_promotion_refusal": "60ad207d3792fdc0d6e7d3695e6ec792009baeda1169c396cdff34fc248b74c4",
+      "reviewer_hosted_status_readback": "d20b0957ee8c88afb8a361e861084a0d04742df2409413b6f9ee220f119adbf9"
+    }
+  }
+}

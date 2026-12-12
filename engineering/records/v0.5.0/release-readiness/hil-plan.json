@@ -1,0 +1,96 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "record": "engineering/governance/qualification.json",
+  "qualification_scope": {
+    "software": "v0.5.0 软件工程候选",
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED",
+    "prerequisites": "engineering/governance/qualification.json"
+  },
+  "bench": "unavailable",
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED",
+  "runs": [],
+  "approvals": [],
+  "unfinished": [
+    "XP-008",
+    "XP-009",
+    "XP-013",
+    "XP-014",
+    "XP-016",
+    "XP-017",
+    "XP-018",
+    "XP-019",
+    "XP-020",
+    "XP-021",
+    "XP-022",
+    "XP-023",
+    "XP-024",
+    "XP-025",
+    "XP-026",
+    "XP-027",
+    "XP-028"
+  ],
+  "production_gate_exit": 1,
+  "plan_only": true,
+  "targets": [
+    {
+      "board": "at89s52-xram-ref",
+      "contract": "contract-v1",
+      "contract_file": "platform/hardware/boards/at89s52-xram-ref/contract-v1.json",
+      "contract_sha256": "5e11a4ad5acb58c60a2fe90409f0239370f1c6c382cb6556fb1af8ea9925262b",
+      "physical_board_id": null,
+      "station": null
+    },
+    {
+      "board": "atmega328p-16mhz-ref",
+      "contract": "contract-v1",
+      "contract_file": "platform/hardware/boards/atmega328p-16mhz-ref/contract-v1.json",
+      "contract_sha256": "5354e5af6a02bd02f135143bfb98e37cb7f979cc9a891ca67a3b4d27afb5e87a",
+      "physical_board_id": null,
+      "station": null
+    },
+    {
+      "board": "ch32v203c8t6-flash-ref",
+      "contract": "cpu-memory-v1",
+      "contract_file": "platform/hardware/boards/ch32v203c8t6-flash-ref/cpu-memory-v1.json",
+      "contract_sha256": "cd1da3f0fee4681ae7163a878f74f11dbe952e8fc374aecf1ee1d0c90ab025d6",
+      "physical_board_id": null,
+      "station": null
+    },
+    {
+      "board": "esp32-s3-devkitc-1",
+      "contract": "contract-v1",
+      "contract_file": "platform/hardware/boards/esp32-s3-devkitc-1/contract-v1.json",
+      "contract_sha256": "efab4895d3a613affdf4dd305db6de2452e7766fd39c91762d02f159d8d4c0a1",
+      "physical_board_id": null,
+      "station": null
+    },
+    {
+      "board": "nucleo-g474re",
+      "contract": "contract-v1",
+      "contract_file": "platform/hardware/boards/nucleo-g474re/contract-v1.json",
+      "contract_sha256": "4efa97967037f0416e9d4ccd09cebe9bd8be93431ad84aa350cefe1ad6bc9f0b",
+      "physical_board_id": null,
+      "station": null
+    }
+  ],
+  "record_template": {
+    "board_identity": null,
+    "board_revision": null,
+    "firmware_identity": null,
+    "test_fixture": null,
+    "instrumentation": null,
+    "test_environment": null,
+    "operator": null,
+    "test_procedure": null,
+    "actual_observation": null,
+    "measurement": null,
+    "acceptance_threshold": null,
+    "result": null,
+    "limitations": null,
+    "raw_evidence_sha256": null,
+    "authorization": null
+  },
+  "boundary": "准备工作不形成真实 runs。先批准板号、测量阈值、仪器校准、工位安全与恢复措施。CH32V203 现有板契约仅覆盖 CPU 与存储。"
+}

@@ -1,0 +1,2382 @@
+{
+  "architecture": {
+    "host_modules": 71,
+    "import_edges": 172,
+    "tracked_files": 844
+  },
+  "builder_base_image": "ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+  "builder_environment_log_sha256": "a40da38a32cb790e597d4b1b42c9b6d51e5ff329f506d64f4592d2f98aa24684",
+  "external_backend": {
+    "elf_sha256": "32fa5f7014db72bd072f783fa80455366ec876da683aee3f1c2961194828b047",
+    "observed_stdout": [
+      "meter first=15 second=55",
+      "meter first=35 second=55"
+    ],
+    "physical_runs": 0,
+    "rejections": {
+      "bad-scale": "ERROR: meter-bench@rev-a shift: counter.FINE does not support scale=33",
+      "init-cycle": "ERROR: meter-bench@rev-a: initialization cycle lifetime -> shift -> lifetime",
+      "missing-abi": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+      "missing-capability": "ERROR: field.reader: unsatisfied sensor.unavailable@1: no provider declared",
+      "pin-ownership": "ERROR: meter-bench@rev-a gpio.PULSE_B: shift conflicts with inspection",
+      "stale-provider": "ERROR: lock input digest changed: project/provider/counter.c; run configure to accept this input"
+    },
+    "relocated_identical": [
+      "app.elf",
+      "build-ir.json",
+      "platform.lock",
+      "resources.json",
+      "link.map",
+      "manifest.json",
+      "field-meter.zip"
+    ],
+    "verification": "host/T4",
+    "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+  },
+  "external_executor": {
+    "checks": {
+      "application-commit": {
+        "exit": 0,
+        "log_sha256": "2818b60f86c397cac18225eb4926bf47a872b7ed86abf0b94e20d488aa11c525"
+      },
+      "build-external-executor-wheel": {
+        "exit": 0,
+        "log_sha256": "24322526a8c4165b5a039de83193350d99b370eb51fbe1e42a3aa57133f2fa8f"
+      },
+      "configure-installed-consumer": {
+        "exit": 0,
+        "log_sha256": "5c0b67e90ee6146386c78147d397cea2fa92d9835b2a9491315879cd75f7cfbb"
+      },
+      "consumer-tree-clean": {
+        "exit": 0,
+        "log_sha256": "43013c8a9d8bb45262f1a5ec00aa41a9c24725aea0853240c25ac03e0da46e78"
+      },
+      "create-offline-venv": {
+        "exit": 0,
+        "log_sha256": "2379835523ac621a18a10f685e5a375b00f9bb8b8f9431bdcc938cd07b870275"
+      },
+      "drift-cannot-inherit-earlier-observation": {
+        "exit": 1,
+        "log_sha256": "c498f01314a8e611a3f5101e3810a993b093b86ee09616dd8416258e4e1df71d"
+      },
+      "execute-real-host-app-with-external-executor": {
+        "exit": 0,
+        "log_sha256": "959075b8284e448e456a5f5a0d63e60f8ca92150ef9a69c8abb0973d4c8a7389"
+      },
+      "explicitly-configure-changed-observation": {
+        "exit": 0,
+        "log_sha256": "5c0b67e90ee6146386c78147d397cea2fa92d9835b2a9491315879cd75f7cfbb"
+      },
+      "freeze-application-repository": {
+        "exit": 0,
+        "log_sha256": "50d038b2d95bc7660177f3513cf558dd219d1a61861b8b84714b32338bfd50d1"
+      },
+      "git-add-application-inputs": {
+        "exit": 0,
+        "log_sha256": "cf8a8a0c1080ccfc42eb2f75d32980dbfc2c64d925561b46a03414dca5007cb5"
+      },
+      "install-candidate-and-plugin": {
+        "exit": 0,
+        "log_sha256": "e145171f02dd8bcedaaeee2aa79bf2279bcdbfca689ed7c546bb42944c2031f2"
+      },
+      "installed-target-descriptor": {
+        "exit": 0,
+        "log_sha256": "e70b685df30771fc58f323518bc03bbfdf1347cc5e774403a1015aebfb424344"
+      },
+      "new-application-repository": {
+        "exit": 0,
+        "log_sha256": "13c65733b6959c39e95086a1473b35ad9956f683c8888979ca2949ff7ad44de8"
+      },
+      "output-mismatch-cannot-inherit-earlier-observation": {
+        "exit": 1,
+        "log_sha256": "c498f01314a8e611a3f5101e3810a993b093b86ee09616dd8416258e4e1df71d"
+      },
+      "refuse-declared-execution-input-drift": {
+        "exit": 1,
+        "log_sha256": "211be931e6a1fd3c03a2db8d18bb739e75af9d54d2f90667a6ea3cf12ba2eaf8"
+      },
+      "reject-actual-output-mismatch": {
+        "exit": 1,
+        "log_sha256": "2f109e2089c1b49fd32fbd7a534b50e7df160b81bd097762ec5695222e2c978d"
+      },
+      "restore-actual-observation": {
+        "exit": 0,
+        "log_sha256": "959075b8284e448e456a5f5a0d63e60f8ca92150ef9a69c8abb0973d4c8a7389"
+      },
+      "restore-locked-observer": {
+        "exit": 0,
+        "log_sha256": "5c0b67e90ee6146386c78147d397cea2fa92d9835b2a9491315879cd75f7cfbb"
+      },
+      "verify-current-external-execution": {
+        "exit": 0,
+        "log_sha256": "fe3f6cc03f64ebec2c71fa7421defc5e3557bcb18ca54de8eaeb06a1c057af46"
+      },
+      "verify-restored-external-qualified-observation": {
+        "exit": 0,
+        "log_sha256": "fe3f6cc03f64ebec2c71fa7421defc5e3557bcb18ca54de8eaeb06a1c057af46"
+      }
+    },
+    "executor_identity": {
+      "distribution": "xplat-audit-posix",
+      "entry_point": "xplat_audit_posix",
+      "external": {
+        "environment": {
+          "XPLAT_AUDIT_POSIX_LINE": "50990fbce88ae36d8d5d020aea7655c3aa0d9790dc2fadf841ec068d7357dbd2"
+        }
+      },
+      "sha256": "31170e307b354476b1c3e1cf8d55dfa7a922e55397610da8da276dcab2dc4729",
+      "version": "1.0.0"
+    },
+    "external_executor_wheel_sha256": "84cff2ffea0999a17f0e8dbefa43f6fb41fe18523e5be6c01ce3ca988b95ef07",
+    "linked_image_sha256": "6cbdc38c2fac64062f00ed5365bea67b8c21c2615a80af0941042e0811e1ef83",
+    "lock_format": "xplat-build-lock-v3",
+    "observation": {
+      "exit_code": 0,
+      "level": "host",
+      "observed": {
+        "stdout_line": "external observation ready"
+      }
+    },
+    "open_project_commit": "4c2d0f2282ff8e58afaffc8685259a358d58209f",
+    "physical_runs": 0,
+    "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+  },
+  "formal_release_signatures": [],
+  "git_archive_sha256": "a22f9043525955025731089bd502ef4c3edd9c28f9c7e71b27f1bed72426c344",
+  "history_replay": [
+    {
+      "artifacts": {
+        "host-demo": "5b2962a759546cebe833f396d45012b27401148e4bfafca8ece773b4181b81b4",
+        "host.map": "b16f413dc382b09b8b0c9c2ac0672386ac9f052992f4cbf279801b7998efc8ff"
+      },
+      "identity": {
+        "board": "linux-x86-64",
+        "execution": "posix",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "host",
+        "variant": "demo"
+      },
+      "lock_sha256": "4724c4747d0c2d0445d07c07e28cb764b07525b37fe02032c0fd96157915d698",
+      "variant": "host-demo"
+    },
+    {
+      "artifacts": {
+        "linux-event-loop": "3283d330b79d8a75af2308069601edec88b09b769c4b081baa1df29b388f711d",
+        "linux-event-loop.map": "975adeedc628fafb266a5e8220269e2bd766e270790a8eafb878a05a07db9750"
+      },
+      "identity": {
+        "board": "linux-x86-64",
+        "execution": "posix",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "host",
+        "variant": "runtime"
+      },
+      "lock_sha256": "440642364b8bbb7b888e42515011bea074cbe2bb02596bb52c5079dc9b1519ae",
+      "variant": "host-runtime"
+    },
+    {
+      "artifacts": {
+        "link-echo.elf": "57163348ed6c1ec0084810de66ece3b9cf953fdd16b8c41797257a636ab7fbe2",
+        "link-echo.hex": "eab83ac01ee50e7b280e2a91dc69d9e9d8fb1ff4067f000c0640e21dd3d5da74",
+        "link-echo.map": "2ad4b15ffb94b48bcb0493983e7a7c45ae43c5dfadea78e27994e9a91f67cdff"
+      },
+      "identity": {
+        "board": "atmega328p-16mhz-ref",
+        "execution": "bare",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "avr",
+        "variant": "demo"
+      },
+      "lock_sha256": "b0f3550ebbefec37f66b20044fe9a55ae4cc048fc2e286aebdf72bd8704c6b99",
+      "variant": "avr-demo"
+    },
+    {
+      "artifacts": {
+        "avr.elf": "07fcdd332b49400f4d4fa0c7f66659bee04ede19e9a7aae6539124e3964e65d2",
+        "avr.hex": "fd02ff8e845aeb3eefb64d7f46e47d4e3e7253e5a16b603f333cb203ce71dc5b",
+        "avr.map": "d8533b50eb8d3822ab5a6107a00c8ba3043d9f7b0ea81335c510d9fa3cda5b69"
+      },
+      "identity": {
+        "board": "atmega328p-16mhz-ref",
+        "execution": "bare",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "avr",
+        "variant": "runtime"
+      },
+      "lock_sha256": "17accb2782d51c73ecc6977606308f9d0511f3f9b988edc70fa9883d8ca7322d",
+      "variant": "avr-runtime"
+    },
+    {
+      "artifacts": {
+        "app.bin": "0e52ae5fb56704c1725f0a4c1006fa0ce548767af5085eea9c9efe2c390689f5",
+        "app.elf": "7f7419c78356432eec16927b62e5db19a7c1f1f6ecf0c08eb40f2eab97136254",
+        "link.map": "826b478750fc5b510e7054c26146648c14529d2f68371757a80a6162e1a9904c"
+      },
+      "identity": {
+        "board": "nucleo-g474re",
+        "execution": "bare",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "g474-bare",
+        "variant": "demo"
+      },
+      "lock_sha256": "ab5bda9e7c3f394751c8cdc0c21fa5f84cc377c42eb8d04f74450b82ced24bca",
+      "variant": "g474-bare-demo"
+    },
+    {
+      "artifacts": {
+        "app.bin": "b36f034835908b623086e74c9f24a087d743bace98ff62aae27312974d568f7b",
+        "app.elf": "d40bc3133b90086f1229d0a802bd286113aa0623e9b698e11152336abe585a70",
+        "link.map": "8c37f8f80a09fde0edd4a0410f08ac3c60885683a71bb766d5157251f9a4e426"
+      },
+      "identity": {
+        "board": "nucleo-g474re",
+        "execution": "freertos",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "g474-freertos",
+        "variant": "demo"
+      },
+      "lock_sha256": "b3f90e4ed3a579723b8ed1a1f442350c01d794326af70f6ae5bc93ccba305dd7",
+      "variant": "g474-freertos-demo"
+    },
+    {
+      "artifacts": {
+        "g474.bin": "686d6bdb6607d16a57ec0bb1b4289b670050bbc0e0bca7a865a3b82c26d96994",
+        "g474.elf": "0a2e5e0b17c71f7979d8ad22e5f9a56667a5849c2e0363821b0f94f896468bfd",
+        "g474.map": "723894090b7371e71d348d3f16a5db71af2b0f2095dc9ac044e4bd37c40f9eaa"
+      },
+      "identity": {
+        "board": "nucleo-g474re",
+        "execution": "freertos",
+        "image": "app",
+        "revision": "contract-v1",
+        "target": "g474-freertos",
+        "variant": "runtime"
+      },
+      "lock_sha256": "4aa57773653373d5722661fe500917ee36f0a237176ea3b0bb84cd3e8f81ecbc",
+      "variant": "g474-freertos-runtime"
+    }
+  ],
+  "hosted_workflow_local_replay_compare_log_sha256": "06a33c7e33422af84095d858e0db4d58d207dd0ee4f7e2ee66d4f234c08e6706",
+  "independent_mount_guard_regression": {
+    "86f0634fdb343198ff4046e556abcd96bb2896a5": {
+      "alternate_sdk": {
+        "child_started": false,
+        "exit": 1,
+        "guard_checks_mount": true
+      },
+      "checkout": {
+        "child_started": false,
+        "exit": 1,
+        "guard_checks_mount": true
+      },
+      "outputs": {
+        "child_started": false,
+        "exit": 1,
+        "guard_checks_mount": true
+      },
+      "permitted": {
+        "child_started": true,
+        "exit": 0,
+        "guard_checks_mount": true
+      },
+      "sdk": {
+        "child_started": false,
+        "exit": 1,
+        "guard_checks_mount": true
+      },
+      "system_tools": {
+        "child_started": false,
+        "exit": 1,
+        "guard_checks_mount": true
+      }
+    },
+    "feda035d141e8be1662691766d215e072a740115": {
+      "alternate_sdk": {
+        "child_started": true,
+        "exit": 0,
+        "guard_checks_mount": false
+      },
+      "checkout": {
+        "child_started": true,
+        "exit": 0,
+        "guard_checks_mount": true
+      },
+      "outputs": {
+        "child_started": false,
+        "exit": 1,
+        "guard_checks_mount": true
+      },
+      "permitted": {
+        "child_started": true,
+        "exit": 0,
+        "guard_checks_mount": true
+      },
+      "sdk": {
+        "child_started": true,
+        "exit": 0,
+        "guard_checks_mount": true
+      },
+      "system_tools": {
+        "child_started": true,
+        "exit": 0,
+        "guard_checks_mount": false
+      }
+    }
+  },
+  "live_mount_proof": {
+    "checkout_as_output_refusal_exit": 1,
+    "credential_variables_absent": [
+      "GH_TOKEN",
+      "GITHUB_TOKEN",
+      "SSH_AUTH_SOCK"
+    ],
+    "dedicated_output_writable": true,
+    "docker_socket_absent": true,
+    "nonwritable_paths": [
+      "/",
+      "/src",
+      "/opt",
+      "/relocated",
+      "/usr"
+    ]
+  },
+  "migration_target_changes": {
+    "previous_proof_sha256": "e91bbc9006ee32403c9204694bc156f4640708175890b5d06276263d72f33061",
+    "previous_source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "targets": {
+      "at89s52": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+        "observations_sha256_before": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37",
+        "payload_sha256_before": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37"
+      },
+      "avr": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+        "observations_sha256_before": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10",
+        "payload_sha256_before": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10"
+      },
+      "ch32v203": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+        "observations_sha256_before": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b",
+        "payload_sha256_before": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b"
+      },
+      "esp32s3-idf": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+        "observations_sha256_before": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "payload_sha256_before": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b"
+      },
+      "g474-bare": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+        "observations_sha256_before": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b",
+        "payload_sha256_before": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b"
+      },
+      "g474-freertos": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+        "observations_sha256_before": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e",
+        "payload_sha256_before": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e"
+      },
+      "host": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+        "observations_sha256_before": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e",
+        "payload_sha256_before": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e"
+      },
+      "zephyr-native": {
+        "observations_bytes_match": true,
+        "observations_sha256_after": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "observations_sha256_before": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "payload_bytes_match": true,
+        "payload_sha256_after": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+        "payload_sha256_before": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db"
+      }
+    }
+  },
+  "native_debug_symbols_observation": "ESP-IDF optional GDB ROM symbols were unavailable in the model sandbox",
+  "native_image_comparison": {
+    "byte_identical_images_and_evidence": true,
+    "log_sha256": "53d5f31e3b9982484699da83769776ceee807590323d138972c491d1829a631a"
+  },
+  "native_runtime_profile_comparison": {
+    "both_cold_builders_individually_compared_to_previous_counterpart": true,
+    "current_native_runtime_label": "ci-runtime",
+    "current_sums_sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+    "native_models": {
+      "esp32s3-idf": {
+        "artifact_directories": {
+          "app.bin": {
+            "byte_identical": true,
+            "current_bytes": 206064,
+            "current_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+            "previous_bytes": 206064,
+            "previous_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b"
+          },
+          "app.elf": {
+            "byte_identical": true,
+            "current_bytes": 3277448,
+            "current_sha256": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+            "previous_bytes": 3277448,
+            "previous_sha256": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f"
+          },
+          "bootloader.bin": {
+            "byte_identical": true,
+            "current_bytes": 20880,
+            "current_sha256": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+            "previous_bytes": 20880,
+            "previous_sha256": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989"
+          },
+          "build-ir.json": {
+            "byte_identical": true,
+            "current_bytes": 10786,
+            "current_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+            "previous_bytes": 10786,
+            "previous_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea"
+          },
+          "composition.json": {
+            "byte_identical": true,
+            "current_bytes": 10786,
+            "current_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+            "previous_bytes": 10786,
+            "previous_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea"
+          },
+          "flasher_args.json": {
+            "byte_identical": true,
+            "current_bytes": 219,
+            "current_sha256": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+            "previous_bytes": 219,
+            "previous_sha256": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8"
+          },
+          "link.map": {
+            "byte_identical": true,
+            "current_bytes": 2230546,
+            "current_sha256": "a05c283704627e2aaaeaf8f93c4cab43e8c7208dcbddb441a4d78ff8319fd9b1",
+            "previous_bytes": 2230546,
+            "previous_sha256": "a05c283704627e2aaaeaf8f93c4cab43e8c7208dcbddb441a4d78ff8319fd9b1"
+          },
+          "manifest.json": {
+            "byte_identical": true,
+            "current_bytes": 1036,
+            "current_sha256": "893b04bb417ebb1c31f51b53764495d244304be05e0acdb9f2397edaad4e7b6e",
+            "previous_bytes": 1036,
+            "previous_sha256": "893b04bb417ebb1c31f51b53764495d244304be05e0acdb9f2397edaad4e7b6e"
+          },
+          "partition-table.bin": {
+            "byte_identical": true,
+            "current_bytes": 3072,
+            "current_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "previous_bytes": 3072,
+            "previous_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          "platform.lock": {
+            "byte_identical": true,
+            "current_bytes": 38158,
+            "current_sha256": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+            "previous_bytes": 38158,
+            "previous_sha256": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4"
+          },
+          "resources.json": {
+            "byte_identical": true,
+            "current_bytes": 4314,
+            "current_sha256": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+            "previous_bytes": 4314,
+            "previous_sha256": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3"
+          },
+          "test-result.json": {
+            "byte_identical": true,
+            "current_bytes": 712,
+            "current_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+            "previous_bytes": 712,
+            "previous_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+          }
+        },
+        "current_runtime": {
+          "compiler_header_files": 1157,
+          "compiler_include_dirs": [
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include",
+              "sha256": "e99cf0fa85a6ee95fe48a3fca89d6e0a779ca4322542d717435d002ad77d3e94"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed",
+              "sha256": "261bb112ff105b88959df1cc5602dd9c84f8f0bd980af309201b7c49030e8084"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include",
+              "sha256": "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0",
+              "sha256": "097f9e6645052c50ab4f7fb656e7e56ce53ee33e46df0ddd656a3cc5baa11469"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32s3",
+              "sha256": "35f970a71f8e981aa0ddf039ef54831dd706c137fa757a2567f69d9fb950cb38"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/backward",
+              "sha256": "38073ac9e8bb57b38ee2f1fe51b05d45361094418a2e731809beb602a7c52f3a"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/../xtensa-esp-elf/include",
+              "sha256": "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5"
+            }
+          ],
+          "contains_newlib_headers_in_system_include": false,
+          "environment_script_sha256": "4595f129cbbd8ee80949855a7a73b1d1a7fb8c960de88761c2962820826c6a9b",
+          "framework": "esp-idf",
+          "glibc": "glibc 2.39",
+          "linker_cache_sha256": "4fcb9ca221518a90d15f779bc56057bb2a09b95bef9ee7354a94f4dcf2eee054",
+          "python_installed_distribution_count": 61,
+          "python_packages_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+          "python_version": "Python 3.12.16",
+          "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+          "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+          "tools": {
+            "cc": {
+              "launcher_sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+              "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+            },
+            "cmake": {
+              "launcher_sha256": "2221c17e958725dd0510e54b3b82aa22b9602175310192507dfc8273b0589f71",
+              "path": "/opt/xplat-sdk-esp-idf/venv/bin/cmake",
+              "version": "cmake version 3.31.10"
+            },
+            "cxx": {
+              "launcher_sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/xtensa-esp32s3-elf-g++",
+              "version": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+            },
+            "git": {
+              "launcher_sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+              "path": "/usr/bin/git",
+              "version": "git version 2.43.0"
+            },
+            "ld": {
+              "launcher_sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/xtensa-esp32s3-elf-ld",
+              "version": "GNU ld (crosstool-NG esp-14.2.0_20241119) 2.43.1"
+            },
+            "make": {
+              "launcher_sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "path": "/usr/bin/make",
+              "version": "GNU Make 4.3"
+            },
+            "model": {
+              "launcher_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+              "path": "/opt/xplat-sdk-esp-idf/qemu-xtensa/bin/qemu-system-xtensa",
+              "version": "QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606)"
+            },
+            "ninja": {
+              "launcher_sha256": "08639e194fffa7f08b259fc4abfa4803aff66b64de52549cee42ec527d55cea6",
+              "path": "/opt/xplat-sdk-esp-idf/venv/bin/ninja",
+              "version": "1.13.2.git.kitware.jobserver-pipe-1"
+            }
+          }
+        },
+        "native_receipt_differences": [],
+        "platform_lock_differences": [],
+        "previous_runtime": {
+          "compiler_header_files": 1157,
+          "compiler_include_dirs": [
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include",
+              "sha256": "e99cf0fa85a6ee95fe48a3fca89d6e0a779ca4322542d717435d002ad77d3e94"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed",
+              "sha256": "261bb112ff105b88959df1cc5602dd9c84f8f0bd980af309201b7c49030e8084"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include",
+              "sha256": "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0",
+              "sha256": "097f9e6645052c50ab4f7fb656e7e56ce53ee33e46df0ddd656a3cc5baa11469"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32s3",
+              "sha256": "35f970a71f8e981aa0ddf039ef54831dd706c137fa757a2567f69d9fb950cb38"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/backward",
+              "sha256": "38073ac9e8bb57b38ee2f1fe51b05d45361094418a2e731809beb602a7c52f3a"
+            },
+            {
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/../xtensa-esp-elf/include",
+              "sha256": "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5"
+            }
+          ],
+          "contains_newlib_headers_in_system_include": true,
+          "environment_script_sha256": "4595f129cbbd8ee80949855a7a73b1d1a7fb8c960de88761c2962820826c6a9b",
+          "framework": "esp-idf",
+          "glibc": "glibc 2.39",
+          "linker_cache_sha256": "e4e533fef68a49be25382ddf352819e3778b8ae2042b613e4c49dec83c0467a5",
+          "python_installed_distribution_count": 61,
+          "python_packages_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+          "python_version": "Python 3.12.16",
+          "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+          "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+          "tools": {
+            "cc": {
+              "launcher_sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+              "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+            },
+            "cmake": {
+              "launcher_sha256": "2221c17e958725dd0510e54b3b82aa22b9602175310192507dfc8273b0589f71",
+              "path": "/opt/xplat-sdk-esp-idf/venv/bin/cmake",
+              "version": "cmake version 3.31.10"
+            },
+            "cxx": {
+              "launcher_sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/xtensa-esp32s3-elf-g++",
+              "version": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+            },
+            "git": {
+              "launcher_sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+              "path": "/usr/bin/git",
+              "version": "git version 2.43.0"
+            },
+            "ld": {
+              "launcher_sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+              "path": "/opt/xplat-sdk-esp-idf/xtensa-esp-elf/bin/xtensa-esp32s3-elf-ld",
+              "version": "GNU ld (crosstool-NG esp-14.2.0_20241119) 2.43.1"
+            },
+            "make": {
+              "launcher_sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "path": "/usr/bin/make",
+              "version": "GNU Make 4.3"
+            },
+            "model": {
+              "launcher_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+              "path": "/opt/xplat-sdk-esp-idf/qemu-xtensa/bin/qemu-system-xtensa",
+              "version": "QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606)"
+            },
+            "ninja": {
+              "launcher_sha256": "08639e194fffa7f08b259fc4abfa4803aff66b64de52549cee42ec527d55cea6",
+              "path": "/opt/xplat-sdk-esp-idf/venv/bin/ninja",
+              "version": "1.13.2.git.kitware.jobserver-pipe-1"
+            }
+          }
+        },
+        "runtime_observation_differences": [
+          {
+            "after": false,
+            "before": true,
+            "field": "/contains_newlib_headers_in_system_include"
+          },
+          {
+            "after": "4fcb9ca221518a90d15f779bc56057bb2a09b95bef9ee7354a94f4dcf2eee054",
+            "before": "e4e533fef68a49be25382ddf352819e3778b8ae2042b613e4c49dec83c0467a5",
+            "field": "/linker_cache_sha256"
+          }
+        ]
+      },
+      "zephyr-native": {
+        "artifact_directories": {
+          "app.elf": {
+            "byte_identical": true,
+            "current_bytes": 390936,
+            "current_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "previous_bytes": 390936,
+            "previous_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db"
+          },
+          "build-ir.json": {
+            "byte_identical": true,
+            "current_bytes": 5771,
+            "current_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+            "previous_bytes": 5771,
+            "previous_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298"
+          },
+          "composition.json": {
+            "byte_identical": true,
+            "current_bytes": 5771,
+            "current_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+            "previous_bytes": 5771,
+            "previous_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298"
+          },
+          "link.map": {
+            "byte_identical": true,
+            "current_bytes": 178502,
+            "current_sha256": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+            "previous_bytes": 178502,
+            "previous_sha256": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8"
+          },
+          "manifest.json": {
+            "byte_identical": false,
+            "current_bytes": 675,
+            "current_sha256": "43abf9ea1373bbce75c465e065c10f4ca72c73fb610891a920bd0699fa65d9bc",
+            "previous_bytes": 675,
+            "previous_sha256": "1e3efc4344f41ec6ad4ea879836d30d15344b2772c95501b5f6491db2f47ba30"
+          },
+          "platform.lock": {
+            "byte_identical": false,
+            "current_bytes": 33685,
+            "current_sha256": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+            "previous_bytes": 33685,
+            "previous_sha256": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193"
+          },
+          "resources.json": {
+            "byte_identical": true,
+            "current_bytes": 11741,
+            "current_sha256": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+            "previous_bytes": 11741,
+            "previous_sha256": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c"
+          },
+          "test-result.json": {
+            "byte_identical": true,
+            "current_bytes": 116,
+            "current_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+            "previous_bytes": 116,
+            "previous_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          }
+        },
+        "current_runtime": {
+          "compiler_header_files": 2437,
+          "compiler_include_dirs": [
+            {
+              "path": "/usr/lib/gcc/x86_64-linux-gnu/13/include",
+              "sha256": "e533ddcec7e3cb56ed252add52f59c0eb679218b27804db35c0c30a15b8d2c71"
+            },
+            {
+              "path": "/usr/local/include",
+              "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+            },
+            {
+              "path": "/usr/include/x86_64-linux-gnu",
+              "sha256": "ac6ba1370a40f2b457726f2233d12fc822d89ec16125972051a176771b10a360"
+            },
+            {
+              "path": "/usr/include",
+              "sha256": "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229"
+            },
+            {
+              "path": "/usr/include/c++/13",
+              "sha256": "ad943e971181edd1179a842cba7a2320effb267d40a44458d138be51d42cdde6"
+            },
+            {
+              "path": "/usr/include/x86_64-linux-gnu/c++/13",
+              "sha256": "945513fe05775159e12c2e8121154681b92cdef2470619b9e3ad931c61a20038"
+            },
+            {
+              "path": "/usr/include/c++/13/backward",
+              "sha256": "f30f53c87c150d3a1f359b6504fb1f591767a26eb40ac0906f6e3306647e0ff3"
+            }
+          ],
+          "contains_newlib_headers_in_system_include": false,
+          "environment_script_sha256": "0569e787b850f987412cd275b59c6282fd12862df3eba0612ab146e1528c1371",
+          "framework": "zephyr",
+          "glibc": "glibc 2.39",
+          "linker_cache_sha256": "4fcb9ca221518a90d15f779bc56057bb2a09b95bef9ee7354a94f4dcf2eee054",
+          "python_installed_distribution_count": 41,
+          "python_packages_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+          "python_version": "Python 3.12.16",
+          "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+          "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+          "tools": {
+            "cc": {
+              "launcher_sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+              "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+              "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+            },
+            "cmake": {
+              "launcher_sha256": "d85c94a3788b6abd269050277eb617fd6a0e99d3f20c23a8445737aebfa0c088",
+              "path": "/opt/xplat-sdk-zephyr/venv/bin/cmake",
+              "version": "cmake version 3.31.10"
+            },
+            "cxx": {
+              "launcher_sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+              "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+            },
+            "git": {
+              "launcher_sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+              "path": "/usr/bin/git",
+              "version": "git version 2.43.0"
+            },
+            "ld": {
+              "launcher_sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb",
+              "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+              "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+            },
+            "make": {
+              "launcher_sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "path": "/usr/bin/make",
+              "version": "GNU Make 4.3"
+            },
+            "ninja": {
+              "launcher_sha256": "08639e194fffa7f08b259fc4abfa4803aff66b64de52549cee42ec527d55cea6",
+              "path": "/opt/xplat-sdk-zephyr/venv/bin/ninja",
+              "version": "1.13.2.git.kitware.jobserver-pipe-1"
+            },
+            "west": {
+              "launcher_sha256": "59e1ce6d8c19656f8f7e2e9280f6ecc983e15cbd3e6b219112dc74948d887a84",
+              "path": "/opt/xplat-sdk-zephyr/venv/bin/west",
+              "version": "West version: v1.5.0"
+            }
+          }
+        },
+        "native_receipt_differences": [
+          {
+            "after": "43abf9ea1373bbce75c465e065c10f4ca72c73fb610891a920bd0699fa65d9bc",
+            "before": "1e3efc4344f41ec6ad4ea879836d30d15344b2772c95501b5f6491db2f47ba30",
+            "field": "/artifact_sha256/manifest.json"
+          },
+          {
+            "after": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+            "before": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+            "field": "/artifact_sha256/platform.lock"
+          }
+        ],
+        "platform_lock_differences": [
+          {
+            "after": "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229",
+            "before": "3fb666c5c2158cc06e79e6d494b7018cf661d5aaedabb5d1e85b15faad6c7713",
+            "field": "/tools/compiler_include_dirs/3"
+          }
+        ],
+        "previous_runtime": {
+          "compiler_header_files": 2629,
+          "compiler_include_dirs": [
+            {
+              "path": "/usr/lib/gcc/x86_64-linux-gnu/13/include",
+              "sha256": "e533ddcec7e3cb56ed252add52f59c0eb679218b27804db35c0c30a15b8d2c71"
+            },
+            {
+              "path": "/usr/local/include",
+              "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+            },
+            {
+              "path": "/usr/include/x86_64-linux-gnu",
+              "sha256": "ac6ba1370a40f2b457726f2233d12fc822d89ec16125972051a176771b10a360"
+            },
+            {
+              "path": "/usr/include",
+              "sha256": "3fb666c5c2158cc06e79e6d494b7018cf661d5aaedabb5d1e85b15faad6c7713"
+            },
+            {
+              "path": "/usr/include/c++/13",
+              "sha256": "ad943e971181edd1179a842cba7a2320effb267d40a44458d138be51d42cdde6"
+            },
+            {
+              "path": "/usr/include/x86_64-linux-gnu/c++/13",
+              "sha256": "945513fe05775159e12c2e8121154681b92cdef2470619b9e3ad931c61a20038"
+            },
+            {
+              "path": "/usr/include/c++/13/backward",
+              "sha256": "f30f53c87c150d3a1f359b6504fb1f591767a26eb40ac0906f6e3306647e0ff3"
+            }
+          ],
+          "contains_newlib_headers_in_system_include": true,
+          "environment_script_sha256": "0569e787b850f987412cd275b59c6282fd12862df3eba0612ab146e1528c1371",
+          "framework": "zephyr",
+          "glibc": "glibc 2.39",
+          "linker_cache_sha256": "e4e533fef68a49be25382ddf352819e3778b8ae2042b613e4c49dec83c0467a5",
+          "python_installed_distribution_count": 41,
+          "python_packages_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+          "python_version": "Python 3.12.16",
+          "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+          "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+          "tools": {
+            "cc": {
+              "launcher_sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+              "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+              "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+            },
+            "cmake": {
+              "launcher_sha256": "d85c94a3788b6abd269050277eb617fd6a0e99d3f20c23a8445737aebfa0c088",
+              "path": "/opt/xplat-sdk-zephyr/venv/bin/cmake",
+              "version": "cmake version 3.31.10"
+            },
+            "cxx": {
+              "launcher_sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+              "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+            },
+            "git": {
+              "launcher_sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+              "path": "/usr/bin/git",
+              "version": "git version 2.43.0"
+            },
+            "ld": {
+              "launcher_sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb",
+              "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+              "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+            },
+            "make": {
+              "launcher_sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "path": "/usr/bin/make",
+              "version": "GNU Make 4.3"
+            },
+            "ninja": {
+              "launcher_sha256": "08639e194fffa7f08b259fc4abfa4803aff66b64de52549cee42ec527d55cea6",
+              "path": "/opt/xplat-sdk-zephyr/venv/bin/ninja",
+              "version": "1.13.2.git.kitware.jobserver-pipe-1"
+            },
+            "west": {
+              "launcher_sha256": "59e1ce6d8c19656f8f7e2e9280f6ecc983e15cbd3e6b219112dc74948d887a84",
+              "path": "/opt/xplat-sdk-zephyr/venv/bin/west",
+              "version": "West version: v1.5.0"
+            }
+          }
+        },
+        "runtime_observation_differences": [
+          {
+            "after": 2437,
+            "before": 2629,
+            "field": "/compiler_header_files"
+          },
+          {
+            "after": "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229",
+            "before": "3fb666c5c2158cc06e79e6d494b7018cf661d5aaedabb5d1e85b15faad6c7713",
+            "field": "/compiler_include_dirs/3/sha256"
+          },
+          {
+            "after": false,
+            "before": true,
+            "field": "/contains_newlib_headers_in_system_include"
+          },
+          {
+            "after": "4fcb9ca221518a90d15f779bc56057bb2a09b95bef9ee7354a94f4dcf2eee054",
+            "before": "e4e533fef68a49be25382ddf352819e3778b8ae2042b613e4c49dec83c0467a5",
+            "field": "/linker_cache_sha256"
+          }
+        ]
+      }
+    },
+    "native_profile_configuration": {
+      "base_image": "ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "observed_package_setup_transactions": {
+        "binutils": "2.42-4ubuntu2.11",
+        "binutils-common:amd64": "2.42-4ubuntu2.11",
+        "binutils-x86-64-linux-gnu": "2.42-4ubuntu2.11",
+        "ca-certificates": "20261130ubuntu0.24.04.1",
+        "cpp": "4:13.2.0-7ubuntu1",
+        "cpp-13": "13.3.0-6ubuntu2~24.04.1",
+        "cpp-13-x86-64-linux-gnu": "13.3.0-6ubuntu2~24.04.1",
+        "cpp-x86-64-linux-gnu": "4:13.2.0-7ubuntu1",
+        "curl": "8.5.0-2ubuntu10.16",
+        "g++": "4:13.2.0-7ubuntu1",
+        "g++-13": "13.3.0-6ubuntu2~24.04.1",
+        "g++-13-x86-64-linux-gnu": "13.3.0-6ubuntu2~24.04.1",
+        "g++-x86-64-linux-gnu": "4:13.2.0-7ubuntu1",
+        "gcc": "4:13.2.0-7ubuntu1",
+        "gcc-13": "13.3.0-6ubuntu2~24.04.1",
+        "gcc-13-base:amd64": "13.3.0-6ubuntu2~24.04.1",
+        "gcc-13-x86-64-linux-gnu": "13.3.0-6ubuntu2~24.04.1",
+        "gcc-x86-64-linux-gnu": "4:13.2.0-7ubuntu1",
+        "git": "1:2.43.0-1ubuntu7.4",
+        "git-man": "1:2.43.0-1ubuntu7.4",
+        "libapparmor1:amd64": "4.0.1really4.0.1-0ubuntu0.24.04.9",
+        "libasan8:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libasound2-data": "1.2.11-1ubuntu0.5",
+        "libasound2t64:amd64": "1.2.11-1ubuntu0.5",
+        "libasyncns0:amd64": "0.8-6build4",
+        "libatomic1:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libbinutils:amd64": "2.42-4ubuntu2.11",
+        "libbrotli1:amd64": "1.1.0-2ubuntu0.1",
+        "libbsd0:amd64": "0.12.1-1build1.1",
+        "libc-dev-bin": "2.39-0ubuntu8.12",
+        "libc6-dev:amd64": "2.39-0ubuntu8.12",
+        "libcc1-0:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libcrypt-dev:amd64": "1:4.4.36-4build1",
+        "libctf-nobfd0:amd64": "2.42-4ubuntu2.11",
+        "libctf0:amd64": "2.42-4ubuntu2.11",
+        "libcurl3t64-gnutls:amd64": "8.5.0-2ubuntu10.16",
+        "libcurl4t64:amd64": "8.5.0-2ubuntu10.16",
+        "libdbus-1-3:amd64": "1.14.10-4ubuntu4.1",
+        "libdecor-0-0:amd64": "0.2.2-1build2",
+        "libdrm-amdgpu1:amd64": "2.4.125-1ubuntu0.1~24.04.2",
+        "libdrm-common": "2.4.125-1ubuntu0.1~24.04.2",
+        "libdrm-intel1:amd64": "2.4.125-1ubuntu0.1~24.04.2",
+        "libdrm2:amd64": "2.4.125-1ubuntu0.1~24.04.2",
+        "libedit2:amd64": "3.1-20230828-1build1",
+        "libelf1t64:amd64": "0.190-1.1ubuntu0.2",
+        "liberror-perl": "0.17029-2",
+        "libexpat1:amd64": "2.6.1-2ubuntu0.7",
+        "libflac12t64:amd64": "1.4.3+ds-2.1ubuntu2",
+        "libgbm1:amd64": "25.2.8-0ubuntu0.24.04.5",
+        "libgcc-13-dev:amd64": "13.3.0-6ubuntu2~24.04.1",
+        "libgdbm-compat4t64:amd64": "1.23-5.1build1",
+        "libgdbm6t64:amd64": "1.23-5.1build1",
+        "libglib2.0-0t64:amd64": "2.80.0-6ubuntu3.10",
+        "libgomp1:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libgprofng0:amd64": "2.42-4ubuntu2.11",
+        "libgssapi-krb5-2:amd64": "1.20.1-6ubuntu2.12",
+        "libhwasan0:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libicu74:amd64": "74.2-1ubuntu3.1",
+        "libisl23:amd64": "0.26-3build1.1",
+        "libitm1:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libjansson4:amd64": "2.14-2build2",
+        "libk5crypto3:amd64": "1.20.1-6ubuntu2.12",
+        "libkeyutils1:amd64": "1.6.3-3build1",
+        "libkrb5-3:amd64": "1.20.1-6ubuntu2.12",
+        "libkrb5support0:amd64": "1.20.1-6ubuntu2.12",
+        "libldap2:amd64": "2.6.10+dfsg-0ubuntu0.24.04.1",
+        "libllvm20:amd64": "1:20.1.2-0ubuntu1~24.04.3",
+        "liblsan0:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libmp3lame0:amd64": "3.100-6build1",
+        "libmpc3:amd64": "1.3.1-1build1.1",
+        "libmpfr6:amd64": "4.2.1-1build1.1",
+        "libmpg123-0t64:amd64": "1.32.5-1ubuntu1.1",
+        "libnghttp2-14:amd64": "1.59.0-1ubuntu0.4",
+        "libogg0:amd64": "1.3.5-3build1",
+        "libopus0:amd64": "1.4-1build1",
+        "libpciaccess0:amd64": "0.17-3ubuntu0.24.04.3",
+        "libperl5.38t64:amd64": "5.38.2-3.2ubuntu0.7",
+        "libpsl5t64:amd64": "0.21.2-1.1build1",
+        "libpulse0:amd64": "1:16.1+dfsg1-2ubuntu10.1",
+        "libquadmath0:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libreadline8t64:amd64": "8.2-4build1",
+        "librtmp1:amd64": "2.4+20151223.gitfa8646d.1-2build7",
+        "libsamplerate0:amd64": "0.2.2-4build1",
+        "libsasl2-2:amd64": "2.1.28+dfsg1-5ubuntu3.1",
+        "libsasl2-modules-db:amd64": "2.1.28+dfsg1-5ubuntu3.1",
+        "libsdl2-2.0-0:amd64": "2.30.0+dfsg-1ubuntu3.1",
+        "libsensors-config": "1:3.6.0-9build1",
+        "libsensors5:amd64": "1:3.6.0-9build1",
+        "libsframe1:amd64": "2.42-4ubuntu2.11",
+        "libslirp0:amd64": "4.7.0-1ubuntu3.1",
+        "libsndfile1:amd64": "1.2.2-1ubuntu5.24.04.2",
+        "libsqlite3-0:amd64": "3.45.1-1ubuntu2.11",
+        "libssh-4:amd64": "0.10.6-2ubuntu0.6",
+        "libstdc++-13-dev:amd64": "13.3.0-6ubuntu2~24.04.1",
+        "libtsan2:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libubsan1:amd64": "14.2.0-4ubuntu2~24.04.1",
+        "libvorbis0a:amd64": "1.3.7-1build3",
+        "libvorbisenc2:amd64": "1.3.7-1build3",
+        "libwayland-client0:amd64": "1.22.0-2.1build1",
+        "libwayland-cursor0:amd64": "1.22.0-2.1build1",
+        "libwayland-egl1:amd64": "1.22.0-2.1build1",
+        "libx11-6:amd64": "2:1.8.7-1ubuntu0.1",
+        "libx11-data": "2:1.8.7-1ubuntu0.1",
+        "libx11-xcb1:amd64": "2:1.8.7-1ubuntu0.1",
+        "libxau6:amd64": "1:1.0.9-1build6",
+        "libxcb-dri3-0:amd64": "1.15-1ubuntu2",
+        "libxcb-present0:amd64": "1.15-1ubuntu2",
+        "libxcb-randr0:amd64": "1.15-1ubuntu2",
+        "libxcb-sync1:amd64": "1.15-1ubuntu2",
+        "libxcb-xfixes0:amd64": "1.15-1ubuntu2",
+        "libxcb1:amd64": "1.15-1ubuntu2",
+        "libxcursor1:amd64": "1:1.2.1-1build1",
+        "libxdmcp6:amd64": "1:1.1.3-0ubuntu6",
+        "libxext6:amd64": "2:1.3.4-1build2",
+        "libxfixes3:amd64": "1:6.0.0-2build1",
+        "libxi6:amd64": "2:1.8.1-1ubuntu0.1",
+        "libxkbcommon0:amd64": "1.6.0-1build1",
+        "libxml2:amd64": "2.9.14+dfsg-1.3ubuntu3.10",
+        "libxrandr2:amd64": "2:1.5.2-2build1",
+        "libxrender1:amd64": "1:0.9.10-1.1ubuntu0.1",
+        "libxshmfence1:amd64": "1.3-1build5",
+        "libxss1:amd64": "1:1.2.3-1build3",
+        "linux-libc-dev:amd64": "6.8.0-151.151",
+        "make": "4.3-4.1build2",
+        "mesa-libgallium:amd64": "25.2.8-0ubuntu0.24.04.5",
+        "openssl": "3.0.13-0ubuntu3.16",
+        "perl": "5.38.2-3.2ubuntu0.7",
+        "perl-modules-5.38": "5.38.2-3.2ubuntu0.7",
+        "readline-common": "8.2-4build1",
+        "rpcsvc-proto": "1.4.2-0ubuntu7",
+        "unzip": "6.0-28ubuntu4.1",
+        "x11-common": "1:7.7+23ubuntu3",
+        "xkb-data": "2.41-2ubuntu1.1",
+        "xz-utils": "5.6.1+really5.4.5-1ubuntu0.4"
+      },
+      "ordinary_assembly_uses_separate_full_ubuntu_toolchain": true,
+      "previous_only_system_header_entries": [
+        "elfutils",
+        "gelf.h",
+        "libelf.h",
+        "newlib",
+        "nlist.h",
+        "simavr",
+        "zconf.h",
+        "zdict.h",
+        "zlib.h",
+        "zstd.h",
+        "zstd_errors.h"
+      ],
+      "requested_ubuntu_packages": [
+        "git",
+        "ca-certificates",
+        "curl",
+        "gcc",
+        "g++",
+        "libc6-dev",
+        "make",
+        "unzip",
+        "xz-utils",
+        "libbz2-1.0",
+        "libexpat1",
+        "libffi8",
+        "liblzma5",
+        "libreadline8t64",
+        "libsqlite3-0",
+        "libssl3t64",
+        "zlib1g",
+        "libslirp0",
+        "libsdl2-2.0-0"
+      ],
+      "runtime_export_comparison_log_sha256": "31607fd8f589a1d244b38836b147b0e8ea1e9df8926b47aaca921908572cfc6c",
+      "signed_ubuntu_snapshot": "https://snapshot.ubuntu.com/ubuntu/20261201T000000Z/",
+      "ubuntu_provisioning_log_sha256": "971553bd3efe5fc47f9fee2faec369830b6caba728d74ffeddf0caf360b74c8d"
+    },
+    "previous_native_runtime_label": "runtime",
+    "previous_sums_sha256": "bf286a251606daab0a6b886c98f21138f805c7ca8b7385fb96f94cfa8ec18a09",
+    "release_assets": {
+      "SHA256SUMS": {
+        "byte_identical": false,
+        "current_bytes": 902,
+        "current_sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+        "fields": [
+          {
+            "after": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945",
+            "before": "ee92ba944cb073a1cb7c769ca8143c93b23bf604f225ee138a3c6004a1d61c2b",
+            "field": "/xplat-v0.5.0-verification.zip"
+          },
+          {
+            "after": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369",
+            "before": "041df11e70b2d9e7ee14f0f3cc278c87b79a4d677685d6dd7b6f12aa883e314c",
+            "field": "/xplat-v0.5.0.spdx.json"
+          }
+        ],
+        "previous_bytes": 902,
+        "previous_sha256": "bf286a251606daab0a6b886c98f21138f805c7ca8b7385fb96f94cfa8ec18a09"
+      },
+      "qualification.json": {
+        "byte_identical": true,
+        "current_bytes": 1300,
+        "current_sha256": "6f03c68951cf552a68a0d893c9faf90a94fd29c867c9dcf87158acaa30cf47fc",
+        "previous_bytes": 1300,
+        "previous_sha256": "6f03c68951cf552a68a0d893c9faf90a94fd29c867c9dcf87158acaa30cf47fc"
+      },
+      "release-notes.md": {
+        "byte_identical": true,
+        "current_bytes": 1039,
+        "current_sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e",
+        "previous_bytes": 1039,
+        "previous_sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e"
+      },
+      "robot-lab-0.3.1.zip": {
+        "byte_identical": true,
+        "current_bytes": 428590,
+        "current_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+        "previous_bytes": 428590,
+        "previous_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e"
+      },
+      "support-matrix.json": {
+        "byte_identical": true,
+        "current_bytes": 8790,
+        "current_sha256": "ce774854a163d800a071634d1898985aa821aeaa5c11191ebae6058e281b3eea",
+        "previous_bytes": 8790,
+        "previous_sha256": "ce774854a163d800a071634d1898985aa821aeaa5c11191ebae6058e281b3eea"
+      },
+      "xplat-platform-0.5.0.tar.gz": {
+        "byte_identical": true,
+        "current_bytes": 2724643,
+        "current_sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef",
+        "previous_bytes": 2724643,
+        "previous_sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef"
+      },
+      "xplat-sdk-0.5.0.tar.gz": {
+        "byte_identical": true,
+        "current_bytes": 22621,
+        "current_sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21",
+        "previous_bytes": 22621,
+        "previous_sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21"
+      },
+      "xplat-v0.5.0-verification.zip": {
+        "archive": {
+          "added_members": [],
+          "changed_members": {
+            "matrix/inventory.json": {
+              "byte_identical": false,
+              "current_bytes": 8509,
+              "current_sha256": "a3bd6951580ff44d1ac65efbec89543ff5c6ee013e03c619e69a9bad97579819",
+              "fields": [
+                {
+                  "after": "43abf9ea1373bbce75c465e065c10f4ca72c73fb610891a920bd0699fa65d9bc",
+                  "before": "1e3efc4344f41ec6ad4ea879836d30d15344b2772c95501b5f6491db2f47ba30",
+                  "field": "/targets/zephyr-native/artifact_sha256/manifest.json"
+                },
+                {
+                  "after": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+                  "before": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+                  "field": "/targets/zephyr-native/artifact_sha256/platform.lock"
+                }
+              ],
+              "previous_bytes": 8509,
+              "previous_sha256": "3e8a6cd407f323958e7541ab322db1a952fb9ae73e373c78551a36f7b0c8fc9a"
+            },
+            "matrix/zephyr-native/platform.lock": {
+              "byte_identical": false,
+              "current_bytes": 33685,
+              "current_sha256": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+              "fields": [
+                {
+                  "after": "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229",
+                  "before": "3fb666c5c2158cc06e79e6d494b7018cf661d5aaedabb5d1e85b15faad6c7713",
+                  "field": "/tools/compiler_include_dirs/3"
+                }
+              ],
+              "previous_bytes": 33685,
+              "previous_sha256": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193"
+            }
+          },
+          "current_member_count": 52,
+          "previous_member_count": 52,
+          "removed_members": []
+        },
+        "byte_identical": false,
+        "current_bytes": 155959,
+        "current_sha256": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945",
+        "previous_bytes": 155961,
+        "previous_sha256": "ee92ba944cb073a1cb7c769ca8143c93b23bf604f225ee138a3c6004a1d61c2b"
+      },
+      "xplat-v0.5.0.spdx.json": {
+        "byte_identical": false,
+        "current_bytes": 908523,
+        "current_sha256": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369",
+        "fields": [
+          {
+            "after": "https://github.com/X-Gen-Lab/xplat/spdx/cc209dedb6cb31e6b0e2cb93820220cd2ce9f0abf2b18d5214c2e662c819b4ab",
+            "before": "https://github.com/X-Gen-Lab/xplat/spdx/faa046a0c8e8dfb9496ed433f4d2e70f71584ba3ad1b39e3b1437fec17c71b23",
+            "field": "/documentNamespace"
+          },
+          {
+            "after": "52e09c7b3be5fd6e4ca9b15b6ccd61a4bfa587aa",
+            "before": "9f0841bda7b6b5e328cfa9aa043957a2a071678b",
+            "field": "/files/SPDXRef-File-095994b3f7e8b65d0e705976/checksums/0/checksumValue"
+          },
+          {
+            "after": "a3bd6951580ff44d1ac65efbec89543ff5c6ee013e03c619e69a9bad97579819",
+            "before": "3e8a6cd407f323958e7541ab322db1a952fb9ae73e373c78551a36f7b0c8fc9a",
+            "field": "/files/SPDXRef-File-095994b3f7e8b65d0e705976/checksums/1/checksumValue"
+          },
+          {
+            "after": "6d9283c8a00d7e8c84ddc8f04f73ef94507c3957",
+            "before": "93da8ac7ad01181638730bada3b573e3a62255ff",
+            "field": "/files/SPDXRef-File-72a48b21517225e0e24ad737/checksums/0/checksumValue"
+          },
+          {
+            "after": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+            "before": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+            "field": "/files/SPDXRef-File-72a48b21517225e0e24ad737/checksums/1/checksumValue"
+          },
+          {
+            "after": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945",
+            "before": "ee92ba944cb073a1cb7c769ca8143c93b23bf604f225ee138a3c6004a1d61c2b",
+            "field": "/packages/SPDXRef-Asset-85f83afd56911997f7f8b213/checksums/0/checksumValue"
+          },
+          {
+            "after": "0ad11c89f9cfd289fe2a87de06821b2f4e09a548",
+            "before": "04c15d407421960c04162b48cc9ce60e65a36e5d",
+            "field": "/packages/SPDXRef-Asset-85f83afd56911997f7f8b213/packageVerificationCode/packageVerificationCodeValue"
+          },
+          {
+            "after": "fa3940f172dd213cd3bb30e27f1a347a0ff2abd5",
+            "before": "c6597c356594e6a0375f3f39ccaf3368fc0fb4fc",
+            "field": "/packages/SPDXRef-NativeVerification-09e7764801c388e2808eead1/packageVerificationCode/packageVerificationCodeValue"
+          }
+        ],
+        "previous_bytes": 908523,
+        "previous_sha256": "041df11e70b2d9e7ee14f0f3cc278c87b79a4d677685d6dd7b6f12aa883e314c"
+      },
+      "xplat_engine-0.5.0-py3-none-any.whl": {
+        "byte_identical": true,
+        "current_bytes": 2939808,
+        "current_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+        "previous_bytes": 2939808,
+        "previous_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+      },
+      "xplat_engine-0.5.0.tar.gz": {
+        "byte_identical": true,
+        "current_bytes": 2829232,
+        "current_sha256": "40f1a5ae34eb5cd226f9c14501199d6cdee416664196adbd67f2ced35a0ff9d6",
+        "previous_bytes": 2829232,
+        "previous_sha256": "40f1a5ae34eb5cd226f9c14501199d6cdee416664196adbd67f2ced35a0ff9d6"
+      }
+    },
+    "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "source_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4"
+  },
+  "physical_hil_runs": 0,
+  "public_release": {
+    "actual_exit": 1,
+    "diagnostic": "public software distribution authorization BLOCKED",
+    "status": "BLOCKED"
+  },
+  "qa_harness_sha256": {
+    "c_sdk_consumer.py": "d4f3c360c09c7f730b511c90c3c6999e72882316da9e7191f8c4921de05ac319",
+    "external_executor.py": "7040e355be20e1cc30e191c7e89e955738b1e0ac5a0e121d634713694d1980ff",
+    "failure_transactions.py": "4226936d420104d64b3a6d3b9376ab40a613fdd34cb7800214ee6badf8eddfc3",
+    "platform_bundle_matrix.py": "03b42074759038f978505eb980f0e9f75e695f53526670d3df74ec60eedcfd35",
+    "platform_expected_observations.py": "82492e9c3e70ecde812bb784f0409b45cc065a4fba4326ec392d84ce1433db83",
+    "process_lifecycle.py": "63049044998e3fa822a667e843fcc322e08492ba3428c1aec14c029a71df5ee5",
+    "read_native_python.py": "360d29ec91a4102a69635bd25bf40551bd744f62a201f94751d6be617f4ff7c5",
+    "release_asset_compare.py": "5f5251d2e314723da1c676c6971a7010485e522d35c859aa2aedd9d181838036",
+    "robot_lab_failure.py": "a176c5dd460d70c77af63e77a6e827b4d46e76bd9d717a008d26896affd243ba",
+    "run-native-offline.sh": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3",
+    "three_path_compare.py": "92c5d9305aadf186b098e9b9634308722e020e97b1c4fa2973ca7475dbbfa9e2",
+    "verify_robot_archive.py": "50dc530473b60539756d1b96af88b89e291b8780bfd61fe283e9bdd45c91d63c"
+  },
+  "qualification_result": {
+    "original_runner_exit": 1,
+    "recovered_harness_steps": {
+      "robot-lab-offline": {
+        "asset_digest_confirmed": true,
+        "initial_diagnostic": "python3: command not found",
+        "initial_exit": 127,
+        "initial_log_sha256": "04944d69df599a7db9514ad96fe57e9d13ac40640cadb0bb8490a9e835887d20",
+        "pip_version": "25.0.1",
+        "python_version": "3.12.16",
+        "retry_exit": 0,
+        "retry_interpreter": "/opt/xplat-python312/bin/python3",
+        "retry_log_sha256": "949eb8bc15f830d8c583af6e2a21b56a1ed59b4fd743d1c514a36c405fd60c4f",
+        "retry_stage": "robot-lab-offline-retry",
+        "runtime_label": "ci-runtime",
+        "wheel_installed_offline_without_dependencies": true,
+        "wheel_runtime_requirements": [
+          "PyYAML>=6; extra == \"yaml\"",
+          "packaging>=23; extra == \"plugins\""
+        ]
+      }
+    },
+    "status": "PASS",
+    "unrecovered_failures": []
+  },
+  "rebuilds": {
+    "assets": {
+      "qualification.json": {
+        "bytes": 1300,
+        "sha256": "6f03c68951cf552a68a0d893c9faf90a94fd29c867c9dcf87158acaa30cf47fc"
+      },
+      "release-notes.md": {
+        "bytes": 1039,
+        "sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e"
+      },
+      "robot-lab-0.3.1.zip": {
+        "archive_file_count": 47,
+        "archive_inventory_sha256": "f55dfa99b2af21042399594b5d5e5997d02547d081731a0836def7d4ac2026b8",
+        "bytes": 428590,
+        "sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e"
+      },
+      "support-matrix.json": {
+        "bytes": 8790,
+        "sha256": "ce774854a163d800a071634d1898985aa821aeaa5c11191ebae6058e281b3eea"
+      },
+      "xplat-platform-0.5.0.tar.gz": {
+        "archive_file_count": 216,
+        "archive_inventory_sha256": "f53e63e81771c60dc0fff97251a28a3d6dc801bd1d4de7aafaec2569bcc0bedb",
+        "bytes": 2724643,
+        "sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef"
+      },
+      "xplat-sdk-0.5.0.tar.gz": {
+        "archive_file_count": 44,
+        "archive_inventory_sha256": "8fdb1bb093281f4d89b7d2992a4f50d452401bde353208c904745452b9b06ee6",
+        "bytes": 22621,
+        "sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21"
+      },
+      "xplat-v0.5.0-verification.zip": {
+        "archive_file_count": 52,
+        "archive_inventory_sha256": "89d9b006287dfeda5b6c0544b58683c5129980c727127bb933a2d7337fb33312",
+        "bytes": 155959,
+        "sha256": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945"
+      },
+      "xplat-v0.5.0.spdx.json": {
+        "bytes": 908523,
+        "sha256": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369"
+      },
+      "xplat_engine-0.5.0-py3-none-any.whl": {
+        "archive_file_count": 295,
+        "archive_inventory_sha256": "baef4be2a3a0641c3817a6b30538cd9d64fdd3bcd04ce790725404cb3fc4b9b5",
+        "bytes": 2939808,
+        "sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+      },
+      "xplat_engine-0.5.0.tar.gz": {
+        "archive_file_count": 297,
+        "archive_inventory_sha256": "b220d0d45994e6891edd83d6d35e4c572901ad1de33a98f1e6c3b0fc739a2d92",
+        "bytes": 2829232,
+        "sha256": "40f1a5ae34eb5cd226f9c14501199d6cdee416664196adbd67f2ced35a0ff9d6"
+      }
+    },
+    "independent_cold_builders": 2,
+    "native": {
+      "esp32s3-idf": {
+        "model": {
+          "exit_code": 0,
+          "level": "model",
+          "model": "esp32s3",
+          "observations": [
+            {
+              "case": "bad-empty-crc",
+              "echo": "",
+              "quiet_ms": 400
+            },
+            {
+              "case": "empty",
+              "echo": "7e00e1f07e"
+            },
+            {
+              "case": "escaped",
+              "echo": "7e027d5d7d5e43a07e"
+            },
+            {
+              "case": "bad-abc-crc",
+              "echo": "",
+              "quiet_ms": 400
+            },
+            {
+              "case": "abc",
+              "echo": "7e0361626382ca7e"
+            }
+          ],
+          "qemu_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+          "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+          "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+        },
+        "python_packages": 61,
+        "python_packages_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+        "receipt_sha256": "cc2b3a1a678523e80abc974688122e7930ec3d99955781a19b4f3f3f36214fe0",
+        "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0"
+      },
+      "zephyr-native": {
+        "model": {
+          "exit_code": 0,
+          "level": "model",
+          "model": "zephyr-native-sim",
+          "observed": "XPlat native received abc"
+        },
+        "python_packages": 41,
+        "python_packages_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+        "receipt_sha256": "2c56d5ae444589f649b5ad4df7ac6684e57e84f9337bd78d87d05543eae7b754",
+        "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e"
+      }
+    },
+    "sha256sums_sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+    "shared_local_host": true,
+    "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "version": "0.5.0"
+  },
+  "robot_lab": {
+    "checks": {
+      "configure-intentional-uart-change": {
+        "exit": 0,
+        "log_sha256": "1c6704bfb79369d2daefd5cbe0ae9abb7503b09d0a76819cc64015da7600106f"
+      },
+      "configure-product": {
+        "exit": 0,
+        "log_sha256": "7f4bdbbab80cefdfd872e952ecd4eb5aa8c69dd64f10c32a7ec95a631c44716d"
+      },
+      "failed-mandatory-member-refuses-package": {
+        "exit": 1,
+        "log_sha256": "ed05a173d63350465a51ec4cd5c1bfebdb51f337445ea43be9d202c46b31fd74"
+      },
+      "init-from-installed-assets": {
+        "exit": 0,
+        "log_sha256": "a727d30de1ae3c7187ed1514383ae4b57a89abce7ab0e16b691e925b588bb8c7"
+      },
+      "offline-verify-shipped-archive": {
+        "exit": 0,
+        "log_sha256": "47473463143fe5a29496063de4923575c5ed71e88924922cc6239e9b5b44f9ff"
+      },
+      "package-complete-robot": {
+        "exit": 0,
+        "log_sha256": "6a7fb4ee0c478fafdd03171d21701f787748f98d126931b5eb24bc462c23eb37"
+      },
+      "prior-archive-verifies-after-member-failure": {
+        "exit": 0,
+        "log_sha256": "6c72416c4f8707dfb2d8d5565ad20d9114239656eb46190f433ed04e0a354558"
+      },
+      "real-g474-model-rejects-wrong-uart-byte": {
+        "exit": 1,
+        "log_sha256": "39bbf49512a0ac189ded98e99ddc007aa9a291c9ddc6f0718e0ec87e170da204"
+      },
+      "reconfigure-restored-original": {
+        "exit": 0,
+        "log_sha256": "a3f9bcfc4b3a70dacb7db53b74e51886e9b1d5e0cda27e4b57fe34876ff1b18c"
+      },
+      "refuse-stale-robot-lock": {
+        "exit": 1,
+        "log_sha256": "54b09261cb815e45e631b4ad33a669d01a52d34ea1c185c948bb862b0795d893"
+      },
+      "repackage-restored-robot": {
+        "exit": 0,
+        "log_sha256": "fa776cb0e91ecd6816f5dc531923d5e787681e0e07ac757eac1085c79e0cb2d8"
+      },
+      "retest-restored-four-model-members": {
+        "exit": 0,
+        "log_sha256": "2c2ad9c2696f4e9ecc8fc6696c94632166af49f5621ca1fd45c8d3b6a08dc055"
+      },
+      "stale-build-refuses-package": {
+        "exit": 1,
+        "log_sha256": "7a46df0af20e9d6a361280e5d57b84f7353c8f4d62090acbaada132de2b7a554"
+      },
+      "test-all-four-model-members": {
+        "exit": 0,
+        "log_sha256": "8e2aa8b105cea496850211fedd5bacdf75aaae5719bcefd1b64b14018a86b820"
+      },
+      "verify-original-archive": {
+        "exit": 0,
+        "log_sha256": "e6d98bf1d1bded0fd8a322d586cb9451ee8a208c29ba7ff54c2cc112155f06f3"
+      },
+      "verify-recovered-original-archive": {
+        "exit": 0,
+        "log_sha256": "a409ccf92ed8879324596f88ef65c301064e9fc61dceec03540e8627f0b2eb77"
+      }
+    },
+    "fault": "G474 Bare dual UART model sends a changed octet from a locally edited fixture",
+    "matches_shipped_archive": true,
+    "node": "power-io",
+    "original_and_recovered_archive_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+    "physical_runs": 0,
+    "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5"
+  },
+  "robot_lab_shipped_offline": {
+    "archive_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+    "images": [
+      {
+        "board": "atmega328p-16mhz-ref",
+        "depends_on": [],
+        "id": "remote-app",
+        "image": "app",
+        "node": "remote",
+        "profile": "tiny",
+        "project": "@xplat/examples/communication/project.json",
+        "revision": "contract-v1",
+        "target": "avr"
+      },
+      {
+        "board": "nucleo-g474re",
+        "depends_on": [
+          "remote-app"
+        ],
+        "id": "controller-app",
+        "image": "app",
+        "node": "controller",
+        "profile": "standard",
+        "project": "@xplat/examples/communication/project.json",
+        "revision": "contract-v1",
+        "target": "g474-freertos"
+      },
+      {
+        "board": "at89s52-xram-ref",
+        "depends_on": [],
+        "id": "sensor-check",
+        "image": "app",
+        "node": "sensor",
+        "profile": "nano",
+        "project": "@xplat/examples/8051/project.json",
+        "revision": "contract-v1",
+        "target": "at89s52"
+      },
+      {
+        "board": "nucleo-g474re",
+        "depends_on": [],
+        "id": "io-app",
+        "image": "app",
+        "node": "power-io",
+        "profile": "standard",
+        "project": "@xplat/examples/hardware/dual-uart/project.json",
+        "revision": "contract-v1",
+        "target": "g474-bare"
+      }
+    ],
+    "verified": true,
+    "verify_exit": 0,
+    "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+  },
+  "runtime_file_identity_log_sha256": "31607fd8f589a1d244b38836b147b0e8ea1e9df8926b47aaca921908572cfc6c",
+  "scope": "local independent engineering QA, two isolated builds on one pinned host",
+  "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "source_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "spdx_asset_license_declarations": {
+    "qualification.json": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-adcaabfee17ab61f64cf0f4b"
+    },
+    "release-notes.md": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-82200ce47fa528129da57d89"
+    },
+    "robot-lab-0.3.1.zip": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-0f1b860562701f28bf5b3e62"
+    },
+    "support-matrix.json": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-ee9f494c4c7b088b9c58d47a"
+    },
+    "xplat-platform-0.5.0.tar.gz": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-9cf872dbb44cfde7c07098a8"
+    },
+    "xplat-sdk-0.5.0.tar.gz": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-316315d72e73b7c130e672e0"
+    },
+    "xplat-v0.5.0-verification.zip": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-85f83afd56911997f7f8b213"
+    },
+    "xplat_engine-0.5.0-py3-none-any.whl": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-f238c6c96518a6dd54261c37"
+    },
+    "xplat_engine-0.5.0.tar.gz": {
+      "license_concluded": "NOASSERTION",
+      "license_declared": "NOASSERTION",
+      "spdx_id": "SPDXRef-Asset-9855dd2e212cab4a79dc8b35"
+    }
+  },
+  "stages": {
+    "artifact-refusals": {
+      "exit": 0,
+      "log_sha256": "ebde8fccf2676656da8ee3ac264063a433e59f3fe528f470b0258b55fede0db9",
+      "status": "PASS"
+    },
+    "bundle-esp-idf": {
+      "exit": 0,
+      "log_sha256": "41c77464f93952c736040b4ff4b44a2201945e65d357eacc015b3fe5ade6a599",
+      "status": "PASS"
+    },
+    "bundle-firmware": {
+      "exit": 0,
+      "log_sha256": "7256c104e771862a240860a9e33b3196ed645d84ee3c7ce0fb985ea30cee95b9",
+      "status": "PASS"
+    },
+    "bundle-zephyr": {
+      "exit": 0,
+      "log_sha256": "6712486d27f6973e103ca25f620ba43bd9642f709f0ecafb37faa7fb26c1e01b",
+      "status": "PASS"
+    },
+    "c-sdk": {
+      "exit": 0,
+      "log_sha256": "3de2fa3463f77c2928ae4b5ebf5cde8dbb570561d9339c1c0c76fd8b3019dc33",
+      "status": "PASS"
+    },
+    "check": {
+      "exit": 0,
+      "log_sha256": "702be087284827c6ce02cae6c86e605c382d7398dcb78f2bce1709190f4b831e",
+      "status": "PASS"
+    },
+    "documentation": {
+      "exit": 0,
+      "log_sha256": "4ae1a8d1316d50cc9d4fb9f5354dfc5b66878315d751084958c1ed3967894fa3",
+      "status": "PASS"
+    },
+    "external-executor": {
+      "exit": 0,
+      "log_sha256": "2c4c9fe9a22f89b2e81e305a303083bf7bc98d6d897ba1e55d9b6f541b26c75d",
+      "status": "PASS"
+    },
+    "field-meter": {
+      "exit": 0,
+      "log_sha256": "3dafc230a97741604c836b8d68bb342bc4c524c1fe76b91996e1cff822210254",
+      "status": "PASS"
+    },
+    "historical-replay": {
+      "exit": 0,
+      "log_sha256": "d66183b96139bbac10082c8a9f14a5e46d68cc17f83c42491e24feca212dddc7",
+      "status": "PASS"
+    },
+    "independent-compare": {
+      "exit": 0,
+      "log_sha256": "5540ace6e264cbe4057d3d7b53cda9987607f2694d18af9a36a77fdbdc0d4021",
+      "status": "PASS"
+    },
+    "installed-esp-idf": {
+      "exit": 0,
+      "log_sha256": "a9eb9754357e4a63c13380ce8189be60cc11ee89fed211e597b0f35324040ecc",
+      "status": "PASS"
+    },
+    "installed-firmware": {
+      "exit": 0,
+      "log_sha256": "026d5407e0ac011ce891eb8cc5fe39ecb52f6405a7aeb8b0654becaa96c4fe4c",
+      "status": "PASS"
+    },
+    "installed-zephyr": {
+      "exit": 0,
+      "log_sha256": "af17920f04eacd33e0883b9cdfe1a85b2a77abaf35a6440b159bdfecf0a78b87",
+      "status": "PASS"
+    },
+    "mount-alias-refusal": {
+      "exit": 0,
+      "log_sha256": "2efc3f33fe47777563f6187ac04ba722bdd38ca9c7395b493ce41e2501ddd597",
+      "status": "PASS"
+    },
+    "mount-probe": {
+      "exit": 0,
+      "log_sha256": "e4bc6f5c4933d5157fbe3db37673301b0985fd592fa33ff4babf5cb84c8e4040",
+      "status": "PASS"
+    },
+    "native-a-esp32s3-idf": {
+      "exit": 0,
+      "log_sha256": "a447faf880881182fcdb8354b251c4a82c3ea9a4b1d171acb5f77f3774cb1404",
+      "status": "PASS"
+    },
+    "native-a-zephyr-native": {
+      "exit": 0,
+      "log_sha256": "62146c0354eb9527ba374ea311adb1155e064e3afb16f624357879ac2e625b24",
+      "status": "PASS"
+    },
+    "native-b-esp32s3-idf": {
+      "exit": 0,
+      "log_sha256": "4771388a1b9d53dcfe9dfeb8ab1977410ae104e4030e47fb9db6a7fb2dd39a08",
+      "status": "PASS"
+    },
+    "native-b-zephyr-native": {
+      "exit": 0,
+      "log_sha256": "d01565ff6649d1bab892e4de3726139b72cd966cd4f3f43844d51eea879557d8",
+      "status": "PASS"
+    },
+    "offline-browser": {
+      "exit": 0,
+      "log_sha256": "0c115fb2c65d69cb8d8df4ce4d3b958ea9b8d7ff93a491d258d453df73860c83",
+      "status": "PASS"
+    },
+    "packaging-a": {
+      "exit": 0,
+      "log_sha256": "cc4f3a44818e89d5988e666b2351e4f35f59f3167ff25ea5c8f891a7e8a15beb",
+      "status": "PASS"
+    },
+    "packaging-b": {
+      "exit": 0,
+      "log_sha256": "957fd0cedd743e0d1201211ac02fc70a912b8910f6264332ba37993787a05ae9",
+      "status": "PASS"
+    },
+    "process-helper": {
+      "exit": 0,
+      "log_sha256": "3c67a9ef1dc44d94f39884d124628f3b855170c4512beb31900142e386750fb5",
+      "status": "PASS"
+    },
+    "profile-probe-ci-runtime": {
+      "exit": 0,
+      "log_sha256": "0ff85a723ddb0bf8cb9b0bb170b30ce5af58725a3ebe2e041e69944b8eee23fa",
+      "status": "PASS"
+    },
+    "profile-probe-runtime": {
+      "exit": 0,
+      "log_sha256": "0ff85a723ddb0bf8cb9b0bb170b30ce5af58725a3ebe2e041e69944b8eee23fa",
+      "status": "PASS"
+    },
+    "promotion-refusal": {
+      "exit": 0,
+      "log_sha256": "c1d5f0a1847529f1773c2bd5e857b011cc7dc13407d2e20095fc2f06ff40aa63",
+      "status": "PASS"
+    },
+    "release-a": {
+      "exit": 0,
+      "log_sha256": "0658f928df0008805ea27e94f2b1ea8bef20cb1bf47912dcde34a2f72aed604d",
+      "status": "PASS"
+    },
+    "release-b": {
+      "exit": 0,
+      "log_sha256": "1d05c40058cbcb8c072ef81e9b6222f5e41bcc8f4d5382da9665ffd705ecd7f8",
+      "status": "PASS"
+    },
+    "robot-lab": {
+      "exit": 0,
+      "log_sha256": "97940cb19408bacec87633b37779f2ea7f8ced6b24b9936aeb4fc6fbc7e9aa7d",
+      "status": "PASS"
+    },
+    "robot-lab-offline": {
+      "exit": 127,
+      "log_sha256": "04944d69df599a7db9514ad96fe57e9d13ac40640cadb0bb8490a9e835887d20",
+      "status": "FAIL"
+    },
+    "robot-lab-offline-retry": {
+      "exit": 0,
+      "log_sha256": "949eb8bc15f830d8c583af6e2a21b56a1ed59b4fd743d1c514a36c405fd60c4f",
+      "status": "PASS"
+    },
+    "runner": {
+      "exit": 1,
+      "log_sha256": "8ec87a240748392537f44986d4a7d154c45dac342de4946a204369dbd0715277",
+      "status": "FAIL"
+    },
+    "sdist-rebuild": {
+      "exit": 0,
+      "log_sha256": "d847310b54e19ac871bee7795d7842065444fe31a773b83b1b3221ea9e66b57c",
+      "status": "PASS"
+    },
+    "source-matrix": {
+      "exit": 0,
+      "log_sha256": "5bd304a0821f829c6c7baaac00f0f35829c0118b235cc3bca99269191d2dcec6",
+      "status": "PASS"
+    },
+    "spdx-recompute": {
+      "exit": 0,
+      "log_sha256": "a4f92341a9ad52d16bcfd5a1dab99dae64b0665656c5bd777635e279ad26ed98",
+      "status": "PASS"
+    },
+    "three-paths": {
+      "exit": 0,
+      "log_sha256": "f41ffea18bbda9cdb1fedd6494894d716b4a189f94dd0182dec41f597b147066",
+      "status": "PASS"
+    },
+    "transactions": {
+      "exit": 0,
+      "log_sha256": "b165d6d4331e66d91e15dcb0ed93d791a33e1a8b32f3f0ca7bbbed8ae2786a26",
+      "status": "PASS"
+    },
+    "upstream-consumers": {
+      "exit": 0,
+      "log_sha256": "d879fa42e08de59bbf4fa335b704a727f5882ba63e2aea298748ea1cf3e7b6fb",
+      "status": "PASS"
+    }
+  },
+  "standalone_c_sdk": {
+    "archive_sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21",
+    "installed_static_library_sha256": "1f1381922318ee93438d8465767d269c13c0546bd87dad7822645ecfc248d970",
+    "observed": "Installed static library preserved all four binary octets",
+    "public_header_sha256": "aa3a66df3ac130ce529c58a731e83ac130a73c1ea7cb65391d21bc2de350a906"
+  },
+  "strict_tests": [
+    {
+      "cases": 330,
+      "detail": "",
+      "result": "OK"
+    },
+    {
+      "cases": 7,
+      "detail": "",
+      "result": "OK"
+    },
+    {
+      "cases": 62,
+      "detail": "",
+      "result": "OK"
+    }
+  ],
+  "target_resources": {
+    "at89s52": {
+      "measurements": {
+        "flash_bytes": 811,
+        "flash_load_bytes": 811,
+        "iram_bytes": 26,
+        "pdata_bytes": 0,
+        "stack_available_bytes": 230,
+        "static_ram_bytes": 46,
+        "xdata_bytes": 20,
+        "xram_extent_bytes": 20,
+        "xram_padding_bytes": 0
+      },
+      "sha256": "9ef215c4eaa3addfae3cc505813d89445bfe8df86a0b13195fd97e64aaed6a79"
+    },
+    "avr": {
+      "measurements": {
+        "flash_bytes": 2284,
+        "load_bytes": 2284,
+        "static_ram_bytes": 101
+      },
+      "sha256": "4fe59b348b9c927458ada82d036e73945110f3fb8782f515549d2835c5705410"
+    },
+    "ch32v203": {
+      "measurements": {
+        "flash_bytes": 278,
+        "load_bytes": 278,
+        "stack_reservation_bytes": 256,
+        "static_ram_bytes": 4
+      },
+      "sha256": "0d0fe874fd5b69af27b2c2f82e362d6e722b9277bf50fa2979edbb90357df56b"
+    },
+    "esp32s3-idf": {
+      "measurements": {
+        "application_bytes": 206064,
+        "physical_bank_accounting": "unresolved: native SDK owns placement",
+        "scope": "ESP-IDF application binary"
+      },
+      "sha256": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3"
+    },
+    "g474-bare": {
+      "measurements": {
+        "flash_bytes": 980,
+        "load_bytes": 980,
+        "static_ram_bytes": 0
+      },
+      "sha256": "720ebb381b1f70a322a4ea4d6fff81d5c2f3fce06ffbf5c1fe8effafcac3ebfd"
+    },
+    "g474-freertos": {
+      "measurements": {
+        "flash_bytes": 4980,
+        "load_bytes": 4980,
+        "static_ram_bytes": 1980
+      },
+      "sha256": "7d16ecc4c306fcb2bea0feb97df6c52de2a954b9b1ce48785cf4ba0ba2da3e83"
+    },
+    "host": {
+      "measurements": {
+        "load_bytes": 5368,
+        "static_ram_bytes": 760
+      },
+      "sha256": "60ce9dbf291520a290681fb79dba29f9e5fe37a123bcb5f8daae13f9a9228a11"
+    },
+    "zephyr-native": {
+      "measurements": {
+        "executable_bytes": 390936,
+        "physical_bank_accounting": "unresolved: native SDK owns placement",
+        "scope": "Zephyr native-sim process"
+      },
+      "sha256": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c"
+    }
+  },
+  "three_consumption_paths": {
+    "physical_runs": 0,
+    "platform_bundle_sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef",
+    "source_revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "targets": {
+      "at89s52": {
+        "board": "at89s52-xram-ref",
+        "board_revision": "contract-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+        "payload_sha256": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37"
+      },
+      "avr": {
+        "board": "atmega328p-16mhz-ref",
+        "board_revision": "contract-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+        "payload_sha256": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10"
+      },
+      "ch32v203": {
+        "board": "ch32v203c8t6-flash-ref",
+        "board_revision": "cpu-memory-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+        "payload_sha256": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b"
+      },
+      "esp32s3-idf": {
+        "board": "esp32-s3-devkitc-1",
+        "board_revision": "contract-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+        "payload_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b"
+      },
+      "g474-bare": {
+        "board": "nucleo-g474re",
+        "board_revision": "contract-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+        "payload_sha256": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b"
+      },
+      "g474-freertos": {
+        "board": "nucleo-g474re",
+        "board_revision": "contract-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+        "payload_sha256": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e"
+      },
+      "host": {
+        "board": "linux-x86-64",
+        "board_revision": "contract-v1",
+        "level": "host",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+        "payload_sha256": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e"
+      },
+      "zephyr-native": {
+        "board": "native-sim-64",
+        "board_revision": "native-v1",
+        "level": "model",
+        "matched_paths": [
+          "source",
+          "installed-wheel",
+          "relocated-platform-bundle"
+        ],
+        "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "payload_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db"
+      }
+    },
+    "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+  },
+  "transactions": {
+    "defects": [],
+    "product_archive_sha256": "139e15f7eb931d7a68105b1838af6fba20006dcf9232f9421a9f05c9cf9346a0",
+    "results": {
+      "ctrl-c": {
+        "cleanup_performed_by_harness": false,
+        "exit": 130,
+        "signal": "SIGINT",
+        "test_process_alive_after_cli_exit": false
+      },
+      "ctrl-c-current-verification": {
+        "elapsed_seconds": 0.128,
+        "exit": 1
+      },
+      "ctrl-c-resume": {
+        "elapsed_seconds": 0.914,
+        "exit": 0
+      },
+      "exit-23": {
+        "elapsed_seconds": 1.572,
+        "exit": 1
+      },
+      "exit-23-current-verification": {
+        "elapsed_seconds": 0.215,
+        "exit": 1
+      },
+      "exit-23-requalified": {
+        "elapsed_seconds": 0.151,
+        "exit": 0
+      },
+      "exit-23-resume": {
+        "elapsed_seconds": 2.028,
+        "exit": 0
+      },
+      "product-archive-bound-to-published-generation": {
+        "elapsed_seconds": 0.156,
+        "exit": 0
+      },
+      "product-concurrent-package": {
+        "exit": 1
+      },
+      "product-configure": {
+        "elapsed_seconds": 2.081,
+        "exit": 0
+      },
+      "product-detached-archive-bound-to-known-sha": {
+        "elapsed_seconds": 0.148,
+        "exit": 0
+      },
+      "product-failed-member-unqualified": {
+        "elapsed_seconds": 0.121,
+        "exit": 1
+      },
+      "product-member-digest-disagrees": {
+        "elapsed_seconds": 0.224,
+        "exit": 1
+      },
+      "product-member-fails": {
+        "elapsed_seconds": 1.677,
+        "exit": 1
+      },
+      "product-package": {
+        "elapsed_seconds": 1.598,
+        "exit": 0
+      },
+      "product-pass": {
+        "elapsed_seconds": 2.529,
+        "exit": 0
+      },
+      "product-prior-archive-after-interrupt": {
+        "elapsed_seconds": 0.293,
+        "exit": 0
+      },
+      "product-prior-archive-remains-verifiable": {
+        "elapsed_seconds": 0.169,
+        "exit": 0
+      },
+      "product-recovered": {
+        "elapsed_seconds": 2.09,
+        "exit": 0
+      },
+      "product-recovered-package": {
+        "elapsed_seconds": 2.096,
+        "exit": 0
+      },
+      "product-transport-digest-disagrees": {
+        "elapsed_seconds": 0.304,
+        "exit": 1
+      },
+      "product-unqualified-package": {
+        "elapsed_seconds": 0.333,
+        "exit": 1
+      },
+      "service-termination": {
+        "cleanup_performed_by_harness": false,
+        "exit": 143,
+        "signal": "SIGTERM",
+        "test_process_alive_after_cli_exit": false
+      },
+      "service-termination-current-verification": {
+        "elapsed_seconds": 0.208,
+        "exit": 1
+      },
+      "service-termination-resume": {
+        "elapsed_seconds": 1.293,
+        "exit": 0
+      },
+      "signalled-application": {
+        "elapsed_seconds": 1.622,
+        "exit": 1
+      },
+      "signalled-application-current-verification": {
+        "elapsed_seconds": 0.141,
+        "exit": 1
+      },
+      "signalled-application-requalified": {
+        "elapsed_seconds": 0.189,
+        "exit": 0
+      },
+      "signalled-application-resume": {
+        "elapsed_seconds": 1.378,
+        "exit": 0
+      },
+      "single-archive-does-not-promote": {
+        "elapsed_seconds": 0.1,
+        "exit": 1
+      },
+      "single-archive-inspected": {
+        "elapsed_seconds": 0.138,
+        "exit": 0
+      },
+      "single-configure": {
+        "elapsed_seconds": 1.514,
+        "exit": 0
+      },
+      "single-eligible": {
+        "elapsed_seconds": 0.121,
+        "exit": 0
+      },
+      "single-positive-package": {
+        "elapsed_seconds": 1.077,
+        "exit": 0
+      },
+      "single-positive-package-retains-qualification": {
+        "elapsed_seconds": 0.251,
+        "exit": 0
+      },
+      "single-pre-package-failed-test": {
+        "elapsed_seconds": 1.361,
+        "exit": 1
+      },
+      "single-success": {
+        "elapsed_seconds": 1.083,
+        "exit": 0
+      },
+      "single-unqualified-package-refused": {
+        "elapsed_seconds": 0.153,
+        "exit": 1
+      },
+      "source-drift-current-verification": {
+        "elapsed_seconds": 0.191,
+        "exit": 1
+      },
+      "source-drift-test": {
+        "elapsed_seconds": 0.282,
+        "exit": 1
+      },
+      "source-restored": {
+        "elapsed_seconds": 1.09,
+        "exit": 0
+      },
+      "source-restored-must-retest": {
+        "elapsed_seconds": 0.225,
+        "exit": 1
+      },
+      "timed-out-application": {
+        "elapsed_seconds": 4.359,
+        "exit": 1
+      },
+      "timed-out-application-current-verification": {
+        "elapsed_seconds": 0.113,
+        "exit": 1
+      },
+      "timed-out-application-requalified": {
+        "elapsed_seconds": 0.146,
+        "exit": 0
+      },
+      "timed-out-application-resume": {
+        "elapsed_seconds": 1.055,
+        "exit": 0
+      }
+    },
+    "revision": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "single_image_sha256": "903158018fba07e160374921e43599e8606c1b4a9421b9a3c08774a2d0fd1f10",
+    "test_receipt_sha256": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737"
+  },
+  "verified_execution_isolation": {
+    "bundle-esp-idf": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "bundle-zephyr": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "installed-esp-idf": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "installed-zephyr": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "mount-probe": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "native-a-esp32s3-idf": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "native-a-zephyr-native": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "native-b-esp32s3-idf": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "native-b-zephyr-native": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "robot-lab-offline": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    },
+    "robot-lab-offline-retry": {
+      "effective_capabilities": 0,
+      "network": "loopback-only",
+      "no_new_privileges": true,
+      "read_only": [
+        "/src",
+        "/opt",
+        "/usr"
+      ],
+      "uid": 1000
+    }
+  }
+}

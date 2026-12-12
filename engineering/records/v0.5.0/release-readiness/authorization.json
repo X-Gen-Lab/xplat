@@ -1,0 +1,97 @@
+{
+  "project": "X-Gen-Lab/xplat",
+  "version": "0.5.0",
+  "state": "BLOCKED",
+  "kind": "unsigned review packet",
+  "rights_holder": null,
+  "license": null,
+  "approved_by": null,
+  "decision_date": null,
+  "decision_evidence": null,
+  "affected_source": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "source_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "affected_assets": [
+    "qualification.json",
+    "release-notes.md",
+    "robot-lab-0.3.1.zip",
+    "support-matrix.json",
+    "xplat-platform-0.5.0.tar.gz",
+    "xplat-sdk-0.5.0.tar.gz",
+    "xplat-v0.5.0-verification.zip",
+    "xplat-v0.5.0.spdx.json",
+    "xplat_engine-0.5.0-py3-none-any.whl",
+    "xplat_engine-0.5.0.tar.gz",
+    "SHA256SUMS"
+  ],
+  "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "authorized_scope": [],
+  "requested_scope": {
+    "github_source": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "wheel": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "sdist": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "c_sdk": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "platform_bundle": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "reference_product": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "firmware_binaries": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "third_party_source_archives": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "downstream_commercial_use": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "downstream_modification_and_redistribution": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    },
+    "public_documentation": {
+      "decision": "PENDING",
+      "conditions": null,
+      "evidence": null
+    }
+  },
+  "third_party_exceptions": [
+    "XLink Compact 未登记再分发权，不纳入源码或二进制转授权。",
+    "多许可证 FreeRTOS 归档、模型、第三方引用及运行库继续按各自许可和通知逐项核验。",
+    "Git 历史、旧工件、站点和工作流日志的公开范围须另核准。"
+  ],
+  "downstream_rights": {
+    "commercial_use": null,
+    "modification": null,
+    "redistribution": null
+  },
+  "authoritative_path": "engineering/governance/distribution-authorization.json",
+  "authority_check": "要求说明签发主体、权利来源、授权代表的权限、所选许可版本、例外、适用范围、期限及原始决定。实际决定经项目方复核后才能在受审树登记。"
+}

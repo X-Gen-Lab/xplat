@@ -24,6 +24,7 @@ python3 -m unittest discover -s tests -t . -p test_docs.py -v
 
 - [v0.5.0 架构收敛](releases/0.5.0.md)和[迁移指南](guides/migrate-to-v05.md)说明当前源码的布局、输入与工程入口。[工程交付报告](releases/0.5.0-delivery.md)链接同修订的复验和工件清单。
 - [v0.5.0 独立终审](releases/0.5.0-final-audit.md)记录修复后候选、396 项实际测试、双冷构建资产和正式发行条件。
+- [v0.5.0 发行准备与工程交接](releases/0.5.0-release-readiness.md)记录当前冻结提交、十件资产、独立复验、发行阻塞与七项项目方决定。
 - [v0.4.1 软件恢复候选](releases/0.4.1.md)记录恢复范围、仓外操作、迁移和发行资格。
 - [v0.4 工程交付报告](v0.4/delivery.md)汇集迁移、实际八目标、资源证据与公开发行的复核方式。
 - [v0.4 软件变更与迁移](releases/0.4.0.md)解释消费者影响及候选工件；软件是否已正式发布以对应公开发行记录为准。[GitHub 发行](https://github.com/X-Gen-Lab/xplat/releases)

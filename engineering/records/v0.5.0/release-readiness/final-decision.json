@@ -1,0 +1,118 @@
+{
+  "project": "X-Gen-Lab/xplat",
+  "version": "0.5.0",
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "qualification_state": "TECHNICALLY QUALIFIED — RELEASE BLOCKED",
+  "scope": "software",
+  "technical": "PASS",
+  "release_qualification": "BLOCKED",
+  "published": false,
+  "publication_verification": "BLOCKED",
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED",
+  "formal_role_decisions": 0,
+  "official_release_authorization": null,
+  "remote_writes": 0,
+  "tests": {
+    "passed": 399,
+    "failed": 0,
+    "skipped": 0,
+    "current": 330,
+    "update_model": 7,
+    "historical": 62
+  },
+  "qualification_summary": {
+    "PASS": 14,
+    "BLOCKED": 10
+  },
+  "blocked_checks": [
+    "Supply Chain",
+    "Remote Governance",
+    "Hosted CI",
+    "License",
+    "Distribution Authorization",
+    "Owner Acceptance",
+    "Release Manager",
+    "Publication Verification",
+    "Physical HIL",
+    "Production"
+  ],
+  "unresolved": {
+    "SUP-04": "P1",
+    "SUP-07": "P2",
+    "SUP-05": "P2"
+  },
+  "prior_technical_audit_open": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2,
+    "P3": 0
+  },
+  "release_ledger_blocked": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 2,
+    "P3": 0
+  },
+  "fixed_not_formally_closed": 71,
+  "qualified_targets": 8,
+  "matching_assets": 10,
+  "control_negative": {
+    "release": {
+      "exit": 1,
+      "diagnostic": "Release failed: public software distribution authorization BLOCKED"
+    },
+    "verify": {
+      "exit": 1,
+      "diagnostic": "Release failed: public software distribution authorization BLOCKED"
+    },
+    "prior_assets": {
+      "exit": 1,
+      "diagnostic": "Release failed: verification ZIP belongs to another release"
+    }
+  },
+  "decision_packet": "docs/releases/0.5.0-release-readiness.md",
+  "required_decisions": [
+    "自有许可及权利链",
+    "十一项公开与下游范围",
+    "SUP-07 余险处置",
+    "GitHub 管理规则和公开运行权限",
+    "五角色正式签收",
+    "合并、标签及正式发布授权",
+    "实物设备、工位与现场安全准入"
+  ],
+  "next": "先解决权利和供应链处置，授权部署后核验规则、精确修订及托管双构建，再复核五角色签收和晋级。实物与生产另行办理。",
+  "records": [
+    {
+      "path": "task-state.json",
+      "sha256": "74ec5bae6a6102ffb3921b0bc2cd23c364a387a7cab2c4ca1bf1b6a6af0263d5"
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "1569c34302b21a745c002c8a538df090672a1782513faea7f8e41b93b03de326"
+    },
+    {
+      "path": "review.json",
+      "sha256": "d315703fa5bff6080434b420dde8b3a534a19837fc8b42c72caf08d5929e6fbd"
+    },
+    {
+      "path": "qa.json",
+      "sha256": "4677bd257320388a5ef0c16ce30ec52fdf8e8d4fea9cf80d2f1cfc1d46ea218c"
+    },
+    {
+      "path": "asset-inventory.json",
+      "sha256": "19b67f4f265f5abd97025e41b168f35ffd06115e1361fe878dc1f5a0cf6e2253"
+    },
+    {
+      "path": "acceptance.json",
+      "sha256": "aaddf7ec218fc43ce64729a1e1d38cdd34098c5b48b6366afef2a9052b052f55"
+    },
+    {
+      "path": "authorization.json",
+      "sha256": "c54c412152126792d23258ec58cea19ce68b60274fc2fec4ecadaa9a172beabf"
+    }
+  ]
+}

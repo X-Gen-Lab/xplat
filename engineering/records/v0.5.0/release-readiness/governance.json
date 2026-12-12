@@ -1,0 +1,375 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "source": "engineering/governance/iteration.json + backlog.json",
+  "tasks": {
+    "M0": "REVIEW",
+    "M1": "REVIEW",
+    "M2": "REVIEW",
+    "M3": "REVIEW",
+    "M4": "REVIEW",
+    "M5": "REVIEW",
+    "M6": "REVIEW",
+    "M7": "REVIEW",
+    "M8": "BLOCKED"
+  },
+  "accepted": [],
+  "defect_states": {
+    "FIXED": 71,
+    "BLOCKED": 3
+  },
+  "blocked": {
+    "SUP-04": "P1",
+    "SUP-07": "P2",
+    "SUP-05": "P2"
+  },
+  "aliases": {
+    "SUP-05": "GITHUB-MERGE-RULES",
+    "SUP-07": "SUPPLY-NATIVE-RISK"
+  },
+  "new_finding": {
+    "id": "CI-OFFLINE-MOUNT-CHECK",
+    "priority": "P2",
+    "observed_at": "feda035d141e8be1662691766d215e072a740115",
+    "fixed_at": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "technical_result": "verified",
+    "formal_state": "FIXED",
+    "cause": "Bash -e 对 && 列表中非末项的失败不自动退出。旧入口未显式核对另两个挂载。实际 Docker 挂载保持只读。",
+    "acceptance": "五种单独故障均须在作业前非零退出。正例须启动。",
+    "command": "python3 -m unittest tests.qualification.test_native_bootstrap",
+    "independent_results": {
+      "feda035d141e8be1662691766d215e072a740115": {
+        "positive": {
+          "exit": 0,
+          "worker_entered": true
+        },
+        "opt_read_only": {
+          "exit": 0,
+          "worker_entered": true
+        },
+        "source_read_only": {
+          "exit": 0,
+          "worker_entered": true
+        },
+        "usr_read_only": {
+          "exit": 0,
+          "worker_entered": true
+        },
+        "second_sdk_read_only": {
+          "exit": 0,
+          "worker_entered": true
+        },
+        "output_writable": {
+          "exit": 1,
+          "worker_entered": false
+        }
+      },
+      "86f0634fdb343198ff4046e556abcd96bb2896a5": {
+        "positive": {
+          "exit": 0,
+          "worker_entered": true
+        },
+        "opt_read_only": {
+          "exit": 1,
+          "worker_entered": false
+        },
+        "source_read_only": {
+          "exit": 1,
+          "worker_entered": false
+        },
+        "usr_read_only": {
+          "exit": 1,
+          "worker_entered": false
+        },
+        "second_sdk_read_only": {
+          "exit": 1,
+          "worker_entered": false
+        },
+        "output_writable": {
+          "exit": 1,
+          "worker_entered": false
+        }
+      }
+    },
+    "live_mount_observations": [
+      "offline uid=1000 net=lo caps=0 no-new-privileges=1 ro=src,opt,usr rev=86f0634fdb343198ff4046e556abcd96bb2896a5",
+      "/ read-only",
+      "/src read-only",
+      "/opt read-only",
+      "/relocated read-only",
+      "/usr read-only"
+    ],
+    "alias_refusal": "candidate checkout reused as output, exit=1"
+  },
+  "local": {
+    "branch": "release/v0.5-engineering-closure",
+    "base": "b8c9fe2f0296ad10620c1abe5dac3e92e6422372",
+    "files_changed_since_previous_evidence": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/native-adapters.yml",
+      ".github/workflows/qualification.yml",
+      ".github/workflows/rebuild-targets.yml",
+      ".github/workflows/reproducibility.yml",
+      ".github/workflows/stage-tagged-software.yml",
+      ".github/workflows/upstream-components.yml",
+      "docs/development/governance.md",
+      "docs/engineering/github-sync.md",
+      "engineering/ci/ci/provision-native.sh",
+      "engineering/ci/ci/replay-native.sh",
+      "engineering/ci/ci/run-native-offline.sh",
+      "engineering/governance/governance.py",
+      "engineering/governance/iteration.json",
+      "engineering/governance/main-ruleset.json",
+      "engineering/release/release_checks.py",
+      "tests/independent/installed_matrix.py",
+      "tests/qualification/test_governance.py",
+      "tests/qualification/test_native_bootstrap.py",
+      "tests/qualification/test_software_release.py"
+    ],
+    "architecture": "Architecture checks passed for 844 tracked files and 71 Host modules (172 import edges).",
+    "daily_gate_exit": 0,
+    "candidate_exit": 1,
+    "candidate": "Rejected: public software distribution authorization BLOCKED",
+    "public_distribution_exit": 1,
+    "public_distribution": "Rejected: public software distribution authorization is blocked or unavailable",
+    "production_exit": 1,
+    "production": "production: BLOCKED (unfinished: XP-008, XP-009, XP-013, XP-014, XP-016, XP-017, XP-018, XP-019, XP-020, XP-021, XP-022, XP-023, XP-024, XP-025, XP-026, XP-027, XP-028)",
+    "focused_checks": "29 tests OK (governance, software release, staging, native bootstrap)"
+  },
+  "github": {
+    "state": "BLOCKED",
+    "issue": "SUP-05",
+    "account": "VectorQiu",
+    "account_role": "admin",
+    "connector": {
+      "repository_full_name": "X-Gen-Lab/xplat",
+      "default_branch": "main",
+      "visibility": "public",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "allow_auto_merge": false,
+      "allow_merge_commit": true,
+      "allow_rebase_merge": true,
+      "allow_squash_merge": true,
+      "allow_update_branch": false
+    },
+    "repository_permission_is_project_authorization": false,
+    "remote_mutations": 0,
+    "desired_policy": "engineering/governance/main-ruleset.json",
+    "desired_policy_sha256": "18710c81cd727d315a1e203e8d2f9534ec67f5ea0e6b5c165ed2ed40e18de206",
+    "effective_gate_result": "missing effective main rule: deletion",
+    "refs": {
+      "heads/delivery/v0.2.0-preview.1": "82623584c822d1f957601da2affa217b5762f2e4",
+      "heads/docs/v03-m0": "b439bf732aa2e8c33e5959f2c928adca5085d582",
+      "heads/evidence/v0.4-preflight": "41dc717d60def214ce1bea5b9906764e10286a33",
+      "heads/feat/XP-029-static-composition": "a721fe1db55ade0130bbfe8b4665540656e97ef9",
+      "heads/feat/engineering-lifecycle": "65122980ac99144ba833d437a3f26d547a9ebcd4",
+      "heads/feat/engineering-preview": "2750ef54c5ad245596a1fa280016d86e65579a95",
+      "heads/feat/project-bootstrap": "34990373966b96fc2ed7886140e655a2960b1337",
+      "heads/feat/v03-ecosystem-integration": "9cb86f47c546dbe3a45e276a2150174e04926d1e",
+      "heads/feat/v03-engine-integration": "6996bfd70da965bfe015507b90b8ff80fea1f11b",
+      "heads/feat/v03-hardware-integration": "7e3f985d8ccba8438efbdf8c07c46d7b3b274960",
+      "heads/feat/v03-heterogeneous-integration": "7db4bf4026fc795391fe24f732b9bd9c8135b256",
+      "heads/feat/v03-link-integration": "a40d133db86a0e49de95538371839c01fb6254fb",
+      "heads/feat/v03-product-integration": "e85217e94824ef471d3a2a1aee1db36e5e663504",
+      "heads/feat/v03-software-qualification": "bfac562e35c23c2aa6ec1dfd73b3586a06b06b2c",
+      "heads/feat/v04-charter": "3fcc62f9428325c1f5763da396c6767a54fa366e",
+      "heads/feat/v04-engineering-governance": "789be8f023aa9a5b93f65d01ff81246987ce0fc5",
+      "heads/feat/v04-installed-engine": "72ef80ec96a361f59ee7b81af10688da4e8d00c9",
+      "heads/feat/v04-sdk-extension": "60c255ec475151874f4233f9e695216f4b7d9bca",
+      "heads/feat/v04-software-delivery": "728b2ff3c875bfdb4401d260cc2226d1f1467a26",
+      "heads/main": "4db10e24c194e0067cf8d677993f070834979829",
+      "heads/recovery/v0.4": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "heads/release/v0.3.0": "a20ea559abb023faf17c9d304f0a718dcf2ce80b",
+      "tags/sample-0.1": "b70b8a98aa7436520326295632094cc4f7c61019",
+      "tags/v0.2.0-preview.1": "2a240b4d28fde48a19e3a70663d569b2c177901b",
+      "tags/v0.2.0-preview.1^{}": "eb84c9567d6860cfe307f2ce32d70328ef2cbc21",
+      "tags/v0.3.0": "4c93729556ce6e6826bbcd36baad268ad1ca0d88",
+      "tags/v0.3.0^{}": "b67d67e173bce9e3c405d719e8b451ebb0a4be75",
+      "tags/v0.4.0": "b8dbe32e115f434bbbc99a2a6017a8a127332182",
+      "tags/v0.4.0^{}": "4db10e24c194e0067cf8d677993f070834979829"
+    },
+    "readback": [
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/branches/main",
+        "read_at": "2026-12-12T03:40:34.749385+00:00",
+        "http": 200,
+        "digest": "6a755c1f5ef5efde6ca1eb7d1b34965c5c9f9f5f5c3c7603986ff017aec0351e",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "protected": false,
+        "sha": "4db10e24c194e0067cf8d677993f070834979829",
+        "protection": {
+          "enabled": false,
+          "required_status_checks": {
+            "enforcement_level": "off",
+            "contexts": [],
+            "checks": []
+          }
+        }
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/branches/main/protection",
+        "read_at": "2026-12-12T03:40:34.752578+00:00",
+        "http": 403,
+        "reason": "Forbidden"
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/rules/branches/main",
+        "read_at": "2026-12-12T03:40:34.796544+00:00",
+        "http": 200,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "result": []
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/rulesets",
+        "read_at": "2026-12-12T03:40:34.804471+00:00",
+        "http": 200,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "result": []
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/actions/permissions",
+        "read_at": "2026-12-12T03:40:34.804921+00:00",
+        "http": 403,
+        "reason": "Forbidden"
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/actions/permissions/workflow",
+        "read_at": "2026-12-12T03:40:34.805566+00:00",
+        "http": 403,
+        "reason": "Forbidden"
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/collaborators",
+        "read_at": "2026-12-12T03:40:35.119235+00:00",
+        "http": 200,
+        "digest": "5d2230656267753e211299e954ea0f4b5c85b520708211fd8053bac20ce977c7",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "count": 1
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/tags/protection",
+        "read_at": "2026-12-12T03:40:35.132121+00:00",
+        "http": 404,
+        "reason": "Not Found"
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/releases",
+        "read_at": "2026-12-12T03:40:35.136906+00:00",
+        "http": 200,
+        "digest": "77a1d8699587b32bce7d1d59bf37a304cf40ac29803fc827feabeb16f9112865",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "releases": [
+          "v0.4.0",
+          "v0.3.0",
+          "v0.2.0-preview.1"
+        ]
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/releases/tags/v0.5.0",
+        "read_at": "2026-12-12T03:40:35.137749+00:00",
+        "http": 404,
+        "reason": "Not Found"
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/pulls?state=open",
+        "read_at": "2026-12-12T03:40:35.195801+00:00",
+        "http": 200,
+        "digest": "524ac195adeea42234f9b2b461f47c1c12b706f1c04ad2086549b256048b36ea",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "prs": [
+          {
+            "number": 65,
+            "draft": true,
+            "base": "main",
+            "head": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+            "merge": "a38cde1ecf742201ea31bd7a43b0edb71fadbc16"
+          }
+        ]
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/commits/4db10e24c194e0067cf8d677993f070834979829/check-runs",
+        "read_at": "2026-12-12T03:40:35.202145+00:00",
+        "http": 200,
+        "digest": "e6ad642b12989e2aacd5fdba5d8d8ec14839549c441a584d022e5366d82bf86e",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "checks": [
+          [
+            "stage",
+            15368,
+            "success"
+          ],
+          [
+            "verify",
+            15368,
+            "success"
+          ],
+          [
+            "Host contracts and product package",
+            15368,
+            "success"
+          ],
+          [
+            "Build searchable docs and check links",
+            15368,
+            "success"
+          ],
+          [
+            "Compare independent firmware locks and bytes",
+            15368,
+            "success"
+          ],
+          [
+            "second / rebuild",
+            15368,
+            "success"
+          ],
+          [
+            "first / rebuild",
+            15368,
+            "success"
+          ],
+          [
+            "native / replay (esp-idf, esp32s3, esp32s3-idf)",
+            15368,
+            "success"
+          ],
+          [
+            "native / replay (zephyr, zephyr, zephyr-native)",
+            15368,
+            "success"
+          ],
+          [
+            "upstream",
+            15368,
+            "success"
+          ],
+          [
+            "Build searchable docs and check links",
+            15368,
+            "success"
+          ],
+          [
+            "Host contracts and product package",
+            15368,
+            "success"
+          ]
+        ]
+      }
+    ],
+    "admin_state": {
+      "ruleset_bypass": "UNKNOWN",
+      "release_authority": "BLOCKED",
+      "actions_write_policy": "UNKNOWN",
+      "tag_protection": "UNKNOWN",
+      "reviewers_available": "UNKNOWN"
+    },
+    "interpretation": "公开读回无强制主线检查。账号为管理员，当前连接未获项目变更许可，受限端点的 403 与旧标签接口的 404 无法证明权限配置。读回一名协作者不证明团队只有一人。"
+  }
+}

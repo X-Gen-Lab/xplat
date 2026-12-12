@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "checkpoint": "R0 independent readback of the previous technical candidate",
+  "candidate_commit": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "candidate_tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+  "evidence_commit": "b8c9fe2f0296ad10620c1abe5dac3e92e6422372",
+  "evidence_tree": "e444353b9318e2843f30a215d48c9aaebe6f968e",
+  "source_digest": {
+    "sha256": "a64a675ef97343c8c3735b639e8b07962e3d678cb682b6bf433317ac9196442d",
+    "method": "git archive --format=tar 07b37a3c770019680e563dd7f4182104bd5997c5"
+  },
+  "distribution_manifest_digest": "8b64584858de0502fc8d5d7870f6f75b1f9378d2557fad9f15059df126b47236",
+  "asset_manifest_digest": "9fcf3c47671d9191915d82db9724537c6e9676f589044acc946e1feee48c0444",
+  "sha256sums_digest": "01aeb040b038f7dcb4601ee29e91cc29d1ece96314ac52045d7db74deaa85ca0",
+  "asset_count": 10,
+  "assets": {
+    "qualification.json": {
+      "bytes": 1300,
+      "sha256": "8fcee169e47b7d2195029d8c3d31726e057b119432ffd1bf982284721d2f91cd"
+    },
+    "release-notes.md": {
+      "bytes": 1039,
+      "sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e"
+    },
+    "robot-lab-0.3.1.zip": {
+      "bytes": 428590,
+      "sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e"
+    },
+    "support-matrix.json": {
+      "bytes": 8790,
+      "sha256": "e74c19b075312150f7c3adbe0ff70fd40eba0d57632b450abf14a70f86b6cba4"
+    },
+    "xplat-platform-0.5.0.tar.gz": {
+      "bytes": 2724650,
+      "sha256": "5a233570f40da4e69081afea2c6d6a34c6233d280fbff62e32de2fb2b70d8d2c"
+    },
+    "xplat-sdk-0.5.0.tar.gz": {
+      "bytes": 22626,
+      "sha256": "13c7af01bbc6b22974ec09b8606ad73be82432c8fb835366bbd8342174a303dc"
+    },
+    "xplat-v0.5.0-verification.zip": {
+      "bytes": 155963,
+      "sha256": "e91bbc9006ee32403c9204694bc156f4640708175890b5d06276263d72f33061"
+    },
+    "xplat-v0.5.0.spdx.json": {
+      "bytes": 908523,
+      "sha256": "ecfbb03959679069ee28a6a4fba6fa58e78da19f6b55ca6f4fe13dcd18f33035"
+    },
+    "xplat_engine-0.5.0-py3-none-any.whl": {
+      "bytes": 2939808,
+      "sha256": "22624a148cee9bae554f676741764f610f6cea8e1db26ae4bb4ffc706f691796"
+    },
+    "xplat_engine-0.5.0.tar.gz": {
+      "bytes": 2829270,
+      "sha256": "07ffb990d6dd79023674c281b7b29cfcad510e6f23686d2b92a1c65891ca3ef4"
+    }
+  },
+  "changes_in_evidence_commit": [
+    "M\tdocs/README.md",
+    "A\tdocs/releases/0.5.0-final-audit.md",
+    "A\tengineering/records/v0.5.0/final-audit/SHA256SUMS",
+    "A\tengineering/records/v0.5.0/final-audit/archive-inspection.json",
+    "A\tengineering/records/v0.5.0/final-audit/candidate-qa.json",
+    "A\tengineering/records/v0.5.0/final-audit/defects.json",
+    "A\tengineering/records/v0.5.0/final-audit/device-resource-comparison.json",
+    "A\tengineering/records/v0.5.0/final-audit/distribution-verification.json",
+    "A\tengineering/records/v0.5.0/final-audit/final-review.json",
+    "A\tengineering/records/v0.5.0/final-audit/guards.json",
+    "A\tengineering/records/v0.5.0/final-audit/initial-findings.tsv",
+    "A\tengineering/records/v0.5.0/final-audit/origin.json",
+    "A\tengineering/records/v0.5.0/final-audit/positive-and-negative-gates-origin.json",
+    "A\tengineering/records/v0.5.0/final-audit/qa.json",
+    "A\tengineering/records/v0.5.0/final-audit/qa.md",
+    "A\tengineering/records/v0.5.0/final-audit/release-findings.json",
+    "A\tengineering/records/v0.5.0/final-audit/review-evidence.json",
+    "A\tengineering/records/v0.5.0/final-audit/review.md",
+    "A\tengineering/records/v0.5.0/final-audit/structure-comparison.json",
+    "A\tengineering/records/v0.5.0/final-audit/supply-chain.json",
+    "A\tengineering/records/v0.5.0/final-audit/target-matrix.json",
+    "A\tengineering/records/v0.5.0/final-audit/traceability.md"
+  ],
+  "changes_to_runtime_or_distribution_in_evidence_commit": [],
+  "matching_assets_across_original_and_two_prior_builders": true,
+  "fresh_reconstructed_spdx_sha256": "ecfbb03959679069ee28a6a4fba6fa58e78da19f6b55ca6f4fe13dcd18f33035",
+  "fresh_sdist_wheel_sha256": "22624a148cee9bae554f676741764f610f6cea8e1db26ae4bb4ffc706f691796",
+  "proof_targets": [
+    "at89s52",
+    "avr",
+    "ch32v203",
+    "esp32s3-idf",
+    "g474-bare",
+    "g474-freertos",
+    "host",
+    "zephyr-native"
+  ],
+  "recorded_execution_levels": {
+    "at89s52": "model",
+    "avr": "model",
+    "ch32v203": "model",
+    "esp32s3-idf": "model",
+    "g474-bare": "model",
+    "g474-freertos": "model",
+    "host": "host",
+    "zephyr-native": "model"
+  },
+  "prior_test_counts_confirmed_from_raw_logs": [
+    327,
+    7,
+    62
+  ],
+  "consumer_records": {
+    "sdk": {
+      "archive_sha256": "13c7af01bbc6b22974ec09b8606ad73be82432c8fb835366bbd8342174a303dc",
+      "executed": true,
+      "installed_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "link_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "suites": [
+        "sdk/test",
+        "components/stream-transfer/test",
+        "installed-static-library"
+      ]
+    },
+    "platform": {
+      "archive_sha256": "5a233570f40da4e69081afea2c6d6a34c6233d280fbff62e32de2fb2b70d8d2c",
+      "executed": true,
+      "host_image_sha256": "a9092eee24dfe8918be884daad56febfe430784eb5f1a9ca81e3ba9b8070326c"
+    },
+    "product": {
+      "archive_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+      "images": 4,
+      "verified_from_installed_wheel": true
+    }
+  },
+  "native_environment_readback": {
+    "esp32s3-idf": {
+      "distributions": 61,
+      "relevant_versions": {
+        "cryptography": "44.0.3",
+        "ecdsa": "0.19.2",
+        "pip": "26.3",
+        "urllib3": "1.26.20"
+      },
+      "package_list_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+      "matches_frozen_distribution_records": true,
+      "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "interpreter": "Python 3.12.16"
+    },
+    "zephyr-native": {
+      "distributions": 41,
+      "relevant_versions": {
+        "pip": "26.3",
+        "urllib3": "2.8.0"
+      },
+      "package_list_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+      "matches_frozen_distribution_records": true,
+      "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "interpreter": "Python 3.12.16"
+    }
+  },
+  "review_record": {
+    "path": "engineering/records/v0.5.0/final-audit/final-review.json",
+    "sha256": "f25e8adeba5f2a57fc38cf34b25cf2e96daa50b8b749400917cce71c07c1300b"
+  },
+  "qa_record": {
+    "path": "engineering/records/v0.5.0/final-audit/qa.json",
+    "sha256": "0e66818409bc5901d53bf6cba3fdd37106ad4c41c6cebb2d00f1e2144a9a5234"
+  },
+  "qualification_state": {
+    "artifact_integrity": "PASS",
+    "public_distribution": "BLOCKED",
+    "physical_hil_runs": 0,
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED"
+  }
+}

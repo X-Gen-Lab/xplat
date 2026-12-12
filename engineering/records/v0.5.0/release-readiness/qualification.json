@@ -1,0 +1,155 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "scope": "software",
+  "totals": {
+    "PASS": 14,
+    "BLOCKED": 10
+  },
+  "tests": {
+    "passed": 399,
+    "failed": 0,
+    "skipped": 0,
+    "current": 330,
+    "update_model": 7,
+    "historical": 62
+  },
+  "auxiliary_qa": {
+    "original_runner_exit": 1,
+    "robot_lab_offline_harness_exit": 127,
+    "same_input_retry_exit": 0,
+    "unrecovered_failures": 0,
+    "record": "replay.json"
+  },
+  "qualification_matrix": {
+    "Architecture": {
+      "status": "PASS",
+      "evidence": "review.json",
+      "scope": "独立审查和依赖边检查。旧架构分数未重评。"
+    },
+    "Host Engine": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "严格回归和独立安装运行。"
+    },
+    "Device Platform": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "8 目标、三条消费路径的安装、编译、链接、执行与负载核对。"
+    },
+    "Hardware Model": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "板、资源、静态用量，原生 SDK 的物理内存布局及动态峰值未判定。"
+    },
+    "Build Contract": {
+      "status": "PASS",
+      "evidence": "replay.json",
+      "scope": "输入锁、交叉复建、负例、隔离与环境差异解释。"
+    },
+    "Execution Contract": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "实际模型和 Host 观察、失败传播与 46 项事务。"
+    },
+    "Product": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "四节点模型、故障注入、恢复和断网验证。"
+    },
+    "External Consumer": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "wheel、重定位 Bundle、C SDK、独立 Backend 与 Executor。"
+    },
+    "Historical Replay": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "62 项历史测试，另实际恢复 7 组、核对 19 件。"
+    },
+    "Reproducibility": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "同一固定宿主，独立检出、独立产物、共用工具，两组完整资产相同。"
+    },
+    "Distribution Integrity": {
+      "status": "PASS",
+      "evidence": "asset-inventory.json",
+      "scope": "实物、归档内容、清单、SPDX 对应候选。"
+    },
+    "Supply Chain": {
+      "status": "BLOCKED",
+      "evidence": "supply-chain.json",
+      "scope": "SUP-07 已控制执行边界，余险未获正式处置。"
+    },
+    "Documentation": {
+      "status": "PASS",
+      "evidence": "replay.json",
+      "scope": "技术候选的离线站点、相对链接、命令帮助和浏览器验证。"
+    },
+    "Remote Governance": {
+      "status": "BLOCKED",
+      "evidence": "governance.json",
+      "scope": "SUP-05 生效规则为空，无管理员变更许可。"
+    },
+    "Hosted CI": {
+      "status": "BLOCKED",
+      "evidence": "hosted-ci.json",
+      "scope": "该 SHA 没有实际运行。"
+    },
+    "Independent Review": {
+      "status": "PASS",
+      "evidence": "review.json",
+      "scope": "不同工程角色独立复核，未行使项目审批权。"
+    },
+    "Independent QA": {
+      "status": "PASS",
+      "evidence": "qa.json",
+      "scope": "独立工程复验，无正式签发。"
+    },
+    "License": {
+      "status": "BLOCKED",
+      "evidence": "rights-audit.json",
+      "scope": "SUP-04 自有权利链未明确，第三方材料需按范围核权。"
+    },
+    "Distribution Authorization": {
+      "status": "BLOCKED",
+      "evidence": "authorization.json",
+      "scope": "十一项授权均无决定。"
+    },
+    "Owner Acceptance": {
+      "status": "BLOCKED",
+      "evidence": "acceptance.json",
+      "scope": "项目方实名签收缺失。"
+    },
+    "Release Manager": {
+      "status": "BLOCKED",
+      "evidence": "acceptance.json",
+      "scope": "正式发行签收和授权缺失。"
+    },
+    "Publication Verification": {
+      "status": "BLOCKED",
+      "evidence": "hosted-ci.json",
+      "scope": "无公开发行，不能开展独立公开读回。"
+    },
+    "Physical HIL": {
+      "status": "BLOCKED",
+      "evidence": "hil-plan.json",
+      "scope": "工位不可用，真实运行 0。"
+    },
+    "Production": {
+      "status": "BLOCKED",
+      "evidence": "hil-plan.json",
+      "scope": "生产门拒绝，17 个前置项未完成。"
+    }
+  },
+  "qualified_targets": {
+    "host": 1,
+    "model": 7,
+    "physical": 0
+  },
+  "reproducible_assets": 10,
+  "limits": "仅限技术资格。实际资产中的 qualification.json 为冻结的 xplat-software-qualification-v1，本文件汇总全局资格，不覆盖发行数据。"
+}
