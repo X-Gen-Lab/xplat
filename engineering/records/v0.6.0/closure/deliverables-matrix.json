@@ -1,0 +1,167 @@
+{
+  "scope": "F18 冻结前计划，工件交接时从实际文件重算。",
+  "assets": [
+    {
+      "id": 1,
+      "item": "完整源码候选。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 2,
+      "item": "Python Wheel。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 3,
+      "item": "Source Distribution。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 4,
+      "item": "Platform Bundle。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 5,
+      "item": "独立 C SDK。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 6,
+      "item": "ESP-IDF Component SDK。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 7,
+      "item": "九芯片 Firmware Archive。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 8,
+      "item": "ESP 专项 Evidence Archive。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 9,
+      "item": "Robot Lab 产品包。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 10,
+      "item": "ESP Robot Gateway 产品包。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 11,
+      "item": "SDK 和依赖恢复清单。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 12,
+      "item": "自动化测试体系。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 13,
+      "item": "烧录及调试软件工具。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 14,
+      "item": "现有 HIL 软件工程入口和未来工位说明。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 15,
+      "item": "通用 SBOM。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 16,
+      "item": "Native SDK SBOM。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 17,
+      "item": "SHA256SUMS。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 18,
+      "item": "完整开发者文档。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 19,
+      "item": "Release Notes。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 20,
+      "item": "Migration Guide。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 21,
+      "item": "Support Matrix。",
+      "gate": "F18",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": 22,
+      "item": "Independent Reviewer 报告。",
+      "gate": "F18",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 23,
+      "item": "Independent QA 报告。",
+      "gate": "F18",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 24,
+      "item": "完整缺陷关闭记录。",
+      "gate": "F18",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 25,
+      "item": "可复现构建报告。",
+      "gate": "F18",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 26,
+      "item": "最终软件资格矩阵。",
+      "gate": "F18",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 27,
+      "item": "完整工程交接报告。",
+      "gate": "F18",
+      "status": "PARTIAL"
+    }
+  ]
+}

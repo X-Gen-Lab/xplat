@@ -28,6 +28,82 @@
     {
       "id": "F02-RAM",
       "reproduction": "复核旧 Gateway 实际镜像，C5 HP SRAM 134566 未汇总，P4 .spm.text 18 与 .spm.data 56 字节未计加载。"
+    },
+    {
+      "id": "F14-R04",
+      "reproduction": "向 S3 归档置换 C3、AVR、G474 回执及控制台、向量和 ROM"
+    },
+    {
+      "id": "F14-R05",
+      "reproduction": "共用 P4 目录、六项目录及硬链接"
+    },
+    {
+      "id": "F14-R06",
+      "reproduction": "同时修改两个 SPI 头或 Flash 计划，偏移应用或 bank 计数"
+    },
+    {
+      "id": "F14-R07",
+      "reproduction": "删除 ELF 或更名 MAP 符号并保留归一摘要"
+    },
+    {
+      "id": "F10-DOCTOR",
+      "reproduction": "模板工程不显式选目标，错误拒绝 C++"
+    },
+    {
+      "id": "F10-ROOT",
+      "reproduction": "失败重试、恢复目录后要求当前资格及异版平台"
+    },
+    {
+      "id": "F10-GUIDE",
+      "reproduction": "执行开发指南第七节并直接编译共用契约"
+    },
+    {
+      "id": "F01-SDK",
+      "reproduction": "注册表替换为数组、修改辅助工具路径"
+    },
+    {
+      "id": "F01-RETRY",
+      "reproduction": "中断恢复后向原目的地重试"
+    },
+    {
+      "id": "F04-VENDOR",
+      "reproduction": "QR 的 qrcodegen.h 相对引用及组件自身正常引用"
+    },
+    {
+      "id": "F03-CLOCK",
+      "reproduction": "官方资料、SDK 头文件、板卡与模组不匹配覆盖"
+    },
+    {
+      "id": "F05-TASK",
+      "reproduction": "强制抢占及双核回收"
+    },
+    {
+      "id": "F07-CLEAN",
+      "reproduction": "原生擦除故障和退出重试"
+    },
+    {
+      "id": "F05-IO",
+      "reproduction": "UART 参数拒绝和 SPI 超时恢复"
+    },
+    {
+      "id": "F05-P4",
+      "reproduction": "失败后清理重试与隔离"
+    },
+    {
+      "id": "F07-MARKER",
+      "reproduction": "混杂标记和嵌套签名控制"
+    },
+    {
+      "id": "F06-IP",
+      "reproduction": "断开 MQTT 后 UDP 仍应运行"
+    },
+    {
+      "id": "F06-OWNER",
+      "reproduction": "交叉编译并验证失败处理与注册顺序"
+    },
+    {
+      "id": "F06-NVS",
+      "reproduction": "S3 模型预置同名字符串，按 blob 读取时误走首次初始化，后续需先核对实际键类型。"
     }
   ],
   "coverage_gaps": [
