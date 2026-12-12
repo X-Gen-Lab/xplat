@@ -23,6 +23,36 @@
           4
         ]
       }
+    },
+    "g071-cube-freertos": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32g071rb-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          4
+        ]
+      }
+    },
+    "h743-cube-freertos": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          4
+        ]
+      }
     }
   }
 }

@@ -77,7 +77,7 @@ def check_builtin(executor, report, plan, tools):
         return
     models = {"link_posix": "linux-posix", "zephyr_native": "zephyr-native-sim",
               "link_avr": "simavr-atmega328p", "avr_pins": "simavr-atmega328p",
-              "renode_cortex": "renode-nucleo-g474re", "link_renode": "renode-nucleo-g474re", "dual_uart_renode": "renode-nucleo-g474re"}
+              "renode_cortex": "renode-" + plan.get("board", ""), "link_renode": "renode-nucleo-g474re", "dual_uart_renode": "renode-nucleo-g474re"}
     if executor in models and report.get("model") != models[executor]:
         raise ValueError("executor model differs from the frozen test plan")
     if executor in ("ucsim", "avr_pins", "link_avr", "dual_uart_renode", "link_renode",

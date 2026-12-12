@@ -399,6 +399,8 @@ platform/profiles/tiny.json
 platform/providers/bsp/ch32v203/linker/ch32v203.ld
 platform/providers/bsp/ch32v203/model/cpu-memory.repl
 platform/providers/bsp/ch32v203/src/startup.c
+platform/providers/bsp/cortex-m/model/stm32g071rb-ref.repl
+platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl
 platform/providers/bsp/cortex-m/src/entry.c
 platform/providers/bsp/mcs51-rom/include/xp_mcs51_rom.h
 platform/providers/bsp/mcs51-rom/provider.json
