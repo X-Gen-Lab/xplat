@@ -1,0 +1,29 @@
+{
+  "fixture": "image-34636525531b4723a759d295dc0182caff9b4e91211e9fe7bfe265aa81d89c78",
+  "app_elf_sha256": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460",
+  "app_desc_elf_sha256": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460",
+  "valid": {
+    "accepted": true,
+    "header": "e906022f"
+  },
+  "wrong_spi_mode": {
+    "accepted": false,
+    "error": "ValueError: ESP image SPI mode, frequency or size mismatch",
+    "header": "e906002f"
+  },
+  "wrong_spi_freq": {
+    "accepted": false,
+    "error": "ValueError: ESP image SPI mode, frequency or size mismatch",
+    "header": "e9060220"
+  },
+  "wrong_spi_size": {
+    "accepted": false,
+    "error": "ValueError: ESP image SPI mode, frequency or size mismatch",
+    "header": "e906023f"
+  },
+  "invalid_spi_mode": {
+    "accepted": false,
+    "error": "ValueError: ESP image SPI mode, frequency or size mismatch",
+    "header": "e906ff2f"
+  }
+}

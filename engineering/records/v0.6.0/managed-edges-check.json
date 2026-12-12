@@ -1,0 +1,36 @@
+{
+  "control": {
+    "rc": 0,
+    "accepted_version": "0.2.0",
+    "requires": [],
+    "manifest": "dependencies:\n  espressif/qrcode: \"==0.2.0\""
+  },
+  "parallel_changed_request": {
+    "rc": 1,
+    "diagnostic": "ERROR: Component Manager manifest hash mismatch\n"
+  },
+  "invalid_vendor_manifest_hash": {
+    "rc": 1,
+    "diagnostic": "ERROR: Component Manager manifest hash mismatch\n"
+  },
+  "missing_direct_edge": {
+    "rc": 1,
+    "diagnostic": "ERROR: Component Manager direct edges differ\n"
+  },
+  "stale_transitive_edge": {
+    "rc": 1,
+    "diagnostic": "ERROR: espressif/qrcode fields: missing [], unknown ['source']\n"
+  },
+  "extra_component_requirement": {
+    "rc": 1,
+    "diagnostic": "ERROR: component declarations differ from requires graph: espressif__qrcode\n"
+  },
+  "wrong_target_filter": {
+    "rc": 1,
+    "diagnostic": "ERROR: unsupported vendor target for espressif__qrcode\n"
+  },
+  "changed_direct_version": {
+    "rc": 1,
+    "diagnostic": "ERROR: version mismatch for espressif/qrcode\n"
+  }
+}

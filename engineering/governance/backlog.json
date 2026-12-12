@@ -1274,7 +1274,9 @@
       ],
       "evidence": [
         "docs/decisions/0012-native-sdk-integration.md",
-        "engineering/records/v0.6.0/baseline.json"
+        "engineering/records/v0.6.0/baseline.json",
+        "engineering/records/v0.6.0/m0-qa.json",
+        "engineering/records/v0.6.0/m0-review.json"
       ],
       "role": "architect",
       "state": "REVIEW"
@@ -1291,10 +1293,12 @@
         "双版本 IDF、Zephyr、编译器、依赖的恢复和漂移拒绝"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "sdk",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M2",
@@ -1308,10 +1312,12 @@
         "官方事实、仓外硬件、静态路由、预留、冲突反例"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "hardware",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M3",
@@ -1326,10 +1332,12 @@
         "九目标 C/C++ 真编译链接、共享单元和支持机器的业务观测"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "sdk",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M4",
@@ -1343,10 +1351,12 @@
         "组件隔离、生成、仓外空目录构建、真实依赖及负向闭包"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "architect",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M5",
@@ -1360,10 +1370,12 @@
         "任务、超时、ISR、驱动生命周期、多实例及能力限制"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "device",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M6",
@@ -1377,10 +1389,12 @@
         "按芯片选择网络服务，验证断线、持久化及配置失败"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "product",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M7",
@@ -1394,10 +1408,12 @@
         "核对分区和烧录布局、有效配置、内存、OTA 故障恢复"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "architect",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M8",
@@ -1411,10 +1427,12 @@
         "安装、创建、开发、模型、烧录计划、监控、调试、HIL 约束"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "architect",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-M9",
@@ -1428,10 +1446,12 @@
         "共享网关源码、成员失败、节点重启、封包、机器人实验室回归"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/interim-review.json",
+        "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "product",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-QA",
@@ -1448,7 +1468,7 @@
         "engineering/records/v0.6.0/qualification.json"
       ],
       "role": "qa",
-      "state": "TODO"
+      "state": "IMPLEMENTING"
     },
     {
       "id": "V06-Release",

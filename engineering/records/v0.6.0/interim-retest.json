@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "role": "Independent reviewer /root/reviewer",
+  "stage": "interim follow-up",
+  "reviewed_utc": "2026-12-12T05:53:48.433609+00:00",
+  "decision": "CHANGES_REQUIRED",
+  "release_signoff": false,
+  "risk_acceptance": false,
+  "checkout": {
+    "commit": "c1cdb0fde03655ff5207fed4eed9ab3f38ecf10d",
+    "tree": "6f4fd532131303f7621860bb449aec9fcc47bd97",
+    "branch": "feat/v06-reviewer",
+    "clean": true,
+    "implementation_commits": 0
+  },
+  "prior": {
+    "report": "../b23d5c5/interim-review.json",
+    "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+  },
+  "historical_sample": {
+    "commit": "242bdb30c1110fcd36d268644d412a8d0d26edaf",
+    "tree": "21baf6cb70b406952d6d93ef3c0240b1347c15a4",
+    "generation": "image-7483b59b7fe1eb271d8897ac996aabc6f874b477d942a1c4cda8867f08e4169a"
+  },
+  "controls": [
+    "Every original historical artifact digest was rechecked against the prior report before reporting. This is historical C3 input, not an artifact built by c1cdb0f.",
+    "Reused exact managed_review.py and firmware_review.py. The historical IR in identity_review.py predates per-component headers and raised KeyError. Rerun identity_current.py refreshes only the managed graph via this checkout’s resolve command. The original failure is retained in identity.err.",
+    "CMake performed configuration with the component manager disabled. It did not build application firmware. The reviewed prepared runtime did not supply ESP_ROM_ELF_DIR, yielding a nonfatal ROM GDB init warning in both configurations.",
+    "All altered fixtures used isolated temporary copies. No remote writes, physical device, flash operation, monitor, physical debug session or live SDK installation."
+  ],
+  "tests": [
+    {
+      "scope": "Targeted M4 M7 station matrix and SDK suites",
+      "log": "targeted-tests.log",
+      "passed": 56,
+      "skipped": 0
+    },
+    {
+      "scope": "tests.device.test_hardware_composition",
+      "log": "sparse.log",
+      "passed": 26,
+      "skipped": 1,
+      "reason": "The host lacked arm-none-eabi-gcc for the unrelated external-board rebuild test. Sparse-package case passed."
+    },
+    {
+      "scope": "tests.host.test_engine_ir",
+      "log": "engine-ir.log",
+      "passed": 13,
+      "skipped": 0,
+      "note": "Compiler-defined byte order without a SoC passed."
+    }
+  ],
+  "prior_retest": [
+    {
+      "ids": [
+        "IR-01"
+      ],
+      "status": "ORIGINAL_CASES_REJECTED_BROADER_GAP",
+      "evidence": [
+        "managed.json",
+        "managed-extra.json",
+        "vendor-control.json"
+      ],
+      "result": "A changed product manifest alone, an inconsistent reported version, changed source only and a changed source with only its local digest refreshed now fail. The valid control resolves and includes the request. Further cross-file drift remains possible, see RR-01."
+    },
+    {
+      "ids": [
+        "IR-02"
+      ],
+      "status": "REPRO_FIXED",
+      "evidence": [
+        "managed.json"
+      ],
+      "result": "Malformed component source now gives a controlled diagnostic."
+    },
+    {
+      "ids": [
+        "IR-03"
+      ],
+      "status": "REPRO_FIXED",
+      "evidence": [
+        "identity-current.json"
+      ],
+      "result": "No QR headers are visible to the unrelated application package and its strong unmanaged reference is rejected."
+    },
+    {
+      "ids": [
+        "IR-04"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "cmake.json",
+        "managed-extra.json"
+      ],
+      "result": "The generator now appends managed edges. Real vendor configuration confirmed that locally invented edges are appended too. A production transitive replay remains unqualified here, see RR-02."
+    },
+    {
+      "ids": [
+        "IR-05"
+      ],
+      "status": "ORIGINAL_CASES_REJECTED_BROADER_GAP",
+      "evidence": [
+        "firmware.json",
+        "firmware-spi.json"
+      ],
+      "result": "Correct sample accepted. Bootloader used as app, wrong chip, truncation, mismatched application ELF, mismatched flash plan mode, alignment/overlap and post-publication byte drift rejected. RR-03 addresses a distinct field in the binary itself."
+    },
+    {
+      "ids": [
+        "IR-06",
+        "IR-07"
+      ],
+      "status": "REPRO_FIXED",
+      "evidence": [
+        "firmware.json",
+        "identity-current.json"
+      ],
+      "result": "Matching baseline/board values no longer permit changing a protected symbol. Quad PSRAM is rejected on N8R8 with automatic density."
+    },
+    {
+      "ids": [
+        "IR-08"
+      ],
+      "status": "REPRO_FIXED",
+      "evidence": [
+        "resource.json"
+      ],
+      "result": "Real esp_idf_size over the historical C3 map, historical ELF section inventory, reconstructed build metadata and current inspect report initialization bytes 5592 including 32 RTC bytes, code copy 46670 and load total 52262. Physical internal usage remains 55902. The unproven whole static figure remains absent."
+    },
+    {
+      "ids": [
+        "IR-09",
+        "IR-10",
+        "IR-11"
+      ],
+      "status": "SEPARATE_REVISION_ONLY",
+      "result": "The c1cdb0f checkout did not incorporate station repairs. See separately identified station snapshot below."
+    },
+    {
+      "ids": [
+        "IR-12"
+      ],
+      "status": "CLOSED_BY_PINNED_VENDOR_TABLE",
+      "result": "See original report for directly retrieved official v1.1 ordering table."
+    },
+    {
+      "ids": [
+        "IR-13"
+      ],
+      "status": "NOT_RETESTED",
+      "result": "Scope was the M4/M7 changes and architecture-only ABI correction."
+    }
+  ],
+  "open_findings": [
+    {
+      "id": "RR-01",
+      "priority": "P1",
+      "locations": [
+        "host/src/xplat_engine/model/idf.py:23-40",
+        "host/src/xplat_engine/resolver/esp_idf.py:107-121"
+      ],
+      "evidence": [
+        "managed-extra.json",
+        "vendor-control.json"
+      ],
+      "result": "In a new resolution, two changed request copies ==0.3.0 and a refreshed local manifest digest retain the untouched vendor lock at 0.2.0 yet resolve. The vendor ProjectRequirements([ManifestManager(path, \"main\").load()]) reproduces the original manifest_hash and rejects the changed request hash. Separate controls show an arbitrary valid-shape manifest_hash, missing direct dependency, unknown transitive dependency, incompatible target filter or joint version edit inconsistent with the actual component manifest are accepted after refreshing metadata hashes. These are fresh-resolution consistency tests, not a claim of undetected mutation under an existing frozen build lock.",
+      "retest": "Validate canonical vendor manifest_hash, applicable targets, selected versions and direct/transitive graph against request, vendor lock and actual component manifests before admitting build inputs."
+    },
+    {
+      "id": "RR-02",
+      "priority": "P1",
+      "locations": [
+        "host/src/xplat_engine/backends/native/components.py:33-51,100-107",
+        "host/src/xplat_engine/model/idf.py:43-54"
+      ],
+      "evidence": [
+        "cmake.json",
+        "cmake-control.log",
+        "cmake-extra_component_requirement.log",
+        "managed-extra.json"
+      ],
+      "result": "Changing only managed.json QR requires to esp_timer is accepted. The actual IDF 5.5.6 CMake configuration changes its observed QR reqs from [] to [esp_timer] and check_project accepts both. Native lock and original payload CMake contain no such requirement.",
+      "retest": "Keep native CMake and Component Manager edges separate. Inject only independently verified manifest edges and compare unmodified original CMake reqs and private flags. Require real offline multi-component replay and reject a locally added edge."
+    },
+    {
+      "id": "RR-03",
+      "priority": "P2",
+      "locations": [
+        "host/src/xplat_engine/backends/native/firmware.py:19-25,60-62",
+        "host/src/xplat_engine/model/flash.py:100-125"
+      ],
+      "evidence": [
+        "firmware-spi.json",
+        "vendor-control.json",
+        "resource.json"
+      ],
+      "result": "After refreshing the trailing SHA-256 without changing segment bytes, the complete collector accepts C3 app headers with mode 0xff or mode, clock and capacity inconsistent with the actual C3 plan. This differs from the now-rejected inconsistency between flasher_args.json and sdkconfig.json.",
+      "retest": "Derive valid header encodings from the selected vendor target. Check bootloader and app against reviewed generation settings, including sanctioned IDF exceptions such as CONFIG_BOOTLOADER_FLASH_DC_AWARE forcing DOUT."
+    }
+  ],
+  "commands": {
+    "cwd": "/workspace/work/reviewer",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "$PWD/host/src"
+    },
+    "artifact_directory": "../review-artifacts/c1cdb0f",
+    "runs": [
+      "python3 $d/managed_review.py ../managed-app",
+      "python3 $d/firmware_review.py ../managed-v2/current",
+      "python3 $d/identity_review.py ../managed-v2/current ../esp",
+      "python3 $d/identity_current.py ../managed-v2/current ../esp",
+      "python3 $d/managed_extra.py ../managed-app",
+      "../esp/venv/bin/python -I -B $d/vendor_control.py ../managed-app",
+      "python3 $d/cmake_review.py ../managed-app ../esp",
+      "python3 $d/resource_review.py ../managed-v2/current ../esp",
+      "python3 $d/firmware_spi.py ../managed-v2/current"
+    ]
+  },
+  "station_snapshot": {
+    "commit": "242c6b4822bd51a7d11b118e09f9f0e2926d376c",
+    "tree": "64b7732a53ee57fbf8d27e8b6f75733641a39af2",
+    "origin": "Independent temporary git archive of host/src and tests/host/test_idf_station.py requested by the SDK implementer. This is a separate agent branch, not c1cdb0f.",
+    "command": "python3 ../review-artifacts/242c6b4/frontdoor_review.py ../managed-v2/current ../esp 242c6b4",
+    "passed": 9,
+    "skipped": 0,
+    "result": "Public station flash, monitor and debug plans issue PLAN_ONLY without creating a receipt. Modifying the flash helper changes its operation token. Modifying an included target script changes the debug token independently of the board config digest. Removing the C3 board script prevents a token. Negative GDB pipe test passed. No physical device or live connection.",
+    "directory": "../242c6b4",
+    "sha256": {
+      "frontdoor.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frontdoor.json": "5ac3b9ecd840273159fa96cf8ffb69b15da9c7bb20cab53ebd26a6aae6e45784",
+      "frontdoor_review.py": "b51841f9797e22bc860f2b9102a9e157ab72844ab96b659619eb693a5c6067b9",
+      "station-tests.log": "4a72f9d24c2515120598dc17db51dee0dc3bfb5f8db51dd87a2a23fbd17023ce"
+    }
+  },
+  "sha256": {
+    "cmake-control.log": "18882cddba6594e7c639b26de78ade35bd79152580c143e359ab1ce3f1e3a739",
+    "cmake-extra_component_requirement.log": "41d81448b5969a2957ef9a7260b93a1de3e59cde2f20b5124b31950f86d531ee",
+    "cmake.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cmake.json": "a3d482d18de8dd1394a196a12dd9ed19458b67712986fcd25b4eb8b4e8da1ecf",
+    "cmake_review.py": "d8cbac7c60420b1070ccc10203a6101e13986aff27390d18ba2311c469690d2b",
+    "engine-ir.log": "2fa7db5488e1dfca9b752176ba50efe744f3d739aca735a60bccd5dee27509d3",
+    "firmware-spi.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "firmware-spi.json": "c778599be35a525c5eba539260b3cd525543dd7ed80a67cdaf3ddbeb89123514",
+    "firmware.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "firmware.json": "5eccb31416149cc3da7be21e845fac10375a84663909cc3bfe875351d2a2002e",
+    "firmware_review.py": "c4a91278010cf2e54485f85b050e3873cba77f8dcd09cd5f528f2a3a0f7a54bc",
+    "firmware_spi.py": "5a3da1e80301dd1f10f4326f82be1a4998f7095ea0c6fbfd07a3edb3a8d4defe",
+    "identity-current.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity-current.json": "b0a9f507184f61b978fe06b3c8dbcf04f5786490f8f5fc598f80665389109f50",
+    "identity.err": "a858af76cd07307394ee375b8f6debaf85cbac16bd02c3ed4a43d19011ee63ad",
+    "identity.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity_current.py": "e9a0274365537147903ddc133383b4bf64c5d4123ba8a09297cee776937e11fd",
+    "identity_review.py": "0b8ae87471afb701952df49c3d8542706333f82e8f2ada61cd6ecafffbaac819",
+    "managed-extra.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "managed-extra.json": "1b4df86f52158ca2cc67b8173e62cbc8d4f8fca0c4e59851bf50cdb2f55e9bd7",
+    "managed.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "managed.json": "eb24d5f91d1c4cda77d657b10c35295897dd21faa5ba442925aba22eefcb83d4",
+    "managed_extra.py": "b4ad57c67d869957f6bb9c177cf3e8bba399be2a3441368609bd96f5647cd7b6",
+    "managed_review.py": "cf020ea2d279d9c01698644df5a35990c8c71ba0844a3fd8883f5824a07985c3",
+    "resource.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resource.json": "45a77dad10619f4ef0d4e1a28b73e91f0e0e43cda33aa6f79121852496742132",
+    "resource_review.py": "b8094bed3e3ed9ab48e006b6874742e78d25ba28c2d1b08bad5b80b2c7bad214",
+    "sdk_review.py": "bc902f5cd4b6b835482d11cf6282f27c66f64639ab30b3db6dd40909059ecb39",
+    "sparse.log": "d440539a3ce68c13cc8ce75c2e9e4be4f4ce536bb150775d11fe35f4b329f850",
+    "targeted-tests.log": "7e609defe541d98102c6910cc7b7e15fe0c8eb57f80ea73cb591cf7642fccb3e",
+    "vendor-control.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor-control.json": "2c01ac4704925ad80e916ae4e204145156a69fdb8366740ab42494fcc245ba0c",
+    "vendor_control.py": "93b95c32df12f82e823ffc5f02f59eeeae2bf1940d02af190c4b785c0a01290b"
+  }
+}
