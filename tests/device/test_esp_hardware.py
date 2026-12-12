@@ -75,6 +75,33 @@ class EspConsumerTests(unittest.TestCase):
                         self.assertTrue(any(key.startswith(directory) for key in plan["inputs"]), directory)
                 self.assertTrue(any(key.endswith("/idf.defaults") for key in plan["inputs"]))
 
+    def test_auxiliary_engines_are_not_application_cores(self):
+        for target, *_ in ASSEMBLIES:
+            with self.subTest(target=target):
+                abi = self.solve(target)["abi"]
+                chip = abi["soc_id"]
+                self.assertEqual(abi["cores"], 2 if chip in ("esp32", "esp32s3", "esp32p4") else 1)
+                self.assertIs(abi["ulp_fsm"], chip in ("esp32", "esp32s2", "esp32s3"))
+                self.assertIs(abi["riscv_coproc"], chip in ("esp32s2", "esp32s3"))
+                self.assertIs(abi["lp_core"], chip in ("esp32c5", "esp32c6", "esp32p4"))
+        self.module["abi"] = {"lp_core": True}
+        with self.assertRaisesRegex(ValueError, "lp_core"):
+            self.solve("esp32h2-idf")
+        self.assertTrue(self.solve("esp32c6-idf")["abi"]["lp_core"])
+
+    def test_external_c6_is_not_a_native_radio_or_a_source_of_free_pads(self):
+        plan = self.solve("esp32p4-idf")
+        for key in ("wifi", "ble", "ieee802154"):
+            self.assertIs(plan["abi"][key], False)
+        pins = {f"gpio.GPIO{i}" for i in (14, 15, 16, 17, 18, 19, 54)}
+        self.assertEqual(set(plan["hardware"]["board"]["reserved"]["c6"]), pins)
+        for pin in sorted(pins):
+            with self.subTest(pin=pin):
+                self.assertEqual(plan["resource_assignments"][pin]["policy"], "reserved")
+                self.project["hardware"]["claims"] = [{"owner": "aux", "resource": pin}]
+                with self.assertRaisesRegex(ValueError, f"{pin}.*c6.*aux"):
+                    self.solve("esp32p4-idf")
+
     def test_selected_external_provider_supplies_the_static_binding(self):
         driver = self.path / "driver"
         shutil.copytree(ROOT / "platform/providers/native/esp-idf/io", driver)

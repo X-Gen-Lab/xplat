@@ -36,6 +36,16 @@ PYTHONPATH=host/src python3 -m unittest tests.device.test_esp_hardware tests.dev
 
 [目标编译选项][march]把 ESP32、S2、S3 交给 Xtensa 工具链。C2/C3 使用 RV32IMC，C5/C6/H2 使用 RV32IMAC，P4 使用 RV32IMAFC。RISC-V 前两组使用 ilp32，P4 使用 ilp32f 和 pre-v3 的 xesppie 扩展。实际编译器、扩展和版本以 SDK 与执行记录为准。板级 APB 取常规运行频率，动态电源管理期间的瞬时频率由 SDK 控制。
 
+`abi.cores` 只计算应用处理器。ESP32、S3 和 P4 为双核，其他六款为单核。低功耗辅助处理器按 SDK 的 `soc_caps.h` 单独声明，组件可以通过 `abi` 限定所需能力。
+
+| 能力 | 支持的 SoC | SDK 定义 |
+| --- | --- | --- |
+| `ulp_fsm` | ESP32、S2、S3 | `SOC_ULP_FSM_SUPPORTED` |
+| `riscv_coproc` | S2、S3 | `SOC_RISCV_COPROC_SUPPORTED` |
+| `lp_core` | C5、C6、P4 | `SOC_LP_CORE_SUPPORTED` |
+
+这些能力描述芯片支持的模式。S2 和 S3 的 ULP FSM 与 ULP RISC-V 共用低功耗资源，应用仍须选择工作模式并提供相应程序。P4 开发板另接的 C6 需要独立固件，板描述将其 SDIO 和使能线固定保留给 `c6`。
+
 ## 分配设备与检查冲突
 
 从解析结果的 `hardware.board.routes` 选路由，在产品 `hardware.devices` 申请实例，在 `hardware.bindings` 把组件端口指向实例。九块板都提供 `uart1`、`gpio1`、`gpio2`、`i2c0`、`spi2`、`pwm0`。候选路由可能复用相同引脚。例如 C3 的 `uart1` 与 `spi2` 均使用 GPIO10，不能同时启用。ESP32 的 GPIO34 只允许输入。完整消费方式见[仓外测试][consumer]。
