@@ -4,6 +4,9 @@
   "id": "esp32s2",
   "core": "../cores/esp32s2-lx7.json",
   "capabilities": {
+    "ulp_fsm": true,
+    "riscv_coproc": true,
+    "lp_core": false,
     "wifi": true,
     "ble": false,
     "ieee802154": false,

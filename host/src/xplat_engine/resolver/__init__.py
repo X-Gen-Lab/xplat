@@ -180,7 +180,8 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     if hardware is not None:
         from xplat_engine.resolver.devices import resolve_hardware
         product_hardware = resolve_hardware(project.get("hardware", {}), target_spec,
-                                            {m.data["id"]: m.data for m in modules}, inputs, model=hardware, fixture=fixture)
+                                            {m.data["id"]: m.data for m in modules}, inputs, model=hardware,
+                                            fixture=fixture, providers=bindings)
     elif fixture or target_spec.get("hardware_claims") or any(
             m.data.get("device_requires") or m.data.get("hardware_claims") for m in modules):
         raise ProjectError(f"{project_doc.key}: device requirements and resource claims need a hardware package")

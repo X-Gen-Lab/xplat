@@ -3,6 +3,7 @@
   "kind": "module",
   "id": "esp8684-mini-1-h4x",
   "part": "../parts/esp8684h4x.json",
+  "clocks": {"xtal": 26000000},
   "storage": {"flash_bytes": 4194304, "psram_bytes": 0},
   "antenna": "pcb",
   "pins": [

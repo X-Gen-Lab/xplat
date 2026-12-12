@@ -4,6 +4,9 @@
   "id": "esp32",
   "core": "../cores/esp32-lx6.json",
   "capabilities": {
+    "ulp_fsm": true,
+    "riscv_coproc": false,
+    "lp_core": false,
     "wifi": true,
     "ble": true,
     "ieee802154": false,

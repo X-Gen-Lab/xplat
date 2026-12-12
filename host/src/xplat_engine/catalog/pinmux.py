@@ -63,7 +63,7 @@ def check_route(soc, key, route, where):
     spec = peripheral(soc, instance, at)
     pins = obj(route["pins"], at)
     require(pins and all(isinstance(p, str) and p in soc["pins"] for p in pins.values())
-            and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}")
+            and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}: {pins}")
     function = integer(route["function"], 0, 65535, at)
     matrix = soc.get("gpio_matrix", {})
     via_matrix = function == matrix.get("function")
@@ -103,6 +103,10 @@ def package_constraints(model, where):
     if module:
         require("storage" not in board, f"{where}: module already declares storage")
         require(isinstance(module["antenna"], str) and module["antenna"], f"{where}: invalid antenna")
+        for clock, hz in obj(module.get("clocks", {}), where + " module clocks").items():
+            integer(hz, 1, 2**32 - 1, f"{where} module clock {clock}")
+            actual = board["clocks"].get(clock)
+            require(actual == hz, f"{where}: {clock}={actual!r} differs from {module['id']} clock {hz} Hz")
         _reserved_pins(module, available, restrictions, where)
         visible = _pins(module["pins"], available, where + " " + module["id"])
         require(visible and "connectors" in board, f"{where}: missing module pins or board connectors")

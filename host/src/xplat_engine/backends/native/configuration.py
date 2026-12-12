@@ -98,17 +98,23 @@ def check_idf_console(hardware, selected):
             and number == soc["peripherals"][instance]["selector"],
             f"{where} conflicts with CONFIG_ESP_CONSOLE_UART_NUM={number!r}")
     # Both the bootloader and app resolve -1 to UART0's direct IO MUX pad.
-    default = soc["peripherals"]["uart.UART0"]["pinmux"]
+    default = soc["peripherals"].get("uart.UART0", {}).get("pinmux", {})
     for signal, pin in route["pins"].items():
         symbol = f"CONFIG_ESP_CONSOLE_UART_{signal.upper()}_GPIO"
         actual = selected.get(symbol) if custom else -1
-        matches = pin in default[signal] if actual == -1 else actual == soc["pins"][pin]
+        matches = pin in default.get(signal, {}) if actual == -1 else actual == soc["pins"][pin]
         require(matches, f"{where} needs {pin}, effective {symbol}={actual!r}")
     if selected.get("CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG") == "y":
         pads = soc["gpio_matrix"].get("usb_serial_jtag")
         require(pads, f"{where}: secondary USB console has no declared pins")
+        # A hidden connector can reserve a USB pad on a legacy board. An
+        # unrelated peripheral or a module's unavailable pad cannot supply it.
+        allowed = {f"board.{board['id']}.{role}" for role in ("usb", "no-connector")}
+        wired = {pin for key in board.get("onboard", []) for pin in board["routes"][key]["pins"].values()}
         for pin in pads:
-            require(pin in hardware.get("reserved", {}), f"{where}: secondary USB console needs reserved {pin}")
+            owners = hardware.get("reserved", {}).get(pin, [])
+            require(owners and set(owners) <= allowed and pin not in wired,
+                    f"{where}: secondary USB console needs reserved {pin}, owners {owners}")
 
 
 def check_idf_config(plan, stage, menu):
@@ -126,9 +132,17 @@ def check_idf_config(plan, stage, menu):
         actual = selected.get(key, "n")
         require(actual == value, f"native Kconfig {key}: requested {value!r}, effective {actual!r}")
     check_idf_console(plan.get("hardware", {}), selected)
-    storage = plan.get("hardware", {}).get("storage", {})
+    hardware = plan.get("hardware", {})
+    xtal = hardware.get("clocks", {}).get("xtal")
+    if xtal is not None and "CONFIG_XTAL_FREQ" in selected:
+        mhz = selected["CONFIG_XTAL_FREQ"]
+        auto = mhz == 0 and selected.get("CONFIG_XTAL_FREQ_AUTO") == "y"
+        require(auto or type(mhz) is int and mhz * 1000000 == xtal,
+                f"CONFIG_XTAL_FREQ={mhz!r} differs from board crystal {xtal} Hz")
+    storage = hardware.get("storage", {})
     if "flash_bytes" in storage:
-        require(selected.get("CONFIG_ESPTOOLPY_FLASHSIZE") == f'"{storage["flash_bytes"] // 1048576}MB"',
+        mib, remainder = divmod(storage["flash_bytes"], 1048576)
+        require(not remainder and selected.get("CONFIG_ESPTOOLPY_FLASHSIZE") == f'"{mib}MB"',
                 "Kconfig flash size differs from board storage")
         if selected.get("CONFIG_SPIRAM") == "y":
             require(storage.get("psram_bytes", 0) > 0, "Kconfig requests PSRAM on a board without PSRAM")

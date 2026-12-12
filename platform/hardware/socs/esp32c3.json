@@ -4,6 +4,9 @@
   "id": "esp32c3",
   "core": "../cores/esp32c3-riscv.json",
   "capabilities": {
+    "ulp_fsm": false,
+    "riscv_coproc": false,
+    "lp_core": false,
     "wifi": true,
     "ble": true,
     "ieee802154": false,

@@ -3,6 +3,7 @@
   "kind": "module",
   "id": "esp32-c6-wroom-1-n8",
   "part": "../parts/esp32-c6.json",
+  "clocks": {"xtal": 40000000},
   "storage": {"flash_bytes": 8388608, "psram_bytes": 0},
   "antenna": "pcb",
   "pins": [

@@ -130,7 +130,10 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         integer(spec["selector"], 0, 65535, where + " " + peripheral)
         if "provider" in spec:
             name(spec["provider"], where)
-            key = (spec["provider"], spec["contract"], spec["selector"])
+        if "provider" in spec or "gpio_matrix" in soc:
+            # Matrix device providers are selected per contract by the product.
+            namespace = "matrix" if "gpio_matrix" in soc else spec["provider"]
+            key = (namespace, spec["contract"], spec["selector"])
             previous = selectors.get(key)
             require(previous is None, f"{where}: {key[0]} selector {key[2]} aliases {previous} and {peripheral}")
             selectors[key] = peripheral
@@ -202,6 +205,10 @@ def load_hardware(product_hw, target, inputs):
     require(isinstance(ref, str) and ref, "hardware.board must be a manifest path")
     origin = "project"
     folder = inputs.roots[origin]
+    if "hardware" in target and "board" in product_hw:
+        _, expected, _ = inputs.reference(target["hardware"], origin, folder, "target hardware")
+        _, actual, _ = inputs.reference(ref, origin, folder, "project hardware.board")
+        require(actual == expected, f"project board {actual} conflicts with target board {expected}")
 
     def read(kind, filename, required, optional=()):
         nonlocal folder, origin
@@ -221,7 +228,7 @@ def load_hardware(product_hw, target, inputs):
             f"{where}: board must reference one part or SoC or module")
     module = None
     if "module" in board:
-        module = read("module", board["module"], ("part", "pins", "storage", "antenna"), ("reserved",))
+        module = read("module", board["module"], ("part", "pins", "storage", "antenna"), ("reserved", "clocks"))
     part = None
     if module or "part" in board:
         part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))

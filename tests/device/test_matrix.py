@@ -16,7 +16,8 @@ class MatrixTests(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        self.target = {"id": "example", "board": "matrix", "revision": "v1", "domain": "native-owned"}
+        self.target = {"id": "example", "board": "matrix", "revision": "v1", "domain": "native-owned",
+                       "backend": "native", "owner": "native-owned"}
         header = {"schema": 1}
         self.board = dict(header, kind="board", id="matrix", revision="v1", module="module.json",
                           clocks={"bus": 1000000}, connectors={"j1": {"1": "gpio.P1", "2": "gpio.P2"}},
@@ -65,6 +66,58 @@ class MatrixTests(unittest.TestCase):
                 self.request["claims"] = [{"resource": resource, "owner": "other"}]
                 with self.assertRaisesRegex(ValueError, resource + ".*" + owner + ".*other"):
                     self.solve()
+
+    def test_sdk_pool_requires_native_execution_and_ownership(self):
+        original = self.target.copy()
+        for field, value in (("domain", "platform-owned"), ("backend", "gnu"),
+                             ("owner", "platform-owned"), ("owner", None)):
+            with self.subTest(field=field, value=value):
+                self.target = original.copy()
+                if value:
+                    self.target[field] = value
+                else:
+                    del self.target[field]
+                with self.assertRaisesRegex(ValueError, "SDK pools need a native owner"):
+                    self.solve()
+
+    def test_matrix_selectors_are_physical_even_with_different_default_providers(self):
+        alias = dict(self.soc["peripherals"]["uart.A"], provider="alternate")
+        self.soc["peripherals"]["uart.B"] = alias
+        for provider in ("alternate", None):
+            with self.subTest(provider=provider):
+                if not provider:
+                    del alias["provider"]
+                with self.assertRaisesRegex(ValueError, "selector 0 aliases uart.A and uart.B"):
+                    self.solve()
+
+    def test_claimants_cannot_impersonate_a_reserved_owner(self):
+        self.board["reserved"] = {"status": ["gpio.P3"]}
+        for owner in ("sdk.example", "module.radio.flash", "board.matrix.status"):
+            with self.subTest(owner=owner):
+                self.request["claims"] = [{"resource": "dma.DMA", "owner": owner, "requires": {"units": 1}}]
+                with self.assertRaisesRegex(ValueError, "owner.*" + owner):
+                    self.solve()
+        del self.request["claims"]
+        self.request["devices"]["sdk.example"] = self.request["devices"].pop("peer")
+        self.request["bindings"]["app"]["link"] = "sdk.example"
+        with self.assertRaisesRegex(ValueError, "owner.*sdk.example"):
+            self.solve()
+
+    def test_module_hardware_claims_cannot_be_extended_by_an_unrelated_owner(self):
+        self.modules["stream"]["hardware_claims"] = [{"resource": "dma.DMA", "requires": {"units": 1}}]
+        self.request["claims"] = [{"resource": "clock.bus", "owner": "stream", "frequency_hz": 1000000}]
+        with self.assertRaisesRegex(ValueError, "claim.*owner stream"):
+            self.solve()
+        self.request["claims"][0]["owner"] = "other"
+        self.assertEqual(self.solve()["resource_assignments"]["dma.DMA"]["requests"], {"stream": 1})
+        self.modules["sdk.example"] = self.modules.pop("stream")
+        with self.assertRaisesRegex(ValueError, "module.*owner sdk.example"):
+            self.solve()
+
+    def test_nonexistent_package_pin_is_named(self):
+        self.board["routes"]["link"]["pins"]["tx"] = "gpio.P9"
+        with self.assertRaisesRegex(ValueError, "matrix@v1.*link.*gpio.P9"):
+            self.solve()
 
     def test_illegal_matrix_direction_missing_signal_and_fixed_mux(self):
         route = self.board["routes"]["link"]

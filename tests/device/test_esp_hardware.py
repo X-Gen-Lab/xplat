@@ -1,6 +1,7 @@
 """Resolve actual ESP providers and a board supplied entirely by an out-of-tree consumer."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -74,6 +75,73 @@ class EspConsumerTests(unittest.TestCase):
                         self.assertTrue(any(key.startswith(directory) for key in plan["inputs"]), directory)
                 self.assertTrue(any(key.endswith("/idf.defaults") for key in plan["inputs"]))
 
+    def test_auxiliary_engines_are_not_application_cores(self):
+        for target, *_ in ASSEMBLIES:
+            with self.subTest(target=target):
+                abi = self.solve(target)["abi"]
+                chip = abi["soc_id"]
+                self.assertEqual(abi["cores"], 2 if chip in ("esp32", "esp32s3", "esp32p4") else 1)
+                self.assertIs(abi["ulp_fsm"], chip in ("esp32", "esp32s2", "esp32s3"))
+                self.assertIs(abi["riscv_coproc"], chip in ("esp32s2", "esp32s3"))
+                self.assertIs(abi["lp_core"], chip in ("esp32c5", "esp32c6", "esp32p4"))
+        self.module["abi"] = {"lp_core": True}
+        with self.assertRaisesRegex(ValueError, "lp_core"):
+            self.solve("esp32h2-idf")
+        self.assertTrue(self.solve("esp32c6-idf")["abi"]["lp_core"])
+
+    def test_module_crystal_survives_sdk_auto_detection(self):
+        expected_mhz = {"esp32c2-idf": 26, "esp32h2-idf": 32, "esp32c5-idf": 48}
+        for target, *_ in ASSEMBLIES:
+            with self.subTest(target=target):
+                hw = self.solve(target)["hardware"]
+                xtal = expected_mhz.get(target, 40) * 1000000
+                self.assertEqual(hw["clocks"]["xtal"], xtal)
+                if "module" in hw:
+                    self.assertEqual(hw["module"]["clocks"]["xtal"], xtal)
+        board = json.loads((ROOT / "platform/hardware/boards/esp32-c5-devkitc-1/v1.2.json").read_bytes())
+        board["module"] = "@xplat/platform/hardware/modules/esp32-c5-wroom-1-n8r8.json"
+        self.project["hardware"]["board"] = "board.json"
+        for frequency in (40000000, None):
+            with self.subTest(xtal=frequency):
+                if frequency:
+                    board["clocks"]["xtal"] = frequency
+                else:
+                    del board["clocks"]["xtal"]
+                self.save("board.json", board)
+                with self.assertRaisesRegex(ValueError, "esp32-c5-devkitc-1@v1.2.*xtal.*esp32-c5-wroom.*48000000"):
+                    self.solve("esp32c5-idf")
+
+    def test_external_c6_is_not_a_native_radio_or_a_source_of_free_pads(self):
+        plan = self.solve("esp32p4-idf")
+        for key in ("wifi", "ble", "ieee802154"):
+            self.assertIs(plan["abi"][key], False)
+        pins = {f"gpio.GPIO{i}" for i in (14, 15, 16, 17, 18, 19, 54)}
+        self.assertEqual(set(plan["hardware"]["board"]["reserved"]["c6"]), pins)
+        for pin in sorted(pins):
+            with self.subTest(pin=pin):
+                self.assertEqual(plan["resource_assignments"][pin]["policy"], "reserved")
+                self.project["hardware"]["claims"] = [{"owner": "aux", "resource": pin}]
+                with self.assertRaisesRegex(ValueError, f"{pin}.*c6.*aux"):
+                    self.solve("esp32p4-idf")
+
+    def test_selected_external_provider_supplies_the_static_binding(self):
+        driver = self.path / "driver"
+        shutil.copytree(ROOT / "platform/providers/native/esp-idf/io", driver)
+        provider = json.loads((driver / "provider.json").read_bytes())
+        provider["id"] = "station.driver"
+        self.save("driver/provider.json", provider)
+        self.project["manifests"].append("driver/provider.json")
+        self.project["providers"]["device.idf-uart"] = provider["id"]
+        plan = self.solve()
+        self.assertEqual(plan["providers"]["device.idf-uart"], "station.driver")
+        self.assertEqual(plan["device_bindings"]["instances"]["peer"]["provider"], "station.driver")
+        self.assertIn("project/driver/src/io.c", plan["sources"])
+        self.assertNotIn("esp-idf.io", plan["modules"])
+        del provider["device_bindings"]["device.idf-uart@1"]
+        self.save("driver/provider.json", provider)
+        with self.assertRaisesRegex(ValueError, "static binding ABI.*device.idf-uart"):
+            self.solve()
+
     def test_customer_board_and_target_need_no_engine_changes(self):
         board = json.loads((ROOT / "platform/hardware/boards/esp32-s3-devkitc-1/v1.1.json").read_bytes())
         board.update(id="station-board", revision="rev-a",
@@ -93,6 +161,11 @@ class EspConsumerTests(unittest.TestCase):
         self.assertEqual(external["device_bindings"]["instances"]["peer"]["pins"], {"tx": 4, "rx": 5})
         for path in ("board.json", "target.json", "station.defaults"):
             self.assertIn("project/" + path, external["inputs"])
+        self.save("shadow.json", board)
+        self.project["hardware"]["board"] = "shadow.json"
+        with self.assertRaisesRegex(ValueError, "shadow.json.*target.*board.json"):
+            self.solve()
+        self.project["hardware"]["board"] = "./board.json"
         board["routes"]["uart1"]["pins"]["tx"] = "gpio.GPIO6"
         self.save("board.json", board)
         self.assertNotEqual(plan["inputs"]["project/board.json"], self.solve()["inputs"]["project/board.json"])

@@ -6,7 +6,7 @@ from xplat_engine.resolver.device_binding import static_initializer, uart_initia
 from xplat_engine.catalog.hardware import check_rule, load_hardware
 from xplat_engine.catalog.pinmux import peripheral
 from xplat_engine.model.hardware import fields, integer, name, obj, require, scalar, tokens
-from xplat_engine.resolver.resource_claims import budget_pool, reserve
+from xplat_engine.resolver.resource_claims import budget_pool, check_claimants, reserve
 from xplat_engine.resolver.fixture import permissions
 
 
@@ -62,7 +62,9 @@ def reserve_platform(model, target, where, allocations, timers):
     identity = board["id"] if catalog_only else target.get("id")
     pools = soc.get("sdk_pools", {})
     if pools:
-        require(catalog_only or target.get("domain") == "native-owned", f"{where}: SDK pools need a native owner")
+        native = (target.get("domain") == target.get("owner") == "native-owned"
+                  and target.get("backend") == "native")
+        require(catalog_only or native, f"{where}: SDK pools need a native owner, domain and backend")
         for pool, capacity in pools.items():
             reserve(where, pool, "sdk." + name(identity, where), None, allocations, timers)
             allocations[pool].update(policy="dynamic", capacity=capacity)
@@ -71,7 +73,7 @@ def reserve_platform(model, target, where, allocations, timers):
                       where, allocations, timers)
 
 
-def resolve_devices(product, model, modules, where, allocations, timers):
+def resolve_devices(product, model, modules, where, allocations, timers, providers):
     devices = {}
     soc, board = model["soc"], model["board"]
     for logical, request in sorted(obj(product.get("devices", {}), where + " devices").items()):
@@ -83,9 +85,13 @@ def resolve_devices(product, model, modules, where, allocations, timers):
         route = board["routes"][route_id]
         instance = route["instance"]
         spec = peripheral(soc, instance, owner)
-        provider = spec.get("provider")
         contract = spec["contract"]
         capability, major = contract.rsplit("@", 1)
+        # For matrix devices the selected contract provider supplies the static
+        # binding ABI. A board's default is not a second provider selection.
+        provider = spec.get("provider")
+        if "gpio_matrix" in soc and providers is not None:
+            provider = providers.get(capability)
         require(provider in modules and modules[provider]["provides"].get(capability) == int(major),
                 f"{owner}: {instance} requires reachable provider {provider!r} for {contract}")
         clock = spec["clock"]
@@ -268,26 +274,27 @@ def generate(devices, bindings, order, where):
     return {"generated/xp_devices.h": "\n".join(header), "generated/xp_devices.c": "\n".join(source)}
 
 
-def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None, fixture=None):
+def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None, fixture=None, providers=None):
     model = model if model is not None else load_hardware(product_hw, target, inputs)
     board = model["board"]
     where = f"{board['id']}@{board['revision']}"
     allocations, timers = {}, {}
     reserve_platform(model, target, where, allocations, timers)
-    devices = resolve_devices(product_hw, model, selected_modules, where, allocations, timers)
+    claims = product_hw.get("claims", [])
+    require(isinstance(claims, list), f"{where}: expected resource claims list")
+    protected = check_claimants(where, allocations, model, target, selected_modules, product_hw, claims)
+    devices = resolve_devices(product_hw, model, selected_modules, where, allocations, timers, providers)
     for logical, device in devices.items():
         clock = allocations.setdefault("clock." + device["clock"], {"owners": [], "frequency_hz": device["clock_hz"]})
         clock["owners"].append(logical)
     bindings = bind_aliases(product_hw, selected_modules, devices, where)
-    claims = product_hw.get("claims", [])
-    require(isinstance(claims, list), f"{where}: expected resource claims list")
     provider_claims = [dict(claim, owner=owner) for owner, module in sorted(selected_modules.items())
                        for claim in module.get("hardware_claims", [])]
     target_claims = [dict(claim, owner="target." + target["id"]) for claim in target.get("hardware_claims", [])]
     fixture_claims = []
     if fixture:
-        collides = fixture["id"] in devices or any(isinstance(entry, dict) and entry.get("owner") == fixture["id"]
-                    for entry in (*provider_claims, *target_claims, *claims))
+        collides = fixture["id"] in protected or fixture["id"] in devices or any(
+            entry["owner"] == fixture["id"] for entry in claims)
         require(not collides, f"{where}: firmware owner collides with {fixture['id']}")
         fixture_claims = [dict(claim, owner=fixture["id"]) for claim in fixture["claims"]]
         for claim in fixture_claims:
