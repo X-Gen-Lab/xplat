@@ -100,9 +100,9 @@ project["manifests"].append("lab-crc/provider.json")
 project["providers"]["checksum.crc16"] = provider["id"]
 p.write_text(json.dumps(project))
 PY
-cc -std=c99 -Wall -Wextra -Werror -I"$XPLAT_SOURCE/contracts/service/crc16" \
-  -I"$XPLAT_SOURCE/sdk/include" lab-crc/crc16.c \
-  "$XPLAT_SOURCE/contracts/service/crc16/tests/contract.c" -o contract-check
+cc -std=c99 -Wall -Wextra -Werror -I"$XPLAT_SOURCE/platform/contracts/service/crc16" \
+  -I"$XPLAT_SOURCE/platform/components/foundation.crc16/include" lab-crc/src/crc16.c \
+  "$XPLAT_SOURCE/platform/contracts/service/crc16/tests/contract.c" -o contract-check
 ./contract-check
 xplat configure --target host
 xplat test --target host --locked

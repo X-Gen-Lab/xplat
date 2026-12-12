@@ -11,7 +11,7 @@ import tempfile
 def shipped_root():
     package = Path(__file__).resolve().parents[1]
     bundled = package / "_platform"
-    return bundled if bundled.is_dir() else package.parents[2]
+    return package.parents[2] if package.parent.name == "src" and not bundled.is_dir() else bundled
 
 
 def require(condition, message):

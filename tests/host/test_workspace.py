@@ -23,6 +23,28 @@ class WorkspaceTests(unittest.TestCase):
         return subprocess.run([sys.executable, CLI, *args], cwd=folder, env=env,
                               capture_output=True, text=True)
 
+    def test_platform_failure_preserves_help_and_revokes_test_eligibility(self):
+        with tempfile.TemporaryDirectory() as parent:
+            env = dict(os.environ, XPLAT_ROOT=str(Path(parent) / "absent"))
+            for argv in ([], ["sdk"], ["doctor"], ["test"], ["resolve"], ["idf", "prepare"], ["verify"]):
+                result = self.invoke(parent, *argv, "--help", env=env)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("usage:", result.stdout)
+            self.assertEqual(self.invoke(parent, "sdk", "list", env=env).returncode, 0)
+            self.assertEqual(self.invoke(parent, "init").returncode, 0)
+            self.assertEqual(self.invoke(parent, "test").returncode, 0)
+            failed = self.invoke(parent, "test", "--locked", env=env)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("unset XPLAT_ROOT", failed.stderr)
+            self.assertNotEqual(self.invoke(parent, "verify", "--require-test").returncode, 0)
+            self.assertEqual(self.invoke(parent, "test", "--locked").returncode, 0)
+            self.assertEqual(self.invoke(parent, "verify", "--require-test").returncode, 0)
+            bundle = Path(env["XPLAT_ROOT"])
+            bundle.mkdir()
+            (bundle / "platform").symlink_to(ROOT / "platform", target_is_directory=True)
+            (bundle / "VERSION").write_text("999.0.0\n")
+            self.assertIn("VERSION", self.invoke(parent, "verify", "--require-test", env=env).stderr)
+
     def test_doctor_uses_resolved_target_and_keeps_explicit_override(self):
         with tempfile.TemporaryDirectory() as parent:
             project = Path(parent) / "esp"

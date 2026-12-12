@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 
+from xplat_engine.catalog.paths import platform_root
 from xplat_engine.build.idf import export_components, prepare_components
 
 
@@ -20,6 +21,6 @@ def main(argv, root):
     if args.action == "prepare":
         prepare_components(args.manifest, args.target, args.out_dir)
     else:
-        export_components(args.project, root, args.module, args.out_dir)
+        export_components(args.project, root or platform_root(), args.module, args.out_dir)
     print(args.out_dir.resolve())
     return 0
