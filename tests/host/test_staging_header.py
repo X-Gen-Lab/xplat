@@ -21,6 +21,13 @@ class PartitionHeader(unittest.TestCase):
         staging = {"offset": 262144, "size": 4096}
         self.assertIsNone(export("app", app=app))
         self.assertIsNone(export("staging", app=app, staging=staging))
+        for prefix in (512, 2048):
+            protected = dict(staging, reserved_prefix=prefix)
+            self.assertIsNone(export("app", app=app, staging=protected))
+            self.assertIsNone(export("staging", app=app, staging=protected))
+        header = export("app", app=dict(app, reserved_prefix=512), staging=staging)
+        self.assertIn("XPLAT_ACTIVE_BASE 134218240u", header)
+        self.assertIn("XPLAT_ACTIVE_BYTES 65024u", header)
         header = export("app", app=app, staging=staging)
         self.assertIn("XPLAT_STAGING_BASE 134479872u", header)
         self.assertIn("XPLAT_STAGING_BYTES 4096u", header)

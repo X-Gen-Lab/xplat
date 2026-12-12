@@ -48,7 +48,11 @@ def partition_layout(request, image, hardware, default_ram):
 def staging_header(layout, flash_origin):
     """Expose a disjoint staging region only to a separately linked image."""
     part = layout["partitions"].get("staging")
-    if part is None or layout["origin"] == flash_origin + part["offset"]:
+    # An erase must never cover a protected prefix, even when the prefix
+    # shares a block with image bytes. The raw staging API owns whole pages.
+    if part is None or part.get("reserved_prefix", 0):
+        return None
+    if layout["origin"] == flash_origin + part["offset"]:
         return None
     return f"""#pragma once
 #define XPLAT_STAGING_BASE {flash_origin + part['offset']}u
