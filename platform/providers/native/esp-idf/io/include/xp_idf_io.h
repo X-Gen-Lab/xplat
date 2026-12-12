@@ -43,7 +43,8 @@ int xp_idf_spi_init(const xp_idf_spi* binding);
 int xp_idf_pwm_init(const xp_idf_pwm* binding);
 esp_err_t xp_idf_io_error(void);
 /** \brief Unwind in reverse order. Retain ownership on native cleanup
- * failure or a pending SPI transaction. Retry after it finishes.
+ * failure or a pending SPI transaction. Retry after it finishes. No new
+ * instances may start while this unwind is pending.
  */
 esp_err_t xp_idf_io_release_all(void);
 
@@ -61,9 +62,12 @@ esp_err_t xp_idf_gpio_read(const xp_idf_gpio* binding, int* high);
 esp_err_t xp_idf_i2c_transfer(const xp_idf_i2c* binding, uint8_t address,
                               const uint8_t* tx, size_t sent, uint8_t* rx,
                               size_t received, uint16_t timeout_ms);
-/** \brief Mode 0, full-duplex register transfer of 1..4 bytes. A timeout
- * leaves a driver-owned transaction pending. Reap or discard with finish()
- * before submitting again. No DMA or references to caller buffers survive.
+/** \brief Mode 0, full-duplex register transfer of 1..4 bytes. A result
+ * timeout leaves the queued transaction pending. Reap or discard with
+ * finish() before submitting again. If queueing itself timed out, finish()
+ * returns ESP_ERR_INVALID_STATE because no transaction is pending.
+ * Zero polls and positive waits round up to ticks. No DMA or references to
+ * caller buffers survive.
  */
 esp_err_t xp_idf_spi_transfer(const xp_idf_spi* binding, const uint8_t* tx,
                               uint8_t* rx, size_t size, uint16_t timeout_ms);

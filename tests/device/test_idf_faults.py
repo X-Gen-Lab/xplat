@@ -36,3 +36,7 @@ class IDFProviderFaults(unittest.TestCase):
 
     def test_native_flash_abort_and_rollback_failures(self):
         self.exercise("ota", "ota.c", ["esp_ota_ops.h", "sdkconfig.h", "mbedtls/sha256.h"])
+
+    def test_partial_driver_start_timeout_and_release_retry(self):
+        self.exercise("io", "io.c", ["driver/gpio.h", "driver/i2c_master.h", "driver/ledc.h",
+                                     "driver/spi_master.h", "driver/uart.h", "freertos/FreeRTOS.h", "soc/soc_caps.h"])
