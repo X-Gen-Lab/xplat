@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "name": "esp-runtime",
+  "target": "esp32s3-idf55",
+  "profile": "standard",
+  "application": "diagnostic.runtime",
+  "manifests": [
+    "app/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/execution/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/contracts/time/component.json",
+    "@xplat/platform/providers/native/esp-idf/runtime/provider.json"
+  ],
+  "providers": {}
+}
