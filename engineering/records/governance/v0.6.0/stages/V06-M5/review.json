@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "device_review",
-      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 \"$s/device_stage.py\" ../device-report.json",
-      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[5]。对照 40 份日志和 6 个 ELF，4 个平台代匹配，另 2 份为测试签名样本。独立重放 C3 单核及 S3 双核 QEMU，最小空闲栈分别为 3776 和 3264 字节。检查任务唤醒、超时、ISR、驱动所有权、释放和多实例冲突，S3 外设与 P4 采集分别核实 21 和 11 个符号。S3 最小堆比原记录低 16 字节，仅作诊断。未验证真实电气中断、总线时序或采集图像。",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
+      "observed": "重新检查设备端代码与交付身份，6 项 IDF 实例测试通过。原独立检查覆盖任务通知、超时、ISR、资源冲突及驱动生命周期。C3 单核和 S3 双核模型最小空闲栈分别为 3776 和 3264 字节。S3 最小堆重放较记录少 16 字节，保留为动态诊断。S3 外设和 P4 采集以实际链接符号及静态能力为限，未做电气和时序验收。",
       "evidence": "engineering/records/v0.6.0/review-final.json",
       "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
     }

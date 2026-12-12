@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "component_review",
-      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 \"$s/managed_review.py\" ../managed-proof\npython3 \"$d/manifest_shapes.py\" ../managed-proof\npython3 \"$d/transitive.py\" ../lcd-app ../managed-proof ../esp\npython3 -B \"$s/family_managed.py\" .. --complete > \"$t/family-complete.json\"",
-      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[4]。复核独立八组件 36 文件 SDK 的两个全新消费者，六份关键生成文件相同，模型复跑 frame=9 payload=2。实测 ManifestManager 六种写法，CR-01 不再误拒。校验源码、请求、锁、可见性和 CMake 依赖漂移的拒绝路径。仓外 QR 0.2.0 与 FT5x06 1.1.1 到 LCD Touch 1.2.1 的传递依赖、链接与模型记录均匹配。冷构建由专项团队执行，触控模型仅验证拒绝无效 IO。",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
+      "observed": "合并检出 7 项 IDF 组件测试通过，未变更组件装配、解析或锁。重核交接归档。原独立审查核对八组件 36 份文件、两个空目录消费者及模型输出，核验 QR 0.2.0、FT5x06 1.1.1 与 LCD Touch 1.2.1 的来源、两级依赖和离线拒绝路径。消费者构建由专项工位完成。触摸测试只覆盖无效 IO 拒绝。",
       "evidence": "engineering/records/v0.6.0/review-final.json",
       "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
     }

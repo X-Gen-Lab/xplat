@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "qa",
   "actor": "qa",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "build_qa",
-      "command": "nice -n 3 bash gateway.sh\npython3 -B matrix-audit.py\npython3 -B sibling-matrices.py\npython3 -B model-rerun.py family-esp32 family-c3 family-s3\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\ngit -C stage-checkout diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833",
-      "observed": "仅签收本阶段本地软件技术条件。实测源 4a91357，交接提交 7ddad84 中的原始 QA 报告和本阶段 5 项记录已核验。我独立编译网关的九款 ESP 和 Linux，第二工作区的 137 项文件、共享单元与模型记录一致。另核对架构组用安装版构建的 120 项 C++ 示例文件、C/C++ 单元及 ELF 符号。ESP32、C3、S3 均观察网关通信并独立重放 frame=9 payload=2。其余六款仅确认编译链接。",
+      "command": "nice -n 3 bash gateway.sh\npython3 -B matrix-audit.py\npython3 -B sibling-matrices.py\npython3 -B model-rerun.py family-esp32 family-c3 family-s3\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\npython3 -B tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e\ngit diff --name-only fc3668c76d79129deacf6ce9d80987643ebdab3a 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\ngit show 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606:engineering/records/v0.6.0/qa-final.json | sha256sum\npython3 -I -B /workspace/work/d15/qa/final-checks/verify-integration.py",
+      "observed": "本次独立复核 1a86d9a 的阶段证据。程序实测源 4a91357，单项 CI 修复 fc3668c，集成树无其他程序变更。独立构建 Linux 与九款 ESP 网关，比对第二目录 137 项输出。核验团队安装版 C++ 示例 120 项文件及符号，在 ESP32、C3、S3 重放有效帧。此次重核原交付及模型边界，其余六款仅到链接，托管修复未重建九款网关。",
       "evidence": "engineering/records/v0.6.0/qa-final.json",
       "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
     }

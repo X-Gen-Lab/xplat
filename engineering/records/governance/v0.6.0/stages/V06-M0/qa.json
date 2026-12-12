@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "qa",
   "actor": "qa",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "architecture_qa",
-      "command": "python3 -B baseline.py\nxplat target list\npython3 engineering/governance/governance.py candidate\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\ngit -C stage-checkout diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833",
-      "observed": "仅签收本阶段本地软件技术条件。实测源 4a91357，交接提交 7ddad84 中的原始 QA 报告和本阶段 3 项记录已核验。旧提交 c236e09 的 330 + 7 + 62 项基线复跑零跳过，实测旧入口拒绝 C3。冻结版目标由 8 增至 17，追溯 18 条完成定义与 30 项交付，公开候选门按权限拒绝。D15 和七项外部阻塞保留，旧版结果只用于基线。",
+      "command": "python3 -B baseline.py\nxplat target list\npython3 engineering/governance/governance.py candidate\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\ngit diff --name-only fc3668c76d79129deacf6ce9d80987643ebdab3a 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\ngit show 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606:engineering/records/v0.6.0/qa-final.json | sha256sum\npython3 -I -B /workspace/work/d15/qa/final-checks/verify-integration.py",
+      "observed": "本次独立复核 1a86d9a 的阶段证据。程序实测源 4a91357，单项 CI 修复 fc3668c，集成树无其他程序变更。基线 c236e09 的 399 项无跳过，旧入口拒绝 C3。冻结版目标从 8 增至 17。此次重核 18 条完成条件、30 项交付及 98 项缺陷。原版托管严格门失败记录与后续修复结论分列，剩余三项均属发布外部限制。旧版测试仅用于差异对照。",
       "evidence": "engineering/records/v0.6.0/qa-final.json",
       "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
     }

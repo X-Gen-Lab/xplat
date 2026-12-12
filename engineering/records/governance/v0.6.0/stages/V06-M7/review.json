@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "firmware_review",
-      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 \"$d/firmware_spi.py\" ../managed-v2/current\nfor v in 55 54; do python3 examples/native/esp32s3-ota/check.py ../device/build/device-check/ota${v}final --qemu qemu-system-xtensa --records \"$s/ota$v\"; done\npython3 \"$s/compare_ota.py\"\n\"$XPLAT_NATIVE_PYTHON\" -I \"$t/ram_recheck.py\" .. > \"$t/ram.json\"\npython3 -B ../handoff-4a91357/tools/ram_loads.py > \"$t/producer-ram.json\"\npython3 -B \"$t/targets_recheck.py\" ../handoff-4a91357 > \"$t/targets.json\"",
-      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[7]。复核有效配置、分区、SPI 字节及写入布局。在两版 IDF 的 S3 测试镜像上分别重放四次启动并观察 23 条应用标记，截断重试遭拒，试运行中断后恢复。独立对九款网关重跑 esp_idf_size，对 30 条 ELF/BIN 引用复算非闪存载荷并与 26 条补充计量核对。四份 P4 的 SPM 另列，C5 的内部 RAM 汇总保持未知。未颁发 C5、P4 整体静态 RAM 预算资格。无真实断电、实体烧录或生产密钥操作。",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
+      "observed": "合并检出复跑 4 项布局测试，重新验证 24 对 ELF/BIN 与两份托管资源报告。原核查涵盖分区、有效配置、SPI 边界和九款网关计量。两版 IDF 的 S3 测试镜像在更新、冷启动及打断恢复时都重现 23 条应用标记，无签名重试遭拒。P4 的 SPM 按单独装载段复算，C5 未知汇总保持未知。模型结果不外推至实体烧录和生产密钥。",
       "evidence": "engineering/records/v0.6.0/review-final.json",
       "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
     }

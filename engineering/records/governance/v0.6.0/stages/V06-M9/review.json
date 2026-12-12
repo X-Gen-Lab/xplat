@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "product_review",
-      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 \"$s/repeat_check.py\" ..\npython3 products/esp-robot-gateway/tests/uart.py --machine esp32s3 --evidence ../qa-esp-final/esp32s3-idf55/current --peer ../product-out/frozen-4a913579b24c/host-checks/product/configurations/15a177b65da3fe01916b473fc29c71d8e9b1d4876b5812d4d7061bb61437efa4/peer/current --qemu qemu-system-xtensa --rom ../esp/qemu-xtensa/share/qemu/esp32s3_rev0_rom.bin\npython3 -B \"$t/independent_delivery_final.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --folder ../handoff-4a91357/native --first ../qa-esp-final --second ../second-final --first-sha256 18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a --second-sha256 18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a --sha256 deb55ba1a5ea139567216dfa70a442fdcc87d3b7a5df3323c9ed85f31173b0ef --product-sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811 --qr ../managed-proof/deps --touch ../lcd-app/deps2 > \"$t/verified.json\"",
-      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[9]。六成员产品及 93 份引擎文件回溯冻结源。两轮各 6 个尝试，12 个 ID 互异，核对 59 份无共享 inode 的文件。ZIP 与锁一致，旧 f20c44b 因引擎不符被拒。核对末成员退出 23、封包拒绝并保留旧包。独立重放 S3 串口对 Linux UDP 的九项交互及节点重启，检查 Robot Lab v0.3.1 四成员记录和反例。五个模型与 Linux 为各成员证据，不证明六块实板同时运行。",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\n(cd /workspace/work/d15/candidate && PYTHONPATH=\"$PWD:$PWD/host/src\" python3 -B /workspace/work/d15/check-assets.py /workspace/xplat/build/v0.6.0/release --compare-hosted)",
+      "observed": "合并检出网关设备与系统用例通过，复核 4a91357 六成员产品、锁、引擎和共享输入。两次冷构建的 59 份文件分别比对，12 个尝试 ID 互异。前代包遭拒，成员失败退出 23 并保留旧包。原独立重放覆盖 S3 与 Linux 对端的九项交互和节点重启。复核 Robot Lab 四成员回归，固定工具链对照中的机器人归档字节一致。没有六台实物同时联调证据。",
       "evidence": "engineering/records/v0.6.0/review-final.json",
       "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
     }

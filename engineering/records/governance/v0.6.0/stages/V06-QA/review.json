@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "qualification_review",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B engineering/governance/governance.py validate --revision 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e\npython3 -B /workspace/work/d15/reviewer/live/hosted_outcome.py\npython3 -B /workspace/work/d15/gate-negatives.py\n(cd /workspace/work/d15/candidate && PYTHONPATH=\"$PWD:$PWD/host/src\" python3 -B /workspace/work/d15/check-assets.py /workspace/xplat/build/v0.6.0/release --compare-hosted)",
+      "observed": "按本次合并分别审查原程序与 CI 修复。核对 541 份原交接文件、原八目标、供应链清单、独立复验、说明和台账。五份索引共 323 条引用对应 169 个独立目标，摘要匹配。4a91357 的托管严格回归失败，fc3668c 的七个作业通过。重新计算的原版 second 和修复版两轮摘要分别与托管值相符。相同工具链下五个归档共 1465 个成员内容一致，仅机器人归档整包字节相同。13 个错配和缺失反例均被拒绝。四个历史 P1 与新增 GDB 问题有实测支撑，98 项中 95 项关闭。独立结论限组合交付的内部技术审查。未在 1a86d9a 触发托管作业。SUP-04、SUP-07、SUP-05 保持阻塞，不接受风险，不批准分发、HIL、生产或发行。",
+      "evidence": "engineering/records/v0.6.0/ci/review-hosted.json",
+      "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+    }
+  ]
+}

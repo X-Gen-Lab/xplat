@@ -1279,7 +1279,7 @@
         "engineering/records/v0.6.0/m0-review.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M1",
@@ -1298,7 +1298,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "sdk",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M2",
@@ -1317,7 +1317,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "hardware",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M3",
@@ -1337,7 +1337,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "sdk",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M4",
@@ -1356,7 +1356,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M5",
@@ -1375,7 +1375,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "device",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M6",
@@ -1394,7 +1394,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "product",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M7",
@@ -1413,7 +1413,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M8",
@@ -1432,7 +1432,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M9",
@@ -1451,7 +1451,7 @@
         "engineering/records/v0.6.0/engineering-checks.json"
       ],
       "role": "product",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-QA",
@@ -1477,7 +1477,7 @@
         "engineering/records/v0.6.0/ci/qa-hosted.json"
       ],
       "role": "qa",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-Release",

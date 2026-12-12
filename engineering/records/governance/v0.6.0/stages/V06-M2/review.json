@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "hardware_review",
-      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 -B engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\"\ngit -C ../hardware/build/research/devkits show 927ed7ee662606f8bcbc340998b3579629aa10d0:docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst\ngit -C ../hardware/build/research/devkits show 927ed7ee662606f8bcbc340998b3579629aa10d0:docs/en/esp32-s3-devkitc-1/ordering-info.inc",
-      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[2]。独立重跑硬件目录校验，按 ESP-IDF 880a203ae603d08a94d06aa01e0d6761958e5e9e 对齐九款芯片 GPIO、路由声明及 IRQ。核对 esp-dev-kits 927ed7ee 的 S3 DevKitC-1 v1.1 订购表及 N8R8 组合。仓外板、引脚复用、内存和控制器预留、冲突和稀疏硬件反例通过。P4 装配依赖该修订假设。无实体布线、频率或电气资格。",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\"\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway",
+      "observed": "合并检出再次对照 IDF 880a203ae603d08a94d06aa01e0d6761958e5e9e，九份目录逐项通过。4 项硬件与 27 项硬件组合测试通过。已独立核对 S3 v1.1 N8R8 订购表、仓外板声明、GPIO 与中断路由、控制器占用和总线冲突。对照合并差异未见板包、解析器或上述输入变更。结论限声明和静态可行性。",
       "evidence": "engineering/records/v0.6.0/review-final.json",
       "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
     }

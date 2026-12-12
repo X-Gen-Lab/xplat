@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "qa",
   "actor": "qa",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "product_qa",
-      "command": "bash independent-runs.sh inspect\nbash peer.sh peer\nbash peer.sh uart\npython3 -B provenance.py\nbash delivery-check.sh\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\ngit -C stage-checkout diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833",
-      "observed": "仅签收本阶段本地软件技术条件。实测源 4a91357，交接提交 7ddad84 中的原始 QA 报告和本阶段 6 项记录已核验。核对共享网关源码和六成员产品包的 70 项内容与 75 项原始证据。实测错误摘要拒绝及成功归档可验。产品组执行的旧锁、撤销资格和末成员退出 23 均有封包阻断记录。我重放 Linux peer 与 S3 串口的重启、重复、回绕和旧启动报文。两次 Robot Lab 组装的 47 项相同，仓外独立验证通过。未操作实体机器人。",
+      "command": "bash independent-runs.sh inspect\nbash peer.sh peer\nbash peer.sh uart\npython3 -B provenance.py\nbash delivery-check.sh\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\npython3 -B tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e\npython3 -B tools/challenge.py\ngit diff --name-only fc3668c76d79129deacf6ce9d80987643ebdab3a 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\ngit show 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606:engineering/records/v0.6.0/qa-final.json | sha256sum\npython3 -I -B /workspace/work/d15/qa/final-checks/verify-integration.py",
+      "observed": "本次独立复核 1a86d9a 的阶段证据。程序实测源 4a91357，单项 CI 修复 fc3668c，集成树无其他程序变更。核对六成员网关包 70 项内容和 75 项原始证据。团队执行的旧锁、资格撤销和末成员失败均阻断封包，独立重放 Linux peer 与 S3 UART 的重启及序号边界。此次复算 Robot Lab 的 47 项成员，同一 Ubuntu 条件跨修订一致，跨工具链有 29 项差异。无实体机器人操作。",
       "evidence": "engineering/records/v0.6.0/qa-final.json",
       "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
     }

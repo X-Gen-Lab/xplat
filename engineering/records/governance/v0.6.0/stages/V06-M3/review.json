@@ -2,13 +2,13 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "build_review",
-      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\nfor m in qa-esp-final second-final; do python3 products/esp-robot-gateway/tests/shared.py --complete ../$m/*/current > \"$t/shared-$m.json\" || exit 1; done\npython3 -B \"$s/family_managed.py\" .. --complete > \"$t/family-complete.json\"\npython3 -B \"$t/extra_check.py\" .. 2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d > \"$t/extra.json\"",
-      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[3]。核对两轮九款 ESP 加 Linux 网关各 137 份独立文件、真实 ELF、链接图和每目标 7 个共享定义。安装版九款混合样例均链接 frame.cpp 与两个 C 单元。ESP32、S3、C3 模型均观测 frame=9 payload=2，网关另有 Linux 主机执行。两轮来自同一宿主的不同构建目录。S2、C2、C5、C6、H2、P4 限构建，无实物执行。",
+      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
+      "observed": "重新校验 4a91357 交接及九款目标构建输入，合并未改共享程序、生成器或工具链描述。原两轮 ESP 与 Linux 矩阵各 137 个文件逐字节一致，核查每个目标的定义、ELF 及 8 个不同执行标识。安装态九款样例均链接 frame.cpp 和两个 C 单元。ESP32、S3、C3 的模型观测到 frame=9 payload=2，其他 ESP 型号仅具备实编译链接证据。合并检出 19 项原生后端测试通过。",
       "evidence": "engineering/records/v0.6.0/review-final.json",
       "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
     }
