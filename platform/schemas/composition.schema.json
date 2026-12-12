@@ -132,6 +132,7 @@
           "type": "object", "additionalProperties": false,
           "properties": {
             "defaults": {"$ref": "#/$defs/path"},
+            "manifest": {"$ref": "#/$defs/path"},
             "managed_lock": {"$ref": "#/$defs/path"},
             "partitions": {"$ref": "#/$defs/path"},
             "overrides": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^CONFIG_[A-Za-z0-9_]+$"}}

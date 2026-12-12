@@ -11,6 +11,7 @@ import tempfile
 from xplat_engine.backends.native.components import component_file
 from xplat_engine.infrastructure.files import encoded, file_hash, require
 from xplat_engine.model.build import read_json, verify_input_digests
+from xplat_engine.model.idf import component_name, verify_registry
 from xplat_engine.resolver import resolve
 
 
@@ -39,7 +40,7 @@ def export_components(project, root, requested, output):
     with _destination(output) as tree:
         for name in sorted(selected):
             pkg = plan["packages"][name]
-            part_name = "xp_" + re.sub("[.-]", "_", name)
+            part_name = component_name(name)
             part = plan["esp_idf"]["components"][part_name]
             folder = tree / part_name
             source = folder / "tree"
@@ -66,16 +67,11 @@ def _component_record(folder, dep, row):
     require(folder.resolve() == Path(row["dir"]).resolve(), f"component origin changed: {folder.name}")
     require((folder / ".component_hash").read_text().strip() == dep["component_hash"],
             f"component identity changed: {folder.name}")
-    sums = read_json(folder / "CHECKSUMS.json")
-    require(sums["algorithm"] == "sha256", "unsupported registry checksum format")
     files = {}
     for path in sorted(folder.rglob("*")):
         require(not path.is_symlink(), f"component links are not portable: {path}")
         if path.is_file():
             files[path.relative_to(folder).as_posix()] = file_hash(path)
-    checked = {item["path"]: item["hash"] for item in sums["files"]}
-    require({k: v for k, v in files.items() if k not in (".component_hash", "CHECKSUMS.json")} == checked,
-            f"registry checksums differ: {folder.name}")
     sources = sorted(Path(p).resolve().relative_to(folder.resolve()).as_posix() for p in row["sources"])
     licenses = [key for key in files if Path(key).name.upper().startswith(("LICENSE", "COPYING"))]
     require(licenses, f"missing license notice: {folder.name}")
@@ -120,6 +116,7 @@ def prepare_components(manifest, target, output):
             folder = project / "managed_components" / name
             require(name in description["build_component_info"], f"unused component in locked solution: {name}")
             records[name] = _component_record(folder, dep, description["build_component_info"][name])
+            verify_registry(folder, records[name])
             shutil.copytree(folder, tree / name)
         require(records, "no external components were selected")
         shutil.copyfile(lock, tree / "dependencies.lock")

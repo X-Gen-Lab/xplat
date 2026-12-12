@@ -5,6 +5,6 @@
   "profile": "standard",
   "application": "enrollment.code",
   "manifests": ["component.json"],
-  "esp_idf": {"managed_lock": "deps/managed.json"},
+  "esp_idf": {"manifest": "idf_component.yml", "managed_lock": "deps/managed.json"},
   "providers": {}
 }

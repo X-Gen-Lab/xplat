@@ -2,6 +2,7 @@
 from pathlib import PurePosixPath
 import re
 
+from xplat_engine.model.idf import component_name, dependencies, vendor_solution, verify_metadata, verify_registry
 from xplat_engine.model.manifest import ProjectError, fields, strings
 
 
@@ -13,14 +14,6 @@ def _file(doc, ref, inputs, staged, *, directory=False):
     return key
 
 
-def _dependencies(values, owner):
-    names = strings(values, owner)
-    for name in names:
-        if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]*", name) or name.startswith("xp_") or name == "main":
-            raise ProjectError(f"{owner}: invalid or reserved ESP-IDF dependency {name!r}")
-    return names
-
-
 def resolve_idf(plan, project, modules, inputs):
     config = plan["build"]["config"]
     if not (plan["build"]["backend"] == "native" and config.get("framework") == "esp-idf"):
@@ -28,14 +21,16 @@ def resolve_idf(plan, project, modules, inputs):
             raise ProjectError("esp_idf declarations require an ESP-IDF target")
         return
     product = project.data.get("esp_idf", {})
-    fields(product, set(), project.key + " esp_idf", {"defaults", "overrides", "partitions", "managed_lock"})
+    fields(product, set(), project.key + " esp_idf", {"defaults", "overrides", "partitions", "managed_lock", "manifest"})
+    if "manifest" in product and "managed_lock" not in product:
+        raise ProjectError("esp_idf.manifest requires a managed_lock")
     staged = set()
     layers = []
     for key in ("kconfig", "soc_defaults", "board_defaults"):
         if key in plan["build"]["files"]:
             layers.append({"owner": key, "file": plan["build"]["files"][key]})
     packages = plan["packages"]
-    names = {name: "main" if name == plan["application"] else "xp_" + re.sub("[.-]", "_", name)
+    names = {name: "main" if name == plan["application"] else component_name(name)
              for name in packages}
     if len(set(names.values())) != len(names):
         raise ProjectError("ESP-IDF component name collision in selected modules")
@@ -45,12 +40,12 @@ def resolve_idf(plan, project, modules, inputs):
         spec = doc.data.get("esp_idf", {})
         fields(spec, set(), doc.key + " esp_idf", {"requires", "priv_requires", "priv_include_dirs",
                                                   "kconfig", "defaults", "ldfragments"})
-        public = _dependencies(spec.get("requires", []), name)
-        private = _dependencies(spec.get("priv_requires", []), name)
+        public = dependencies(spec.get("requires", []), name)
+        private = dependencies(spec.get("priv_requires", []), name)
         if public & private:
             raise ProjectError(f"{name}: public and private requirements conflict: {sorted(public & private)}")
         if name == plan["application"]:
-            private.update(_dependencies(config["requires"], name) - public)
+            private.update(dependencies(config["requires"], name) - public)
         package = packages[name]
         public.update(names[edge] for edge in plan["module_graph"][name])
         includes = {_file(doc, ref, inputs, staged, directory=True) for ref in doc.data.get("include_dirs", [])}
@@ -97,7 +92,7 @@ def _managed(plan, project, ref, inputs, staged, components):
     data = lock.data
     fields(data, {"schema", "sdk_commit", "target", "components", "metadata"}, lock.key)
     cfg = plan["build"]["config"]
-    require(data["schema"] == 1 and data["target"] == cfg["board"] and data["sdk_commit"] == cfg["sdk_commit"],
+    require(type(data["schema"]) is int and data["schema"] == 1 and data["target"] == cfg["board"] and data["sdk_commit"] == cfg["sdk_commit"],
             "managed dependency lock targets a different chip or SDK")
     fields(data["metadata"], {"dependencies.lock", "idf_component.yml"}, lock.key)
     require(isinstance(data["components"], dict) and data["components"], "empty managed lock")
@@ -111,24 +106,26 @@ def _managed(plan, project, ref, inputs, staged, components):
 
     for key, digest in data["metadata"].items():
         checked(key, digest)
+    request = project.data["esp_idf"].get("manifest", "idf_component.yml")
+    key = _file(project, request, inputs, staged)
+    require(inputs.paths[key] != lock.path.parent / "idf_component.yml" and
+            inputs.digests[key] == data["metadata"]["idf_component.yml"],
+            "component manifest differs from prepared request, run idf prepare again")
+    solution = vendor_solution(lock.path.parent / "dependencies.lock", cfg, data["components"])
     managed = {}
     for name, row in data["components"].items():
         require(re.fullmatch(r"[a-zA-Z0-9_-]+__[a-zA-Z0-9_-]+", name) and name not in components,
                 f"invalid managed name: {name}")
-        fields(row, {"component_hash", "files", "licenses", "priv_requires", "requires", "source", "sources",
-                     "version"}, name)
-        require(row["source"]["type"] == "service" and row["licenses"] and
-                set(row["licenses"] + row["sources"] + ["CMakeLists.txt", ".component_hash"]) <= row["files"].keys(),
-                f"incomplete managed component input: {name}")
+        verify_metadata(name, row, solution[name])
         keys = {path: checked(f"{name}/{path}", digest) for path, digest in row["files"].items()}
-        require(inputs.paths[keys[".component_hash"]].read_text().strip() == row["component_hash"],
-                f"component identity differs: {name}")
+        verify_registry(lock.path.parent / name, row)
         sources = [keys[path] for path in row["sources"]]
         require(not set(sources).intersection(plan["sources"]), f"duplicate managed translation unit: {name}")
         plan["sources"].extend(sources)
-        plan["headers"].extend(key for key in keys.values() if key.endswith((".h", ".hpp", ".inc", ".hh")))
+        headers = sorted(key for key in keys.values() if key.endswith((".h", ".hpp", ".inc", ".hh")))
+        plan["headers"].extend(headers)
         managed[name] = {**{k: row[k] for k in ("version", "component_hash", "source", "requires", "priv_requires")},
-                         "licenses": [keys[path] for path in row["licenses"]], "sources": sources,
+                         "licenses": [keys[path] for path in row["licenses"]], "sources": sources, "headers": headers,
                          "root": str(PurePosixPath(keys["CMakeLists.txt"]).parent)}
     reached = set()
     pending = list(components.values())

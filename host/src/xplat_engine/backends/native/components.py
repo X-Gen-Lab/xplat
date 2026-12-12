@@ -30,6 +30,27 @@ def component_file(part, base, directory, *, prefix_map=None):
     return result
 
 
+def _managed_project(project, stage, name, part):
+    # IDF ordinarily injects manifest edges during its early CMake script pass.
+    # Replay the solved edges without launching another solver or modifying the
+    # cached registry payload. Resolve each compiler path back to its staged input.
+    folder = _directory(project, name)
+    root = stage / part["root"]
+    folder.mkdir(parents=True)
+    for item in root.iterdir():
+        if item.name != "CMakeLists.txt":
+            (folder / item.name).symlink_to(item, target_is_directory=item.is_dir())
+    lines = [f'include({cmake_string(str(root / "CMakeLists.txt"))})', 'if(CMAKE_SCRIPT_MODE_FILE)']
+    for field in ("requires", "priv_requires"):
+        if part[field]:
+            lines += [f'  list(APPEND __component_{field} {" ".join(part[field])})',
+                      f'  list(REMOVE_DUPLICATES __component_{field})']
+    lines += ['elseif(COMPONENT_LIB AND NOT CONFIG_ONLY)',
+              f'  target_compile_options(${{COMPONENT_LIB}} PRIVATE {cmake_string(f"-ffile-prefix-map={stage}=/XPLAT")})',
+              'endif()']
+    (folder / "CMakeLists.txt").write_text("\n".join(lines) + "\n")
+
+
 def write_project(plan, stage, tools, args):
     project = stage / "native-project"
     config = plan["build"]["config"]
@@ -48,10 +69,10 @@ def write_project(plan, stage, tools, args):
     args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
                  "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"],
                  "-DSDKCONFIG_DEFAULTS=" + str(project / "sdkconfig.defaults")])
-    extra = " ".join(cmake_string(str(stage / item["root"])) for item in spec["managed"].values())
+    for name, part in spec["managed"].items():
+        _managed_project(project, stage, name, part)
     (project / "CMakeLists.txt").write_text(
         'cmake_minimum_required(VERSION 3.20)\nset(COMPONENTS main)\n'
-        f'set(EXTRA_COMPONENT_DIRS {extra})\n'
         'include("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
 
 
@@ -79,8 +100,8 @@ def check_project(plan, stage):
     for name, part in plan["esp_idf"]["managed"].items():
         require(name in observed, f"managed component was omitted: {name}")
         row = observed[name]
-        require(Path(row["dir"]).resolve() == stage / part["root"] and
-                set(map(Path, row["sources"])) == {stage / path for path in part["sources"]},
+        require(Path(row["dir"]).resolve() == _directory(project, name) and
+                {Path(s).resolve() for s in row["sources"]} == {stage / path for path in part["sources"]},
                 f"managed component sources differ: {name}")
         for expected_key, key in (("requires", "reqs"), ("priv_requires", "priv_reqs")):
             require(set(row[key]) == set(part[expected_key]), f"managed component dependencies differ: {name}")

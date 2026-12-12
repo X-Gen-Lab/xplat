@@ -68,3 +68,47 @@ class ComponentPlan(unittest.TestCase):
         path.write_text("# CONFIG_X is not set\nCONFIG_X=y\n")
         with self.assertRaisesRegex(ValueError, "duplicate.*CONFIG_X"):
             kconfig_values(path)
+
+    def test_managed_edges_have_header_and_link_owners(self):
+        from xplat_engine.backends.inputs import compiler_inputs, check_symbol_dependencies
+        part = lambda key, deps: dict(sources=[key + ".c"], headers=[key + ".h"], requires=deps, priv_requires=[])
+        plan = {"modules": ["lib", "app"], "module_graph": {"lib": [], "app": ["lib"]},
+                "application": "app", "packages": {"lib": part("lib", []), "app": part("app", [])},
+                "esp_idf": {"components": {"main": part("app", ["a__b"]), "xp_lib": part("lib", [])},
+                            "managed": {"a__b": part("a", ["b__c"]), "b__c": part("b", [])}},
+                "headers": ["lib.h", "app.h", "a.h", "b.h"], "sources": ["lib.c", "app.c", "a.c", "b.c"]}
+        access = compiler_inputs(plan, self.root)
+        self.assertNotIn(self.root / "a.h", access["lib.c"])
+        self.assertNotIn(self.root / "app.h", access["b.c"])
+        self.assertIn(self.root / "b.h", access["app.c"])
+        check_symbol_dependencies(plan, [("b.c", "encode", "strong"), ("a.c", "encode", "U")])
+        with self.assertRaisesRegex(ValueError, "without a dependency"):
+            check_symbol_dependencies(plan, [("a.c", "encode", "strong"), ("lib.c", "encode", "U")])
+
+    def test_offline_registry_metadata_and_bytes(self):
+        import hashlib
+        from xplat_engine.model.idf import verify_metadata, verify_registry
+        files = {}
+        checks = []
+        identity = hashlib.sha256()
+        for file in ["CMakeLists.txt", "LICENSE", "lib.c"]:
+            (self.root / file).write_text(file)
+            files[file] = hashlib.sha256(file.encode()).hexdigest()
+            identity.update((file + files[file]).encode())
+            checks.append(dict(path=file, size=len(file), hash=files[file]))
+        (self.root / "CHECKSUMS.json").write_text(json.dumps(
+            dict(files=checks, version="1.0", algorithm="sha256", created_at="fixture")))
+        (self.root / ".component_hash").write_text(identity.hexdigest())
+        for file in ["CHECKSUMS.json", ".component_hash"]:
+            files[file] = hashlib.sha256((self.root / file).read_bytes()).hexdigest()
+        vendor = dict(component_hash=identity.hexdigest(), source=dict(type="service", registry_url="https://example.org"),
+                      version="1.2.3")
+        row = dict(vendor, sources=["lib.c"], files=files, licenses=["LICENSE"], requires=[], priv_requires=[])
+        verify_metadata("a__b", row, vendor)
+        verify_registry(self.root, row)
+        for changes in [dict(version="2.0.0"), dict(source={}), dict(licenses=["lib.c"]), dict(requires=[{}])]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                verify_metadata("a__b", dict(row, **changes), vendor)
+        files["lib.c"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "checksums differ"):
+            verify_registry(self.root, row)

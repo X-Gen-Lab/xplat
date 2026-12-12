@@ -120,6 +120,7 @@ host/src/xplat_engine/model/device_binding.py
 host/src/xplat_engine/model/fixture.py
 host/src/xplat_engine/model/flash.py
 host/src/xplat_engine/model/hardware.py
+host/src/xplat_engine/model/idf.py
 host/src/xplat_engine/model/manifest.py
 host/src/xplat_engine/model/modules.py
 host/src/xplat_engine/model/native_sdk.py

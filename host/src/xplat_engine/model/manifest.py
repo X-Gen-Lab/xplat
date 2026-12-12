@@ -98,10 +98,10 @@ def _parse_document(raw, suffix, owner):
         raise ProjectError(f"{owner}: {error}") from error
 
 
-def read_document(path):
+def read_document(path, *, format_suffix=None):
     """Read a JSON or optional safe YAML manifest, rejecting duplicate keys."""
     path = Path(path)
-    return _parse_document(path.read_bytes(), path.suffix.lower(), path)
+    return _parse_document(path.read_bytes(), format_suffix or path.suffix.lower(), path)
 
 
 def read_object(path):
