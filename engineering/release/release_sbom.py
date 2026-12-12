@@ -40,6 +40,10 @@ from engineering.release.release_coverage import C_SOURCES, MIN_PERCENT, PYTHON_
 
 COVERAGE = {**dict.fromkeys(PYTHON_MODULES, "branches"), **dict.fromkeys(C_SOURCES, "lines")}
 BUILD_INPUTS = set(BUILD_FILES)
+NATIVE_SDKS = {
+    "esp32s3-idf": ("ESP-IDF", "https://github.com/espressif/esp-idf.git"),
+    "zephyr-native": ("Zephyr", "https://github.com/zephyrproject-rtos/zephyr.git"),
+}
 
 
 def sha(data):
@@ -161,9 +165,10 @@ def check_distributions(src, wheel, sdist):
         meta = BytesParser().parsebytes(raw)
         require(meta["Name"] == "xplat-engine" and meta["Version"] == src.layout.version, "incorrect distribution metadata")
     require(files["PKG-INFO"] == wheel[info + "METADATA"], "wheel/sdist metadata drift")
+    return files
 
 
-def native_python_dependencies(inv, proof, target, revision, records, lock):
+def native_dependencies(inv, proof, target, revision, records, lock):
     tools = lock["tools"]
     packages = tools["python_distributions"]
     require(isinstance(packages, list) and packages and all(isinstance(p, dict)
@@ -176,6 +181,16 @@ def native_python_dependencies(inv, proof, target, revision, records, lock):
     inv.relations.add((proof, "CONTAINS", target_id))
     for name, raw in records.items():
         inv.file(f"verification/matrix/{target}/{name}", raw, target_id)
+
+    name, url = NATIVE_SDKS[target]
+    sdk = tools["sdk"]
+    commit = sdk["commit"]
+    require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit),
+            f"{target}: invalid native SDK identity")
+    sdk_id = inv.pkg("NativeSDK", url + "@" + commit, name, commit,
+                     location=f"git+{url}@{commit}",
+                     details="Native SDK source locked for model verification. See its platform.lock for Git links.")
+    inv.relations.add((sdk_id, "BUILD_DEPENDENCY_OF", target_id))
 
     seen = set()
     for package in packages:
@@ -226,7 +241,7 @@ def check_proof(src, members, inv, proof):
             # The reviewed Git tree identifies the historical format, independently of receipt fields.
             validate_native_records(target, row, records, src.commit, src.blob, legacy=legacy)
             if not legacy:
-                native_python_dependencies(inv, proof, target, src.commit, records, lock)
+                native_dependencies(inv, proof, target, src.commit, records, lock)
         else:
             example, firmware = targets[target]
             if not legacy:
@@ -425,7 +440,11 @@ def generate(revision, assets, destination):
         packages[a] = inv.pkg("Asset", a, a, names.product_version if a == names.product else names.version, digest=sha(snapshots[a]))
         inv.relations.add(("SPDXRef-DOCUMENT", "DESCRIBES", packages[a]))
         inv.relations.add((packages[a], "GENERATED_FROM", origin))
-    check_distributions(src, read_zip(snapshots[names.wheel]), snapshots[names.sdist])
+    wheel_files = read_zip(snapshots[names.wheel])
+    sdist_files = check_distributions(src, wheel_files, snapshots[names.sdist])
+    for prefix, name, files in (("wheel", names.wheel, wheel_files), ("sdist", names.sdist, sdist_files)):
+        for path, data in files.items():
+            inv.file(f"{prefix}/{path}", data, packages[name])
     proof = read_zip(snapshots[names.proof])
     matrix = check_proof(src, proof, inv, packages[names.proof])
     sdk_files = unpack_sdk(snapshots[names.sdk], names.sdk.removesuffix(".tar.gz"))
