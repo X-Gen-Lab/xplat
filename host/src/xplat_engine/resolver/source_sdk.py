@@ -8,6 +8,15 @@ from xplat_engine.model.native_sdk import source_sdk
 from xplat_engine.resolver.cortex_layout import partition_layout, linker_script
 
 
+def _cube_selection(spec, requests):
+    groups = {key: strings(spec[key], "Cube " + key) for key in ("hal", "ll")}
+    for owner, request in sorted(requests.items()):
+        for group, modules in request.items():
+            require(group in groups, f"{owner}: unsupported Cube SDK group {group}")
+            groups[group].update(modules)
+    return {key: sorted(value) for key, value in groups.items()}
+
+
 def _cube_modules(spec, root, family, generated):
     # Match the selected upstream template, including its clock and callback defaults.
     required = {"gpio", "rcc", "cortex", "pwr", "flash"}
@@ -41,7 +50,7 @@ def _cube_modules(spec, root, family, generated):
     return sources
 
 
-def _cube(target, project, hw, inputs, files, search, support, packages, root, identity):
+def _cube(target, project, hw, inputs, files, search, support, packages, root, identity, requests):
     data = target.data
     spec = data["source_sdk"]
     fields(spec, {"adapter", "id", "hal", "ll", "ram"}, "Cube SDK", {"revision"})
@@ -65,7 +74,8 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
         support["linker"] = layout_key
     sources = [f"device/Source/Templates/gcc/startup_{device.lower()}.s",
                f"device/Source/Templates/system_{family}.c"]
-    sources += _cube_modules(spec, root, family, generated)
+    selected = _cube_selection(spec, requests)
+    sources += _cube_modules(selected, root, family, generated)
     require(len(set(sources)) == len(sources), "duplicate SDK translation unit")
     for folder in ("core/CMSIS/Core/Include", "device/Include", "hal/Inc"):
         search.add("sdk/" + folder)
@@ -87,7 +97,7 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     files["headers"].sort()
     search.add("generated")
     flags = ["-ffreestanding", "-DXPLAT_CUBE", "-D" + device, "-DUSE_HAL_DRIVER"]
-    if spec["ll"]:
+    if selected["ll"]:
         flags.append("-DUSE_FULL_LL_DRIVER")
     if data["domain"] == "freertos":
         from xplat_engine.model.freertos import cortex_kernel
@@ -112,13 +122,17 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
 ADAPTERS = {"stm32cube": _cube}
 
 
-def bind_sdk(target, project, hw, inputs, files, search, support, packages):
+def bind_sdk(target, project, hw, inputs, files, search, support, packages, requests):
     spec = target.data["source_sdk"]
     require(target.data["backend"] == "gnu" and target.data.get("owner", "platform-owned") == "platform-owned"
             and "hardware" in hw, "source SDK requires platform-owned GNU hardware")
     require(isinstance(spec, dict) and isinstance(spec.get("id"), str)
             and isinstance(spec.get("adapter"), str) and spec["adapter"] in ADAPTERS, "invalid source SDK adapter")
+    for owner, request in requests.items():
+        require(request["adapter"] == spec["adapter"], f"{owner}: incompatible source SDK adapter")
+    requested = {owner: request["modules"] for owner, request in requests.items()}
     root, identity = source_sdk(spec["id"], inputs.roots["platform"])
-    result = ADAPTERS[spec["adapter"]](target, project, hw, inputs, files, search, support, packages, root, identity)
+    result = ADAPTERS[spec["adapter"]](target, project, hw, inputs, files, search, support, packages, root, identity,
+                                       requested)
     result["source_sdk"] = {"schema": 1, "id": spec["id"], "identity": identity, "adapter": spec["adapter"]}
     return result

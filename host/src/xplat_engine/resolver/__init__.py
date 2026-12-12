@@ -194,9 +194,12 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     if "layout" in project and "source_sdk" not in target_spec:
         raise ProjectError("layout requires a source SDK target")
     sdk = {}
+    sdk_requests = {m.data["id"]: m.data["source_sdk"] for m in modules if "source_sdk" in m.data}
+    if sdk_requests and "source_sdk" not in target_spec:
+        raise ProjectError(f"{sorted(sdk_requests)} require a source SDK target")
     if "source_sdk" in target_spec:
         from xplat_engine.resolver.source_sdk import bind_sdk
-        sdk = bind_sdk(desc, project, product_hardware, inputs, files, search, support, packages)
+        sdk = bind_sdk(desc, project, product_hardware, inputs, files, search, support, packages, sdk_requests)
     archives = []
     if target_spec.get("archives"):
         from xplat_engine.model.archive_inputs import resolve_archives

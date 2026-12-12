@@ -161,6 +161,8 @@
     },
     "module": {
       "type": "object",
+      "if": {"required": ["source_sdk"]},
+      "then": {"properties": {"kind": {"const": "provider"}}, "not": {"required": ["esp_idf"]}},
       "additionalProperties": false,
       "required": [
         "schema",
@@ -190,6 +192,21 @@
         "version": {
           "type": "string",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "source_sdk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adapter", "modules"],
+          "properties": {
+            "adapter": {"$ref": "#/$defs/id"},
+            "modules": {
+              "type": "object", "minProperties": 1,
+              "propertyNames": {"$ref": "#/$defs/id"},
+              "additionalProperties": {
+                "type": "array", "uniqueItems": true, "minItems": 1, "items": {"$ref": "#/$defs/id"}
+              }
+            }
+          }
         },
         "esp_idf": {
           "type": "object", "additionalProperties": false,
