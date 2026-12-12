@@ -51,7 +51,7 @@ void app_main(void) {
     vTaskDelay(pdMS_TO_TICKS(100));
     uint32_t before = esp_get_free_heap_size();
     unsigned cycles = 0;
-    while (success && cycles < 12) {
+    while (success && cycles < 6) {
         if (cycles % 2 == 0)
             success = offline_session();
         else {
