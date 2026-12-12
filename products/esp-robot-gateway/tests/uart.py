@@ -1,17 +1,13 @@
 """Bridge live Linux UDP peers to a gateway UART in the ESP QEMU model."""
 import argparse
 from hashlib import sha256
-import importlib.util
 import json
 from pathlib import Path
 import socket
 import struct
 import subprocess
 
-
-def check(condition, problem):
-    if not condition:
-        raise RuntimeError(problem)
+from model_support import check, check_generation, load_probe
 
 
 def receive(uart, size):
@@ -62,19 +58,6 @@ def relay(peer, uart, vectors, observations):
         raise RuntimeError(f"trailing UART bytes or EOF: {extra!r}")
 
 
-def check_generation(folder, source_hash):
-    """Check file consistency of a trusted local XPlat build before use."""
-    manifest = json.loads((folder / "manifest.json").read_bytes())
-    check(manifest["format"] == "xplat-build-image-v2", "unexpected image format")
-    for name, expected in manifest["files"].items():
-        file = folder / name
-        check(file.name == name and not file.is_symlink() and sha256(file.read_bytes()).hexdigest() == expected,
-              f"invalid image member {name}")
-    ir = json.loads((folder / "build-ir.json").read_bytes())
-    check(ir["inputs"]["project/gateway/gateway.c"] == source_hash, "different gateway source")
-    return manifest["files"]["app.elf"]
-
-
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
@@ -85,9 +68,7 @@ def main():
     parser.add_argument("--rom", required=True, type=Path)
     parser.add_argument("--probe", type=Path, default=here.parents[2] / "platform/providers/native/esp-idf/tests/qemu_probe.py")
     args = parser.parse_args()
-    spec = importlib.util.spec_from_file_location("qemu_probe", args.probe)
-    model = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(model)
+    model = load_probe(args.probe)
     peer, esp = args.peer.resolve(strict=True), args.evidence.resolve(strict=True)
     shared = sha256((here.parent / "gateway/gateway.c").read_bytes()).hexdigest()
     identities = {"shared_source": shared, "peer": check_generation(peer, shared),
