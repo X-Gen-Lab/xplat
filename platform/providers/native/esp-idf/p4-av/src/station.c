@@ -228,8 +228,12 @@ static esp_err_t sample(xp_idf_capture* result) {
     enabled = true;
     status = i2s_channel_read(rx, samples, sizeof samples, &read, 250);
     esp_err_t cleanup = i2s_channel_disable(rx);
-    if (cleanup != ESP_OK)
+    if (cleanup != ESP_OK) {
+        /* Preserve the stop fault even if release_audio can subsequently
+         * drain the channel. Reuse requires a fresh station after reset. */
+        quarantine = true;
         return cleanup;
+    }
     enabled = false;
     if (status != ESP_OK)
         return status;

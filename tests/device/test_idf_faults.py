@@ -17,16 +17,17 @@ class IDFProviderFaults(unittest.TestCase):
     def exercise(self, provider, source, headers):
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
+            name = provider.replace("-", "_")
             for header in ("esp_err.h", *headers):
                 path = work / header
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(f'#include "{provider}_double.h"\n', encoding="ascii")
-            include = [work, DOUBLES, PROVIDERS / provider / "include",
+                path.write_text(f'#include "{name}_double.h"\n', encoding="ascii")
+            include = [work, DOUBLES, PROVIDERS / provider / "include", PROVIDERS / provider / "src",
                        *(ROOT / "platform/contracts" / name for name in ("core", "execution", "time", "io"))]
             exe = work / provider
             command = ["cc", "-std=c99", "-Wall", "-Wextra", "-Werror",
                        *[f"-I{path}" for path in include], str(PROVIDERS / provider / "src" / source),
-                       str(DOUBLES / f"{provider}.c"), "-o", str(exe)]
+                       str(DOUBLES / f"{name}.c"), "-o", str(exe)]
             subprocess.run(command, check=True, cwd=work, timeout=30)
             result = subprocess.run([exe], cwd=work, text=True, capture_output=True, timeout=10)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -40,3 +41,8 @@ class IDFProviderFaults(unittest.TestCase):
     def test_partial_driver_start_timeout_and_release_retry(self):
         self.exercise("io", "io.c", ["driver/gpio.h", "driver/i2c_master.h", "driver/ledc.h",
                                      "driver/spi_master.h", "driver/uart.h", "freertos/FreeRTOS.h", "soc/soc_caps.h"])
+
+    def test_p4_partial_start_usb_timeout_and_stop_failure(self):
+        self.exercise("p4-av", "station.c", ["driver/i2s_std.h", "driver/sdmmc_host.h", "esp_intr_alloc.h",
+                                             "esp_timer.h", "freertos/FreeRTOS.h", "sd_pwr_ctrl_by_on_chip_ldo.h",
+                                             "sdmmc_cmd.h", "usb/usb_host.h"])

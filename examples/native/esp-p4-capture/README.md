@@ -7,8 +7,10 @@
 ```sh
 python xplat.py resolve --project examples/native/esp-p4-capture/project.json
 python xplat.py build --project examples/native/esp-p4-capture/project.json
-python -m unittest tests.device.test_idf_instances
+python -m unittest tests.device.test_idf_instances tests.device.test_idf_faults
 ```
+
+受控测试运行实际工位控制器，注入 I²S 参数初始化失败、短读和停机失败、SDMMC 主机部分初始化、卡初始化失败、USB 枚举超时和异步释放。一次停机失败后，即使清理重试成功，工位仍拒绝重新初始化。该测试用替身替代图像转发，只能验证进入转发之前的状态和资源释放。CSI、ISP、DMA 与 DSI 由真实 P4 构建和链接另行核对，图像和缓存一致性需实板验证。
 
 ## 工装与证据
 
