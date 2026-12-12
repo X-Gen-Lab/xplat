@@ -2,7 +2,6 @@
 """Assemble a software candidate from an immutable revision or promote its verified assets."""
 import argparse
 from hashlib import sha256
-from importlib.metadata import version
 import json
 import os
 from pathlib import Path
@@ -17,7 +16,8 @@ if not __package__:
     checkout = Path(__file__).resolve().parents[2]
     sys.path[:0] = [str(checkout), str(checkout / "host/src")]
 
-from engineering.release.release_layout import Source, build_sdk, platform_sources, sdk_sources, summaries, target_evidence, unpack_sdk
+from engineering.release.release_layout import (PACKAGING_LOCK, Source, build_sdk, packaging_versions,
+                                                platform_sources, sdk_sources, summaries, target_evidence, unpack_sdk)
 from engineering.release.release_matrix import encoded
 from engineering.release.release_sbom import generate
 
@@ -114,6 +114,7 @@ def release(revision, destination, native):
                                   cwd=ROOT, text=True).strip()
     epoch = int(subprocess.check_output(["git", "show", "-s", "--format=%ct", rev], cwd=ROOT))
     env = dict(os.environ, SOURCE_DATE_EPOCH=str(epoch), PIP_NO_INDEX="1", PYTHONHASHSEED="0", TZ="UTC")
+    env["XPLAT_PACKAGING_PYTHON"] = str(Path(env.get("XPLAT_PACKAGING_PYTHON", sys.executable)).absolute())
     destination = destination.resolve()
     native = native.resolve()
     if not native.is_dir():
@@ -140,17 +141,23 @@ def assemble(work, native):
     source = Source("HEAD")
     rev, names, epoch = source.commit, source.layout, source.epoch
     env = dict(os.environ)
+    env["PIP_CONFIG_FILE"] = os.devnull
+    packaging = Path(env.get("XPLAT_PACKAGING_PYTHON", sys.executable))
+    locked_tools = source.blob(PACKAGING_LOCK)
+    run([packaging, "-I", "engineering/ci/ci/native-python-inputs.py", "--verify-installed", PACKAGING_LOCK], src, env)
+    packaging_version = subprocess.check_output([packaging, "-I", "-c",
+        "import sys; print(sys.version.split()[0])"], env=env, text=True).strip()
     assets, evidence = work / "assets", work / "proof"
     assets.mkdir()
     evidence.mkdir()
-    run([sys.executable, "-m", "build", "--no-isolation", "--sdist", "--outdir", assets], src, env)
+    run([packaging, "-I", "-m", "build", "--no-isolation", "--sdist", "--outdir", assets], src, env)
     sdist, = assets.glob("*.tar.gz")
-    run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--no-index",
+    run([packaging, "-I", "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--no-index",
          "--no-cache-dir", "--wheel-dir", assets, sdist], work, env)
     wheel, = assets.glob("*.whl")
     venv = work / "venv"
     run([sys.executable, "-m", "venv", "--without-pip", venv], work, env)
-    run([sys.executable, "-m", "pip", "--python", venv / "bin/python", "install", "--no-index",
+    run([packaging, "-I", "-m", "pip", "--python", venv / "bin/python", "install", "--no-index",
          "--no-deps", wheel], work, env)
     consumer_env = {k: v for k, v in env.items() if k not in {"XPLAT_ROOT", "PYTHONPATH"}}
     cli, product, product_out = venv / "bin/xplat", work / names.product_id / "product.json", work / "robot-out"
@@ -177,8 +184,8 @@ def assemble(work, native):
     product_receipt = {"archive_sha256": sha256(product_asset.read_bytes()).hexdigest(), "images": len(images),
                        "verified_from_installed_wheel": True}
     (evidence / "distribution-toolchain.json").write_bytes(encoded({
-        "source_date_epoch": epoch, "wheel_umask": "022", "python": sys.version.split()[0],
-        "packages": {pkg: version(pkg) for pkg in ("build", "pip", "setuptools", "wheel")}}))
+        "source_date_epoch": epoch, "wheel_umask": "022", "python": packaging_version,
+        "package_lock_sha256": sha256(locked_tools).hexdigest(), "packages": packaging_versions(locked_tools)}))
     (evidence / "sdk-consumer.json").write_bytes(encoded(sdk_receipt))
     (evidence / "platform-consumer.json").write_bytes(encoded(platform_receipt))
     (evidence / "product-consumer.json").write_bytes(encoded(product_receipt))

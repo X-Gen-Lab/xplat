@@ -87,8 +87,12 @@ for pair in zephyr:zephyr-native esp-idf:esp32s3-idf; do
         python3 engineering/release/release_matrix.py --capture-native "$target" --out "$work/receipts/$target"
     )
 done
-python3 engineering/release/software_release.py --revision HEAD --out "$work/candidate" --native-evidence "$work/receipts"
+bash engineering/ci/ci/release-python.sh "$work/release-python" "$work/release-wheel-cache"
+XPLAT_PACKAGING_PYTHON="$work/release-python/bin/python" \
+    python3 engineering/release/software_release.py --revision HEAD --out "$work/candidate" --native-evidence "$work/receipts"
 ```
+
+发行组装用独立的打包解释器运行 PEP 517 和 pip。该环境验证锁定的 wheel 摘要和实装版本，组装阶段使用本地输入。启用 `PIP_NO_INDEX=1` 后，预备脚本从 `PIP_FIND_LINKS` 或已有缓存读取已核验的 wheel。验证包记录打包 Python 版本、已验证的包版本和打包锁摘要。[发行打包锁](../../engineering/ci/ci/release-python.txt)
 
 每次 `--capture-native` 都从当前 Git 提交冷检出，在仓外工程实际编译、运行模型并写回执。传入 `--current` 时，会逐项比对已有输出与新观测。每条 CI 重建链使用各自构建器产生的原生回执。复验已发 v0.4.0 的历史算法可在其标签检出下使用当时的[迁移与复建说明](../releases/0.4.0.md)。
 

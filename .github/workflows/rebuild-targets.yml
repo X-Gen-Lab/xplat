@@ -119,10 +119,14 @@ jobs:
             echo 'The pinned engineering workflow must run all applicable tests' >&2
             exit 1
           fi
+      - name: Prepare the pinned release packaging tools
+        shell: bash
+        run: bash engineering/ci/ci/release-python.sh "$RUNNER_TEMP/release-python" "$RUNNER_TEMP/release-wheel-cache"
       - name: Build the software candidate from an immutable checkout
         shell: bash
         env:
           RECEIPT_PREFIX: native-${{ inputs.builder }}
+          XPLAT_PACKAGING_PYTHON: ${{ runner.temp }}/release-python/bin/python
         run: |
           set -euo pipefail
           receipts="$RUNNER_TEMP/native-evidence"

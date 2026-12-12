@@ -30,7 +30,8 @@ from xplat_engine.model.build import IR_FORMAT, LOCK_FORMAT
 from xplat_engine.verification.notices import gnu_linked_files, sdcc_linked_objects
 from xplat_engine.product import canonical_json, load_product, verify_snapshot
 
-from engineering.release.release_layout import Source, platform_sources, sdk_sources, summaries, target_evidence, unpack_sdk
+from engineering.release.release_layout import (PACKAGING_LOCK, Source, packaging_versions, platform_sources,
+                                                sdk_sources, summaries, target_evidence, unpack_sdk)
 from engineering.release.release_matrix import NATIVE, RECORDS, RISCV, TARGETS, encoded, validate_native_records, validate_tested_inventory
 from host.packaging.xplat_dist import BUILD_FILES, WHEEL_METADATA_INPUTS, wheel_path
 
@@ -466,8 +467,14 @@ def generate(revision, assets, destination):
             "invalid relocated platform consumer receipt")
     require(snapshots["release-notes.md"] == src.blob(names.notes), "release notes differ from source")
     tools = json_data(proof["distribution-toolchain.json"])
-    require(tools["source_date_epoch"] == src.epoch and tools["wheel_umask"] == "022" and
-            set(tools["packages"]) == {"build", "pip", "setuptools", "wheel"}, "incomplete distribution tool lock")
+    require(tools["source_date_epoch"] == src.epoch and tools["wheel_umask"] == "022",
+            "incomplete distribution tool lock")
+    if src.git("ls-tree", src.commit, PACKAGING_LOCK):
+        build_lock = src.blob(PACKAGING_LOCK)
+        require(tools["package_lock_sha256"] == sha(build_lock) and tools["packages"] == packaging_versions(build_lock),
+                "distribution packages differ from the committed packaging lock")
+    else:
+        require(set(tools["packages"]) == {"build", "pip", "setuptools", "wheel"}, "incomplete distribution tool lock")
     for tool, version in {"Python": tools["python"], **tools["packages"]}.items():
         require(isinstance(version, str) and version.strip(), "missing distribution tool version")
         tool_id = inv.pkg("PackagingTool", tool + version, tool, version)

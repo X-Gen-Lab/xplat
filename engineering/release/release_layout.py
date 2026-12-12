@@ -11,10 +11,17 @@ import sys
 import tarfile
 
 CHECKOUT = Path(__file__).resolve().parents[2]
+PACKAGING_LOCK = "engineering/ci/ci/release-python.txt"
 if not __package__:
     sys.path[:0] = [str(CHECKOUT), str(CHECKOUT / "host/src")]
 
 from xplat_engine.verification.receipts import validate_report
+
+
+def packaging_versions(raw):
+    """Read the package versions from a locked requirements file."""
+    return dict(line.split()[0].split("==", 1) for line in raw.decode().splitlines()
+                if line.strip() and not line.startswith("#"))
 
 
 @dataclass(frozen=True)
