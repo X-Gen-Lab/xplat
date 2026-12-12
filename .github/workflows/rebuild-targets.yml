@@ -114,8 +114,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          XPLAT_STYLE_BASE=v0.4.0 bash engineering/ci/check.sh 2>&1 | tee "$RUNNER_TEMP/engineering.log"
-          if grep -E ' \.\.\. skipped |^OK \(skipped=' "$RUNNER_TEMP/engineering.log"; then
+          XPLAT_REQUIRE_ALL_TESTS=1 XPLAT_STYLE_BASE=v0.4.0 bash engineering/ci/check.sh 2>&1 | tee "$RUNNER_TEMP/engineering.log"
+          if grep -E ' \.\.\. (skipped|expected failure)|^OK \([^)]*(skipped|expected failures)=' "$RUNNER_TEMP/engineering.log"; then
             echo 'The pinned engineering workflow must run all applicable tests' >&2
             exit 1
           fi

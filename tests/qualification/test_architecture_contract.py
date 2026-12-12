@@ -1,6 +1,7 @@
 """Exercise the repository policy at its checkout entry point."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -13,10 +14,12 @@ CHECK = ROOT / "engineering/quality/check_architecture.py"
 HOST = "host/src/xplat_engine"
 INVENTORY = "host/packaging/files.txt"
 RUNNER = "engineering/ci/check.sh"
+DISCOVERY = "python3 engineering/quality/test_discovery.py"
 EXCEPTIONS = "engineering/quality/exceptions.json"
 ADR = "docs/decisions/0001-fixture-constraint.md"
 HEADER = "platform/contracts/core/status.h"
 CONTRACT = "platform/contracts/core/component.json"
+ONE_TEST = "import unittest\nclass Fixture(unittest.TestCase):\n    def test_one(self):\n        self.assertEqual(1, 1)\n"
 
 
 def module(name, **fields):
@@ -42,8 +45,10 @@ class ArchitectureContractTests(unittest.TestCase):
             self.write(path, text)
         for path in ("README.md", "examples/README.md", "products/example/README.md", "licenses/local.txt", ADR):
             self.write(path, "Architecture test fixture.\n")
-        self.write("tests/test_example.py", "import unittest\n")
-        self.write(RUNNER, "python3 -m unittest discover -s tests -v\n")
+        self.write("tests/test_example.py", ONE_TEST)
+        self.write(RUNNER, f"{DISCOVERY} -s tests -v\n")
+        for schema in (ROOT / "platform/schemas").glob("*.schema.json"):
+            self.write(f"platform/schemas/{schema.name}", schema.read_text())
         self.write(CONTRACT, module("contract.core", headers=["status.h"]))
         self.write(HEADER, "#include <stdint.h>\n")
         self.write(INVENTORY, self.inventory(HEADER, CONTRACT))
@@ -107,6 +112,10 @@ class ArchitectureContractTests(unittest.TestCase):
         self.write(f"{HOST}/infrastructure/encoding.py", "from .. import resolver\n")
         self.refuses("cannot depend on xplat_engine.resolver", "Host import cycle")
 
+    def test_refuses_duplicate_python_module_identity(self):
+        self.write(f"{HOST}/infrastructure/encoding/__init__.py", "")
+        self.refuses("duplicate Host module identity xplat_engine.infrastructure.encoding")
+
     def test_refuses_boundary_escape_and_bad_pinned_hardware_references(self):
         self.write("platform/hardware/socs/demo.json", {"kind": "soc", "core": "../cores/missing.json"})
         self.write("platform/components/sample/component.json",
@@ -136,22 +145,56 @@ class ArchitectureContractTests(unittest.TestCase):
         self.write("platform/components/sample/component.json", module("sample", sources=["../shared/sample.c"]))
         self.refuses("sources must be owned by the declaring module")
 
+    def test_refuses_unowned_platform_source_and_unknown_manifest_fields(self):
+        self.write("platform/components/orphan/sample.c", "int sample(void) { return 0; }\n")
+        self.write("platform/components/sample/component.json", module("sample", unknown=1))
+        self.write("platform/schemas/invalid.schema.json",
+                   {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "nonexistent"})
+        self.refuses("Platform input has no owning declaration", "invalid public declaration",
+                     "'nonexistent' is not valid")
+
     def test_distribution_closure_rejects_missing_formal_source_and_historical_input(self):
         self.write("engineering/history/replay.py", "")
         self.write(INVENTORY, "engineering/history/replay.py\n")
         self.refuses("belongs outside the formal distribution", "formal Host source missing from installation")
 
     def test_requires_a_discovery_pass_for_each_tracked_python_test(self):
-        self.write("tests/system/update/test_interruptions.py", "import unittest\n")
+        self.write("tests/system/update/test_interruptions.py", ONE_TEST)
         self.refuses("expected one unittest discovery pass, found 0")
         self.write("tests/host/__init__.py", "")
         self.refuses("set unittest -t . for test packages that shadow repository names: host")
-        self.write(RUNNER, "python3 -m unittest discover -s tests -t . -v\n"
-                   "python3 -m unittest discover -s tests/system/update -v\n")
+        self.write(RUNNER, f"{DISCOVERY} -s tests -t . -v\n"
+                   f"{DISCOVERY} -s tests/system/update -v\n")
         self.succeeds()
         self.write("tests/system/__init__.py", "")
         self.write("tests/system/update/__init__.py", "")
         self.refuses("expected one unittest discovery pass, found 2")
+
+    def test_discovery_checks_patterns_and_duplicate_commands(self):
+        self.write(RUNNER, f"{DISCOVERY} -s tests -p 'unmatched*.py' -v\n")
+        self.refuses("expected one unittest discovery pass, found 0")
+        command = f"{DISCOVERY} -s tests -v\n"
+        self.write(RUNNER, command * 2)
+        self.refuses("expected one unittest discovery pass, found 2")
+
+    def test_discovery_refuses_empty_and_expected_failure_in_pinned_run(self):
+        for name in ("test_discovery.py", "check_architecture.py", "host_dependencies.py", "platform_dependencies.py"):
+            self.write(f"engineering/quality/{name}", (CHECK.parent / name).read_text())
+        command = [sys.executable, self.root / "engineering/quality/test_discovery.py", "-s", "tests", "-v"]
+        def own_run():
+            self.git("add", "-A")
+            return subprocess.run(command, cwd=self.root, capture_output=True, text=True,
+                                  env=dict(os.environ, XPLAT_REQUIRE_ALL_TESTS="1"))
+        self.assertEqual(own_run().returncode, 0)
+        self.write("tests/test_example.py", "import unittest\nclass Fixture(unittest.TestCase):\n    pass\n")
+        empty = own_run()
+        self.assertEqual(empty.returncode, 1)
+        self.assertIn("discovered no test cases", empty.stderr)
+        self.write("tests/test_example.py", ONE_TEST.replace("    def", "    @unittest.expectedFailure\n    def")
+                   .replace("assertEqual(1, 1)", "assertEqual(1, 2)"))
+        failure = own_run()
+        self.assertEqual(failure.returncode, 1)
+        self.assertIn("Pinned qualification requires all discovered tests", failure.stderr)
 
     def test_accepts_only_the_pinned_bytes_at_a_legacy_path(self):
         fixture = "engineering/records/historical.log"

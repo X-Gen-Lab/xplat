@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Enforce tracked-source architecture constraints in a Git checkout."""
 import argparse
+from collections import Counter
 import hashlib
 import os
 from pathlib import Path, PurePosixPath
@@ -11,6 +12,7 @@ import sys
 
 from host_dependencies import PACKAGE, module_graph
 from platform_dependencies import check_platform, read_json
+from test_discovery import arguments as discovery_arguments, selected_tests, tracked_tests
 
 
 ROOTS = {"host", "platform", "examples", "products", "tests", "engineering", "docs", "licenses"}
@@ -182,34 +184,36 @@ def check_distribution(root, tracked, issues, exceptions):
 
 
 def check_test_discovery(root, tracked, issues):
-    roots = set()
+    selections = []
     tests = PurePosixPath("tests")
     collisions = sorted(name for name in ROOTS if tests / name / "__init__.py" in tracked)
+    runner = ["python3", "engineering/quality/test_discovery.py"]
+    parser = discovery_arguments()
+    parser.exit_on_error = False
     if CHECK_RUNNER in tracked:
         for line in (root / CHECK_RUNNER).read_text(encoding="utf-8").splitlines():
-            if not line.lstrip().startswith(("python3 -m unittest discover ", "python -m unittest discover ")):
+            if not line.lstrip().startswith(("python3 engineering/quality/test_discovery.py ",
+                                             "python3 -m unittest discover ", "python -m unittest discover ")):
                 continue
-            arguments = shlex.split(line, comments=True)
-            for switch in ("-s", "--start-directory"):
-                if switch in arguments and arguments.index(switch) + 1 < len(arguments):
-                    start = PurePosixPath(arguments[arguments.index(switch) + 1])
-                    roots.add(start)
-                    if start == tests and collisions:
-                        levels = {arguments[arguments.index(flag) + 1] for flag in ("-t", "--top-level-directory")
-                                  if flag in arguments and arguments.index(flag) + 1 < len(arguments)}
-                        if "." not in levels:
-                            issues.append(f"ARCH-26 {CHECK_RUNNER}: set unittest -t . for test packages that "
-                                          f"shadow repository names: {', '.join(collisions)}")
-    if tests not in roots:
+            words = shlex.split(line, comments=True)
+            if words[:2] != runner:
+                issues.append(f"ARCH-26 {CHECK_RUNNER}: use the checked unittest discovery runner")
+                continue
+            try:
+                selection = parser.parse_args(words[2:])
+            except (argparse.ArgumentError, SystemExit):
+                issues.append(f"ARCH-26 {CHECK_RUNNER}: invalid unittest discovery arguments")
+                continue
+            selections.append(selection)
+            if selection.start_directory == tests and collisions and selection.top_level_directory != PurePosixPath("."):
+                issues.append(f"ARCH-26 {CHECK_RUNNER}: set unittest -t . for test packages that "
+                              f"shadow repository names: {', '.join(collisions)}")
+    if not any(selection.start_directory == tests for selection in selections):
         issues.append(f"ARCH-26 {CHECK_RUNNER}: include a unittest discovery pass rooted at tests")
-    for path in sorted(tracked):
-        if not path.is_relative_to("tests") or not path.match("test_*.py"):
-            continue
-        discoverable = sum(all(parent / "__init__.py" in tracked for parent in path.parents
-                               if parent != start and parent.is_relative_to(start))
-                           for start in roots & set(path.parents))
-        if discoverable != 1:
-            issues.append(f"ARCH-26 {path}: expected one unittest discovery pass, found {discoverable}")
+    counts = Counter(path for selection in selections for path in selected_tests(tracked, selection))
+    for path in sorted(tracked_tests(tracked)):
+        if counts[path] != 1:
+            issues.append(f"ARCH-26 {path}: expected one unittest discovery pass, found {counts[path]}")
 
 
 def check(root):

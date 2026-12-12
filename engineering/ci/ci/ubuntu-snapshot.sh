@@ -12,7 +12,7 @@ case "$profile" in
       curl libicu74 libglib2.0-0t64 libfontconfig1
     )
     if [[ "$profile" == rebuild-first ]]; then
-      packages+=(g++ cmake pandoc graphviz clang-format-14 openssl)
+      packages+=(g++ cmake pandoc graphviz clang-format-14 openssl python3-jsonschema)
     fi
     ;;
   native)

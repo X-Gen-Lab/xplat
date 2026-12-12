@@ -108,7 +108,15 @@ def enclosing_layer(name):
 
 
 def module_graph(root, tracked, issues, exceptions):
-    sources = {module_name(path): path for path in tracked if path.is_relative_to(PACKAGE) and path.suffix == ".py"}
+    sources = {}
+    for path in sorted(tracked):
+        if not path.is_relative_to(PACKAGE) or path.suffix != ".py":
+            continue
+        name = module_name(path)
+        if name in sources:
+            issues.append(f"ARCH-04 {path}: duplicate Host module identity {name} also supplied by {sources[name]}")
+        else:
+            sources[name] = path
     edges = {name: set() for name in sources}
     for owner, path in sorted(sources.items()):
         layer = enclosing_layer(owner)

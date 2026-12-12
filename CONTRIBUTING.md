@@ -8,6 +8,8 @@ documents the original style reference.
 ## Local workflow
 
 Use Linux x86-64, Python 3.10+, GCC, GNU Make, Git and OpenSSL 3.
+Install `jsonschema` with Draft 2020-12 support in the Python environment used for engineering checks
+(`python3-jsonschema` with the system Python on Ubuntu 24.04).
 Select an XP task and create a branch such as `feat/XP-003-host-catalog`.
 In a new clone with no custom hooks, enable `git config core.hooksPath .githooks`.
 When existing hooks are in use, chain the two checked-in hooks through the

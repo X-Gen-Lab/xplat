@@ -4,13 +4,18 @@ from dataclasses import dataclass
 from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
+import math
 import posixpath
 from pathlib import PurePosixPath
 import re
 
+from jsonschema import Draft202012Validator, RefResolver
+from jsonschema.exceptions import RefResolutionError, SchemaError, ValidationError
+
 
 PLATFORM = PurePosixPath("platform")
 CATALOGS = {"components", "contracts", "providers"}
+PUBLIC_SCHEMAS = {"composition.schema.json", "hardware.schema.json", "product.schema.json"}
 STANDARD_HEADERS = set((
     "assert.h complex.h ctype.h errno.h fenv.h float.h inttypes.h iso646.h limits.h locale.h math.h "
     "setjmp.h signal.h stdarg.h stdbool.h stddef.h stdint.h stdio.h stdlib.h string.h tgmath.h time.h wchar.h wctype.h"
@@ -36,8 +41,16 @@ def invalid_number(number):
     raise ValueError(f"{number} is not a JSON number")
 
 
+def finite_float(number):
+    value = float(number)
+    if not math.isfinite(value):
+        raise ValueError(f"{number} is outside the finite JSON number range")
+    return value
+
+
 def read_json(path):
-    return json.loads(path.read_bytes(), object_pairs_hook=unique_keys, parse_constant=invalid_number)
+    return json.loads(path.read_bytes(), object_pairs_hook=unique_keys, parse_constant=invalid_number,
+                      parse_float=finite_float)
 
 
 def reference(owner, value):
@@ -98,6 +111,43 @@ def schema_pointers(documents, path, schema):
             raise ValueError(f"unresolved JSON Schema reference {value!r}") from error
         if not isinstance(candidate, (bool, dict)):
             raise ValueError(f"JSON Schema reference {value!r} does not identify a schema")
+
+
+class CheckoutSchemas(RefResolver):
+    def resolve_remote(self, uri):
+        raise ValueError(f"schema reference is absent from the checkout: {uri}")
+
+
+def schema_validators(root, documents, issues):
+    schemas = {path: value for path, value in documents.items()
+               if path.is_relative_to(PLATFORM / "schemas") and path.name.endswith(".schema.json")}
+    store = {(root / path).as_uri(): doc for path, doc in schemas.items()}
+    validators = {}
+    for name in sorted(PUBLIC_SCHEMAS - {path.name for path in schemas}):
+        issues.append(f"ARCH-02 platform/schemas/{name}: required public schema is missing")
+    for path, schema in schemas.items():
+        try:
+            Draft202012Validator.check_schema(schema)
+            schema_pointers(schemas, path, schema)
+            resolver = CheckoutSchemas((root / path).as_uri(), schema, store=store)
+            validators[path.name] = Draft202012Validator(schema, resolver=resolver)
+        except (AttributeError, KeyError, TypeError, ValueError, SchemaError) as error:
+            detail = error.message if isinstance(error, SchemaError) else str(error)
+            issues.append(f"ARCH-02 {path}: {detail}")
+    return validators
+
+
+def declaration_schema(path, value):
+    kind = value.get("kind")
+    if (path.name in {"component.json", "provider.json", "project.json"} or
+            kind in {"component", "provider", "target"} or path.is_relative_to(PLATFORM / "profiles")):
+        return "composition.schema.json"
+    if any(path.is_relative_to(PLATFORM / "hardware" / layer) for layer in
+           ("architectures", "cores", "socs", "parts", "boards")):
+        return "hardware.schema.json"
+    if kind == "product" or path.is_relative_to("products") and path.name == "product.json":
+        return "product.schema.json"
+    return None
 
 
 @dataclass(frozen=True)
@@ -176,6 +226,7 @@ def target_references(root, documents, path, value, tracked, directories):
         file = reference(path, archive["file"])
         if file not in tracked or hashlib.sha256((root / file).read_bytes()).hexdigest() != archive["sha256"]:
             raise ValueError(f"archive does not match the pinned digest: {file}")
+    return files["sources"] | files["headers"] | {reference(path, name) for name in value.get("files", {}).values()}
 
 
 def include_lines(source):
@@ -299,28 +350,40 @@ def external_modules(documents, issues):
 def check_platform(root, tracked, directories, issues, exceptions):
     documents = {}
     for path in sorted(tracked):
-        if not path.is_relative_to(PLATFORM) or path.suffix != ".json":
+        if not path.is_relative_to(PLATFORM) and not (path.parts[0] in {"examples", "products"} and
+                                                    path.name in {"project.json", "product.json"}):
+            continue
+        if path.suffix != ".json":
             continue
         try:
             value = read_json(root / path)
             if isinstance(value, dict):
                 documents[path] = value
-            elif path.name in {"component.json", "provider.json"} or path.parts[1] in {"hardware", "targets", "schemas"}:
+            elif path.name in {"component.json", "provider.json", "project.json", "product.json"} or path.parts[1] in {
+                    "hardware", "profiles", "targets", "schemas"}:
                 raise ValueError("expected a JSON object")
         except (OSError, ValueError) as error:
             issues.append(f"ARCH-02 {path}: {error}")
     modules = {}
+    declared_inputs = set()
+    validators = schema_validators(root, documents, issues)
     for path, value in documents.items():
+        validator = validators.get(declaration_schema(path, value))
+        if validator is not None:
+            try:
+                validator.validate(value)
+            except (RefResolutionError, ValidationError, ValueError) as error:
+                detail = error.message if isinstance(error, ValidationError) else str(error)
+                issues.append(f"ARCH-02 {path}: invalid public declaration: {detail}")
         try:
-            if path.name.endswith(".schema.json") and path.parts[1] == "schemas":
-                schema_pointers(documents, path, value)
             if path.name in {"component.json", "provider.json"} or value.get("kind") in {"component", "provider"}:
                 module = module_declaration(path, value, tracked, directories, exceptions)
                 if module.name in modules:
                     raise ValueError(f"duplicate module ID {module.name} already owned by {modules[module.name].path}")
                 modules[module.name] = module
-            if path.parts[1] == "targets":
-                target_references(root, documents, path, value, tracked, directories)
+                declared_inputs.update(module.files["sources"] | module.files["headers"])
+            if path.is_relative_to(PLATFORM / "targets"):
+                declared_inputs.update(target_references(root, documents, path, value, tracked, directories))
             kind = value.get("kind")
             if path.parts[1] == "hardware" and kind in HARDWARE_LINKS:
                 for field, parent in HARDWARE_LINKS[kind].items():
@@ -328,6 +391,13 @@ def check_platform(root, tracked, directories, issues, exceptions):
                         require_kind(documents, path, value[field], {parent})
         except (AttributeError, KeyError, TypeError, ValueError) as error:
             issues.append(f"ARCH-02 {path}: {error}")
+    for path in sorted(tracked - declared_inputs):
+        if not path.is_relative_to(PLATFORM) or path.parts[1] not in CATALOGS or path.suffix not in {
+                ".c", ".h", ".ld", ".s", ".S"}:
+            continue
+        direct_test = any(path.is_relative_to(module.path.parent / "tests") for module in modules.values())
+        if not direct_test:
+            issues.append(f"ARCH-07 {path}: Platform input has no owning declaration")
     check_module_edges(modules, external_modules(documents, issues), issues)
     check_contract_headers(root, tracked, modules, issues)
     check_owned_includes(root, tracked, modules, issues)

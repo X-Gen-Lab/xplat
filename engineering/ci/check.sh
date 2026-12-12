@@ -36,11 +36,12 @@ for run in first second; do
     python3 xplat.py test --project "$project" --locked --out-dir "$out"
     python3 xplat.py verify --require-test --out-dir "$out"
     python3 xplat.py package --project "$project" --locked --out-dir "$out"
+    python3 xplat.py verify --require-test --out-dir "$out"
 done
 cmp "$work/first/host/current/host-demo.zip" "$work/second/host/current/host-demo.zip"
 sha256sum "$work/first/host/current/host-demo.zip"
 
 make -C tests/device/runtime BUILD="$work/runtime" test
-python3 -m unittest discover -s tests -t . -v
-python3 -m unittest discover -s tests/system/models/update -v
+python3 engineering/quality/test_discovery.py -s tests -t . -v
+python3 engineering/quality/test_discovery.py -s tests/system/models/update -v
 python3 engineering/history/recovery.py regressions
