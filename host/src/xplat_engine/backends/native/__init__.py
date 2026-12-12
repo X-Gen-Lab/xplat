@@ -82,7 +82,7 @@ def build(plan, stage, prepared, tools, env):
     if native_config(plan)["framework"] == "esp-idf":
         check_elf(build_dir / "xplat_native.elf", tools["machine"])
         check_elf(build_dir / "bootloader/bootloader.elf", tools["machine"])
-        firmware.idf_images(build_dir, image)
+        firmware.idf_images(build_dir, image, python=tools["python"], env=native)
         map_file = build_dir / "xplat_native.map"
         bootloader = build_dir / "bootloader"
         audit_linker_inputs(bootloader / "bootloader.map", bootloader, stage, tools)

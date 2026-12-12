@@ -1,5 +1,7 @@
 """Collect IDF artifacts using the SDK's flash roles and physical size model."""
 import json
+import os
+import sys
 from pathlib import Path
 import re
 import shutil
@@ -10,7 +12,20 @@ from xplat_engine.model.build import read_json
 from xplat_engine.model.flash import capacity, validate_image, validate_layout
 
 
-def idf_images(build_dir, image):
+def flash_header(python, env, chip, settings):
+    # Numeric frequency codes vary by ROM (e.g. 80 MHz on C3 and C6).
+    # Ask the same esptool package that generated both boot images.
+    command = ("import sys; from esptool.targets import CHIP_DEFS; from esptool.cmds import FLASH_MODES;"
+               " chip,mode,size,freq=sys.argv[1:]; rom=CHIP_DEFS[chip];"
+               " print(bytes([FLASH_MODES[mode],rom.FLASH_SIZES[size] | rom.FLASH_FREQUENCY[freq]]).hex())")
+    result = subprocess.run([python, "-I", "-c", command, chip, settings["flash_mode"],
+                             settings["flash_size"], settings["flash_freq"]], env=env, capture_output=True, text=True)
+    require(result.returncode == 0 and re.fullmatch("[a-f0-9]{4}", result.stdout.strip()),
+            f"esptool cannot confirm SPI header for {chip}: {result.stderr[-250:]}")
+    return bytes.fromhex(result.stdout.strip())
+
+
+def idf_images(build_dir, image, *, python=None, env=None):
     args = read_json(build_dir / "flasher_args.json")
     config = read_json(build_dir / "config/sdkconfig.json")
     description = read_json(build_dir / "project_description.json")
@@ -20,7 +35,8 @@ def idf_images(build_dir, image):
     settings = dict(args["flash_settings"])
     if settings["flash_size"] == "keep":
         settings["flash_size"] = config["ESPTOOLPY_FLASHSIZE"]
-    require(settings.get("flash_mode") == config["ESPTOOLPY_FLASHMODE"] and
+    mode = "dout" if config.get("BOOTLOADER_FLASH_DC_AWARE") else config["ESPTOOLPY_FLASHMODE"]
+    require(settings.get("flash_mode") == mode and
             settings.get("flash_freq") == config["ESPTOOLPY_FLASHFREQ"],
             "flasher mode or clock differs from SDK configuration")
     roles = {}
@@ -58,8 +74,10 @@ def idf_images(build_dir, image):
     require(description["app_elf"] == "xplat_native.elf", "wrong application ELF")
     shutil.copyfile(build_dir / description["app_elf"], image / "app.elf")
     chip_id = config["IDF_FIRMWARE_CHIP_ID"]
-    validate_image((image / "bootloader.bin").read_bytes(), chip_id)
-    validate_image((image / "app.bin").read_bytes(), chip_id, app_elf_sha256=file_hash(image / "app.elf"))
+    header = flash_header(python or os.getenv("XPLAT_NATIVE_PYTHON", sys.executable), env, chip, settings)
+    validate_image((image / "bootloader.bin").read_bytes(), chip_id, spi_header=header)
+    validate_image((image / "app.bin").read_bytes(), chip_id, spi_header=header,
+                   app_elf_sha256=file_hash(image / "app.elf"))
     shutil.copyfile(build_dir.parent / "native-project/sdkconfig", image / "sdkconfig")
     (image / "flasher_args.json").write_bytes(encoded({"flash_settings": settings, "flash_files": flat}))
     (image / "flash-plan.json").write_bytes(encoded({"schema": 1, "chip": chip, "flash_settings": settings,

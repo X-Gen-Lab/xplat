@@ -67,15 +67,18 @@ class FlashLayout(unittest.TestCase):
             raw[-1] ^= byte
         raw.extend(hashlib.sha256(raw).digest())
         expected = data[144:176].hex()
-        validate_image(raw, 5, app_elf_sha256=expected)
+        validate_image(raw, 5, spi_header=b"\0\0", app_elf_sha256=expected)
         for chip, elf in [(5, None), (5, "0" * 64), (9, expected)]:
             with self.assertRaises(ValueError):
-                validate_image(raw, chip, app_elf_sha256=elf)
+                validate_image(raw, chip, spi_header=b"\0\0", app_elf_sha256=elf)
+        for spi in (b"\x02\x2f", b"\0\x1f", b"\xff\xff"):
+            with self.assertRaisesRegex(ValueError, "SPI"):
+                validate_image(raw, 5, spi_header=spi, app_elf_sha256=expected)
         for offset in (0, 1, 23, 29, 32, 90, -35, -33, -5):
             changed = bytearray(raw)
             changed[offset] ^= 1
             with self.subTest(offset=offset), self.assertRaises(ValueError):
-                validate_image(changed, 5, app_elf_sha256=expected)
+                validate_image(changed, 5, spi_header=b"\0\0", app_elf_sha256=expected)
         for truncated in [raw[:32], raw[:10], raw + b"extra"]:
             with self.assertRaises(ValueError):
-                validate_image(truncated, 5, app_elf_sha256=expected)
+                validate_image(truncated, 5, spi_header=b"\0\0", app_elf_sha256=expected)

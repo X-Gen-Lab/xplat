@@ -97,10 +97,11 @@ def validate_layout(entries, table, settings, raw_config):
     return rows
 
 
-def validate_image(raw, chip_id, *, app_elf_sha256=None):
+def validate_image(raw, chip_id, *, spi_header, app_elf_sha256=None):
     """Validate standard IDF images before packaging. Signed OTA has its own verifier."""
     require(len(raw) >= 24 and raw[0] == 0xe9 and 1 <= raw[1] <= 16 and raw[23] == 1,
             "missing ESP image header, segments or appended hash")
+    require(raw[2:4] == spi_header, "ESP image SPI mode, frequency or size mismatch")
     require(struct.unpack_from("<H", raw, 12)[0] == chip_id, "ESP image chip ID mismatch")
     position, checksum = 24, 0xef
     for index in range(raw[1]):
