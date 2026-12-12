@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.node",
+  "version": "1.0.0",
+  "sources": ["main.c"],
+  "headers": [],
+  "dependencies": [
+    "robot.gateway", "link.codec", "contract.core", "contract.io", "contract.time",
+    "contract.device", "contract.execution"
+  ],
+  "requires": {
+    "execution.work": 1, "transport.stream": 1, "time.monotonic": 1,
+    "gpio.activity": 1, "wire.link-v1.packet": 1
+  },
+  "provides": {},
+  "uses": []
+}
