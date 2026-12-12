@@ -28,6 +28,14 @@ class PackageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "reviewed package"):
                 check_package(candidate, Inputs(ROOT, ROOT))
 
+    def test_incomplete_catalog_names_the_missing_review(self):
+        from unittest.mock import patch
+        inputs = Inputs(ROOT, ROOT)
+        missing = {"schema": 1, "parts": {"stm32g474ret6": {}}}
+        with patch.object(inputs, "document", return_value=missing):
+            with self.assertRaisesRegex(ValueError, "missing ABI or probe review digest"):
+                check_package(hardware("nucleo-g474re"), inputs)
+
     def test_nonsecure_link_rejects_secure_load_stack_or_buffers(self):
         for bank in ("flash", "sram1", "sram2"):
             hw = hardware("stm32u575zi-ref")
