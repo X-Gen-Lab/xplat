@@ -1,0 +1,335 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "comparison": {
+    "cryptography_46_0_7_satisfies_idf5": false,
+    "esptool_4_14_0_satisfies_idf6": false,
+    "idf6_tested": false,
+    "urllib3_2_8_0_satisfies_idf5": false
+  },
+  "disposition": "BLOCKED",
+  "external_risk": "SUP-07",
+  "managed_pins": {
+    "managed-qr": "d0a0db5e43d62094c1ef13fccd973414dd30564f0a53ba65e37295482dc23ba3",
+    "managed-touch": "8e2c0c318c0fafd01a88c8cd6192becb3164f0a5250fdb5080a29183a101d545"
+  },
+  "managed_recovery": {
+    "bytes": 20550,
+    "location": "handoff",
+    "path": "native/xplat-managed-recovery-0.6.0.zip",
+    "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c"
+  },
+  "official_constraints": {
+    "5.4": {
+      "constraints": {
+        "cryptography": [
+          {
+            "line": 18,
+            "requirement": "cryptography>=2.1.4,<45"
+          },
+          {
+            "line": 187,
+            "requirement": "cryptography <=44.0.3; python_version < \"3.16\""
+          }
+        ],
+        "ecdsa": [
+          {
+            "line": 200,
+            "requirement": "ecdsa <=0.19.2; python_version < \"3.16\""
+          }
+        ],
+        "esptool": [
+          {
+            "line": 30,
+            "requirement": "esptool~=4.14"
+          }
+        ],
+        "urllib3": [
+          {
+            "line": 28,
+            "requirement": "urllib3<2"
+          },
+          {
+            "line": 464,
+            "requirement": "urllib3 <=1.26.20; python_version < \"3.16\""
+          }
+        ]
+      },
+      "retrieved_utc": "2026-12-12T10:26:02Z",
+      "sha256": "967336ab795c9a0acd638788edd851436cdcf5135d35dad49cadb3f4f53a5880",
+      "url": "https://dl.espressif.com/dl/esp-idf/espidf.constraints.v5.4.txt"
+    },
+    "5.5": {
+      "constraints": {
+        "cryptography": [
+          {
+            "line": 16,
+            "requirement": "cryptography>=2.1.4,<45"
+          },
+          {
+            "line": 178,
+            "requirement": "cryptography <=44.0.3; python_version < \"3.16\""
+          }
+        ],
+        "ecdsa": [
+          {
+            "line": 189,
+            "requirement": "ecdsa <=0.19.2; python_version < \"3.16\""
+          }
+        ],
+        "esptool": [
+          {
+            "line": 28,
+            "requirement": "esptool~=4.14"
+          }
+        ],
+        "urllib3": [
+          {
+            "line": 26,
+            "requirement": "urllib3<2"
+          },
+          {
+            "line": 396,
+            "requirement": "urllib3 <=1.26.20; python_version < \"3.16\""
+          }
+        ]
+      },
+      "retrieved_utc": "2026-12-12T10:26:04Z",
+      "sha256": "37f5a6814195f23c3b0d802921857a2e30d9981783b7ce5b906b0a9ba5d5a253",
+      "url": "https://dl.espressif.com/dl/esp-idf/espidf.constraints.v5.5.txt"
+    },
+    "6.0": {
+      "constraints": {
+        "cryptography": [
+          {
+            "line": 17,
+            "requirement": "cryptography>=2.1.4,<46.1"
+          },
+          {
+            "line": 141,
+            "requirement": "cryptography <=46.0.7; python_version < \"3.16\""
+          }
+        ],
+        "ecdsa": [],
+        "esptool": [
+          {
+            "line": 30,
+            "requirement": "esptool>=5.3.0.dev0,<6"
+          }
+        ],
+        "urllib3": [
+          {
+            "line": 304,
+            "requirement": "urllib3 <=2.8.0; python_version < \"3.16\""
+          }
+        ]
+      },
+      "retrieved_utc": "2026-12-12T10:26:05Z",
+      "sha256": "375fcfd80dd0ff956f1317d06312b11a72ce614d036632d5e07837d4b36a2e8e",
+      "url": "https://dl.espressif.com/dl/esp-idf/espidf.constraints.v6.0.txt"
+    }
+  },
+  "proof": {
+    "bytes": 931933,
+    "location": "handoff",
+    "path": "checks/sdk/supply-handoff.zip",
+    "sha256": "39424492833396999030efc2ff57c8433500373c2a0b4fc47d3934bd5a27c01f"
+  },
+  "raw_record": "SUP-07.json",
+  "receiving_environment": "Linux x86-64, CPython 3.12.14",
+  "risk_accepted": false,
+  "scope": [
+    "按官方归档、精确工具版本、Python 输入和恢复后的实际安装分别记录。已执行 SDK 准备、离线恢复和安装后检查。缓存许可和供应商工具取得要求继续适用。",
+    "在当前 Linux CPython 3.12 下，两套 ESP-IDF 均采用各自约束允许的 cryptography 44.0.3、ecdsa 0.19.2 和 urllib3 1.26.20。Zephyr 使用自己的解释器及 urllib3 2.8.0，另两项未装入该环境。",
+    "IDF 6.0 的约束是升级评估输入，未运行或签收 6.0。它要求更新的 esptool，现有 4.14.0 组合不能直接套用。不能把两套 IDF 的待决项因 SDK 升级而消去。",
+    "本轮使用独立宿主虚拟环境、固定摘要、离线消费和临时模型身份。仅处理经核对的工程输入，避开生产身份。公开发行需得到兼容修补并重测，或取得有权限和期限约束的组织级风险处置。"
+  ],
+  "sdk_inputs": {
+    "esp-idf@5.4.2": {
+      "git_archive_sha256": "79d85737c6cb5326253a7ab576ced8227b294d9016b6cdb05334b084d7eeb41d",
+      "identity_sha256": "dcc714cb2545cedbc6cada33f39f629999a2f6a162a2a8d128e7dcad14afd101",
+      "inputs": 65,
+      "python_distributions": 61,
+      "qa_observation_utc": [
+        "10:29:25",
+        "10:34:16"
+      ],
+      "qa_sha256": "394a20cc177f24563eb493995e5bc79e4e11ed68f2f890d4f86f186b4a239694",
+      "releases": {
+        "cryptography": {
+          "active_consumers": [
+            {
+              "consumer": "esp-idf-nvs-partition-gen",
+              "requires_dist": "cryptography",
+              "version": "0.4.0"
+            },
+            {
+              "consumer": "esptool",
+              "requires_dist": "cryptography>=2.1.4",
+              "version": "4.14.0"
+            }
+          ],
+          "idf_cap_applies": true,
+          "installed": "44.0.3",
+          "installed_distribution_sha256": "a0f9c84f8b0ac1e0a10376e7a0d98365bbe1b8e07079d3269ab5d59b6d18c270",
+          "source": "https://files.pythonhosted.org/packages/35/6e/dca39d553075980ccb631955c47b93d87d27f3596da8d48b1ae81463d915/cryptography-44.0.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "wheel_sha256": "3bb0847e6363c037df8f6ede57d88eaf3410ca2267fb12275370a76f85786a6f"
+        },
+        "ecdsa": {
+          "active_consumers": [
+            {
+              "consumer": "esptool",
+              "requires_dist": "ecdsa>=0.16.0",
+              "version": "4.14.0"
+            }
+          ],
+          "idf_cap_applies": true,
+          "installed": "0.19.2",
+          "installed_distribution_sha256": "60823432acc8dd83cc018bb2eee7fd8ba15a78e1aba34b299e9572f6f8406369",
+          "source": "https://files.pythonhosted.org/packages/51/79/119091c98e2bf49e24ed9f3ae69f816d715d2904aefa6a2baa039a2ba0b0/ecdsa-0.19.2-py2.py3-none-any.whl",
+          "wheel_sha256": "840f5dc5e375c68f36c1a7a5b9caad28f95daa65185c9253c0c08dd952bb7399"
+        },
+        "urllib3": {
+          "active_consumers": [
+            {
+              "consumer": "requests",
+              "requires_dist": "urllib3<3,>=1.26",
+              "version": "2.34.2"
+            }
+          ],
+          "idf_cap_applies": true,
+          "installed": "1.26.20",
+          "installed_distribution_sha256": "3f39403473fde16d30eb834adac17d651c6621dbac7bdfe02c4e38f3039faacb",
+          "source": "https://files.pythonhosted.org/packages/33/cf/8435d5a7159e2a9c83a95896ed596f68cf798005fe107cc655b5c5c14704/urllib3-1.26.20-py2.py3-none-any.whl",
+          "wheel_sha256": "0ed14ccfbf1c30a9072c7ca157e4319b70d65f623e91e7b32fadb2853431016e"
+        }
+      },
+      "restore_utc": [
+        "10:29:50",
+        "10:32:33"
+      ],
+      "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "source": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+      "tool_archive_hashes": {
+        "qemu-xtensa": "071d117c44a6e9a1bc8664ab63b592d3e17ceb779119dcb46c59571a4a7a88c9",
+        "xtensa-esp-elf": "e3e6dcf3d275c3c9ab0e4c8a9d93fd10e7efc035d435460576c9d95b4140c676"
+      }
+    },
+    "esp-idf@5.5.6": {
+      "git_archive_sha256": "8b4e2e6d428054de5da4c23145652b3f2ffc812ef9cb6fbd5fcc63d680da7e4e",
+      "identity_sha256": "1af674e152c95dec55d3f320a35b4cee44fb60ddc49db61a2c091c81ef67f5ef",
+      "inputs": 74,
+      "python_distributions": 64,
+      "qa_observation_utc": [
+        "10:18:27",
+        "10:22:46"
+      ],
+      "qa_sha256": "1a106b231a2c07812453ddeb3a6d18fb2ec569265157aec8636805b716fcac10",
+      "releases": {
+        "cryptography": {
+          "active_consumers": [
+            {
+              "consumer": "esp-idf-nvs-partition-gen",
+              "requires_dist": "cryptography",
+              "version": "0.4.0"
+            },
+            {
+              "consumer": "esptool",
+              "requires_dist": "cryptography>=2.1.4",
+              "version": "4.14.0"
+            }
+          ],
+          "idf_cap_applies": true,
+          "installed": "44.0.3",
+          "installed_distribution_sha256": "a0f9c84f8b0ac1e0a10376e7a0d98365bbe1b8e07079d3269ab5d59b6d18c270",
+          "source": "https://files.pythonhosted.org/packages/35/6e/dca39d553075980ccb631955c47b93d87d27f3596da8d48b1ae81463d915/cryptography-44.0.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "wheel_sha256": "3bb0847e6363c037df8f6ede57d88eaf3410ca2267fb12275370a76f85786a6f"
+        },
+        "ecdsa": {
+          "active_consumers": [
+            {
+              "consumer": "esptool",
+              "requires_dist": "ecdsa>=0.16.0",
+              "version": "4.14.0"
+            }
+          ],
+          "idf_cap_applies": true,
+          "installed": "0.19.2",
+          "installed_distribution_sha256": "60823432acc8dd83cc018bb2eee7fd8ba15a78e1aba34b299e9572f6f8406369",
+          "source": "https://files.pythonhosted.org/packages/51/79/119091c98e2bf49e24ed9f3ae69f816d715d2904aefa6a2baa039a2ba0b0/ecdsa-0.19.2-py2.py3-none-any.whl",
+          "wheel_sha256": "840f5dc5e375c68f36c1a7a5b9caad28f95daa65185c9253c0c08dd952bb7399"
+        },
+        "urllib3": {
+          "active_consumers": [
+            {
+              "consumer": "requests",
+              "requires_dist": "urllib3<3,>=1.26",
+              "version": "2.34.2"
+            }
+          ],
+          "idf_cap_applies": true,
+          "installed": "1.26.20",
+          "installed_distribution_sha256": "3f39403473fde16d30eb834adac17d651c6621dbac7bdfe02c4e38f3039faacb",
+          "source": "https://files.pythonhosted.org/packages/33/cf/8435d5a7159e2a9c83a95896ed596f68cf798005fe107cc655b5c5c14704/urllib3-1.26.20-py2.py3-none-any.whl",
+          "wheel_sha256": "0ed14ccfbf1c30a9072c7ca157e4319b70d65f623e91e7b32fadb2853431016e"
+        }
+      },
+      "restore_utc": [
+        "09:25:16",
+        "10:17:59"
+      ],
+      "sdk_commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "source": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+      "tool_archive_hashes": {
+        "esp-rom-elfs": "caa463d3cbef2430a5a35847c1d9f2f152403b17a802050927ff60c8da54fe46",
+        "openocd-esp32": "89dcf8efc32296fa5c1f1cfb0268b82a2f14ce9b9cdcf76e817c51365aee6e5a",
+        "qemu-riscv32": "547f03e04701a92cbb699f7f7d015adc1f5b5ef93cbb94c0dd9b7107e2d84e77",
+        "qemu-xtensa": "0eecb2a34a5586c0e59110f77b9343b7b336e82fdb0e1a30e1dc1bab8a547e35",
+        "riscv32-esp-elf": "b3fce4b04dd15a9f0ed1c209b5a2f389c04eff92ed85e4cc0ebc275b7d95e95a",
+        "riscv32-esp-elf-gdb": "35f3db841338cb4f9bc60d757bc3e87dfa50ff50607bcbc3867c5b1ac28dd342",
+        "xtensa-esp-elf": "da31f36d79d4e99f24e55a90a71e65d5694714f16199960bf7885724b706a48c",
+        "xtensa-esp-elf-gdb": "73bc6c4e50b06dceb60e94b53aded61b7769be3cf563572269d9c8d643db8e95"
+      }
+    },
+    "zephyr@4.2.0": {
+      "git_archive_sha256": "542ee6f2dbc91bf87b1cc7137b25e4726100410768694bfe4f03ef660eb5f29f",
+      "identity_sha256": "0d65e798a1a19abe00d90034384fe469ce333040a350851406fc06e33040657c",
+      "inputs": 42,
+      "python_distributions": 41,
+      "qa_observation_utc": [
+        "10:34:16",
+        "10:36:53"
+      ],
+      "qa_sha256": "9b75d2019bb8e037af1449d0759e9be743f458a518236bf67ea0efd06948957e",
+      "releases": {
+        "cryptography": {
+          "installed": null
+        },
+        "ecdsa": {
+          "installed": null
+        },
+        "urllib3": {
+          "active_consumers": [
+            {
+              "consumer": "requests",
+              "requires_dist": "urllib3<3,>=1.26",
+              "version": "2.34.2"
+            }
+          ],
+          "idf_cap_applies": false,
+          "installed": "2.8.0",
+          "installed_distribution_sha256": "b85e45eaff8fdf78ba6b5c043afda70eef01259dc7a54e1fbeaaa20703962a27",
+          "source": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+          "wheel_sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+        }
+      },
+      "restore_utc": [
+        "10:34:17",
+        "10:36:02"
+      ],
+      "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "source": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+      "tool_archive_hashes": {}
+    }
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}
