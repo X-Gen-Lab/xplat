@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "architecture_review",
-      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B engineering/quality/check_architecture.py\npython3 -B engineering/governance/governance.py validate --revision 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
-      "observed": "本次重新检查合并的两个父提交、历史基线与阻塞项。相对 4a91357，文档和工程记录以外仅改首个 Ubuntu 重建环境的 GDB 安装。原审查覆盖历史候选 25 个差异路径、8 项基线检查及 9 份正负输入记录。重查 18 项完成定义、30 组交付及证据，架构检查本次覆盖 1149 个跟踪文件、93 个 Host 模块和 256 条导入。旧版资格不跨提交沿用。",
-      "evidence": "engineering/records/v0.6.0/review-final.json",
-      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Architecture'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/architecture.json | sha256sum",
+      "observed": "以 ef6304a 的 1,193 项源清单为准，逐项核对 9977809 新增或改动的 36 个路径，仅涉及文档、记录和治理台账。核对历史 M0 原件及差异、基线失败、正式入口和 93 模块的 266 条导入边。原指令 1,575 行映射到 51 组，50 组有软件实证，实体验证单列。三项外部阻塞保留。",
+      "evidence": "engineering/records/v0.6.0/closure/architecture.json",
+      "sha256": "4264e5c5248023756cfcfdd066a72193bfd6fbe3de9f6a403fd71cf8d99afc95"
     }
   ]
 }

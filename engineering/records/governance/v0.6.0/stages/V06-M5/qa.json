@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "qa",
   "actor": "qa",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "device_qa",
-      "command": "bash criteria-tests.sh\nbash independent-runs.sh inspect\npython3 -B model-rerun.py runtime-c3 runtime-s3\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\npython3 -B tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e\ngit diff --name-only fc3668c76d79129deacf6ce9d80987643ebdab3a 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\ngit show 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606:engineering/records/v0.6.0/qa-final.json | sha256sum\npython3 -I -B /workspace/work/d15/qa/final-checks/verify-integration.py",
-      "observed": "本次独立复核 1a86d9a 的阶段证据。程序实测源 4a91357，单项 CI 修复 fc3668c，集成树无其他程序变更。复验调度超时、IRQ 归属、双实例与资源回收，核实四个示例的引擎输入。独立重放 C3 单核和 S3 双核运行时，S3 最小空闲堆与原记录相差 16 B。本次重核设备证据，双总线与 P4 实际外设仍待 HIL。",
-      "evidence": "engineering/records/v0.6.0/qa-final.json",
-      "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I -B \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-consumers.py\" runtime\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/proof-device.py\" devices\npython3 -I \"/workspace/work/closure/device-proof/instrument/check_instrument.py\" --source \"/workspace/work/closure/R2/B8/src\" --revision \"ef6304ac5bd33199793e8b5b94880a14ab264c74\" --out \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/instrument\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。两端 Runtime C3 和 S3 均有模型执行。S3 与 P4 设备工程实建，核验 26 份文件和 32 个链接符号。执行 13 项主机故障用例及 77 个带 ASan、UBSan 的受控仪器状态机用例，其中 53 个恢复和 23 个隔离。结合严格回归核验多实例、超时和资源回收。未实测真实总线、物理中断调度或外设时序。",
+      "evidence": "engineering/records/v0.6.0/closure/device.json",
+      "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
     }
   ]
 }

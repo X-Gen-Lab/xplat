@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "device_review",
-      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
-      "observed": "重新检查设备端代码与交付身份，6 项 IDF 实例测试通过。原独立检查覆盖任务通知、超时、ISR、资源冲突及驱动生命周期。C3 单核和 S3 双核模型最小空闲栈分别为 3776 和 3264 字节。S3 最小堆重放较记录少 16 字节，保留为动态诊断。S3 外设和 P4 采集以实际链接符号及静态能力为限，未做电气和时序验收。",
-      "evidence": "engineering/records/v0.6.0/review-final.json",
-      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Runtime'\"'\"', '\"'\"'Device'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/device.json | sha256sum",
+      "observed": "独立复测主机并发、超时、ISR 边界及错误语义，重跑 77 条 ASan/UBSan 受控故障，核对多实例、隔离与驱动恢复。核验 S3、P4 链接符号和能力限制，C3 与 S3 模型各复用 32 轮后堆恢复，保留 S3 两次最低堆的 16 字节差异。未实测外设信号及硬实时。",
+      "evidence": "engineering/records/v0.6.0/closure/device.json",
+      "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
     }
   ]
 }

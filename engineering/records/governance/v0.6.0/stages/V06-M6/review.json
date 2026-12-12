@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "service_review",
-      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
-      "observed": "合并检出 3 项服务及 1 项连接测试通过，网络和存储实现与原审查相同。独立检查按芯片选取无线电与 PHY 的边界，复核 OpenETH 原始日志中 CA 拒绝、断线重连及两轮 MQTT QoS1 和 UDP。自行执行的 S3 六项 NVS 场景覆盖重启持久化、更新值 777 与三类损坏配置拒绝。实物以太网、RF 和生产证书无资格。",
-      "evidence": "engineering/records/v0.6.0/review-final.json",
-      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Network'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/gateway.json | sha256sum",
+      "observed": "核对五个按芯片选择的服务目标及缺失工位配置拒绝。复算 S3 两次各六轮离线堆恢复，检查 OpenETH 的不可信证书拒绝、断线恢复与三轮 UDP、MQTT QoS 1，核对两套模型各 13 个 NVS 场景。回环、模型及链接证据按项区分，未实测射频或网口。",
+      "evidence": "engineering/records/v0.6.0/closure/gateway.json",
+      "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
     }
   ]
 }

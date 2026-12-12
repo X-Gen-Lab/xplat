@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "tools_review",
-      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/work/d15/reviewer/live/hosted_outcome.py",
-      "observed": "合并检出 9 项 station 测试通过。已核对隔离安装、仓外新建、配置测试、模型、调试脚本漂移拒绝、27 份设备计划和 9 份阻塞模板。原 4a91357 作业 48948701523 因首容器缺少 GDB 导致 1 项跳过，严格回归失败。fc3668c 的 48948703667 补入 GDB 后原用例执行通过。两次作业各自绑定原提交。真实 GDB 的本地失败路径与串口、物理调试资格分开。",
-      "evidence": "engineering/records/v0.6.0/review-final.json",
-      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Host'\"'\"', '\"'\"'Documentation'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/station.json | sha256sum",
+      "observed": "复测安装版 wheel 的版本和元数据缺失、错配拒绝，核查仓外创建、开发命令、外置包及模型。核对 15 项工位契约和九款芯片各三种烧录、监视、调试计划，真实锁与计划关联。受控替身限契约测试，未连接设备，物理 HIL 仍阻塞。",
+      "evidence": "engineering/records/v0.6.0/closure/station.json",
+      "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
     }
   ]
 }

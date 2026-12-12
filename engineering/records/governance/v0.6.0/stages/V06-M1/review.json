@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "sdk_review",
-      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/work/d15/reviewer/live/hosted_outcome.py",
-      "observed": "合并前后 SDK 识别和恢复程序相同，复跑注册表 6 项及原生后端 19 项。原独立检查比对 Zephyr 4.2.0、IDF 5.4.2 与 5.5.6 的工具、子模块和依赖身份，核查新版 74 份缓存及 64 份 Python 包，验证漂移拒绝、Zephyr 只读采集和过期参考拒绝。复核托管双链 Python 启动及原生输入。新增 GDB 只作用于首套 CI 环境。未重新解包三套完整 SDK。",
-      "evidence": "engineering/records/v0.6.0/review-final.json",
-      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'SDK'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/supply.json | sha256sum",
+      "observed": "独立复算 181 项离线输入及 Zephyr 归档。查验 IDF 5.4.2、5.5.6 和 Zephyr 4.2.0 恢复、重复登记及位置漂移拒绝，交叉核对 40 份消费者工具记录、四组重新探测及 22 份实建锁。5.5.6 冷恢复共用、另有 QA 登记。未证明网络命名空间隔离，SUP-07 待决。",
+      "evidence": "engineering/records/v0.6.0/closure/supply.json",
+      "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
     }
   ]
 }

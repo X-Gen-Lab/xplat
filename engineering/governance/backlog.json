@@ -1283,7 +1283,7 @@
         "engineering/records/v0.6.0/closure/reviewer.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M1",
@@ -1305,7 +1305,7 @@
         "engineering/records/v0.6.0/closure/targets.json"
       ],
       "role": "sdk",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M2",
@@ -1326,7 +1326,7 @@
         "engineering/records/v0.6.0/closure/station.json"
       ],
       "role": "hardware",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M3",
@@ -1349,7 +1349,7 @@
         "engineering/records/v0.6.0/closure/rebuild.json"
       ],
       "role": "sdk",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M4",
@@ -1370,7 +1370,7 @@
         "engineering/records/v0.6.0/closure/supply.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M5",
@@ -1391,7 +1391,7 @@
         "engineering/records/v0.6.0/closure/hardware.json"
       ],
       "role": "device",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M6",
@@ -1412,7 +1412,7 @@
         "engineering/records/v0.6.0/closure/qa.json"
       ],
       "role": "product",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M7",
@@ -1435,7 +1435,7 @@
         "engineering/records/v0.6.0/closure/gateway-ota.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M8",
@@ -1457,7 +1457,7 @@
         "engineering/records/v0.6.0/closure/qa.json"
       ],
       "role": "architect",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-M9",
@@ -1479,7 +1479,7 @@
         "engineering/records/v0.6.0/closure/targets.json"
       ],
       "role": "product",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-QA",
@@ -1513,7 +1513,7 @@
         "engineering/records/v0.6.0/closure/deliverables-matrix.json"
       ],
       "role": "qa",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V06-Release",

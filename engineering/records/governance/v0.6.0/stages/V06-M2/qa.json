@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "qa",
   "actor": "qa",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "hardware_qa",
-      "command": "bash independent-runs.sh inspect\nbash criteria-tests.sh\ndocs-consumer/venv/bin/python -B -I station-catalog.py\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\npython3 -B tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e\ngit diff --name-only fc3668c76d79129deacf6ce9d80987643ebdab3a 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\ngit show 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606:engineering/records/v0.6.0/qa-final.json | sha256sum\npython3 -I -B /workspace/work/d15/qa/final-checks/verify-integration.py",
-      "observed": "本次独立复核 1a86d9a 的阶段证据。程序实测源 4a91357，单项 CI 修复 fc3668c，集成树无其他程序变更。按 IDF 5.5.6 复核九款参考硬件的信号、路由与中断，仓外装配、输入限制、预留与冲突反例通过。本次核对目标记录与原交付目录，C61 仍在范围外。无电气、射频或实板验证。",
-      "evidence": "engineering/records/v0.6.0/qa-final.json",
-      "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/cli-audit.py\"\npython3 -IB stage.py .",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。将九款芯片目录编译对照固定 IDF 的 SoC、引脚、资源与中断头文件。独立外部 G474 板和 CRC Provider 执行成功，UART 占用、锁变化和错误 CRC 行为被拒。重放接收方 F3 硬件归档静态路由及预留冲突检查，未宣称实板行为。",
+      "evidence": "engineering/records/v0.6.0/closure/hardware.json",
+      "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
     }
   ]
 }

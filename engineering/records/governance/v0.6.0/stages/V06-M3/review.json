@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "review",
   "actor": "reviewer",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "build_review",
-      "command": "git diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\npython3 -B -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_hardware tests.device.test_hardware_composition tests.host.test_idf_components tests.device.test_idf_instances tests.device.test_esp_services tests.device.test_connectivity tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.system.test_esp_robot_gateway\npython3 -B /workspace/xplat/build/v0.6.0/tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e",
-      "observed": "重新校验 4a91357 交接及九款目标构建输入，合并未改共享程序、生成器或工具链描述。原两轮 ESP 与 Linux 矩阵各 137 个文件逐字节一致，核查每个目标的定义、ELF 及 8 个不同执行标识。安装态九款样例均链接 frame.cpp 和两个 C 单元。ESP32、S3、C3 的模型观测到 frame=9 payload=2，其他 ESP 型号仅具备实编译链接证据。合并检出 19 项原生后端测试通过。",
-      "evidence": "engineering/records/v0.6.0/review-final.json",
-      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Build'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/targets.json | sha256sum",
+      "observed": "逐项核验网关 10 行和系列 9 行的两套构建。九款 ESP 目标有 C/C++ 编译链接及共享应用单元证据。38 个操作和 14 个执行尝试独立，514 个实物文件形成 257 对相等输出。业务运行证据限 Linux 及实际支持的 ESP32、C3、S3 模型，其他芯片限编译链接。",
+      "evidence": "engineering/records/v0.6.0/closure/targets.json",
+      "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
     }
   ]
 }

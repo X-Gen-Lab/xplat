@@ -2,15 +2,15 @@
   "schema": 1,
   "role": "qa",
   "actor": "qa",
-  "source_revision": "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
   "outcome": "PASS",
   "checks": [
     {
       "criterion": "service_qa",
-      "command": "bash criteria-tests.sh\nbash peer.sh nvs\npython3 -B provenance.py\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\npython3 -B tools/verify.py 096a01e94259c943705f9a7009e39f6dc9eb991bea90c61839608255a399fb0e\ngit diff --name-only fc3668c76d79129deacf6ce9d80987643ebdab3a 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606\ngit show 1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606:engineering/records/v0.6.0/qa-final.json | sha256sum\npython3 -I -B /workspace/work/d15/qa/final-checks/verify-integration.py",
-      "observed": "本次独立复核 1a86d9a 的阶段证据。程序实测源 4a91357，单项 CI 修复 fc3668c，集成树无其他程序变更。复验网络能力选择、退避、超时和取消。S3 模型重放持久化、重启及异常输入六例。独立核对团队 OpenETH 两轮 MQTT、UDP 与不可信连接拒绝。重核原网络证据，最小堆有 16 B 差异，未证明真实射频与吞吐。",
-      "evidence": "engineering/records/v0.6.0/qa-final.json",
-      "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-network-pair.py\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" services\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" models\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/owner-check.py\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。S3 双端网络各自 14 份文件相符，两次冷启动各六轮 MQTT，堆起止 321400 字节。OpenETH 回环实测 TLS 错根拒绝、断线及恢复，业务消息相符，临时端口和证书产生不同测试镜像。复核 NVS 的 13 项观测、67 个受控资源用例及专项五组真实服务构建与验证。P4 Ethernet、C5/C6/H2 Thread 只评价构建。",
+      "evidence": "engineering/records/v0.6.0/closure/gateway.json",
+      "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
     }
   ]
 }
