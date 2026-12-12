@@ -1549,10 +1549,12 @@
         "读取 main 与历史证据，独立重跑全检，确认实现缺口与迁移契约"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "docs/decisions/0014-source-sdk.md",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "architecture",
-      "state": "TESTING"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M1",
@@ -1566,10 +1568,12 @@
         "校验组件来源与版本，离线恢复、损坏拒绝及修复，复验 ESP-IDF 与 Zephyr"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "platform/dependencies/sdk/releases.json",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "sdk",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M2",
@@ -1584,10 +1588,12 @@
         "实编官方 CMSIS、HAL 和 LL，外部 Cube CMake 与 Zephyr 各有独立消费证据"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "docs/guides/sdk-install.md",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "cube",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M3",
@@ -1601,10 +1607,12 @@
         "校验导入来源与差异，拒绝 GPIO、DMA、IRQ、时钟、定时器、触发和域冲突"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "host/src/xplat_engine/resolver/devices.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "hardware",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M4",
@@ -1618,10 +1626,12 @@
         "验证偏移向量、C++ 构造、物理别名、栈堆、缓存及 DMA 可达性，拒绝越界和镜像重叠"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "host/src/xplat_engine/backends/cortex_image.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "memory",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M5",
@@ -1635,10 +1645,12 @@
         "多核型 FreeRTOS 实测，验证静态分配、任务失败、调度与时基独占，保留裸机和协作执行"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "tests/device/cortex/run.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "runtime",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M6",
@@ -1653,10 +1665,12 @@
         "验证 GPIO、EXTI、UART、SPI、I2C、定时器、RTC、看门狗、单调时钟和失败恢复"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "docs/guides/stm32-runtime-devices.md",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "device",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M7",
@@ -1671,10 +1685,12 @@
         "实编定时采样与 PWM 控制，验证故障禁能、双电机、CAN、DMA、Flash 和电源管理"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "tests/device/test_cube_devices.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "control",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M8",
@@ -1690,10 +1706,12 @@
         "G071RB、F103RB、F407VG、G474RE、H743ZI、U575ZI 真实 GNU C/C++ 构建、检查 ELF/MAP/BIN/HEX，按模型取证"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "engineering/ci/stm32_matrix.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "family",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M9",
@@ -1707,10 +1725,12 @@
         "验证锁、增量缓存、旧工件、调试及探针计划，拒绝目标错配和陈旧输入"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "engineering/ci/gnu_incremental.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "tools",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M10",
@@ -1726,10 +1746,12 @@
         "实建 Linux、S3、H743、G071 与双 G474，验证通信、断线重连、故障隔离、升级和整包，计量变更影响与全矩阵"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "engineering/ci/ci/replay-stm32-robot.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "product",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M11",
@@ -1743,10 +1765,11 @@
         "审查全部架构、行为和声明，逐项复现和独立复验，关闭 P0/P1、处置 P2"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "review",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-QA",
@@ -1760,10 +1783,11 @@
         "干净安装、仓外消费、分离平台包、离线恢复、全矩阵及双侧工件逐字节核验"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "engineering/records/v0.7.0/qa.json",
+        "engineering/records/v0.7.0/review.json"
       ],
       "role": "qualification",
-      "state": "TODO"
+      "state": "REVIEW"
     },
     {
       "id": "V07-RC",
@@ -1777,10 +1801,12 @@
         "同修订审查与 QA 通过，清点源码、wheel、平台资料、文档、参考产品、SBOM、许可、摘要与发行说明"
       ],
       "evidence": [
-        "docs/decisions/0014-source-sdk.md"
+        "engineering/governance/governance.py",
+        "engineering/records/v0.7.0/review.json",
+        "engineering/records/v0.7.0/qa.json"
       ],
       "role": "candidate",
-      "state": "TODO"
+      "state": "REVIEW"
     }
   ]
 }

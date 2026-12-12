@@ -26,7 +26,7 @@
     "devops_engineer": "architect",
     "independent_reviewer": "reviewer",
     "independent_qa": "qa",
-    "release_manager": "release-manager-unassigned"
+    "release_manager": "release-manager"
   },
   "criteria": {
     "architecture_review": {
@@ -226,12 +226,191 @@
       "condition": "独立仓外复验，同修订审查与 QA 通过，清点源码、wheel、平台资料、文档、参考产品、SBOM、许可、摘要与发行说明"
     }
   },
-  "defects": [],
+  "defects": [
+    {
+      "id": "R01",
+      "severity": "P1",
+      "task": "V07-M9",
+      "state": "CLOSED",
+      "problem": "Cube 和 CAN 新文件未纳入分发",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R02",
+      "severity": "P1",
+      "task": "V07-M3",
+      "state": "CLOSED",
+      "problem": "触发只验证来源是否存在，DMA 只限制重复请求，没有约束所用外设的所有者",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R03",
+      "severity": "P1",
+      "task": "V07-M5",
+      "state": "CLOSED",
+      "problem": "正式运行时未提供内核优先级下界，逻辑仅允许目标提供，目标又不能二次申请内核时基",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R04",
+      "severity": "P1",
+      "task": "V07-M4",
+      "state": "CLOSED",
+      "problem": "显式 DMA 控制器未与实际资源声明交叉检查",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R05",
+      "severity": "P1",
+      "task": "V07-M7",
+      "state": "CLOSED",
+      "problem": "仅生成暂存区常量，没有 Flash 驱动或消费者",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R06",
+      "severity": "P1",
+      "task": "V07-M4",
+      "state": "CLOSED",
+      "problem": "模型仅映射 AXI，编译未启用上游 D2 SRAM 时钟宏",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R07",
+      "severity": "P1",
+      "task": "V07-M10",
+      "state": "CLOSED",
+      "problem": "S3 接收 115200 baud G/1 12 字节，底盘发送 9600 baud R/1 20 字节。Host 测试自行构造了另一帧，没有消费端点 REPORT",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R08",
+      "severity": "P1",
+      "task": "V07-M10",
+      "state": "CLOSED",
+      "problem": "影响图只跟随 Target 声明 archives，未跟随运行时注入的 FreeRTOS 内核归档",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R09",
+      "severity": "P1",
+      "task": "V07-M7",
+      "state": "CLOSED",
+      "problem": "活动分区结束于偏移 278528，超出驱动要求的 Bank1 末尾偏移 262144",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "R10",
+      "severity": "P1",
+      "task": "V07-M2",
+      "state": "CLOSED",
+      "problem": "未校验普通业务模块提供的强符号覆盖了 SDK 弱时基钩子和异主 IRQ",
+      "evidence": "engineering/records/v0.7.0/review.json"
+    },
+    {
+      "id": "QA-01",
+      "severity": "P1",
+      "task": "V07-M8",
+      "state": "CLOSED",
+      "problem": "G474 工程接受 G471xx 宏及启动汇编，另一次接受 M7+fpv5-d16 ABI 并通过实际链接。",
+      "evidence": "engineering/records/v0.7.0/qa.json"
+    },
+    {
+      "id": "QA-02",
+      "severity": "P1",
+      "task": "V07-M9",
+      "state": "CLOSED",
+      "problem": "G474 计划使用 F103 探针配置。仅变更用户工程模型引用也能导出 G071 board.repl。",
+      "evidence": "engineering/records/v0.7.0/qa.json"
+    },
+    {
+      "id": "QA-03",
+      "severity": "P1",
+      "task": "V07-M4",
+      "state": "CLOSED",
+      "problem": "U575 默认非安全域工程接受设为 secure 的装载区、主存和 DMA 区。",
+      "evidence": "engineering/records/v0.7.0/qa.json"
+    },
+    {
+      "id": "QA-04",
+      "severity": "P1",
+      "task": "V07-M4",
+      "state": "CLOSED",
+      "problem": "H743 合法 SRAM2 DMA 段的读写地址 0x30020000 未映射，测试读取 0。",
+      "evidence": "engineering/records/v0.7.0/qa.json"
+    },
+    {
+      "id": "QA-05",
+      "severity": "P3",
+      "task": "V07-M8",
+      "state": "CLOSED",
+      "problem": "删去 parts.stm32g474ret6.abi_sha256 后 resolve 非零退出并抛出 KeyError。未生成有效构建，功能拒绝成立。",
+      "evidence": "engineering/records/v0.7.0/qa-05-retest.json"
+    }
+  ],
   "qualification_scope": {
     "software": "v0.7.0 六款 STM32 与三种集成模式，每项结论绑定源码、执行域与证据",
     "physical_hil": "BLOCKED",
     "production": "BLOCKED",
     "prerequisites": "engineering/governance/qualification.json"
   },
-  "distribution_authorization": "engineering/governance/distribution-authorization.json"
+  "distribution_authorization": "engineering/governance/distribution-authorization.json",
+  "work_packages": {
+    "V07-M0": {
+      "implementation": "基线清点，划分启动和调度的所有权",
+      "commit": "60c983bfe96dbaca34613b460db411a404e76f0b"
+    },
+    "V07-M1": {
+      "implementation": "按受审组件闭包恢复并核验 SDK",
+      "commit": "835607302cb0130e27cf6af4d6939548aaa61ba9"
+    },
+    "V07-M2": {
+      "implementation": "GNU 源码输入、外部 CMake 消费和 Zephyr 原生适配",
+      "commit": "a0df086d241d04cdc4142a5b812fb2416ead19ee"
+    },
+    "V07-M3": {
+      "implementation": "物理资源、触发端点、DMA 与优先级裁决",
+      "commit": "20523d683aaeb88a6876792c121d67fc5c0e0abc"
+    },
+    "V07-M4": {
+      "implementation": "按物理存储检查向量、分段和 DMA 可达性",
+      "commit": "932e445eefebae32487ae00e215d15f270646587"
+    },
+    "V07-M5": {
+      "implementation": "选择静态 FreeRTOS 端口并执行队列和定时器探针",
+      "commit": "05523f5c65b8bba3c46f6e9b9c0ae2872537e5e5"
+    },
+    "V07-M6": {
+      "implementation": "按硬件声明选择串口、总线、时钟、捕获和边沿实现",
+      "commit": "fb5049213c26ffeb22e2245cc2736a21631991fd"
+    },
+    "V07-M7": {
+      "implementation": "G4 触发采样与 PWM、电机保护、CAN 和暂存区",
+      "commit": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce"
+    },
+    "V07-M8": {
+      "implementation": "逐个芯片验证官方源码、运行时、ABI 和模型身份",
+      "commit": "172b80f0e0567e73002094a294a9f240175c7c0d"
+    },
+    "V07-M9": {
+      "implementation": "验证翻译单元缓存、镜像身份与调试导出",
+      "commit": "3169e8d9dfcace62e5a4940261f54ed120196497"
+    },
+    "V07-M10": {
+      "implementation": "执行六节点、验证签封、故障恢复并按依赖选择 CI",
+      "commit": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce"
+    },
+    "V07-M11": {
+      "implementation": "记录审查复现、修复、复验及范围",
+      "commit": "e1293d76fc93045ab1427da426e3a8fffebdd4da"
+    },
+    "V07-QA": {
+      "implementation": "独立冷检出、仓外安装与负向验证",
+      "commit": "e1293d76fc93045ab1427da426e3a8fffebdd4da"
+    },
+    "V07-RC": {
+      "implementation": "独立软件候选门、治理回执与授权分离",
+      "commit": "6bc6cb1f347433df7a710458c8209ba01f2ec737"
+    }
+  }
 }
