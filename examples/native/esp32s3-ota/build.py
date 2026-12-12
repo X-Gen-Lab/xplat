@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from check import SDK_COMMITS, sources, verify_signature
+from check import SDK_COMMITS, factory_files, read_json, sources, verify_signature
 
 HERE = Path(__file__).resolve().parent
 
@@ -87,8 +87,8 @@ def build(output):
             record["stages"][stage] = {"size": image.stat().st_size, "sha256": digest(image),
                                        "payload_sha256": digest(payload)}
             candidate = str(image)
-    flasher = json.loads((work / "flasher_args.json").read_bytes())
-    for relative in flasher["flash_files"].values():
+    flasher = read_json(work / "flasher_args.json")
+    for relative in factory_files(flasher).values():
         target = output / "factory" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(work / relative, target)

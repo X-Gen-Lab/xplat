@@ -24,6 +24,43 @@ FACTORY_FILES = {0: "bootloader/bootloader.bin", 0x8000: "partition_table/partit
                  0xe000: "ota_data_initial.bin", 0x10000: "xplat_s3_ota.bin"}
 
 
+def read_json(path):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate OTA field {key} in {path}")
+            result[key] = value
+        return result
+
+    return json.loads(path.read_bytes(), object_pairs_hook=unique)
+
+
+def factory_files(native):
+    """Check IDF's flat flash map against its named, unencrypted roles."""
+    settings = native["flash_settings"]
+    size = settings["flash_size"]
+    if (settings != {"flash_size": size, "flash_mode": "dio", "flash_freq": "80m"} or
+            size not in ("2MB", "keep") or native["extra_esptool_args"]["chip"] != "esp32s3" or
+            native["write_flash_args"] != ["--flash_mode", "dio", "--flash_size", size, "--flash_freq", "80m"]):
+        raise ValueError("unexpected ESP32-S3 factory geometry")
+    files = native["flash_files"]
+    offsets = {int(k, 0): v for k, v in files.items()}
+    if len(offsets) != len(files) or offsets != FACTORY_FILES:
+        raise ValueError("unrecognized or duplicate native flash addresses")
+    for role, address in [("bootloader", 0), ("partition-table", 0x8000), ("otadata", 0xe000), ("app", 0x10000)]:
+        if native[role] != {"file": offsets[address], "offset": hex(address), "encrypted": "false"}:
+            raise ValueError(f"native OTA role differs from flash map: {role}")
+    return offsets
+
+
+def check_header(data):
+    # Image header fields for these IDF builds: DIO, 2 MiB, 80 MHz, S3 (9).
+    if (len(data) < 24 or data[0] != 0xe9 or data[2:4] != b"\x02\x1f" or
+            int.from_bytes(data[12:14], "little") != 9):
+        raise ValueError("expected a native ESP32-S3 DIO 2 MiB image")
+
+
 def sources():
     here = Path(__file__).resolve().parent
     provider = here.parents[2] / "platform/providers/native/esp-idf/ota"
@@ -58,8 +95,8 @@ def check_public(path, expected):
 
 def make_flash(build):
     factory = build / "factory"
-    native = json.loads((factory / "flasher_args.json").read_bytes())
-    manifest = json.loads((build / "manifest.json").read_bytes())
+    native = read_json(factory / "flasher_args.json")
+    manifest = read_json(build / "manifest.json")
     if (manifest["target"] != "esp32s3" or manifest["idf"] not in SDK_COMMITS or
             SDK_COMMITS[manifest["idf"]] != manifest["sdk_commit"] or manifest["rollback"] is not True or
             manifest["signed_update"] != "RSA-3072 engineering"):
@@ -72,11 +109,9 @@ def make_flash(build):
     check_public(build / "other-public.pem", other["signer_spki_sha256"])
     if other["signer_spki_sha256"] == manifest["test_signer_spki_sha256"]:
         raise ValueError("expected independent OTA engineering identities")
-    if native["flash_settings"]["flash_size"] not in ("2MB", "keep") or manifest["flash_bytes"] != FLASH:
+    if manifest["flash_bytes"] != FLASH:
         raise ValueError("expected registered 2 MiB geometry")
-    offsets = {int(k, 0): v for k, v in native["flash_files"].items()}
-    if offsets != FACTORY_FILES or native["extra_esptool_args"]["chip"] != "esp32s3":
-        raise ValueError("unrecognized native flash addresses")
+    offsets = factory_files(native)
     observed = {name: hashlib.sha256((factory / name).read_bytes()).hexdigest()
                 for name in [*FACTORY_FILES.values(), "flasher_args.json"]}
     if observed != manifest["factory_sha256"]:
@@ -106,6 +141,7 @@ def make_flash(build):
                 hashlib.sha256(data[:-4096]).hexdigest() != expected["payload_sha256"] or
                 hashlib.sha256(data).hexdigest() != expected["sha256"]):
             raise ValueError(f"{stage} image identity or size mismatch")
+        check_header(data)
     foreign = (build / "other-ready.bin").read_bytes()
     ready = (build / "ready.bin").read_bytes()
     sector = bytes.fromhex(other["sha256"]) + foreign[-4096:]
@@ -118,8 +154,10 @@ def make_flash(build):
     image = bytearray(b"\xff" * FLASH)
     for offset, limit in [(0, 0x8000), (0x8000, 0x9000), (0xe000, 0x10000), (0x10000, 0x100000)]:
         data = (factory / offsets[offset]).read_bytes()
-        if offset == 0 and (len(data) < 4 or data[0] != 0xe9 or data[3] >> 4 != 1):
-            raise ValueError("bootloader header does not declare 2 MiB")
+        if offset == 0:
+            check_header(data)
+        if offset == 0xe000 and data != b"\xff" * (limit-offset):
+            raise ValueError("factory selection table must be erased")
         if len(data) > limit-offset:
             raise ValueError("factory partition overlap")
         if offset == 0x10000 and data != (build / "base.bin").read_bytes():
@@ -135,13 +173,14 @@ def make_flash(build):
 
 def wait_for_run(qemu, rom, flash, log, expected):
     expected = ("XP021 " + expected).encode()
-    cmd = [qemu, "-L", str(rom.parent), "-machine", "esp32s3", "-accel", "tcg,thread=single", "-display", "none", "-monitor", "none",
-           "-serial", f"file:{log}", "-drive", f"file={flash},if=mtd,format=raw"]
+    cmd = [qemu, "-L", str(rom.parent), "-machine", "esp32s3", "-accel", "tcg,thread=single",
+           "-display", "none", "-monitor", "none", "-serial", f"file:{log}",
+           "-drive", f"file={flash},if=mtd,format=raw"]
     with subprocess.Popen(cmd, stdout=subprocess.DEVNULL) as proc:
         try:
-            deadline = time.monotonic() + 900
+            deadline = time.monotonic() + 480
             while time.monotonic() < deadline and proc.poll() is None:
-                if log.exists() and expected in log.read_bytes():
+                if log.exists() and expected in log.read_bytes().splitlines():
                     proc.terminate()
                     status = proc.wait(timeout=5)
                     if status not in (0, -signal.SIGTERM):
@@ -158,8 +197,10 @@ def wait_for_run(qemu, rom, flash, log, expected):
 
 
 def markers(log):
-    return [line.split("XP021 ", 1)[1] for line in log.read_text(errors="replace").splitlines()
-            if "XP021 " in line]
+    lines = log.read_text(errors="replace").splitlines()
+    if any("XP021 " in line and not line.startswith("XP021 ") for line in lines):
+        raise ValueError("expected standalone XP021 UART records")
+    return [line[6:] for line in lines if line.startswith("XP021 ")]
 
 
 def verify_store(build, raw, rejected):
@@ -204,7 +245,7 @@ def main():
         flash, log = Path(tmp) / "flash.bin", Path(tmp) / "uart0.log"
         fresh = make_flash(args.build)
         flash.write_bytes(fresh)
-        desc = json.loads((args.build / "manifest.json").read_bytes())["stages"]
+        desc = read_json(args.build / "manifest.json")["stages"]
         expected = ["boot=base slot=ota_0 state=valid",
                     "cancelled incomplete invalid-write wrong-digest boot=unchanged",
                     "other-signer=ESP_ERR_OTA_VALIDATE_FAILED boot-slot=ota_0",
