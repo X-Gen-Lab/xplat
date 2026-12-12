@@ -13,6 +13,8 @@ def check_generation(folder, source_hash):
     """Check file consistency of a trusted local XPlat build before use."""
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check(manifest["format"] == "xplat-build-image-v2", "unexpected image format")
+    required = {"app.elf", "platform.lock", "build-ir.json", "link.map"}
+    check(required <= manifest["files"].keys(), "generation is incomplete")
     for name, expected in manifest["files"].items():
         file = folder / name
         check(file.name == name and not file.is_symlink() and sha256(file.read_bytes()).hexdigest() == expected,
