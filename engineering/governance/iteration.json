@@ -1955,7 +1955,7 @@
       "state": "FIXED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "5f253519f5f321b01407f2dfa4c0195bc76f3e34"
+      "fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f"
     },
     {
       "id": "F06-OWNER",
@@ -1978,6 +1978,28 @@
       "observed_at": "ff56c178aef72aec0bb38362c0ae43566807f870",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
       "fix": "0ca6226a46c64e3acf3848dacbef645c29130421"
+    },
+    {
+      "id": "F10-METADATA",
+      "task": "V06-M8",
+      "severity": "P2",
+      "owner": "architect",
+      "problem": "移出内置平台包后 CLI 未使用安装元数据，异版独立资料可以创建工程。",
+      "state": "FIXED",
+      "observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
+      "fix": "657ff8f433312d3d045bcae42f8d5ed9dba82b7b"
+    },
+    {
+      "id": "F12-SHARED",
+      "task": "V06-M9",
+      "severity": "P2",
+      "owner": "architect",
+      "problem": "同一共享应用的产品包与矩阵仅核对 S3 六项摘要，未覆盖 Linux 及全部元数据。",
+      "state": "FIXED",
+      "observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
+      "fix": "196fb5d4a04c8d43da52cb15bb2ace1236271d5d"
     }
   ],
   "qualification_scope": {

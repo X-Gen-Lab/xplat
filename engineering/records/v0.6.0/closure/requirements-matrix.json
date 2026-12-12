@@ -311,7 +311,7 @@
       "section": "§15–17",
       "topic": "输入、验证与冷构建",
       "baseline_status": "PARTIAL",
-      "observed": "见本轮五项新增发现。原两轮实物文件对照符合身份要求，冷建判据仍有负例。",
+      "observed": "见初审阶段的五项发现及后续补充台账。原两轮实物文件对照符合身份要求，冷建判据仍有负例。",
       "remaining": "同一冻结源的两轮独立冷建、全量资产重核、供应链处置及所有变更回归。"
     }
   ],
@@ -692,9 +692,31 @@
     },
     {
       "id": "R1060",
-      "scope": "实物验证",
+      "scope": "第 1062 行要求的 HIL 软件、工位身份、夹具协议、计划和回执",
       "lines": [
         1060,
+        1063
+      ],
+      "stage": "cross",
+      "check": "F10",
+      "status": "IMPLEMENTED",
+      "sources": [
+        "docs/engineering/serial-bench.md",
+        "docs/guides/esp-station.md",
+        "examples/bench/serial-fixture.template.json",
+        "engineering/scripts/serial_capture.py",
+        "engineering/scripts/serial_identity.py",
+        "host/src/xplat_engine/build/station.py",
+        "tests/system/test_serial_capture.py",
+        "tests/system/test_serial_identity.py",
+        "tests/host/test_idf_station.py"
+      ]
+    },
+    {
+      "id": "R1064",
+      "scope": "有设备和授权时的实体工位执行。物理资格 NOT_EVALUATED。",
+      "lines": [
+        1064,
         1067
       ],
       "stage": "cross",

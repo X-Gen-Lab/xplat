@@ -95,7 +95,12 @@
     },
     {
       "id": "F06-IP",
-      "reproduction": "断开 MQTT 后 UDP 仍应运行"
+      "reproduction": "断开 MQTT 后 UDP 仍应运行",
+      "integration": {
+        "topic_commit": "5f253519f5f321b01407f2dfa4c0195bc76f3e34",
+        "merged_fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
+        "patch_id": "4c199fe02b3714b8ba8860831a2bcc9d4fdcc28d"
+      }
     },
     {
       "id": "F06-OWNER",
@@ -104,6 +109,14 @@
     {
       "id": "F06-NVS",
       "reproduction": "S3 模型预置同名字符串，按 blob 读取时误走首次初始化，后续需先核对实际键类型。"
+    },
+    {
+      "id": "F10-METADATA",
+      "reproduction": "安装 Wheel 后移走 _platform，设置 XPLAT_ROOT 到 VERSION 为 999.0.0 的独立包。target list 与 init 均误返 0。原始 QA 记录 SHA-256 9f67fad9ae18836a9e700328dd6a2b84c93b2a927b91192b315b9a95fd4e8785。"
+    },
+    {
+      "id": "F12-SHARED",
+      "reproduction": "保持 ELF、BIN 等原六项不动，替换资源报告、锁文件或移除其余项目。重合映像必须核对完整文件集合和所有摘要。"
     }
   ],
   "coverage_gaps": [
