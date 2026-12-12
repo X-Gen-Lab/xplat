@@ -1,0 +1,305 @@
+{
+  "builds": {
+    "A": {
+      "boots": [
+        7,
+        2
+      ],
+      "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+      "joint": {
+        "bytes": 4027,
+        "location": "handoff",
+        "path": "checks/flagship/A/logs/joint.log",
+        "sha256": "11668ab734a26f269284961cd7c4f3e5761eb7a0b5df598aa79015a983b2c067"
+      },
+      "joint_elf": {
+        "controller-app": "9045bc00fdf19cea2c363e58f8a56537b9a288b4e6a527fab3488ce2232c67cd",
+        "gateway-app": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+        "linux-observer": "d6fce37b2d18a6258dcd25896e876b95280a626b8d603a3d7a52ef080a314f2b",
+        "remote-app": "932612a7bcda7bb01b7aff791dcae4fca7c4d7aa39724c54f7c3ba2e97e7e106"
+      },
+      "matrix": {
+        "bytes": 68275,
+        "location": "handoff",
+        "path": "checks/flagship/A/gateway/matrix.json",
+        "sha256": "6473c04aedcc741eb8ab518c814aa0dc55937215539db0dc6c00385ba4d99028"
+      },
+      "matrix_bytes": 152262806,
+      "matrix_files": 137,
+      "operations": {
+        "bytes": 3748,
+        "location": "handoff",
+        "path": "checks/flagship/A/gateway/builds.json",
+        "sha256": "e48b7bcd94b65cbd708eb9d9f3bece5a9b533140292b6f7ace597a3e554e43ad"
+      },
+      "product": {
+        "bytes": 11119,
+        "location": "handoff",
+        "path": "checks/flagship/A/product/evidence.json",
+        "sha256": "a32e1cefb4be8dd23ce917f35580ae274a2f2062c853aa2f0a97cfc51d3479d5"
+      },
+      "shared": {
+        "bytes": 7303,
+        "location": "handoff",
+        "path": "checks/flagship/A/gateway/shared.json",
+        "sha256": "b46d9cbe365bc7db9930ea80abe4e03ee7df939c0b54718152ff4f69e43b2ad9"
+      },
+      "steps": {
+        "01-configure": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "02-test": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "03-package": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "04-local": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "05-detached": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "06-false-digest": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "07-stale-lock": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "08-revoked": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "09-new-candidate": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "10-member-failed": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "11-blocked": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "12-last-good": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "13-independent": {
+          "exit": 0,
+          "expected": "accept"
+        }
+      }
+    },
+    "B": {
+      "boots": [
+        7,
+        2
+      ],
+      "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+      "joint": {
+        "bytes": 4027,
+        "location": "handoff",
+        "path": "checks/flagship/B/logs/joint.log",
+        "sha256": "225348dc2a724b9936718a6aa052d55429aac918add12112f9c29373bf2f7808"
+      },
+      "joint_elf": {
+        "controller-app": "9045bc00fdf19cea2c363e58f8a56537b9a288b4e6a527fab3488ce2232c67cd",
+        "gateway-app": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+        "linux-observer": "d6fce37b2d18a6258dcd25896e876b95280a626b8d603a3d7a52ef080a314f2b",
+        "remote-app": "932612a7bcda7bb01b7aff791dcae4fca7c4d7aa39724c54f7c3ba2e97e7e106"
+      },
+      "matrix": {
+        "bytes": 68275,
+        "location": "handoff",
+        "path": "checks/flagship/B/gateway/matrix.json",
+        "sha256": "6473c04aedcc741eb8ab518c814aa0dc55937215539db0dc6c00385ba4d99028"
+      },
+      "matrix_bytes": 152262806,
+      "matrix_files": 137,
+      "operations": {
+        "bytes": 3748,
+        "location": "handoff",
+        "path": "checks/flagship/B/gateway/builds.json",
+        "sha256": "12c89f356adae1081e475011cd0ea0f86bed0a8c38da8d239c955359d7df1092"
+      },
+      "product": {
+        "bytes": 11118,
+        "location": "handoff",
+        "path": "checks/flagship/B/product/evidence.json",
+        "sha256": "7b1a96daa2e89f00cca3765c42ebb8b17427c9ca9c5407e7ec7649324f32aa23"
+      },
+      "shared": {
+        "bytes": 7303,
+        "location": "handoff",
+        "path": "checks/flagship/B/gateway/shared.json",
+        "sha256": "b46d9cbe365bc7db9930ea80abe4e03ee7df939c0b54718152ff4f69e43b2ad9"
+      },
+      "steps": {
+        "01-configure": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "02-test": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "03-package": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "04-local": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "05-detached": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "06-false-digest": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "07-stale-lock": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "08-revoked": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "09-new-candidate": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "10-member-failed": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "11-blocked": {
+          "exit": 1,
+          "expected": "reject"
+        },
+        "12-last-good": {
+          "exit": 0,
+          "expected": "accept"
+        },
+        "13-independent": {
+          "exit": 0,
+          "expected": "accept"
+        }
+      }
+    }
+  },
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "package": {
+    "bytes": 19358847,
+    "inventory": {
+      "controller-app": {
+        "app.bin": "44fc90b58d61e9ba3e026bd4303f5a40db9d0bb75405aca0fe0d3eb8ceb45c33",
+        "app.elf": "9045bc00fdf19cea2c363e58f8a56537b9a288b4e6a527fab3488ce2232c67cd",
+        "build-ir.json": "88cc6f5e4358a9306ac99998833bad5e58fc5a62ce7a8ccadd833cb67de575f6",
+        "composition.json": "88cc6f5e4358a9306ac99998833bad5e58fc5a62ce7a8ccadd833cb67de575f6",
+        "link.map": "bfcec4c7fcc84a261ea97d46ea64569b792fdf7895eb004c2dba8c24d5c0010a",
+        "manifest.json": "6dc3064ae0ba70bce142b51726f7be547e6a59d6553512536c7946b851ac2204",
+        "platform.lock": "3e6fd457e75a2db37962f234c0a8d8c49e777a1399ab6798befc38ef7dc8f316",
+        "resources.json": "85971c9e64e4127dbd24da53df7da6347f449987194a4252bf7726bef6babcb6",
+        "test-result.json": "ac79e1571532ce1691e1119409e099ee7fe8a1ef981b6c1338ed7e7da633aedd"
+      },
+      "gateway-app": {
+        "app.bin": "b91f313235b3af6631e4cb730f0ff080ade1bc2f797c4c5ee81948b5bb5f0b00",
+        "app.elf": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+        "bootloader.bin": "b01f7ac83e125aa1e7e0ef9b73d78d17ad88d51c06c1dbfb41750e4d6d58bdc1",
+        "build-ir.json": "4b86447749060d2d6777400480723faaeee6a1fa53aeb5639634b0400541b35c",
+        "composition.json": "4b86447749060d2d6777400480723faaeee6a1fa53aeb5639634b0400541b35c",
+        "flash-plan.json": "27f70a7486abc262f2a436128c937b3c8813c4bd34177766431afb44f5565ab9",
+        "flasher_args.json": "0321209e5411af442f33491f955931ecadb7e1d4adcdc91f01eb31cc90c76540",
+        "link.map": "4f22b36ff3a18ca4ad18ce03c2fe32db7623331889318aceca8efe693f14c6ea",
+        "manifest.json": "eaafb9f3240ed43acc408bb8ba91ed547eaf96b1fe510a9e91be65035aa5581e",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "49f514149ed6ad4d10a4c2347fa7f81bc77ec33906acf699e7a3df07681e262f",
+        "resources.json": "dfc65d338660265cea2f1a1a2ac35aeb182f20057da6a758e6a361eb525e7f3c",
+        "sdkconfig": "db94ba8cfef6dc362f3d4170e6c2886d0a8c97f1d4dbcdc08cbf95d89b48ca69",
+        "test-result.json": "a2b03d71c4d7909fead5bebab790430be4b3c029e27f7e5542f3d5a33919ac98"
+      },
+      "io-app": {
+        "app.bin": "f3454268384eee8e95e9fd6047ebfd839cceeab718515ad05c89d70e5dc50027",
+        "app.elf": "b0ba618f95fc063abc095b29da8e7bf8c9271239f8614ab480aafd34a9cbe480",
+        "build-ir.json": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+        "composition.json": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+        "link.map": "784da87f8c0a12b23ad3464d5711ef2bd7896768fc0ca29fb27fe7154cf3f424",
+        "manifest.json": "b58adbf35bad711b74390018d7b5be8f1138ccbfe6c768a634ed5b20080f8e9e",
+        "platform.lock": "39b725ef1d4d180e85aecbeeaf3060c03219904769fa8d788104d681c7652f70",
+        "resources.json": "5321fc679c3cc9baafe0ebb4b45827e68f74e5d910d3d764da8fd3340d2a3f46",
+        "test-result.json": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2"
+      },
+      "linux-observer": {
+        "app.elf": "d6fce37b2d18a6258dcd25896e876b95280a626b8d603a3d7a52ef080a314f2b",
+        "build-ir.json": "8f78a76d36a07cebbc8e7964abbfa3a9d193ca49e130bc55c3fff0036c3d1c3a",
+        "composition.json": "8f78a76d36a07cebbc8e7964abbfa3a9d193ca49e130bc55c3fff0036c3d1c3a",
+        "link.map": "755d1a23763eaf98ddebe6d598ff9a9a7508b79d94fd2cdb1ee18f2d8b90d74c",
+        "manifest.json": "03b1890df6b9ff873558d781cbb53a994ae27342d143e22a77baf8b585458474",
+        "platform.lock": "96ed6e8050c882d580de75f28844f79278837ceef3855c15f12cd3c65f10efd2",
+        "resources.json": "43104c2ef12381fc3c868900ece39538e24990aef81e19969f5d043ca6ba1552",
+        "test-result.json": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737"
+      },
+      "remote-app": {
+        "app.elf": "932612a7bcda7bb01b7aff791dcae4fca7c4d7aa39724c54f7c3ba2e97e7e106",
+        "app.hex": "f88879fa3f702ba989c70ea67d8e7c6a49261a2309be11139427323a66ccce12",
+        "build-ir.json": "4a4cbfe7d9a8b74523faa3514587ac77a4d0792d6fb68296ee05ac8b3338552b",
+        "composition.json": "4a4cbfe7d9a8b74523faa3514587ac77a4d0792d6fb68296ee05ac8b3338552b",
+        "link.map": "a6c30de845bfdd499b82423bfb56cb3f69f567d46bc960632c08219fe610bed3",
+        "manifest.json": "80b353b4bcca8671a59437de299e7615650b887838c0af21b6660e09a73693e9",
+        "platform.lock": "da2ccfa4544bb760ca48ce205c45948f30672b127708529a3fb73201e805c0fa",
+        "resources.json": "c5feef41f47e60afd7a60e8a922da7c0531921379927fe99577e8f803d002801",
+        "test-result.json": "7849bf41700279a0fd4b3275c421880d60ab515285fd61043633ef5cd7998de0"
+      },
+      "sensor-check": {
+        "app.ihx": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732",
+        "build-ir.json": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+        "composition.json": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+        "link.map": "d659949308504a7e18b57544d48afdba9f5c11914305118e4ca5aee95c21f918",
+        "manifest.json": "ed57ca7400fc0899cbaf0f8cdffcc22f2acaf00593126242988e5a4542809ff0",
+        "memory.mem": "f6a6af4ca9be4420ed8798cf79d11eb33d05e652f2205b5feedb322c52567d59",
+        "platform.lock": "d989446bdb894e38af5b16dbfbd4c4263c46c2a1e87249e56630d3de55e012cb",
+        "resources.json": "6decf49e0da4552a973921d06320bb6e9f28acb1cca2b0e6d77a92f3955e60d9",
+        "test-result.json": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205"
+      }
+    },
+    "members": 70,
+    "sha256": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361",
+    "targets": {
+      "controller-app": "g474-freertos",
+      "gateway-app": "esp32s3-idf55",
+      "io-app": "g474-bare",
+      "linux-observer": "host",
+      "remote-app": "avr",
+      "sensor-check": "at89s52"
+    },
+    "verified_image_files": 59
+  },
+  "physical_runs": 0,
+  "qa_inventory": {
+    "bytes": 52067,
+    "location": "handoff",
+    "path": "checks/flagship/gateway-pair.json",
+    "sha256": "a803b196f0c5c053b2a7d73faac98ec02c5dc1b34833845fc0dff8d172740dae"
+  },
+  "scope": [
+    "每侧独立构建一个 Linux 和九个 ESP 芯片的应用。shared.json 逐款列出同源代码、翻译单元、ELF 链接地址、MAP 及适用执行回执。",
+    "六镜像异构产品另作封装。两处重合的 S3 和 Linux 镜像分别逐项核对 15 和 8 个成员。",
+    "产品每侧执行 13 步。负例按实际拒绝记录。第五个成员通过后制造末个成员失败，检查当前资格撤销和上一份包可独立读取。",
+    "联合程序实际运行 simavr、Renode、S3 QEMU 和 Linux。主机路由 UART 和套接字，记录两次启动与故障传播。没有物理板连接。"
+  ],
+  "shared_application_sha256": "62244e727684af38b70f282e84cecf035cfc6933e9b6ac7291b229f11137abe5",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}
