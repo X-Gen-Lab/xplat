@@ -12,11 +12,14 @@ import tempfile
 import uuid
 
 from xplat_engine.backends.native.configuration import kconfig_values
-from xplat_engine.backends.native.environment import python_identity
+from xplat_engine.backends.native.toolchain import probe
 from xplat_engine.build.artifacts import output_lock
+from xplat_engine.build.frozen import engine_fingerprint
 from xplat_engine.infrastructure.files import encoded, file_hash, inventory, publish, require, sha
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
+from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.model.build import read_json
-from xplat_engine.model.flash import validate_layout
+from xplat_engine.model.flash import capacity, validate_layout
 from xplat_engine.model.native_sdk import activate, installation_for, release_name
 from xplat_engine.verification import idf_device
 from xplat_engine.verification.images import inspect_bundle
@@ -37,6 +40,8 @@ def _firmware(out, target):
             "effective configuration does not match the lock")
     flash = read_json(image / "flash-plan.json")
     require(flash["chip"] == plan["build"]["config"]["board"] == plan["abi"]["soc_id"], "chip identity differs")
+    require(capacity(flash["flash_settings"]["flash_size"]) == plan["hardware"]["storage"]["flash_bytes"],
+            "flash plan differs from physical board capacity")
     actual = read_json(image / "flasher_args.json")
     require(actual["flash_settings"] == flash["flash_settings"] and
             actual["flash_files"] == {hex(entry["offset"]): entry["file"] for entry in flash["images"]},
@@ -55,27 +60,79 @@ def _firmware(out, target):
 
 def _commands(spec, flash, prefix, python):
     chip, action, port = spec["chip"], spec["action"], spec["port"]
+    argv = [python, "-I", str(Path(idf_device.__file__).resolve()), port, spec["device"], chip]
     if action == "flash":
         settings = flash["flash_settings"]
-        argv = [python, "-I", str(Path(idf_device.__file__).resolve()), port, spec["device"], chip]
         for name in ("flash_mode", "flash_freq", "flash_size"):
             argv.extend(["--" + name, settings[name]])
         for item in flash["images"]:
             argv.extend([hex(item["offset"]), item["file"]])
         return argv
     if action == "monitor":
-        return [python, "-I", "-m", "esp_idf_monitor", "--no-reset", "--make", "false",
-                "--target", chip, "--toolchain-prefix", prefix, "--port", port,
-                "--baud", str(spec["baud"]), "app.elf"]
+        return [*argv, "monitor", "--toolchain-prefix", prefix, "--baud", str(spec["baud"]), "app.elf"]
     # GDB starts and owns the local OpenOCD pipe. No TCP service or remote console.
     probe = spec["device"]
     require(re.fullmatch(r"[A-Za-z0-9_.:-]+", probe) and re.fullmatch("esp[a-z0-9]+", chip),
             "invalid JTAG adapter serial or chip")
     config = f"board/{chip}-{spec['interface']}.cfg"
-    openocd = ["openocd", "-f", config, "-c", f"adapter serial {probe}", "-c", "gdb port pipe",
+    debug = spec.get("debug", {})
+    openocd = [debug.get("openocd", "openocd"), "-f", debug.get("config", config),
+               "-c", f"adapter serial {probe}", "-c", "gdb port pipe",
                "-c", "tcl port disabled", "-c", "telnet port disabled", "-c", "log_output openocd.log"]
-    return [prefix + "gdb", "-nx", "-iex", "set auto-load off", "app.elf", "-ex",
-            "target extended-remote | " + shlex.join(openocd)]
+    connect = "target extended-remote | " + shlex.join(openocd)
+    return [debug.get("gdb", prefix + "gdb"), "-nx", "-iex", "set auto-load off", "app.elf", "-x", connect]
+
+
+def _debug_scripts(connect):
+    # Separate -ex commands continue after a connection error. Within a sourced GDB file
+    # the first error stops evaluation, so only an established session can set this flag.
+    return {"connect.gdb": "set $xplat_connected = 0\n" + connect + "\n"
+                           "set $xplat_connected = 1\nset logging file xplat-connected\n"
+                           "set logging overwrite on\nset logging redirect on\nset logging enabled on\n"
+                           "echo XPLAT_CONNECTED\\n\nset logging enabled off\n",
+            "require.gdb": "if !$xplat_connected\n  quit 1\nend\n"}
+
+
+def _debug_paths(spec, prefix, env):
+    def binary(name):
+        found = shutil.which(name, path=env["PATH"])
+        require(found, f"missing debug tool: {name}")
+        require(str(found).isprintable(), f"invalid debugger path: {found!r}")
+        return Path(found).resolve()
+
+    openocd = binary("openocd")
+    scripts = openocd.parent.parent / "share/openocd/scripts"
+    config = scripts / "board" / f"{spec['chip']}-{spec['interface']}.cfg"
+    require(config.is_file(), f"no OpenOCD board configuration for this chip and interface: {config}")
+    return dict(openocd=str(openocd), config=str(config), scripts=str(scripts), gdb=str(binary(prefix + "gdb")))
+
+
+def _tool_inputs(spec, env):
+    observed = ToolFiles(env)
+    result = {"engine_sha256": sha(encoded(engine_fingerprint()))}
+    if spec["action"] == "debug":
+        paths = spec["debug"]
+        scripts = Path(paths["scripts"])
+        result["config_sha256"] = observed.digest(paths["config"])
+        # Board cfg files use Tcl 'find' dynamically. Bind the whole shipped script directory.
+        result["scripts_sha256"] = sha(encoded({p.relative_to(scripts).as_posix(): observed.digest(p)
+                                                for p in scripts.rglob("*") if p.is_file()}))
+        for name in ("gdb", "openocd"):
+            result[name] = observed.program(paths[name])
+        # Espressif GDB dispatches to a sibling binary and loads the chip-specific Xtensa library.
+        base = Path(paths["gdb"]).parent.parent
+        result["gdb_runtime_sha256"] = sha(encoded({p.relative_to(base).as_posix(): observed.digest(p)
+                                                    for rule in ("bin/*-esp-elf-gdb-*", "lib/xtensa_*.so")
+                                                    for p in base.glob(rule) if p.is_file()}))
+    else:
+        argv = spec["command"]
+        result["python"] = observed.program(argv[0])
+        result["helper_sha256"] = observed.digest(argv[2])
+        if spec["action"] == "monitor":
+            decoder = observed.executable(argv[argv.index("--toolchain-prefix") + 1] + "addr2line")
+            result["addr2line"] = observed.program(decoder)
+    observed.verify()
+    return result
 
 
 @contextmanager
@@ -93,26 +150,32 @@ def _lease(resource):
 
 
 def _run(spec, image, bundle, env, temp):
-    argv = spec["command"]
-    if spec["action"] == "debug":
-        for name in (argv[0], "openocd"):
-            binary = shutil.which(name, path=env["PATH"])
-            require(binary, f"missing debug tool: {name}")
-            require(file_hash(Path(binary)) == spec["tools"][name], f"debug program changed: {name}")
-    else:
-        record = python_identity(argv[0], env)
-        require(record["python_distributions"] == bundle["lock"]["tools"]["python_distributions"],
-                "workstation Python differs from the frozen ESP-IDF environment")
-        if spec["action"] == "monitor":
-            check = ("import sys,os;from serial.tools.list_ports import comports;"
-                     "sys.exit(not any(os.path.realpath(x.device)==os.path.realpath(sys.argv[1]) "
-                     "and x.serial_number==sys.argv[2] for x in comports()))")
-            run_observer([argv[0], "-I", "-c", check, spec["port"], spec["device"]], env=env, check=True, timeout=10)
+    # Re-probe the selected SDK, drivers, Python wheel files and constraints before touching a port.
+    # The build executor is separate from the workstation operation and is never launched here.
+    _, actual = probe(bundle["ir"], build_env())
+    expected = {key: value for key, value in bundle["lock"]["tools"].items() if key != "executor"}
+    require(actual == expected, "workstation SDK or tools differ from the frozen ESP-IDF environment")
+    argv = list(spec["command"])
     for name, digest in bundle["manifest"]["files"].items():
         if name.endswith((".bin", ".elf")):
             shutil.copyfile(image / name, temp / name)
             require(file_hash(temp / name) == digest, f"payload changed before operation: {name}")
+    env = dict(env, HOME=str(temp), PIP_NO_INDEX="1", GIT_ALLOW_PROTOCOL="")
+    if spec["action"] == "debug":
+        env["OPENOCD_SCRIPTS"] = spec["debug"]["scripts"]
+        for name, content in spec["scripts"].items():
+            (temp / name).write_text(content)
+    else:
+        helper = temp / "idf_device.py"
+        shutil.copyfile(argv[2], helper)
+        require(file_hash(helper) == spec["tools"]["helper_sha256"], "device helper changed before operation")
+        argv[2] = str(helper)
+    require(spec["tools"] == _tool_inputs(spec, env), "workstation tool inputs changed before operation")
     run_observer(argv, env=env, cwd=temp, check=True, timeout=spec["timeout"])
+    if spec["action"] == "debug":
+        marker = temp / "xplat-connected"
+        require(marker.is_file() and marker.read_bytes() == b"XPLAT_CONNECTED\n",
+                "GDB did not establish the requested OpenOCD session")
 
 
 def operate(args):
@@ -131,7 +194,9 @@ def operate(args):
         config = bundle["ir"]["build"]["config"]
         prefix = bundle["lock"]["tools"]["sdk_toolchain"]["prefix"]
         require(re.fullmatch("[a-z0-9-]+-", prefix), "invalid SDK toolchain")
-        env = dict(os.environ)
+        env = build_env()
+        if "TERM" in os.environ:
+            env["TERM"] = os.environ["TERM"]
         entry = installation_for(config)
         if entry:
             _, python = activate(Path(entry["root"]), release_name(config), env)
@@ -141,13 +206,15 @@ def operate(args):
                     revision=bundle["ir"]["revision"], image=image.name, timeout=args.timeout,
                     device=args.device, port=getattr(args, "port", None), tools={},
                     interface=getattr(args, "interface", None), baud=getattr(args, "baud", None))
+        spec["native_tools_sha256"] = sha(encoded(bundle["lock"]["tools"]))
+        spec["flash_plan_sha256"] = sha(encoded(flash))
+        if args.command == "debug":
+            spec["debug"] = _debug_paths(spec, prefix, env)
         spec["command"] = _commands(spec, flash, prefix, str(python))
         if args.command == "debug":
-            for name in (spec["command"][0], "openocd"):
-                binary = shutil.which(name, path=env["PATH"])
-                spec["tools"][name] = file_hash(Path(binary)) if binary else None
-        else:
-            spec["tools"]["python"] = file_hash(Path(python))
+            spec["scripts"] = _debug_scripts(spec["command"].pop())
+            spec["command"].extend(["connect.gdb", "-x", "require.gdb"])
+        spec["tools"] = _tool_inputs(spec, env)
         token = sha(encoded(spec))
         record = {"operation": spec, "sha256": token, "state": "PLAN_ONLY"}
         if not args.execute:
