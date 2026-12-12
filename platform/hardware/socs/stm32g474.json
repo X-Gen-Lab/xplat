@@ -220,11 +220,13 @@
   },
   "triggers": {
     "trigger.ADC1_REGULAR": {
+      "sink": "adc.ADC1",
       "sources": [
         "timer.TIM1.TRGO"
       ]
     },
     "trigger.ADC1_INJECTED": {
+      "sink": "adc.ADC1",
       "sources": [
         "timer.TIM1.TRGO"
       ]

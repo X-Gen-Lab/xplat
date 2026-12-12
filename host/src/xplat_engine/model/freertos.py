@@ -13,6 +13,22 @@ _PORTS = {
 }
 
 
+def irq_policy(cpu, bits):
+    """Logical NVIC levels, shared by admission and the compiled port."""
+    if cpu not in _PORTS or bits != (2 if cpu == "cortex-m0plus" else 4):
+        raise ProjectError("unsupported Cortex kernel priority configuration")
+    return {"priority": (1 << bits) - 1, "kernel_priority_min": 0 if cpu == "cortex-m0plus" else 5}
+
+
+def kernel_config(cpu, bits):
+    policy = irq_policy(cpu, bits)
+    values = {"configKERNEL_INTERRUPT_PRIORITY": policy["priority"]}
+    if policy["kernel_priority_min"]:
+        values["configMAX_SYSCALL_INTERRUPT_PRIORITY"] = policy["kernel_priority_min"]
+    return "".join(f"#define {key} {level << (8 - bits)}\n" for key, level in values.items()) + (
+        '#include "xp_cortex_config.h"\n')
+
+
 def cortex_kernel(cpu, abi, *, mpu=False, trustzone=False, revision=None):
     """Return a source archive for a single image without MPU isolation.
 

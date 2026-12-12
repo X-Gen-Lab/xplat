@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 
 from xplat_engine.model.archive_inputs import resolve_archives, stage_archives
-from xplat_engine.model.freertos import cortex_kernel
+from xplat_engine.model.freertos import cortex_kernel, kernel_config
 from xplat_engine.model.manifest import Inputs
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ def probe(work, machine, cpu, fpu, clock):
         flags.extend(["-mfpu=" + fpu, "-mfloat-abi=hard"])
     archive = cortex_kernel(cpu, flags, revision="r1p0" if cpu == "cortex-m7" else None)
     inputs = Inputs(ROOT, ROOT)
-    (work / "FreeRTOSConfig.h").write_text('#include "xp_cortex_config.h"\n')
+    (work / "FreeRTOSConfig.h").write_text(kernel_config(cpu, 2 if cpu == "cortex-m0plus" else 4))
     plan = resolve_archives([archive], "platform", ROOT, inputs)
     for key, path in inputs.paths.items():
         dest = work / key

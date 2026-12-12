@@ -122,7 +122,7 @@ def irq_options(claim, soc, target, at):
     return dict(opts)
 
 
-def check_interrupts(model, allocations, where):
+def check_interrupts(model, allocations, where, target):
     """An IRQ-driven timebase and its IRQ cannot belong to competing runtimes."""
     for name, timer in model["soc"]["timers"].items():
         if "interrupt" not in timer:
@@ -132,6 +132,13 @@ def check_interrupts(model, allocations, where):
         if counter and irq:
             require(counter["owner"] == irq["owner"],
                     f"{where} {name} and {timer['interrupt']}: {counter['owner']} conflicts with {irq['owner']}")
+    tick = allocations.get("irq.SYSTICK")
+    if (tick and tick["owner"] == "runtime.cortex-rtos" and target.get("domain") == "freertos"
+            and "source_sdk" in target):
+        from xplat_engine.model.freertos import irq_policy
+        policy = irq_policy(model["core"]["capabilities"]["cpu"], model["soc"]["capabilities"]["nvic_priority_bits"])
+        require(all(k not in tick or tick[k] == v for k, v in policy.items()), "different kernel priority policy")
+        tick.update(policy)
     limits = {spec["kernel_priority_min"] for spec in allocations.values() if "kernel_priority_min" in spec}
     require(len(limits) <= 1, f"{where}: conflicting kernel priority limits")
     for resource, spec in allocations.items():

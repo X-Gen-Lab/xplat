@@ -157,3 +157,26 @@ class ResourceOwnership(unittest.TestCase):
             resolve(G4, [claim("irq.ADC1_2", requires={"priority": 10, "kernel_priority_min": 1})])
         with self.assertRaisesRegex(ValueError, "priority"):
             resolve("stm32g071rb-ref", [claim("irq.SYSTICK", requires={"priority": 4})])
+
+
+class RuntimePolicy(unittest.TestCase):
+    def test_port_policy_matches_firmware_and_claims(self):
+        from xplat_engine.model.freertos import kernel_config
+        modules = {"runtime.cortex-rtos": {"hardware_claims": [{"resource": "irq.SYSTICK"}]}}
+        target = {"domain": "freertos", "source_sdk": {}}
+        def test_level(level):
+            return resolve(G4, [claim("irq.EXTI0", requires={"priority": level, "kernel": True})],
+                           target=target, modules=modules)
+        record = test_level(5)["resource_assignments"]["irq.SYSTICK"]
+        self.assertEqual((record["priority"], record["kernel_priority_min"]), (15, 5))
+        self.assertIn("configMAX_SYSCALL_INTERRUPT_PRIORITY 80", kernel_config("cortex-m4", 4))
+        with self.assertRaisesRegex(ValueError, "not permitted"):
+            test_level(4)
+        self.assertNotIn("MAX_SYSCALL", kernel_config("cortex-m0plus", 2))
+
+    def test_exclusive_claims_cannot_be_rewired(self):
+        trigger = claim("trigger.ADC1_REGULAR", source="timer.TIM1.TRGO")
+        with self.assertRaisesRegex(ValueError, "trigger sink"):
+            resolve(G4, [claim("timer.TIM1"), claim("adc.ADC1", "other"), trigger])
+        with self.assertRaisesRegex(ValueError, "conflicts with motor"):
+            resolve(G4, [claim("dma.DMA1_CH1", request="adc.ADC1.regular"), claim("adc.ADC1", "motor")])

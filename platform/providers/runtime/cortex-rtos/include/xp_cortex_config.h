@@ -38,14 +38,7 @@ void xp_kernel_fault(void) __attribute__((noreturn));
 #define configENABLE_FPU 0
 #endif
 
-/* v6-M uses PRIMASK, whereas the reviewed mainline ports use four
- * priority bits and reserve logical 0..4 for non-kernel interrupts. */
-#if defined(__ARM_ARCH_6M__)
-#define configKERNEL_INTERRUPT_PRIORITY 192
-#else
-#define configKERNEL_INTERRUPT_PRIORITY      240
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY 80
-#endif
+/* Interrupt masks come from the selected kernel port and NVIC width. */
 #if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
 #define xPortSysTickHandler SysTick_Handler
 #define xPortPendSVHandler  PendSV_Handler

@@ -586,9 +586,10 @@
           "additionalProperties": {
             "type": "object",
             "required": [
-              "sources"
+              "sources", "sink"
             ],
             "properties": {
+              "sink": {"$ref": "#/$defs/resource"},
               "sources": {
                 "type": "array",
                 "items": {

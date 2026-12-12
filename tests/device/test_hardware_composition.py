@@ -218,14 +218,20 @@ class DevicePlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sample.*DMA1_CH1.*USART1.rx"):
             self.resolve()
         self.product["claims"][0]["request"] = "uart.USART2.rx"
-        self.assertEqual(self.resolve()["resource_assignments"]["dma.DMA1_CH1"]["owner"], "sample")
+        with self.assertRaisesRegex(ValueError, "DMA.*USART2.rx conflicts with console"):
+            self.resolve()
+        self.product["claims"][0]["owner"] = "console"
+        self.assertEqual(self.resolve()["resource_assignments"]["dma.DMA1_CH1"]["owner"], "console")
 
     def test_single_dma_request_owner_across_channels(self):
         self.product["claims"].append({"owner":"logger","resource":"dma.DMA1_CH2","request":"uart.USART2.tx"})
-        with self.assertRaisesRegex(ValueError, "uart.USART2.tx.*uart-buffer.*DMA1_CH1.*logger.*DMA1_CH2"):
+        with self.assertRaisesRegex(ValueError, "uart.USART2.tx.*console.*DMA1_CH1.*logger.*DMA1_CH2"):
             self.resolve()
         self.product["claims"][-1]["request"] = "uart.USART2.rx"
-        self.assertEqual(self.resolve()["resource_assignments"]["dma.DMA1_CH2"]["owner"],"logger")
+        with self.assertRaisesRegex(ValueError, "DMA.*USART2.rx conflicts with console"):
+            self.resolve()
+        self.product["claims"][-1]["owner"] = "console"
+        self.assertEqual(self.resolve()["resource_assignments"]["dma.DMA1_CH2"]["owner"], "console")
 
     def test_hardware_fact_wrong_kind_or_fields(self):
         self.inputs = Inputs(self.root, self.root)
@@ -325,7 +331,7 @@ class DevicePlanTests(unittest.TestCase):
             ({"owner":"bad","resource":"timer.TIM1.CH3","frequency_hz":12345}, "bad.*exact frequency"),
             ({"owner":"bad","resource":"timer.TIM2.CH1","frequency_hz":500}, "bad.*unknown timer"),
             ({"owner":"bad","resource":"timer.TIM1.CH9","frequency_hz":500}, "bad.*unknown timer"),
-            ({"owner":"other","resource":"dma.DMA1_CH1","request":"uart.USART2.tx"}, "DMA1_CH1.*uart-buffer.*other"),
+            ({"owner":"other","resource":"dma.DMA1_CH1","request":"uart.USART2.tx"}, "DMA1_CH1.*console.*other"),
             ({"owner":"bad","resource":"dma.DMA1_CH2","request":"adc.ADC9"}, "bad.*unroutable DMA"),
             ({"owner":"bad","resource":"trigger.ADC1_REGULAR","source":"timer.TIM2.TRGO"}, "bad.*trigger source"),
             ({"owner":"other","resource":"trigger.ADC1_REGULAR","source":"timer.TIM1.TRGO"}, "sampler.*other"),
@@ -341,6 +347,12 @@ class DevicePlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sampler.*unallocated trigger"):
             self.resolve()
         self.product["claims"] = [{"owner":"clock","resource":"timer.TIM1"},baseline[2]]
+        with self.assertRaisesRegex(ValueError, "trigger conflicts"):
+            self.resolve()
+        self.product["claims"][0]["owner"] = "sampler"
+        with self.assertRaisesRegex(ValueError, "trigger sink"):
+            self.resolve()
+        self.product["claims"].append({"owner":"sampler","resource":"adc.ADC1"})
         self.resolve()
 
     def test_avr_discrete_and_st_timer_divisor(self):

@@ -19,7 +19,7 @@
     "source": "timer.TIM1.TRGO"
   },
   {
-    "owner": "uart-buffer",
+    "owner": "console",
     "resource": "dma.DMA1_CH1",
     "request": "uart.USART2.tx"
   },
@@ -29,5 +29,9 @@
     "frequency_hz": {
       "min": 16000000
     }
+  },
+  {
+    "owner": "sampler",
+    "resource": "adc.ADC1"
   }
 ]

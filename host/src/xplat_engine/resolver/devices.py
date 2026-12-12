@@ -258,10 +258,24 @@ def allocate_claims(claims, model, where, allocations, bases, target):
                     f"{at}: unknown resource")
         reserve(where, resource, owner, frequency, allocations, bases)
         allocations[resource].update(extra)
-    check_interrupts(model, allocations, where)
+    check_interrupts(model, allocations, where, target)
     for sink, parent in triggers.items():
-        require(parent in bases or parent in allocations,
-                f"{where} {allocations[sink]['owner']} {sink}: unallocated trigger source {parent}")
+        owner = allocations[sink]["owner"]
+        at = f"{where} {owner} {sink}"
+        require(parent in bases or parent in allocations, f"{at}: unallocated trigger source {parent}")
+        # A channel claim shares its configured base. A whole timer remains exclusive.
+        if parent in allocations:
+            require(allocations[parent]["owner"] == owner, f"{at}: trigger conflicts with {parent} owner")
+        endpoint = soc["triggers"][sink]["sink"]
+        require(allocations.get(endpoint, {}).get("owner") == owner,
+                f"{at}: unallocated or conflicting trigger sink {endpoint}")
+        allocations[sink]["sink"] = endpoint
+    for request, (owner, channel) in dma_requests.items():
+        endpoint = request.rsplit(".", 1)[0]
+        if endpoint not in allocations:
+            reserve(where, endpoint, owner, None, allocations, bases)
+        require(allocations[endpoint]["owner"] == owner,
+                f"{where} {owner} {channel}: DMA {request} conflicts with {allocations[endpoint]['owner']}")
     for resource, cfg in allocations.items():
         if resource.startswith("clock."):
             cfg["owners"].sort()

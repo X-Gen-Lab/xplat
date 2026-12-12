@@ -192,7 +192,8 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
             name(key, where)
             check_rule(rule, where + " " + key)
     for sink, spec in indexed(soc["triggers"], "trigger", where).items():
-        fields(spec, ("sources",), (), where + " " + sink)
+        fields(spec, ("sources", "sink"), (), where + " " + sink)
+        require(spec["sink"] in soc.get("controllers", []), f"{where}: invalid trigger sink {sink}")
         sources = tokens(spec["sources"], where)
         require(sources and all(isinstance(s, str) and re.fullmatch(r"timer\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+", s)
                                 and s.split(".")[1] in soc["timers"] for s in sources), f"{where}: invalid trigger source")

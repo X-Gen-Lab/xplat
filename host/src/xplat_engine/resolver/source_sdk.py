@@ -104,10 +104,10 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     if selected["ll"]:
         flags.append("-DUSE_FULL_LL_DRIVER")
     if data["domain"] == "freertos":
-        from xplat_engine.model.freertos import cortex_kernel
+        from xplat_engine.model.freertos import cortex_kernel, kernel_config
         require("runtime.cortex-rtos" in packages, "FreeRTOS target requires an execution.periodic consumer")
         data["archives"] = [*data.get("archives", []), cortex_kernel(cpu, abi, revision=spec.get("revision"))]
-        generated["generated/FreeRTOSConfig.h"] = '#include "xp_cortex_config.h"\n'
+        generated["generated/FreeRTOSConfig.h"] = kernel_config(cpu, hardware["soc"]["capabilities"]["nvic_priority_bits"])
         files["headers"].append("generated/FreeRTOSConfig.h")
         flags.append("-DUSE_FREERTOS")
     else:
