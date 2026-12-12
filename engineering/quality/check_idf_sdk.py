@@ -83,9 +83,15 @@ def build_consumer(src, out, target, jobs, supplied):
     tools["observed"].verify()
     files = ["xplat_consumer.elf", "xplat_consumer.bin", "xplat_consumer.map", "bootloader/bootloader.bin",
              "partition_table/partition-table.bin", "config/sdkconfig.h"]
+    # Keep the raw map digest alongside a second comparison with only the two
+    # machine-local prefixes replaced. No address or object name is discarded.
+    normalized = (build / "xplat_consumer.map").read_bytes()
+    for path, alias in ((out, b"/WORK"), (tools["sdk"].parent, b"/SDK")):
+        normalized = normalized.replace(str(path).encode() + b"/", alias + b"/")
     result = {"schema": 1, "commit": src.commit, "target": target, "level": "external-idf-build",
               "archive": package.name, "sha256": digest(package), "tools": record, "symbols": symbols,
-              "units": units, "files": {name: digest(build / name) for name in files}}
+              "normalized_map_sha256": sha(normalized), "units": units,
+              "files": {name: digest(build / name) for name in files}}
     (out / "result.json").write_bytes(encoded(result))
     print(f"{digest(package)}  {package}")
 

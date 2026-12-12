@@ -100,8 +100,12 @@ def component_members(src):
 def managed_members(src, caches):
     """Include recovery instructions, locks and notices, never copy the vendor package into XPlat."""
     members = {}
+    pins = document(src.blob("engineering/ci/ci/managed-components.json"))
+    require(caches.keys() == pins.keys(), "expected both managed component caches")
     for example, root in caches.items():
-        record = document((root / "managed.json").read_bytes())
+        raw = (root / "managed.json").read_bytes()
+        require(sha(raw) == pins[example], f"{example}: prepared solution differs from reviewed registry pin")
+        record = document(raw)
         target = document(src.blob("platform/targets/esp32c3-idf.json"))["config"]
         base = "examples/native/" + example + "/"
         request = src.blob(base + "idf_component.yml")
@@ -109,7 +113,7 @@ def managed_members(src, caches):
                 and record["schema"] == 2 and (root / "idf_component.yml").read_bytes() == request,
                 f"{example}: wrong request or target")
         for key in ("dependencies.lock", "idf_component.yml", "managed.json"):
-            data = (root / key).read_bytes()
+            data = raw if key == "managed.json" else (root / key).read_bytes()
             if key != "managed.json":
                 require(sha(data) == record["metadata"][key], "changed registry metadata")
             members[f"{example}/{key}"] = data
