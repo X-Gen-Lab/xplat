@@ -20,7 +20,7 @@ Host 对声明、目标能力、源文件集合、资源申请和发布事务负
 
 - `include_dirs` 列出本模块声明的目录。`esp_idf.priv_include_dirs` 是其中只允许本组件直接使用的子集。头文件同时进入 headers。
 - `kconfig` 指向本模块 Kconfig，`ldfragments` 指向显式冻结的链接片段。SDK 接受组件注册后重新核对路径、源和依赖。未声明的间接文件不应依赖本机工作目录。
-- 第三方依赖通过独立准备阶段求解。项目 `esp_idf.manifest` 默认取工程根下的 idf_component.yml，`managed_lock` 指向 materialized 缓存的 managed.json。Host 校验清单、原生 dependencies.lock、来自注册中心的版本、组件内容哈希、CHECKSUMS.json 和许可文件。构建只从暂存区取文件，把已经求解的公开和私有依赖加入 IDF 的 CMake 需求收集阶段。运行阶段关闭解析器联网更新。接入说明见[仓外工程指南](../guides/esp-idf.md)。
+- 第三方依赖通过独立准备阶段求解。项目 `esp_idf.manifest` 默认取工程根下的 idf_component.yml，`managed_lock` 指向 本地依赖缓存的 managed.json。Host 校验清单、原生 dependencies.lock、来自注册中心的版本、组件内容哈希、CHECKSUMS.json 和许可文件。构建只从暂存区取文件，把已经求解的公开和私有依赖加入 IDF 的 CMake 需求收集阶段。运行阶段关闭解析器联网更新。接入说明见[仓外工程指南](../guides/esp-idf.md)。
 
 ## 配置层次
 

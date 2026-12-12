@@ -4,6 +4,7 @@
 
 | 读者需要的事实 | 权威输入与验证方法 |
 |---|---|
+| SDK、组件、Kconfig、镜像与计量 | [原生集成规范](native-sdk.md)及[仓外消费](../guides/esp-idf.md) |
 | API 参数、类型、上下文、返回结果 | 当前版本的公开 C 头和对应契约测试，包括 [Universal SDK 能力与消费方式](universal-sdk.md)、[内存](../../platform/contracts/core/rt_memory.h)、[时间](../../platform/contracts/time/rt_time.h)、[流](../../platform/contracts/io/rt_stream.h)、[执行](../../platform/contracts/execution/rt_execution.h)、[UART 实例](../../platform/contracts/device/uart/xp_uart_binding.h)、[CRC](../../platform/contracts/service/crc16/xplat_checksum_crc16.h)。|
 | 工程、组件、Provider、Profile、Target 字段 | [Composition Schema](../../platform/schemas/composition.schema.json)；实例使用[最小工程](../../examples/composition/project.json)，真实行为由正反例验证。[Resolver 测试](../../tests/host/test_composition.py) |
 | 硬件事实、板修订与资源 | [硬件模型与资源所有权](hardware-model.md)和 [Hardware Schema](../../platform/schemas/hardware.schema.json)定义字段，[具体板包](../../platform/hardware/boards/nucleo-g474re/contract-v1.json)拥有连线；配置期还检查能力、跨字段和物理资源约束。 |
