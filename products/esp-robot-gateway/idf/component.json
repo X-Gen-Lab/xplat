@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.esp",
+  "version": "1.0.0",
+  "sources": ["main.c"],
+  "headers": [],
+  "dependencies": ["robot.gateway", "contract.io", "contract.execution", "contract.time", "link.codec"],
+  "requires": {"execution.work": 1, "update.idf-ota": 1, "service.idf-network": 1},
+  "device_requires": {"bus": {"contract": "device.idf-uart@1", "params": {"baudrate": 115200}}},
+  "provides": {},
+  "uses": ["threads", "heap"],
+  "esp_idf": {"priv_requires": ["esp_event", "esp_netif", "nvs_flash", "freertos", "esp_system", "heap"]}
+}
