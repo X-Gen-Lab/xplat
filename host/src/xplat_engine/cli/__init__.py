@@ -139,6 +139,9 @@ def project_action(args, root):
 
 
 def dispatch(argv, root):
+    if argv[:1] == ["idf"]:
+        from xplat_engine.cli import idf
+        return idf.main(argv[1:], root)
     engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
     if argv and argv[0] in engineering:
         return read_command(argv[0], argv[1:], root)
@@ -151,6 +154,7 @@ def dispatch(argv, root):
         return registry.main(argv[1:])
     parser = argparse.ArgumentParser(prog="xplat", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("idf", help="export or prepare ESP-IDF components")
     for name in engineering:
         commands.add_parser(name)
     for name in workspace_commands:

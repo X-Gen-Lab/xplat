@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "name": "esp-frame",
+  "target": "esp32c3-idf",
+  "profile": "standard",
+  "application": "demo.idf.frame",
+  "manifests": [
+    "main/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json"
+  ],
+  "providers": {}
+}

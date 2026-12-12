@@ -48,8 +48,10 @@ def write_project(plan, stage, tools, args):
     args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
                  "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"],
                  "-DSDKCONFIG_DEFAULTS=" + str(project / "sdkconfig.defaults")])
+    extra = " ".join(cmake_string(str(stage / item["root"])) for item in spec["managed"].values())
     (project / "CMakeLists.txt").write_text(
         'cmake_minimum_required(VERSION 3.20)\nset(COMPONENTS main)\n'
+        f'set(EXTRA_COMPONENT_DIRS {extra})\n'
         'include("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
 
 
@@ -74,6 +76,14 @@ def check_project(plan, stage):
         if "kconfig" in part:
             require((folder / "Kconfig").read_bytes() == (stage / part["kconfig"]).read_bytes(),
                     f"generated Kconfig changed for {name}")
+    for name, part in plan["esp_idf"]["managed"].items():
+        require(name in observed, f"managed component was omitted: {name}")
+        row = observed[name]
+        require(Path(row["dir"]).resolve() == stage / part["root"] and
+                set(map(Path, row["sources"])) == {stage / path for path in part["sources"]},
+                f"managed component sources differ: {name}")
+        for expected_key, key in (("requires", "reqs"), ("priv_requires", "priv_reqs")):
+            require(set(row[key]) == set(part[expected_key]), f"managed component dependencies differ: {name}")
     if plan["esp_idf"]["partitions"]:
         require((project / "partitions.csv").read_bytes() == (stage / plan["esp_idf"]["partitions"]).read_bytes(),
                 "generated partition table changed")

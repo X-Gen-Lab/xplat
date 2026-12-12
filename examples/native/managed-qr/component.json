@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "enrollment.code",
+  "version": "0.6.0",
+  "sources": ["enroll.c"],
+  "headers": [],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": [],
+  "esp_idf": {"priv_requires": ["espressif__qrcode"]}
+}
