@@ -20,13 +20,16 @@
     "@xplat/platform/contracts/device/serial/component.json",
     "@xplat/platform/providers/device/cube-serial/provider.json",
     "@xplat/platform/contracts/device/motor/component.json",
-    "@xplat/platform/providers/device/g4-motor/provider.json"
+    "@xplat/platform/providers/device/g4-motor/provider.json",
+    "@xplat/platform/contracts/device/staging/component.json",
+    "@xplat/platform/providers/device/g4-staging/provider.json"
   ],
   "providers": {
     "checksum.crc16": "crc.nexus",
     "protocol.velocity.compact": "velocity.xlink",
     "device.serial": "cube.serial",
-    "device.motor": "g4.motor"
+    "device.motor": "g4.motor",
+    "device.staging": "g4.staging"
   },
   "tests": {
     "g474-cube": {
@@ -57,7 +60,7 @@
       },
       "app": {
         "offset": 65536,
-        "size": 212992,
+        "size": 196608,
         "reserved_prefix": 512
       },
       "staging": {

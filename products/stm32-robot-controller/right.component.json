@@ -16,12 +16,14 @@
     "contract.periodic",
     "contract.serial",
     "contract.motor",
-    "link.codec"
+    "link.codec",
+    "contract.staging"
   ],
   "requires": {
     "execution.periodic": 1,
     "device.serial": 1,
-    "device.motor": 1
+    "device.motor": 1,
+    "device.staging": 1
   },
   "provides": {},
   "uses": []

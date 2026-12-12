@@ -38,3 +38,13 @@ class DeviceContracts(unittest.TestCase):
         self.exercise("staging", ["platform/contracts/device/staging", "tests/device/flash"],
                       "platform/providers/device/g4-staging/src/staging.c",
                       runs=[(case,) for case in ("ok", "unlock", "lock", "erase", "dirty", "program", "verify")])
+
+    def test_explicit_reconnect_after_motor_fault(self):
+        self.exercise("robot_motor", ["products/stm32-robot-controller/endpoint",
+                                      "products/stm32-robot-controller/protocol",
+                                      "platform/components/foundation.fsm/include",
+                                      "platform/components/adapters/link-v1/include",
+                                      "platform/providers/service/xlink-velocity/include",
+                                      "platform/contracts/device/staging", "platform/contracts/device/motor",
+                                      "platform/providers/device/g4-motor/include"],
+                      "products/stm32-robot-controller/motor/motor.c", "platform/providers/device/g4-motor/src/loop.c")

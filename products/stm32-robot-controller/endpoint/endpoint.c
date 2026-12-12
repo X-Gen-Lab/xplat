@@ -25,7 +25,7 @@ static int work(void* unused, uint32_t now) {
     }
     controller* state = &bus.control;
     controller_tick(state, now, bus.failed != 0);
-    bool reply = false;
+    bool reply = false, reconnect = false;
     for (unsigned i = 0; i < 8; i++) {
         uint8_t octet;
         int status = xp_serial_try_read(&octet);
@@ -42,13 +42,20 @@ static int work(void* unused, uint32_t now) {
             drive_message message;
             if (drive_decode(bus.body, bytes, &message) &&
                 message.node == state->node && message.type != REPORT) {
-                (void)controller_accept(state, &message, now);
+                if (controller_accept(state, &message, now) &&
+                    message.type == CONNECT)
+                    reconnect = true;
                 reply = true;
             }
         }
     }
     uint16_t current = 0;
-    if (bus.failed || node_apply(state, &current)) {
+    /* Never recover in response to a duplicate, a STOP or a stale ticket.
+     * Recovery is a separate disabled transition before the next ARM. */
+    if (reconnect && state->fsm.state == READY && bus.failed)
+        bus.failed = node_open() != 0;
+    if (bus.failed ||
+        node_apply(state, &current, reconnect && state->fsm.state == READY)) {
         node_disable();
         controller_tick(state, now, true);
     }
