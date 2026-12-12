@@ -7,6 +7,9 @@
   "clocks": {
     "cpu": {
       "max_hz": 168000000
+    },
+    "apb1": {
+      "max_hz": 42000000
     }
   },
   "pins": {
@@ -16,7 +19,9 @@
     "gpio.PA2": 2,
     "gpio.PA3": 3,
     "gpio.PA5": 5,
-    "gpio.PA9": 9
+    "gpio.PA9": 9,
+    "gpio.PB8": 24,
+    "gpio.PB9": 25
   },
   "interrupts": {
     "irq.SVCALL": 11,

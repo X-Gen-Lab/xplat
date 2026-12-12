@@ -66,6 +66,8 @@
     "gpio.PA2",
     "gpio.PA3",
     "gpio.PA5",
-    "gpio.PA9"
+    "gpio.PA9",
+    "gpio.PB8",
+    "gpio.PB9"
   ]
 }
