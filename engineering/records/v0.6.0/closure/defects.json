@@ -1,0 +1,4633 @@
+{
+  "accounts": {
+    "earlier": 74,
+    "earlier_internal": 71,
+    "external_blocked": {
+      "P1": 1,
+      "P2": 2
+    },
+    "internal_closed": {
+      "P1": 91,
+      "P2": 32
+    },
+    "prior_v06": {
+      "P1": 17,
+      "P2": 7
+    },
+    "rechecked_history": 98,
+    "risk_accepted": 0,
+    "this_round": {
+      "P1": 15,
+      "P2": 13
+    }
+  },
+  "baseline": {
+    "bytes": 75358,
+    "location": "candidate",
+    "path": "engineering/governance/iteration.json",
+    "sha256": "520ad44f280e9c8fb5724dc1a975a9141c609dff2ac9570e3ec08aa9e581f012"
+  },
+  "boundary": "三项发行前提不计作已关闭。失败与原始观察均保留，包括早期模型超时及隔离后回放。",
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "defects": {
+    "CI-OFFLINE-MOUNT-CHECK": {
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 2618,
+        "location": "candidate",
+        "path": "tests/qualification/test_native_bootstrap.py",
+        "sha256": "ca575e316672c095dbf02433e277334248c90fc247b391b80bb26598e7cd1671"
+      },
+      "description": "隔离容器实际只读，但挂载自检中 AND 列表的前置失败不能终止 Bash，且未逐项检查运行时与重定位目录。",
+      "earlier_disposition": {
+        "id": "CI-OFFLINE-MOUNT-CHECK",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        267
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_native_bootstrap.py",
+        "sha256": "ca575e316672c095dbf02433e277334248c90fc247b391b80bb26598e7cd1671"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "CR-01": {
+      "additional_records": [
+        "manifest_shapes.json"
+      ],
+      "at_freeze": {
+        "bytes": 2455,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/manifest-shapes.json",
+        "sha256": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1"
+      },
+      "description": "官方可接受的依赖对象字段顺序或顶层 description 在 35f 被错误拒绝。",
+      "earlier_disposition": {
+        "id": "CR-01",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "36d506c599b58045b94f6fa6e7d41441afd53a81",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/manifest-shapes.json",
+        "sha256": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "DEV-POSIX": {
+      "additional_records": [
+        "runtime.log"
+      ],
+      "at_freeze": {
+        "bytes": 3566,
+        "location": "candidate",
+        "path": "platform/providers/runtime/posix/tests/test_linux_port.c",
+        "sha256": "cc540559e7a3f3c16241e5d32bb321238b41272b93f4b693db1431a26668f963"
+      },
+      "description": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
+      "earlier_disposition": {
+        "id": "DEV-POSIX",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "platform/providers/runtime/posix/tests/test_linux_port.c",
+        "sha256": "cc540559e7a3f3c16241e5d32bb321238b41272b93f4b693db1431a26668f963"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "DEV-RESOURCE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 33037,
+        "location": "candidate",
+        "path": "tests/device/test_hardware_composition.py",
+        "sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6"
+      },
+      "description": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
+      "earlier_disposition": {
+        "id": "DEV-RESOURCE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        29,
+        73
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_hardware_composition.py",
+        "sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "DEV-UART": {
+      "additional_records": [
+        "portable.json",
+        "guide-result.json"
+      ],
+      "at_freeze": {
+        "bytes": 33037,
+        "location": "candidate",
+        "path": "tests/device/test_hardware_composition.py",
+        "sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6"
+      },
+      "description": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
+      "earlier_disposition": {
+        "id": "DEV-UART",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        51,
+        74
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_hardware_composition.py",
+        "sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "DOC-COVER": {
+      "additional_records": [
+        "old-eight.json"
+      ],
+      "at_freeze": {
+        "bytes": 6432,
+        "location": "candidate",
+        "path": "docs/v0.4/delivery.md",
+        "sha256": "4e9ebc10246e6038b7edef4106b9a1a286d9d73dbf91c476aae09605282ce5ac"
+      },
+      "description": "发行说明把十个指定文件的计数描述为函数路径覆盖",
+      "earlier_disposition": {
+        "id": "DOC-COVER",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        288
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "docs/v0.4/delivery.md",
+        "sha256": "4e9ebc10246e6038b7edef4106b9a1a286d9d73dbf91c476aae09605282ce5ac"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "DOC-SDK": {
+      "additional_records": [
+        "old-eight.json",
+        "catalog-check.json"
+      ],
+      "at_freeze": {
+        "bytes": 4543,
+        "location": "candidate",
+        "path": "docs/guides/foundation-components.md",
+        "sha256": "ab5536fbe65ee6a42488a73730af10ed37f7e34950d5afd93d7b1fc67d4f39e6"
+      },
+      "description": "独立 C SDK 文档让用户运行归档不存在的脚本",
+      "earlier_disposition": {
+        "id": "DOC-SDK",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        34,
+        35
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "docs/guides/foundation-components.md",
+        "sha256": "ab5536fbe65ee6a42488a73730af10ed37f7e34950d5afd93d7b1fc67d4f39e6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "ENG-ENTRY": {
+      "additional_records": [
+        "cli.json",
+        "wheel.json"
+      ],
+      "at_freeze": {
+        "bytes": 6241,
+        "location": "candidate",
+        "path": "tests/integration/test_installed_engine.py",
+        "sha256": "f1affa4f6ad139c967f99916ba702742683295804a859165e550f42aed4a3e7a"
+      },
+      "description": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
+      "earlier_disposition": {
+        "id": "ENG-ENTRY",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        228
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_installed_engine.py",
+        "sha256": "2e10aefdffea412b423bec0e9d6f5d29bded5c5e67b69151731458d6730c8f24"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "ENG-EXEC": {
+      "additional_records": [
+        "transaction.json",
+        "package.json"
+      ],
+      "at_freeze": {
+        "bytes": 28723,
+        "location": "candidate",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "3ccba985e5571338c9b24fbe4b4c7afd53ab82a26e911da94a49c803c2338a47"
+      },
+      "description": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
+      "earlier_disposition": {
+        "id": "ENG-EXEC",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        213,
+        214,
+        297
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "ENG-PLUGIN": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 13997,
+        "location": "candidate",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "description": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
+      "earlier_disposition": {
+        "id": "ENG-PLUGIN",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        233,
+        235
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "F01-RETRY": {
+      "acceptance": {
+        "bytes": 13149,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/supply.json",
+        "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+      },
+      "additional_records": [
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "check": "中断后的目标回收与同路径重试。",
+      "corrective_action": "仅回收本次创建且未完成的目录，保全已有输入并复验同目的地重试。",
+      "description": "恢复中断残留阻止重试",
+      "fix": "c8c73ece83a1bfc3f9fe7bd4436b562ba215c604",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        189
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "engineering/ci/ci/prepare-idf55.py",
+        "tests/host/test_sdk_registry.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "中断恢复后向原目的地重试",
+      "reviewer": "PASS",
+      "root_cause": "恢复中断保留了本次未完成的运行目录，正常重试被旧目录阻塞。",
+      "severity": "P2",
+      "stage": "V06-M1",
+      "state": "CLOSED"
+    },
+    "F01-SDK": {
+      "acceptance": {
+        "bytes": 13149,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/supply.json",
+        "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+      },
+      "additional_records": [
+        "sdk-cold.json",
+        "catalog-check.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "check": "错误注册表和辅助工具路径漂移拒绝。",
+      "corrective_action": "先验证位置、记录和实际工具，再报告安装状态。异常登记需明确失败。",
+      "description": "注册记录损坏或移动被误报已安装",
+      "fix": "bb9a7e3df603b5fe6dc5239f02841e6dd5319d37",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        185
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/backends/native/toolchain.py",
+        "host/src/xplat_engine/cli/native_sdk.py",
+        "host/src/xplat_engine/model/native_sdk.py",
+        "host/src/xplat_engine/workspace/native_sdk.py",
+        "tests/host/test_sdk_registry.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "注册表替换为数组、修改辅助工具路径",
+      "reviewer": "PASS",
+      "root_cause": "注册表结构和辅助工具身份未在安装状态判定前充分核对。",
+      "severity": "P2",
+      "stage": "V06-M1",
+      "state": "CLOSED"
+    },
+    "F02-RAM": {
+      "acceptance": {
+        "bytes": 129742,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/targets.json",
+        "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+      },
+      "additional_records": [
+        "gates.json",
+        "matrix.json"
+      ],
+      "check": "比较修复前原始 C5 与 P4 输入，以及冻结后两链的重新计算值。",
+      "corrective_action": "结合实际链接输出和 SDK 的区域分类计算装载及静态开销，保留不可计量值。",
+      "description": "IDF 内存汇总遗漏 C5 主核 SRAM 和 P4 专用 RAM。",
+      "fix": "83d83953707feef56b83e312864d6d23f79c141d",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "docs/specifications/native-sdk.md",
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "复核旧 Gateway 实际镜像，C5 HP SRAM 134566 未汇总，P4 .spm.text 18 与 .spm.data 56 字节未计加载。",
+      "reviewer": "PASS",
+      "root_cause": "按不完整的 bank 名单归类，漏掉 C5 的 HP SRAM 和 P4 的专用存储。",
+      "severity": "P2",
+      "stage": "V06-M3",
+      "state": "CLOSED"
+    },
+    "F03-CLOCK": {
+      "acceptance": {
+        "bytes": 35699,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/hardware.json",
+        "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+      },
+      "additional_records": [
+        "portable.json",
+        "catalog.log"
+      ],
+      "check": "板级、模组、SoC 限制交叉检验，未测电气频率。",
+      "corrective_action": "按模组约束校验时钟和实际 Flash 配置，再比对官方资料及目标构建。",
+      "description": "C5 模组时钟误作 40 MHz",
+      "fix": "99cefda8b6ad624d327ef75aeb4dc5cc7f08ae5d",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        106
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "docs/guides/esp-hardware.md",
+        "docs/specifications/hardware-model.md",
+        "host/src/xplat_engine/backends/native/configuration.py",
+        "host/src/xplat_engine/catalog/hardware.py",
+        "host/src/xplat_engine/catalog/pinmux.py",
+        "platform/hardware/boards/esp32-c5-devkitc-1/v1.2.json",
+        "platform/hardware/modules/esp32-c3-mini-1-n4.json",
+        "platform/hardware/modules/esp32-c5-wroom-1-n8r8.json",
+        "platform/hardware/modules/esp32-c6-wroom-1-n8.json",
+        "platform/hardware/modules/esp32-h2-mini-1-h4s.json",
+        "platform/hardware/modules/esp32-s2-wrover.json",
+        "platform/hardware/modules/esp32-s3-wroom-1-n8r8.json",
+        "platform/hardware/modules/esp32-wroom-32e-n4.json",
+        "platform/hardware/modules/esp8684-mini-1-h4x.json",
+        "platform/hardware/socs/esp32c5.json",
+        "platform/schemas/hardware.schema.json",
+        "tests/device/test_esp_hardware.py",
+        "tests/device/test_idf_console.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "官方资料、SDK 头文件、板卡与模组不匹配覆盖",
+      "reviewer": "PASS",
+      "root_cause": "C5 模组晶振继承了错误默认值，可能与实际 SDK 配置不符。",
+      "severity": "P2",
+      "stage": "V06-M2",
+      "state": "CLOSED"
+    },
+    "F03-SELECT": {
+      "acceptance": {
+        "bytes": 35699,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/hardware.json",
+        "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+      },
+      "additional_records": [
+        "catalog-check.json",
+        "portable.json"
+      ],
+      "check": "外置 UART 的两组绑定与链接 ELF 和软件模型相符。",
+      "corrective_action": "使用解析完成的 Provider 和装配资源，复验板外实现和实际改线后的产物。",
+      "description": "板级默认实现强制覆盖显式外部 Provider。",
+      "fix": "31acaa0f33a7733b4a32c0cddc43bd692c887afe",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        7
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/resolver/__init__.py",
+        "host/src/xplat_engine/resolver/devices.py",
+        "tests/device/test_esp_hardware.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "外部 UART 项目显式选择 bench.uart，实际被 esp-idf.io 约束拒绝。",
+      "reviewer": "PASS",
+      "root_cause": "板级默认值再次选择实现，覆盖 Resolver 已接受的契约绑定。",
+      "severity": "P2",
+      "stage": "V06-M2",
+      "state": "CLOSED"
+    },
+    "F04-EDGES": {
+      "acceptance": {
+        "bytes": 7581,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/component.json",
+        "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+      },
+      "additional_records": [
+        "transitive.json",
+        "managed_extra.json",
+        "catalog-check.json"
+      ],
+      "check": "传递版本、registry、依赖可见性及额外要求核对。",
+      "corrective_action": "同时检查注册源、声明、锁、实际版本与传递边。对离线恢复重用相同检查。",
+      "description": "托管锁的依赖范围或仓库身份改变后仍可通过解析。",
+      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        167
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/model/idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "Touch 离线锁更改传递版本或 registry 后重算元数据，解析未拒绝。",
+      "reviewer": "PASS",
+      "root_cause": "只检查物料文件，未将依赖边绑定到固定仓库及原始声明范围。",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "F04-VENDOR": {
+      "acceptance": {
+        "bytes": 7581,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/component.json",
+        "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+      },
+      "additional_records": [
+        "vendor-private.json"
+      ],
+      "check": "真实 QR 组件可包含 qrcodegen.h，应用直接按相对路径包含时拒绝。",
+      "corrective_action": "检查受支持注册库的真实头文件依赖，分别测试库内引用与仓外消费者。",
+      "description": "仓外应用可以读取托管库内部实现头",
+      "fix": "5e814f8b271570eb67825580cbc8f5f7df35ea5f",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        163
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/backends/native/input_audit.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "QR 的 qrcodegen.h 相对引用及组件自身正常引用",
+      "reviewer": "PASS",
+      "root_cause": "托管库应用边界未与普通原生组件采用相同的私有头所有权约束。",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "F05-IO": {
+      "acceptance": {
+        "bytes": 26423,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/device.json",
+        "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+      },
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "主机受控 UART、SPI 启停与失败恢复。",
+      "corrective_action": "按成功取得的资源回滚，保留失败释放的状态，检查 SPI 超时和再次等待。",
+      "description": "部分初始化清理可能复位无所有权的引脚",
+      "fix": "0831023bb010fcae8b64d7f3e99ddc7b8a291177",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        88
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "examples/native/esp-devices/README.md",
+        "platform/providers/native/esp-idf/io/include/xp_idf_io.h",
+        "platform/providers/native/esp-idf/io/src/io.c",
+        "tests/device/idf_faults/io.c",
+        "tests/device/idf_faults/io_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "UART 参数拒绝和 SPI 超时恢复",
+      "reviewer": "PASS",
+      "root_cause": "部分初始化失败时清理范围超过实际取得的设备，异步访问也可能尚未结束。",
+      "severity": "P1",
+      "stage": "V06-M5",
+      "state": "CLOSED"
+    },
+    "F05-P4": {
+      "acceptance": {
+        "bytes": 26423,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/device.json",
+        "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+      },
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "主机受控失败路径及 P4 链接产物，无实体传输。",
+      "corrective_action": "隔离停止失败的实例，验证后续调用拒绝与剩余资源处置。",
+      "description": "停止 I2S 失败后错误重入",
+      "fix": "a0a89b2eaeb174c9f08eb9ad1261dfd2dbd71e58",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        87
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "examples/native/esp-p4-capture/README.md",
+        "platform/providers/native/esp-idf/p4-av/src/station.c",
+        "tests/device/idf_faults/p4_av.c",
+        "tests/device/idf_faults/p4_av_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "失败后清理重试与隔离",
+      "reviewer": "PASS",
+      "root_cause": "I2S 停止失败后仍允许对状态未明的 P4 实例重新进入。",
+      "severity": "P2",
+      "stage": "V06-M5",
+      "state": "CLOSED"
+    },
+    "F05-TASK": {
+      "acceptance": {
+        "bytes": 26423,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/device.json",
+        "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+      },
+      "additional_records": [
+        "device.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "device-pack.json",
+        "devices.json",
+        "handoff-sample.json",
+        "instrument/result.json"
+      ],
+      "check": "受控 SMP 抢占与回收，模型不能替代物理双核压力测试。",
+      "corrective_action": "先完成发布再放行工作线程，退出和存储复用前清空待处理通知。",
+      "description": "任务调度早于句柄发布",
+      "fix": "ea471ff708b6b8d9227adde89257aa65895e40cc",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        89
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "examples/native/esp-runtime/README.md",
+        "examples/native/esp-runtime/app/runtime.c",
+        "platform/providers/native/esp-idf/runtime/include/xp_idf_runtime.h",
+        "platform/providers/native/esp-idf/runtime/src/execution.c",
+        "tests/device/idf_faults/common.h",
+        "tests/device/idf_faults/runtime.c",
+        "tests/device/idf_faults/runtime_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "强制抢占及双核回收",
+      "reviewer": "PASS",
+      "root_cause": "创建任务后可能立刻被调度，启动方尚未完成句柄发布。旧信号也会影响复用。",
+      "severity": "P1",
+      "stage": "V06-M5",
+      "state": "CLOSED"
+    },
+    "F06-IP": {
+      "acceptance": {
+        "bytes": 32411,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/gateway.json",
+        "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+      },
+      "additional_records": [
+        "network.json",
+        "ecosystem.json",
+        "maintenance.json",
+        "network-qa.json"
+      ],
+      "check": "断开 broker 后区分 IP、UDP 与 MQTT 生命周期。",
+      "corrective_action": "分别维护地址和服务会话，验证断线、退避、取消、重启和资源归还。",
+      "description": "IP 状态错误依附于消息代理",
+      "fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        0
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/packaging/files.txt",
+        "platform/components/connectivity/include/xp_connection.h",
+        "platform/components/connectivity/src/connection.c",
+        "platform/components/connectivity/tests/lifecycle.c",
+        "platform/providers/service/esp-network/include/xp_idf_network.h",
+        "platform/providers/service/esp-network/src/network.c",
+        "products/esp-robot-gateway/idf/component.json",
+        "products/esp-robot-gateway/idf/main.c",
+        "products/esp-robot-gateway/linux/main.c",
+        "products/esp-robot-gateway/tests/network/component.json",
+        "products/esp-robot-gateway/tests/network/lifecycle.c",
+        "products/esp-robot-gateway/tests/nvs.py",
+        "products/esp-robot-gateway/tests/openeth/README.md",
+        "products/esp-robot-gateway/tests/openeth/openeth.c",
+        "products/esp-robot-gateway/tests/openeth/openeth.py",
+        "products/esp-robot-gateway/tests/openeth/prepare.py",
+        "products/esp-robot-gateway/tests/openeth/sdkconfig.defaults",
+        "tests/system/test_esp_robot_gateway.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "断开 MQTT 后 UDP 仍应运行",
+      "reviewer": "PASS",
+      "root_cause": "将链路获得地址和消息服务就绪合并，代理故障污染 IP 状态。",
+      "severity": "P1",
+      "stage": "V06-M6",
+      "state": "CLOSED"
+    },
+    "F06-NVS": {
+      "acceptance": {
+        "bytes": 32411,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/gateway.json",
+        "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+      },
+      "additional_records": [
+        "network.json",
+        "ecosystem.json",
+        "maintenance.json",
+        "network-qa.json"
+      ],
+      "check": "核对同名键类型冲突和重启路径。",
+      "corrective_action": "分别处理未找到和类型冲突，实际模型验证异常配置及持久状态。",
+      "description": "NVS 已存在的字符串被按不存在的 blob 处理，可能覆盖配置。",
+      "fix": "0ca6226a46c64e3acf3848dacbef645c29130421",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        131
+      ],
+      "observed_at": "ff56c178aef72aec0bb38362c0ae43566807f870",
+      "paths": [
+        "products/esp-robot-gateway/idf/main.c",
+        "products/esp-robot-gateway/idf/update.c",
+        "products/esp-robot-gateway/tests/nvs.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "S3 模型预置同名字符串，按 blob 读取时误走首次初始化，后续需先核对实际键类型。",
+      "reviewer": "PASS",
+      "root_cause": "读取 blob 失败未区分不存在和现有键类型不兼容，可能覆盖存储值。",
+      "severity": "P1",
+      "stage": "V06-M6",
+      "state": "CLOSED"
+    },
+    "F06-OWNER": {
+      "acceptance": {
+        "bytes": 32411,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/gateway.json",
+        "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+      },
+      "additional_records": [
+        "network.json",
+        "ecosystem.json",
+        "maintenance.json",
+        "network-qa.json"
+      ],
+      "check": "静态所有权及服务启停源码、实际构建和适用模型，对实物和射频无结论。",
+      "corrective_action": "按取得顺序逆向处理部分初始化，依赖未释放前保持回调目标有效，支持再次清理。",
+      "description": "配网、Thread 和 Ethernet 的异常路径未完整撤销所有权",
+      "fix": "cf8f549d6bf6ceb7cc86be83a5e88fff78b96df0",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        26
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "products/esp-robot-gateway/ethernet/observe.c",
+        "products/esp-robot-gateway/provision/enroll.c",
+        "products/esp-robot-gateway/thread/join.c"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "交叉编译并验证失败处理与注册顺序",
+      "reviewer": "PASS",
+      "root_cause": "配网、Thread 与 Ethernet 多阶段初始化的异常出口未完整保存及撤销所有权。",
+      "severity": "P2",
+      "stage": "V06-M6",
+      "state": "CLOSED"
+    },
+    "F07-CLEAN": {
+      "acceptance": {
+        "bytes": 26423,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/device.json",
+        "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+      },
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "原生失败注入和受控模型升级回滚。",
+      "corrective_action": "保留需要清理的上下文，按原生句柄所有权撤销和重试。",
+      "description": "擦除失败遗漏 OTA 句柄清理",
+      "fix": "0e17154dd3513ac894933d7fc43bb94152f5fb04",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        86
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "examples/native/esp32s3-ota/README.md",
+        "examples/native/esp32s3-ota/build.py",
+        "examples/native/esp32s3-ota/check.py",
+        "examples/native/esp32s3-ota/main/CMakeLists.txt",
+        "examples/native/esp32s3-ota/main/main.c",
+        "platform/providers/native/esp-idf/ota/include/xp_idf_ota.h",
+        "platform/providers/native/esp-idf/ota/src/ota.c",
+        "tests/device/idf_faults/ota.c",
+        "tests/device/idf_faults/ota_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "原生擦除故障和退出重试",
+      "reviewer": "PASS",
+      "root_cause": "OTA 擦除异常提前返回，部分未完成事务失去后续清理的入口。",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "F07-MARKER": {
+      "acceptance": {
+        "bytes": 26423,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/device.json",
+        "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+      },
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "混杂标记拒绝，完整观察记录才通过。",
+      "corrective_action": "对来源和完整记录执行精确检查，要求 UART、槽位和持久介质相互印证。",
+      "description": "非独占 UART 标记能被误判为成功",
+      "fix": "e24a0c7678b0b1a801811f7864aaadc5bbf0e528",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        97
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "examples/native/esp32s3-ota/build.py",
+        "examples/native/esp32s3-ota/check.py",
+        "tests/device/test_idf_ota_probe.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "混杂标记和嵌套签名控制",
+      "reviewer": "PASS",
+      "root_cause": "共享串口上的局部匹配可能把无关记录判作完整的 OTA 成功标记。",
+      "severity": "P2",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "F10-DOCTOR": {
+      "acceptance": {
+        "bytes": 102426,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/qa.json",
+        "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+      },
+      "additional_records": [
+        "cli.json"
+      ],
+      "check": "无显式目标与给出目标均诊断约定的 SDK。",
+      "corrective_action": "诊断使用工程声明的目标，重复普通开发者的安装和建项路径。",
+      "description": "诊断错选 Host",
+      "fix": "7747bf3cad4666a34e19c297f4413198f42f6b40",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        193
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/cli/workspace.py",
+        "host/src/xplat_engine/workspace/__init__.py",
+        "tests/host/test_workspace.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "模板工程不显式选目标，错误拒绝 C++",
+      "reviewer": "PASS",
+      "root_cause": "未指定 target 时诊断器默认 Host，误判使用原生 C++ 的模板。",
+      "severity": "P2",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "F10-GUIDE": {
+      "acceptance": {
+        "bytes": 102426,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/qa.json",
+        "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+      },
+      "additional_records": [
+        "guide-result.json",
+        "catalog-check.json"
+      ],
+      "check": "执行文档中的仓外板和 CRC 示例。",
+      "corrective_action": "同步指南和实际布局，从普通消费者目录重新运行示例。",
+      "description": "仓外 CRC 示例使用旧目录",
+      "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "docs/guides/developer.md",
+        "host/src/xplat_engine/catalog/paths.py",
+        "host/src/xplat_engine/cli/__init__.py",
+        "host/src/xplat_engine/cli/idf.py",
+        "host/src/xplat_engine/infrastructure/files.py",
+        "tests/host/test_workspace.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "执行开发指南第七节并直接编译共用契约",
+      "reviewer": "PASS",
+      "root_cause": "仓外示例仍使用迁移前的 CRC 和公共契约路径。",
+      "severity": "P2",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "F10-METADATA": {
+      "acceptance": {
+        "bytes": 102426,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/qa.json",
+        "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+      },
+      "additional_records": [
+        "wheel.json",
+        "cli.json"
+      ],
+      "check": "两份候选 Wheel、旧轮子对照及实际独立平台包 VERSION=999.0.0。脱离安装元数据的开发源目录不授予 Wheel 资格。",
+      "corrective_action": "以同一安装位置的发行元数据约束外部资料，保留源码开发路径，复验异版拒绝。",
+      "description": "移出内置平台包后 CLI 未使用安装元数据，异版独立资料可以创建工程。",
+      "fix": "657ff8f433312d3d045bcae42f8d5ed9dba82b7b",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        228
+      ],
+      "observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "paths": [
+        "docs/architecture/host-engine.md",
+        "host/src/xplat_engine/catalog/paths.py",
+        "tests/integration/test_installed_engine.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "安装 Wheel 后移走 _platform，设置 XPLAT_ROOT 到 VERSION 为 999.0.0 的独立包。target list 与 init 均误返 0。原始 QA 记录 SHA-256 9f67fad9ae18836a9e700328dd6a2b84c93b2a927b91192b315b9a95fd4e8785。",
+      "reviewer": "PASS",
+      "root_cause": "移出 Wheel 内置资料后，独立平台版本校验失去安装版本依据。",
+      "severity": "P2",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "F10-ROOT": {
+      "acceptance": {
+        "bytes": 102426,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/qa.json",
+        "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+      },
+      "additional_records": [
+        "cli.json",
+        "wheel.json"
+      ],
+      "check": "错误目录使旧测试资格失效，恢复后仍需重新执行。",
+      "corrective_action": "分开帮助解析和平台加载，实际操作失败后不能凭先前测试结果继续封包。",
+      "description": "无效平台根阻断帮助并保留旧测试资格",
+      "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        199
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "docs/guides/developer.md",
+        "host/src/xplat_engine/catalog/paths.py",
+        "host/src/xplat_engine/cli/__init__.py",
+        "host/src/xplat_engine/cli/idf.py",
+        "host/src/xplat_engine/infrastructure/files.py",
+        "tests/host/test_workspace.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "失败重试、恢复目录后要求当前资格及异版平台",
+      "reviewer": "PASS",
+      "root_cause": "帮助输出过早读取平台目录。平台根失效时未同步撤销旧测试资格。",
+      "severity": "P1",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "F12-SHARED": {
+      "acceptance": {
+        "bytes": 32411,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/gateway.json",
+        "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+      },
+      "additional_records": [
+        "shared-4a.json",
+        "shared-current.json",
+        "product-AB.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "Linux 和 S3 的整个文件集合及摘要，含缺项、额外项和变更项。",
+      "corrective_action": "同时比较共享 S3 和 Linux 的全量文件名与摘要，模型输入也须为普通文件。",
+      "description": "同一共享应用的产品包与矩阵仅核对 S3 六项摘要，未覆盖 Linux 及全部元数据。",
+      "fix": "196fb5d4a04c8d43da52cb15bb2ace1236271d5d",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        260
+      ],
+      "observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "paths": [
+        "engineering/release/esp_delivery.py",
+        "products/esp-robot-gateway/tests/acceptance.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "保持 ELF、BIN 等原六项不动，替换资源报告、锁文件或移除其余项目。重合映像必须核对完整文件集合和所有摘要。",
+      "reviewer": "PASS",
+      "root_cause": "交集只对照 S3 的六项文件，未约束完整共享文件集及 Linux 镜像。",
+      "severity": "P2",
+      "stage": "V06-M9",
+      "state": "CLOSED"
+    },
+    "F14-R01": {
+      "acceptance": {
+        "bytes": 32411,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/gateway.json",
+        "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+      },
+      "additional_records": [
+        "package.json",
+        "product-AB.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "重新计算摘要的缺失与无效成员仍须拒绝。",
+      "corrective_action": "按镜像角色重建必须存在的文件集，验证 IR、资源、清单和模型一致性。",
+      "description": "产品离线验包接受成员结构不完整或 IR 相互矛盾的归档。",
+      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        293
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/product/__init__.py",
+        "host/src/xplat_engine/verification/images.py",
+        "tests/integration/test_composition_build.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "重算外部摘要后分别提交空载荷、缺资源、旧格式、IR 分歧及无效资源。",
+      "reviewer": "PASS",
+      "root_cause": "接收方只对局部成员及自报摘要作检查，缺文件或不相容的组成仍可获得产品资格。",
+      "severity": "P1",
+      "stage": "V06-M9",
+      "state": "CLOSED"
+    },
+    "F14-R02": {
+      "acceptance": {
+        "bytes": 7581,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/component.json",
+        "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+      },
+      "additional_records": [
+        "private.json",
+        "private-configure.json"
+      ],
+      "check": "实际 C3 编译及 Ninja 依赖记录核对所有者和应用的私有头访问。",
+      "corrective_action": "核对实际编译依赖的规范路径、源文件所有者与公开头目录。库内部使用私有头仍然有效。",
+      "description": "声明依赖后应用仍可越过私有 include 目录边界。",
+      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        165
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/model/idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "C3 编译外部库和应用，相对路径引用私有头，核对 Ninja 实际输入。",
+      "reviewer": "PASS",
+      "root_cause": "声明依赖被当成读取组件私有目录的授权，应用能用相对路径越界。",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "F14-R03": {
+      "acceptance": {
+        "bytes": 32411,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/gateway.json",
+        "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+      },
+      "additional_records": [
+        "transaction.json",
+        "product-AB.json"
+      ],
+      "check": "在后一个成员执行时改变第一成员源码，旧包不变，未重新测试前不能重新封包。",
+      "corrective_action": "最终提交前重读所有成员的输入。任一不一致都撤销此次资格，保留上次成功交付物。",
+      "description": "早先成员在其他成员执行期间变更，产品仍提交测试资格。",
+      "fix": "819cdb6336977a39a047f8f870192fe01cd978ab",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        290
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/product/__init__.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "双 Host 进程控制最后一个成员等待，改第一份输入，与单节点锁定检查对照。",
+      "reviewer": "PASS",
+      "root_cause": "逐项检查和产品提交分离，较早成员可能在较晚成员运行中发生漂移。",
+      "severity": "P1",
+      "stage": "V06-M9",
+      "state": "CLOSED"
+    },
+    "F14-R04": {
+      "acceptance": {
+        "bytes": 8944,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/rebuild.json",
+        "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+      },
+      "additional_records": [
+        "model-4a.json",
+        "model-current.json"
+      ],
+      "check": "实际归档中的执行器、ROM、控制台或向量漂移均应拒绝。",
+      "corrective_action": "绑定冻结输入并逐条校验模型、向量、退出状态及串口证据。",
+      "description": "错配模型或缺失 UART 回执仍获验包",
+      "fix": "d680da1a966a93642179a576a326164881d18824",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        23
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/packaging/files.txt",
+        "host/src/xplat_engine/catalog/paths.py",
+        "host/src/xplat_engine/infrastructure/files.py",
+        "host/src/xplat_engine/verification/execution.py",
+        "host/src/xplat_engine/verification/executors/esp_qemu.py",
+        "host/src/xplat_engine/verification/images.py",
+        "host/src/xplat_engine/verification/receipts.py",
+        "tests/device/test_esp_qemu.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "向 S3 归档置换 C3、AVR、G474 回执及控制台、向量和 ROM",
+      "reviewer": "PASS",
+      "root_cause": "验包缺少对选中执行器、ROM、协议向量与实际观察的联合约束。",
+      "severity": "P1",
+      "stage": "V06-M9",
+      "state": "CLOSED"
+    },
+    "F14-R05": {
+      "acceptance": {
+        "bytes": 8944,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/rebuild.json",
+        "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+      },
+      "additional_records": [
+        "gates.json",
+        "matrix.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "对照共享目录、硬链接、操作 ID 和实际两次输出。",
+      "corrective_action": "两侧各产出矩阵、构建记录和固件。强制检出、操作、物理文件及适用执行尝试相互独立。",
+      "description": "两次封装可复用仅构建目标",
+      "fix": "7de553a7454a83ba8c159a50e3a69b26f506eb05",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        259
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "engineering/release/esp_delivery.py",
+        "engineering/release/esp_matrix.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "共用 P4 目录、六项目录及硬链接",
+      "reviewer": "PASS",
+      "root_cause": "独立目录封包不足以证明 build 目标做了第二次编译。",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "F14-R06": {
+      "acceptance": {
+        "bytes": 129742,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/targets.json",
+        "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+      },
+      "additional_records": [
+        "gates.json",
+        "firmware_spi.json",
+        "matrix.json"
+      ],
+      "check": "对照头、烧录计划、角色、RAM 银行、负载和 ELF。",
+      "corrective_action": "以 SDK 及板卡为准复核 SPI、Flash 和分区，从 ELF、MAP 和实际二进制复核内存。",
+      "description": "离线验证自证 SPI、容量与内存",
+      "fix": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        257
+      ],
+      "observed_at": "8b0c472a838b1135eb97a2e146363c419127a528",
+      "paths": [
+        "engineering/release/esp_matrix.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "同时修改两个 SPI 头或 Flash 计划，偏移应用或 bank 计数",
+      "reviewer": "PASS",
+      "root_cause": "互相吻合的镜像元数据仍可能与所选硬件和实际二进制不符。",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "F14-R07": {
+      "acceptance": {
+        "bytes": 7581,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/component.json",
+        "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+      },
+      "additional_records": [
+        "consumer.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "六份 CMake 输出、MAP 原文及归一结果。早期临时副本只用于验证拒绝条件。",
+      "corrective_action": "逐项读取两侧六种产物并复算原始摘要，从工程目录和 SDK 路径重算规范 MAP。",
+      "description": "独立 SDK 比较信任自报的 MAP 归一值",
+      "fix": "e9dd4c0f5a8eb6348ee62c3e14959286fccdc414",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [],
+      "observed_at": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
+      "paths": [
+        "engineering/ci/flagship.py",
+        "engineering/quality/check_idf_sdk.py",
+        "engineering/quality/check_managed_idf.py",
+        "engineering/release/esp_consumers.py",
+        "engineering/release/esp_delivery.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "删除 ELF 或更名 MAP 符号并保留归一摘要",
+      "reviewer": "PASS",
+      "root_cause": "独立工程 MAP 比较曾依赖自报归一摘要，接收方无法识别文件缺失。",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "F15-ZIP": {
+      "acceptance": {
+        "bytes": 102426,
+        "location": "repository",
+        "path": "engineering/records/v0.6.0/closure/qa.json",
+        "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+      },
+      "additional_records": [
+        "cli.json"
+      ],
+      "check": "实际安装版的单镜像 ZIP 截成 128 字节后拒绝，未输出回溯。",
+      "corrective_action": "捕获无效归档输入并返回可诊断的非零退出，完好版本仍可验证。",
+      "description": "截断归档会直出 BadZipFile 堆栈。",
+      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+      "frozen_state": "FIXED",
+      "independent_method_indices": [
+        206
+      ],
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "paths": [
+        "host/src/xplat_engine/product/__init__.py",
+        "host/src/xplat_engine/verification/images.py",
+        "tests/integration/test_composition_build.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "progression": [
+        "DISCOVERED",
+        "REPRODUCED",
+        "ROOT_CAUSE_IDENTIFIED",
+        "FIXED",
+        "REGRESSION_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "CLOSED"
+      ],
+      "qa": "Technical regression rechecked",
+      "qa_phase": "candidate",
+      "reproduced": "仓外安装后 init、test、package，将副本截成 128 字节再 verify。",
+      "reviewer": "PASS",
+      "root_cause": "命令边界未将损坏 ZIP 的解析失败转换为可理解的验包失败。",
+      "severity": "P2",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "H1": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 19692,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "description": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
+      "earlier_disposition": {
+        "id": "H1",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        41
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "H2": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 19692,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "description": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
+      "earlier_disposition": {
+        "id": "H2",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        43,
+        46
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "H3": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 12135,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "description": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
+      "earlier_disposition": {
+        "id": "H3",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        42
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "H4": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 12135,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "description": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
+      "earlier_disposition": {
+        "id": "H4",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        39
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "NAT-1": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
+      "earlier_disposition": {
+        "id": "NAT-1",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        112,
+        113
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "QA-TX-TEST": {
+      "additional_records": [
+        "controls.json",
+        "transfer.log"
+      ],
+      "at_freeze": {
+        "bytes": 7323,
+        "location": "candidate",
+        "path": "platform/components/stream-transfer/tests/test_transfer.c",
+        "sha256": "bf7ab4a4cd59b49e224fd7189498b3bd1cc74b50a2254742b25e2fc8f6650391"
+      },
+      "description": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
+      "earlier_disposition": {
+        "id": "QA-TX-TEST",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "platform/components/stream-transfer/tests/test_transfer.c",
+        "sha256": "bf7ab4a4cd59b49e224fd7189498b3bd1cc74b50a2254742b25e2fc8f6650391"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-8051-ABSOLUTE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 15270,
+        "location": "candidate",
+        "path": "tests/device/test_sdcc_backend.py",
+        "sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459"
+      },
+      "description": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
+      "earlier_disposition": {
+        "id": "REC-8051-ABSOLUTE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        133
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_sdcc_backend.py",
+        "sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-ARCHIVE-READ": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 20729,
+        "location": "candidate",
+        "path": "tests/system/test_product_composition.py",
+        "sha256": "07fca7103aaa52f46638030d18d255fdbe99594aa19df63b7cae8a820d5bbb97"
+      },
+      "description": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
+      "earlier_disposition": {
+        "id": "REC-ARCHIVE-READ",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        294
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/system/test_product_composition.py",
+        "sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-BOOT-PREALLOCATION": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 623,
+        "location": "candidate",
+        "path": "examples/hardware/g474-boot/renode-fixture.json",
+        "sha256": "2ce3df85d5056baa3b548b5b1147ad3d21e9be5e607ad2e151c084168330e4d8"
+      },
+      "description": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
+      "earlier_disposition": {
+        "id": "REC-BOOT-PREALLOCATION",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        36,
+        37
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "examples/hardware/g474-boot/renode-fixture.json",
+        "sha256": "2ce3df85d5056baa3b548b5b1147ad3d21e9be5e607ad2e151c084168330e4d8"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-CI-NATIVE-PYTHON-LOADER": {
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 2183,
+        "location": "candidate",
+        "path": ".github/workflows/native-adapters.yml",
+        "sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf"
+      },
+      "description": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
+      "earlier_disposition": {
+        "id": "REC-CI-NATIVE-PYTHON-LOADER",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": ".github/workflows/native-adapters.yml",
+        "sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-DIRECT-ORIGIN": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 13997,
+        "location": "candidate",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "description": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
+      "earlier_disposition": {
+        "id": "REC-DIRECT-ORIGIN",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        232
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-DOC-CONSUMER": {
+      "additional_records": [
+        "guide-result.json",
+        "old-eight.json"
+      ],
+      "at_freeze": {
+        "bytes": 7986,
+        "location": "candidate",
+        "path": "docs/guides/developer.md",
+        "sha256": "b841b643d4ad26a4fb9d67d8c0f02ff221e21fad896c70dfa8cf103b13be486f"
+      },
+      "description": "开发指南和参考产品使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
+      "earlier_disposition": {
+        "id": "REC-DOC-CONSUMER",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "docs/guides/developer.md",
+        "sha256": "1fd8ef12249c730c7880b48545983b4a507df49bbf40b39623e45b648820aeaf"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-DRIVER-DECISIONS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 27976,
+        "location": "candidate",
+        "path": "engineering/records/v0.4.1/iteration.json",
+        "sha256": "9c212763b208257646ef355b3ae3f90e79a36db9079ba5d63ab855b438531b54"
+      },
+      "description": "可选头、普通包装器默认参数及实际编译/链接阶段编排均可绕开旧输入锁。",
+      "earlier_disposition": {
+        "id": "REC-DRIVER-DECISIONS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        40,
+        219,
+        225
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.4.1/iteration.json",
+        "sha256": "9c212763b208257646ef355b3ae3f90e79a36db9079ba5d63ab855b438531b54"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-EMPTY-OBSERVATION": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 28723,
+        "location": "candidate",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "3ccba985e5571338c9b24fbe4b4c7afd53ab82a26e911da94a49c803c2338a47"
+      },
+      "description": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
+      "earlier_disposition": {
+        "id": "REC-EMPTY-OBSERVATION",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        212,
+        213
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-ENGINE-CACHE": {
+      "additional_records": [
+        "controls.json"
+      ],
+      "at_freeze": {
+        "bytes": 7383,
+        "location": "candidate",
+        "path": "host/src/xplat_engine/build/__init__.py",
+        "sha256": "ccad890af7261970fd351937473ba8e12fc38c2829bcf9b7a0340ad9ae5bcc52"
+      },
+      "description": "引擎源码摘要与正常缓存载入的实际代码可以不符。",
+      "earlier_disposition": {
+        "id": "REC-ENGINE-CACHE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "host/src/xplat_engine/build/__init__.py",
+        "sha256": "ccad890af7261970fd351937473ba8e12fc38c2829bcf9b7a0340ad9ae5bcc52"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-ESP-UART-MUX": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 7292,
+        "location": "candidate",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "description": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
+      "earlier_disposition": {
+        "id": "REC-ESP-UART-MUX",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        32
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-EXEC-OBSERVATION-SCOPE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 28723,
+        "location": "candidate",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "3ccba985e5571338c9b24fbe4b4c7afd53ab82a26e911da94a49c803c2338a47"
+      },
+      "description": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
+      "earlier_disposition": {
+        "id": "REC-EXEC-OBSERVATION-SCOPE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        213,
+        282
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-FIXTURE-UART": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 7292,
+        "location": "candidate",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "description": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
+      "earlier_disposition": {
+        "id": "REC-FIXTURE-UART",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        24,
+        31
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-FIXTURE-XDATA": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 7292,
+        "location": "candidate",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "description": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
+      "earlier_disposition": {
+        "id": "REC-FIXTURE-XDATA",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        28,
+        33
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-G474-CCM-ALIAS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 19692,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "description": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
+      "earlier_disposition": {
+        "id": "REC-G474-CCM-ALIAS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        43
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-GNU-LINKER-PHASE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 12135,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "description": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
+      "earlier_disposition": {
+        "id": "REC-GNU-LINKER-PHASE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        40
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-HOSTED-JOBS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 14338,
+        "location": "candidate",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "description": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
+      "earlier_disposition": {
+        "id": "REC-HOSTED-JOBS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        286,
+        287
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-HOSTED-NATIVE-INPUT-DRIFT": {
+      "additional_records": [
+        "ci-current.json",
+        "old-eight.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 2183,
+        "location": "candidate",
+        "path": ".github/workflows/native-adapters.yml",
+        "sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf"
+      },
+      "description": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
+      "earlier_disposition": {
+        "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        121,
+        269
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": ".github/workflows/native-adapters.yml",
+        "sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-INTEGRATION-FIXTURES": {
+      "additional_records": [
+        "strict.json"
+      ],
+      "at_freeze": {
+        "bytes": 33037,
+        "location": "candidate",
+        "path": "tests/device/test_hardware_composition.py",
+        "sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6"
+      },
+      "description": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
+      "earlier_disposition": {
+        "id": "REC-INTEGRATION-FIXTURES",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        52,
+        53,
+        60,
+        65,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_hardware_composition.py",
+        "sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-INTEGRATION-LOCK": {
+      "additional_records": [
+        "transaction.json"
+      ],
+      "at_freeze": {
+        "bytes": 19775,
+        "location": "candidate",
+        "path": "host/src/xplat_engine/product/__init__.py",
+        "sha256": "90a57238f2244ef13bb9f4ed20a5c90047bbe54a92a1991fc5f3314e1d27246b"
+      },
+      "description": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
+      "earlier_disposition": {
+        "id": "REC-INTEGRATION-LOCK",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        210,
+        294
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "host/src/xplat_engine/product/__init__.py",
+        "sha256": "3a193a125d24abd668066fcca324d7e5d87df2c61d1cc0b821c5ed2aafec868f"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-IRQ-OWNERSHIP": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 7292,
+        "location": "candidate",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "description": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
+      "earlier_disposition": {
+        "id": "REC-IRQ-OWNERSHIP",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        30,
+        32
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_fixture_ownership.py",
+        "sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-MATRIX-TESTED-IMAGE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 1653,
+        "location": "candidate",
+        "path": "tests/qualification/test_release_matrix.py",
+        "sha256": "d0778c11f9cd631df00594f9b089ee6f4978bf64aca843717bfbae8b802f54c8"
+      },
+      "description": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
+      "earlier_disposition": {
+        "id": "REC-MATRIX-TESTED-IMAGE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        275
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_release_matrix.py",
+        "sha256": "d0778c11f9cd631df00594f9b089ee6f4978bf64aca843717bfbae8b802f54c8"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-MEMORY-WINDOWS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 19692,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "description": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
+      "earlier_disposition": {
+        "id": "REC-MEMORY-WINDOWS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        45,
+        234
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-MODEL-TOOLS": {
+      "additional_records": [
+        "controls.json",
+        "models.json"
+      ],
+      "at_freeze": {
+        "bytes": 9197,
+        "location": "candidate",
+        "path": "host/src/xplat_engine/verification/executors/ucsim.py",
+        "sha256": "3ff0568a36a1ad67fa9c1ce85341c5e1f82e8405835513405666b38fe81ba72d"
+      },
+      "description": "常规模拟器文件漂移不影响构建锁。",
+      "earlier_disposition": {
+        "id": "REC-MODEL-TOOLS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        127,
+        132
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "host/src/xplat_engine/verification/executors/ucsim.py",
+        "sha256": "3ff0568a36a1ad67fa9c1ce85341c5e1f82e8405835513405666b38fe81ba72d"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-MODEL-VERSION-BOUNDS": {
+      "additional_records": [
+        "models.json",
+        "strict.json"
+      ],
+      "at_freeze": {
+        "bytes": 6100,
+        "location": "candidate",
+        "path": "tests/device/test_rv32.py",
+        "sha256": "555bfa6e33e75413cb735b4e27ad7b1dc2f4662877384a602cdbda28c5d1539e"
+      },
+      "description": "模型版本子进程存在无超时或继承未锁定父环境的路径",
+      "earlier_disposition": {
+        "id": "REC-MODEL-VERSION-BOUNDS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        132,
+        136
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_rv32.py",
+        "sha256": "555bfa6e33e75413cb735b4e27ad7b1dc2f4662877384a602cdbda28c5d1539e"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-ACCOUNTING": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-ACCOUNTING",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        119
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-CACHE": {
+      "additional_records": [
+        "sdk-cold.json",
+        "old-eight.json",
+        "ci-current.json",
+        "profiles.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-CACHE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        126
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-COMPILER-CLOSURE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-COMPILER-CLOSURE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        121,
+        125
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-CONFIG": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-CONFIG",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        128
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-EXIT": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 7003,
+        "location": "candidate",
+        "path": "platform/providers/native/esp-idf/tests/qemu_probe.py",
+        "sha256": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2"
+      },
+      "description": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-EXIT",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        117
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "platform/providers/native/esp-idf/tests/qemu_probe.py",
+        "sha256": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-INPUTS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-INPUTS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        111,
+        126,
+        127
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-PYC": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-PYC",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        126
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-ROUTING": {
+      "additional_records": [
+        "old-eight.json",
+        "model-current.json"
+      ],
+      "at_freeze": {
+        "bytes": 14338,
+        "location": "candidate",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "description": "不同模型元组的旧收据可被早期组装步骤错误归类。",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-ROUTING",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        282,
+        284
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-RUNTIME-ARCHIVES": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 24994,
+        "location": "candidate",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "7f40f7dbb062aca0bfb11c81a5aba435dc2355aa651627b38ce35ea0a10ad18f"
+      },
+      "description": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        114,
+        120
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_native_backend.py",
+        "sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NATIVE-SBOM": {
+      "additional_records": [
+        "old-eight.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "at_freeze": {
+        "bytes": 6108,
+        "location": "candidate",
+        "path": "tests/qualification/test_release_sbom.py",
+        "sha256": "43c6bd66b8c5060ecaab0ee4a0679464b22b65c4f666a5d4975b1bd1f0ffc579"
+      },
+      "description": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
+      "earlier_disposition": {
+        "id": "REC-NATIVE-SBOM",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        279
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_release_sbom.py",
+        "sha256": "43c6bd66b8c5060ecaab0ee4a0679464b22b65c4f666a5d4975b1bd1f0ffc579"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-NOTICE-CLOSURE": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 3431,
+        "location": "candidate",
+        "path": "tests/integration/test_product_notices.py",
+        "sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97"
+      },
+      "description": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
+      "earlier_disposition": {
+        "id": "REC-NOTICE-CLOSURE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        230,
+        295
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_product_notices.py",
+        "sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-P3-QUALIFICATION": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 18783,
+        "location": "candidate",
+        "path": "tests/qualification/test_governance.py",
+        "sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba"
+      },
+      "description": "恢复版本的开放 P3 未参与放行阻塞判定",
+      "earlier_disposition": {
+        "id": "REC-P3-QUALIFICATION",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        264
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_governance.py",
+        "sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-PLUGIN-IMPORT": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 13997,
+        "location": "candidate",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "description": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
+      "earlier_disposition": {
+        "id": "REC-PLUGIN-IMPORT",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        233
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-PLUGIN-INPUTS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 5303,
+        "location": "candidate",
+        "path": "host/src/xplat_engine/plugins/inputs.py",
+        "sha256": "756ae6f32e2c981b3b05e9e07938d770b345d739c521a48287225994c3eb1352"
+      },
+      "description": "外部插件进程、声明外文件和环境读取未被旧锁约束。",
+      "earlier_disposition": {
+        "id": "REC-PLUGIN-INPUTS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        182,
+        183
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "host/src/xplat_engine/plugins/inputs.py",
+        "sha256": "756ae6f32e2c981b3b05e9e07938d770b345d739c521a48287225994c3eb1352"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-PLUGIN-PATH": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 4456,
+        "location": "candidate",
+        "path": "tests/host/test_plugin_inputs.py",
+        "sha256": "2ae327e1880b73837231fc82af9a2a84e2acb6775da0286e857a87b5a4f8c3a7"
+      },
+      "description": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
+      "earlier_disposition": {
+        "id": "REC-PLUGIN-PATH",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        181
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/host/test_plugin_inputs.py",
+        "sha256": "2ae327e1880b73837231fc82af9a2a84e2acb6775da0286e857a87b5a4f8c3a7"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-PLUGIN-UNDECLARED-IMPORT": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 13997,
+        "location": "candidate",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "description": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
+      "earlier_disposition": {
+        "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        236
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_registered_backend.py",
+        "sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-POSIX-OUTPUT-EOF": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 28723,
+        "location": "candidate",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "3ccba985e5571338c9b24fbe4b4c7afd53ab82a26e911da94a49c803c2338a47"
+      },
+      "description": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
+      "earlier_disposition": {
+        "id": "REC-POSIX-OUTPUT-EOF",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        138,
+        214
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-RELEASE-ENTRY": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 14338,
+        "location": "candidate",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "description": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
+      "earlier_disposition": {
+        "id": "REC-RELEASE-ENTRY",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        283,
+        285
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-RELEASE-OBSERVATION": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 14338,
+        "location": "candidate",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "description": "发行支持摘要接受只含模型元数据的当前回执",
+      "earlier_disposition": {
+        "id": "REC-RELEASE-OBSERVATION",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        282
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-RUNNER-CHECKOUT": {
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 9263,
+        "location": "candidate",
+        "path": ".github/workflows/rebuild-targets.yml",
+        "sha256": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9"
+      },
+      "description": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
+      "earlier_disposition": {
+        "id": "REC-RUNNER-CHECKOUT",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": ".github/workflows/rebuild-targets.yml",
+        "sha256": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-SDCC-LINK-INPUTS": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 15270,
+        "location": "candidate",
+        "path": "tests/device/test_sdcc_backend.py",
+        "sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459"
+      },
+      "description": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
+      "earlier_disposition": {
+        "id": "REC-SDCC-LINK-INPUTS",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        134,
+        135
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_sdcc_backend.py",
+        "sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-SDCC-NOTICE-IDENTITY": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 3431,
+        "location": "candidate",
+        "path": "tests/integration/test_product_notices.py",
+        "sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97"
+      },
+      "description": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
+      "earlier_disposition": {
+        "id": "REC-SDCC-NOTICE-IDENTITY",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        231,
+        280
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_product_notices.py",
+        "sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-STAGE-REVISION": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 18783,
+        "location": "candidate",
+        "path": "tests/qualification/test_governance.py",
+        "sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba"
+      },
+      "description": "阶段回执在已审实现发生变化后仍能让工作包通过",
+      "earlier_disposition": {
+        "id": "REC-STAGE-REVISION",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        265,
+        266
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_governance.py",
+        "sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-STALE-TEST": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 20729,
+        "location": "candidate",
+        "path": "tests/system/test_product_composition.py",
+        "sha256": "07fca7103aaa52f46638030d18d255fdbe99594aa19df63b7cae8a820d5bbb97"
+      },
+      "description": "测试预检查早退仍让上一轮成功取得封包资格。",
+      "earlier_disposition": {
+        "id": "REC-STALE-TEST",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        223,
+        292
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/system/test_product_composition.py",
+        "sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-TEST-ATTEMPT": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 20729,
+        "location": "candidate",
+        "path": "tests/system/test_product_composition.py",
+        "sha256": "07fca7103aaa52f46638030d18d255fdbe99594aa19df63b7cae8a820d5bbb97"
+      },
+      "description": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
+      "earlier_disposition": {
+        "id": "REC-TEST-ATTEMPT",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        210,
+        296
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/system/test_product_composition.py",
+        "sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-TEST-OWNER": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 28723,
+        "location": "candidate",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "3ccba985e5571338c9b24fbe4b4c7afd53ab82a26e911da94a49c803c2338a47"
+      },
+      "description": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
+      "earlier_disposition": {
+        "id": "REC-TEST-OWNER",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        210,
+        211
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_composition_build.py",
+        "sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-UNRESOLVED-BUDGET": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 19692,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "description": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
+      "earlier_disposition": {
+        "id": "REC-UNRESOLVED-BUDGET",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        44,
+        47,
+        119
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_physical_memory.py",
+        "sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "REC-WEAK-DEPENDENCY": {
+      "additional_records": [],
+      "at_freeze": {
+        "bytes": 12135,
+        "location": "candidate",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "description": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
+      "earlier_disposition": {
+        "id": "REC-WEAK-DEPENDENCY",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        38,
+        42
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/device/test_gnu_module_contracts.py",
+        "sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "SUP-01": {
+      "additional_records": [
+        "old-eight.json"
+      ],
+      "at_freeze": {
+        "bytes": 3431,
+        "location": "candidate",
+        "path": "tests/integration/test_product_notices.py",
+        "sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97"
+      },
+      "description": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
+      "earlier_disposition": {
+        "id": "SUP-01",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        229,
+        230
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/integration/test_product_notices.py",
+        "sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "SUP-02": {
+      "additional_records": [
+        "old-eight.json",
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 2572,
+        "location": "candidate",
+        "path": ".github/workflows/reproducibility.yml",
+        "sha256": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca"
+      },
+      "description": "公开双构建的两条链复用同一对原生执行结果",
+      "earlier_disposition": {
+        "id": "SUP-02",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        263
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": ".github/workflows/reproducibility.yml",
+        "sha256": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "SUP-03": {
+      "additional_records": [
+        "old-eight.json",
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 14338,
+        "location": "candidate",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "description": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
+      "earlier_disposition": {
+        "id": "SUP-03",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        284
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/qualification/test_software_release.py",
+        "sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "SUP-04": {
+      "additional_records": [
+        "old-eight.json",
+        "ecosystem.json"
+      ],
+      "at_freeze": {
+        "bytes": 221,
+        "location": "candidate",
+        "path": "engineering/governance/distribution-authorization.json",
+        "sha256": "39c1050f65d410f006c4b959106a7cebc59d7f4f7c26a721ac01dc7c5343feb9"
+      },
+      "current": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "description": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "frozen_state": "BLOCKED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/governance/distribution-authorization.json",
+        "sha256": "39c1050f65d410f006c4b959106a7cebc59d7f4f7c26a721ac01dc7c5343feb9"
+      },
+      "qa": "External prerequisite, no authorization",
+      "qa_phase": "external",
+      "responsibility": "代码权利人",
+      "resume_when": "提交可核验的权利范围与授权证据并通过分发门。",
+      "reviewer": "EXTERNAL_DECISION_PENDING",
+      "severity": "P1",
+      "stage": "V06-Release",
+      "state": "BLOCKED"
+    },
+    "SUP-05": {
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 1073,
+        "location": "candidate",
+        "path": "engineering/governance/main-ruleset.json",
+        "sha256": "18710c81cd727d315a1e203e8d2f9534ec67f5ea0e6b5c165ed2ed40e18de206"
+      },
+      "current": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "description": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "frozen_state": "BLOCKED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/governance/main-ruleset.json",
+        "sha256": "18710c81cd727d315a1e203e8d2f9534ec67f5ea0e6b5c165ed2ed40e18de206"
+      },
+      "qa": "External prerequisite, no authorization",
+      "qa_phase": "external",
+      "responsibility": "仓库管理员",
+      "resume_when": "由管理员启用并读回实际规则、必需检查和独立审批，保存应用记录。",
+      "reviewer": "EXTERNAL_DECISION_PENDING",
+      "severity": "P2",
+      "stage": "V06-Release",
+      "state": "BLOCKED"
+    },
+    "SUP-06": {
+      "additional_records": [
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "at_freeze": {
+        "bytes": 2067,
+        "location": "candidate",
+        "path": "tests/host/test_native_python_inputs.py",
+        "sha256": "cd7178baf7b6522c948a5353c12f0ce5d0b51c6c6aa1ec72e0217252632e52bb"
+      },
+      "description": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
+      "earlier_disposition": {
+        "id": "SUP-06",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        180
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "tests/host/test_native_python_inputs.py",
+        "sha256": "cd7178baf7b6522c948a5353c12f0ce5d0b51c6c6aa1ec72e0217252632e52bb"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "historical",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "SUP-07": {
+      "additional_records": [
+        "sdk-cold.json",
+        "supply-handoff.json",
+        "sdk-inputs.json"
+      ],
+      "at_freeze": {
+        "bytes": 2093,
+        "location": "candidate",
+        "path": "engineering/ci/ci/run-native-offline.sh",
+        "sha256": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3"
+      },
+      "current": "ESP-IDF 5.4.2 与 5.5.6 的宿主依赖风险均未取得组织级处置。已固定输入并隔离验证。",
+      "description": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "frozen_state": "BLOCKED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/ci/ci/run-native-offline.sh",
+        "sha256": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3"
+      },
+      "qa": "External prerequisite, no authorization",
+      "qa_phase": "external",
+      "responsibility": "供应链负责人及授权风险决策人",
+      "resume_when": "取得兼容补丁并重新验证，或由有权人提供适用范围明确的风险处置和有效期。",
+      "reviewer": "EXTERNAL_DECISION_PENDING",
+      "severity": "P2",
+      "stage": "V06-Release",
+      "state": "BLOCKED"
+    },
+    "V06-C2-NANO": {
+      "additional_records": [
+        "matrix.json"
+      ],
+      "at_freeze": {
+        "bytes": 1374,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "description": "C2 nano 运行库未纳入初始链接闭包",
+      "earlier_disposition": {
+        "id": "V06-C2-NANO",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "08963b6",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M3",
+      "state": "CLOSED"
+    },
+    "V06-CI-GDB": {
+      "additional_records": [
+        "ci-current.json",
+        "strict.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 14569,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/ci/verification.json",
+        "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
+      },
+      "description": "rebuild-first 的固定快照缺少 GDB，工作站失败路径用例跳过，托管零跳过检查拒绝通过。",
+      "earlier_disposition": {
+        "id": "V06-CI-GDB",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/ci/verification.json",
+        "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "V06-FLASH": {
+      "additional_records": [
+        "matrix.json",
+        "gates.json"
+      ],
+      "at_freeze": {
+        "bytes": 13574,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/m0-review.json",
+        "sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c"
+      },
+      "description": "烧录区间重叠和越界未被拒绝",
+      "earlier_disposition": {
+        "id": "V06-FLASH",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/m0-review.json",
+        "sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-IR-01": {
+      "additional_records": [
+        "managed_review.json",
+        "managed_extra.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "The prepared project request idf_component.yml can drift from ==0.2.0 to ==0.3.0 without changing resolved IR. Resolution watches a second materialized copy under deps. Fresh resolution also imports managed.json version 9.9.9 over the unchanged native 0.2.0 lock and accepts changed bytes when the local file digest alone is refreshed, even though CHECKSUMS.json and component_hash still attest the previous bytes. A source-only change is correctly rejected. This checks fresh resolution, not a post-freeze change to an already signed lock.",
+      "earlier_disposition": {
+        "id": "V06-IR-01",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "b85c2bc",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "V06-IR-02": {
+      "additional_records": [
+        "managed_review.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "Malformed managed metadata with an empty source object leaks an uncaught KeyError from resolve.",
+      "earlier_disposition": {
+        "id": "V06-IR-02",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "b85c2bc",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "V06-IR-03": {
+      "additional_records": [
+        "vendor-private.json",
+        "transitive.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "Managed header and source ownership is dropped by module checks. In an observed C3 graph extended with an unrelated application module without dependencies, compiler_inputs includes both qrcode.h and qrcodegen.h. check_symbol_dependencies allows a call from this module to a symbol defined by the managed component. No complete compile with this synthetic module was attempted.",
+      "earlier_disposition": {
+        "id": "V06-IR-03",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "b85c2bc",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "V06-IR-04": {
+      "additional_records": [
+        "transitive.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "Preparing components records the union of native CMake and Component Manager requirements. Locked builds disable the manager and add component paths without regenerating manifest-only edges. Passing a single QR component cannot establish correct transitive replay. This is an unclosed design issue, not a demonstrated failure of an end-to-end transitive build.",
+      "earlier_disposition": {
+        "id": "V06-IR-04",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "270c4a3",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "V06-IR-05": {
+      "additional_records": [
+        "matrix.json",
+        "firmware_spi.json",
+        "gates.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "The image collector accepts a bootloader substituted as the application, a 32-byte truncated image, wrong BIN chip ID, a different app descriptor ELF digest and an inconsistent flash mode. The fixture uses historical C3 binary bytes and reconstructed IDF build metadata. Its overlapping/misaligned case is rejected. Independently, flash PLAN_ONLY rejects tampering after generation publication.",
+      "earlier_disposition": {
+        "id": "V06-IR-05",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "34ad9cc",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-IR-06": {
+      "additional_records": [
+        "portable.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "owners.setdefault retains a baseline owner even if the board repeats the same value. An explicit product override then changes a board constraint. Without the initial baseline, the same override is correctly rejected.",
+      "earlier_disposition": {
+        "id": "V06-IR-06",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "34ad9cc",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-IR-07": {
+      "additional_records": [
+        "matrix.json",
+        "portable.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "The real S3 project with a synthetic menu and effective config accepts Quad PSRAM mode with automatic density on a module whose vendor datasheet requires 8 MB Octal PSRAM. Only an explicit density is checked. No physical device was used.",
+      "earlier_disposition": {
+        "id": "V06-IR-07",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "07c6cc6",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-IR-08": {
+      "additional_records": [
+        "matrix.json",
+        "gates.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "For the historical C3 sample the initialized_ram_copy_bytes value is 5560, equal to .dram0.data. The name filter excludes another 32 bytes in .rtc.force_slow carrying DATA, CONTENTS, ALLOC and LOAD. RAM-loaded code in .iram0.text is a separate 46670 bytes. These are not additional amounts to sum onto a physical bank budget. static_ram_bytes is absent in this report.",
+      "earlier_disposition": {
+        "id": "V06-IR-08",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "34ad9cc",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-IR-09": {
+      "additional_records": [
+        "plans.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "Changing the actual flash helper file in a disposable host copy changes its digest but not the operation token. A real Python executable and the action payload are distinct inputs. The execution path also compares package records separately. No execution or physical IO was requested.",
+      "earlier_disposition": {
+        "id": "V06-IR-09",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "242c6b4",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "V06-IR-10": {
+      "additional_records": [
+        "plans.json",
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "Vendor interactive GDB reports a refused pipe connection to the local /usr/bin/false process and still exits 0. Relying solely on process exit can mark a failed connection completed. A separate -ex echo marker also runs after failure, whereas a single -x file stops before the marker. This is a local GDB control, not an actual debug operation.",
+      "earlier_disposition": {
+        "id": "V06-IR-10",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "242c6b4",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "V06-IR-11": {
+      "additional_records": [
+        "plans.json"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "Constructed builtin and FTDI choices include five board scripts absent from the supplied OpenOCD installation. No assumption is made about physical availability of other interfaces.",
+      "earlier_disposition": {
+        "id": "V06-IR-11",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "242c6b4",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-M8",
+      "state": "CLOSED"
+    },
+    "V06-IR-13": {
+      "additional_records": [
+        "controls.json",
+        "catalog.log"
+      ],
+      "at_freeze": {
+        "bytes": 19022,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "description": "The release declares ten upstream targets while the registry advertises nine. esp32c61 is present upstream and absent from the reviewed registry. Absence from the registry is not a test failure by itself.",
+      "earlier_disposition": {
+        "id": "V06-IR-13",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "01ddd5c",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-review.json",
+        "sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-M2",
+      "state": "CLOSED"
+    },
+    "V06-KCONFIG": {
+      "additional_records": [
+        "matrix.json"
+      ],
+      "at_freeze": {
+        "bytes": 13574,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/m0-review.json",
+        "sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c"
+      },
+      "description": "冲突重复项与未知禁用符号被接受",
+      "earlier_disposition": {
+        "id": "V06-KCONFIG",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/m0-review.json",
+        "sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-OTA-RETRY": {
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "at_freeze": {
+        "bytes": 1374,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "description": "截断重试可能复用旧 OTA 签名扇区",
+      "earlier_disposition": {
+        "id": "V06-OTA-RETRY",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "ceab08f",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-PARTIAL": {
+      "additional_records": [
+        "portable.json",
+        "strict.json"
+      ],
+      "at_freeze": {
+        "bytes": 1374,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "description": "部分硬件清单和架构 ABI 细化回归失败",
+      "earlier_disposition": {
+        "id": "V06-PARTIAL",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "566d53b",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M2",
+      "state": "CLOSED"
+    },
+    "V06-RENODE": {
+      "additional_records": [
+        "models.json",
+        "strict.json"
+      ],
+      "at_freeze": {
+        "bytes": 1374,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "description": "并发编译负载下的旧 Renode 模型超时",
+      "earlier_disposition": {
+        "id": "V06-RENODE",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "隔离批次",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        137
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/engineering-checks.json",
+        "sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-QA",
+      "state": "CLOSED"
+    },
+    "V06-RR-01": {
+      "additional_records": [
+        "managed_extra.json",
+        "manifest_shapes.json"
+      ],
+      "at_freeze": {
+        "bytes": 13765,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-retest.json",
+        "sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024"
+      },
+      "description": "In a new resolution, two changed request copies ==0.3.0 and a refreshed local manifest digest retain the untouched vendor lock at 0.2.0 yet resolve. The vendor ProjectRequirements([ManifestManager(path, \"main\").load()]) reproduces the original manifest_hash and rejects the changed request hash. Separate controls show an arbitrary valid-shape manifest_hash, missing direct dependency, unknown transitive dependency, incompatible target filter or joint version edit inconsistent with the actual component manifest are accepted after refreshing metadata hashes. These are fresh-resolution consistency tests, not a claim of undetected mutation under an existing frozen build lock.",
+      "earlier_disposition": {
+        "id": "V06-RR-01",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "270c4a3",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-retest.json",
+        "sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "V06-RR-02": {
+      "additional_records": [
+        "transitive.json"
+      ],
+      "at_freeze": {
+        "bytes": 13765,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-retest.json",
+        "sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024"
+      },
+      "description": "Changing only managed.json QR requires to esp_timer is accepted. The actual IDF 5.5.6 CMake configuration changes its observed QR reqs from [] to [esp_timer] and check_project accepts both. Native lock and original payload CMake contain no such requirement.",
+      "earlier_disposition": {
+        "id": "V06-RR-02",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "270c4a3",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-retest.json",
+        "sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M4",
+      "state": "CLOSED"
+    },
+    "V06-RR-03": {
+      "additional_records": [
+        "firmware_spi.json",
+        "gates.json"
+      ],
+      "at_freeze": {
+        "bytes": 13765,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/interim-retest.json",
+        "sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024"
+      },
+      "description": "After refreshing the trailing SHA-256 without changing segment bytes, the complete collector accepts C3 app headers with mode 0xff or mode, clock and capacity inconsistent with the actual C3 plan. This differs from the now-rejected inconsistency between flasher_args.json and sdkconfig.json.",
+      "earlier_disposition": {
+        "id": "V06-RR-03",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "fix": "ff6b6e6",
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/interim-retest.json",
+        "sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P2",
+      "stage": "V06-M7",
+      "state": "CLOSED"
+    },
+    "V06-ZEPHYR": {
+      "additional_records": [
+        "old-eight.json",
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "at_freeze": {
+        "bytes": 13574,
+        "location": "candidate",
+        "path": "engineering/records/v0.6.0/m0-review.json",
+        "sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c"
+      },
+      "description": "Zephyr 导出的工程所有权与 SDK 调度所有权矛盾",
+      "earlier_disposition": {
+        "id": "V06-ZEPHYR",
+        "path": "engineering/records/v0.6.0/verification-status.json"
+      },
+      "frozen_state": "CLOSED",
+      "independent_method_indices": [
+        228
+      ],
+      "original": {
+        "commit": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+        "path": "engineering/records/v0.6.0/m0-review.json",
+        "sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c"
+      },
+      "qa": "Technical regression rechecked",
+      "qa_phase": "prior-v06",
+      "reviewer": "PASS",
+      "severity": "P1",
+      "stage": "V06-M1",
+      "state": "CLOSED"
+    }
+  },
+  "qa": {
+    "bytes": 102426,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/qa.json",
+    "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+  },
+  "reviewer": {
+    "bytes": 154271,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+    "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "verification": "方法索引按 independent-retests.json 中 method_index 的零基序号查找。每项另按相同 ID 核对 qa.json 的 defects.rows 和对应场景。历史项 original 取自原始触发基线提交，at_freeze 指向当前实测的同路径文件，两版分别通过 Git 重新取证。新增项列出复现输入、具体修复和验证。此前 22 条专项目录在本轮开始前已经增为 24 条。"
+}

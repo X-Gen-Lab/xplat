@@ -472,16 +472,16 @@
       "id": "SUP-07",
       "severity": "P2",
       "task": "V06-Release",
-      "problem": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "problem": "ESP-IDF 5.4.2 与 5.5.6 的宿主依赖风险均未取得组织级处置。已固定输入并隔离验证。",
       "evidence": "engineering/ci/ci/run-native-offline.sh",
       "state": "BLOCKED",
       "previous_task": "M8",
       "owner": "供应链负责人及授权风险决策人",
-      "reason": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
-      "impact": "ESP-IDF 5.4.2 约束下的 cryptography 44.0.3、ecdsa 0.19.2 和 urllib3 1.26.20 仍有待决公告。",
+      "reason": "ESP-IDF 5.4.2 与 5.5.6 的宿主依赖风险均未取得组织级处置。已固定输入并隔离验证。",
+      "impact": "两套 ESP-IDF 环境均使用 cryptography 44.0.3、ecdsa 0.19.2 和 urllib3 1.26.20，处于相应官方约束上限。受控内部软件可验证，公开分发仍须风险决定。",
       "resume_when": "取得兼容补丁并重新验证，或由有权人提供适用范围明确的风险处置和有效期。",
       "verification": {
-        "path": "engineering/records/v0.6.0/verification-status.json",
+        "path": "engineering/records/v0.6.0/closure/supply.json",
         "id": "SUP-07"
       }
     },
@@ -498,7 +498,7 @@
       "impact": "main 保护及强制检查未开启，托管晋级缺少独立审批约束。",
       "resume_when": "由管理员启用并读回实际规则、必需检查和独立审批，保存应用记录。",
       "verification": {
-        "path": "engineering/records/v0.6.0/verification-status.json",
+        "path": "engineering/records/v0.6.0/closure/hosted.json",
         "id": "SUP-05"
       }
     },
@@ -1699,10 +1699,14 @@
       "severity": "P1",
       "owner": "product",
       "problem": "产品离线验包接受成员结构不完整或 IR 相互矛盾的归档。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a"
+      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R01"
+      }
     },
     {
       "id": "F14-R02",
@@ -1710,10 +1714,14 @@
       "severity": "P1",
       "owner": "sdk",
       "problem": "声明依赖后应用仍可越过私有 include 目录边界。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a"
+      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R02"
+      }
     },
     {
       "id": "F14-R03",
@@ -1721,10 +1729,14 @@
       "severity": "P1",
       "owner": "product",
       "problem": "早先成员在其他成员执行期间变更，产品仍提交测试资格。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "819cdb6336977a39a047f8f870192fe01cd978ab"
+      "fix": "819cdb6336977a39a047f8f870192fe01cd978ab",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R03"
+      }
     },
     {
       "id": "F15-ZIP",
@@ -1732,10 +1744,14 @@
       "severity": "P2",
       "owner": "product",
       "problem": "截断归档会直出 BadZipFile 堆栈。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a"
+      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F15-ZIP"
+      }
     },
     {
       "id": "F03-SELECT",
@@ -1743,10 +1759,14 @@
       "severity": "P2",
       "owner": "hardware",
       "problem": "板级默认实现强制覆盖显式外部 Provider。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "31acaa0f33a7733b4a32c0cddc43bd692c887afe"
+      "fix": "31acaa0f33a7733b4a32c0cddc43bd692c887afe",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F03-SELECT"
+      }
     },
     {
       "id": "F04-EDGES",
@@ -1754,10 +1774,14 @@
       "severity": "P1",
       "owner": "sdk",
       "problem": "托管锁的依赖范围或仓库身份改变后仍可通过解析。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a"
+      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F04-EDGES"
+      }
     },
     {
       "id": "F02-RAM",
@@ -1765,10 +1789,14 @@
       "severity": "P2",
       "owner": "architect",
       "problem": "IDF 内存汇总遗漏 C5 主核 SRAM 和 P4 专用 RAM。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "83d83953707feef56b83e312864d6d23f79c141d"
+      "fix": "83d83953707feef56b83e312864d6d23f79c141d",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F02-RAM"
+      }
     },
     {
       "id": "F14-R04",
@@ -1776,10 +1804,14 @@
       "severity": "P1",
       "owner": "architect",
       "problem": "错配模型或缺失 UART 回执仍获验包",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "d680da1a966a93642179a576a326164881d18824"
+      "fix": "d680da1a966a93642179a576a326164881d18824",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R04"
+      }
     },
     {
       "id": "F14-R05",
@@ -1787,10 +1819,14 @@
       "severity": "P1",
       "owner": "architect",
       "problem": "两次封装可复用仅构建目标",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "7de553a7454a83ba8c159a50e3a69b26f506eb05"
+      "fix": "7de553a7454a83ba8c159a50e3a69b26f506eb05",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R05"
+      }
     },
     {
       "id": "F14-R06",
@@ -1798,10 +1834,14 @@
       "severity": "P1",
       "owner": "architect",
       "problem": "离线验证自证 SPI、容量与内存",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "8b0c472a838b1135eb97a2e146363c419127a528",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84"
+      "fix": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R06"
+      }
     },
     {
       "id": "F14-R07",
@@ -1809,10 +1849,14 @@
       "severity": "P1",
       "owner": "architect",
       "problem": "独立 SDK 比较信任自报的 MAP 归一值",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "e9dd4c0f5a8eb6348ee62c3e14959286fccdc414"
+      "fix": "e9dd4c0f5a8eb6348ee62c3e14959286fccdc414",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F14-R07"
+      }
     },
     {
       "id": "F10-DOCTOR",
@@ -1820,10 +1864,14 @@
       "severity": "P2",
       "owner": "architect",
       "problem": "诊断错选 Host",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "7747bf3cad4666a34e19c297f4413198f42f6b40"
+      "fix": "7747bf3cad4666a34e19c297f4413198f42f6b40",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F10-DOCTOR"
+      }
     },
     {
       "id": "F10-ROOT",
@@ -1831,10 +1879,14 @@
       "severity": "P1",
       "owner": "architect",
       "problem": "无效平台根阻断帮助并保留旧测试资格",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "4473f427975b434921a6da36fe9624e9454b9168"
+      "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F10-ROOT"
+      }
     },
     {
       "id": "F10-GUIDE",
@@ -1842,10 +1894,14 @@
       "severity": "P2",
       "owner": "architect",
       "problem": "仓外 CRC 示例使用旧目录",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "4473f427975b434921a6da36fe9624e9454b9168"
+      "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F10-GUIDE"
+      }
     },
     {
       "id": "F01-SDK",
@@ -1853,10 +1909,14 @@
       "severity": "P2",
       "owner": "sdk",
       "problem": "注册记录损坏或移动被误报已安装",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "bb9a7e3df603b5fe6dc5239f02841e6dd5319d37"
+      "fix": "bb9a7e3df603b5fe6dc5239f02841e6dd5319d37",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F01-SDK"
+      }
     },
     {
       "id": "F01-RETRY",
@@ -1864,10 +1924,14 @@
       "severity": "P2",
       "owner": "sdk",
       "problem": "恢复中断残留阻止重试",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "c8c73ece83a1bfc3f9fe7bd4436b562ba215c604"
+      "fix": "c8c73ece83a1bfc3f9fe7bd4436b562ba215c604",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F01-RETRY"
+      }
     },
     {
       "id": "F04-VENDOR",
@@ -1875,10 +1939,14 @@
       "severity": "P1",
       "owner": "sdk",
       "problem": "仓外应用可以读取托管库内部实现头",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "5e814f8b271570eb67825580cbc8f5f7df35ea5f"
+      "fix": "5e814f8b271570eb67825580cbc8f5f7df35ea5f",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F04-VENDOR"
+      }
     },
     {
       "id": "F03-CLOCK",
@@ -1886,10 +1954,14 @@
       "severity": "P2",
       "owner": "hardware",
       "problem": "C5 模组时钟误作 40 MHz",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "99cefda8b6ad624d327ef75aeb4dc5cc7f08ae5d"
+      "fix": "99cefda8b6ad624d327ef75aeb4dc5cc7f08ae5d",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F03-CLOCK"
+      }
     },
     {
       "id": "F05-TASK",
@@ -1897,10 +1969,14 @@
       "severity": "P1",
       "owner": "device",
       "problem": "任务调度早于句柄发布",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "ea471ff708b6b8d9227adde89257aa65895e40cc"
+      "fix": "ea471ff708b6b8d9227adde89257aa65895e40cc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F05-TASK"
+      }
     },
     {
       "id": "F07-CLEAN",
@@ -1908,10 +1984,14 @@
       "severity": "P1",
       "owner": "device",
       "problem": "擦除失败遗漏 OTA 句柄清理",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "0e17154dd3513ac894933d7fc43bb94152f5fb04"
+      "fix": "0e17154dd3513ac894933d7fc43bb94152f5fb04",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F07-CLEAN"
+      }
     },
     {
       "id": "F05-IO",
@@ -1919,10 +1999,14 @@
       "severity": "P1",
       "owner": "device",
       "problem": "部分初始化清理可能复位无所有权的引脚",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "0831023bb010fcae8b64d7f3e99ddc7b8a291177"
+      "fix": "0831023bb010fcae8b64d7f3e99ddc7b8a291177",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F05-IO"
+      }
     },
     {
       "id": "F05-P4",
@@ -1930,10 +2014,14 @@
       "severity": "P2",
       "owner": "device",
       "problem": "停止 I2S 失败后错误重入",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "a0a89b2eaeb174c9f08eb9ad1261dfd2dbd71e58"
+      "fix": "a0a89b2eaeb174c9f08eb9ad1261dfd2dbd71e58",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F05-P4"
+      }
     },
     {
       "id": "F07-MARKER",
@@ -1941,10 +2029,14 @@
       "severity": "P2",
       "owner": "device",
       "problem": "非独占 UART 标记能被误判为成功",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "e24a0c7678b0b1a801811f7864aaadc5bbf0e528"
+      "fix": "e24a0c7678b0b1a801811f7864aaadc5bbf0e528",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F07-MARKER"
+      }
     },
     {
       "id": "F06-IP",
@@ -1952,10 +2044,14 @@
       "severity": "P1",
       "owner": "product",
       "problem": "IP 状态错误依附于消息代理",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f"
+      "fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F06-IP"
+      }
     },
     {
       "id": "F06-OWNER",
@@ -1963,10 +2059,14 @@
       "severity": "P2",
       "owner": "product",
       "problem": "配网、Thread 和 Ethernet 的异常路径未完整撤销所有权",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "cf8f549d6bf6ceb7cc86be83a5e88fff78b96df0"
+      "fix": "cf8f549d6bf6ceb7cc86be83a5e88fff78b96df0",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F06-OWNER"
+      }
     },
     {
       "id": "F06-NVS",
@@ -1974,10 +2074,14 @@
       "severity": "P1",
       "owner": "product",
       "problem": "NVS 已存在的字符串被按不存在的 blob 处理，可能覆盖配置。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "ff56c178aef72aec0bb38362c0ae43566807f870",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "0ca6226a46c64e3acf3848dacbef645c29130421"
+      "fix": "0ca6226a46c64e3acf3848dacbef645c29130421",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F06-NVS"
+      }
     },
     {
       "id": "F10-METADATA",
@@ -1985,10 +2089,14 @@
       "severity": "P2",
       "owner": "architect",
       "problem": "移出内置平台包后 CLI 未使用安装元数据，异版独立资料可以创建工程。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "657ff8f433312d3d045bcae42f8d5ed9dba82b7b"
+      "fix": "657ff8f433312d3d045bcae42f8d5ed9dba82b7b",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F10-METADATA"
+      }
     },
     {
       "id": "F12-SHARED",
@@ -1996,10 +2104,14 @@
       "severity": "P2",
       "owner": "architect",
       "problem": "同一共享应用的产品包与矩阵仅核对 S3 六项摘要，未覆盖 Linux 及全部元数据。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
       "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json",
-      "fix": "196fb5d4a04c8d43da52cb15bb2ace1236271d5d"
+      "fix": "196fb5d4a04c8d43da52cb15bb2ace1236271d5d",
+      "verification": {
+        "path": "engineering/records/v0.6.0/closure/defects.json",
+        "id": "F12-SHARED"
+      }
     }
   ],
   "qualification_scope": {
