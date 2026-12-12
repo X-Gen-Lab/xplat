@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE.parents[2] / "host/src"))
 from xplat_engine.infrastructure.files import file_hash, require
 from xplat_engine.model.native_sdk import IDF_TOOLS, RELEASES
 from xplat_engine.workspace.native_sdk import archive_digest
+from xplat_engine.workspace.sdk_sources import cache_sources
 
 
 DEFAULT = "esp-idf@5.5.6"
@@ -99,6 +100,10 @@ def cache_inputs(cache, online, name=DEFAULT):
         cache.mkdir(parents=True, exist_ok=True)
     fetch = idf_inputs if name.startswith("esp-idf@") else zephyr_inputs
     inputs = fetch(cache, online, name)
+    release = RELEASES[name]
+    if "components" in release:
+        cache_sources(release, cache, offline=not online, repair=False)
+        name = release["runtime"]
     env = dict(os.environ)
     if not online:
         env.update(PIP_NO_INDEX="1", PIP_FIND_LINKS="")
@@ -112,7 +117,7 @@ def python_environment(cache, runtime, name=DEFAULT):
                PIP_DISABLE_PIP_VERSION_CHECK="1", PYTHONHASHSEED="0", SOURCE_DATE_EPOCH="315532800")
     env.pop("PIP_FIND_LINKS", None)
     lock = runtime / "python-inputs.txt"
-    lock.write_text("".join(path.read_text() for path in LOCKS[name]))
+    lock.write_text("".join(path.read_text() for path in LOCKS[RELEASES[name].get("runtime", name)]))
     wheels = runtime / "wheels"
     wheels.mkdir()
     target = runtime / "venv"
@@ -191,7 +196,7 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     for name in ("fetch", "restore"):
         command = commands.add_parser(name, help="download missing inputs" if name == "fetch" else "verify and extract")
-        command.add_argument("--sdk", choices=sorted(LOCKS), default=DEFAULT, help=f"default: {DEFAULT}")
+        command.add_argument("--sdk", choices=sorted(RELEASES), default=DEFAULT, help=f"default: {DEFAULT}")
         command.add_argument("--cache", type=Path, required=True)
         if name == "restore":
             command.add_argument("--runtime", type=Path, required=True, help="new directory on this host")

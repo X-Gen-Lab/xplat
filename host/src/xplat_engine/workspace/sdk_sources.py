@@ -55,12 +55,22 @@ def _unpack(archive, package, folder):
         raise ValueError(f"invalid SDK archive {archive}: {error}") from error
 
 
+def cache_sources(release, cache, *, offline, repair):
+    """Share the same package closure across XPlat-owned and native-owned SDKs."""
+    cache = cache.resolve() if cache else registry_root() / "cache"
+    require(not offline or cache.is_dir(), f"missing offline SDK cache: {cache}")
+    cache.mkdir(parents=True, exist_ok=True)
+    return {key: _archive(cache, package, offline, repair) for key, package in release["components"].items()}
+
+
+def prepare_sources(release, root, cache, *, offline, repair):
+    for key, archive in cache_sources(release, cache, offline=offline, repair=repair).items():
+        _unpack(archive, release["components"][key], root / key)
+
+
 def install_sources(name, release, cache=None, *, offline=False, repair=False):
     """Commit the registration last. A failed repair must not replace a working installation."""
     home = registry_root()
-    cache = cache.resolve() if cache else home / "cache"
-    require(not offline or cache.is_dir(), f"missing offline SDK cache: {cache}")
-    cache.mkdir(parents=True, exist_ok=True)
     home.mkdir(parents=True, exist_ok=True)
     dest = home / (name + ".json")
     with file_lock(home / ("." + name + ".lock")):
@@ -68,8 +78,7 @@ def install_sources(name, release, cache=None, *, offline=False, repair=False):
         root = Path(tempfile.mkdtemp(prefix=name + "-", dir=home))
         document = None
         try:
-            for key, package in release["components"].items():
-                _unpack(_archive(cache, package, offline, repair), package, root / key)
+            prepare_sources(release, root, cache, offline=offline, repair=repair)
             document = registration(root, source_identity(name, release, root))
             publish(dest, encoded(document))
         except BaseException:

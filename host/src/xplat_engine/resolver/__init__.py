@@ -226,5 +226,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}
     from xplat_engine.resolver.esp_idf import resolve_idf
+    from xplat_engine.resolver.zephyr import resolve_zephyr
     resolve_idf(plan, project_doc, modules, inputs)
+    resolve_zephyr(plan, inputs)
     return plan, inputs.paths

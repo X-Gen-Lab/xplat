@@ -21,10 +21,11 @@ def registry_root():
 
 
 def release_name(config):
-    for name, release in RELEASES.items():
-        if name.split("@")[0] == config["framework"] and release["commit"] == config["sdk_commit"]:
-            return name
-    return None
+    matches = [name for name, release in read_catalog().items()
+               if release["adapter"] == config["framework"] and release["commit"] == config["sdk_commit"]
+               and ("board" not in config or config["board"] in release["targets"])]
+    require(len(matches) <= 1, f"ambiguous native SDK release {matches}")
+    return next(iter(matches), None)
 
 
 def registration(root, identity):
@@ -62,6 +63,8 @@ def installation(name):
     require(isinstance(identity.get("toolchains"), dict) and
             identity["toolchains"].keys() == set(RELEASES[name]["targets"]),
             f"{name}: incomplete registered toolchains")
+    if "components" in RELEASES[name]:
+        source_identity(name, RELEASES[name], root / "modules")
     return record
 
 
@@ -77,7 +80,7 @@ def installation_for(config):
 
 def runtime_layout(root, name):
     """Return the trusted prepared runtime paths. Never evaluate a shell activation file."""
-    framework, version = name.split("@")
+    framework, version = read_catalog()[name]["adapter"], name.partition("@")[2]
     sdk_dir = "esp-idf-v" + version if framework == "esp-idf" else "zephyr"
     return root / sdk_dir, root / "venv/bin/python"
 
@@ -86,7 +89,7 @@ def activate(root, name, env):
     sdk, python = runtime_layout(root, name)
     require(sdk.is_dir() and python.is_file(), f"{root}: missing {name} checkout or virtual environment")
     directories = [python.parent]
-    if name.startswith("esp-idf@"):
+    if read_catalog()[name]["adapter"] == "esp-idf":
         for tool in IDF_TOOLS:
             binary = root / tool / "bin"
             if binary.is_dir():

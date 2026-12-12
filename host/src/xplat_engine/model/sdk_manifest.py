@@ -25,10 +25,11 @@ def _source(item, owner):
 
 def _package(key, package):
     identifier(key, "SDK package")
-    fields(package, {"source", "commit", "version", "sha256", "tree_sha256", "paths", "license"}, key)
+    fields(package, {"source", "commit", "sha256", "tree_sha256", "paths", "license"}, key, {"version"})
     _source(package, key)
     require(package["source"].endswith("/" + package["commit"]), f"{key}: archive URL must pin the commit")
-    release_version(package["version"], key)
+    if "version" in package:
+        release_version(package["version"], key)
     _digest(package["sha256"], key)
     _digest(package["tree_sha256"], key)
     license_info = package["license"]
@@ -91,6 +92,27 @@ def read_catalog(platform=None):
             _digest(release["sha256"], name)
             _digest(release["constraints_sha256"], name)
             identifier(release["constraints"], name)
+        elif adapter == "zephyr" and "runtime" in release:
+            fields(release, {"adapter", "runtime", "components", "boards"}, name)
+            parent = release["runtime"]
+            require(isinstance(parent, str), f"{name}: expected a prepared runtime ID")
+            base = data["releases"].get(parent)
+            require(isinstance(base, dict) and base.get("adapter") == adapter and "runtime" not in base
+                    and parent.partition("@")[2] == version, f"{name}: incompatible base SDK {parent}")
+            fields(base, common, parent)
+            boards = release["boards"]
+            require(isinstance(boards, dict) and boards, f"{name}: missing board bindings")
+            for board, info in boards.items():
+                identifier(board, name)
+                fields(info, {"board", "part", "soc", "compatible", "architecture", "cpu", "triple", "macro"}, board)
+                for field in ("board", "part", "soc", "architecture", "cpu", "triple"):
+                    identifier(info[field], board)
+                require(isinstance(info["compatible"], str) and re.fullmatch(r"[a-z0-9,.-]+", info["compatible"])
+                        and isinstance(info["macro"], str) and re.fullmatch(r"[a-zA-Z_]\w*", info["macro"]),
+                        f"{name}: invalid board binding")
+                require(info["triple"] == "arm-none-eabi", f"{name}: unsupported Zephyr compiler target")
+            release.update(source=base["source"], commit=base["commit"], targets=sorted(boards),
+                           components=_components(name, release["components"], packages))
         elif adapter == "zephyr":
             fields(release, common, name)
         else:

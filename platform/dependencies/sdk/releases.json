@@ -207,6 +207,43 @@
         "file": "LICENSE.md",
         "sha256": "3ef135517604c828e7e2ac60daa5d34ce90a258dd0dfbec140651ac173b45ced"
       }
+    },
+    "zephyr-cmsis6": {
+      "source": "https://codeload.github.com/zephyrproject-rtos/CMSIS_6/tar.gz/06d952b6713a2ca41c9224a62075e4059402a151",
+      "commit": "06d952b6713a2ca41c9224a62075e4059402a151",
+      "sha256": "1d8f8078cc6110c5c52edf0739f96bc2bce14030a9d40db3c91e69beae6325ed",
+      "tree_sha256": "7293a7eff1798297b184255060dc77afafccab873f49fbcee391e0912b769879",
+      "paths": [
+        "CMSIS/Core/Include",
+        "CMakeLists.txt",
+        "CMSIS/CMakeLists.txt",
+        "CMSIS/Core/CMakeLists.txt",
+        "zephyr/module.yml"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+      }
+    },
+    "zephyr-hal-stm32": {
+      "source": "https://codeload.github.com/zephyrproject-rtos/hal_stm32/tar.gz/1e753266ddfb4b07a8a0b1ec566e9637ea45d5ef",
+      "commit": "1e753266ddfb4b07a8a0b1ec566e9637ea45d5ef",
+      "sha256": "4ddf102f5d0746ed5ca56c9b8c75a4f4be19bddf0a3bd09a9dd55a5343718a9b",
+      "tree_sha256": "9344f92af61e072b10c645368344194417baefacec69adb5dbb0b6fb08447815",
+      "paths": [
+        "CMakeLists.txt",
+        "zephyr/module.yml",
+        "dts/st/g4",
+        "stm32cube/CMakeLists.txt",
+        "stm32cube/common_ll",
+        "stm32cube/stm32g4xx"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause AND Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "7f893b5e9c07194db2f367117a70b5eff53c057ce1c00dd5ef4123db29bad5c1"
+      }
     }
   },
   "releases": {
@@ -400,6 +437,34 @@
           "package": "u5-hal",
           "depends": [
             "device"
+          ]
+        }
+      }
+    },
+    "zephyr-stm32@4.2.0": {
+      "adapter": "zephyr",
+      "runtime": "zephyr@4.2.0",
+      "boards": {
+        "nucleo_g474re": {
+          "board": "nucleo-g474re",
+          "part": "stm32g474ret6",
+          "soc": "stm32g474xx",
+          "compatible": "st,stm32g474re-nucleo",
+          "architecture": "armv7e-m",
+          "cpu": "cortex-m4",
+          "triple": "arm-none-eabi",
+          "macro": "STM32G474xx"
+        }
+      },
+      "components": {
+        "cmsis_6": {
+          "package": "zephyr-cmsis6",
+          "depends": []
+        },
+        "hal_stm32": {
+          "package": "zephyr-hal-stm32",
+          "depends": [
+            "cmsis_6"
           ]
         }
       }

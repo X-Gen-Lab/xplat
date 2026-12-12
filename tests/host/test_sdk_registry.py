@@ -34,7 +34,7 @@ class SdkRegistryTests(unittest.TestCase):
     def test_catalog_lists_exact_pins_and_missing_install_never_falls_back(self):
         items = json.loads(self.invoke("sdk", "list").stdout)
         releases = {item["name"]: item for item in items}
-        native = {"esp-idf@5.4.2", "esp-idf@5.5.6", "zephyr@4.2.0"}
+        native = {"esp-idf@5.4.2", "esp-idf@5.5.6", "zephyr@4.2.0", "zephyr-stm32@4.2.0"}
         cubes = {"stm32cube-g4@1.6.3", "stm32cube-f1@1.8.7", "stm32cube-g0@1.6.3",
                  "stm32cube-f4@1.29.0", "stm32cube-h7@1.13.1", "stm32cube-u5@1.9.0"}
         self.assertEqual(set(RELEASES), native)
@@ -47,7 +47,8 @@ class SdkRegistryTests(unittest.TestCase):
             self.assertEqual(packages["hal"]["depends"], ["device"])
             self.assertEqual(packages["hal"]["license"]["spdx"], "BSD-3-Clause")
         self.assertFalse(any(item["installed"] for item in items))
-        for name, target in (("esp-idf@5.4.2", "esp32s3-idf"), ("zephyr@4.2.0", "zephyr-native")):
+        for name, target in (("esp-idf@5.4.2", "esp32s3-idf"), ("zephyr@4.2.0", "zephyr-native"),
+                             ("zephyr-stm32@4.2.0", "g474-zephyr")):
             config = json.loads((ROOT / "platform/targets" / (target + ".json")).read_text())["config"]
             self.assertEqual(releases[name]["commit"], config["sdk_commit"])
             error = self.invoke("doctor", "--target", target, success=False)

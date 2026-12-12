@@ -40,7 +40,9 @@ def prepare(plan, stage, tools, env):
         components.check_project(plan, stage)
     elif conf:
         check_kconfig(stage / conf, build_dir / "zephyr/.config")
-    inputs = configuration_inputs(build_dir, project, tools["sdk"], idf)
+    inputs = configuration_inputs(build_dir, project, tools["sdk"], idf, tools.get("zephyr_modules"))
+    if "zephyr_board" in tools:
+        zephyr.check_board(plan, build_dir, tools)
     if idf:
         require(inputs["sdk_target"] == config["board"], "effective ESP-IDF target differs from the frozen plan")
     inputs.update(source_units=sorted(units.values()), source_commands_sha256=commands,
@@ -54,7 +56,9 @@ def verify_inputs(plan, stage, prepared, tools, env):
             "native compiler commands changed during build")
     config = native_config(plan)
     current = configuration_inputs(prepared.directory, stage / "native-project", tools["sdk"],
-                                   config["framework"] == "esp-idf")
+                                   config["framework"] == "esp-idf", tools.get("zephyr_modules"))
+    if "zephyr_board" in tools:
+        zephyr.check_board(plan, prepared.directory, tools)
     if config["framework"] == "esp-idf":
         components.check_project(plan, stage)
     configured = prepared.inputs.keys() - {"source_units", "source_commands_sha256", "source_date_epoch"}
@@ -89,7 +93,10 @@ def build(plan, stage, prepared, tools, env):
         bootloader = build_dir / "bootloader"
         audit_linker_inputs(bootloader / "bootloader.map", bootloader, stage, tools)
     else:
-        shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
+        if "zephyr_board" in tools:
+            zephyr.board_images(build_dir, image, tools, native)
+        else:
+            shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
         map_file = build_dir / "zephyr/zephyr.map"
     audit_linker_inputs(map_file, build_dir, stage, tools)
     copy_link_map(map_file, image / "link.map", stage, tools)
@@ -97,6 +104,8 @@ def build(plan, stage, prepared, tools, env):
 
 
 def inspect(plan, image, tools, env):
+    if "zephyr_board" in tools:
+        return zephyr.inspect_board(plan, image, tools, env)
     elf = image / "app.elf"
     sections = list(allocated_elf_sections(tools["objdump"], elf, env))
     require(sections, "native ELF has no observable allocated sections")

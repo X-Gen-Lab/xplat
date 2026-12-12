@@ -20,7 +20,7 @@ from xplat_engine.model.native_sdk import (
     IDF_TOOLS, RELEASES, activate, installation, registration, registry_root, runtime_layout, source_sdk,
 )
 from xplat_engine.model.sdk_manifest import read_catalog
-from xplat_engine.workspace.sdk_sources import install_sources
+from xplat_engine.workspace.sdk_sources import install_sources, prepare_sources
 
 
 def list_sdks():
@@ -105,7 +105,7 @@ def idf_tools(root, sdk, env):
 
 def observe(name, root):
     release = RELEASES[name]
-    framework, version = name.split("@")
+    framework, version = read_catalog()[name]["adapter"], name.partition("@")[2]
     env = dict(build_env(), PIP_NO_INDEX="1", GIT_ALLOW_PROTOCOL="", PYTHONDONTWRITEBYTECODE="1")
     sdk, python = activate(root, name, env)
     require(platform.system() == "Linux" and platform.machine() == "x86_64", "SDK installation requires Linux x86-64")
@@ -157,7 +157,7 @@ def observe(name, root):
 def copy_runtime(source, root, name):
     sdk, python = runtime_layout(source, name)
     parts = [sdk.name, "venv"]
-    if name.startswith("esp-idf@"):
+    if read_catalog()[name]["adapter"] == "esp-idf":
         parts += ["tools", *IDF_TOOLS]
     for part in parts:
         if (source / part).is_dir():
@@ -181,7 +181,11 @@ def install(name, source=None, in_place=False, *, cache=None, offline=False, rep
     if release["adapter"] == "source":
         require(source is None and not in_place, f"{name}: use --cache for pinned source archives")
         return install_sources(name, release, cache, offline=offline, repair=repair)
-    require(source and not (cache or offline or repair), f"{name}: use --from with a prepared SDK runtime")
+    require(source is not None, f"{name}: use --from with a prepared SDK runtime")
+    if "components" in release:
+        require(not in_place, f"{name}: native modules require a copied runtime")
+    else:
+        require(not (cache or offline or repair), f"{name}: use --from with a prepared SDK runtime")
     source = source.resolve()
     home = registry_root()
     require(source.is_dir() and not home.is_relative_to(source), "select a prepared SDK outside the registry")
@@ -189,9 +193,12 @@ def install(name, source=None, in_place=False, *, cache=None, offline=False, rep
     home.mkdir(parents=True, exist_ok=True)
     dest = home / (name + ".json")
     with file_lock(home / ("." + name + ".lock")):
-        require(not os.path.lexists(dest), f"{name} is already installed in {home}. Use sdk inspect to verify it")
+        require(not os.path.lexists(dest) or repair, f"{name} is already installed in {home}. Use sdk verify")
         root = source if in_place else Path(tempfile.mkdtemp(prefix=name + "-", dir=home))
+        document = None
         try:
+            if "components" in release:
+                prepare_sources(release, root / "modules", cache, offline=offline, repair=repair)
             if not in_place:
                 copy_runtime(source, root, name)
             identity = observe(name, root)
@@ -199,7 +206,7 @@ def install(name, source=None, in_place=False, *, cache=None, offline=False, rep
             publish(dest, encoded(document))
             return {"name": name, "root": str(root), "sha256": document["sha256"]}
         except BaseException:
-            if not in_place and not dest.exists():
+            if not in_place and (document is None or not dest.is_file() or dest.read_bytes() != encoded(document)):
                 shutil.rmtree(root)
             raise
 

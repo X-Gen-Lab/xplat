@@ -143,3 +143,32 @@ xplat package --target esp32c3-idf --locked
 检查 `build/esp32c3-idf/platform.lock`、`build-ir.json` 和 `current/` 下的产物。原生配置记录固定的 `SOURCE_DATE_EPOCH=315532800`，锁定构建禁止 IDF Component Manager 联网解析，复核配置和实际编译、链接输入。切换目标时对新目标再次执行 configure。变更工具、依赖、目标、板配置或工程后先复核差异，再更新锁。
 
 ESP32、ESP32-C3 与 ESP32-S3 的 QEMU 执行会核对机器和 ROM、启动固件并观察控制台业务输出。模型结果只覆盖对应的模拟行为。其他目标可执行 configure 和锁定 build，例如 `esp32p4-idf`。缺少执行器时 test 会拒绝，不能取得要求测试证据的交付包。注册、构建、模型观测和实板验收分别记录。
+
+## Zephyr 持有 STM32 启动、驱动和调度
+
+`g474-zephyr` 使用同一份 NUCLEO-G474RE 与 STM32G474RET6 硬件描述。
+Zephyr 4.2.0 的 [west 清单](https://github.com/zephyrproject-rtos/zephyr/blob/413b789deb391d3a37d06b463288a5fe765ee57e/west.yml)确定 CMSIS_6 和 hal_stm32 的提交。
+这条路径只安装模块中的 Core、G4 驱动、相关 Devicetree 与许可，保留 Zephyr 针对 CubeG4 1.6.1 的适配。
+独立的 `stm32cube-g4@1.6.3` 不参与此目标。板级描述的 16 MHz 为裸机复位时钟，Zephyr 自行配置 PLL，构建时复核 Kconfig 系统时钟不超过 SoC 上限。
+
+在 Linux x86-64 准备 CPython 3.12、dtc 和 GNU Arm Embedded C/C++ 工具链。以下示例从仓库根目录联网收集，再在仓外恢复并编译。
+`--from` 指向恢复出来的原生运行时，`--cache` 另提供模块归档。注册时还会核验 GNU 工具、实际 multilib、Python 依赖和工作树。
+
+```sh
+work="$(mktemp -d)"
+export XPLAT_SDK_HOME="$work/registry"
+python3.12 -I engineering/ci/ci/prepare-idf55.py fetch --sdk zephyr-stm32@4.2.0 --cache "$work/cache"
+python3.12 -I engineering/ci/ci/prepare-idf55.py restore --sdk zephyr-stm32@4.2.0 \
+    --cache "$work/cache" --runtime "$work/runtime"
+xplat sdk install zephyr-stm32@4.2.0 --from "$work/runtime" --offline --cache "$work/cache"
+xplat sdk verify zephyr-stm32@4.2.0
+cp -R examples/native/zephyr-stm32 "$work/consumer"
+xplat build --project "$work/consumer/project.json" --out-dir "$work/board"
+xplat verify --project "$work/consumer/project.json" --out-dir "$work/board"
+xplat inspect --memory --out-dir "$work/board"
+```
+
+[组件消费者](../../examples/native/zephyr-stm32/application.c)调用 XPlat 的 Link 解帧和 CRC 实现。
+此目标只接受可移植组件，禁止并入 XPlat 设备 Provider、外设申请或 native_sim 执行器。
+构建要通过实际 CMake 输入、Kconfig、Devicetree、编译器选项、GNU MAP、物理内存、ELF 与 BIN/HEX 比对。
+`verify` 验证构建结果，不会启动 MCU。模型执行仅适用于另一个目标 `zephyr-native`。

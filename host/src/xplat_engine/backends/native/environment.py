@@ -58,4 +58,7 @@ def native_env(config, stage, tools, env):
             result["ESP_ROM_ELF_DIR"] = str(tools["rom_elfs"]) + os.sep
     else:
         result.update(ZEPHYR_BASE=str(tools["sdk"]), ZEPHYR_TOOLCHAIN_VARIANT="host")
+        if "zephyr_board" in tools:
+            result.update(ZEPHYR_TOOLCHAIN_VARIANT="cross-compile",
+                          CROSS_COMPILE=str(tools["cc"]).removesuffix("gcc"))
     return result

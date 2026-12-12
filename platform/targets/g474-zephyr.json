@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "g474-zephyr",
+  "board": "nucleo-g474re",
+  "revision": "contract-v1",
+  "domain": "native-owned",
+  "owner": "native-owned",
+  "image": "app",
+  "backend": "native",
+  "config": {
+    "framework": "zephyr",
+    "board": "nucleo_g474re",
+    "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+    "requires": []
+  },
+  "files": {
+    "kconfig": "zephyr/stm32.conf"
+  },
+  "hardware_claims": [
+    {"resource": "irq.SVCALL"},
+    {"resource": "irq.PENDSV"},
+    {"resource": "irq.SYSTICK"},
+    {"resource": "gpio.PA2"},
+    {"resource": "gpio.PA3"}
+  ],
+  "test": {"executor": null},
+  "abi": {"architecture_id": "armv7e-m"}
+}

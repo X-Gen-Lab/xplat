@@ -13,7 +13,7 @@ from xplat_engine.backends.native.esp_idf import target_toolchain, validate_comp
 from xplat_engine.infrastructure.files import encoded, require, sha
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import run_text, system_includes
-from xplat_engine.model.native_sdk import RELEASES, activate, installation_for, release_name
+from xplat_engine.model.native_sdk import RELEASES, activate, installation_for, release_name, source_identity
 
 
 RUNTIME_FILES = ("crt0.o", "crt1.o", "Scrt1.o", "crti.o", "crtn.o", "crtbegin.o", "crtbeginS.o", "crtend.o",
@@ -102,6 +102,8 @@ def compiler_runtime_inputs(config, tools, env):
     """Resolve runtime objects in the compiler's supported native multilib modes."""
     modes = {"default": ()}
     files = RUNTIME_FILES
+    if "zephyr_board" in tools:
+        modes["board"] = ("-mcpu=" + tools["zephyr_board"]["cpu"], "-mthumb", "-mfloat-abi=soft")
     if config["framework"] == "esp-idf":
         # newlib/project_include.cmake transforms nano.specs for CONFIG_LIBC_NEWLIB_NANO_FORMAT
         # (the default for ESP32-C2). The specs redirect -lc, -lg and -lm for each multilib.
@@ -144,6 +146,9 @@ def probe(plan, env):
         require(sha(encoded(record)) == expected, f"{name}: installed SDK or toolchain differs from its registration")
         record["installation_sha256"] = selected["sha256"]
         return tools, record
+    if not idf:
+        module_sdk = RELEASES.get(release_name(config), {})
+        require(not module_sdk.get("components"), "Zephyr board requires a registered SDK with pinned modules")
     var = "IDF_PATH" if idf else "ZEPHYR_BASE"
     require(os.environ.get(var), f"{var} must point to the pinned native SDK")
     sdk = Path(os.environ[var]).resolve()
@@ -157,14 +162,24 @@ def probe_runtime(plan, env, sdk, python, idf_tools, *, observed=None):
     idf = config["framework"] == "esp-idf"
     record = {"sdk": sdk_identity(sdk, config["sdk_commit"], env)}
     prefix = ""
+    module_root = None
+    if not idf:
+        name = release_name(config)
+        release = RELEASES.get(name, {})
+        if release.get("components"):
+            module_root = sdk.parent / "modules"
+            record["zephyr_modules"] = source_identity(name, release, module_root)
+            prefix = release["boards"][config["board"]]["triple"] + "-"
     if idf:
         selection = target_toolchain(sdk, config["board"])
         prefix = selection["prefix"]
         record["sdk_toolchain"] = selection
     names = {"cmake": "cmake", "ninja": "ninja", "python": str(python),
-             "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd",
+             "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if prefix else "ld.bfd",
              "git": "git"}
-    if not idf:
+    if module_root:
+        names["dtc"] = "dtc"
+    elif not idf:
         names["make"] = "make"  # Zephyr builds its native simulator runner with Make.
     if observed is None:
         observed = ToolFiles(env)
@@ -189,11 +204,17 @@ def probe_runtime(plan, env, sdk, python, idf_tools, *, observed=None):
         # Keep the interpreter's venv symlink when invoking it.
         tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
         record[role] = dict(observed.program(tools[role]), version=run_text([tools[role], "--version"], env).splitlines()[0])
+    if module_root:
+        board = release["boards"][config["board"]]
+        for compiler in ("cc", "cxx"):
+            require(run_text([tools[compiler], "-dumpmachine"], env) == board["triple"],
+                    f"Zephyr {compiler} compiler triple differs from {board['triple']}")
+        tools.update(zephyr_modules=module_root, zephyr_board=board, machine=board["triple"])
     if idf:
         validate_compilers(plan, selection, tools, env)
         tools["machine"] = selection["machine"]
     programs = compiler_programs(tools, env)
-    tools.update(nm=programs["nm"], objdump=programs["objdump"])
+    tools.update(nm=programs["nm"], objdump=programs["objdump"], objcopy=programs["objcopy"])
     compiler_ids = {role: observed.program(path) for role, path in programs.items()}
     record["compiler_programs"] = {role: info["sha256"] for role, info in compiler_ids.items()}
     record["compiler_runtime"] = {role: info["runtime"] for role, info in compiler_ids.items()}
