@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "name": "esp-devices",
+  "target": "esp32s3-idf55",
+  "profile": "standard",
+  "application": "diagnostic.io",
+  "manifests": [
+    "app/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/providers/native/esp-idf/io/provider.json",
+    "@xplat/platform/providers/native/esp-idf/peripherals/provider.json"
+  ],
+  "providers": {},
+  "hardware": {
+    "devices": {
+      "uplink": {"route": "uart1", "params": {"baudrate": 115200}},
+      "downlink": {"route": "uart2", "params": {"baudrate": 115200}},
+      "test-output": {"route": "gpio1", "params": {"output": true}},
+      "test-input": {"route": "gpio2", "params": {"output": false}},
+      "left-imu": {"route": "i2c0", "params": {"frequency_hz": 100000}},
+      "right-imu": {"route": "i2c1", "params": {"frequency_hz": 400000}},
+      "front-accel": {"route": "spi2", "params": {"frequency_hz": 1000000}},
+      "back-accel": {"route": "spi3", "params": {"frequency_hz": 2000000}},
+      "activity": {"route": "pwm0", "params": {"frequency_hz": 1000}}
+    },
+    "bindings": {
+      "diagnostic.io": {
+        "host": "uplink",
+        "peer": "downlink",
+        "strobe": "test-output",
+        "sense": "test-input",
+        "left": "left-imu",
+        "right": "right-imu",
+        "front": "front-accel",
+        "back": "back-accel",
+        "indicator": "activity"
+      }
+    }
+  }
+}
