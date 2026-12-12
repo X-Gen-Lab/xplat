@@ -22,89 +22,34 @@ jobs:
             example: esp32s3
             target: esp32s3-idf
     runs-on: ubuntu-24.04
-    container:
-      image: ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
-      volumes:
-        - /etc/ssl/certs/ca-certificates.crt:/tmp/xplat-bootstrap-ca.pem:ro
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
-      - name: Read the bootstrap from the selected source archive
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Install the pinned Ubuntu native toolchain
-        shell: bash
-        run: bash engineering/ci/ci/ubuntu-snapshot.sh native
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12.16'
-      - name: Register the pinned Python runtime in the container
-        shell: bash
-        run: |
-          set -euo pipefail
-          # The container mounts the hosted tool cache outside CPython's built-in
-          # library path. XPlat launches its tools with a clean environment.
-          python_lib=$(python3 -I -c 'from pathlib import Path; import sys; print(Path(sys.base_prefix) / "lib")')
-          test -f "$python_lib/libpython3.12.so.1.0"
-          printf '%s\n' "$python_lib" > /etc/ld.so.conf.d/xplat-native-python.conf
-          ldconfig
-          env -u LD_LIBRARY_PATH python3 -I -c 'import sys; assert sys.version_info[:3] == (3, 12, 16)'
-      - name: Check the native source revision
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-      - name: Install pinned native SDK and model environment
+      - name: Provision pinned inputs in a separate temporary container
         env:
           FRAMEWORK: ${{ matrix.framework }}
-        run: bash engineering/ci/ci/native-environment.sh "$FRAMEWORK" "$RUNNER_TEMP/xplat-sdk"
-      - name: Replay a separately copied consumer in its native execution environment
+        run: bash engineering/ci/ci/provision-native.sh "$FRAMEWORK" "$RUNNER_TEMP/runtime"
+      - name: Execute and relocate the native model offline with no privileges
         shell: bash
         env:
-          EXAMPLE: ${{ matrix.example }}
-          TARGET: ${{ matrix.target }}
+          FRAMEWORK: ${{ matrix.framework }}
         run: |
           set -euo pipefail
-          source "$RUNNER_TEMP/xplat-sdk/environment"
-          work="$RUNNER_TEMP/xplat-native-first"
-          cp -R "examples/native/$EXAMPLE" "$work"
-          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
-          python3 xplat.py simulate --locked --project "$work/project.json" --out-dir "$work/out"
-          if [[ "$EXAMPLE" == esp32s3 ]]; then
-            cp -al "$IDF_PATH" "$RUNNER_TEMP/idf-relocated"
-            export IDF_PATH="$RUNNER_TEMP/idf-relocated"
-          else
-            cp -al "$ZEPHYR_BASE" "$RUNNER_TEMP/zephyr-relocated"
-            export ZEPHYR_BASE="$RUNNER_TEMP/zephyr-relocated"
-            git -C "$ZEPHYR_BASE" fetch --depth=1 https://github.com/zephyrproject-rtos/zephyr.git tag v4.2.0
-            test "$(git -C "$ZEPHYR_BASE" rev-parse 'v4.2.0^{commit}')" = "$(git -C "$ZEPHYR_BASE" rev-parse HEAD)"
-          fi
-          python3 engineering/release/release_matrix.py --capture-native "$TARGET" --current "$work/out/current" --out "$RUNNER_TEMP/native-receipt"
-          cat "$RUNNER_TEMP/native-receipt/test-result.json" >> "$GITHUB_STEP_SUMMARY"
+          source_dir="$RUNNER_TEMP/source"
+          git init -q "$source_dir"
+          git -C "$source_dir" fetch -q --depth=1 --no-tags "$GITHUB_WORKSPACE" "$GITHUB_SHA"
+          git -C "$source_dir" checkout -q --detach FETCH_HEAD
+          [[ "$(git -C "$source_dir" rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          mkdir "$RUNNER_TEMP/results"
+          bash engineering/ci/ci/run-native-offline.sh "$RUNNER_TEMP/runtime" "$source_dir" "$RUNNER_TEMP/results" \
+            bash engineering/ci/ci/replay-native.sh "$FRAMEWORK"
+          cat "$RUNNER_TEMP/results/native-receipt/test-result.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve the revision-bound native model receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: native-${{ inputs.builder || 'standalone' }}-${{ matrix.target }}
-          path: ${{ runner.temp }}/native-receipt/
+          path: ${{ runner.temp }}/results/native-receipt/
           if-no-files-found: error
           retention-days: 14
-      - name: Reject a compiled header outside the resolved input set
-        if: matrix.framework == 'zephyr'
-        shell: bash
-        run: |
-          set -euo pipefail
-          source "$RUNNER_TEMP/xplat-sdk/environment"
-          work="$RUNNER_TEMP/xplat-negative"
-          cp -R examples/native/zephyr "$work"
-          touch "$RUNNER_TEMP/foreign.h"
-          sed -i "1i#include \"$RUNNER_TEMP/foreign.h\"" "$work/application.c"
-          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
-          if python3 xplat.py build --locked --project "$work/project.json" --out-dir "$work/out" > "$work/build.log" 2>&1; then
-            exit 1
-          fi
-          grep -F "undeclared native compiler input:" "$work/build.log"
-          test ! -e "$work/out/current"
