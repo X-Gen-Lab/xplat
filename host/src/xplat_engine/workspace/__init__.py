@@ -120,8 +120,9 @@ def init_project(directory, name, template="component"):
 
 def doctor(target, project=None):
     selected = find_project(project)
-    registered = {row["id"] for row in list_targets(platform_root(), selected)}
-    if target not in registered:
+    if selected is None and target is None:
+        target = "host"
+    if target is not None and target not in {row["id"] for row in list_targets(platform_root(), selected)}:
         raise ValueError(f"unregistered target: {target}")
     from xplat_engine.backends.registry import load_backend
     from xplat_engine.resolver import resolve
@@ -138,6 +139,7 @@ def doctor(target, project=None):
                                           application="doctor", manifests=["probe.json"], providers={},
                                           tests={target: {"executor": None}})))
         plan, _ = resolve(path, platform_root(), target=target)
+        target = plan["target"]
         backend, _ = load_backend(plan["build"]["backend"])
         tools, identity = backend.probe(plan, build_env())
         print(f"TARGET {target} ({plan['board']}@{plan['revision'] or '-'}, {plan['build']['backend']})")

@@ -16,7 +16,7 @@ def main(argv):
     init.add_argument("--template", choices=(*COMPOSITION_TEMPLATES, "robot"), default="component",
                       help="project template (default: component)")
     check = commands.add_parser("doctor", help="check build tools in the current environment")
-    check.add_argument("--target", default="host")
+    check.add_argument("--target", help="override the project target (default without a project: host)")
     check.add_argument("--project", type=Path)
     for key in ("board", "target"):
         show = commands.add_parser(key)
