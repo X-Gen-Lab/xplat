@@ -14,7 +14,7 @@ from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
     BuildRequest, check_budget, verify_input_digests,
 )
-from xplat_engine.model.manifest import read_document
+from xplat_engine.model.manifest import read_object
 from xplat_engine.resolver import resolve
 from xplat_engine.verification.attempts import begin_test, complete_test, invalidate_test, revoke_test_outputs
 from xplat_engine.verification.execution import execute_test
@@ -30,7 +30,7 @@ def run(args: BuildRequest, project_path, platform_root):
     out = args.out_dir
     if out is None:
         try:
-            selected = getattr(args, "target", None) or read_document(project_path).get("target")
+            selected = getattr(args, "target", None) or read_object(project_path).get("target")
             require(isinstance(selected, str) and re.fullmatch(r"[a-z][a-z0-9._-]*", selected),
                     "invalid default output target")
         except (OSError, ValueError):

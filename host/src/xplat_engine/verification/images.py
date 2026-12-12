@@ -9,7 +9,7 @@ from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
     check_budget, read_json, verify_input_digests,
 )
-from xplat_engine.model.manifest import ProjectError, identifier, read_document
+from xplat_engine.model.manifest import ProjectError, identifier, read_object
 from xplat_engine.verification.attempts import read_test_proof
 from xplat_engine.verification.receipts import validate_report
 
@@ -77,7 +77,7 @@ def inspect_output(out, project, platform_root, *, target=None, check_current=Fa
     if out is None:
         if project is None:
             raise ProjectError("specify --out-dir or select a project")
-        selected = target or read_document(project).get("target")
+        selected = target or read_object(project).get("target")
         identifier(selected, "target")
         out = project.parent / "build" / selected
     out = out.resolve()
