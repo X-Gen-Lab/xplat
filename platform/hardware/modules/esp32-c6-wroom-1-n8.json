@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "module",
+  "id": "esp32-c6-wroom-1-n8",
+  "part": "../parts/esp32-c6.json",
+  "storage": {"flash_bytes": 8388608, "psram_bytes": 0},
+  "antenna": "pcb",
+  "pins": [
+    "gpio.GPIO0",
+    "gpio.GPIO1",
+    "gpio.GPIO2",
+    "gpio.GPIO3",
+    "gpio.GPIO4",
+    "gpio.GPIO5",
+    "gpio.GPIO6",
+    "gpio.GPIO7",
+    "gpio.GPIO8",
+    "gpio.GPIO9",
+    "gpio.GPIO10",
+    "gpio.GPIO11",
+    "gpio.GPIO12",
+    "gpio.GPIO13",
+    "gpio.GPIO15",
+    "gpio.GPIO16",
+    "gpio.GPIO17",
+    "gpio.GPIO18",
+    "gpio.GPIO19",
+    "gpio.GPIO20",
+    "gpio.GPIO21",
+    "gpio.GPIO22",
+    "gpio.GPIO23"
+  ],
+  "reserved": {
+    "flash": ["gpio.GPIO24", "gpio.GPIO25", "gpio.GPIO26", "gpio.GPIO28", "gpio.GPIO29", "gpio.GPIO30"]
+  }
+}

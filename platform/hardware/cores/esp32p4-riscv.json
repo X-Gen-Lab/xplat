@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "esp32p4-riscv",
+  "architecture": "../architectures/rv32imafc.json",
+  "capabilities": {"cores": 2, "fpu": true, "call_abi": "ilp32f"}
+}

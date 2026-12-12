@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "esp32-devkitc",
+  "revision": "v4",
+  "module": "../../modules/esp32-wroom-32e-n4.json",
+  "clocks": {"apb": 80000000, "xtal": 40000000},
+  "connectors": {
+    "j2": {
+      "3": "gpio.GPIO36",
+      "4": "gpio.GPIO39",
+      "5": "gpio.GPIO34",
+      "6": "gpio.GPIO35",
+      "7": "gpio.GPIO32",
+      "8": "gpio.GPIO33",
+      "9": "gpio.GPIO25",
+      "10": "gpio.GPIO26",
+      "11": "gpio.GPIO27",
+      "12": "gpio.GPIO14",
+      "13": "gpio.GPIO12",
+      "15": "gpio.GPIO13"
+    },
+    "j3": {
+      "2": "gpio.GPIO23",
+      "3": "gpio.GPIO22",
+      "4": "gpio.GPIO1",
+      "5": "gpio.GPIO3",
+      "6": "gpio.GPIO21",
+      "8": "gpio.GPIO19",
+      "9": "gpio.GPIO18",
+      "10": "gpio.GPIO5",
+      "11": "gpio.GPIO17",
+      "12": "gpio.GPIO16",
+      "13": "gpio.GPIO4",
+      "14": "gpio.GPIO0",
+      "15": "gpio.GPIO2",
+      "16": "gpio.GPIO15"
+    }
+  },
+  "reserved": {"jtag": ["gpio.GPIO12", "gpio.GPIO13", "gpio.GPIO14", "gpio.GPIO15"]},
+  "console": "console",
+  "routes": {
+    "console": {"instance": "uart.UART0", "pins": {"tx": "gpio.GPIO1", "rx": "gpio.GPIO3"}, "function": 0},
+    "uart1": {"instance": "uart.UART1", "pins": {"tx": "gpio.GPIO17", "rx": "gpio.GPIO16"}, "function": 2},
+    "uart2": {"instance": "uart.UART2", "pins": {"tx": "gpio.GPIO25", "rx": "gpio.GPIO26"}, "function": 2},
+    "gpio1": {"instance": "gpio.GPIO32", "pins": {"io": "gpio.GPIO32"}, "function": 2},
+    "gpio2": {"instance": "gpio.GPIO34", "pins": {"io": "gpio.GPIO34"}, "function": 2},
+    "i2c0": {"instance": "i2c.I2C0", "pins": {"sda": "gpio.GPIO21", "scl": "gpio.GPIO22"}, "function": 2},
+    "i2c1": {"instance": "i2c.I2C1", "pins": {"sda": "gpio.GPIO26", "scl": "gpio.GPIO27"}, "function": 2},
+    "spi2": {
+      "instance": "spi.SPI2",
+      "pins": {"mosi": "gpio.GPIO23", "miso": "gpio.GPIO19", "sclk": "gpio.GPIO18", "cs": "gpio.GPIO4"},
+      "function": 2
+    },
+    "spi3": {
+      "instance": "spi.SPI3",
+      "pins": {"mosi": "gpio.GPIO23", "miso": "gpio.GPIO19", "sclk": "gpio.GPIO18", "cs": "gpio.GPIO27"},
+      "function": 2
+    },
+    "pwm0": {"instance": "pwm.LEDC0", "pins": {"out": "gpio.GPIO33"}, "function": 2}
+  }
+}

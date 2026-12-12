@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "esp32c3-riscv",
+  "architecture": "../architectures/rv32imc.json",
+  "capabilities": {"cores": 1, "fpu": false, "call_abi": "ilp32"}
+}
