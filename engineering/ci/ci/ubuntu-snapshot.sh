@@ -12,7 +12,8 @@ case "$profile" in
       curl libicu74 libglib2.0-0t64 libfontconfig1
     )
     if [[ "$profile" == rebuild-first ]]; then
-      packages+=(g++ cmake pandoc graphviz clang-format-14 openssl python3-jsonschema)
+      # The zero-skip workstation suite exercises a failed GDB connection without a board.
+      packages+=(g++ cmake gdb pandoc graphviz clang-format-14 openssl python3-jsonschema)
     fi
     ;;
   native)
