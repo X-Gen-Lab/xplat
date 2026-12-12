@@ -21,7 +21,10 @@ from engineering.release.rc_inventory import relative
 from engineering.release.release_layout import Source
 from engineering.release.release_matrix import digest, document, encoded, require
 from engineering.release.release_sbom import Inventory, read_zip, sha
+from xplat_engine.build.frozen import engine_fingerprint
 from xplat_engine.build.idf import export_components
+from xplat_engine.product.manifest import _manifest_path
+from xplat_engine.resolver import resolve
 from xplat_engine.model.idf import vendor_solution, verify_metadata, verify_registry
 
 
@@ -243,6 +246,27 @@ def gateway_archive(side, version):
     return side / "product/verified" / f"esp-robot-gateway-{version}.zip"
 
 
+def verify_product_source(src, package, matrix):
+    members = read_zip(package.read_bytes())
+    descriptor = ROOT / PROJECTS["gateway"] / "product.json"
+    require(document(members["product.json"]) == document(src.blob(descriptor.relative_to(ROOT).as_posix())),
+            "different product definition")
+    expected = document(members["product.json"])["images"]
+    inventory = document(members["inventory.json"])["images"]
+    require(len(expected) == 6 and {row["id"] for row in expected} == inventory.keys(), "incomplete gateway product")
+    for row in expected:
+        key = row["id"]
+        project = _manifest_path(row["project"], descriptor, ROOT)
+        ir, _ = resolve(project, ROOT, target=row["target"], profile=row["profile"])
+        require(document(members[f"images/{key}/build-ir.json"]) == ir and
+                document(members[f"images/{key}/platform.lock"])["engine"] == engine_fingerprint(),
+                f"{key}: product member differs from frozen inputs")
+        if key == "gateway-app":
+            for name in ("app.elf", "app.bin", "bootloader.bin", "partition-table.bin", "link.map", "sdkconfig"):
+                require(inventory[key][name] == matrix["images"][row["target"]]["files"][name],
+                        f"product and shared matrix differ: {name}")
+
+
 def collect(src, first, second):
     proof, firmware = {}, {}
     for project in ("gateway", "family"):
@@ -344,6 +368,7 @@ def verify(src, folder, expected):
     check_recovery(src, read_zip((folder / f"xplat-managed-recovery-{version}.zip").read_bytes()))
     check_archived(src, proof, read_zip((folder / f"xplat-esp-firmware-{version}.zip").read_bytes()), digest(package))
     gateway = gateway_archive(folder, version).name
+    verify_product_source(src, folder / gateway, document(proof["matrix.json"]))
     subprocess.run([sys.executable, ROOT / "xplat.py", "verify", "--product",
                     ROOT / PROJECTS["gateway"] / "product.json", "--archive", folder / gateway, "--sha256",
                     digest(folder / gateway)], check=True)

@@ -119,9 +119,27 @@ def pair(src, args):
     receipts = []
     for side in sides:
         stages = {}
+        source = document((side / "source.json").read_bytes())
+        require(source["commit"] == src.commit and source["tree"] == git("rev-parse", "HEAD^{tree}"),
+                "wrong builder revision")
+        for project in PROJECTS:
+            provenance = document((side / project / "builds.json").read_bytes())
+            require(provenance["checkout"] == source["checkout"], "matrix from a different checkout")
+        product = document((side / "product/evidence.json").read_bytes())
+        require(product["source"] == src.commit and product["tree"] == source["tree"] and
+                product.get("published_intact") is True and product["negative_lock"] != product["lock"] and
+                product["restored_source"] == digest(PRODUCT.parent / "linux/main.c"),
+                "missing product failure and recovery evidence")
+        require(sorted(int(name[:2]) for name in product["checks"]) == list(range(1, 14)), "missing product operation")
+        for name, check in product["checks"].items():
+            negative = int(name[:2]) in (6, 7, 8, 10, 11)
+            require(Path(name).name == name and (check["exit"] != 0) == negative and
+                    (not negative or check["error"]) and
+                    check["log_sha256"] == digest(side / "product/logs" / (name + ".log")),
+                    "product result differs: " + name)
         for step in STEPS:
             event = document((side / (step + ".json")).read_bytes())
-            require(event["step"] == step and event["commit"] == src.commit and event["elapsed_ns"] > 0,
+            require(event["step"] == step and all(event[k] == v for k, v in source.items()) and event["elapsed_ns"] > 0,
                     "wrong or missing stage: " + step)
             stages[step] = event
         require(len({row["checkout"] for row in stages.values()}) == 1, "mixed builder stages")
