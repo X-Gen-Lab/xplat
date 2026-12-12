@@ -94,6 +94,7 @@ host/src/xplat_engine/build/__init__.py
 host/src/xplat_engine/build/artifacts.py
 host/src/xplat_engine/build/frozen.py
 host/src/xplat_engine/build/idf.py
+host/src/xplat_engine/build/station.py
 host/src/xplat_engine/catalog/__init__.py
 host/src/xplat_engine/catalog/hardware.py
 host/src/xplat_engine/catalog/inventory.py
@@ -106,6 +107,7 @@ host/src/xplat_engine/cli/__init__.py
 host/src/xplat_engine/cli/idf.py
 host/src/xplat_engine/cli/native_sdk.py
 host/src/xplat_engine/cli/registry.py
+host/src/xplat_engine/cli/station.py
 host/src/xplat_engine/cli/workspace.py
 host/src/xplat_engine/infrastructure/__init__.py
 host/src/xplat_engine/infrastructure/files.py
@@ -155,6 +157,7 @@ host/src/xplat_engine/verification/executors/stream_vectors.py
 host/src/xplat_engine/verification/executors/ucsim.py
 host/src/xplat_engine/verification/executors/zephyr_native.py
 host/src/xplat_engine/verification/fixture.py
+host/src/xplat_engine/verification/idf_device.py
 host/src/xplat_engine/verification/images.py
 host/src/xplat_engine/verification/notices.py
 host/src/xplat_engine/verification/process.py
