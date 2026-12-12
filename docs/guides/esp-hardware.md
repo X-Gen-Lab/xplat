@@ -1,0 +1,92 @@
+# 选择 ESP 参考板与核对资源
+
+先核对 PCB 修订、模组丝印、Flash 与 PSRAM，再选 Target。同名板可能有多种装配。表中容量单位为 MiB，UART 列是 XPlat 在插针上选用的 UART1 TX/RX GPIO 编号。接线前还需确认对端电平和供电方式。板卡名称链接到乐鑫对应修订的引脚表，模组及芯片名称链接到器件数据手册。
+
+| Target | 参考 PCB | 模组或直接装配 | Part | Flash / PSRAM | UART1 |
+|---|---|---|---|---|---|
+| `esp32-idf` | [ESP32-DevKitC V4][b32] | [WROOM-32E-N4][m32] | [ESP32-D0WD-V3][s32] | 4 / 0 | 17 / 16 |
+| `esp32s3-idf55` | [ESP32-S3-DevKitC-1 v1.1][bs3] | [S3-WROOM-1-N8R8][ms3] | [ESP32-S3R8][ss3] | 8 / 8，八线 | 17 / 18 |
+| `esp32c3-idf` | [ESP32-C3-DevKitM-1 V1][bc3] | [C3-MINI-1-N4][mc3] | [ESP32-C3FH4][sc3] | 4 / 0 | 10 / 3 |
+| `esp32c6-idf` | [ESP32-C6-DevKitC-1 v1.1][bc6] | [C6-WROOM-1-N8][mc6] | [ESP32-C6][sc6] | 8 / 0 | 18 / 19 |
+| `esp32s2-idf` | [ESP32-S2-Saola-1 v1.2][bs2] | [S2-WROVER][ms2] | [ESP32-S2][ss2] | 4 / 2，四线 | 15 / 16 |
+| `esp32c2-idf` | [ESP8684-DevKitM-1 v1.1][bc2] | [ESP8684-MINI-1-H4X][mc2] | [ESP8684H4X][sc2] | 4 / 0 | 10 / 18 |
+| `esp32h2-idf` | [ESP32-H2-DevKitM-1 v1.3][bh2] | [H2-MINI-1-H4S][mh2] | [ESP32-H2FH4S][sh2] | 4 / 0 | 10 / 11 |
+| `esp32c5-idf` | [ESP32-C5-DevKitC-1 v1.2][bc5] | [C5-WROOM-1-N8R8][mc5] | [ESP32-C5HR8][sc5] | 8 / 8，四线 | 23 / 24 |
+| `esp32p4-idf` | [ESP32-P4-Function-EV-Board v1.4][bp4] | [PCB 直接装配][p4sch] | [ESP32-P4 rev 1.x][sp4] | 16 / 32，十六线 | 21 / 22 |
+
+## 核对修订和装配
+
+- S3 的 [v1.1 指南引用][s3inc]和 [2026-10-14 订购表第 25–29 行][s3sku]一起证明 N8R8 装配。乐鑫于 2026-10-31 [更新表格][s3later]，当前销售选项已经变化。老工程的 `esp32s3-idf` 仍使用 5.4.2 和 `contract-v1` 的受限引脚集，不推断其存储容量。
+- C3 选 v0.4 的 N4，原板已停产，模组列为 NRND。N4X 使用不同芯片修订。S2 选已停产的 WROVER v1.0。S2 指南 J3 表重复编号，依据[同版引脚图][s2pins]取 J3.15、16、17 对应 GPIO34、33、26。GPIO26 连接 PSRAM。
+- C2 的 H4X 装配采用 26 MHz 晶振和 v2.0 芯片。C5 的 [N8R8 订购项][c5sku]采用 HR8，适用 v1.2 指南 PW-2025-04-0446 起的插针定义。H2 的 v1.3 电路适用于 PW-2024-02-0362 起的板卡，选 4 MiB 集成 Flash。
+- P4 指南确认 16 MiB Flash，PSRAM 只注明最高 32 MiB。本包**假定选用 32 MiB 的 pre-v3 装配**，SDK 选择 `ESP32P4_SELECTS_REV_LESS_V3` 并设最低修订 1.0。PCB 版本不能证明硅修订或 PSRAM 实装容量。使用前按芯片标记及物料清单确认，其他容量另建板包。P4X v3.x 需要单独的芯片与工具参数。
+- 表中都是参考配置。公开资料、静态解析和编译均无法证明手中实物的焊接状态、射频、存储训练、总线速率、外接晶振或外设功能。物理验收须另有对应设备的授权与记录。
+
+## 在本地核对
+
+在源码根目录执行。第一条只解析工程。第二条使用已安装并检出的 [ESP-IDF v5.5.6][idf] 和本机 C17 编译器检查九套声明。旧版 S3 不在第二条命令的范围内。
+
+```sh
+python3 xplat.py resolve --project examples/getting-started/project.json --target esp32s3-idf55
+python3 engineering/quality/check_esp_hardware.py --idf "$IDF_PATH"
+PYTHONPATH=host/src python3 -m unittest tests.device.test_esp_hardware tests.device.test_matrix tests.device.test_esp_onboard tests.device.test_idf_console
+```
+
+核对器读取 [SUPPORTED_TARGETS][targets]，检查 SDK 提交及相关已跟踪文件，再用真实头文件编译静态断言。范围涵盖核心数量、FPU、外设能力、GPIO 有效掩码和输出掩码、USB 差分对、UART/SPI 固定功能、中断源、计时器和 DMA 容量，以及 P4 RMII 与 SDMMC 的固定引脚。引脚排针与模组容量另据上表人工核对。
+
+[目标编译选项][march]把 ESP32、S2、S3 交给 Xtensa 工具链。C2/C3 使用 RV32IMC，C5/C6/H2 使用 RV32IMAC，P4 使用 RV32IMAFC。RISC-V 前两组使用 ilp32，P4 使用 ilp32f 和 pre-v3 的 xesppie 扩展。实际编译器、扩展和版本以 SDK 与执行记录为准。板级 APB 取常规运行频率，动态电源管理期间的瞬时频率由 SDK 控制。
+
+## 分配设备与检查冲突
+
+从解析结果的 `hardware.board.routes` 选路由，在产品 `hardware.devices` 申请实例，在 `hardware.bindings` 把组件端口指向实例。九块板都提供 `uart1`、`gpio1`、`gpio2`、`i2c0`、`spi2`、`pwm0`。候选路由可能复用相同引脚。例如 C3 的 `uart1` 与 `spi2` 均使用 GPIO10，不能同时启用。ESP32 的 GPIO34 只允许输入。完整消费方式见[仓外测试][consumer]。
+
+- 查看 `device_bindings.instances` 和 `generated/xp_devices.c` 核实物理选择器及生成常量。查看 `resource_assignments` 确认引脚、外设、IRQ、时钟与计时器的持有者。UART、SPI、I²C 实例自动占用对应 IRQ。PWM 将低速 LEDC 通道和同号计时器整组交给一个实例，分频交由 SDK。
+- `console` 在九个参考目标上占用 UART0 与直连 TX/RX。SDK 的实际 `sdkconfig` 必须匹配。自定义 TX/RX 的 -1 按 IDF 的 UART0 直连引脚解析。USB 串行/JTAG 副控制台启用时，其差分对也必须预留。
+- `storage.flash_bytes` 和 `storage.psram_bytes` 使用字节。安装 PSRAM 时声明 `psram_mode`。例如 S3 N8R8 开启外部 RAM 必须同时设置 `CONFIG_SPIRAM=y` 与 `CONFIG_SPIRAM_MODE_OCT=y`。密度自动探测无法纠正总线宽度。
+- P4 的 `ethernet` 连接 IP101GRI，RMII 数据和 50 MHz 参考时钟输入使用 IO MUX，MDC、MDIO、复位使用矩阵。板上 `audio` 连接 I²S0，`sdcard` 使用 SDMMC slot 0 四位线路。即使没选驱动，专用线路仍由板卡持有。无线需要外置 ESP32-C6-MINI-1、SDIO 与配套固件。P4 自身没有无线电，H2 没有 Wi-Fi。
+- SDK 动态池只能登记容量请求，例如 `{"resource":"dma.DW_GDMA","requires":{"units":2}}`。P4 的 DW-GDMA 按通道计，AHB/AXI GDMA 按收发对计。S3 的 RMT TX/RX 按硬件通道计，PCNT 按单元计。累计超过容量会拒绝解析。驱动仍需处理运行时竞争、通道限制和初始化失败。
+
+## 增加仓外板
+
+1. 复制最接近的 [板描述][board]和 [Target][target]到项目。给二者填写相同的新板名及修订，另给 Target 唯一的 `id`。将 Target 的 `hardware` 指向本地板描述，将 `files.board_defaults` 指向本地配置文件。
+2. 用 `@xplat/platform/hardware/modules/esp32-s3-wroom-1-n8r8.json` 这样的引用复用已核定模组。按原理图填写 `connectors`、`reserved`、`console` 和 `routes`。如果仅在原修订上增加信号组合，可在产品 `hardware.extensions` 引用 `board-extension`。矩阵板扩展只允许增添路由。
+3. 在项目设置 `"target_manifests":["target.json"]`，将 `target` 改为新 ID，执行 `xplat resolve --project project.json`。核对 `inputs` 中的板、Target、模组和配置摘要。修改一条路线后重新解析，检查摘要和生成绑定都已更新。[可执行示例][consumer]还演示了改用被 PSRAM 占用的引脚时如何拒绝。
+
+[board]: ../../platform/hardware/boards/esp32-s3-devkitc-1/v1.1.json
+[target]: ../../platform/targets/esp32s3-idf55.json
+[consumer]: ../../tests/device/test_esp_hardware.py
+[idf]: https://github.com/espressif/esp-idf/tree/880a203ae603d08a94d06aa01e0d6761958e5e9e
+[targets]: https://github.com/espressif/esp-idf/blob/880a203ae603d08a94d06aa01e0d6761958e5e9e/tools/idf_py_actions/constants.py
+[march]: https://github.com/espressif/esp-idf/blob/880a203ae603d08a94d06aa01e0d6761958e5e9e/components/soc/project_include.cmake
+[s3inc]: https://github.com/espressif/esp-dev-kits/blob/927ed7ee662606f8bcbc340998b3579629aa10d0/docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst#L116
+[s3sku]: https://github.com/espressif/esp-dev-kits/blob/927ed7ee662606f8bcbc340998b3579629aa10d0/docs/en/esp32-s3-devkitc-1/ordering-info.inc#L25-L29
+[s3later]: https://github.com/espressif/esp-dev-kits/commit/8ff567a11df25bed342d91ee0be25fd8dd71168c
+[s2pins]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/_static/esp32-s2-saola-1/esp32-s2_saola1-pinout.jpg
+[c5sku]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-c5-devkitc-1/ordering-info.inc
+[p4sch]: https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-v1.4-schematics.pdf
+[sp4]: https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/01-chip-identification/index.html
+[b32]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-devkitc/user_guide.rst
+[m32]: https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+[s32]: https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+[bs3]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst
+[ms3]: https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+[ss3]: https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+[bc3]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-c3-devkitm-1/user_guide.rst
+[mc3]: https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf
+[sc3]: https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf
+[bc6]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-c6-devkitc-1/user_guide_v1.1.rst
+[mc6]: https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf
+[sc6]: https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf
+[bs2]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-s2-saola-1/user_guide_v1.2.rst
+[ms2]: https://www.espressif.com/sites/default/files/documentation/esp32-s2-wrover_esp32-s2-wrover-i_datasheet_en.pdf
+[ss2]: https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf
+[bc2]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp8684-devkitm-1/user_guide.rst
+[mc2]: https://www.espressif.com/sites/default/files/documentation/esp8684-mini-1_mini-1u_datasheet_en.pdf
+[sc2]: https://www.espressif.com/sites/default/files/documentation/esp8684_datasheet_en.pdf
+[bh2]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-h2-devkitm-1/user_guide.rst
+[mh2]: https://www.espressif.com/sites/default/files/documentation/esp32-h2-mini-1_mini-1u_datasheet_en.pdf
+[sh2]: https://www.espressif.com/sites/default/files/documentation/esp32-h2_datasheet_en.pdf
+[bc5]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-c5-devkitc-1/user_guide.rst
+[mc5]: https://www.espressif.com/sites/default/files/documentation/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf
+[sc5]: https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf
+[bp4]: https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-p4-function-ev-board/user_guide_v1.4.rst
