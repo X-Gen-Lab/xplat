@@ -1276,7 +1276,11 @@
         "docs/decisions/0012-native-sdk-integration.md",
         "engineering/records/v0.6.0/baseline.json",
         "engineering/records/v0.6.0/m0-qa.json",
-        "engineering/records/v0.6.0/m0-review.json"
+        "engineering/records/v0.6.0/m0-review.json",
+        "engineering/records/v0.6.0/closure/architecture.md",
+        "engineering/records/v0.6.0/closure/architecture-surface.json",
+        "engineering/records/v0.6.0/closure/regression.json",
+        "engineering/records/v0.6.0/closure/reviewer.json"
       ],
       "role": "architect",
       "state": "REVIEW"
@@ -1295,7 +1299,10 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/supply.json",
+        "engineering/records/v0.6.0/closure/component.json",
+        "engineering/records/v0.6.0/closure/targets.json"
       ],
       "role": "sdk",
       "state": "REVIEW"
@@ -1314,7 +1321,9 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/hardware.json",
+        "engineering/records/v0.6.0/closure/station.json"
       ],
       "role": "hardware",
       "state": "REVIEW"
@@ -1334,7 +1343,10 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/targets.json",
+        "engineering/records/v0.6.0/closure/legacy.json",
+        "engineering/records/v0.6.0/closure/rebuild.json"
       ],
       "role": "sdk",
       "state": "REVIEW"
@@ -1353,7 +1365,9 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/component.json",
+        "engineering/records/v0.6.0/closure/supply.json"
       ],
       "role": "architect",
       "state": "REVIEW"
@@ -1372,7 +1386,9 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/device.json",
+        "engineering/records/v0.6.0/closure/hardware.json"
       ],
       "role": "device",
       "state": "REVIEW"
@@ -1391,7 +1407,9 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/gateway.json",
+        "engineering/records/v0.6.0/closure/qa.json"
       ],
       "role": "product",
       "state": "REVIEW"
@@ -1410,7 +1428,11 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/targets.json",
+        "engineering/records/v0.6.0/closure/device.json",
+        "engineering/records/v0.6.0/closure/rebuild.json",
+        "engineering/records/v0.6.0/closure/gateway-ota.json"
       ],
       "role": "architect",
       "state": "REVIEW"
@@ -1429,7 +1451,10 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/station.json",
+        "engineering/records/v0.6.0/closure/documentation.json",
+        "engineering/records/v0.6.0/closure/qa.json"
       ],
       "role": "architect",
       "state": "REVIEW"
@@ -1448,7 +1473,10 @@
       "evidence": [
         "engineering/records/v0.6.0/qualification.json",
         "engineering/records/v0.6.0/interim-review.json",
-        "engineering/records/v0.6.0/engineering-checks.json"
+        "engineering/records/v0.6.0/engineering-checks.json",
+        "engineering/records/v0.6.0/closure/product.json",
+        "engineering/records/v0.6.0/closure/gateway.json",
+        "engineering/records/v0.6.0/closure/targets.json"
       ],
       "role": "product",
       "state": "REVIEW"
@@ -1474,7 +1502,15 @@
         "engineering/records/v0.6.0/acceptance.json",
         "engineering/records/v0.6.0/ci/verification.json",
         "engineering/records/v0.6.0/ci/review-hosted.json",
-        "engineering/records/v0.6.0/ci/qa-hosted.json"
+        "engineering/records/v0.6.0/ci/qa-hosted.json",
+        "engineering/records/v0.6.0/closure/reviewer.json",
+        "engineering/records/v0.6.0/closure/qa.json",
+        "engineering/records/v0.6.0/closure/defects.json",
+        "engineering/records/v0.6.0/closure/regression.json",
+        "engineering/records/v0.6.0/closure/hosted.json",
+        "engineering/records/v0.6.0/closure/rebuild.json",
+        "engineering/records/v0.6.0/closure/acceptance.json",
+        "engineering/records/v0.6.0/closure/deliverables-matrix.json"
       ],
       "role": "qa",
       "state": "REVIEW"

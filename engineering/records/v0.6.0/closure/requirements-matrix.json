@@ -1,31 +1,16 @@
 {
   "baseline": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
-  "scope": "基线判定和冻结前追踪。候选通过须另有实测、审核与交付回执。",
-  "instructions": {
-    "architecture": "e48db72fa6c63a86eefed58b2561ddb497e0ebf2da54904165471d90db95185b",
-    "implementation": "e947a438f85a5d105a7a87df8699f98904e5c954a3187f4fbc7674b2163c67dc",
-    "closure": "1614ed1f10f5181cc18847cee08e350b348c1b4cd496856a313f14e05a0cdcc8"
-  },
   "baseline_review": [
     {
-      "task": "M0",
-      "original_spec_lines": "94–199",
+      "baseline_status": "VERIFIED",
+      "checked_behavior": "独立检出 da2df82。对照 c236e09 到 86f0634 共 25 个差异路径。c236e09 到本基线有 114 个提交和 338 个差异路径。架构检查覆盖 1151 个跟踪文件、93 个 Host 模块和 256 条导入。原台账已收 M0 至 QA 的本地阶段，仅 Release 阻塞。Build IR v2、Lock v3 延续单一编排。原始 18 条完成定义和 30 项交付索引来自既有版本。",
+      "current_findings": [],
       "domains": [
         "Architecture",
         "Host",
         "Documentation"
       ],
-      "baseline_status": "VERIFIED",
-      "sources": {
-        "docs/architecture/constitution.md": "5fbc81c26c452b822d4be12ac3ddfae2a2b192e977705c1033019ef852a6edb7",
-        "docs/specifications/system-invariants.md": "451f936c1b69605e1dce0126ec6dea480982214ac67caaee273de91bb1d125d0",
-        "docs/decisions/0012-native-sdk-integration.md": "9ceec74ae7bf24a9fe23a5a23e6b774e4e7d4c2e23276c435d38794111cb8106",
-        "engineering/governance/iteration.json": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5",
-        "engineering/governance/backlog.json": "58c3715a2058762e3b1857e1b76f56f0e53131473c05c90f494ba3c46967ab2f",
-        "engineering/records/v0.6.0/traceability.json": "51b36a149d633e0ad4822391311ee36fa168a4841e26dc576af7b15018c6f9b1",
-        "engineering/governance/governance.py": "2070066ce7692348d87e1e9c7225680a28a080c005fccdc46e62ad2a6dc62d7e"
-      },
-      "checked_behavior": "独立检出 da2df82。对照 c236e09 到 86f0634 共 25 个差异路径。c236e09 到本基线有 114 个提交和 338 个差异路径。架构检查覆盖 1151 个跟踪文件、93 个 Host 模块和 256 条导入。原台账已收 M0 至 QA 的本地阶段，仅 Release 阻塞。Build IR v2、Lock v3 延续单一编排。原始 18 条完成定义和 30 项交付索引来自既有版本。",
+      "original_spec_lines": "94–199",
       "remaining_scope": "此处分级只对应源码调查。原 CI 和阶段回执只说明旧修订。当前任务需独立冻结、完整回归、冷建和新增职责清单。原 ADR-0012 标为 Proposed。",
       "reviewer_evidence": [
         "da2df82/architecture.log",
@@ -33,27 +18,27 @@
         "da2df82/targeted.log",
         "historical-audit.json"
       ],
-      "current_findings": []
+      "sources": {
+        "docs/architecture/constitution.md": "5fbc81c26c452b822d4be12ac3ddfae2a2b192e977705c1033019ef852a6edb7",
+        "docs/decisions/0012-native-sdk-integration.md": "9ceec74ae7bf24a9fe23a5a23e6b774e4e7d4c2e23276c435d38794111cb8106",
+        "docs/specifications/system-invariants.md": "451f936c1b69605e1dce0126ec6dea480982214ac67caaee273de91bb1d125d0",
+        "engineering/governance/backlog.json": "58c3715a2058762e3b1857e1b76f56f0e53131473c05c90f494ba3c46967ab2f",
+        "engineering/governance/governance.py": "2070066ce7692348d87e1e9c7225680a28a080c005fccdc46e62ad2a6dc62d7e",
+        "engineering/governance/iteration.json": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5",
+        "engineering/records/v0.6.0/traceability.json": "51b36a149d633e0ad4822391311ee36fa168a4841e26dc576af7b15018c6f9b1"
+      },
+      "task": "M0"
     },
     {
-      "task": "M1",
-      "original_spec_lines": "200–276",
+      "baseline_status": "IMPLEMENTED",
+      "checked_behavior": "正式 sdk list 返回 IDF 5.4.2、5.5.6 与 Zephyr 4.2.0。独立检出默认 registry 未安装，C3 实测使用外部 IDF 5.5.6 及其 Python。复核 CMake、编译器、工具辅助程序、头文件、运行库、Python 和 Kconfig 漂移拒绝。两次真实 IDF 配置及选定 C3 单元编译完成。",
+      "current_findings": [],
       "domains": [
         "SDK",
         "Host",
         "Build"
       ],
-      "baseline_status": "IMPLEMENTED",
-      "sources": {
-        "host/src/xplat_engine/workspace/native_sdk.py": "e6f5d44b6df834bcec21f6a2b0c8a1857ac5da7296998bd693585bbe6a75b6f1",
-        "host/src/xplat_engine/cli/native_sdk.py": "a7e444ea5b29d03aaeb29b1d26f0ff07436ed147eba3b70cee6adab52723ca7a",
-        "host/src/xplat_engine/backends/native/__init__.py": "1b7042d7664d890040d38668b434ae4349aef4b57670f04af9bc488e31b6412b",
-        "host/src/xplat_engine/backends/native/environment.py": "6b745b6d8dc7e53d890f26aa849ee3239b7152928f8d15185789c4d13f4f1ac8",
-        "host/src/xplat_engine/backends/native/toolchain.py": "dec47de32ae8039d1a5e645425240bf14f46b4ef037581a523da2bf2204d97f2",
-        "host/src/xplat_engine/backends/native/input_audit.py": "c4ce3335eac425bcdb4d55e91092ed2a794124c365ed71a604d912e0f3c2ce66",
-        "host/src/xplat_engine/backends/native/zephyr.py": "34d6235ec32e415f3b840e5bd2f183cd3a9ed2e0ab5f9e1d5e75f4c73e6c15a9"
-      },
-      "checked_behavior": "正式 sdk list 返回 IDF 5.4.2、5.5.6 与 Zephyr 4.2.0。独立检出默认 registry 未安装，C3 实测使用外部 IDF 5.5.6 及其 Python。复核 CMake、编译器、工具辅助程序、头文件、运行库、Python 和 Kconfig 漂移拒绝。两次真实 IDF 配置及选定 C3 单元编译完成。",
+      "original_spec_lines": "200–276",
       "remaining_scope": "三套 SDK 的冷恢复、只读安装、实际版本许可和依赖处置在冻结候选重核。本次未声称完全断网或三个环境已重新装好。",
       "reviewer_evidence": [
         "da2df82/sdk.log",
@@ -61,24 +46,26 @@
         "native-private-da2df82.json",
         "da2df82/targeted.log"
       ],
-      "current_findings": []
+      "sources": {
+        "host/src/xplat_engine/backends/native/__init__.py": "1b7042d7664d890040d38668b434ae4349aef4b57670f04af9bc488e31b6412b",
+        "host/src/xplat_engine/backends/native/environment.py": "6b745b6d8dc7e53d890f26aa849ee3239b7152928f8d15185789c4d13f4f1ac8",
+        "host/src/xplat_engine/backends/native/input_audit.py": "c4ce3335eac425bcdb4d55e91092ed2a794124c365ed71a604d912e0f3c2ce66",
+        "host/src/xplat_engine/backends/native/toolchain.py": "dec47de32ae8039d1a5e645425240bf14f46b4ef037581a523da2bf2204d97f2",
+        "host/src/xplat_engine/backends/native/zephyr.py": "34d6235ec32e415f3b840e5bd2f183cd3a9ed2e0ab5f9e1d5e75f4c73e6c15a9",
+        "host/src/xplat_engine/cli/native_sdk.py": "a7e444ea5b29d03aaeb29b1d26f0ff07436ed147eba3b70cee6adab52723ca7a",
+        "host/src/xplat_engine/workspace/native_sdk.py": "e6f5d44b6df834bcec21f6a2b0c8a1857ac5da7296998bd693585bbe6a75b6f1"
+      },
+      "task": "M1"
     },
     {
-      "task": "M2",
-      "original_spec_lines": "277–387",
+      "baseline_status": "VERIFIED",
+      "checked_behavior": "用 IDF 5.5.6 880a203 的官方数据核对九份目录。正式 CLI 返回九款主力 ESP 板和旧 S3 兼容项。重跑仓外板、封装、UART、IRQ、模型资源、路由复用、预留和不完整清单等正反例。",
+      "current_findings": [],
       "domains": [
         "Hardware",
         "Host"
       ],
-      "baseline_status": "VERIFIED",
-      "sources": {
-        "host/src/xplat_engine/catalog/hardware.py": "db5ba761f135a999b9a9fe6441c9df1e0034061a5a6ed82e8f5d3fa7b621d45a",
-        "host/src/xplat_engine/catalog/pinmux.py": "01ecb303eaa011205db82332706362e450a5bf728c5f3c6f111a6c55e2c418d7",
-        "host/src/xplat_engine/resolver/devices.py": "32430dea375831548afe620cf6a98f00aaa4357d0d8037cc8eaaeb6e4d2a21a7",
-        "host/src/xplat_engine/resolver/resource_claims.py": "d5708ee1b090b0786e12c6d0a07aab3f76841718771dd1888626eebcf19d072e",
-        "engineering/quality/check_esp_hardware.py": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645"
-      },
-      "checked_behavior": "用 IDF 5.5.6 880a203 的官方数据核对九份目录。正式 CLI 返回九款主力 ESP 板和旧 S3 兼容项。重跑仓外板、封装、UART、IRQ、模型资源、路由复用、预留和不完整清单等正反例。",
+      "original_spec_lines": "277–387",
       "remaining_scope": "验证限所列板修订及静态装配。C61 属上游第十种正式芯片，未列为本版承诺的九款，也不授予其资格。新增设备声明完成后须重跑。",
       "reviewer_evidence": [
         "da2df82/catalog.log",
@@ -86,54 +73,55 @@
         "da2df82/controls.json",
         "da2df82/history.log"
       ],
-      "current_findings": []
+      "sources": {
+        "engineering/quality/check_esp_hardware.py": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645",
+        "host/src/xplat_engine/catalog/hardware.py": "db5ba761f135a999b9a9fe6441c9df1e0034061a5a6ed82e8f5d3fa7b621d45a",
+        "host/src/xplat_engine/catalog/pinmux.py": "01ecb303eaa011205db82332706362e450a5bf728c5f3c6f111a6c55e2c418d7",
+        "host/src/xplat_engine/resolver/devices.py": "32430dea375831548afe620cf6a98f00aaa4357d0d8037cc8eaaeb6e4d2a21a7",
+        "host/src/xplat_engine/resolver/resource_claims.py": "d5708ee1b090b0786e12c6d0a07aab3f76841718771dd1888626eebcf19d072e"
+      },
+      "task": "M2"
     },
     {
-      "task": "M3",
-      "original_spec_lines": "388–417",
+      "baseline_status": "PARTIAL",
+      "checked_behavior": "在 da2df82 解析九个 C++ family 工程和九个 ESP 网关及 Linux，核查 SDK、主编译器选择和网关共享 C 源。对 4a 原双矩阵重算 137 对文件、八个执行尝试和共享符号。原矩阵通过且相互独立。独立证明未阻止复用仅构建目标。另有模型错配漏检。",
+      "current_findings": [
+        "F14-R04",
+        "F14-R05"
+      ],
       "domains": [
         "Build",
         "SDK",
         "Verification"
       ],
-      "baseline_status": "PARTIAL",
-      "sources": {
-        "engineering/release/esp_matrix.py": "f58eaa933359627f23ec4230fedc136c51ab9b79b8370b78b13b14fe6ce971d5",
-        "engineering/release/esp_delivery.py": "061ef55eef2352d73a0692b07b210f305dee5380ecf3ebd1663a3216a4a4ae37",
-        "examples/native/esp-family/main/frame.cpp": "34af524d65e6bad6cb1d27828f73efa9d7bc32bb285afc7e726ff7b42f91ab1d",
-        "host/src/xplat_engine/backends/native/esp_idf.py": "b98c693c3d8d5c0ad4f2d845a8a29bb31636b040701f9254c4db2c885dab468b",
-        "host/src/xplat_engine/verification/executors/esp_qemu.py": "6e50e50a045d3b9a906d20e4bae8187336dc8d520c07a52978e2437c937bcc14"
-      },
-      "checked_behavior": "在 da2df82 解析九个 C++ family 工程和九个 ESP 网关及 Linux，核查 SDK、主编译器选择和网关共享 C 源。对 4a 原双矩阵重算 137 对文件、八个执行尝试和共享符号。原矩阵通过且相互独立。独立证明未阻止复用仅构建目标。另有模型错配漏检。",
+      "original_spec_lines": "388–417",
       "remaining_scope": "当前冻结版本仍需实际双重建、ELF/BIN/MAP、有效配置、锁、资源和 SDK 归属。ESP32、S3、C3 可获模型结果，其他六款止于实际构建。旧运行记录不可平移。",
       "reviewer_evidence": [
         "da2df82/controls.json",
         "cold-da2df82.json",
         "model-receipts-da2df82.json"
       ],
-      "current_findings": [
-        "F14-R04",
-        "F14-R05"
-      ]
+      "sources": {
+        "engineering/release/esp_delivery.py": "061ef55eef2352d73a0692b07b210f305dee5380ecf3ebd1663a3216a4a4ae37",
+        "engineering/release/esp_matrix.py": "f58eaa933359627f23ec4230fedc136c51ab9b79b8370b78b13b14fe6ce971d5",
+        "examples/native/esp-family/main/frame.cpp": "34af524d65e6bad6cb1d27828f73efa9d7bc32bb285afc7e726ff7b42f91ab1d",
+        "host/src/xplat_engine/backends/native/esp_idf.py": "b98c693c3d8d5c0ad4f2d845a8a29bb31636b040701f9254c4db2c885dab468b",
+        "host/src/xplat_engine/verification/executors/esp_qemu.py": "6e50e50a045d3b9a906d20e4bae8187336dc8d520c07a52978e2437c937bcc14"
+      },
+      "task": "M3"
     },
     {
-      "task": "M4",
-      "original_spec_lines": "418–490",
+      "baseline_status": "PARTIAL",
+      "checked_behavior": "QR 真实离线锁、内容和来源校验，六种官方清单形式均通过。FT5x06 及 LCD Touch 原生二级依赖实际配置通过。缺边、版本和声明错配按阶段拒绝。真实 C3 私有头违反隔离的反例在基线通过，1ebce79 轻量复测确认修正。",
+      "current_findings": [
+        "F14-R02"
+      ],
       "domains": [
         "Component",
         "Build",
         "SDK"
       ],
-      "baseline_status": "PARTIAL",
-      "sources": {
-        "host/src/xplat_engine/build/idf.py": "eeb42169c240b4c6d9b14896fb9cee8c233937f9f24370190027848d7f1d4779",
-        "host/src/xplat_engine/model/idf.py": "efed5f11fd3f03772e50cf5fb6817aa9fa1be346ddbf7fd48a8a898204426dd4",
-        "host/src/xplat_engine/resolver/esp_idf.py": "518b1e96d6f0500c447eba47531dafd5f537c34febf0ec93564a0a1093b4022a",
-        "host/src/xplat_engine/backends/inputs.py": "6d0b2ebfe462c8b0cc223e01d497d1569dc5ac3dc4840c978e60c82f5f1c1cfc",
-        "host/src/xplat_engine/backends/native/components.py": "50c0a9153ec3f52ea7312e4ecab1bedfaff9926ca5e5e0473619888d434ab163",
-        "docs/guides/esp-idf.md": "54301664769704c3c57aa1cfd122b5b90f10a101d7fbd94b20aeb0e11c4f1f64"
-      },
-      "checked_behavior": "QR 真实离线锁、内容和来源校验，六种官方清单形式均通过。FT5x06 及 LCD Touch 原生二级依赖实际配置通过。缺边、版本和声明错配按阶段拒绝。真实 C3 私有头违反隔离的反例在基线通过，1ebce79 轻量复测确认修正。",
+      "original_spec_lines": "418–490",
       "remaining_scope": "冻结后再测正式 IDF 项目、导出组件 SDK、Kconfig、链接片段及空目录消费者。第三方范围限明确支持的注册中心路径，未推定 Git、本地覆盖或条件依赖可用。",
       "reviewer_evidence": [
         "da2df82/managed_review.json",
@@ -144,29 +132,26 @@
         "native-private-da2df82.json",
         "small-private-1ebce79.json"
       ],
-      "current_findings": [
-        "F14-R02"
-      ]
+      "sources": {
+        "docs/guides/esp-idf.md": "54301664769704c3c57aa1cfd122b5b90f10a101d7fbd94b20aeb0e11c4f1f64",
+        "host/src/xplat_engine/backends/inputs.py": "6d0b2ebfe462c8b0cc223e01d497d1569dc5ac3dc4840c978e60c82f5f1c1cfc",
+        "host/src/xplat_engine/backends/native/components.py": "50c0a9153ec3f52ea7312e4ecab1bedfaff9926ca5e5e0473619888d434ab163",
+        "host/src/xplat_engine/build/idf.py": "eeb42169c240b4c6d9b14896fb9cee8c233937f9f24370190027848d7f1d4779",
+        "host/src/xplat_engine/model/idf.py": "efed5f11fd3f03772e50cf5fb6817aa9fa1be346ddbf7fd48a8a898204426dd4",
+        "host/src/xplat_engine/resolver/esp_idf.py": "518b1e96d6f0500c447eba47531dafd5f537c34febf0ec93564a0a1093b4022a"
+      },
+      "task": "M4"
     },
     {
-      "task": "M5",
-      "original_spec_lines": "491–594",
+      "baseline_status": "PARTIAL",
+      "checked_behavior": "运行实际 Linux 契约、超时、回绕、通信短写及实例隔离。ESP IDF 代码有静态和动态任务、通知与 ISR 唤醒、截止、取消、挂起后删除。按逻辑实例绑定 UART、GPIO、I2C、SPI 和 PWM。ADC、MCPWM、GPTimer、RMT、PCNT 与 TWAI 同属 S3 仪器实现。P4 采集使用厂商扩展。",
+      "current_findings": [],
       "domains": [
         "Runtime",
         "Device",
         "Hardware"
       ],
-      "baseline_status": "PARTIAL",
-      "sources": {
-        "platform/providers/native/esp-idf/runtime/src/execution.c": "31d2d9ecef9b56e29b9bd5f6ac7aa9b18b78aaf9408f81615565065293e90e94",
-        "platform/providers/native/esp-idf/io/src/io.c": "156a7f23e3e85010031ae3cfad8d054876c46e686448449aafeacaafe0440cea",
-        "platform/providers/native/esp-idf/io/provider.json": "b07d8b28a0f705e2d900c73804132cfec2bc9a340b538442788db1fd3d970f22",
-        "platform/providers/native/esp-idf/peripherals/src/instrument.c": "d71fedfff0beffc9d207eaf2437d0d6641c7b5d488beb69fdb79f03401b04884",
-        "platform/providers/native/esp-idf/p4-av/src/video.c": "d52e31fc57ea18535afa573942f28b7a4e28e7f0bc498f1839169f5f369f6b42",
-        "examples/native/esp-runtime/app/runtime.c": "50cbe6820b4fa523f2b95ecdcea2dbf08e9d5ebe17c82d72c3242626d7ab1a33",
-        "host/src/xplat_engine/resolver/device_binding.py": "fb6166d9ca3bc73ac20f231f7f1fbcc7c87405e86eaabab9c27d7bfad3de01cf"
-      },
-      "checked_behavior": "运行实际 Linux 契约、超时、回绕、通信短写及实例隔离。ESP IDF 代码有静态和动态任务、通知与 ISR 唤醒、截止、取消、挂起后删除。按逻辑实例绑定 UART、GPIO、I2C、SPI 和 PWM。ADC、MCPWM、GPTimer、RMT、PCNT 与 TWAI 同属 S3 仪器实现。P4 采集使用厂商扩展。",
+      "original_spec_lines": "491–594",
       "remaining_scope": "专项仪器不能自动获得任意业务可复用驱动资格。重核每种能力的实例、失败回滚、停止重启、静态存储复用、双核退出及资源边界。C3 与 S3 模型、P4 高级扩展重新链接尚待终验。",
       "reviewer_evidence": [
         "da2df82/runtime.log",
@@ -174,76 +159,79 @@
         "da2df82/targeted.log",
         "da2df82/controls.json"
       ],
-      "current_findings": []
+      "sources": {
+        "examples/native/esp-runtime/app/runtime.c": "50cbe6820b4fa523f2b95ecdcea2dbf08e9d5ebe17c82d72c3242626d7ab1a33",
+        "host/src/xplat_engine/resolver/device_binding.py": "fb6166d9ca3bc73ac20f231f7f1fbcc7c87405e86eaabab9c27d7bfad3de01cf",
+        "platform/providers/native/esp-idf/io/provider.json": "b07d8b28a0f705e2d900c73804132cfec2bc9a340b538442788db1fd3d970f22",
+        "platform/providers/native/esp-idf/io/src/io.c": "156a7f23e3e85010031ae3cfad8d054876c46e686448449aafeacaafe0440cea",
+        "platform/providers/native/esp-idf/p4-av/src/video.c": "d52e31fc57ea18535afa573942f28b7a4e28e7f0bc498f1839169f5f369f6b42",
+        "platform/providers/native/esp-idf/peripherals/src/instrument.c": "d71fedfff0beffc9d207eaf2437d0d6641c7b5d488beb69fdb79f03401b04884",
+        "platform/providers/native/esp-idf/runtime/src/execution.c": "31d2d9ecef9b56e29b9bd5f6ac7aa9b18b78aaf9408f81615565065293e90e94"
+      },
+      "task": "M5"
     },
     {
-      "task": "M6",
-      "original_spec_lines": "595–646",
+      "baseline_status": "IMPLEMENTED",
+      "checked_behavior": "复核原生 MQTT 队列、UDP、掉线重连、网络事件及 NVS 配置拒绝。Host 系统测试实际运行进程、网关断线与恢复、配置、重启及成员失败。选型和服务测试通过。S3 配网、Thread 和 PHY 是独立特性场景。",
+      "current_findings": [],
       "domains": [
         "Network",
         "Runtime",
         "Device"
       ],
-      "baseline_status": "IMPLEMENTED",
-      "sources": {
-        "platform/providers/service/esp-network/src/network.c": "1a27a2ae98f419068ee4558d0b6157a2129f241a14a182ef0d18abb69546e09c",
-        "products/esp-robot-gateway/provision/enroll.c": "886827eae28997e91f9490cdc62dac7ae6c7a74780292077e323f604c35bfda5",
-        "products/esp-robot-gateway/ethernet/observe.c": "4b5f01caa281272ac86325b2103e77985c274ef31759f7f396f99e5adc55d07a",
-        "products/esp-robot-gateway/thread/join.c": "f23849154b4a2b3820db3f95e1f022e84d6457cda2d837988a3cec83554e651f",
-        "products/esp-robot-gateway/idf/main.c": "3cb7b5b02c17376020814d46043f991641d8f3caef15e8d4d3cad51eceee7803",
-        "tests/system/test_esp_robot_gateway.py": "87219f377bcc5a8278d3d7d2aef7ad78ac0919970bfcf1cafb7059e7a1cb68aa"
-      },
-      "checked_behavior": "复核原生 MQTT 队列、UDP、掉线重连、网络事件及 NVS 配置拒绝。Host 系统测试实际运行进程、网关断线与恢复、配置、重启及成员失败。选型和服务测试通过。S3 配网、Thread 和 PHY 是独立特性场景。",
+      "original_spec_lines": "595–646",
       "remaining_scope": "需冻结后核验 OpenETH、真实 TLS 成功和拒绝、MQTT、UDP、重连、NVS 持久状态和服务释放。软件模型结论不覆盖实际射频或以太网电气行为。",
       "reviewer_evidence": [
         "da2df82/targeted.log",
         "da2df82/controls.json"
       ],
-      "current_findings": []
+      "sources": {
+        "platform/providers/service/esp-network/src/network.c": "1a27a2ae98f419068ee4558d0b6157a2129f241a14a182ef0d18abb69546e09c",
+        "products/esp-robot-gateway/ethernet/observe.c": "4b5f01caa281272ac86325b2103e77985c274ef31759f7f396f99e5adc55d07a",
+        "products/esp-robot-gateway/idf/main.c": "3cb7b5b02c17376020814d46043f991641d8f3caef15e8d4d3cad51eceee7803",
+        "products/esp-robot-gateway/provision/enroll.c": "886827eae28997e91f9490cdc62dac7ae6c7a74780292077e323f604c35bfda5",
+        "products/esp-robot-gateway/thread/join.c": "f23849154b4a2b3820db3f95e1f022e84d6457cda2d837988a3cec83554e651f",
+        "tests/system/test_esp_robot_gateway.py": "87219f377bcc5a8278d3d7d2aef7ad78ac0919970bfcf1cafb7059e7a1cb68aa"
+      },
+      "task": "M6"
     },
     {
-      "task": "M7",
-      "original_spec_lines": "647–793",
+      "baseline_status": "IMPLEMENTED",
+      "checked_behavior": "分层 Kconfig、物理覆盖、串口、分区和映像测试通过。独立使用旧 C3 原始工件作为明确的测试输入，当前收集器通过原头和四个 SPI 负例。代码中使用 IDF 原生 OTA、分区读回、全文件摘要和试启动处置。",
+      "current_findings": [],
       "domains": [
         "OTA",
         "Device",
         "Build"
       ],
-      "baseline_status": "IMPLEMENTED",
-      "sources": {
-        "host/src/xplat_engine/backends/native/configuration.py": "c7d30aed17fdc7ccbf402ac730de0e7341bc4bcdb1370b48872ec003c14ec361",
-        "host/src/xplat_engine/backends/native/firmware.py": "6717ce9cc8becc880835fd614091f585de1198a096b002a7e7f8844e0b77e262",
-        "host/src/xplat_engine/model/flash.py": "13bddd30bad635b3d05ce8a9710b92fc4e2fb07608596140f75e7211e0fd2eb6",
-        "platform/providers/native/esp-idf/ota/src/ota.c": "b9f3d680464bebbc54366816cf5cb8bab549d48455dbf3dffd86640a79583414",
-        "examples/native/esp32s3-ota/check.py": "c02a5f298c2f42cce3faa5f894ac5d2935c4575f22ffef85b3b6f0e63299be64"
-      },
-      "checked_behavior": "分层 Kconfig、物理覆盖、串口、分区和映像测试通过。独立使用旧 C3 原始工件作为明确的测试输入，当前收集器通过原头和四个 SPI 负例。代码中使用 IDF 原生 OTA、分区读回、全文件摘要和试启动处置。",
+      "original_spec_lines": "647–793",
       "remaining_scope": "必须以冻结源的专用签名测试镜像复跑取消、写入失败、截断、重复、签名与摘要失败、确认和回滚。九目标加载和预算复算保留 UNKNOWN，单列 P4 SPM 与 C5 银行。未按生产密钥或实际断电授予资格。",
       "reviewer_evidence": [
         "da2df82/history.log",
         "da2df82/firmware_spi.json"
       ],
-      "current_findings": []
+      "sources": {
+        "examples/native/esp32s3-ota/check.py": "c02a5f298c2f42cce3faa5f894ac5d2935c4575f22ffef85b3b6f0e63299be64",
+        "host/src/xplat_engine/backends/native/configuration.py": "c7d30aed17fdc7ccbf402ac730de0e7341bc4bcdb1370b48872ec003c14ec361",
+        "host/src/xplat_engine/backends/native/firmware.py": "6717ce9cc8becc880835fd614091f585de1198a096b002a7e7f8844e0b77e262",
+        "host/src/xplat_engine/model/flash.py": "13bddd30bad635b3d05ce8a9710b92fc4e2fb07608596140f75e7211e0fd2eb6",
+        "platform/providers/native/esp-idf/ota/src/ota.c": "b9f3d680464bebbc54366816cf5cb8bab549d48455dbf3dffd86640a79583414"
+      },
+      "task": "M7"
     },
     {
-      "task": "M8",
-      "original_spec_lines": "794–868",
+      "baseline_status": "PARTIAL",
+      "checked_behavior": "正式 CLI 实跑 sdk、hardware、target、resolve、configure、test、package、verify。Station 的 9 项测试覆盖工具、显式目标、设备计划、取消和本地 GDB 连接失败。未真实连接器件。离线产品验证发现结构和执行器两类错配，分别在单独补丁复核。",
+      "current_findings": [
+        "F14-R01",
+        "F14-R04"
+      ],
       "domains": [
         "Host",
         "Verification",
         "Documentation"
       ],
-      "baseline_status": "PARTIAL",
-      "sources": {
-        "host/src/xplat_engine/cli/__init__.py": "2a8dab2cca3001145c397cf36bf4d82b06c580f38c73fe6d00e6f4bc6310a04c",
-        "host/src/xplat_engine/build/station.py": "870ebcbb08d464a146249e1ed6e7042e36f6364fec3c4897d7d300a6291e490d",
-        "host/src/xplat_engine/verification/idf_device.py": "012affd400e1be3f1cac11f1b5b2a15965bd30bffea1972186e1df1f0772c66a",
-        "host/src/xplat_engine/verification/images.py": "8aafec2685d1793ff46533bfb0c79e7acc7f444ba66c387bd76954cff06b5d2b",
-        "host/src/xplat_engine/verification/receipts.py": "d7e871a4dd2fcbc2599b72b0dc386cdf50180960dce87532e358ede2c4ce5857",
-        "docs/guides/esp-station.md": "5fb6235cb210d3a5104efec073a5339233b899ac8c66162486e0257d7b59e70f",
-        "docs/specifications/cli.md": "b4e85f51a860af92ee6cb784a882ebee83a09fcd5a89f07d758999f4e500b020"
-      },
-      "checked_behavior": "正式 CLI 实跑 sdk、hardware、target、resolve、configure、test、package、verify。Station 的 9 项测试覆盖工具、显式目标、设备计划、取消和本地 GDB 连接失败。未真实连接器件。离线产品验证发现结构和执行器两类错配，分别在单独补丁复核。",
+      "original_spec_lines": "794–868",
       "remaining_scope": "正式安装、IDE 示例、迁移平台、工件代际、实测模型以及来自不同安装环境的 CLI 在最终修订重跑。Windows 与 macOS 未授予新资格。",
       "reviewer_evidence": [
         "da2df82/history.log",
@@ -251,31 +239,33 @@
         "model-receipts-da2df82.json",
         "model-receipts-d680da1.json"
       ],
-      "current_findings": [
-        "F14-R01",
-        "F14-R04"
-      ]
+      "sources": {
+        "docs/guides/esp-station.md": "5fb6235cb210d3a5104efec073a5339233b899ac8c66162486e0257d7b59e70f",
+        "docs/specifications/cli.md": "b4e85f51a860af92ee6cb784a882ebee83a09fcd5a89f07d758999f4e500b020",
+        "host/src/xplat_engine/build/station.py": "870ebcbb08d464a146249e1ed6e7042e36f6364fec3c4897d7d300a6291e490d",
+        "host/src/xplat_engine/cli/__init__.py": "2a8dab2cca3001145c397cf36bf4d82b06c580f38c73fe6d00e6f4bc6310a04c",
+        "host/src/xplat_engine/verification/idf_device.py": "012affd400e1be3f1cac11f1b5b2a15965bd30bffea1972186e1df1f0772c66a",
+        "host/src/xplat_engine/verification/images.py": "8aafec2685d1793ff46533bfb0c79e7acc7f444ba66c387bd76954cff06b5d2b",
+        "host/src/xplat_engine/verification/receipts.py": "d7e871a4dd2fcbc2599b72b0dc386cdf50180960dce87532e358ede2c4ce5857"
+      },
+      "task": "M8"
     },
     {
-      "task": "M9",
-      "original_spec_lines": "869–951",
+      "baseline_status": "PARTIAL",
+      "checked_behavior": "十个解析计划共享同一 gateway.c 内容摘要。运行 Host 进程与产品封包系统测试，以及双进程中途编辑反例。旧六成员归档用于独立读回、模型错配及结构判据。基线网关入口仅直接调用试启动处置，完整 OTA 在独立官方工程。",
+      "current_findings": [
+        "F14-R01",
+        "F14-R03",
+        "F14-R04",
+        "F14-R05"
+      ],
       "domains": [
         "Product",
         "Host",
         "Delivery",
         "Verification"
       ],
-      "baseline_status": "PARTIAL",
-      "sources": {
-        "products/esp-robot-gateway/product.json": "9cc53f84a44d5cdb77a6cd47f6afbc215a621b232e674c192acb2dc833bb55e1",
-        "products/esp-robot-gateway/gateway/gateway.c": "cfe03f8bc8ca160655fca0e61480deea79a39b1e5c94c88a2514cd571e04412c",
-        "products/esp-robot-gateway/idf/main.c": "3cb7b5b02c17376020814d46043f991641d8f3caef15e8d4d3cad51eceee7803",
-        "products/esp-robot-gateway/linux/main.c": "dcd993ee313e71cbfadfbe3b65e2068985b792cae474a646657e6895a259655c",
-        "products/esp-robot-gateway/tests/shared.py": "8041623d57c73d249e6b80c2baa3890a97ca0c8f0905f722285d07647aa0fd86",
-        "host/src/xplat_engine/product/__init__.py": "3a193a125d24abd668066fcca324d7e5d87df2c61d1cc0b821c5ed2aafec868f",
-        "tests/system/test_esp_robot_gateway.py": "87219f377bcc5a8278d3d7d2aef7ad78ac0919970bfcf1cafb7059e7a1cb68aa"
-      },
-      "checked_behavior": "十个解析计划共享同一 gateway.c 内容摘要。运行 Host 进程与产品封包系统测试，以及双进程中途编辑反例。旧六成员归档用于独立读回、模型错配及结构判据。基线网关入口仅直接调用试启动处置，完整 OTA 在独立官方工程。",
+      "original_spec_lines": "869–951",
       "remaining_scope": "补验产品层原生 OTA 路径，节点与过期消息、网络重连、真实模型联动、Robot Lab、独立产品级双封包和逐成员验证。多进程、单镜像及多节点联合模型分别结论。无 ROS 2、功能安全或物理联调资格。",
       "reviewer_evidence": [
         "da2df82/targeted.log",
@@ -284,422 +274,828 @@
         "package-da2df82.json",
         "transaction-da2df82.json"
       ],
-      "current_findings": [
-        "F14-R01",
-        "F14-R03",
-        "F14-R04",
-        "F14-R05"
-      ]
+      "sources": {
+        "host/src/xplat_engine/product/__init__.py": "3a193a125d24abd668066fcca324d7e5d87df2c61d1cc0b821c5ed2aafec868f",
+        "products/esp-robot-gateway/gateway/gateway.c": "cfe03f8bc8ca160655fca0e61480deea79a39b1e5c94c88a2514cd571e04412c",
+        "products/esp-robot-gateway/idf/main.c": "3cb7b5b02c17376020814d46043f991641d8f3caef15e8d4d3cad51eceee7803",
+        "products/esp-robot-gateway/linux/main.c": "dcd993ee313e71cbfadfbe3b65e2068985b792cae474a646657e6895a259655c",
+        "products/esp-robot-gateway/product.json": "9cc53f84a44d5cdb77a6cd47f6afbc215a621b232e674c192acb2dc833bb55e1",
+        "products/esp-robot-gateway/tests/shared.py": "8041623d57c73d249e6b80c2baa3890a97ca0c8f0905f722285d07647aa0fd86",
+        "tests/system/test_esp_robot_gateway.py": "87219f377bcc5a8278d3d7d2aef7ad78ac0919970bfcf1cafb7059e7a1cb68aa"
+      },
+      "task": "M9"
     }
   ],
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
   "cross_cutting": [
     {
-      "section": "§14",
-      "topic": "XGen-Lab",
       "baseline_status": "IMPLEMENTED",
       "observed": "本地锁和仓外消费者分离。Nexus 与 XLink Compact 由接收程序消费。Universal Boot、Host、Tools 对应文件模型，ESP32 使用 IDF 自身 OTA。",
       "remaining": "重新检查公开版本、许可、固定文件、实际仓外消费及软件端到端更新，不推定设备部署。",
+      "section": "§14",
       "sources": [
         "products/esp-robot-gateway/integrations.md",
         "products/esp-robot-gateway/compact/receive.c",
         "products/esp-robot-gateway/tests/boot_host.py",
         "engineering/scripts/replay_ecosystem.py",
         "platform/dependencies/upstream.lock.json"
-      ]
+      ],
+      "topic": "XGen-Lab"
     },
     {
-      "section": "§15–17",
-      "topic": "输入、验证与冷构建",
       "baseline_status": "PARTIAL",
       "observed": "见初审阶段的五项发现及后续补充台账。原两轮实物文件对照符合身份要求，冷建判据仍有负例。",
-      "remaining": "同一冻结源的两轮独立冷建、全量资产重核、供应链处置及所有变更回归。"
+      "remaining": "同一冻结源的两轮独立冷建、全量资产重核、供应链处置及所有变更回归。",
+      "section": "§15–17",
+      "topic": "输入、验证与冷构建"
     }
   ],
+  "instructions": {
+    "architecture": "e48db72fa6c63a86eefed58b2561ddb497e0ebf2da54904165471d90db95185b",
+    "closure": "1614ed1f10f5181cc18847cee08e350b348c1b4cd496856a313f14e05a0cdcc8",
+    "implementation": "e947a438f85a5d105a7a87df8699f98904e5c954a3187f4fbc7674b2163c67dc"
+  },
+  "milestone_evidence": {
+    "M0": [
+      "architecture.md",
+      "architecture-surface.json",
+      "regression.json",
+      "reviewer.json"
+    ],
+    "M1": [
+      "supply.json",
+      "component.json",
+      "targets.json"
+    ],
+    "M2": [
+      "hardware.json",
+      "station.json"
+    ],
+    "M3": [
+      "targets.json",
+      "legacy.json",
+      "rebuild.json"
+    ],
+    "M4": [
+      "component.json",
+      "supply.json"
+    ],
+    "M5": [
+      "device.json",
+      "hardware.json"
+    ],
+    "M6": [
+      "gateway.json",
+      "qa.json"
+    ],
+    "M7": [
+      "targets.json",
+      "device.json",
+      "rebuild.json",
+      "gateway-ota.json"
+    ],
+    "M8": [
+      "station.json",
+      "documentation.json",
+      "qa.json"
+    ],
+    "M9": [
+      "product.json",
+      "gateway.json",
+      "targets.json"
+    ]
+  },
   "requirements": [
     {
+      "application": "研发树、冻结源码、两组用户交付清单与可离线核验包。",
+      "check": "F18",
+      "evidence": [
+        "source-inventory.json",
+        "documentation.json",
+        "rebuild.json",
+        "product.json",
+        "targets.json"
+      ],
+      "id": "R0001",
+      "lines": [
+        1,
+        30
+      ],
+      "lines_sha256_lf": "89c989f47b1fbce5a25f6934291bf6deecced9798d9f163e41443f8f91648ae6",
+      "scope": "总任务和交付边界",
+      "stage": "cross",
+      "status": "VERIFIED"
+    },
+    {
+      "application": "Resolver 决定绑定，原生后端落实冻结计划，原生启动、调度及链接由 SDK 负责。",
+      "check": "F17",
+      "evidence": [
+        "architecture.md",
+        "architecture-surface.json",
+        "regression.json",
+        "hardware.json",
+        "component.json"
+      ],
+      "id": "R0031",
+      "lines": [
+        31,
+        62
+      ],
+      "lines_sha256_lf": "977f1e0f15d67d6f81af81c1a859c6b90ba7a6afe4d90776003b5e6590d2d7aa",
+      "scope": "统一平台和原生权责",
+      "stage": "cross",
+      "status": "VERIFIED"
+    },
+    {
+      "application": "执行分支、独立角色和本地签收分离。特定验证分支授权不含 main、标签、公开发行或生产签名。",
+      "check": "F19",
+      "evidence": [
+        "qualification.json",
+        "reviewer.json",
+        "qa.json",
+        "hosted.json",
+        "defects.json"
+      ],
+      "id": "R0063",
+      "lines": [
+        63,
+        93
+      ],
+      "lines_sha256_lf": "e591174cfcff83290045f8f27b8ba26ea03ebb73114ebea087300799feec4de0",
+      "scope": "执行方式和授权",
+      "stage": "cross",
+      "status": "VERIFIED"
+    },
+    {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F0",
+      "evidence": [
+        "architecture-surface.json",
+        "architecture.md",
+        "reviewer.json",
+        "qa.json",
+        "regression.json",
+        "legacy.json"
+      ],
       "id": "R0094",
-      "scope": "架构与实测基线",
       "lines": [
         94,
         139
       ],
+      "lines_sha256_lf": "a8c446905c7037b72bad6d76f172fc50f91e9477a70feec5b024459d7ff88998",
+      "scope": "架构与实测基线",
       "stage": "M0",
-      "check": "F0",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F0",
+      "evidence": [
+        "architecture-surface.json",
+        "architecture.md",
+        "reviewer.json",
+        "qa.json",
+        "gateway.json",
+        "component.json"
+      ],
       "id": "R0140",
-      "scope": "开放契约与权责",
       "lines": [
         140,
         199
       ],
+      "lines_sha256_lf": "a45f11b9cf29866f07ac3ed4a0d133c8f15132cad35f18fe6b71b82264eebdbd",
+      "scope": "开放契约与权责",
       "stage": "M0",
-      "check": "F0",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F1",
+      "evidence": [
+        "supply.json",
+        "regression.json",
+        "component.json",
+        "qa.json",
+        "legacy.json",
+        "targets.json"
+      ],
       "id": "R0200",
-      "scope": "原生后端与执行",
       "lines": [
         200,
         242
       ],
+      "lines_sha256_lf": "4d1408dc34c234e222bc5bf5b2525603abc0b28e51c08bd9bccbc1708b0d42ca",
+      "scope": "原生后端与执行",
       "stage": "M1",
-      "check": "F1",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F1",
+      "evidence": [
+        "supply.json",
+        "regression.json",
+        "component.json",
+        "qa.json"
+      ],
       "id": "R0243",
-      "scope": "共存注册和离线恢复",
       "lines": [
         243,
         276
       ],
+      "lines_sha256_lf": "35cb4199ed2cc1c34c7ce4c6a931b495c797c1c3c0d4a12331be19dd9a0a29ec",
+      "scope": "共存注册和离线恢复",
       "stage": "M1",
-      "check": "F1",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F3",
+      "evidence": [
+        "hardware.json",
+        "station.json",
+        "targets.json"
+      ],
       "id": "R0277",
-      "scope": "九芯片与参考板",
       "lines": [
         277,
         318
       ],
+      "lines_sha256_lf": "2f051cebcbb29e02d2ff8b0c12e32b6a4dcb0df9373984200a5a210ab1c63924",
+      "scope": "九芯片与参考板",
       "stage": "M2",
-      "check": "F3",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F3",
+      "evidence": [
+        "hardware.json",
+        "station.json",
+        "targets.json"
+      ],
       "id": "R0319",
-      "scope": "硬件分层及封装",
       "lines": [
         319,
         360
       ],
+      "lines_sha256_lf": "2b78cb2418150ddde7138811f474723e79af87748c1bfc05a2ef52d78fbf61a8",
+      "scope": "硬件分层及封装",
       "stage": "M2",
-      "check": "F3",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F3",
+      "evidence": [
+        "hardware.json",
+        "station.json",
+        "device.json"
+      ],
       "id": "R0361",
-      "scope": "复用、路由及所有权",
       "lines": [
         361,
         387
       ],
+      "lines_sha256_lf": "5ba2a062275ebd0323d8159252ac21af439f4ea1a9d58908d943f3c091d12c2b",
+      "scope": "复用、路由及所有权",
       "stage": "M2",
-      "check": "F3",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F2",
+      "evidence": [
+        "targets.json",
+        "product.json",
+        "rebuild.json",
+        "legacy.json"
+      ],
       "id": "R0388",
-      "scope": "真实交叉编译与执行",
       "lines": [
         388,
         417
       ],
+      "lines_sha256_lf": "034778627d126d0bcdf07546d73273f1527d426c350b247200bb23505a7e7955",
+      "scope": "真实交叉编译与执行",
       "stage": "M3",
-      "check": "F2",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F4",
+      "evidence": [
+        "component.json",
+        "supply.json",
+        "reviewer.json",
+        "qa.json"
+      ],
       "id": "R0418",
-      "scope": "原生工程生成和组件边界",
       "lines": [
         418,
         441
       ],
+      "lines_sha256_lf": "8caed1a5a6c4cb395ede10e2c65e2be709505e43efcfac0654191eb9c43d559d",
+      "scope": "原生工程生成和组件边界",
       "stage": "M4",
-      "check": "F4",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F4",
+      "evidence": [
+        "component.json",
+        "supply.json",
+        "reviewer.json",
+        "qa.json"
+      ],
       "id": "R0442",
-      "scope": "独立 SDK 消费",
       "lines": [
         442,
         457
       ],
+      "lines_sha256_lf": "c843f79ddad31e0187577318aec08da5265ebc9dde564028e1a5ad2476a9fa9a",
+      "scope": "独立 SDK 消费",
       "stage": "M4",
-      "check": "F4",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F4",
+      "evidence": [
+        "component.json",
+        "supply.json",
+        "reviewer.json",
+        "qa.json"
+      ],
       "id": "R0458",
-      "scope": "现有工程引入",
       "lines": [
         458,
         465
       ],
+      "lines_sha256_lf": "77c8e9d1a3240f100339981de846b6c7e9df4c6ae542910d9125efc2d785d9ad",
+      "scope": "现有工程引入",
       "stage": "M4",
-      "check": "F4",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F4",
+      "evidence": [
+        "component.json",
+        "supply.json",
+        "reviewer.json",
+        "qa.json"
+      ],
       "id": "R0466",
-      "scope": "第三方离线管理",
       "lines": [
         466,
         490
       ],
+      "lines_sha256_lf": "9c7a3a04e7bbb0edb806dcc03248e17728b05e55be0e83e602e8539f0d8c1d74",
+      "scope": "第三方离线管理",
       "stage": "M4",
-      "check": "F4",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F5",
+      "evidence": [
+        "device.json",
+        "hardware.json",
+        "regression.json",
+        "component.json"
+      ],
       "id": "R0491",
-      "scope": "并发与运行时",
       "lines": [
         491,
         518
       ],
+      "lines_sha256_lf": "ea78cc5d7d88567c34cac426f81534e94e4394f3b424d5fc800f906c1d7a343b",
+      "scope": "并发与运行时",
       "stage": "M5",
-      "check": "F5",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F5",
+      "evidence": [
+        "device.json",
+        "hardware.json",
+        "regression.json",
+        "gateway.json"
+      ],
       "id": "R0519",
-      "scope": "通用与扩展能力",
       "lines": [
         519,
         549
       ],
+      "lines_sha256_lf": "97f6d4dc590361275392682c94b5ec14c088c311d73b8ae54903868c6f048581",
+      "scope": "通用与扩展能力",
       "stage": "M5",
-      "check": "F5",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F5",
+      "evidence": [
+        "device.json",
+        "hardware.json",
+        "regression.json",
+        "qa.json"
+      ],
       "id": "R0550",
-      "scope": "失败释放、恢复与重试",
       "lines": [
         550,
         582
       ],
+      "lines_sha256_lf": "041e34f5586cf617b37ad473a4cfa80ef609ab2244ce67ad377d6e83bcf1a625",
+      "scope": "失败释放、恢复与重试",
       "stage": "M5",
-      "check": "F5",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F5",
+      "evidence": [
+        "device.json",
+        "hardware.json",
+        "regression.json"
+      ],
       "id": "R0583",
-      "scope": "静态绑定",
       "lines": [
         583,
         594
       ],
+      "lines_sha256_lf": "c5861cd338496e72bd87f0833c11bf2d414f74238cc1b85131564af79cfb2a68",
+      "scope": "静态绑定",
       "stage": "M5",
-      "check": "F5",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F6",
+      "evidence": [
+        "gateway.json",
+        "product.json",
+        "gateway-ota.json",
+        "qa.json"
+      ],
       "id": "R0595",
-      "scope": "连接与服务",
       "lines": [
         595,
         622
       ],
+      "lines_sha256_lf": "2bdb8526a258a78f263f900a95167f9bdd20de24d42115f813d59e403a0de87a",
+      "scope": "连接与服务",
       "stage": "M6",
-      "check": "F6",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F6",
+      "evidence": [
+        "gateway.json",
+        "product.json",
+        "gateway-ota.json",
+        "device.json"
+      ],
       "id": "R0623",
-      "scope": "服务契约及原生能力",
       "lines": [
         623,
         646
       ],
+      "lines_sha256_lf": "7be98711d6ad6581fd3f4db1f53cef46d0a160fb710aec8285652e071a762b63",
+      "scope": "服务契约及原生能力",
       "stage": "M6",
-      "check": "F6",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F7",
+      "evidence": [
+        "targets.json",
+        "device.json",
+        "rebuild.json",
+        "gateway-ota.json",
+        "hardware.json"
+      ],
       "id": "R0647",
-      "scope": "有效 Kconfig",
       "lines": [
         647,
         683
       ],
+      "lines_sha256_lf": "064b4ba914f2765e35f3e8edc94de31082780f0677732bcd5188669a30fb3aba",
+      "scope": "有效 Kconfig",
       "stage": "M7",
-      "check": "F7",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F7",
+      "evidence": [
+        "targets.json",
+        "device.json",
+        "rebuild.json",
+        "gateway-ota.json",
+        "reviewer.json",
+        "qa.json"
+      ],
       "id": "R0684",
-      "scope": "物理别名与加载量",
       "lines": [
         684,
         713
       ],
+      "lines_sha256_lf": "85ca8ea180aba6816b937a246af23444b171bdb4401c35a391d9b87de4db045d",
+      "scope": "物理别名与加载量",
       "stage": "M7",
-      "check": "F7",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F7",
+      "evidence": [
+        "targets.json",
+        "device.json",
+        "rebuild.json",
+        "gateway-ota.json"
+      ],
       "id": "R0714",
-      "scope": "镜像、分区与内容绑定",
       "lines": [
         714,
         743
       ],
+      "lines_sha256_lf": "d7adb10d2f403b5bb8e3e6966cec403a9ac55cb9c88a288a54af9c19b529407b",
+      "scope": "镜像、分区与内容绑定",
       "stage": "M7",
-      "check": "F7",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F7",
+      "evidence": [
+        "targets.json",
+        "device.json",
+        "rebuild.json",
+        "gateway-ota.json",
+        "qa.json"
+      ],
       "id": "R0744",
-      "scope": "双版本签名 OTA",
       "lines": [
         744,
         781
       ],
+      "lines_sha256_lf": "ca6645d0040d3f258e2790972fe28ce3faf93102ffaea7157dd84f9b89ff40d3",
+      "scope": "双版本签名 OTA",
       "stage": "M7",
-      "check": "F7",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F8",
+      "evidence": [
+        "ecosystem.json",
+        "gateway.json",
+        "legacy.json",
+        "device.json"
+      ],
       "id": "R0782",
-      "scope": "通用引导及主机入口",
       "lines": [
         782,
         793
       ],
+      "lines_sha256_lf": "6500e2974ec69a417732b093adc407540c37c19cf3537dd46e3610ab6ca784c1",
+      "scope": "通用引导及主机入口",
       "stage": "M7",
-      "check": "F8",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F10",
+      "evidence": [
+        "qa.json",
+        "station.json",
+        "documentation.json",
+        "supply.json"
+      ],
       "id": "R0794",
-      "scope": "工程 CLI",
       "lines": [
         794,
         826
       ],
+      "lines_sha256_lf": "9a3cfee5ecdaba165fefe1a1f65241cd006aa24167c62ef5909d960370f8ad57",
+      "scope": "工程 CLI",
       "stage": "M8",
-      "check": "F10",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F10",
+      "evidence": [
+        "qa.json",
+        "station.json",
+        "documentation.json"
+      ],
       "id": "R0827",
-      "scope": "工位计划及故障",
       "lines": [
         827,
         856
       ],
+      "lines_sha256_lf": "c6199a01545e615e7473798a13d2db937677e5192e1d54161891aa8a2db5a24e",
+      "scope": "工位计划及故障",
       "stage": "M8",
-      "check": "F10",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F10",
+      "evidence": [
+        "qa.json",
+        "station.json",
+        "documentation.json"
+      ],
       "id": "R0857",
-      "scope": "Linux 与编辑器",
       "lines": [
         857,
         868
       ],
+      "lines_sha256_lf": "ef4a469c67fad720669ab81bdd9dcc5fcb9a1ac5fd4ea008a56afdeabbe85041",
+      "scope": "Linux 与编辑器",
       "stage": "M8",
-      "check": "F10",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F9",
+      "evidence": [
+        "product.json",
+        "gateway.json",
+        "targets.json",
+        "qa.json"
+      ],
       "id": "R0869",
-      "scope": "产品六成员",
       "lines": [
         869,
         903
       ],
+      "lines_sha256_lf": "0c440e852cf02206fc4cdf4c1f215b6bf493fad0338fda6f2cf0b46b2cf3108c",
+      "scope": "产品六成员",
       "stage": "M9",
-      "check": "F9",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F2",
+      "evidence": [
+        "targets.json",
+        "product.json",
+        "rebuild.json"
+      ],
       "id": "R0904",
-      "scope": "Linux 与九芯片共享业务",
       "lines": [
         904,
         918
       ],
+      "lines_sha256_lf": "724476a0f666d0ec92fa53dc72da0beb5c5eb70a9679930dd48a307539395096",
+      "scope": "Linux 与九芯片共享业务",
       "stage": "M9",
-      "check": "F2",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F9",
+      "evidence": [
+        "product.json",
+        "gateway.json",
+        "targets.json",
+        "qa.json",
+        "device.json"
+      ],
       "id": "R0919",
-      "scope": "产品功能与更新",
       "lines": [
         919,
         936
       ],
+      "lines_sha256_lf": "c51ba10dbd56e35002a9777e8fc0b74d6da493f45940ff6252e341d8cb9738ef",
+      "scope": "产品功能与更新",
       "stage": "M9",
-      "check": "F9",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F9",
+      "evidence": [
+        "product.json",
+        "gateway.json",
+        "targets.json",
+        "qa.json"
+      ],
       "id": "R0937",
-      "scope": "重启、故障传播与部分失败",
       "lines": [
         937,
         951
       ],
+      "lines_sha256_lf": "21ee91755072725f334d1b6e692ce4514cf849b173e4072a36167e97710ce908",
+      "scope": "重启、故障传播与部分失败",
       "stage": "M9",
-      "check": "F9",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F8",
+      "evidence": [
+        "ecosystem.json",
+        "gateway.json",
+        "legacy.json",
+        "supply.json"
+      ],
       "id": "R0952",
-      "scope": "上游生态、契约与许可",
       "lines": [
         952,
         979
       ],
+      "lines_sha256_lf": "9943fbb650bbb2faa63f911b6509f0306e2d70b1fc3fc1c40a982d1b6dbd0b4e",
+      "scope": "上游生态、契约与许可",
       "stage": "cross",
-      "check": "F8",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F16",
+      "evidence": [
+        "defects.json",
+        "independent-retests.json",
+        "product.json",
+        "rebuild.json"
+      ],
       "id": "R0980",
-      "scope": "冻结的输入和资格事务",
       "lines": [
         980,
         1025
       ],
+      "lines_sha256_lf": "9f63a2a9256c72f4f4096a17dc11c8163a02ae41e507ce72c4c0fadd07d6ffd7",
+      "scope": "冻结的输入和资格事务",
       "stage": "cross",
-      "check": "F16",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F11",
+      "evidence": [
+        "scheduling.json",
+        "regression.json",
+        "legacy.json",
+        "hosted.json",
+        "rebuild.json",
+        "architecture-surface.json"
+      ],
       "id": "R1026",
-      "scope": "静态、单元和契约",
       "lines": [
         1026,
         1043
       ],
+      "lines_sha256_lf": "c2e3828ec8964ca7b22097d01f2b6b65ddc0c965c960b2576a95aacd8c74734a",
+      "scope": "静态、单元和契约",
       "stage": "cross",
-      "check": "F11",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F11",
+      "evidence": [
+        "scheduling.json",
+        "regression.json",
+        "legacy.json",
+        "hosted.json",
+        "rebuild.json",
+        "device.json",
+        "gateway.json"
+      ],
       "id": "R1044",
-      "scope": "交叉构建、模型及系统",
       "lines": [
         1044,
         1059
       ],
+      "lines_sha256_lf": "a47f9f6ce659d5505912eb38842f67d3104e164e5103086aa97cabf26294878d",
+      "scope": "交叉构建、模型及系统",
       "stage": "cross",
-      "check": "F11",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F10",
+      "evidence": [
+        "qa.json",
+        "station.json",
+        "documentation.json"
+      ],
       "id": "R1060",
-      "scope": "第 1062 行要求的 HIL 软件、工位身份、夹具协议、计划和回执",
       "lines": [
         1060,
         1063
       ],
-      "stage": "cross",
-      "check": "F10",
-      "status": "IMPLEMENTED",
+      "lines_sha256_lf": "926cadb337070bf1818db639cbf414da81f7d362e97d22773a839c1dafdae556",
+      "scope": "第 1062 行要求的 HIL 软件、工位身份、夹具协议、计划和回执",
       "sources": [
         "docs/engineering/serial-bench.md",
         "docs/guides/esp-station.md",
@@ -710,150 +1106,256 @@
         "tests/system/test_serial_capture.py",
         "tests/system/test_serial_identity.py",
         "tests/host/test_idf_station.py"
-      ]
+      ],
+      "stage": "cross",
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "OUT_OF_SCOPE",
+      "check": "F19",
+      "evidence": [
+        "qualification.json",
+        "reviewer.json",
+        "qa.json",
+        "station.json"
+      ],
       "id": "R1064",
-      "scope": "有设备和授权时的实体工位执行。物理资格 NOT_EVALUATED。",
       "lines": [
         1064,
         1067
       ],
+      "lines_sha256_lf": "bf24a17ad00cfa2630aa134810e83c02600a498cc8b518a293b804a8fbd001f2",
+      "scope": "有设备和授权时的实体工位执行。物理资格 NOT_EVALUATED。",
       "stage": "cross",
-      "check": "F19",
       "status": "OUT_OF_SCOPE"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F15",
+      "evidence": [
+        "qa.json",
+        "legacy.json",
+        "gateway.json",
+        "rebuild.json"
+      ],
       "id": "R1068",
-      "scope": "独立消费与交付",
       "lines": [
         1068,
         1089
       ],
+      "lines_sha256_lf": "15c57ea8464994ca9169d57dd32cd08133bdf2805461cb531bf99d9d3791b1f0",
+      "scope": "独立消费与交付",
       "stage": "cross",
-      "check": "F15",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F12",
+      "evidence": [
+        "rebuild.json",
+        "targets.json",
+        "hosted.json",
+        "supply.json"
+      ],
       "id": "R1090",
-      "scope": "双重建与供应链",
       "lines": [
         1090,
         1136
       ],
+      "lines_sha256_lf": "4917957f41ca7320810866675024cadbc5e47cd200f9cf6e6327555b46fbaa11",
+      "scope": "双重建与供应链",
       "stage": "cross",
-      "check": "F12",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F17",
+      "evidence": [
+        "architecture.md",
+        "architecture-surface.json",
+        "regression.json",
+        "reviewer.json"
+      ],
       "id": "R1137",
-      "scope": "目录和质量",
       "lines": [
         1137,
         1164
       ],
+      "lines_sha256_lf": "2ac23b32ab38ca0bbae6cb51373753e2d5ec8b87710774241f22f53571489b9c",
+      "scope": "目录和质量",
       "stage": "cross",
-      "check": "F17",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "IMPLEMENTED",
+      "check": "F17",
+      "evidence": [
+        "architecture.md",
+        "architecture-surface.json",
+        "regression.json",
+        "documentation.json"
+      ],
       "id": "R1165",
-      "scope": "离线文档",
       "lines": [
         1165,
         1206
       ],
+      "lines_sha256_lf": "d4b2bc1ec00fa6894df26b6f26c1ae86e34344bf8726206a30561293c70b37ff",
+      "scope": "离线文档",
       "stage": "cross",
-      "check": "F17",
-      "status": "IMPLEMENTED"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F18",
+      "evidence": [
+        "source-inventory.json",
+        "documentation.json",
+        "rebuild.json"
+      ],
       "id": "R1207",
-      "scope": "交付",
       "lines": [
         1207,
         1249
       ],
+      "lines_sha256_lf": "3dccd4e8f30f82efa7684a52e5e2e30dfa9156fdd8643c1db12c5384c9c9563f",
+      "scope": "交付",
       "stage": "cross",
-      "check": "F18",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F14",
+      "evidence": [
+        "reviewer.json",
+        "independent-retests.json",
+        "qa.json"
+      ],
       "id": "R1250",
-      "scope": "独立验收",
       "lines": [
         1250,
         1312
       ],
+      "lines_sha256_lf": "c4e7d260e3cb907bfc07d7203adc6fcb5d785c76a87eb9b92e70f215815bab12",
+      "scope": "独立验收",
       "stage": "cross",
-      "check": "F14",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F19",
+      "evidence": [
+        "qualification.json",
+        "reviewer.json",
+        "qa.json",
+        "defects.json"
+      ],
       "id": "R1313",
-      "scope": "分离资格",
       "lines": [
         1313,
         1360
       ],
+      "lines_sha256_lf": "d86ad59b71fa2b6cf08d10b99b9370555cb21d16aebe12598bc9dfd611b5fb81",
+      "scope": "分离资格",
       "stage": "cross",
-      "check": "F19",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F0",
+      "evidence": [
+        "architecture-surface.json",
+        "architecture.md",
+        "reviewer.json",
+        "qa.json",
+        "defects.json"
+      ],
       "id": "R1361",
-      "scope": "实施顺序",
       "lines": [
         1361,
         1438
       ],
+      "lines_sha256_lf": "e8c65b4207db4c2314d1f0674be076b74b022ea53cd20a9736a0f53bb3b68d61",
+      "scope": "实施顺序",
       "stage": "cross",
-      "check": "F0",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F16",
+      "evidence": [
+        "defects.json",
+        "independent-retests.json",
+        "qa.json",
+        "hosted.json"
+      ],
       "id": "R1439",
-      "scope": "禁止项",
       "lines": [
         1439,
         1467
       ],
+      "lines_sha256_lf": "6c99bef2bea96b244f0b6d77a8dd1c47a1cd87ef4e5ab5b2e29cf87def0bec13",
+      "scope": "禁止项",
       "stage": "cross",
-      "check": "F16",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F19",
+      "evidence": [
+        "qualification.json",
+        "reviewer.json",
+        "qa.json",
+        "defects.json"
+      ],
       "id": "R1468",
-      "scope": "完成定义",
       "lines": [
         1468,
         1498
       ],
+      "lines_sha256_lf": "14f6c9d1d3a9ca092b147291b323bfd25ec5bf275d6a2e3c99113ca42fdad1d7",
+      "scope": "完成定义",
       "stage": "cross",
-      "check": "F19",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F18",
+      "evidence": [
+        "source-inventory.json",
+        "documentation.json",
+        "rebuild.json"
+      ],
       "id": "R1499",
-      "scope": "最终报告",
       "lines": [
         1499,
         1550
       ],
+      "lines_sha256_lf": "c594a682549aa956e87ca19f6e60c85cf9145bfd92df0093cd5db96b4cfc4ed4",
+      "scope": "最终报告",
       "stage": "cross",
-      "check": "F18",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     },
     {
+      "baseline_status": "PARTIAL",
+      "check": "F19",
+      "evidence": [
+        "qualification.json",
+        "reviewer.json",
+        "qa.json",
+        "rebuild.json"
+      ],
       "id": "R1551",
-      "scope": "交接指令",
       "lines": [
         1551,
         1575
       ],
+      "lines_sha256_lf": "10ada051565f492d576c6427dc2c79472dbbf01153ad007b31c0255c04742b8c",
+      "scope": "交接指令",
       "stage": "cross",
-      "check": "F19",
-      "status": "PARTIAL"
+      "status": "VERIFIED"
     }
-  ]
+  ],
+  "scope": "第 1 至 1575 行连续覆盖原始实施指令。区间摘要按 UTF-8、LF 及段尾换行计算。baseline_review、cross_cutting 和 baseline_status 仅描述首次调查。当前 evidence 指向本目录相应实测记录。第 1064 至 1067 行的实体执行按最新指令不进入软件门。",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
 }

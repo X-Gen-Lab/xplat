@@ -1,5 +1,50 @@
 {
   "baseline": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+  "baseline_gaps_only": true,
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "coverage_gaps": [
+    "既有两链原生固件组装共用第一侧编译输出，Family 记录未受同一交付门约束。",
+    "公开 CI 仅覆盖旧八目标重建，缺少独立 5.5.6 流水线。",
+    "历史证据不覆盖本轮改动。按 closure-plan.json 冷构建并复验后才可更新软件资格。"
+  ],
+  "dispositions": [
+    {
+      "action": "A 与 B 独立检出、编译和保留日志，两套归档反向从本侧产物组装。",
+      "evidence": [
+        "rebuild.json",
+        "targets.json"
+      ],
+      "index": 1,
+      "status": "VERIFIED"
+    },
+    {
+      "action": "在冻结源码加入 engineering/ci/flagship.py 专项执行和成对验证入口。两组九芯片在隔离环境运行。外部固定工作流只负责原有八目标。",
+      "evidence": [
+        "rebuild.json",
+        "hosted.json"
+      ],
+      "index": 2,
+      "status": "VERIFIED"
+    },
+    {
+      "action": "对冻结程序重新回归、独立复验全部内部修复并作完整交付。",
+      "evidence": [
+        "defects.json",
+        "reviewer.json",
+        "qa.json",
+        "regression.json"
+      ],
+      "index": 3,
+      "status": "VERIFIED"
+    }
+  ],
+  "dispositions_by_id": "defects.json",
+  "external_only": [
+    "SUP-04",
+    "SUP-05",
+    "SUP-07"
+  ],
+  "external_status": "BLOCKED",
   "reproduction": [
     {
       "id": "F14-R01",
@@ -95,12 +140,12 @@
     },
     {
       "id": "F06-IP",
-      "reproduction": "断开 MQTT 后 UDP 仍应运行",
       "integration": {
-        "topic_commit": "5f253519f5f321b01407f2dfa4c0195bc76f3e34",
         "merged_fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
-        "patch_id": "4c199fe02b3714b8ba8860831a2bcc9d4fdcc28d"
-      }
+        "patch_id": "4c199fe02b3714b8ba8860831a2bcc9d4fdcc28d",
+        "topic_commit": "5f253519f5f321b01407f2dfa4c0195bc76f3e34"
+      },
+      "reproduction": "断开 MQTT 后 UDP 仍应运行"
     },
     {
       "id": "F06-OWNER",
@@ -119,14 +164,5 @@
       "reproduction": "保持 ELF、BIN 等原六项不动，替换资源报告、锁文件或移除其余项目。重合映像必须核对完整文件集合和所有摘要。"
     }
   ],
-  "coverage_gaps": [
-    "既有两链原生固件组装共用第一侧编译输出，Family 记录未受同一交付门约束。",
-    "公开 CI 仅覆盖旧八目标重建，缺少独立 5.5.6 流水线。",
-    "历史证据不覆盖本轮改动。按 closure-plan.json 冷构建并复验后才可更新软件资格。"
-  ],
-  "external_only": [
-    "SUP-04",
-    "SUP-05",
-    "SUP-07"
-  ]
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
 }

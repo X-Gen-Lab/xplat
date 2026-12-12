@@ -1,0 +1,1420 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "conclusion": {
+    "physical_qualification": "NOT_EVALUATED",
+    "production_qualification": "OUT_OF_SCOPE",
+    "public_release": "BLOCKED",
+    "software_delivery": "COMPLETE",
+    "software_engineering": "COMPLETE",
+    "software_qualification": "PASS"
+  },
+  "criteria": [
+    {
+      "acceptance": "原始软件需求逐项完成。",
+      "evidence": [
+        {
+          "bytes": 44707,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/requirements-matrix.json",
+          "sha256": "7975e8210c9340e6695d756bed75b3e6b82c910e445befd5a2a5559801bc5356"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S01",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "M0～M9 的软件范围全部验收。",
+      "evidence": [
+        {
+          "bytes": 44707,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/requirements-matrix.json",
+          "sha256": "7975e8210c9340e6695d756bed75b3e6b82c910e445befd5a2a5559801bc5356"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        },
+        {
+          "bytes": 165649,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/defects.json",
+          "sha256": "17d6f1e7dd93e55af76e2469fc5b6d77a2014ad3727a92b6fd79518effde32a3"
+        }
+      ],
+      "id": "S02",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "九种 ESP32 芯片全部实际构建成功。",
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        }
+      ],
+      "id": "S03",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有适用的软件模型实际执行成功。",
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        }
+      ],
+      "id": "S04",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "原有八目标完整回归通过。",
+      "evidence": [
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "id": "S05",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "原生 SDK 集成完成。",
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        }
+      ],
+      "id": "S06",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "SDK 与依赖可离线恢复。",
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S07",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "Hardware Catalog 与资源装配完整。",
+      "evidence": [
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        },
+        {
+          "bytes": 17468,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        }
+      ],
+      "id": "S08",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "原生组件 SDK 可独立消费。",
+      "evidence": [
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S09",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "Runtime 和 Device Provider 完成软件验收。",
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        }
+      ],
+      "id": "S10",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "网络与系统服务完成可执行软件验证。",
+      "evidence": [
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S11",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "OTA 完成真实模型验证。",
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S12",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "ESP Robot Gateway 完成软件工程闭环。",
+      "evidence": [
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        }
+      ],
+      "id": "S13",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有适用软件回归零失败。",
+      "evidence": [
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        },
+        {
+          "bytes": 5298,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/scheduling.json",
+          "sha256": "02d90d2d057ecbd183b146efaa999b5147d4a18413d96a0bdb27d5c0e3100e66"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S14",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有应执行的软件测试零跳过。",
+      "evidence": [
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S15",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有内部可解决缺陷关闭。",
+      "evidence": [
+        {
+          "bytes": 165649,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/defects.json",
+          "sha256": "17d6f1e7dd93e55af76e2469fc5b6d77a2014ad3727a92b6fd79518effde32a3"
+        },
+        {
+          "bytes": 154271,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+          "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+        }
+      ],
+      "id": "S16",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "两套独立冷构建成功。",
+      "evidence": [
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "id": "S17",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "全部适用软件资产实际生成。",
+      "evidence": [
+        {
+          "bytes": 45909,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/deliverables-matrix.json",
+          "sha256": "92e5d57f39d0a225bf715367e6ca671f2c8dc39410714817293ba1d452960036"
+        }
+      ],
+      "id": "S18",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "工件身份和摘要核验成功。",
+      "evidence": [
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 143262,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/source-inventory.json",
+          "sha256": "afb013b6e2094d103fc5fb15814f8c51ff2b104a875913d4b9d3d196a7e15151"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S19",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "SBOM 与实际工件一致。",
+      "evidence": [
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        }
+      ],
+      "id": "S20",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "独立 Reviewer 完成终审。",
+      "evidence": [
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 154271,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+          "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+        }
+      ],
+      "id": "S21",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "独立 QA 完成终验。",
+      "evidence": [
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "S22",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "软件资格矩阵完整。",
+      "evidence": [
+        {
+          "bytes": 13935,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qualification.json",
+          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+        }
+      ],
+      "id": "S23",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "工程文档和交接记录完整。",
+      "evidence": [
+        {
+          "bytes": 1122,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        },
+        {
+          "bytes": 45909,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/deliverables-matrix.json",
+          "sha256": "92e5d57f39d0a225bf715367e6ca671f2c8dc39410714817293ba1d452960036"
+        }
+      ],
+      "id": "S24",
+      "status": "PASS"
+    }
+  ],
+  "original": [
+    {
+      "acceptance": "所有计划内内部工作包已经完成实际实现。",
+      "evidence": [
+        {
+          "bytes": 44707,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/requirements-matrix.json",
+          "sha256": "7975e8210c9340e6695d756bed75b3e6b82c910e445befd5a2a5559801bc5356"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "D01",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有计划内芯片具有真实接入结果，或有经过核实的外部阻塞记录。",
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        }
+      ],
+      "id": "D02",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "原有八目标有效回归全部保留并执行。",
+      "evidence": [
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "id": "D03",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "新增原生 SDK 架构具备正式消费者。",
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        }
+      ],
+      "id": "D04",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "硬件资源模型具备实际装配和拒绝行为。",
+      "evidence": [
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        },
+        {
+          "bytes": 17468,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        }
+      ],
+      "id": "D05",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "ESP32 目标使用真实工具链构建。",
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ],
+      "id": "D06",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "适用模型实际执行目标固件。",
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        }
+      ],
+      "id": "D07",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "Native Component SDK 经独立消费者验证。",
+      "evidence": [
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "D08",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "Runtime 和 Device Provider 通过正式契约测试。",
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        }
+      ],
+      "id": "D09",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "连接、存储及 OTA 能力具有实际消费者。",
+      "evidence": [
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        }
+      ],
+      "id": "D10",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有新构建输入纳入冻结计划。",
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ],
+      "id": "D11",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "资源计量及工件身份能够核验。",
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        }
+      ],
+      "id": "D12",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "旗舰参考产品完成实际工程闭环。",
+      "evidence": [
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        }
+      ],
+      "id": "D13",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "完整文档与真实实现一致。",
+      "evidence": [
+        {
+          "bytes": 1122,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "D14",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "所有内部可解决缺陷完成修复和复验。",
+      "evidence": [
+        {
+          "bytes": 165649,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/defects.json",
+          "sha256": "17d6f1e7dd93e55af76e2469fc5b6d77a2014ad3727a92b6fd79518effde32a3"
+        },
+        {
+          "bytes": 154271,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+          "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+        }
+      ],
+      "id": "D15",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "至少两套独立冷构建完成。",
+      "evidence": [
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "id": "D16",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "交付工件及其内容完整性通过检查。",
+      "evidence": [
+        {
+          "bytes": 45909,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/deliverables-matrix.json",
+          "sha256": "92e5d57f39d0a225bf715367e6ca671f2c8dc39410714817293ba1d452960036"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        }
+      ],
+      "id": "D17",
+      "status": "PASS"
+    },
+    {
+      "acceptance": "审查和资格矩阵真实、完整、可追溯。",
+      "evidence": [
+        {
+          "bytes": 13935,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qualification.json",
+          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "D18",
+      "status": "PASS"
+    }
+  ],
+  "scope": "仅限本次软件工程验收。双方阶段回执绑定该技术证据树，最终提交和树见交接包根目录 handoff.json。",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "version": "0.6.0",
+  "work_packages": [
+    {
+      "evidence": [
+        {
+          "bytes": 6902,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture-surface.json",
+          "sha256": "4abff864eb48fa16fcf3d7a99f39d0f6d0712604368326acb7ffee0a9a69006f"
+        },
+        {
+          "bytes": 5338,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture.md",
+          "sha256": "d43ae086922afb3acf92743de97ac2b6cb35fde56fe48d09da0afe6a8ae01153"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "F0",
+      "scope": "基线、追踪与差异",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "F1",
+      "scope": "原生 SDK 探测和离线恢复",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        }
+      ],
+      "id": "F2",
+      "scope": "九芯片与兼容目标",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        },
+        {
+          "bytes": 17468,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        }
+      ],
+      "id": "F3",
+      "scope": "硬件目录与资源",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "F4",
+      "scope": "组件",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        },
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        }
+      ],
+      "id": "F5",
+      "scope": "运行时与设备",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        },
+        {
+          "bytes": 30837,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway-ota.json",
+          "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+        }
+      ],
+      "id": "F6",
+      "scope": "网络与服务",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 30837,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway-ota.json",
+          "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+        }
+      ],
+      "id": "F7",
+      "scope": "分区、签名更新与回滚",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 9308,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/ecosystem.json",
+          "sha256": "0df9c1ffeb220e609eb9584ee23d67d32dc321f562370b7415410815c2734cdd"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        }
+      ],
+      "id": "F8",
+      "scope": "生态协同",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "F9",
+      "scope": "旗舰产品",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        },
+        {
+          "bytes": 17468,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        },
+        {
+          "bytes": 1122,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        }
+      ],
+      "id": "F10",
+      "scope": "开发者操作",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 5298,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/scheduling.json",
+          "sha256": "02d90d2d057ecbd183b146efaa999b5147d4a18413d96a0bdb27d5c0e3100e66"
+        },
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        }
+      ],
+      "id": "F11",
+      "scope": "回归与流水线",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "id": "F12",
+      "scope": "冷构建",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "id": "F13",
+      "scope": "供应链",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 154271,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+          "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+        }
+      ],
+      "id": "F14",
+      "scope": "独立终审",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        }
+      ],
+      "id": "F15",
+      "scope": "独立终验",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 165649,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/defects.json",
+          "sha256": "17d6f1e7dd93e55af76e2469fc5b6d77a2014ad3727a92b6fd79518effde32a3"
+        },
+        {
+          "bytes": 154271,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+          "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+        }
+      ],
+      "id": "F16",
+      "scope": "缺陷闭环",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 5338,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture.md",
+          "sha256": "d43ae086922afb3acf92743de97ac2b6cb35fde56fe48d09da0afe6a8ae01153"
+        },
+        {
+          "bytes": 6902,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture-surface.json",
+          "sha256": "4abff864eb48fa16fcf3d7a99f39d0f6d0712604368326acb7ffee0a9a69006f"
+        },
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        }
+      ],
+      "id": "F17",
+      "scope": "质量与结构",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 143262,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/source-inventory.json",
+          "sha256": "afb013b6e2094d103fc5fb15814f8c51ff2b104a875913d4b9d3d196a7e15151"
+        },
+        {
+          "bytes": 1122,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        },
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        }
+      ],
+      "id": "F18",
+      "scope": "完整移交",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 13935,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qualification.json",
+          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "id": "F19",
+      "scope": "资格",
+      "status": "PASS"
+    }
+  ]
+}

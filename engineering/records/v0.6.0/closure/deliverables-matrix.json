@@ -1,167 +1,1395 @@
 {
-  "scope": "F18 冻结前计划，工件交接时从实际文件重算。",
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "scope": "两组承诺指向同一套实际文件。candidate 在冻结源码树内，repository 在工程交接树内，handoff 在交接包根目录。各组摘要表覆盖相应资产。整包 SHA256SUMS 在所有记录封存后生成，外层摘要单列。",
   "assets": [
     {
       "id": 1,
-      "item": "完整源码候选。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "完整源码候选",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "source/xplat-v0.6.0-source.tar.gz",
+          "bytes": 6614238,
+          "sha256": "47235da9d07693ca407a11bf6a832570057a82ff57dd9d9afcdb27dd17a4f95d"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/source-inventory.json",
+          "bytes": 143262,
+          "sha256": "afb013b6e2094d103fc5fb15814f8c51ff2b104a875913d4b9d3d196a7e15151"
+        }
+      ]
     },
     {
       "id": 2,
-      "item": "Python Wheel。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Python Wheel",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat_engine-0.6.0-py3-none-any.whl",
+          "bytes": 3206084,
+          "sha256": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb"
+        }
+      ]
     },
     {
       "id": 3,
-      "item": "Source Distribution。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Source Distribution",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat_engine-0.6.0.tar.gz",
+          "bytes": 2995063,
+          "sha256": "2dc96b1ee9f788cf3f9e75f9a19004db5c5e0471e48d9facbc1bf0816a13361e"
+        }
+      ]
     },
     {
       "id": 4,
-      "item": "Platform Bundle。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Platform Bundle",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat-platform-0.6.0.tar.gz",
+          "bytes": 2845682,
+          "sha256": "b2aaad40087bc102aa6e8c4e6400863e87e5549118f58d469fd4f95e90361988"
+        }
+      ]
     },
     {
       "id": 5,
-      "item": "独立 C SDK。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "独立 C SDK",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat-sdk-0.6.0.tar.gz",
+          "bytes": 22628,
+          "sha256": "55235ade3a81869b325a8833a23a08de76f3085be713846a083006c0915b7c88"
+        }
+      ]
     },
     {
       "id": 6,
-      "item": "ESP-IDF Component SDK。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "ESP-IDF Component SDK",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-idf-sdk-0.6.0.zip",
+          "bytes": 20846,
+          "sha256": "616170ea2265e7935f06f02ffb2e63460a66f73971bd3a75ce71c1bac618a40d"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_idf_sdk.py",
+          "bytes": 5657,
+          "sha256": "25f38a8c73f58eec1780bce6c4769c922d4759197ddae6c957e38ea8717c161a"
+        }
+      ]
     },
     {
       "id": 7,
-      "item": "九芯片 Firmware Archive。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "九芯片 Firmware Archive",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-firmware-0.6.0.zip",
+          "bytes": 52717506,
+          "sha256": "2a1d60c42f2a8ccc15b9fc0fb87e2cd37af1ece1d7b3b67f01db3d1b44834e6b"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "bytes": 129742,
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ]
     },
     {
       "id": 8,
-      "item": "ESP 专项 Evidence Archive。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "ESP 专项 Evidence Archive",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-evidence-0.6.0.zip",
+          "bytes": 58119,
+          "sha256": "95388f83da982fa64c3dfb569657650d474a3640be86a6c4c1277180c4342e32"
+        },
+        {
+          "location": "handoff",
+          "path": "general/xplat-v0.6.0-verification.zip",
+          "bytes": 168320,
+          "sha256": "25bb5fa89b0e00337e08fd5bdb661faead8adf58a3716af9af6dfb3069eea6bb"
+        }
+      ]
     },
     {
       "id": 9,
-      "item": "Robot Lab 产品包。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Robot Lab 产品包",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/robot-lab-0.3.1.zip",
+          "bytes": 627227,
+          "sha256": "b7f7c6bda7eb01c51fb9ac5229cdadb910d9a34231a0e5e39eb311e01a107827"
+        }
+      ]
     },
     {
       "id": 10,
-      "item": "ESP Robot Gateway 产品包。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "ESP Robot Gateway 产品包",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/esp-robot-gateway-0.6.0.zip",
+          "bytes": 19358847,
+          "sha256": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "bytes": 32411,
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway-ota.json",
+          "bytes": 30837,
+          "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/observations/gateway-ota/media.tar.xz",
+          "bytes": 608168,
+          "sha256": "6422d98c7f92c6199dccd63e72ac38962ac2fda4ffefa38c45cd3ec739cad510"
+        }
+      ]
     },
     {
       "id": 11,
-      "item": "SDK 和依赖恢复清单。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "SDK 和依赖恢复清单",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/guides/sdk-install.md",
+          "bytes": 9557,
+          "sha256": "43220d67895d5cf4a01f1cff82506c68d380a32d166e61659a075d89d7021a03"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/prepare-idf55.py",
+          "bytes": 10614,
+          "sha256": "881fc5435bfbd06a6685362a367962015eeb3e9b512546d3f18f97e4f58b6f19"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/esp-idf-tools.json",
+          "bytes": 529,
+          "sha256": "fe6be04d4ac98d1d9caa45652525a821d84eded5075a778addb6a4d38c89053c"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/managed-components.json",
+          "bytes": 174,
+          "sha256": "b09ecf1b3bf6c347b6f4aed34705e3b26bbf7c06a7ee469815c4c4816e9cc365"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/esp-idf-python312-ubuntu24.txt",
+          "bytes": 15313,
+          "sha256": "82b9e1c7dc72026add4bbed076d59243cf1a1abf098371f6e77dded8a14aaf70"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/esp-idf55-extra-python312-linux.txt",
+          "bytes": 955,
+          "sha256": "500a72acd8be806231e37d022c1675e9980969a5ac5728007fe714f9b8567c4b"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/zephyr-python312-ubuntu24.txt",
+          "bytes": 10200,
+          "sha256": "1c74ecbd48d8322bdf2d95ccfc500386f32c95294fc8544dcd9e40284ee83f2b"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/release-python.txt",
+          "bytes": 1414,
+          "sha256": "5050b9d3b5a4cb62e0517b4c8fab8cf5cccb67fbb228704c96fe2827261a1d28"
+        },
+        {
+          "location": "candidate",
+          "path": "platform/dependencies/upstream.lock.json",
+          "bytes": 3805,
+          "sha256": "7498b9a1492d19940f7f947e4c69959e9fd9d5e88ef5d3c717d13c0b7099bb62"
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-managed-recovery-0.6.0.zip",
+          "bytes": 20550,
+          "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "bytes": 13149,
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        }
+      ]
     },
     {
       "id": 12,
-      "item": "自动化测试体系。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "自动化测试体系",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "engineering/ci/check.sh",
+          "bytes": 1901,
+          "sha256": "b3511c2418860167091e39447e7a65e5101baccbc4b7493917fb7e814e964e62"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/flagship.py",
+          "bytes": 9831,
+          "sha256": "cae0ec6d45ae4db2a1a7ca2d4449bc617dca3b7b7c5b2a9fc0c27cd040dcf7c8"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_idf_devices.py",
+          "bytes": 10761,
+          "sha256": "220628440563902d842f1e2c1c9e3709c8d67983e64410462f6cab4560495347"
+        },
+        {
+          "location": "candidate",
+          "path": "products/esp-robot-gateway/tests/acceptance.py",
+          "bytes": 8815,
+          "sha256": "c61e9dd127934e3e70dcf438487d9c15699571ba8419cd65eed947518f4104b8"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/serial.sh",
+          "bytes": 690,
+          "sha256": "10d7c2823ada2a9e6827254787873b76f7150085cf531c9134c1891156d3b586"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "bytes": 1215,
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        }
+      ]
     },
     {
       "id": 13,
-      "item": "烧录及调试软件工具。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "烧录及调试软件工具",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/build/station.py",
+          "bytes": 13112,
+          "sha256": "870ebcbb08d464a146249e1ed6e7042e36f6364fec3c4897d7d300a6291e490d"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/cli/station.py",
+          "bytes": 1355,
+          "sha256": "00f92859ec653880d4598de4e1a85d2dc9fc9be09066e0547a63b44baf4ba8e0"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-station.md",
+          "bytes": 6395,
+          "sha256": "5fb6235cb210d3a5104efec073a5339233b899ac8c66162486e0257d7b59e70f"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "bytes": 17468,
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        }
+      ]
     },
     {
       "id": 14,
-      "item": "现有 HIL 软件工程入口和未来工位说明。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "现有 HIL 软件工程入口和未来工位说明",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "engineering/scripts/serial_capture.py",
+          "bytes": 12956,
+          "sha256": "2a7988a786c1bc69d4fd0bc6c9dea05dc7424cd48b07db35a9e409e92ea57879"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/scripts/serial_identity.py",
+          "bytes": 4935,
+          "sha256": "3811fcf05c403d6bbd1eec1b90df5d02d6bb0014d9d0ce588c9030c1b3a2c4c4"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/bench/serial-fixture.template.json",
+          "bytes": 291,
+          "sha256": "4dee5c9f3aa0eb4697f6c5ae7d73f7967f9ca28e13ad5f96a247297e3d369120"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/engineering/serial-bench.md",
+          "bytes": 6579,
+          "sha256": "c028573657c210c1c136f427d6f4a2f50f0e8c53627e1e37c34747e3741457f0"
+        },
+        {
+          "location": "candidate",
+          "path": "tests/system/test_serial_identity.py",
+          "bytes": 4429,
+          "sha256": "feb8f93fa8025c7c216f92b5a4936e2fc86a1eb91d86a5b9c4ad2006d76f3aaf"
+        }
+      ]
     },
     {
       "id": 15,
-      "item": "通用 SBOM。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "通用 SBOM",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat-v0.6.0.spdx.json",
+          "bytes": 1386694,
+          "sha256": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95"
+        }
+      ]
     },
     {
       "id": 16,
-      "item": "Native SDK SBOM。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Native SDK SBOM",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-native-0.6.0.spdx.json",
+          "bytes": 372040,
+          "sha256": "3a17ebbff095031dd90a5b85f9716937ee607550fbfc8938cd966d58170c2f81"
+        }
+      ]
     },
     {
       "id": 17,
-      "item": "SHA256SUMS。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "SHA256SUMS",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/SHA256SUMS",
+          "bytes": 902,
+          "sha256": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9"
+        },
+        {
+          "location": "handoff",
+          "path": "native/SHA256SUMS",
+          "bytes": 568,
+          "sha256": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54"
+        }
+      ]
     },
     {
       "id": 18,
-      "item": "完整开发者文档。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "完整开发者文档",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/README.md",
+          "bytes": 4781,
+          "sha256": "ca26c1ed713cc5c8f597e3eaaeefbc72f4a98e7dab28e907d93c7b29ff174f3b"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/documentation/build_docs.py",
+          "bytes": 12449,
+          "sha256": "4dcbc5844dbc262784e0a2ebc8a53c47422b41317ee723a3bb4fea8356229ee2"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "bytes": 1122,
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        }
+      ]
     },
     {
       "id": 19,
-      "item": "Release Notes。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Release Notes",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/release-notes.md",
+          "bytes": 3031,
+          "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/releases/0.6.0.md",
+          "bytes": 3031,
+          "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+        }
+      ]
     },
     {
       "id": 20,
-      "item": "Migration Guide。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Migration Guide",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-idf.md",
+          "bytes": 11184,
+          "sha256": "216e8d7648a4f11812816504eca4d94e21c31566ee6296a6b443adb2044f1beb"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/migrate-to-v05.md",
+          "bytes": 2493,
+          "sha256": "2b741f67320b5c9f4eba53cd7ce41f40233b95bc300d8f4a2496f6cb71332beb"
+        }
+      ]
     },
     {
       "id": 21,
-      "item": "Support Matrix。",
-      "gate": "F18",
-      "status": "IMPLEMENTED"
+      "purpose": "Support Matrix",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/support-matrix.json",
+          "bytes": 9267,
+          "sha256": "2bb99c6c0501f79941c238ec066bb0003a6f0e8eb17897222e7445c78d48ecfd"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/releases/0.6.0.md",
+          "bytes": 3031,
+          "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "bytes": 129742,
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ]
     },
     {
       "id": 22,
-      "item": "Independent Reviewer 报告。",
-      "gate": "F18",
-      "status": "PARTIAL"
+      "purpose": "Independent Reviewer 报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "bytes": 21211,
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/independent/independent-review.zip",
+          "bytes": 527512,
+          "sha256": "c4662b58e9a41fbfe7ca73b6b658a3be3ed5736ea0222fe2322f1686461d5f15"
+        }
+      ]
     },
     {
       "id": 23,
-      "item": "Independent QA 报告。",
-      "gate": "F18",
-      "status": "PARTIAL"
+      "purpose": "Independent QA 报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "bytes": 102426,
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/independent/independent-qa.zip",
+          "bytes": 2273802,
+          "sha256": "a9fa7604bf31340ff3dbe9654823099670456598b6f0f02297fee6cd292ce857"
+        }
+      ]
     },
     {
       "id": 24,
-      "item": "完整缺陷关闭记录。",
-      "gate": "F18",
-      "status": "PARTIAL"
+      "purpose": "完整缺陷关闭记录",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/governance/iteration.json",
+          "bytes": 78952,
+          "sha256": "2cf780fee06d06c5df1ec3500dbae3fb94025fc0b5c5f8bc61814e4b9f993ba4"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/defects.json",
+          "bytes": 165649,
+          "sha256": "17d6f1e7dd93e55af76e2469fc5b6d77a2014ad3727a92b6fd79518effde32a3"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/scheduling.json",
+          "bytes": 5298,
+          "sha256": "02d90d2d057ecbd183b146efaa999b5147d4a18413d96a0bdb27d5c0e3100e66"
+        }
+      ]
     },
     {
       "id": 25,
-      "item": "可复现构建报告。",
-      "gate": "F18",
-      "status": "PARTIAL"
+      "purpose": "可复现构建报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "bytes": 8944,
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/legacy/comparison8.json",
+          "bytes": 8289,
+          "sha256": "dafa59dfbd9c57139419106be43cf36c6ac4fcffb942f8e7123b5ae4c718b407"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/flagship/comparison.json",
+          "bytes": 5486,
+          "sha256": "07e0dba1870911834ed9166b00fa467649c1c8b71af7b5a0b329281846add8bb"
+        }
+      ]
     },
     {
       "id": 26,
-      "item": "最终软件资格矩阵。",
-      "gate": "F18",
-      "status": "PARTIAL"
+      "purpose": "最终软件资格矩阵",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qualification.json",
+          "bytes": 13935,
+          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+        }
+      ]
     },
     {
       "id": 27,
-      "item": "完整工程交接报告。",
-      "gate": "F18",
-      "status": "PARTIAL"
+      "purpose": "完整工程交接报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "docs/releases/0.6.0-software.md",
+          "bytes": 27461,
+          "sha256": "359988e0e4a8b8f70b8afaf197e9d4904709f2f05fc9e83d3d0898aa94a9c868"
+        }
+      ]
+    }
+  ],
+  "original": [
+    {
+      "id": 1,
+      "purpose": "完整 XPlat v0.6.0 源码",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "source/xplat-v0.6.0-source.tar.gz",
+          "bytes": 6614238,
+          "sha256": "47235da9d07693ca407a11bf6a832570057a82ff57dd9d9afcdb27dd17a4f95d"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/source-inventory.json",
+          "bytes": 143262,
+          "sha256": "afb013b6e2094d103fc5fb15814f8c51ff2b104a875913d4b9d3d196a7e15151"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "purpose": "Native SDK Integration Framework",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/decisions/0012-native-sdk-integration.md",
+          "bytes": 3012,
+          "sha256": "9ceec74ae7bf24a9fe23a5a23e6b774e4e7d4c2e23276c435d38794111cb8106"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/specifications/native-sdk.md",
+          "bytes": 7224,
+          "sha256": "69d231d7b6afad1af2cce0316070ce6e9a8539c1031b2b2795aa1cfefb91be5d"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/contract.py",
+          "bytes": 462,
+          "sha256": "31d5628ff00333ce376b028402547cffd2be9a878805e535ba672706cb4e9ec7"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/zephyr.py",
+          "bytes": 1718,
+          "sha256": "34d6235ec32e415f3b840e5bd2f183cd3a9ed2e0ab5f9e1d5e75f4c73e6c15a9"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "purpose": "ESP-IDF Adapter",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/esp_idf.py",
+          "bytes": 5424,
+          "sha256": "b98c693c3d8d5c0ad4f2d845a8a29bb31636b040701f9254c4db2c885dab468b"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/environment.py",
+          "bytes": 3119,
+          "sha256": "6b745b6d8dc7e53d890f26aa849ee3239b7152928f8d15185789c4d13f4f1ac8"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/components.py",
+          "bytes": 8161,
+          "sha256": "3e7ef557ea22d6a711323493f51599526f11ca7fec1a884b0786d0610bb4e81c"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/input_audit.py",
+          "bytes": 8450,
+          "sha256": "58568da65462fa986f1782563cdbf6ac30ad1ef5bece22938d3a4e2b4af7f2b9"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/configuration.py",
+          "bytes": 8546,
+          "sha256": "ef3b7f7fc9335af4615d8b50685b849b400388d7f4803fe36b1e14fa5d817284"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/firmware.py",
+          "bytes": 8534,
+          "sha256": "a4c3aa455b8f840e6bed9583fc6cb7963746f4b6be5366f39f2c8b56f6b976bc"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "purpose": "计划内 ESP32 SoC Hardware Catalog",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_esp_hardware.py",
+          "bytes": 7577,
+          "sha256": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-hardware.md",
+          "bytes": 13811,
+          "sha256": "7a9fed680ffc099408873ffbbe0eaf498026c4cf77d4c694a547ec10c821fe6c"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "bytes": 35699,
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "purpose": "正式参考开发板 Hardware Packages",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "platform/hardware/reference-boards.json",
+          "bytes": 270,
+          "sha256": "32bb7af237490aa35d48a7e7a3efc285a76fbbcb3e585518b23944c9c6b740a7"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/hardware/F3-ef6304a-portable.zip",
+          "bytes": 3309927,
+          "sha256": "1ad46245003d4606c54e5fcbd33575ad76c18dafbc1d69535e9eafddd34ee36d"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "purpose": "多目标工具链和 SDK 环境管理",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/cli/native_sdk.py",
+          "bytes": 1510,
+          "sha256": "e4fa3081fd9e02f3c80e4f5037e85e9f12d75fa2d602f1bc78ea840852c31e90"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/workspace/native_sdk.py",
+          "bytes": 10823,
+          "sha256": "a926e1cd0cf57328872e30b99ff3ac95958e68dfd9310fd96bbcbef79d9e261a"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/toolchain.py",
+          "bytes": 10812,
+          "sha256": "44b7c97149427c55e5ebde663f772795339e3daad5be89bf3c8da9670a4c58d2"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "purpose": "ESP-IDF Runtime 与 Device Providers",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/runtime/provider.json",
+          "bytes": 452,
+          "sha256": "7d2678dc9e45fbb89a0c573f546072fa40dddb9be52607bce7bee35be4265451"
+        },
+        {
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/io/provider.json",
+          "bytes": 1544,
+          "sha256": "b07d8b28a0f705e2d900c73804132cfec2bc9a340b538442788db1fd3d970f22"
+        },
+        {
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/peripherals/provider.json",
+          "bytes": 1035,
+          "sha256": "471cc26f3e78dd69ed550e9efa4e82d5d966e3524d31052e341355d846b8130d"
+        },
+        {
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/p4-av/provider.json",
+          "bytes": 1734,
+          "sha256": "438f5f3c325d704d1354cf2eba88152a20fb8f9ecc1b73a158e4a9d7a5d3034a"
+        },
+        {
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/ota/provider.json",
+          "bytes": 316,
+          "sha256": "5d3178f62b854d6d948e5d02a2c8310ba8b7a836a520e0edf517cc7dba9e636b"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "bytes": 26423,
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "purpose": "Native Component Ecosystem",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/build/idf.py",
+          "bytes": 10983,
+          "sha256": "de7118df1ac926156bad13c3f1ae420667fced6f1a38d94b3d6e8e5868bc0740"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/model/idf.py",
+          "bytes": 12421,
+          "sha256": "f5f382ea3a9c9cad858ed72fae108c0ffae197c1fe2dfb1006efe07ed06dda44"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/managed-qr/project.json",
+          "bytes": 274,
+          "sha256": "61cac09596d5140bda22496f63acf284022598ccf2645bd9cba40d97afa09831"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/managed-touch/project.json",
+          "bytes": 241,
+          "sha256": "f42bb73aad63c974e39f226562b5d94c53fa6cb595795bae4b0df4096583cfa2"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "purpose": "独立 ESP-IDF Component SDK",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-idf-sdk-0.6.0.zip",
+          "bytes": 20846,
+          "sha256": "616170ea2265e7935f06f02ffb2e63460a66f73971bd3a75ce71c1bac618a40d"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_idf_sdk.py",
+          "bytes": 5657,
+          "sha256": "25f38a8c73f58eec1780bce6c4769c922d4759197ddae6c957e38ea8717c161a"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "purpose": "XPlat Python Wheel",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat_engine-0.6.0-py3-none-any.whl",
+          "bytes": 3206084,
+          "sha256": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "purpose": "XPlat Source Distribution",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat_engine-0.6.0.tar.gz",
+          "bytes": 2995063,
+          "sha256": "2dc96b1ee9f788cf3f9e75f9a19004db5c5e0471e48d9facbc1bf0816a13361e"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "purpose": "独立 Platform Bundle",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat-platform-0.6.0.tar.gz",
+          "bytes": 2845682,
+          "sha256": "b2aaad40087bc102aa6e8c4e6400863e87e5549118f58d469fd4f95e90361988"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "purpose": "适用的独立 C SDK",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat-sdk-0.6.0.tar.gz",
+          "bytes": 22628,
+          "sha256": "55235ade3a81869b325a8833a23a08de76f3085be713846a083006c0915b7c88"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "purpose": "SDK 和依赖恢复清单",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/guides/sdk-install.md",
+          "bytes": 9557,
+          "sha256": "43220d67895d5cf4a01f1cff82506c68d380a32d166e61659a075d89d7021a03"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/prepare-idf55.py",
+          "bytes": 10614,
+          "sha256": "881fc5435bfbd06a6685362a367962015eeb3e9b512546d3f18f97e4f58b6f19"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/esp-idf-tools.json",
+          "bytes": 529,
+          "sha256": "fe6be04d4ac98d1d9caa45652525a821d84eded5075a778addb6a4d38c89053c"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/managed-components.json",
+          "bytes": 174,
+          "sha256": "b09ecf1b3bf6c347b6f4aed34705e3b26bbf7c06a7ee469815c4c4816e9cc365"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/esp-idf-python312-ubuntu24.txt",
+          "bytes": 15313,
+          "sha256": "82b9e1c7dc72026add4bbed076d59243cf1a1abf098371f6e77dded8a14aaf70"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/esp-idf55-extra-python312-linux.txt",
+          "bytes": 955,
+          "sha256": "500a72acd8be806231e37d022c1675e9980969a5ac5728007fe714f9b8567c4b"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/zephyr-python312-ubuntu24.txt",
+          "bytes": 10200,
+          "sha256": "1c74ecbd48d8322bdf2d95ccfc500386f32c95294fc8544dcd9e40284ee83f2b"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/ci/release-python.txt",
+          "bytes": 1414,
+          "sha256": "5050b9d3b5a4cb62e0517b4c8fab8cf5cccb67fbb228704c96fe2827261a1d28"
+        },
+        {
+          "location": "candidate",
+          "path": "platform/dependencies/upstream.lock.json",
+          "bytes": 3805,
+          "sha256": "7498b9a1492d19940f7f947e4c69959e9fd9d5e88ef5d3c717d13c0b7099bb62"
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-managed-recovery-0.6.0.zip",
+          "bytes": 20550,
+          "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "bytes": 13149,
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "purpose": "ESP32 参考应用集合",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "examples/native/esp-family/project.json",
+          "bytes": 431,
+          "sha256": "eb39e0e815c33db7bc70fefc53c72db436044ad1fae0270b93340e8399e53d41"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/esp-runtime/project.json",
+          "bytes": 487,
+          "sha256": "901e3247416795b2430e0fb59ab3dff999ce59b3c177ab17713fcad09811828c"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/esp-devices/project.json",
+          "bytes": 1407,
+          "sha256": "de95c91ebd5bb56e76692ff609e1dc912832c37be006da7a6803c4aa1e02b156"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/esp-p4-capture/project.json",
+          "bytes": 526,
+          "sha256": "682a0ed8293a04a983f30cff939e432affdd53e28a6b55da93ddfbd64c21eca1"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/esp32s3/project.json",
+          "bytes": 437,
+          "sha256": "b8b42c39017231f777edc7a6c0ee4290c5bb83bb0589cbcb6edb83caba80769c"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/esp32s3-ota/check.py",
+          "bytes": 16854,
+          "sha256": "4bd50100b2cfe41681aca967e4ab626702ae53f6f7979d388baa65299824f904"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/native/esp-family/main/frame.cpp",
+          "bytes": 916,
+          "sha256": "34af524d65e6bad6cb1d27828f73efa9d7bc32bb285afc7e726ff7b42f91ab1d"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "purpose": "ESP-Robot-Gateway 旗舰参考产品",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/esp-robot-gateway-0.6.0.zip",
+          "bytes": 19358847,
+          "sha256": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "bytes": 32411,
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway-ota.json",
+          "bytes": 30837,
+          "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/observations/gateway-ota/media.tar.xz",
+          "bytes": 608168,
+          "sha256": "6422d98c7f92c6199dccd63e72ac38962ac2fda4ffefa38c45cd3ec739cad510"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "purpose": "原有 Robot Lab 回归交付",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/robot-lab-0.3.1.zip",
+          "bytes": 627227,
+          "sha256": "b7f7c6bda7eb01c51fb9ac5229cdadb910d9a34231a0e5e39eb311e01a107827"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "purpose": "Firmware Artifact Sets",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-firmware-0.6.0.zip",
+          "bytes": 52717506,
+          "sha256": "2a1d60c42f2a8ccc15b9fc0fb87e2cd37af1ece1d7b3b67f01db3d1b44834e6b"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "bytes": 129742,
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "purpose": "多目标资格验证包",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-evidence-0.6.0.zip",
+          "bytes": 58119,
+          "sha256": "95388f83da982fa64c3dfb569657650d474a3640be86a6c4c1277180c4342e32"
+        },
+        {
+          "location": "handoff",
+          "path": "general/xplat-v0.6.0-verification.zip",
+          "bytes": 168320,
+          "sha256": "25bb5fa89b0e00337e08fd5bdb661faead8adf58a3716af9af6dfb3069eea6bb"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "purpose": "完整自动化测试体系",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "engineering/ci/check.sh",
+          "bytes": 1901,
+          "sha256": "b3511c2418860167091e39447e7a65e5101baccbc4b7493917fb7e814e964e62"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/ci/flagship.py",
+          "bytes": 9831,
+          "sha256": "cae0ec6d45ae4db2a1a7ca2d4449bc617dca3b7b7c5b2a9fc0c27cd040dcf7c8"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_idf_devices.py",
+          "bytes": 10761,
+          "sha256": "220628440563902d842f1e2c1c9e3709c8d67983e64410462f6cab4560495347"
+        },
+        {
+          "location": "candidate",
+          "path": "products/esp-robot-gateway/tests/acceptance.py",
+          "bytes": 8815,
+          "sha256": "c61e9dd127934e3e70dcf438487d9c15699571ba8419cd65eed947518f4104b8"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/serial.sh",
+          "bytes": 690,
+          "sha256": "10d7c2823ada2a9e6827254787873b76f7150085cf531c9134c1891156d3b586"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "bytes": 1215,
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "purpose": "HIL 工位及测试工程",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/build/station.py",
+          "bytes": 13112,
+          "sha256": "870ebcbb08d464a146249e1ed6e7042e36f6364fec3c4897d7d300a6291e490d"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/cli/station.py",
+          "bytes": 1355,
+          "sha256": "00f92859ec653880d4598de4e1a85d2dc9fc9be09066e0547a63b44baf4ba8e0"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-station.md",
+          "bytes": 6395,
+          "sha256": "5fb6235cb210d3a5104efec073a5339233b899ac8c66162486e0257d7b59e70f"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "bytes": 17468,
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/scripts/serial_capture.py",
+          "bytes": 12956,
+          "sha256": "2a7988a786c1bc69d4fd0bc6c9dea05dc7424cd48b07db35a9e409e92ea57879"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/scripts/serial_identity.py",
+          "bytes": 4935,
+          "sha256": "3811fcf05c403d6bbd1eec1b90df5d02d6bb0014d9d0ce588c9030c1b3a2c4c4"
+        },
+        {
+          "location": "candidate",
+          "path": "examples/bench/serial-fixture.template.json",
+          "bytes": 291,
+          "sha256": "4dee5c9f3aa0eb4697f6c5ae7d73f7967f9ca28e13ad5f96a247297e3d369120"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/engineering/serial-bench.md",
+          "bytes": 6579,
+          "sha256": "c028573657c210c1c136f427d6f4a2f50f0e8c53627e1e37c34747e3741457f0"
+        },
+        {
+          "location": "candidate",
+          "path": "tests/system/test_serial_identity.py",
+          "bytes": 4429,
+          "sha256": "feb8f93fa8025c7c216f92b5a4936e2fc86a1eb91d86a5b9c4ad2006d76f3aaf"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "purpose": "SBOM",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/xplat-v0.6.0.spdx.json",
+          "bytes": 1386694,
+          "sha256": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95"
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-native-0.6.0.spdx.json",
+          "bytes": 372040,
+          "sha256": "3a17ebbff095031dd90a5b85f9716937ee607550fbfc8938cd966d58170c2f81"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "purpose": "SHA256SUMS",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "general/SHA256SUMS",
+          "bytes": 902,
+          "sha256": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9"
+        },
+        {
+          "location": "handoff",
+          "path": "native/SHA256SUMS",
+          "bytes": 568,
+          "sha256": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "purpose": "完整开发者文档",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/README.md",
+          "bytes": 4781,
+          "sha256": "ca26c1ed713cc5c8f597e3eaaeefbc72f4a98e7dab28e907d93c7b29ff174f3b"
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/documentation/build_docs.py",
+          "bytes": 12449,
+          "sha256": "4dcbc5844dbc262784e0a2ebc8a53c47422b41317ee723a3bb4fea8356229ee2"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "bytes": 1122,
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        },
+        {
+          "location": "handoff",
+          "path": "general/release-notes.md",
+          "bytes": 3031,
+          "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/releases/0.6.0.md",
+          "bytes": 3031,
+          "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-idf.md",
+          "bytes": 11184,
+          "sha256": "216e8d7648a4f11812816504eca4d94e21c31566ee6296a6b443adb2044f1beb"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/migrate-to-v05.md",
+          "bytes": 2493,
+          "sha256": "2b741f67320b5c9f4eba53cd7ce41f40233b95bc300d8f4a2496f6cb71332beb"
+        },
+        {
+          "location": "handoff",
+          "path": "general/support-matrix.json",
+          "bytes": 9267,
+          "sha256": "2bb99c6c0501f79941c238ec066bb0003a6f0e8eb17897222e7445c78d48ecfd"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/releases/0.6.0.md",
+          "bytes": 3031,
+          "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "bytes": 129742,
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "purpose": "最终架构审查报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture.md",
+          "bytes": 5338,
+          "sha256": "d43ae086922afb3acf92743de97ac2b6cb35fde56fe48d09da0afe6a8ae01153"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture-surface.json",
+          "bytes": 6902,
+          "sha256": "4abff864eb48fa16fcf3d7a99f39d0f6d0712604368326acb7ffee0a9a69006f"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/decisions/0013-software-qualification.md",
+          "bytes": 2400,
+          "sha256": "0b60c5ba34bc56b70e166f29f92493d8086a9554adfacd38a431cd3180f687a2"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "purpose": "独立 Reviewer 报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "bytes": 21211,
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/independent/independent-review.zip",
+          "bytes": 527512,
+          "sha256": "c4662b58e9a41fbfe7ca73b6b658a3be3ed5736ea0222fe2322f1686461d5f15"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "purpose": "独立 QA 报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "bytes": 102426,
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/independent/independent-qa.zip",
+          "bytes": 2273802,
+          "sha256": "a9fa7604bf31340ff3dbe9654823099670456598b6f0f02297fee6cd292ce857"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "purpose": "缺陷与风险台账",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/governance/iteration.json",
+          "bytes": 78952,
+          "sha256": "2cf780fee06d06c5df1ec3500dbae3fb94025fc0b5c5f8bc61814e4b9f993ba4"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/defects.json",
+          "bytes": 165649,
+          "sha256": "17d6f1e7dd93e55af76e2469fc5b6d77a2014ad3727a92b6fd79518effde32a3"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/scheduling.json",
+          "bytes": 5298,
+          "sha256": "02d90d2d057ecbd183b146efaa999b5147d4a18413d96a0bdb27d5c0e3100e66"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "bytes": 13149,
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "purpose": "发行准备及资格报告",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qualification.json",
+          "bytes": 13935,
+          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "purpose": "最终工程交接清单",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "docs/releases/0.6.0-software.md",
+          "bytes": 27461,
+          "sha256": "359988e0e4a8b8f70b8afaf197e9d4904709f2f05fc9e83d3d0898aa94a9c868"
+        }
+      ]
     }
   ]
 }

@@ -22,7 +22,8 @@ python3 -m unittest discover -s tests -t . -p test_docs.py -v
 
 ## 版本与历史资料
 
-- [v0.6.0 内部工程交接](releases/0.6.0-delivery.md)列出九款芯片的实际构建、资源和资格边界。
+- [v0.6.0 软件工程交接](releases/0.6.0-software.md)汇集最终程序、九芯片实测、独立签收、资产身份与发行边界。
+- [v0.6.0 早期内部交接](releases/0.6.0-delivery.md)保留 `4a91357` 和 `fc3668c` 的历史结果。
 - [v0.6.0 原生 SDK 与 Espressif](releases/0.6.0.md)列出板修订、工具和验证边界。参阅[安装说明](guides/sdk-install.md)、[组件接入与迁移](guides/esp-idf.md)、[工件规范](specifications/native-sdk.md)。
 - [v0.5.0 架构收敛](releases/0.5.0.md)和[迁移指南](guides/migrate-to-v05.md)说明该版本的布局、输入与工程入口。[工程交付报告](releases/0.5.0-delivery.md)链接同修订的复验和工件清单。
 - [v0.5.0 独立终审](releases/0.5.0-final-audit.md)记录修复后候选、396 项实际测试、双冷构建资产和正式发行条件。
