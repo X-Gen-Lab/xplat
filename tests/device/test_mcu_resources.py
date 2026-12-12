@@ -130,6 +130,8 @@ class ResourceOwnership(unittest.TestCase):
         for offset, error in [(32767, "erase boundary"), (16384, "physical overlap"), (409600, "bytes")]:
             with self.assertRaisesRegex(ValueError, error):
                 resolve(G4, [boot, dict(app, requires=dict(app["requires"], offset=offset))])
+        with self.assertRaisesRegex(ValueError, "linked image layout"):
+            resolve(G4, [boot], target={"source_sdk": {}})
         with self.assertRaisesRegex(ValueError, "cannot execute"):
             resolve("stm32f407vg-ref", [dict(boot, requires=dict(boot["requires"], bank="ccm"))])
         with self.assertRaisesRegex(ValueError, "invalid execution security"):

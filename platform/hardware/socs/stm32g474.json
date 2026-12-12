@@ -232,6 +232,7 @@
   },
   "controllers": [
     "adc.ADC1",
+    "adc.ADC2",
     "spi.SPI1",
     "i2c.I2C1",
     "rtc.RTC",
@@ -242,7 +243,8 @@
   ],
   "capabilities": {
     "nvic_priority_bits": 4,
-    "cmsis_device": "STM32G474xx"
+    "cmsis_device": "STM32G474xx",
+    "adc_timer_ip": "g4-v1"
   },
   "dma_mux": {
     "dmamux1": {

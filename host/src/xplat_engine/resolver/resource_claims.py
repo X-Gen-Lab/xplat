@@ -61,6 +61,7 @@ def reserve(node, name, owner, frequency, allocations, timer_bases):
 
 def reserve_window(model, target, claim, windows, at, *, controller=None):
     """Allocate a physical interval. Bus aliases may have different DMA access rights."""
+    require("source_sdk" not in target, f"{at}: source SDK windows must come from the linked image layout")
     opts = claim.get("requires")
     fields(opts, ("bank", "offset", "bytes"), ("width", "cache") if controller else ("execute",), at)
     bank = name(opts["bank"], at)
