@@ -1,6 +1,43 @@
 #include "xp_connection.h"
 #include <stddef.h>
 
+bool xp_endpoint_valid(const char* host, bool ipv4_only) {
+    unsigned length = 0, label = 0, labels = 1, octet = 0;
+    bool numeric = true, valid_ipv4 = true;
+    if (!host || !*host)
+        return false;
+    for (; host[length]; ++length) {
+        char c = host[length];
+        if (length >= 253)
+            return false;
+        if (c == '.') {
+            if (!label || host[length - 1] == '-')
+                return false;
+            ++labels;
+            octet = label = 0;
+            continue;
+        }
+        if (++label > 63)
+            return false;
+        if (c >= '0' && c <= '9') {
+            if (label > 3 || (label > 1 && octet == 0))
+                valid_ipv4 = false;
+            if (valid_ipv4) {
+                octet = octet * 10u + (unsigned)(c - '0');
+                if (octet > 255)
+                    valid_ipv4 = false;
+            }
+        } else {
+            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                  (c == '-' && label != 1)))
+                return false;
+            numeric = false;
+        }
+    }
+    return label && host[length - 1] != '-' &&
+           (numeric ? valid_ipv4 && labels == 4 : !ipv4_only);
+}
+
 bool xp_connection_init(xp_connection* link, uint32_t timeout_ms,
                         uint32_t initial_ms, uint32_t maximum_ms) {
     if (link == NULL || !timeout_ms || timeout_ms > INT32_MAX || !initial_ms ||

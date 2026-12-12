@@ -14,15 +14,15 @@ import time
 from model_support import check, check_generation, load_probe
 
 
-def config(timeout):
-    body = struct.pack(">2sHH", b"G\x01", timeout, 8883)
+def config(timeout, version=1):
+    body = struct.pack(">cBHH", b"G", version, timeout, 8883)
     return body + struct.pack(">H", crc_hqx(body, 0xffff))
 
 
 def generate(tool, folder, size, data):
     csv = folder / "settings.csv"
     csv.write_text("key,type,encoding,value\nxplat-robot,namespace,,\n"
-                   f"config,data,hex2bin,{data.hex()}\n")
+                   + (f"config,data,hex2bin,{data.hex()}\n" if isinstance(data, bytes) else data))
     subprocess.run([sys.executable, tool, "generate", csv.name, "nvs.bin", str(size)],
                    cwd=folder, timeout=30, capture_output=True, check=True)
     image = (folder / "nvs.bin").read_bytes()
@@ -48,7 +48,7 @@ def boot(model, args, flash, console, expected):
                         check(re.fullmatch(r"Gateway heap=\d+ minimum=\d+ stack_free=\d+", lines[1]),
                               "missing runtime diagnostics")
                     else:
-                        check(lines[1] == "Gateway stopped network=0 io=0", f"failed to release {lines}")
+                        check(lines[1] == "Gateway stopped network=0 io=0 loop=0 nvs=0", f"failed to release {lines}")
                     model.finish_model(process)
                     return lines
                 check(process.poll() is None and time.monotonic() < finish, f"startup failed {log[-500:]}")
@@ -81,7 +81,14 @@ def run(args, folder):
             ("reboot", None, "Gateway ready nodes=3 timeout=3000"),
             ("provisioned", config(777), "Gateway ready nodes=3 timeout=777"),
             ("bad-crc", config(777)[:-1] + bytes([config(777)[-1] ^ 1]), "Gateway startup=265 trial=0"),
-            ("short", config(777)[:-1], "Gateway startup=265 trial=0"),
+            ("short", config(777)[:-1], "Gateway startup=260 trial=0"),
+            ("oversize", config(777) + b"a", "Gateway startup=4364 trial=0"),
+            ("future-version", config(777, 2), "Gateway startup=266 trial=0"),
+            ("wrong-type", "config,data,string,invalid\n", "Gateway startup=4355 trial=0"),
+            ("malformed-host", "broker,data,string,tcp://name\n", "Gateway startup=258 trial=0"),
+            ("orphan-udp", "udp,data,string,127.0.0.1\n", "Gateway startup=258 trial=0"),
+            ("malformed-udp", "broker,data,string,localhost\nudp,data,string,0.0.0.300\n",
+             "Gateway startup=258 trial=0"),
             ("invalid-timeout", config(99), "Gateway startup=265 trial=0")]:
         if record is not None:
             staged = factory.copy()

@@ -98,6 +98,24 @@ class GatewaySystem(unittest.TestCase):
                 self.assertEqual(subprocess.run(cmd + ["0"]).returncode, 2)
                 self.assertEqual(self.config.read_bytes(), saved)
                 with self.serve():
+                    self.wait_status(collector=0, min_failures=1)
+                    self.submit(2, 2, 1, 90)
+                    self.wait_status(collector=0, pending=2)
+                    self.wait_status(online=0, expired=1, pending=0)
+                    collector.listen()
+                    with collector.accept()[0] as resumed:
+                        resumed.settimeout(3)
+                        self.submit(2, 2, 2, 91)
+                        with resumed.makefile("rb") as lines:
+                            self.assertEqual(json.loads(lines.readline())["sequence"], 2)
+                # Rebind the same port without listening to force a fresh dial failure.
+                collector.close()
+                collector = socket.socket()
+                self.addCleanup(collector.close)
+                collector.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                collector.bind(("127.0.0.1", int(cmd[-1])))
+                collector.settimeout(3)
+                with self.serve():
                     self.wait_status(collector=0, timeout_ms=500, min_failures=1)
                     self.submit(1, 7, 1, 130)
                     self.submit(1, 7, 2, 126)

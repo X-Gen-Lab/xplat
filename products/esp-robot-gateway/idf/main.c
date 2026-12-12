@@ -4,12 +4,14 @@
 #include "gateway.h"
 #include "nvs_flash.h"
 #include "soc/soc_caps.h"
+#include "xp_connection.h"
 #include "xp_devices.h"
 #include "xp_idf_network.h"
 #include "xp_idf_ota.h"
 #include "xp_idf_runtime.h"
 #include <inttypes.h>
 #include <stdio.h>
+#include <string.h>
 
 enum {
     SERIAL_IDLE_MS = 100,
@@ -24,10 +26,25 @@ typedef struct {
     uint8_t payload[ROBOT_PAYLOAD], reply[ROBOT_MAX_WIRE];
     size_t sent, pending;
     uint32_t last_rx;
-    bool armed, network, broker;
+    bool armed, network, broker, nvs, loop;
     char host[254];
     char udp[16];
 } gateway_task;
+
+static esp_err_t optional_host(nvs_handle_t store, const char* key, char* field,
+                               size_t capacity, bool ipv4) {
+    size_t length = capacity;
+    esp_err_t result = nvs_get_str(store, key, field, &length);
+    if (result == ESP_ERR_NVS_NOT_FOUND) {
+        field[0] = 0;
+        return ESP_OK;
+    }
+    if (result != ESP_OK)
+        return result;
+    return length == strlen(field) + 1 && xp_endpoint_valid(field, ipv4)
+               ? ESP_OK
+               : ESP_ERR_INVALID_ARG;
+}
 
 static esp_err_t load_config(gateway_task* task) {
     nvs_handle_t store;
@@ -37,6 +54,16 @@ static esp_err_t load_config(gateway_task* task) {
     esp_err_t result = nvs_open("xplat-robot", NVS_READWRITE, &store);
     if (result != ESP_OK)
         return result;
+    result =
+        optional_host(store, "broker", task->host, sizeof task->host, false);
+    if (result == ESP_OK)
+        result = optional_host(store, "udp", task->udp, sizeof task->udp, true);
+    if (result == ESP_OK && task->udp[0] && !task->host[0])
+        result = ESP_ERR_INVALID_ARG;
+    if (result != ESP_OK) {
+        nvs_close(store);
+        return result;
+    }
     result = nvs_get_blob(store, "config", record, &length);
     if (result == ESP_ERR_NVS_NOT_FOUND) {
         /* Initialize once, never replace a corrupt or unreadable record. */
@@ -51,21 +78,13 @@ static esp_err_t load_config(gateway_task* task) {
             result = nvs_get_blob(store, "config", record, &length);
         }
     }
+    if (result == ESP_OK && length != sizeof record)
+        result = ESP_ERR_INVALID_SIZE;
+    if (result == ESP_OK && record[0] == 'G' && record[1] != 1)
+        result = ESP_ERR_INVALID_VERSION;
     if (result == ESP_OK && (!robot_config_read(&config, record, length) ||
                              !robot_gateway_init(&task->gateway, config)))
         result = ESP_ERR_INVALID_CRC;
-    if (result == ESP_OK) {
-        length = sizeof task->host;
-        result = nvs_get_str(store, "broker", task->host, &length);
-        if (result == ESP_ERR_NVS_NOT_FOUND)
-            result = ESP_OK;
-    }
-    if (result == ESP_OK) {
-        length = sizeof task->udp;
-        result = nvs_get_str(store, "udp", task->udp, &length);
-        if (result == ESP_ERR_NVS_NOT_FOUND)
-            result = ESP_OK;
-    }
     nvs_close(store);
     return result;
 }
@@ -160,8 +179,10 @@ static esp_err_t start(gateway_task* task) {
         !xplat_link_init(&task->rx, task->payload, sizeof task->payload))
         return ESP_FAIL;
     esp_err_t result = nvs_flash_init();
-    if (result == ESP_OK)
+    if (result == ESP_OK) {
+        task->nvs = true;
         result = load_config(task);
+    }
     if (result != ESP_OK)
         return result;
     if (!xp_devices_init())
@@ -171,10 +192,14 @@ static esp_err_t start(gateway_task* task) {
         if (result == ESP_OK)
             result = esp_event_loop_create_default();
         if (result == ESP_OK) {
+            task->loop = true;
 #if SOC_WIFI_SUPPORTED && CONFIG_ESP_WIFI_ENABLED
             const bool station = true;
 #else
             const bool station = false;
+            /* Without an external owner no IP interface can ever appear. */
+            if (!esp_netif_get_default_netif())
+                return ESP_ERR_NOT_SUPPORTED;
 #endif
             result = xp_idf_network_start(
                 task->host, task->gateway.config.collector_port, station);
@@ -203,5 +228,12 @@ void app_main(void) {
     }
     esp_err_t network = xp_idf_network_stop();
     esp_err_t io = xp_idf_io_release_all();
-    printf("Gateway stopped network=%d io=%d\n", network, io);
+    esp_err_t loop = task.loop && network == ESP_OK
+                         ? esp_event_loop_delete_default()
+                         : ESP_OK;
+    esp_err_t nvs = task.nvs && network == ESP_OK && loop == ESP_OK
+                        ? nvs_flash_deinit()
+                        : ESP_OK;
+    printf("Gateway stopped network=%d io=%d loop=%d nvs=%d\n", network, io,
+           loop, nvs);
 }

@@ -25,7 +25,7 @@ typedef struct {
     robot_gateway gateway;
     xp_connection connection;
     int listener, collector;
-    unsigned dirty;
+    unsigned dirty, next;
     robot_sample sending;
     char line[160];
     size_t sent, length;
@@ -124,11 +124,12 @@ static void connect_collector(server* s, uint32_t now) {
 
 static void flush(server* s, uint32_t now) {
     if (!s->length) {
-        unsigned index = 0;
-        while (index < ROBOT_NODES && !(s->dirty & (1u << index)))
-            ++index;
-        if (index == ROBOT_NODES)
+        if (!s->dirty)
             return;
+        unsigned index = s->next;
+        while (!(s->dirty & (1u << index)))
+            index = (index + 1) % ROBOT_NODES;
+        s->next = (index + 1) % ROBOT_NODES;
         robot_sample sample = s->gateway.nodes[index].sample;
         int count = snprintf(s->line, sizeof s->line,
                              "{\"node\":%u,\"boot\":%u,\"sequence\":%" PRIu32
@@ -292,8 +293,18 @@ static int serve(server* s) {
             return 1;
         uint32_t now = now_ms();
         unsigned expired = robot_expire(&s->gateway, now);
-        if (expired)
+        if (expired) {
             fprintf(stderr, "heartbeat timeout mask=%u\n", expired);
+            /* Never replay expired telemetry to a recovering collector.
+             * A partial record must end with EOF, not the next node's line. */
+            s->dirty &= ~expired;
+            if (s->length && (expired & (1u << (s->sending.node - 1)))) {
+                if (s->sent)
+                    disconnect(s, ETIMEDOUT, now);
+                else
+                    s->length = 0;
+            }
+        }
         outbound(s, fds[1].revents, now);
         if (fds[0].revents & POLLIN)
             inbound(s, now);

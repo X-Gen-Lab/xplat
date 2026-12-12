@@ -3,6 +3,31 @@
 #include <stdio.h>
 
 int main(void) {
+    assert(!xp_endpoint_valid(NULL, false));
+    assert(xp_endpoint_valid("localHost", false));
+    assert(xp_endpoint_valid("a-b.c2", false));
+    assert(!xp_endpoint_valid("a-b.c2", true));
+    assert(xp_endpoint_valid("10.0.2.2", true));
+    assert(xp_endpoint_valid("255.255.255.255", false));
+    const char* invalid[] = {"",
+                             "a.",
+                             "-a",
+                             "a..b",
+                             "a.b-",
+                             "a b",
+                             "a/b",
+                             "u@host",
+                             "tcp://a",
+                             "h:8",
+                             "256.1.0.1",
+                             "01.2.3.4",
+                             "1.2.3",
+                             "0x7f.0.0.1.",
+                             "12.13.14.15.16",
+                             "0123456789012345678901234567890123456789012345678"
+                             "901234567890123.test"};
+    for (unsigned i = 0; i < sizeof invalid / sizeof *invalid; ++i)
+        assert(!xp_endpoint_valid(invalid[i], false));
     xp_connection link;
     const uint32_t base = UINT32_MAX - 10;
     uint32_t first, second;

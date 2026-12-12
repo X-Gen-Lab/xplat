@@ -19,11 +19,15 @@ typedef struct {
 } xp_idf_network_status;
 
 /** \brief Start an asynchronous MQTT-over-TLS session. Keep the validated
- * DNS name and caller-owned network alive through stop. Startup and stop
- * may block on SDK lifecycle calls. Retry stop after a release error.
+ * DNS or dotted IPv4 address and caller-owned network alive through stop.
+ * Startup and stop may block on SDK lifecycle calls. Retry stop after a release
+ * error.
  */
 esp_err_t xp_idf_network_start(const char* host, uint16_t port, bool station);
-/** \brief Service link events from the owner at least every 100 ms. */
+/** \brief Service link events from the owner at least every 100 ms.
+ * External mode observes the caller's default IPv4 netif separately from
+ * MQTT. Keep that interface alive during calls. A new session resets counts.
+ */
 xp_idf_network_status xp_idf_network_step(uint32_t now);
 /** \brief Enqueue a borrowed binary record, copied before return. QoS 1
  * enqueue does not imply acknowledgement. Report offline and backpressure.

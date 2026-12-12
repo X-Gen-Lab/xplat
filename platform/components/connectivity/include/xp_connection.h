@@ -25,6 +25,11 @@ typedef struct {
     int error;
 } xp_connection;
 
+/** \brief Accept a bounded ASCII DNS host or canonical dotted IPv4 address.
+ * Set ipv4_only for datagrams. No scheme, credentials, port or trailing dot.
+ */
+bool xp_endpoint_valid(const char* host, bool ipv4_only);
+
 /** \brief Reject zero, inverted or >INT32_MAX durations without modifying link.
  * Reinitialization requires releasing the previous driver and draining events.
  */

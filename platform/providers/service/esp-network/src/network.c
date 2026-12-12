@@ -2,6 +2,7 @@
 #include "esp_event.h"
 #include "esp_netif.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "lwip/sockets.h"
 #include "mqtt_client.h"
 #include "soc/soc_caps.h"
@@ -19,7 +20,7 @@
 enum { PAYLOAD_LIMIT = 512 };
 static struct {
     esp_mqtt_client_handle_t client;
-    bool running;
+    bool running, launched;
     xp_idf_network_status status;
 #ifdef XP_STATION
     esp_netif_t* sta;
@@ -33,8 +34,8 @@ static struct {
  * operation is touched while the critical section is held. */
 static portMUX_TYPE guard = portMUX_INITIALIZER_UNLOCKED;
 static struct observations {
-    bool up, ip;
-    int error;
+    bool entered, up, ip;
+    int error, radio_error;
     uint32_t successes, failures;
 } events;
 
@@ -42,18 +43,22 @@ static void mqtt_event(void* unused, esp_event_base_t base, int32_t event,
                        void* data) {
     const esp_mqtt_event_t* detail = data;
     taskENTER_CRITICAL(&guard);
-    if (event == MQTT_EVENT_CONNECTED) {
+    if (event == MQTT_EVENT_BEFORE_CONNECT) {
+        events.entered = true;
+    } else if (event == MQTT_EVENT_CONNECTED) {
         events.up = true;
         ++events.successes;
         events.error = 0;
     } else if (event == MQTT_EVENT_DISCONNECTED || event == MQTT_EVENT_ERROR) {
-        events.up = false;
-        if (event == MQTT_EVENT_ERROR) {
+        if (event == MQTT_EVENT_ERROR || events.up) {
             ++events.failures;
-            events.error = detail && detail->error_handle
+            events.error = event == MQTT_EVENT_ERROR && detail &&
+                                   detail->error_handle &&
+                                   detail->error_handle->error_type
                                ? (int)detail->error_handle->error_type
                                : ESP_FAIL;
         }
+        events.up = false;
     }
     taskEXIT_CRITICAL(&guard);
 }
@@ -64,14 +69,18 @@ static void radio_event(void* arg, esp_event_base_t base, int32_t event,
     taskENTER_CRITICAL(&guard);
     if (base == WIFI_EVENT && event == WIFI_EVENT_STA_DISCONNECTED) {
         events.ip = false;
-        events.error =
+        events.up = false;
+        events.radio_error =
             data ? ((wifi_event_sta_disconnected_t*)data)->reason : ESP_FAIL;
+        if (!events.radio_error)
+            events.radio_error = ESP_FAIL;
     } else if (base == IP_EVENT && event == IP_EVENT_STA_GOT_IP && data &&
                ((ip_event_got_ip_t*)data)->esp_netif == arg) {
-        events.ip = true;
+        events.ip = ((ip_event_got_ip_t*)data)->ip_info.ip.addr != 0;
     } else if (base == IP_EVENT && event == IP_EVENT_STA_LOST_IP) {
         events.ip = false;
-        events.error = ESP_ERR_TIMEOUT;
+        events.up = false;
+        events.radio_error = ESP_ERR_TIMEOUT;
     }
     taskEXIT_CRITICAL(&guard);
 }
@@ -159,6 +168,24 @@ static esp_err_t station_stop(void) {
 esp_err_t xp_idf_network_stop(void) {
     esp_err_t error;
     service.running = false;
+    if (service.launched) {
+        /* esp_mqtt_client_start returns after task creation. The task sets its
+         * own running flag. Never destroy the handle between those events. */
+        for (unsigned i = 0;; ++i) {
+            taskENTER_CRITICAL(&guard);
+            bool entered = events.entered;
+            taskEXIT_CRITICAL(&guard);
+            if (entered)
+                break;
+            if (i >= 100)
+                return ESP_ERR_TIMEOUT;
+            vTaskDelay(1);
+        }
+        error = esp_mqtt_client_stop(service.client);
+        if (error != ESP_OK)
+            return error;
+        service.launched = false;
+    }
     if (service.client) {
         error = esp_mqtt_client_destroy(service.client);
         if (error != ESP_OK)
@@ -178,7 +205,7 @@ esp_err_t xp_idf_network_stop(void) {
 }
 
 esp_err_t xp_idf_network_start(const char* host, uint16_t port, bool station) {
-    if (!host || !*host || strlen(host) > 253 || !port)
+    if (!xp_endpoint_valid(host, false) || !port)
         return ESP_ERR_INVALID_ARG;
     if (service.client)
         return ESP_ERR_INVALID_STATE;
@@ -214,7 +241,8 @@ esp_err_t xp_idf_network_start(const char* host, uint16_t port, bool station) {
         esp_err_t released = xp_idf_network_stop();
         return released == ESP_OK ? error : released;
     }
-    service.running = true;
+    service.status = (xp_idf_network_status){0};
+    service.launched = service.running = true;
     return ESP_OK;
 }
 
@@ -225,46 +253,67 @@ xp_idf_network_status xp_idf_network_step(uint32_t now) {
     const struct observations sample = events;
     taskEXIT_CRITICAL(&guard);
     xp_idf_network_status* status = &service.status;
-    status->broker = sample.up;
-    status->ip = sample.up;
+    status->ip = false;
     status->connections = sample.successes;
     status->failures = sample.failures;
     status->last_error = sample.error;
 #ifdef XP_STATION
     if (service.started) {
         xp_connection* radio = &service.radio;
-        if (sample.ip && radio->phase == XP_CONNECTING) {
-            xp_connection_ready(radio, radio->token, now);
-        } else if (!sample.ip && radio->phase == XP_CONNECTED) {
-            xp_connection_lost(radio, radio->token, now, sample.error);
-        }
         xp_phase before = radio->phase;
+        if (sample.radio_error &&
+            (before == XP_CONNECTING || before == XP_CONNECTED))
+            xp_connection_lost(radio, radio->token, now, sample.radio_error);
+        else if (sample.ip && before == XP_CONNECTING)
+            xp_connection_ready(radio, radio->token, now);
         uint32_t token = xp_connection_step(radio, now);
         if (token) {
+            /* Ignore IP/loss notifications from a previous backoff window. */
+            taskENTER_CRITICAL(&guard);
+            events.ip = false;
+            events.radio_error = 0;
+            taskEXIT_CRITICAL(&guard);
             esp_err_t result = esp_wifi_connect();
             if (result != ESP_OK)
                 xp_connection_lost(radio, token, now, result);
-        } else if (before == XP_CONNECTING && radio->phase == XP_BACKOFF) {
+        } else if ((before == XP_CONNECTING || before == XP_CONNECTED) &&
+                   radio->phase == XP_BACKOFF &&
+                   (radio->error == XP_CONNECT_TIMEOUT ||
+                    radio->error == ESP_ERR_TIMEOUT)) {
             esp_err_t result = esp_wifi_disconnect();
             if (result != ESP_OK)
                 radio->error = result;
         }
         status->ip = radio->phase == XP_CONNECTED;
-        status->broker = status->ip && sample.up;
         status->failures += radio->failures;
         if (radio->error)
             status->last_error = radio->error;
-    }
+    } else
 #else
     (void)now;
 #endif
+    {
+        /* The caller owns this netif through stop. MQTT and UDP have
+         * independent availability when only the broker is down. */
+        esp_netif_t* netif = esp_netif_get_default_netif();
+        esp_netif_ip_info_t info;
+        status->ip = netif && esp_netif_is_netif_up(netif) &&
+                     esp_netif_get_ip_info(netif, &info) == ESP_OK &&
+                     info.ip.addr;
+    }
+    status->broker = status->ip && sample.up;
     return *status;
 }
 
 esp_err_t xp_idf_network_publish(const uint8_t* data, size_t size) {
     if (!data || !size || size > PAYLOAD_LIMIT)
         return ESP_ERR_INVALID_ARG;
-    if (!service.running || !service.status.broker) {
+    if (!service.running)
+        return ESP_ERR_INVALID_STATE;
+    taskENTER_CRITICAL(&guard);
+    bool up = events.up;
+    taskEXIT_CRITICAL(&guard);
+    if (!service.status.broker || !up) {
         ++service.status.dropped;
         return ESP_ERR_INVALID_STATE;
     }
@@ -282,7 +331,8 @@ esp_err_t xp_idf_network_datagram(const char* address, uint16_t port,
                                   const uint8_t* data, size_t size) {
     struct sockaddr_in target = {.sin_family = AF_INET,
                                  .sin_port = htons(port)};
-    if (!address || !port || !data || !size || size > PAYLOAD_LIMIT ||
+    if (!xp_endpoint_valid(address, true) || !port || !data || !size ||
+        size > PAYLOAD_LIMIT ||
         inet_pton(AF_INET, address, &target.sin_addr) != 1)
         return ESP_ERR_INVALID_ARG;
     if (!service.running || !service.status.ip)

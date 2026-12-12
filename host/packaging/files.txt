@@ -473,6 +473,11 @@ products/esp-robot-gateway/tests/network/component.json
 products/esp-robot-gateway/tests/network/lifecycle.c
 products/esp-robot-gateway/tests/network/sdkconfig.defaults
 products/esp-robot-gateway/tests/nvs.py
+products/esp-robot-gateway/tests/openeth/README.md
+products/esp-robot-gateway/tests/openeth/openeth.c
+products/esp-robot-gateway/tests/openeth/openeth.py
+products/esp-robot-gateway/tests/openeth/prepare.py
+products/esp-robot-gateway/tests/openeth/sdkconfig.defaults
 products/esp-robot-gateway/tests/product.py
 products/esp-robot-gateway/tests/shared.py
 products/esp-robot-gateway/tests/telemetry.json

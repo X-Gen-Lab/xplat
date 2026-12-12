@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "sources": ["main.c"],
   "headers": [],
-  "dependencies": ["robot.gateway", "contract.io", "contract.execution", "contract.time", "link.codec"],
+  "dependencies": ["robot.gateway", "service.connectivity", "contract.io", "contract.execution", "contract.time", "link.codec"],
   "requires": {"execution.work": 1, "update.idf-ota": 1, "service.idf-network": 1},
   "device_requires": {"bus": {"contract": "device.idf-uart@1", "params": {"baudrate": 115200}}},
   "provides": {},
