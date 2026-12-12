@@ -2,9 +2,47 @@
 # Install the two v0.3 optional native replay environments into a dedicated directory.
 set -euo pipefail
 framework=${1:?choose zephyr or esp-idf}
-root=$(realpath -m "${2:?set a dedicated SDK/tool directory}")
 repo=$(cd "$(dirname "$0")/../../.." && pwd)
 case "$framework" in zephyr|esp-idf) ;; *) echo "expected zephyr or esp-idf" >&2; exit 2 ;; esac
+destination=${2:?set a dedicated SDK/tool directory or use --check-inputs}
+declare -A tool_url tool_digest
+if [[ "$framework" == esp-idf ]]; then
+    specs=$(python3 - "$repo/engineering/ci/ci/esp-idf-tools.json" <<'PY'
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit
+
+try:
+    tools = json.loads(Path(sys.argv[1]).read_bytes())
+    if set(tools) != {"xtensa-esp-elf", "qemu-xtensa"}:
+        raise ValueError("expected the Xtensa compiler and QEMU archives")
+    for name, item in sorted(tools.items()):
+        if set(item) != {"url", "sha256"}:
+            raise ValueError(f"unexpected archive fields: {name}")
+        url, digest = item["url"], item["sha256"]
+        parsed = urlsplit(url)
+        if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                or re.search(r"\s", url) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise ValueError(f"expected a pinned HTTPS archive: {name}")
+        print(name, url, digest)
+except (AttributeError, OSError, TypeError, ValueError) as error:
+    sys.exit(f"ESP-IDF tool inputs: {error}")
+PY
+    )
+    while read -r key url digest; do
+        tool_url[$key]=$url
+        tool_digest[$key]=$digest
+    done <<< "$specs"
+fi
+if [[ "$destination" == --check-inputs ]]; then
+    test -f "$repo/engineering/ci/ci/wheel-build-python312-ubuntu24.txt"
+    test -f "$repo/engineering/ci/ci/$framework-python312-ubuntu24.txt"
+    printf 'Native bootstrap inputs verified for %s\n' "$framework"
+    exit
+fi
+root=$(realpath -m "$destination")
 mkdir -p "$root"
 python3 -m venv "$root/venv"
 venv="$root/venv"
@@ -94,13 +132,8 @@ else
     install_python -r "$sdk/tools/requirements/requirements.core.txt" \
         -c "$constraints" cmake==3.31.10 ninja==1.13.2
     for key in xtensa-esp-elf qemu-xtensa; do
-        read -r url digest < <(python3 - "$repo/evidence/esp32s3/tools.json" "$key" <<'PY'
-import json, sys
-from pathlib import Path
-tool = json.loads(Path(sys.argv[1]).read_bytes())[sys.argv[2]]
-print(tool["url"], tool["sha256"])
-PY
-        )
+        url=${tool_url[$key]}
+        digest=${tool_digest[$key]}
         archive="$root/${url##*/}"
         fetch "$url" "$archive" "$digest"
         if [[ ! -e "$root/$key" ]]; then
