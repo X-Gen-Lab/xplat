@@ -61,6 +61,13 @@ class InstalledEngineTests(unittest.TestCase):
                 self.assertEqual(native["build"]["backend"], "native")
                 self.assertEqual(native["owner"], "native-owned")
                 self.assertTrue(native["sources"])
+            run([cli, "init", "sensor", "--template", "esp-idf"])
+            sensor = work / "sensor"
+            self.assertTrue((sensor / "main/frame.cpp").is_file())
+            for target in ("esp32c3-idf", "esp32s3-idf55", "esp32p4-idf"):
+                native = json.loads(run([cli, "resolve", "--target", target], sensor))
+                self.assertEqual(native["target"], target)
+                self.assertIn("project/main/frame.cpp", native["sources"])
             run([cli, "init", "hello", "--template", "host"])
             self.assertEqual(json.loads((work / "hello/project.json").read_text())["schema"], 2)
             run([cli, "init", "consumer"])

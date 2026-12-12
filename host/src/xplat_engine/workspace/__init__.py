@@ -42,7 +42,10 @@ def show_catalog(kind, project=None):
             print(board, rev, owner, ", ".join(targets), sep="\t")
 
 
-COMPOSITION_TEMPLATES = {"host": "getting-started", "component": "composition", "link": "communication"}
+COMPOSITION_TEMPLATES = {
+    "host": "getting-started", "component": "composition", "link": "communication",
+    "esp-idf": "native/esp-family",
+}
 
 
 def init_component(directory, name, template):
