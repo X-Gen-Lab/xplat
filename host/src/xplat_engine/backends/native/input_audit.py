@@ -6,10 +6,11 @@ import shlex
 import subprocess
 
 from xplat_engine.backends.inputs import compiler_inputs
+from xplat_engine.backends.native.esp_idf import validate_isa
 from xplat_engine.infrastructure.files import encoded, file_hash, require, sha
 
 
-def project_units(stage, build, sources, compiler=None, commands=None):
+def project_units(stage, build, sources, compiler=None, commands=None, cxx=None):
     rows = json.loads((build / "compile_commands.json").read_bytes())
     selected = set(sources)
     units = {}
@@ -22,7 +23,8 @@ def project_units(stage, build, sources, compiler=None, commands=None):
         key = source.relative_to(stage).as_posix()
         argv = row.get("arguments") or (shlex.split(row["command"]) if "command" in row else None)
         if compiler is not None:
-            require(argv and Path(argv[0]).resolve() == compiler.resolve(),
+            expected = cxx if source.suffix in {".cc", ".cpp", ".cxx"} else compiler
+            require(expected and argv and Path(argv[0]).resolve() == expected.resolve(),
                     f"native SDK selected an undeclared compiler for {key}")
         if commands is not None:
             require(argv, f"missing native compiler arguments for {key}")
@@ -52,7 +54,9 @@ def normalize_paths(contents, stage, tools):
 
 def configured_units(plan, stage, tools, build_dir):
     commands = {}
-    units = project_units(stage, build_dir, plan["sources"], tools["cc"], commands)
+    units = project_units(stage, build_dir, plan["sources"], tools["cc"], commands, tools.get("cxx"))
+    for invocation in commands.values():
+        validate_isa(plan.get("abi", {}), tools.get("machine"), invocation[1:], build_dir)
     return units, sha(normalize_paths(encoded(commands), stage, tools))
 
 
@@ -91,7 +95,12 @@ def configuration_inputs(build_dir, project, sdk, idf):
     if idf:
         # IDF embeds its Git description and the selected application version.
         manifest = json.loads((build_dir / "project_description.json").read_bytes())
-        inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"])
+        inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"],
+                      sdk_target=manifest["target"])
+        flags = build_dir / "toolchain"
+        if flags.is_dir():
+            inputs["toolchain_responses"] = {name: file_hash(flags / name)
+                                             for name in ("cflags", "cxxflags", "asmflags", "ldflags")}
     return inputs
 
 

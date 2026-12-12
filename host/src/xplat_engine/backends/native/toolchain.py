@@ -9,6 +9,7 @@ import tempfile
 
 from xplat_engine.backends.native.configuration import native_config
 from xplat_engine.backends.native.environment import python_identity, sdk_identity
+from xplat_engine.backends.native.esp_idf import target_toolchain, validate_compilers
 from xplat_engine.infrastructure.files import encoded, require, sha
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import run_text, system_includes
@@ -96,6 +97,19 @@ def compiler_runtime_inputs(config, tools, env):
     modes = {"default": ()}
     if config["framework"] == "esp-idf":
         modes["no-rtti"] = ("-fno-rtti",)
+        # IDF chooses the final ISA and ABI in its generated response files.
+        # Resolve the driver's supported runtime variants before configuration.
+        for line in run_text([tools["cc"], "-print-multi-lib"], env).splitlines():
+            path, _, options = line.partition(";")
+            if path in {".", "no-rtti"}:
+                continue
+            flags = tuple("-" + value for value in options.split("@") if value)
+            if tools["machine"] == "xtensa-esp-elf":
+                if path.split("/")[0] != config["board"]:
+                    continue
+                flags = tuple(flag for flag in flags if not flag.startswith("-mdynconfig="))
+            if flags and flags not in modes.values():
+                modes[path] = flags
     records, paths = {}, set()
     for mode, flags in modes.items():
         for name in RUNTIME_FILES:
@@ -114,7 +128,11 @@ def probe(plan, env):
     require(os.environ.get(var), f"{var} must point to the pinned native SDK")
     sdk = Path(os.environ[var]).resolve()
     record = {"sdk": sdk_identity(sdk, config["sdk_commit"], env)}
-    prefix = "xtensa-" + config["board"] + "-elf-" if idf else ""
+    prefix = ""
+    if idf:
+        selection = target_toolchain(sdk, config["board"])
+        prefix = selection["prefix"]
+        record["sdk_toolchain"] = selection
     names = {"cmake": "cmake", "ninja": "ninja", "python": os.getenv("XPLAT_NATIVE_PYTHON", sys.executable),
              "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd",
              "git": "git"}
@@ -128,6 +146,9 @@ def probe(plan, env):
         # Keep the interpreter's venv symlink when invoking it.
         tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
         record[role] = dict(observed.program(tools[role]), version=run_text([tools[role], "--version"], env).splitlines()[0])
+    if idf:
+        validate_compilers(plan, selection, tools, env)
+        tools["machine"] = selection["machine"]
     programs = compiler_programs(tools, env)
     tools.update(nm=programs["nm"], objdump=programs["objdump"])
     compiler_ids = {role: observed.program(path) for role, path in programs.items()}
