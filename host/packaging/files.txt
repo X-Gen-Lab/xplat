@@ -85,6 +85,7 @@ host/src/xplat_engine/catalog/hardware.py
 host/src/xplat_engine/catalog/inventory.py
 host/src/xplat_engine/catalog/modules.py
 host/src/xplat_engine/catalog/paths.py
+host/src/xplat_engine/catalog/pinmux.py
 host/src/xplat_engine/catalog/registry.py
 host/src/xplat_engine/catalog/targets.py
 host/src/xplat_engine/cli/__init__.py
