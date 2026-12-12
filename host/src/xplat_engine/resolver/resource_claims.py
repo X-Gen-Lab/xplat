@@ -1,5 +1,20 @@
 """Exclusive resources and shared timer bases, scoped to a board instance."""
-from xplat_engine.model.hardware import require
+from xplat_engine.model.hardware import fields, integer, require
+
+
+def budget_pool(where, claim, pool):
+    """Reserve capacity while leaving physical channel selection to the native SDK."""
+    resource, owner = claim["resource"], claim["owner"]
+    at = f"{where} {resource}"
+    require("requires" in claim, f"{at}: {pool['owner']} manages this pool, conflicts with {owner}")
+    fields(claim, ("owner", "resource", "requires"), (), at)
+    fields(claim["requires"], ("units",), (), at)
+    units = integer(claim["requires"]["units"], 1, pool["capacity"], f"{at} {owner} units")
+    requests = pool.setdefault("requests", {})
+    require(owner not in requests, f"{at}: duplicate allocation by {owner}")
+    requests[owner] = units
+    require(sum(requests.values()) <= pool["capacity"],
+            f"{at}: capacity {pool['capacity']} exceeded by {sorted(requests.items())}")
 
 
 def reserve(node, name, owner, frequency, allocations, timer_bases):

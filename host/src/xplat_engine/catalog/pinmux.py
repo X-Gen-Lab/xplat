@@ -36,7 +36,7 @@ def check_signals(soc, instance, spec, where):
     at = f"{where} {instance}"
     require("gpio_matrix" in soc, f"{at}: missing GPIO matrix")
     signals = obj(spec["matrix"], at + " matrix")
-    require(signals and set(spec["pinmux"]) <= signals.keys(), f"{at}: missing signal directions")
+    require(signals, f"{at}: missing signal directions")
     for signal, direction in signals.items():
         name(signal, at)
         require(direction in ("in", "out", "inout"), f"{at}.{signal}: invalid signal direction")
@@ -58,7 +58,7 @@ def peripheral(soc, instance, where):
 
 def check_route(soc, key, route, where):
     at = where + " route " + key
-    fields(route, ("instance", "pins", "function"), (), at)
+    fields(route, ("instance", "pins", "function"), ("matrix_signals",), at)
     instance = route["instance"]
     spec = peripheral(soc, instance, at)
     pins = obj(route["pins"], at)
@@ -67,17 +67,23 @@ def check_route(soc, key, route, where):
     function = integer(route["function"], 0, 65535, at)
     matrix = soc.get("gpio_matrix", {})
     via_matrix = function == matrix.get("function")
+    mixed = set(tokens(route.get("matrix_signals", []), at))
+    if mixed:
+        require(not via_matrix and mixed < pins.keys(), f"{at}: expected a mix of fixed and matrix signals")
     if instance in soc["pins"]:
         require(via_matrix and pins == {"io": instance}, f"{at}: GPIO must name its own pad and matrix function")
         return
     signals = spec.get("matrix", {})
-    if via_matrix or signals:
-        require(pins.keys() == signals.keys(), f"{at}: {instance} requires signals {sorted(signals)}")
+    if matrix:
+        required = signals.keys() | spec["pinmux"].keys()
+        require(pins.keys() == required, f"{at}: {instance} requires signals {sorted(required)}")
     for signal, pin in pins.items():
-        if not via_matrix:
+        if via_matrix or signal in mixed:
+            require(signal in signals, f"{at}: {instance}.{signal} cannot use the GPIO matrix")
+        else:
             require(function in spec["pinmux"].get(signal, {}).get(pin, []),
                     f"{at}: {instance}.{signal} cannot use {pin} AF{function}")
-        if signals and signals[signal] != "in":
+        if signals.get(signal, "in") != "in":
             require(pin not in matrix["input_only"], f"{at}: {instance}.{signal} cannot drive {pin}, input-only")
 
 
@@ -110,6 +116,15 @@ def package_constraints(model, where):
         integer(storage["psram_bytes"], 0, 2**63 - 1, where + " psram_bytes")
         model["storage"] = storage
     _reserved_pins(board, available, restrictions, where)
+    onboard = set()
+    for key in board.get("onboard", []):
+        pads = set(board["routes"][key]["pins"].values())
+        owner = f"board.{board['id']}.{key}"
+        require(pads == set(board.get("reserved", {}).get(key, [])),
+                f"{where}: onboard {key} must match its reserved pads")
+        for pin in pads:
+            require(restrictions[pin] == {owner}, f"{where}: onboard {key} overlaps {sorted(restrictions[pin])}")
+        onboard.update(pads)
     if "connectors" in board:
         exposed = set()
         for connector, contacts in obj(board["connectors"], where + " connectors").items():
@@ -119,7 +134,7 @@ def package_constraints(model, where):
                         f"{where} {connector}.{contact}: {pin} unavailable on {(module or board)['id']}")
                 exposed.add(pin)
         require(exposed, f"{where}: no GPIO on connectors")
-        for pin in available - exposed:
+        for pin in available - exposed - onboard:
             restrictions.setdefault(pin, set()).add("board." + board["id"] + ".no-connector")
     matrix = soc.get("gpio_matrix", {})
     console = board.get("console")
@@ -130,8 +145,8 @@ def package_constraints(model, where):
         require(link["instance"].startswith("uart.") and set(link["pins"]) == {"tx", "rx"},
                 f"{where}: expected a UART console with TX and RX")
         internal.update(link["pins"].values())
-    # Some chips use the boot UART pads as straps. Only the declared boot console can own those.
-    for pin in set(matrix.get("strapping", ())) - internal:
+    # Some boot straps are hard-wired to the console or a board peripheral.
+    for pin in set(matrix.get("strapping", ())) - internal - onboard:
         restrictions.setdefault(pin, set()).add("soc." + soc["id"] + ".strapping")
     if restrictions:
         model["reserved"] = {pin: sorted(owners) for pin, owners in sorted(restrictions.items())}

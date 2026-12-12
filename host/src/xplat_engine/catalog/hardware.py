@@ -202,7 +202,7 @@ def load_hardware(product_hw, target, inputs):
         return doc
 
     board = read("board", ref, ("revision", "clocks", "routes"), ("soc", "part", "module", "memory", "storage",
-                                                                  "connectors", "reserved", "console"))
+                                                                  "connectors", "reserved", "console", "onboard"))
     where = f"{board['id']}@{board['revision']}"
     require((board["id"], board["revision"]) == (target["board"], target.get("revision")),
             f"board package {where} differs from target {target['board']}@{target.get('revision')}")
@@ -227,6 +227,8 @@ def load_hardware(product_hw, target, inputs):
         require("gpio_matrix" not in soc or "console" in board, f"{where}: missing ESP-IDF console route")
         require(target["config"].get("board") == soc["id"],
                 f"{where}: SDK target {target['config'].get('board')} differs from SoC {soc['id']}")
+    for key in tokens(board.get("onboard", []), where + " onboard"):
+        require(key in obj(board["routes"], where), f"{where}: missing onboard route {key}")
     if "extensions" in product_hw:
         model["extensions"] = apply_extensions(product_hw["extensions"], inputs, board, soc)
     die_pins = set(obj(soc["pins"], where + " pins"))
