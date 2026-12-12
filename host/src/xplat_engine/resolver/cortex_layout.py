@@ -13,17 +13,20 @@ def partition_layout(request, image, hardware, default_ram):
     ranges = []
     for role, part in partitions.items():
         identifier(role, "partition")
-        fields(part, {"offset", "size"}, role)
+        fields(part, {"offset", "size"}, role, {"reserved_prefix"})
         offset = integer(part["offset"], 0, flash["size"] - 1, "partition offset")
         size = integer(part["size"], 1, flash["size"] - offset, "partition size")
         require({offset, offset + size} <= aligned, f"{role}: partition splits a flash erase block")
+        prefix = integer(part.get("reserved_prefix", 0), 0, size - 1, f"{role} reserved_prefix")
+        require(prefix % 512 == 0, "reserved flash prefix must preserve vector alignment")
         ranges.append((offset, offset + size, role))
     ranges.sort()
     for left, right in zip(ranges, ranges[1:]):
         require(left[1] <= right[0], f"overlapping flash partitions: {left[2]} and {right[2]}")
     current = partitions[image]
-    origin = flash["origin"] + current["offset"]
-    require(origin % 1024 == 0, "misaligned Cortex-M vector base")
+    prefix = current.get("reserved_prefix", 0)
+    origin = flash["origin"] + current["offset"] + prefix
+    require(origin % 512 == 0, "misaligned Cortex-M vector base")
     stack = integer(request.get("stack", 2048), 256, 2**32, "stack")
     heap = integer(request.get("heap", 0), 0, 2**32, "heap")
     require((stack | heap) % 8 == 0, "stack and heap require 8-byte alignment")
@@ -37,7 +40,7 @@ def partition_layout(request, image, hardware, default_ram):
     paths = memory[dma].get("dma", [])
     controller = request.get("dma_controller", paths[0] if paths else None)
     require(controller in paths, f"DMA controller {controller} cannot access {dma}")
-    return dict(schema=1, partitions=partitions, origin=origin, size=current["size"], ram=default_ram,
+    return dict(schema=1, partitions=partitions, origin=origin, size=current["size"] - prefix, ram=default_ram,
                 stack=stack, heap=heap, dma_bank=dma, dma_controller=controller,
                 alignment=hardware["core"]["capabilities"].get("cache_line_bytes", 4))
 

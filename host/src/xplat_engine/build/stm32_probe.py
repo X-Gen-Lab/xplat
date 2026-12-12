@@ -21,6 +21,8 @@ def flash_window(ir, usage, payload, role):
     request = {k: layout[k] for k in ("partitions", "stack", "heap", "dma_bank", "dma_controller")}
     require(layout == partition_layout(request, role, ir["hardware"], layout["ram"]),
             "image layout differs from physical partition")
+    require(not layout["partitions"][role].get("reserved_prefix"),
+            "framed partition requires its update owner, raw flash is disabled")
     start, size = layout["origin"], len(payload)
     flash = ir["hardware"]["memory"]["flash"]
     require(64 <= size <= layout["size"] and size == usage["binary_extent_bytes"],

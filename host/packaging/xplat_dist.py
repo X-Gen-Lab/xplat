@@ -18,7 +18,7 @@ SOURCE_ROOTS = (
     "examples/hardware/dual-uart", "examples/hardware/pin-output",
     "examples/native/esp-family", "examples/native/managed-qr", "examples/native/managed-touch", "examples/native/esp-runtime",
     "examples/native/esp-devices", "examples/native/esp-p4-capture", "examples/native/esp32s3-ota",
-    "examples/native/zephyr-stm32", "examples/native/zephyr", "examples/native/esp32s3", "examples/riscv", "examples/stream-transfer",
+    "examples/native/cube-project", "examples/native/zephyr-stm32", "examples/native/zephyr", "examples/native/esp32s3", "examples/riscv", "examples/stream-transfer",
     "tests/vectors/link-v1.json",
 )
 SOURCE_ONLY = {

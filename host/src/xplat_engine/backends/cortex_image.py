@@ -20,6 +20,9 @@ def check_image(plan, image, sections, symbols, tools, env):
     vector = by_name.get(".isr_vector", {})
     require(vector.get("lma") == vector.get("vma") == origin and "LOAD" in vector["flags"]
             and vector["size"] >= 64, "wrong Cortex-M vector location or size")
+    # VTOR requires alignment to at least the next power of two above the table.
+    require(origin % max(128, 1 << (vector["size"] - 1).bit_length()) == 0,
+            "misaligned vector base for the linked interrupt table")
     stack = by_name.get(".stack", {})
     require(stack.get("size") == layout["stack"] and stack["vma"] + stack["size"] == top,
             "ELF main stack reservation disagrees with layout")

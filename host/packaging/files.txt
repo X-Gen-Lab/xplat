@@ -42,6 +42,11 @@ examples/hardware/pin-output/portb/portb.h
 examples/hardware/pin-output/portb/provider.json
 examples/hardware/pin-output/probe.c
 examples/hardware/pin-output/project.json
+examples/native/cube-project/CMakeLists.txt
+examples/native/cube-project/app.ld
+examples/native/cube-project/main.c
+examples/native/cube-project/project.json
+examples/native/cube-project/stm32g4xx_hal_conf.h
 examples/native/esp-devices/README.md
 examples/native/esp-devices/app/component.json
 examples/native/esp-devices/app/devices.c
@@ -116,6 +121,7 @@ host/src/xplat_engine/backends/native/__init__.py
 host/src/xplat_engine/backends/native/components.py
 host/src/xplat_engine/backends/native/configuration.py
 host/src/xplat_engine/backends/native/contract.py
+host/src/xplat_engine/backends/native/cube.py
 host/src/xplat_engine/backends/native/environment.py
 host/src/xplat_engine/backends/native/esp_idf.py
 host/src/xplat_engine/backends/native/firmware.py
@@ -126,6 +132,7 @@ host/src/xplat_engine/backends/registry.py
 host/src/xplat_engine/backends/sdcc.py
 host/src/xplat_engine/build/__init__.py
 host/src/xplat_engine/build/artifacts.py
+host/src/xplat_engine/build/components.py
 host/src/xplat_engine/build/frozen.py
 host/src/xplat_engine/build/idf.py
 host/src/xplat_engine/build/station.py
@@ -172,6 +179,7 @@ host/src/xplat_engine/product/manifest.py
 host/src/xplat_engine/resolver/__init__.py
 host/src/xplat_engine/resolver/capabilities.py
 host/src/xplat_engine/resolver/cortex_layout.py
+host/src/xplat_engine/resolver/cube.py
 host/src/xplat_engine/resolver/device_binding.py
 host/src/xplat_engine/resolver/devices.py
 host/src/xplat_engine/resolver/esp_idf.py
@@ -261,6 +269,8 @@ platform/components/stream-transfer/tests/test_transfer.c
 platform/contracts/core/component.json
 platform/contracts/core/rt_memory.h
 platform/contracts/core/rt_status.h
+platform/contracts/device/can/component.json
+platform/contracts/device/can/xp_can.h
 platform/contracts/device/capture/component.json
 platform/contracts/device/capture/xp_capture.h
 platform/contracts/device/component.json
@@ -426,6 +436,8 @@ platform/providers/bsp/stm32g474/model/check_uart.py
 platform/providers/bsp/stm32g474/model/g474_renode.py
 platform/providers/bsp/stm32g474/model/nucleo-g474re.repl
 platform/providers/bsp/stm32g474/src/startup.c
+platform/providers/device/bxcan-can/provider.json
+platform/providers/device/bxcan-can/src/can.c
 platform/providers/device/cube-capture/provider.json
 platform/providers/device/cube-capture/src/capture.c
 platform/providers/device/cube-edge/provider.json
@@ -444,6 +456,8 @@ platform/providers/device/cube-spi/provider.json
 platform/providers/device/cube-spi/src/spi.c
 platform/providers/device/cube-watchdog/provider.json
 platform/providers/device/cube-watchdog/src/watchdog.c
+platform/providers/device/fdcan-can/provider.json
+platform/providers/device/fdcan-can/src/can.c
 platform/providers/device/g4-motor/include/motor_loop.h
 platform/providers/device/g4-motor/provider.json
 platform/providers/device/g4-motor/src/loop.c
@@ -535,6 +549,7 @@ platform/targets/g071-cube-freertos.json
 platform/targets/g071-cube.json
 platform/targets/g474-bare.json
 platform/targets/g474-cube-freertos.json
+platform/targets/g474-cube-project.json
 platform/targets/g474-cube.json
 platform/targets/g474-freertos.json
 platform/targets/g474-zephyr.json

@@ -20,6 +20,14 @@ class LayoutTests(unittest.TestCase):
     def layout(self, **spec):
         return partition_layout(spec, "app", self.hw, "axi")
 
+    def test_payload_reserves_header_without_splitting_a_sector(self):
+        part = {"offset": 0x20000, "size": 0x20000}
+        for bad in (-1, 256, 65537, 0x20000, True):
+            with self.subTest(prefix=bad), self.assertRaises(ValueError):
+                self.layout(partitions={"app": dict(part, reserved_prefix=bad)})
+        selected = self.layout(partitions={"app": dict(part, reserved_prefix=1024)})
+        self.assertEqual((selected["origin"], selected["size"]), (0x08020400, 0x20000 - 1024))
+
     def test_split_and_two_banks(self):
         layout = self.layout(partitions={"app": {"offset": 0x20000, "size": 0xe0000},
                                          "boot": {"offset": 0, "size": 0x20000}},
