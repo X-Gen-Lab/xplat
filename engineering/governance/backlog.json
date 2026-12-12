@@ -1465,10 +1465,16 @@
         "原八目标、供应链、文档、独立复核、双冷构建及交付身份"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/qa-final.json",
+        "engineering/records/v0.6.0/review-final.json",
+        "engineering/records/v0.6.0/verification-status.json",
+        "engineering/records/v0.6.0/target-evidence.json",
+        "engineering/records/v0.6.0/delivery.json",
+        "engineering/records/v0.6.0/acceptance.json"
       ],
       "role": "qa",
-      "state": "IMPLEMENTING"
+      "state": "REVIEW"
     },
     {
       "id": "V06-Release",
@@ -1482,7 +1488,9 @@
         "有权人确认许可、风险、主线保护、物理及生产条件"
       ],
       "evidence": [
-        "engineering/records/v0.6.0/qualification.json"
+        "engineering/records/v0.6.0/qualification.json",
+        "engineering/records/v0.6.0/verification-status.json",
+        "engineering/governance/distribution-authorization.json"
       ],
       "role": "release-manager-unassigned",
       "state": "BLOCKED"

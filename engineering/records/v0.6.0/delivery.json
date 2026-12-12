@@ -1,0 +1,739 @@
+{
+  "version": "0.6.0",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "branch": "feat/v06-integration",
+  "scope": "内部交接。candidate 表示源码归档内的冻结 Git 路径，repository 表示交接分支路径，handoff 表示交接目录路径。外层 SHA256SUMS 另含本清单、Git bundle 和最终报告。",
+  "items": [
+    {
+      "id": "1",
+      "asset": "完整 XPlat v0.6.0 源码。",
+      "purpose": "恢复冻结版本的全部 1,094 个文件与身份清单",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "source/xplat-source-0.6.0.tar.gz",
+          "sha256": "75d92d88c5753536ad7e1c4a658266906fa1c02d0db83e445070f1374d0fdba9",
+          "bytes": 6244955
+        },
+        {
+          "location": "handoff",
+          "path": "records/checkout-files.json",
+          "sha256": "0da8da4a2d9af1d0f49e7d77f37e7640ef14fddd7709bd879b62d2596910b4dd",
+          "bytes": 130887
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "asset": "Native SDK Integration Framework。",
+      "purpose": "定位原生适配器边界、注册表、输入审计及配置解析",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "docs/decisions/0012-native-sdk-integration.md",
+          "sha256": "3c173e4edb60231ce9cf3cfb49b984f04d00956ddfd005c26d561789d9663adb"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/specifications/native-sdk.md",
+          "sha256": "7db15c87f55e4ad7c3cff0eb2a411c6368ccf47c42f0991be6a2301b7b763580"
+        },
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/workspace/native_sdk.py",
+          "sha256": "e6f5d44b6df834bcec21f6a2b0c8a1857ac5da7296998bd693585bbe6a75b6f1"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "asset": "ESP-IDF Adapter。",
+      "purpose": "复核原生 CMake、芯片和工具链调用",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "host/src/xplat_engine/backends/native/esp_idf.py",
+          "sha256": "b98c693c3d8d5c0ad4f2d845a8a29bb31636b040701f9254c4db2c885dab468b"
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-firmware-0.6.0.zip",
+          "sha256": "b03e8a97aad21af1911ab37a22c1c639f9e7574d9f9679bc3f329a2e96a81fa6",
+          "bytes": 40916936
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "asset": "计划内 ESP32 SoC Hardware Catalog。",
+      "purpose": "核对 SoC 事实、芯片能力与官方头文件",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_esp_hardware.py",
+          "sha256": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-hardware.md",
+          "sha256": "75bee2bdf7aa2295607a6e3aaac3f9314b802839e2db49a18326557eade77843"
+        },
+        {
+          "location": "handoff",
+          "path": "release/xplat-platform-0.6.0.tar.gz",
+          "sha256": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+          "bytes": 2813235
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "asset": "正式参考开发板 Hardware Packages。",
+      "purpose": "选择九款参考板和具体模组修订",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "platform/hardware/reference-boards.json",
+          "sha256": "32bb7af237490aa35d48a7e7a3efc285a76fbbcb3e585518b23944c9c6b740a7"
+        },
+        {
+          "location": "handoff",
+          "path": "records/target-evidence.json",
+          "sha256": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
+          "bytes": 109007
+        },
+        {
+          "location": "handoff",
+          "path": "release/xplat-platform-0.6.0.tar.gz",
+          "sha256": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+          "bytes": 2813235
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "asset": "多目标工具链和 SDK 环境管理。",
+      "purpose": "核对 SDK、编译器和 Python 环境",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "source/xplat-sdk-recovery-0.6.0.zip",
+          "sha256": "1c500a965aeb59be60b262f6f315911c82f9e09aa8e92b23e8b879a0bf29cec7",
+          "bytes": 112310
+        },
+        {
+          "location": "handoff",
+          "path": "checks/qa-registry-audit.json",
+          "sha256": "42bc2f887788cec973b6bae1434fb6ab98ac3af374acfd50817746f1cd711115",
+          "bytes": 1669
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "asset": "ESP-IDF Runtime 与 Device Providers。",
+      "purpose": "检查 Runtime、设备生命周期和工位能力",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "records/device-report.json",
+          "sha256": "1e501c40586bf3deb783648855f73f8d7d6dc6ee735d6366200b272446b451fe",
+          "bytes": 43102
+        },
+        {
+          "location": "handoff",
+          "path": "checks/device-evidence.zip",
+          "sha256": "f5628f5c960745a39a72814ffda584c5bb0f83275322cb0e865652be408255bd",
+          "bytes": 309509
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "asset": "Native Component Ecosystem。",
+      "purpose": "复核供应商组件版本、依赖边和离线锁",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-managed-recovery-0.6.0.zip",
+          "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c",
+          "bytes": 20550
+        },
+        {
+          "location": "handoff",
+          "path": "records/managed.json",
+          "sha256": "4ba49ab39b732650d97765ef1b548c1475f3d016fef27004b14dcdc159acead1",
+          "bytes": 15825
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-managed-checks-0.6.0.zip",
+          "sha256": "1f7141c6537756aa6b79f899446c0862daf0a358aac9b1e5c56d2fd493a71591",
+          "bytes": 110143
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "asset": "独立 ESP-IDF Component SDK。",
+      "purpose": "在标准 IDF 项目中独立消费和复现",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-idf-sdk-0.6.0.zip",
+          "sha256": "bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2",
+          "bytes": 22619
+        },
+        {
+          "location": "handoff",
+          "path": "records/standalone-idf.json",
+          "sha256": "aa54fb36715988bbb4b64e4c8df372cb4d95785a301affb9a77d50ff328badd5",
+          "bytes": 1576
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "asset": "XPlat Python Wheel。",
+      "purpose": "安装 Host 命令和内置平台数据",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/xplat_engine-0.6.0-py3-none-any.whl",
+          "sha256": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+          "bytes": 3154775
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "asset": "XPlat Source Distribution。",
+      "purpose": "从源分发重新构建 Host",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/xplat_engine-0.6.0.tar.gz",
+          "sha256": "082d1d40843e39f0bd7935902516111da34259dc5aa155287aa4ba0da3f173fb",
+          "bytes": 2956372
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "asset": "独立 Platform Bundle。",
+      "purpose": "独立配置平台数据根目录",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/xplat-platform-0.6.0.tar.gz",
+          "sha256": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+          "bytes": 2813235
+        },
+        {
+          "location": "handoff",
+          "path": "checks/installed-relocated.zip",
+          "sha256": "877ef519c4b91c1fc6b7577a61faba131dbf40526a2ed20366071c7002a48d07",
+          "bytes": 3215
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "asset": "适用的独立 C SDK。",
+      "purpose": "链接和安装可移植 C 契约与组件",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/xplat-sdk-0.6.0.tar.gz",
+          "sha256": "ebd2164f4642b2858eb1e35e33ddb2166d87e6849e87a44ca4e9ef54878f34d7",
+          "bytes": 22626
+        },
+        {
+          "location": "handoff",
+          "path": "release/xplat-v0.6.0-verification.zip",
+          "sha256": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+          "bytes": 168317
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "asset": "SDK 和依赖恢复清单。",
+      "purpose": "在许可范围内准备 SDK 与上游依赖",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "source/xplat-sdk-recovery-0.6.0.zip",
+          "sha256": "1c500a965aeb59be60b262f6f315911c82f9e09aa8e92b23e8b879a0bf29cec7",
+          "bytes": 112310
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-managed-recovery-0.6.0.zip",
+          "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c",
+          "bytes": 20550
+        },
+        {
+          "location": "candidate",
+          "path": "platform/dependencies/upstream.lock.json",
+          "sha256": "7498b9a1492d19940f7f947e4c69959e9fd9d5e88ef5d3c717d13c0b7099bb62"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "asset": "ESP32 参考应用集合。",
+      "purpose": "使用九款 C++ 帧示例与独立网络服务工程",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "extra/xplat-esp-family-0.6.0.zip",
+          "sha256": "df8abcffe34808dcb9f5fe3df3853a39f9567530c885c28f5c275cb167e7ef63",
+          "bytes": 11544925
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-esp-services-0.6.0.zip",
+          "sha256": "e0c72584edbc70ad6c71c42b4185725c7249d47dfcf3da01c968530e0b2310cf",
+          "bytes": 31781127
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "asset": "ESP-Robot-Gateway 旗舰参考产品。",
+      "purpose": "验证六成员事务及主机联合运行",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/esp-robot-gateway-0.6.0.zip",
+          "sha256": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+          "bytes": 19289075
+        },
+        {
+          "location": "handoff",
+          "path": "extra/robot-host-system-0.6.0.zip",
+          "sha256": "6f43fb8cf49801fd24edf73448445ccd020dcf9ab26cf9c24a5e366f7fa691a7",
+          "bytes": 263521
+        },
+        {
+          "location": "handoff",
+          "path": "checks/gateway-internal-evidence.zip",
+          "sha256": "1b6b8197731b4d7ddf794984c1a4e8f675f330a00cef9043dc5a65554468536a",
+          "bytes": 163354
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "asset": "原有 Robot Lab 回归交付。",
+      "purpose": "复验四节点产品和对应消费者",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/robot-lab-0.3.1.zip",
+          "sha256": "5061028d91c3a5ea4004fd59095ffb844dd40c0ace2b3c2b9c0bc17b4184b8ee",
+          "bytes": 627227
+        },
+        {
+          "location": "handoff",
+          "path": "release/xplat-v0.6.0-verification.zip",
+          "sha256": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+          "bytes": 168317
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "asset": "Firmware Artifact Sets。",
+      "purpose": "核对镜像角色、配置、内存、分区和原始工件",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-firmware-0.6.0.zip",
+          "sha256": "b03e8a97aad21af1911ab37a22c1c639f9e7574d9f9679bc3f329a2e96a81fa6",
+          "bytes": 40916936
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-original-firmware-0.6.0.zip",
+          "sha256": "117734516d1eabebe95614b9477675c3b8239788e1d8fc93dd679d365fcd927f",
+          "bytes": 1789337
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-esp-family-0.6.0.zip",
+          "sha256": "df8abcffe34808dcb9f5fe3df3853a39f9567530c885c28f5c275cb167e7ef63",
+          "bytes": 11544925
+        },
+        {
+          "location": "handoff",
+          "path": "records/ram-loads.json",
+          "sha256": "ddcf640feb983230420582f3f2b1052c4f9fe3361ed4ec1a0f7665d2e6b33fdd",
+          "bytes": 7013
+        },
+        {
+          "location": "handoff",
+          "path": "tools/ram_loads.py",
+          "sha256": "9dc98198895fe0ab08b00301f05c75497a8af44b659b0f750af1499e82bfc95d",
+          "bytes": 6656
+        },
+        {
+          "location": "handoff",
+          "path": "checks/p4-capture-objects.zip",
+          "sha256": "7d6fda7a8b7ebbaaed0b10510c2d7dc1924b95005b0cfd8cb52538f0b977b8c7",
+          "bytes": 2612237
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "asset": "多目标资格验证包。",
+      "purpose": "检查编译器、配置、运行回执和共享源码证明",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/xplat-v0.6.0-verification.zip",
+          "sha256": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+          "bytes": 168317
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-evidence-0.6.0.zip",
+          "sha256": "a053aa30b5deb514d1337f7429442a7f6fe3d167a1beaaa165df28a80cc2b3a6",
+          "bytes": 11556
+        },
+        {
+          "location": "handoff",
+          "path": "records/target-evidence.json",
+          "sha256": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
+          "bytes": 109007
+        },
+        {
+          "location": "handoff",
+          "path": "checks/three-matrices.zip",
+          "sha256": "cffe76ec920a5c1848ae46951e53de571d25e065260dd2267bd30cf7d6f96edf",
+          "bytes": 368769
+        },
+        {
+          "location": "handoff",
+          "path": "checks/zephyr.config",
+          "sha256": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+          "bytes": 22506
+        },
+        {
+          "location": "handoff",
+          "path": "checks/zephyr-config-capture.log",
+          "sha256": "020c67da7681c176cad0588f185a0e020a64d96292123d51ffa5546a86cbc081",
+          "bytes": 13752
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "asset": "完整自动化测试体系。",
+      "purpose": "重做三组严格回归和受控变异",
+      "entries": [
+        {
+          "location": "candidate",
+          "path": "engineering/ci/check.sh",
+          "sha256": "b3511c2418860167091e39447e7a65e5101baccbc4b7493917fb7e814e964e62"
+        },
+        {
+          "location": "handoff",
+          "path": "records/strict-regression.json",
+          "sha256": "4c9314c79093e1e888c627c6141ad2073883744344b0e96978ed9e7e70f3b72e",
+          "bytes": 4401
+        },
+        {
+          "location": "handoff",
+          "path": "checks/ci-4a91357.log",
+          "sha256": "d93f5a6190d9eac55e8c3355a4146e2392bd225373710e3995b2762810e345ff",
+          "bytes": 103974
+        },
+        {
+          "location": "handoff",
+          "path": "tools/challenge.py",
+          "sha256": "eeceddafa0c491e89359452def722a6b32cfa342b2bdfd4697763ff915926187",
+          "bytes": 5212
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "asset": "HIL 工位及测试工程。",
+      "purpose": "核对计划、夹具和身份约束，仍待实板授权",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "checks/workstation-plans.zip",
+          "sha256": "d4c7395a8e6be987148ac1b3f89f4fe5a026b5cd42c50162e4e610927fe5a95c",
+          "bytes": 40913
+        },
+        {
+          "location": "handoff",
+          "path": "records/station-plans.json",
+          "sha256": "c2b2e91a61286a738b1dbeee30a03914be162812b21f6cf8a1690a0f58b4c146",
+          "bytes": 19196
+        },
+        {
+          "location": "handoff",
+          "path": "tools/station_plan.py",
+          "sha256": "f4e30bf72db5a9357cb5bfa0b3ef819bfae0cbfe77291b50b7ed4b953b30de2a",
+          "bytes": 7151
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "asset": "SBOM。",
+      "purpose": "逐文件复核各交付组 SPDX 2.3",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/xplat-v0.6.0.spdx.json",
+          "sha256": "d0a99021db1d2524ab61486e70df05fa09089fb41b4604ac4df7f27d90e0c828",
+          "bytes": 1349341
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-native-0.6.0.spdx.json",
+          "sha256": "5d6d4c9888b7b11cb99ff102aca88ff801316fb680d2d1c1bf5b1aad83a82a41",
+          "bytes": 276248
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-examples-0.6.0.spdx.json",
+          "sha256": "d420454dcbd90cf8e51324ba7d38c646981381de7d4bf357cab2b994f77ed2ac",
+          "bytes": 329210
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "asset": "SHA256SUMS。",
+      "purpose": "校验三组清单，交接根目录另有完整外层清单",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "release/SHA256SUMS",
+          "sha256": "e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1",
+          "bytes": 902
+        },
+        {
+          "location": "handoff",
+          "path": "native/SHA256SUMS",
+          "sha256": "deb55ba1a5ea139567216dfa70a442fdcc87d3b7a5df3323c9ed85f31173b0ef",
+          "bytes": 568
+        },
+        {
+          "location": "handoff",
+          "path": "extra/SHA256SUMS",
+          "sha256": "2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d",
+          "bytes": 576
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "asset": "完整开发者文档。",
+      "purpose": "离线浏览用户指南、迁移说明和 CLI 帮助",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "reading/xplat-offline-0.6.0.zip",
+          "sha256": "62d03b5cd98df993c6a1f5658a447cc217041030bef9b42700626e82bfe35d9e",
+          "bytes": 1409123
+        },
+        {
+          "location": "handoff",
+          "path": "checks/qa-offline.json",
+          "sha256": "eb755386cebd968ae3d0665ab20078a28e4a23e23822fbf93e3dfda5cec355d2",
+          "bytes": 444
+        },
+        {
+          "location": "candidate",
+          "path": "docs/guides/esp-idf.md",
+          "sha256": "54301664769704c3c57aa1cfd122b5b90f10a101d7fbd94b20aeb0e11c4f1f64"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "asset": "最终架构审查报告。",
+      "purpose": "阅读最终架构审查、矩阵、性能与接入取舍",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "docs/releases/0.6.0-delivery.md",
+          "sha256": "510985ff7fb12aeb0d44464be2f2fe0e177a8aaa913beb316f96d1f69b357ed3"
+        },
+        {
+          "location": "candidate",
+          "path": "docs/decisions/0012-native-sdk-integration.md",
+          "sha256": "3c173e4edb60231ce9cf3cfb49b984f04d00956ddfd005c26d561789d9663adb"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "asset": "独立 Reviewer 报告。",
+      "purpose": "复核独立 Reviewer 的范围、发现和限制",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/review-final.json",
+          "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/independent-review.zip",
+          "sha256": "a6884e4c638c62cea4dabb3d6f521eb5de96098070400797b2b698f1d3efc146",
+          "bytes": 590528
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/frozen-source-review.json",
+          "sha256": "2a39e5af50b661948251a35afb2f1613c38f3bf7606297183f941ebc35c182ee"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "asset": "独立 QA 报告。",
+      "purpose": "复核 QA 的真实消费者、独立重建和失败复测",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/qa-final.json",
+          "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/independent-qa.zip",
+          "sha256": "316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c",
+          "bytes": 3067887
+        },
+        {
+          "location": "handoff",
+          "path": "records/qa-reproducibility.json",
+          "sha256": "1ee05b315489438b81b0bbc747644267362aa0dbe69998e94e9241e5b934e6f8",
+          "bytes": 11068
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "asset": "缺陷与风险台账。",
+      "purpose": "追溯缺陷、责任人、恢复条件和外部风险",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/governance/iteration.json",
+          "sha256": "4f5a680bb3e7544342feb7b2846c7ba7f606e2b35c05f48294d2c8fe1a71d5b6"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/verification-status.json",
+          "sha256": "5a6ef8325b8ae230d1a4ae13e0b0308348a7d9f05cc706d7f6460dd9fc41b4a6"
+        },
+        {
+          "location": "handoff",
+          "path": "records/remote-observation.json",
+          "sha256": "43a44462e442c8362ddf425f0429ffb448b95d33e9338db376a08286adf453ca",
+          "bytes": 1685
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "asset": "发行准备及资格报告。",
+      "purpose": "区分软件证据、实板、生产、许可和发行资格",
+      "entries": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/qualification.json",
+          "sha256": "55bb40a7dd5c355d8492c2657707ff59d4062b8898c4f6868df8cfa3d0efc8a0"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/acceptance.json",
+          "sha256": "bb42d1282132bab9bf4bde2f96687872bb953b518ac4b0da4b3ae5957ec7432a"
+        },
+        {
+          "location": "repository",
+          "path": "docs/releases/0.6.0-delivery.md",
+          "sha256": "510985ff7fb12aeb0d44464be2f2fe0e177a8aaa913beb316f96d1f69b357ed3"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "asset": "最终工程交接清单。",
+      "purpose": "检查交接步骤、输入、验证工具和剩余条件",
+      "entries": [
+        {
+          "location": "handoff",
+          "path": "README.md",
+          "sha256": "ca871a2ac5979c5bce764f4a7469998efffa752b3d6c99b3a08a2312a928ace5",
+          "bytes": 5854
+        },
+        {
+          "location": "handoff",
+          "path": "tools/verify.py",
+          "sha256": "62c61fabb4bd2cbede9c6ed96972c13531cd2a80a73d8df108bb77ddb2b65f48",
+          "bytes": 6858
+        },
+        {
+          "location": "handoff",
+          "path": "tools/lineage.py",
+          "sha256": "50b2819026132ef2c454ea40af0568c0b4bece6f74d8de8284103aa5e13d5dfb",
+          "bytes": 9017
+        },
+        {
+          "location": "handoff",
+          "path": "tools/catalogue.py",
+          "sha256": "631ed30114763e089604abd91d143f798466d13096669d5b34d55b3cbdb35a65",
+          "bytes": 6347
+        },
+        {
+          "location": "handoff",
+          "path": "tools/legacy.py",
+          "sha256": "fc6cdc8853428fc7e8a673dbd1bb595f96771894c66f189254680c265638a673",
+          "bytes": 4535
+        },
+        {
+          "location": "handoff",
+          "path": "tools/affinity.py",
+          "sha256": "a6a78bb446c51dc5e89e3ab0149a9a72d547f6c373de8533c8c984bb75ad3eb3",
+          "bytes": 1470
+        },
+        {
+          "location": "handoff",
+          "path": "tools/ram_loads.py",
+          "sha256": "9dc98198895fe0ab08b00301f05c75497a8af44b659b0f750af1499e82bfc95d",
+          "bytes": 6656
+        },
+        {
+          "location": "handoff",
+          "path": "tools/station_plan.py",
+          "sha256": "f4e30bf72db5a9357cb5bfa0b3ef819bfae0cbfe77291b50b7ed4b953b30de2a",
+          "bytes": 7151
+        },
+        {
+          "location": "handoff",
+          "path": "tools/challenge.py",
+          "sha256": "eeceddafa0c491e89359452def722a6b32cfa342b2bdfd4697763ff915926187",
+          "bytes": 5212
+        },
+        {
+          "location": "handoff",
+          "path": "tools/indices.py",
+          "sha256": "6706a707f4b91190368479f33b6a5ff7665d4baa37245cb84215131ade4975c8",
+          "bytes": 4063
+        }
+      ]
+    }
+  ]
+}

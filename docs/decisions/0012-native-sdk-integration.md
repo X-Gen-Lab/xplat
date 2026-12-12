@@ -23,3 +23,5 @@ Proposed · 2026-12-12 · V06-M0 至 V06-M9，关联 XP-016、017、019、021、
 运行 [回归](../../engineering/ci/check.sh)、[任务图](../../engineering/governance/backlog.json) 中 V06 各项和受审提交独立冷重建。
 [基线](../../engineering/records/v0.6.0/baseline.json) 与[独立审查](../../engineering/records/v0.6.0/m0-review.json)只证明原始状态。
 [迭代](../../engineering/governance/iteration.json)维护缺陷及复核分工，公开发行需另有有权人决定。
+
+[冻结提交与独立复验](../releases/0.6.0-delivery.md)记录本次实际结果和仍待确认的条件。

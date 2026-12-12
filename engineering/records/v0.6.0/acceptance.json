@@ -1,0 +1,667 @@
+{
+  "version": "0.6.0",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "branch": "feat/v06-integration",
+  "scope": "仅限可在本地完成的内部工程工作。D15 的内部复验与外部托管记录分开统计。D18 要求矩阵真实可追溯，允许保留外部阻塞。",
+  "criteria": [
+    {
+      "id": "D01",
+      "acceptance": "所有计划内内部工作包已经完成实际实现。",
+      "tasks": [
+        "V06-M0",
+        "V06-M1",
+        "V06-M2",
+        "V06-M3",
+        "V06-M4",
+        "V06-M5",
+        "V06-M6",
+        "V06-M7",
+        "V06-M8",
+        "V06-M9"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/verification-status.json",
+          "sha256": "5a6ef8325b8ae230d1a4ae13e0b0308348a7d9f05cc706d7f6460dd9fc41b4a6"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/review-final.json",
+          "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/qa-final.json",
+          "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "acceptance": "所有计划内芯片具有真实接入结果，或有经过核实的外部阻塞记录。",
+      "tasks": [
+        "V06-M2",
+        "V06-M3"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "records/target-evidence.json",
+          "sha256": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
+          "bytes": 109007
+        },
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_esp_hardware.py",
+          "sha256": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "acceptance": "原有八目标有效回归全部保留并执行。",
+      "tasks": [
+        "V06-QA"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "release/xplat-v0.6.0-verification.zip",
+          "sha256": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+          "bytes": 168317
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-original-firmware-0.6.0.zip",
+          "sha256": "117734516d1eabebe95614b9477675c3b8239788e1d8fc93dd679d365fcd927f",
+          "bytes": 1789337
+        },
+        {
+          "location": "handoff",
+          "path": "records/strict-regression.json",
+          "sha256": "4c9314c79093e1e888c627c6141ad2073883744344b0e96978ed9e7e70f3b72e",
+          "bytes": 4401
+        },
+        {
+          "location": "handoff",
+          "path": "checks/zephyr.config",
+          "sha256": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+          "bytes": 22506
+        },
+        {
+          "location": "handoff",
+          "path": "checks/zephyr-config-capture.log",
+          "sha256": "020c67da7681c176cad0588f185a0e020a64d96292123d51ffa5546a86cbc081",
+          "bytes": 13752
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "acceptance": "新增原生 SDK 架构具备正式消费者。",
+      "tasks": [
+        "V06-M1",
+        "V06-M4"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "candidate",
+          "path": "docs/specifications/native-sdk.md",
+          "sha256": "7db15c87f55e4ad7c3cff0eb2a411c6368ccf47c42f0991be6a2301b7b763580"
+        },
+        {
+          "location": "handoff",
+          "path": "records/standalone-idf.json",
+          "sha256": "aa54fb36715988bbb4b64e4c8df372cb4d95785a301affb9a77d50ff328badd5",
+          "bytes": 1576
+        },
+        {
+          "location": "handoff",
+          "path": "native/esp-robot-gateway-0.6.0.zip",
+          "sha256": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+          "bytes": 19289075
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "acceptance": "硬件资源模型具备实际装配和拒绝行为。",
+      "tasks": [
+        "V06-M2",
+        "V06-M5"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "candidate",
+          "path": "engineering/quality/check_esp_hardware.py",
+          "sha256": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/qa-field-meter.json",
+          "sha256": "1ae3acb4870f5ecadf01b421b43066d7884259123c787b7e91870bfd99b67903",
+          "bytes": 1118
+        },
+        {
+          "location": "handoff",
+          "path": "records/strict-regression.json",
+          "sha256": "4c9314c79093e1e888c627c6141ad2073883744344b0e96978ed9e7e70f3b72e",
+          "bytes": 4401
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "acceptance": "ESP32 目标使用真实工具链构建。",
+      "tasks": [
+        "V06-M1",
+        "V06-M3"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-firmware-0.6.0.zip",
+          "sha256": "b03e8a97aad21af1911ab37a22c1c639f9e7574d9f9679bc3f329a2e96a81fa6",
+          "bytes": 40916936
+        },
+        {
+          "location": "handoff",
+          "path": "extra/xplat-esp-family-0.6.0.zip",
+          "sha256": "df8abcffe34808dcb9f5fe3df3853a39f9567530c885c28f5c275cb167e7ef63",
+          "bytes": 11544925
+        },
+        {
+          "location": "handoff",
+          "path": "checks/three-matrices.zip",
+          "sha256": "cffe76ec920a5c1848ae46951e53de571d25e065260dd2267bd30cf7d6f96edf",
+          "bytes": 368769
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "acceptance": "适用模型实际执行目标固件。",
+      "tasks": [
+        "V06-M3"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-evidence-0.6.0.zip",
+          "sha256": "a053aa30b5deb514d1337f7429442a7f6fe3d167a1beaaa165df28a80cc2b3a6",
+          "bytes": 11556
+        },
+        {
+          "location": "handoff",
+          "path": "checks/three-matrices.zip",
+          "sha256": "cffe76ec920a5c1848ae46951e53de571d25e065260dd2267bd30cf7d6f96edf",
+          "bytes": 368769
+        },
+        {
+          "location": "handoff",
+          "path": "release/xplat-v0.6.0-verification.zip",
+          "sha256": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+          "bytes": 168317
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "acceptance": "Native Component SDK 经独立消费者验证。",
+      "tasks": [
+        "V06-M4"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-idf-sdk-0.6.0.zip",
+          "sha256": "bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2",
+          "bytes": 22619
+        },
+        {
+          "location": "handoff",
+          "path": "checks/standalone-idf.zip",
+          "sha256": "a54215bb341b013c969ffbf41ece3326832dfb61f88e0064f1d5a91401c5053d",
+          "bytes": 23621
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "acceptance": "Runtime 和 Device Provider 通过正式契约测试。",
+      "tasks": [
+        "V06-M5"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "records/device-report.json",
+          "sha256": "1e501c40586bf3deb783648855f73f8d7d6dc6ee735d6366200b272446b451fe",
+          "bytes": 43102
+        },
+        {
+          "location": "handoff",
+          "path": "checks/device-evidence.zip",
+          "sha256": "f5628f5c960745a39a72814ffda584c5bb0f83275322cb0e865652be408255bd",
+          "bytes": 309509
+        },
+        {
+          "location": "handoff",
+          "path": "records/strict-regression.json",
+          "sha256": "4c9314c79093e1e888c627c6141ad2073883744344b0e96978ed9e7e70f3b72e",
+          "bytes": 4401
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "acceptance": "连接、存储及 OTA 能力具有实际消费者。",
+      "tasks": [
+        "V06-M6",
+        "V06-M7"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "records/device-report.json",
+          "sha256": "1e501c40586bf3deb783648855f73f8d7d6dc6ee735d6366200b272446b451fe",
+          "bytes": 43102
+        },
+        {
+          "location": "handoff",
+          "path": "records/network-replay.json",
+          "sha256": "a47d91500bb9a07fd9b91d36db4f52385c54124c5f0793e6b99341531f80b622",
+          "bytes": 3320
+        },
+        {
+          "location": "handoff",
+          "path": "records/installed-services.json",
+          "sha256": "9abf54eb7fa3709e23760f5da0921c2a33469d1accc9987727f63fd9c57c757d",
+          "bytes": 28239
+        },
+        {
+          "location": "handoff",
+          "path": "records/managed.json",
+          "sha256": "4ba49ab39b732650d97765ef1b548c1475f3d016fef27004b14dcdc159acead1",
+          "bytes": 15825
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "acceptance": "所有新构建输入纳入冻结计划。",
+      "tasks": [
+        "V06-M1",
+        "V06-M2",
+        "V06-M3",
+        "V06-M4",
+        "V06-M7"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "records/target-evidence.json",
+          "sha256": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
+          "bytes": 109007
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/review-final.json",
+          "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+        },
+        {
+          "location": "handoff",
+          "path": "checks/qa-managed-audit.json",
+          "sha256": "b5e80ad91c08ea5a577ebc3fa100c59a93ba5bf9146fb585912c72be4443239f",
+          "bytes": 3316
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "acceptance": "资源计量及工件身份能够核验。",
+      "tasks": [
+        "V06-M7"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-firmware-0.6.0.zip",
+          "sha256": "b03e8a97aad21af1911ab37a22c1c639f9e7574d9f9679bc3f329a2e96a81fa6",
+          "bytes": 40916936
+        },
+        {
+          "location": "handoff",
+          "path": "records/target-evidence.json",
+          "sha256": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
+          "bytes": 109007
+        },
+        {
+          "location": "handoff",
+          "path": "checks/three-matrices.zip",
+          "sha256": "cffe76ec920a5c1848ae46951e53de571d25e065260dd2267bd30cf7d6f96edf",
+          "bytes": 368769
+        },
+        {
+          "location": "handoff",
+          "path": "records/ram-loads.json",
+          "sha256": "ddcf640feb983230420582f3f2b1052c4f9fe3361ed4ec1a0f7665d2e6b33fdd",
+          "bytes": 7013
+        },
+        {
+          "location": "handoff",
+          "path": "tools/ram_loads.py",
+          "sha256": "9dc98198895fe0ab08b00301f05c75497a8af44b659b0f750af1499e82bfc95d",
+          "bytes": 6656
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "acceptance": "旗舰参考产品完成实际工程闭环。",
+      "tasks": [
+        "V06-M9"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "native/esp-robot-gateway-0.6.0.zip",
+          "sha256": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+          "bytes": 19289075
+        },
+        {
+          "location": "handoff",
+          "path": "records/product-transaction.json",
+          "sha256": "bbc3a4cf93b89d46d1a876678e869f120d237de5c35faf16e645be5029bdeee0",
+          "bytes": 11335
+        },
+        {
+          "location": "handoff",
+          "path": "records/product-repeat.json",
+          "sha256": "f8d9bf9d34f7233a3c0b491da02bb58c2c288ee475a412a97f4034c62ff52db1",
+          "bytes": 1908
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "acceptance": "完整文档与真实实现一致。",
+      "tasks": [
+        "V06-M8",
+        "V06-QA"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "reading/xplat-offline-0.6.0.zip",
+          "sha256": "62d03b5cd98df993c6a1f5658a447cc217041030bef9b42700626e82bfe35d9e",
+          "bytes": 1409123
+        },
+        {
+          "location": "handoff",
+          "path": "checks/qa-offline.json",
+          "sha256": "eb755386cebd968ae3d0665ab20078a28e4a23e23822fbf93e3dfda5cec355d2",
+          "bytes": 444
+        },
+        {
+          "location": "candidate",
+          "path": "docs/specifications/native-sdk.md",
+          "sha256": "7db15c87f55e4ad7c3cff0eb2a411c6368ccf47c42f0991be6a2301b7b763580"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "acceptance": "所有内部可解决缺陷完成修复和复验。",
+      "tasks": [
+        "V06-QA"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/verification-status.json",
+          "sha256": "5a6ef8325b8ae230d1a4ae13e0b0308348a7d9f05cc706d7f6460dd9fc41b4a6"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/review-final.json",
+          "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/qa-final.json",
+          "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/governance/iteration.json",
+          "sha256": "4f5a680bb3e7544342feb7b2846c7ba7f606e2b35c05f48294d2c8fe1a71d5b6"
+        }
+      ],
+      "local_result": "PASS",
+      "pending": [
+        "SUP-02",
+        "REC-RUNNER-CHECKOUT",
+        "REC-HOSTED-NATIVE-INPUT-DRIFT",
+        "REC-CI-NATIVE-PYTHON-LOADER"
+      ],
+      "basis": "本地可复验部分已完成。四个 P1 修复依赖真实托管作业复验，Reviewer 未确认整版 DoD。"
+    },
+    {
+      "id": "D16",
+      "acceptance": "至少两套独立冷构建完成。",
+      "tasks": [
+        "V06-QA"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "records/qa-reproducibility.json",
+          "sha256": "1ee05b315489438b81b0bbc747644267362aa0dbe69998e94e9241e5b934e6f8",
+          "bytes": 11068
+        },
+        {
+          "location": "handoff",
+          "path": "native/xplat-esp-evidence-0.6.0.zip",
+          "sha256": "a053aa30b5deb514d1337f7429442a7f6fe3d167a1beaaa165df28a80cc2b3a6",
+          "bytes": 11556
+        },
+        {
+          "location": "handoff",
+          "path": "records/product-repeat.json",
+          "sha256": "f8d9bf9d34f7233a3c0b491da02bb58c2c288ee475a412a97f4034c62ff52db1",
+          "bytes": 1908
+        },
+        {
+          "location": "handoff",
+          "path": "checks/three-matrices.zip",
+          "sha256": "cffe76ec920a5c1848ae46951e53de571d25e065260dd2267bd30cf7d6f96edf",
+          "bytes": 368769
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "acceptance": "交付工件及其内容完整性通过检查。",
+      "tasks": [
+        "V06-QA"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "handoff",
+          "path": "release/SHA256SUMS",
+          "sha256": "e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1",
+          "bytes": 902
+        },
+        {
+          "location": "handoff",
+          "path": "native/SHA256SUMS",
+          "sha256": "deb55ba1a5ea139567216dfa70a442fdcc87d3b7a5df3323c9ed85f31173b0ef",
+          "bytes": 568
+        },
+        {
+          "location": "handoff",
+          "path": "extra/SHA256SUMS",
+          "sha256": "2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d",
+          "bytes": 576
+        },
+        {
+          "location": "handoff",
+          "path": "records/archive-checks.json",
+          "sha256": "27c857e399eb881b74206c09334d84826476cc4c4c8481dd1b4c6784396c2d30",
+          "bytes": 6691
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "acceptance": "审查和资格矩阵真实、完整、可追溯。",
+      "tasks": [
+        "V06-QA",
+        "V06-Release"
+      ],
+      "status": "PASS",
+      "evidence": [
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/qualification.json",
+          "sha256": "55bb40a7dd5c355d8492c2657707ff59d4062b8898c4f6868df8cfa3d0efc8a0"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/review-final.json",
+          "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/qa-final.json",
+          "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+        }
+      ],
+      "basis": "此项核查矩阵是否真实、完整及可追溯。矩阵保留四个阻塞维度。"
+    }
+  ],
+  "definition_of_done": "BLOCKED",
+  "independent_qualification": "BLOCKED",
+  "risk_accepted": false,
+  "external_blockers": [
+    {
+      "id": "SUP-02",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "公开重建的执行独立性缺少本提交的托管证据。",
+      "resume_when": "受信托管任务独立生成两组原生回执，核对尝试身份、输入及工件摘要。",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "SUP-04",
+      "task": "V06-Release",
+      "severity": "P1",
+      "observed_state": "BLOCKED",
+      "owner": "代码权利人",
+      "reason": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "impact": "NOASSERTION 无法证明普通用户可再分发产品。",
+      "resume_when": "提交可核验的权利范围与授权证据并通过分发门。",
+      "evidence": [
+        "../../governance/distribution-authorization.json"
+      ]
+    },
+    {
+      "id": "SUP-07",
+      "task": "V06-Release",
+      "severity": "P2",
+      "observed_state": "BLOCKED",
+      "owner": "供应链负责人及授权风险决策人",
+      "reason": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "impact": "ESP-IDF 5.4.2 约束下的 cryptography 44.0.3、ecdsa 0.19.2 和 urllib3 1.26.20 仍有待决公告。",
+      "resume_when": "取得兼容补丁并重新验证，或由有权人提供适用范围明确的风险处置和有效期。",
+      "evidence": [
+        "core-verification.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "SUP-05",
+      "task": "V06-Release",
+      "severity": "P2",
+      "observed_state": "BLOCKED",
+      "owner": "仓库管理员",
+      "reason": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "impact": "main 保护及强制检查未开启，托管晋级缺少独立审批约束。",
+      "resume_when": "由管理员启用并读回实际规则、必需检查和独立审批，保存应用记录。",
+      "evidence": [
+        "remote-observation.json"
+      ]
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "宿主检出和容器属主差异可阻断提交验证。",
+      "resume_when": "在真实受控 runner 完成 checkout、容器检出校验和提交绑定，保留作业记录。",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "同名主机的工具和头文件差异可能导致独立重建失败。",
+      "resume_when": "在相同托管输入约束下完成两轮 Zephyr 构建，验证头文件和归档摘要。",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "挂载路径和动态库查找差异可阻止原生 Python 启动。",
+      "resume_when": "以受控路径在真实工作流冷启动 Python，完成两套原生 SDK 作业并验证产物。",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    }
+  ],
+  "public_release": "BLOCKED",
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED"
+}

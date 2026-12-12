@@ -42,4 +42,6 @@ Host 对声明、目标能力、源文件集合、资源申请和发布事务负
 
 `application_bytes` 为 app.bin 文件长度。`flash_bytes` 为计划中各烧录文件长度之和。保留空间和容量分别见 `partition_reserved_bytes` 与 `flash_capacity_bytes`。`banks` 使用实际 MAP 的 esp-idf-size 结果，不能将同一 DIRAM 的指令和数据窗口再次相加。RTC 各段、从 Flash 载入的 RAM 数据和指令另列，避免重复计入物理总量。堆和栈峰值必须另有运行观测。主任务的配置栈、PSRAM 安装容量、启用状态与实际用量属不同数据。缺少可靠物理映射时拒绝依赖该数字的硬预算。
 
+详见[实测内存口径](../releases/0.6.0-delivery.md)。`ram_load_bytes`、`ram_code_copy_bytes` 和 `initialized_ram_copy_bytes` 是通用 RAM 段前缀小计。P4 的 `.spm.text` 与 `.spm.data` 在 `sections` 和 HP core RAM 中另列。交接验证器按 ELF 与 BIN 的实际载荷分开核算，排除对齐字节。C5 保留 HP 和 LP SRAM 的测量值，通用汇总未知。没有 `static_ram_bytes` 的行无法核验静态 RAM 硬预算。
+
 受测系统只覆盖 Linux x86-64。保留实际工具清单、SDK 和构建环境以复验。版本覆盖范围见[版本说明](../releases/0.6.0.md)。模型、实板、生产和公开发行分别定级。

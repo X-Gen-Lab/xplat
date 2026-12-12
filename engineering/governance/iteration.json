@@ -206,8 +206,12 @@
       "problem": "隔离容器实际只读，但挂载自检中 AND 列表的前置失败不能终止 Bash，且未逐项检查运行时与重定位目录。",
       "observed_at": "feda035d141e8be1662691766d215e072a740115",
       "evidence": "tests/qualification/test_native_bootstrap.py",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "CI-OFFLINE-MOUNT-CHECK"
+      }
     },
     {
       "id": "ENG-EXEC",
@@ -215,8 +219,12 @@
       "task": "V06-QA",
       "problem": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
       "evidence": "tests/integration/test_composition_build.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "ENG-EXEC"
+      }
     },
     {
       "id": "ENG-ENTRY",
@@ -224,8 +232,12 @@
       "task": "V06-QA",
       "problem": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
       "evidence": "tests/integration/test_installed_engine.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "ENG-ENTRY"
+      }
     },
     {
       "id": "ENG-PLUGIN",
@@ -233,8 +245,12 @@
       "task": "V06-QA",
       "problem": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
       "evidence": "tests/integration/test_registered_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "ENG-PLUGIN"
+      }
     },
     {
       "id": "H1",
@@ -242,8 +258,12 @@
       "task": "V06-QA",
       "problem": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
       "evidence": "tests/device/test_gnu_physical_memory.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "H1"
+      }
     },
     {
       "id": "H2",
@@ -251,8 +271,12 @@
       "task": "V06-QA",
       "problem": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
       "evidence": "tests/device/test_gnu_physical_memory.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "H2"
+      }
     },
     {
       "id": "H3",
@@ -260,8 +284,12 @@
       "task": "V06-QA",
       "problem": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
       "evidence": "tests/device/test_gnu_module_contracts.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "H3"
+      }
     },
     {
       "id": "H4",
@@ -269,8 +297,12 @@
       "task": "V06-QA",
       "problem": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
       "evidence": "tests/device/test_gnu_module_contracts.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "H4"
+      }
     },
     {
       "id": "DEV-RESOURCE",
@@ -278,8 +310,12 @@
       "task": "V06-QA",
       "problem": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
       "evidence": "tests/device/test_hardware_composition.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "DEV-RESOURCE"
+      }
     },
     {
       "id": "DEV-UART",
@@ -287,8 +323,12 @@
       "task": "V06-QA",
       "problem": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
       "evidence": "tests/device/test_hardware_composition.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "DEV-UART"
+      }
     },
     {
       "id": "NAT-1",
@@ -296,8 +336,12 @@
       "task": "V06-QA",
       "problem": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "NAT-1"
+      }
     },
     {
       "id": "SUP-01",
@@ -305,8 +349,12 @@
       "task": "V06-QA",
       "problem": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
       "evidence": "tests/integration/test_product_notices.py",
-      "state": "FIXED",
-      "previous_task": "M8"
+      "state": "CLOSED",
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-01"
+      }
     },
     {
       "id": "SUP-02",
@@ -314,8 +362,16 @@
       "task": "V06-QA",
       "problem": "公开双构建的两条链复用同一对原生执行结果",
       "evidence": ".github/workflows/reproducibility.yml",
-      "state": "FIXED",
-      "previous_task": "M8"
+      "state": "BLOCKED",
+      "previous_task": "M8",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "公开重建的执行独立性缺少本提交的托管证据。",
+      "resume_when": "受信托管任务独立生成两组原生回执，核对尝试身份、输入及工件摘要。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-02"
+      }
     },
     {
       "id": "SUP-03",
@@ -323,8 +379,12 @@
       "task": "V06-QA",
       "problem": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
       "evidence": "tests/qualification/test_software_release.py",
-      "state": "FIXED",
-      "previous_task": "M8"
+      "state": "CLOSED",
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-03"
+      }
     },
     {
       "id": "SUP-04",
@@ -333,7 +393,15 @@
       "problem": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
       "evidence": "engineering/governance/distribution-authorization.json",
       "state": "BLOCKED",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "owner": "代码权利人",
+      "reason": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "impact": "NOASSERTION 无法证明普通用户可再分发产品。",
+      "resume_when": "提交可核验的权利范围与授权证据并通过分发门。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-04"
+      }
     },
     {
       "id": "SUP-06",
@@ -341,8 +409,12 @@
       "task": "V06-QA",
       "problem": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
       "evidence": "tests/host/test_native_python_inputs.py",
-      "state": "FIXED",
-      "previous_task": "M8"
+      "state": "CLOSED",
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-06"
+      }
     },
     {
       "id": "DEV-POSIX",
@@ -350,8 +422,12 @@
       "task": "V06-QA",
       "problem": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
       "evidence": "platform/providers/runtime/posix/tests/test_linux_port.c",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "DEV-POSIX"
+      }
     },
     {
       "id": "QA-TX-TEST",
@@ -359,8 +435,12 @@
       "task": "V06-QA",
       "problem": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
       "evidence": "platform/components/stream-transfer/tests/test_transfer.c",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "QA-TX-TEST"
+      }
     },
     {
       "id": "DOC-COVER",
@@ -368,8 +448,12 @@
       "task": "V06-QA",
       "problem": "发行说明把十个指定文件的计数描述为函数路径覆盖",
       "evidence": "docs/v0.4/delivery.md",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "DOC-COVER"
+      }
     },
     {
       "id": "DOC-SDK",
@@ -377,8 +461,12 @@
       "task": "V06-QA",
       "problem": "独立 C SDK 文档让用户运行归档不存在的脚本",
       "evidence": "docs/guides/foundation-components.md",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "DOC-SDK"
+      }
     },
     {
       "id": "SUP-07",
@@ -387,7 +475,15 @@
       "problem": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
       "evidence": "engineering/ci/ci/run-native-offline.sh",
       "state": "BLOCKED",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "owner": "供应链负责人及授权风险决策人",
+      "reason": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "impact": "ESP-IDF 5.4.2 约束下的 cryptography 44.0.3、ecdsa 0.19.2 和 urllib3 1.26.20 仍有待决公告。",
+      "resume_when": "取得兼容补丁并重新验证，或由有权人提供适用范围明确的风险处置和有效期。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-07"
+      }
     },
     {
       "id": "SUP-05",
@@ -396,7 +492,15 @@
       "problem": "main 有规则模板，托管读回 protected=false、强制检查关闭",
       "evidence": "engineering/governance/main-ruleset.json",
       "state": "BLOCKED",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "owner": "仓库管理员",
+      "reason": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "impact": "main 保护及强制检查未开启，托管晋级缺少独立审批约束。",
+      "resume_when": "由管理员启用并读回实际规则、必需检查和独立审批，保存应用记录。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "SUP-05"
+      }
     },
     {
       "id": "REC-STALE-TEST",
@@ -404,8 +508,12 @@
       "task": "V06-QA",
       "problem": "测试预检查早退仍让上一轮成功取得封包资格。",
       "evidence": "tests/system/test_product_composition.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-STALE-TEST"
+      }
     },
     {
       "id": "REC-EMPTY-OBSERVATION",
@@ -413,8 +521,12 @@
       "task": "V06-QA",
       "problem": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
       "evidence": "tests/integration/test_composition_build.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-EMPTY-OBSERVATION"
+      }
     },
     {
       "id": "REC-ARCHIVE-READ",
@@ -422,8 +534,12 @@
       "task": "V06-QA",
       "problem": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
       "evidence": "tests/system/test_product_composition.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-ARCHIVE-READ"
+      }
     },
     {
       "id": "REC-MODEL-TOOLS",
@@ -431,8 +547,12 @@
       "task": "V06-QA",
       "problem": "常规模拟器文件漂移不影响构建锁。",
       "evidence": "host/src/xplat_engine/verification/executors/ucsim.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-MODEL-TOOLS"
+      }
     },
     {
       "id": "REC-DRIVER-DECISIONS",
@@ -440,8 +560,12 @@
       "task": "V06-QA",
       "problem": "可选头、普通包装器默认参数及实际编译/链接阶段编排均可绕开旧输入锁。",
       "evidence": "engineering/records/v0.4.1/iteration.json",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-DRIVER-DECISIONS"
+      }
     },
     {
       "id": "REC-PLUGIN-IMPORT",
@@ -449,8 +573,12 @@
       "task": "V06-QA",
       "problem": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
       "evidence": "tests/integration/test_registered_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-PLUGIN-IMPORT"
+      }
     },
     {
       "id": "REC-PLUGIN-INPUTS",
@@ -458,8 +586,12 @@
       "task": "V06-QA",
       "problem": "外部插件进程、声明外文件和环境读取未被旧锁约束。",
       "evidence": "host/src/xplat_engine/plugins/inputs.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-PLUGIN-INPUTS"
+      }
     },
     {
       "id": "REC-ENGINE-CACHE",
@@ -467,8 +599,12 @@
       "task": "V06-QA",
       "problem": "引擎源码摘要与正常缓存载入的实际代码可以不符。",
       "evidence": "host/src/xplat_engine/build/__init__.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-ENGINE-CACHE"
+      }
     },
     {
       "id": "REC-MEMORY-WINDOWS",
@@ -476,8 +612,12 @@
       "task": "V06-QA",
       "problem": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
       "evidence": "tests/device/test_gnu_physical_memory.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-MEMORY-WINDOWS"
+      }
     },
     {
       "id": "REC-8051-ABSOLUTE",
@@ -485,8 +625,12 @@
       "task": "V06-QA",
       "problem": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
       "evidence": "tests/device/test_sdcc_backend.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-8051-ABSOLUTE"
+      }
     },
     {
       "id": "REC-NATIVE-ACCOUNTING",
@@ -494,8 +638,12 @@
       "task": "V06-QA",
       "problem": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-ACCOUNTING"
+      }
     },
     {
       "id": "REC-FIXTURE-UART",
@@ -503,8 +651,12 @@
       "task": "V06-QA",
       "problem": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
       "evidence": "tests/device/test_fixture_ownership.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-FIXTURE-UART"
+      }
     },
     {
       "id": "REC-FIXTURE-XDATA",
@@ -512,8 +664,12 @@
       "task": "V06-QA",
       "problem": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
       "evidence": "tests/device/test_fixture_ownership.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-FIXTURE-XDATA"
+      }
     },
     {
       "id": "REC-IRQ-OWNERSHIP",
@@ -521,8 +677,12 @@
       "task": "V06-QA",
       "problem": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
       "evidence": "tests/device/test_fixture_ownership.py",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-IRQ-OWNERSHIP"
+      }
     },
     {
       "id": "REC-BOOT-PREALLOCATION",
@@ -530,8 +690,12 @@
       "task": "V06-QA",
       "problem": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
       "evidence": "examples/hardware/g474-boot/renode-fixture.json",
-      "state": "FIXED",
-      "previous_task": "M4"
+      "state": "CLOSED",
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-BOOT-PREALLOCATION"
+      }
     },
     {
       "id": "REC-NATIVE-INPUTS",
@@ -539,8 +703,12 @@
       "task": "V06-QA",
       "problem": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-INPUTS"
+      }
     },
     {
       "id": "REC-NATIVE-CACHE",
@@ -548,8 +716,12 @@
       "task": "V06-QA",
       "problem": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-CACHE"
+      }
     },
     {
       "id": "REC-NATIVE-CONFIG",
@@ -557,8 +729,12 @@
       "task": "V06-QA",
       "problem": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-CONFIG"
+      }
     },
     {
       "id": "REC-NATIVE-EXIT",
@@ -566,8 +742,12 @@
       "task": "V06-QA",
       "problem": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
       "evidence": "platform/providers/native/esp-idf/tests/qemu_probe.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-EXIT"
+      }
     },
     {
       "id": "REC-NATIVE-ROUTING",
@@ -575,8 +755,12 @@
       "task": "V06-QA",
       "problem": "不同模型元组的旧收据可被早期组装步骤错误归类。",
       "evidence": "tests/qualification/test_software_release.py",
-      "state": "FIXED",
-      "previous_task": "M8"
+      "state": "CLOSED",
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-ROUTING"
+      }
     },
     {
       "id": "REC-NOTICE-CLOSURE",
@@ -584,8 +768,12 @@
       "task": "V06-QA",
       "problem": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
       "evidence": "tests/integration/test_product_notices.py",
-      "state": "FIXED",
-      "previous_task": "M8"
+      "state": "CLOSED",
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NOTICE-CLOSURE"
+      }
     },
     {
       "id": "REC-INTEGRATION-FIXTURES",
@@ -593,8 +781,12 @@
       "task": "V06-QA",
       "problem": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
       "evidence": "tests/device/test_hardware_composition.py",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-INTEGRATION-FIXTURES"
+      }
     },
     {
       "id": "REC-INTEGRATION-LOCK",
@@ -602,8 +794,12 @@
       "task": "V06-QA",
       "problem": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
       "evidence": "host/src/xplat_engine/product/__init__.py",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-INTEGRATION-LOCK"
+      }
     },
     {
       "id": "REC-PLUGIN-PATH",
@@ -611,8 +807,12 @@
       "task": "V06-QA",
       "problem": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
       "evidence": "tests/host/test_plugin_inputs.py",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-PLUGIN-PATH"
+      }
     },
     {
       "id": "REC-RELEASE-ENTRY",
@@ -620,8 +820,12 @@
       "task": "V06-QA",
       "problem": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
       "evidence": "tests/qualification/test_software_release.py",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "CLOSED",
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-RELEASE-ENTRY"
+      }
     },
     {
       "id": "REC-NATIVE-PYC",
@@ -629,8 +833,12 @@
       "task": "V06-QA",
       "problem": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-PYC"
+      }
     },
     {
       "id": "REC-DIRECT-ORIGIN",
@@ -638,8 +846,12 @@
       "task": "V06-QA",
       "problem": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
       "evidence": "tests/integration/test_registered_backend.py",
-      "state": "FIXED",
-      "previous_task": "M3"
+      "state": "CLOSED",
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-DIRECT-ORIGIN"
+      }
     },
     {
       "id": "REC-RUNNER-CHECKOUT",
@@ -647,8 +859,16 @@
       "task": "V06-QA",
       "problem": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
       "evidence": ".github/workflows/rebuild-targets.yml",
-      "state": "FIXED",
-      "previous_task": "M7"
+      "state": "BLOCKED",
+      "previous_task": "M7",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "宿主检出和容器属主差异可阻断提交验证。",
+      "resume_when": "在真实受控 runner 完成 checkout、容器检出校验和提交绑定，保留作业记录。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-RUNNER-CHECKOUT"
+      }
     },
     {
       "id": "REC-MATRIX-TESTED-IMAGE",
@@ -656,14 +876,18 @@
       "task": "V06-QA",
       "problem": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
       "evidence": "tests/qualification/test_release_matrix.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05",
         "INV-06"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "1c175e28232cbb86f4e8345a47c16ec1558b8912",
-      "previous_task": "M7"
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-MATRIX-TESTED-IMAGE"
+      }
     },
     {
       "id": "REC-G474-CCM-ALIAS",
@@ -671,14 +895,18 @@
       "task": "V06-QA",
       "problem": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
       "evidence": "tests/device/test_gnu_physical_memory.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-04",
         "INV-08"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "a76cc60f198ab64e9d988871319b20f638d51fa6",
-      "previous_task": "M4"
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-G474-CCM-ALIAS"
+      }
     },
     {
       "id": "REC-UNRESOLVED-BUDGET",
@@ -686,14 +914,18 @@
       "task": "V06-QA",
       "problem": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
       "evidence": "tests/device/test_gnu_physical_memory.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-04",
         "INV-08"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "a76cc60f198ab64e9d988871319b20f638d51fa6",
-      "previous_task": "M4"
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-UNRESOLVED-BUDGET"
+      }
     },
     {
       "id": "REC-GNU-LINKER-PHASE",
@@ -701,14 +933,18 @@
       "task": "V06-QA",
       "problem": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
       "evidence": "tests/device/test_gnu_module_contracts.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "7a11ca4c011476161365ecc0e0d74dd2fc300311",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-GNU-LINKER-PHASE"
+      }
     },
     {
       "id": "REC-WEAK-DEPENDENCY",
@@ -716,13 +952,17 @@
       "task": "V06-QA",
       "problem": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
       "evidence": "tests/device/test_gnu_module_contracts.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-02"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "7a11ca4c011476161365ecc0e0d74dd2fc300311",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-WEAK-DEPENDENCY"
+      }
     },
     {
       "id": "REC-STAGE-REVISION",
@@ -730,14 +970,18 @@
       "task": "V06-QA",
       "problem": "阶段回执在已审实现发生变化后仍能让工作包通过",
       "evidence": "tests/qualification/test_governance.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-06",
         "INV-07"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "84ed47a13d69674e64d8ad106bfb9b33303193f1",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-STAGE-REVISION"
+      }
     },
     {
       "id": "REC-P3-QUALIFICATION",
@@ -745,13 +989,17 @@
       "task": "V06-QA",
       "problem": "恢复版本的开放 P3 未参与放行阻塞判定",
       "evidence": "tests/qualification/test_governance.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-07"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "84ed47a13d69674e64d8ad106bfb9b33303193f1",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-P3-QUALIFICATION"
+      }
     },
     {
       "id": "REC-HOSTED-JOBS",
@@ -759,7 +1007,7 @@
       "task": "V06-QA",
       "problem": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
       "evidence": "tests/qualification/test_software_release.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05",
         "INV-06",
@@ -767,7 +1015,11 @@
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "26d087ce3757353484dabcd415f1bcce2de7530b",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-HOSTED-JOBS"
+      }
     },
     {
       "id": "REC-NATIVE-SBOM",
@@ -775,7 +1027,7 @@
       "task": "V06-QA",
       "problem": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
       "evidence": "tests/qualification/test_release_sbom.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-02",
         "INV-06",
@@ -783,7 +1035,11 @@
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "6152993e14075785cb132da42872591dd9e5a81f",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-SBOM"
+      }
     },
     {
       "id": "REC-SDCC-NOTICE-IDENTITY",
@@ -791,13 +1047,17 @@
       "task": "V06-QA",
       "problem": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
       "evidence": "tests/integration/test_product_notices.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-07"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "c5e5c5db66b38e307c84ef41d2dfa26e3b1c32b3",
-      "previous_task": "M8"
+      "previous_task": "M8",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-SDCC-NOTICE-IDENTITY"
+      }
     },
     {
       "id": "REC-DOC-CONSUMER",
@@ -805,7 +1065,7 @@
       "task": "V06-QA",
       "problem": "开发指南和参考产品使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
       "evidence": "docs/guides/developer.md",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-03",
         "INV-08"
@@ -813,7 +1073,11 @@
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "c9149a89229293f6c81580497f087d2f16a25259",
       "fix_follow_up": "168c87352ff5c778b4d3e538bbe4240c057eb3c8",
-      "previous_task": "M7"
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-DOC-CONSUMER"
+      }
     },
     {
       "id": "REC-TEST-ATTEMPT",
@@ -821,14 +1085,18 @@
       "task": "V06-QA",
       "problem": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
       "evidence": "tests/system/test_product_composition.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05",
         "INV-06"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "d0c7d87dab946ea4a072ab40f7e41cf7874aa384",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-TEST-ATTEMPT"
+      }
     },
     {
       "id": "REC-TEST-OWNER",
@@ -836,14 +1104,18 @@
       "task": "V06-QA",
       "problem": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
       "evidence": "tests/integration/test_composition_build.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05",
         "INV-06"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "235d625bdf834340907cc6f7e4fd06389f3f0e15",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-TEST-OWNER"
+      }
     },
     {
       "id": "REC-EXEC-OBSERVATION-SCOPE",
@@ -851,13 +1123,17 @@
       "task": "V06-QA",
       "problem": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
       "evidence": "tests/integration/test_composition_build.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "df3586bc52af0553b3e02c7496390e76fe1a14bb",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-EXEC-OBSERVATION-SCOPE"
+      }
     },
     {
       "id": "REC-POSIX-OUTPUT-EOF",
@@ -865,13 +1141,17 @@
       "task": "V06-QA",
       "problem": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
       "evidence": "tests/integration/test_composition_build.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "d0c7d87dab946ea4a072ab40f7e41cf7874aa384",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-POSIX-OUTPUT-EOF"
+      }
     },
     {
       "id": "REC-SDCC-LINK-INPUTS",
@@ -879,14 +1159,18 @@
       "task": "V06-QA",
       "problem": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
       "evidence": "tests/device/test_sdcc_backend.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "3b0ad83015360c82582b297058d2bff48f6d6ea0",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-SDCC-LINK-INPUTS"
+      }
     },
     {
       "id": "REC-RELEASE-OBSERVATION",
@@ -894,14 +1178,18 @@
       "task": "V06-QA",
       "problem": "发行支持摘要接受只含模型元数据的当前回执",
       "evidence": "tests/qualification/test_software_release.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-05",
         "INV-06"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "4ab720800d9a87af7b2e3e81075c6ba30d00dbae",
-      "previous_task": "M7"
+      "previous_task": "M7",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-RELEASE-OBSERVATION"
+      }
     },
     {
       "id": "REC-MODEL-VERSION-BOUNDS",
@@ -909,14 +1197,18 @@
       "task": "V06-QA",
       "problem": "模型版本子进程存在无超时或继承未锁定父环境的路径",
       "evidence": "tests/device/test_rv32.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-02",
         "INV-05"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "235d625bdf834340907cc6f7e4fd06389f3f0e15",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-MODEL-VERSION-BOUNDS"
+      }
     },
     {
       "id": "REC-NATIVE-COMPILER-CLOSURE",
@@ -924,14 +1216,18 @@
       "task": "V06-QA",
       "problem": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "264136635abe46b011f0574f8bc95dd717e5a083",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-COMPILER-CLOSURE"
+      }
     },
     {
       "id": "REC-ESP-UART-MUX",
@@ -939,14 +1235,18 @@
       "task": "V06-QA",
       "problem": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
       "evidence": "tests/device/test_fixture_ownership.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-03",
         "INV-08"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "6b709571e7ca4a35f3987cebd05fcf992dccc41b",
-      "previous_task": "M4"
+      "previous_task": "M4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-ESP-UART-MUX"
+      }
     },
     {
       "id": "REC-PLUGIN-UNDECLARED-IMPORT",
@@ -954,14 +1254,18 @@
       "task": "V06-QA",
       "problem": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
       "evidence": "tests/integration/test_registered_backend.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "946be3aa31d3035b054872ca5320e59a71de7c69",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-PLUGIN-UNDECLARED-IMPORT"
+      }
     },
     {
       "id": "REC-NATIVE-RUNTIME-ARCHIVES",
@@ -969,14 +1273,18 @@
       "task": "V06-QA",
       "problem": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
       "evidence": "tests/device/test_native_backend.py",
-      "state": "FIXED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02"
       ],
       "observed_at": "03fdd299f0e7a94524fcde0d2d7934fd3554343a",
       "fix_candidate": "3fe76c099e309533e5c45ce0dc5c5b49ccb928d4",
-      "previous_task": "M3"
+      "previous_task": "M3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-NATIVE-RUNTIME-ARCHIVES"
+      }
     },
     {
       "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
@@ -984,7 +1292,7 @@
       "task": "V06-QA",
       "problem": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
       "evidence": ".github/workflows/native-adapters.yml",
-      "state": "FIXED",
+      "state": "BLOCKED",
       "invariants": [
         "INV-01",
         "INV-02",
@@ -992,7 +1300,15 @@
       ],
       "observed_at": "eed0577be0763138c49b15d412232080cc241213",
       "fix_candidate": "a35407d94f03addb21fac26ba3a9ee5ccd0beeb8",
-      "previous_task": "M7"
+      "previous_task": "M7",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "同名主机的工具和头文件差异可能导致独立重建失败。",
+      "resume_when": "在相同托管输入约束下完成两轮 Zephyr 构建，验证头文件和归档摘要。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-HOSTED-NATIVE-INPUT-DRIFT"
+      }
     },
     {
       "id": "REC-CI-NATIVE-PYTHON-LOADER",
@@ -1000,7 +1316,7 @@
       "task": "V06-QA",
       "problem": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
       "evidence": ".github/workflows/native-adapters.yml",
-      "state": "FIXED",
+      "state": "BLOCKED",
       "invariants": [
         "INV-01",
         "INV-02",
@@ -1008,246 +1324,357 @@
       ],
       "observed_at": "a7121c05317f647773249d806d62b96af8740269",
       "fix_candidate": "8c86a6dceb9908a7825d1b227eb37839c9938a3a",
-      "previous_task": "M7"
+      "previous_task": "M7",
+      "owner": "托管 CI 维护者",
+      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
+      "impact": "挂载路径和动态库查找差异可阻止原生 Python 启动。",
+      "resume_when": "以受控路径在真实工作流冷启动 Python，完成两套原生 SDK 作业并验证产物。",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "REC-CI-NATIVE-PYTHON-LOADER"
+      }
     },
     {
       "id": "V06-KCONFIG",
       "severity": "P1",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "冲突重复项与未知禁用符号被接受",
       "evidence": "engineering/records/v0.6.0/m0-review.json",
       "owner": "architect",
-      "recheck": "核对分区和烧录布局、有效配置、内存、OTA 故障恢复"
+      "recheck": "核对分区和烧录布局、有效配置、内存、OTA 故障恢复",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-KCONFIG"
+      }
     },
     {
       "id": "V06-FLASH",
       "severity": "P1",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "烧录区间重叠和越界未被拒绝",
       "evidence": "engineering/records/v0.6.0/m0-review.json",
       "owner": "architect",
-      "recheck": "核对分区和烧录布局、有效配置、内存、OTA 故障恢复"
+      "recheck": "核对分区和烧录布局、有效配置、内存、OTA 故障恢复",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-FLASH"
+      }
     },
     {
       "id": "V06-ZEPHYR",
       "severity": "P1",
       "task": "V06-M1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Zephyr 导出的工程所有权与 SDK 调度所有权矛盾",
       "evidence": "engineering/records/v0.6.0/m0-review.json",
       "owner": "sdk",
-      "recheck": "双版本 IDF、Zephyr、编译器、依赖的恢复和漂移拒绝"
+      "recheck": "双版本 IDF、Zephyr、编译器、依赖的恢复和漂移拒绝",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-ZEPHYR"
+      }
     },
     {
       "id": "V06-IR-01",
       "severity": "P1",
       "task": "V06-M4",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "The prepared project request idf_component.yml can drift from ==0.2.0 to ==0.3.0 without changing resolved IR. Resolution watches a second materialized copy under deps. Fresh resolution also imports managed.json version 9.9.9 over the unchanged native 0.2.0 lock and accepts changed bytes when the local file digest alone is refreshed, even though CHECKSUMS.json and component_hash still attest the previous bytes. A source-only change is correctly rejected. This checks fresh resolution, not a post-freeze change to an already signed lock.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "b85c2bc"
+      "fix": "b85c2bc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-01"
+      }
     },
     {
       "id": "V06-IR-02",
       "severity": "P2",
       "task": "V06-M4",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Malformed managed metadata with an empty source object leaks an uncaught KeyError from resolve.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "b85c2bc"
+      "fix": "b85c2bc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-02"
+      }
     },
     {
       "id": "V06-IR-03",
       "severity": "P1",
       "task": "V06-M4",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Managed header and source ownership is dropped by module checks. In an observed C3 graph extended with an unrelated application module without dependencies, compiler_inputs includes both qrcode.h and qrcodegen.h. check_symbol_dependencies allows a call from this module to a symbol defined by the managed component. No complete compile with this synthetic module was attempted.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "b85c2bc"
+      "fix": "b85c2bc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-03"
+      }
     },
     {
       "id": "V06-IR-04",
       "severity": "P1",
       "task": "V06-M4",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Preparing components records the union of native CMake and Component Manager requirements. Locked builds disable the manager and add component paths without regenerating manifest-only edges. Passing a single QR component cannot establish correct transitive replay. This is an unclosed design issue, not a demonstrated failure of an end-to-end transitive build.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "270c4a3"
+      "fix": "270c4a3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-04"
+      }
     },
     {
       "id": "V06-IR-05",
       "severity": "P1",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "The image collector accepts a bootloader substituted as the application, a 32-byte truncated image, wrong BIN chip ID, a different app descriptor ELF digest and an inconsistent flash mode. The fixture uses historical C3 binary bytes and reconstructed IDF build metadata. Its overlapping/misaligned case is rejected. Independently, flash PLAN_ONLY rejects tampering after generation publication.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "34ad9cc"
+      "fix": "34ad9cc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-05"
+      }
     },
     {
       "id": "V06-IR-06",
       "severity": "P1",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "owners.setdefault retains a baseline owner even if the board repeats the same value. An explicit product override then changes a board constraint. Without the initial baseline, the same override is correctly rejected.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "34ad9cc"
+      "fix": "34ad9cc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-06"
+      }
     },
     {
       "id": "V06-IR-07",
       "severity": "P1",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "The real S3 project with a synthetic menu and effective config accepts Quad PSRAM mode with automatic density on a module whose vendor datasheet requires 8 MB Octal PSRAM. Only an explicit density is checked. No physical device was used.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "07c6cc6"
+      "fix": "07c6cc6",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-07"
+      }
     },
     {
       "id": "V06-IR-08",
       "severity": "P2",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "For the historical C3 sample the initialized_ram_copy_bytes value is 5560, equal to .dram0.data. The name filter excludes another 32 bytes in .rtc.force_slow carrying DATA, CONTENTS, ALLOC and LOAD. RAM-loaded code in .iram0.text is a separate 46670 bytes. These are not additional amounts to sum onto a physical bank budget. static_ram_bytes is absent in this report.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "34ad9cc"
+      "fix": "34ad9cc",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-08"
+      }
     },
     {
       "id": "V06-IR-09",
       "severity": "P1",
       "task": "V06-M8",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Changing the actual flash helper file in a disposable host copy changes its digest but not the operation token. A real Python executable and the action payload are distinct inputs. The execution path also compares package records separately. No execution or physical IO was requested.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "sdk",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "242c6b4"
+      "fix": "242c6b4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-09"
+      }
     },
     {
       "id": "V06-IR-10",
       "severity": "P1",
       "task": "V06-M8",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Vendor interactive GDB reports a refused pipe connection to the local /usr/bin/false process and still exits 0. Relying solely on process exit can mark a failed connection completed. A separate -ex echo marker also runs after failure, whereas a single -x file stops before the marker. This is a local GDB control, not an actual debug operation.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "sdk",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "242c6b4"
+      "fix": "242c6b4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-10"
+      }
     },
     {
       "id": "V06-IR-11",
       "severity": "P2",
       "task": "V06-M8",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Constructed builtin and FTDI choices include five board scripts absent from the supplied OpenOCD installation. No assumption is made about physical availability of other interfaces.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "sdk",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "242c6b4"
+      "fix": "242c6b4",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-11"
+      }
     },
     {
       "id": "V06-IR-13",
       "severity": "P2",
       "task": "V06-M2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "The release declares ten upstream targets while the registry advertises nine. esp32c61 is present upstream and absent from the reviewed registry. Absence from the registry is not a test failure by itself.",
       "evidence": "engineering/records/v0.6.0/interim-review.json",
       "owner": "hardware",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "01ddd5c"
+      "fix": "01ddd5c",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-IR-13"
+      }
     },
     {
       "id": "V06-RR-01",
       "severity": "P1",
       "task": "V06-M4",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "In a new resolution, two changed request copies ==0.3.0 and a refreshed local manifest digest retain the untouched vendor lock at 0.2.0 yet resolve. The vendor ProjectRequirements([ManifestManager(path, \"main\").load()]) reproduces the original manifest_hash and rejects the changed request hash. Separate controls show an arbitrary valid-shape manifest_hash, missing direct dependency, unknown transitive dependency, incompatible target filter or joint version edit inconsistent with the actual component manifest are accepted after refreshing metadata hashes. These are fresh-resolution consistency tests, not a claim of undetected mutation under an existing frozen build lock.",
       "evidence": "engineering/records/v0.6.0/interim-retest.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "270c4a3"
+      "fix": "270c4a3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-RR-01"
+      }
     },
     {
       "id": "V06-RR-02",
       "severity": "P1",
       "task": "V06-M4",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "Changing only managed.json QR requires to esp_timer is accepted. The actual IDF 5.5.6 CMake configuration changes its observed QR reqs from [] to [esp_timer] and check_project accepts both. Native lock and original payload CMake contain no such requirement.",
       "evidence": "engineering/records/v0.6.0/interim-retest.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "270c4a3"
+      "fix": "270c4a3",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-RR-02"
+      }
     },
     {
       "id": "V06-RR-03",
       "severity": "P2",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "After refreshing the trailing SHA-256 without changing segment bytes, the complete collector accepts C3 app headers with mode 0xff or mode, clock and capacity inconsistent with the actual C3 plan. This differs from the now-rejected inconsistency between flasher_args.json and sdkconfig.json.",
       "evidence": "engineering/records/v0.6.0/interim-retest.json",
       "owner": "architect",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "ff6b6e6"
+      "fix": "ff6b6e6",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-RR-03"
+      }
     },
     {
       "id": "V06-OTA-RETRY",
       "severity": "P1",
       "task": "V06-M7",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "截断重试可能复用旧 OTA 签名扇区",
       "evidence": "engineering/records/v0.6.0/engineering-checks.json",
       "owner": "device",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "ceab08f"
+      "fix": "ceab08f",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-OTA-RETRY"
+      }
     },
     {
       "id": "V06-C2-NANO",
       "severity": "P1",
       "task": "V06-M3",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "C2 nano 运行库未纳入初始链接闭包",
       "evidence": "engineering/records/v0.6.0/engineering-checks.json",
       "owner": "sdk",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "08963b6"
+      "fix": "08963b6",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-C2-NANO"
+      }
     },
     {
       "id": "V06-PARTIAL",
       "severity": "P1",
       "task": "V06-M2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "problem": "部分硬件清单和架构 ABI 细化回归失败",
       "evidence": "engineering/records/v0.6.0/engineering-checks.json",
       "owner": "hardware",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "566d53b"
+      "fix": "566d53b",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-PARTIAL"
+      }
     },
     {
       "id": "V06-RENODE",
       "severity": "P2",
       "task": "V06-QA",
-      "state": "REPRODUCED",
+      "state": "CLOSED",
       "problem": "并发编译负载下的旧 Renode 模型超时",
       "evidence": "engineering/records/v0.6.0/engineering-checks.json",
       "owner": "qa",
       "recheck": "使用独立审查复现和所涉真实构建在候选上复验",
-      "fix": "隔离批次"
+      "fix": "隔离批次",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-RENODE"
+      }
+    },
+    {
+      "id": "CR-01",
+      "severity": "P2",
+      "task": "V06-M4",
+      "state": "CLOSED",
+      "problem": "官方可接受的依赖对象字段顺序或顶层 description 在 35f 被错误拒绝。",
+      "observed_at": "35f6d027992c59ae4a943c3d5aa31095a620cc05",
+      "fix": "36d506c599b58045b94f6fa6e7d41441afd53a81",
+      "owner": "architect",
+      "evidence": "engineering/records/v0.6.0/manifest-shapes.json",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "CR-01"
+      }
     }
   ],
   "qualification_scope": {
