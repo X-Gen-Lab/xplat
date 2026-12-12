@@ -1,0 +1,4818 @@
+{
+  "source_revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "source_tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "actor": "reviewer",
+  "role": "review",
+  "agent": "/root/reviewer",
+  "ledger_path": "engineering/governance/iteration.json",
+  "ledger_sha256": "520ad44f280e9c8fb5724dc1a975a9141c609dff2ac9570e3ec08aa9e581f012",
+  "historical_source_revision": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+  "historical_source_sha256": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5",
+  "reproduction_path": "engineering/records/v0.6.0/closure/gap-analysis.json",
+  "reproduction_sha256": "2a5ec4b2ee48f3f65b0971bb662b6f2ba63a19bb9522f49d07b3f7bf6d8a16a1",
+  "draft": false,
+  "history_severity": {
+    "P2": 21,
+    "P1": 77
+  },
+  "new_severity": {
+    "P1": 15,
+    "P2": 13
+  },
+  "technical_review_only": true,
+  "release_authorized": false,
+  "risk_accepted": false,
+  "physical_runs": 0,
+  "method_logs": {
+    "history.log": {
+      "methods": 180,
+      "sha256": "c821229c8e056d84aa7b8682edce4eb15e769c1047d5f3c9a6a9ebd89bab28d6"
+    },
+    "models.log": {
+      "methods": 2,
+      "sha256": "f843d1068e7e33ac601bf815d6bca68c600df3fa7272c6e59785dd645297d9e5"
+    },
+    "install-case.log": {
+      "methods": 1,
+      "sha256": "c247cba15dab0567c0c7de8e5727808baba8fa7d54bf14e871e9f96dd491c54e"
+    },
+    "targeted.log": {
+      "methods": 116,
+      "sha256": "86ecb7e1d5537bc360b9661154d34e0a2dd9860e242ce289e3bb809baf0cf4d3"
+    }
+  },
+  "independent_methods": 299,
+  "historical_link_count": 383,
+  "unique_mapped_historical_methods": 183,
+  "missing_historical_methods": [],
+  "notes": [
+    "Each associated method is a fresh reviewer execution at this source. One method can cover several IDs. Shared test runs are counted once.",
+    "A code-level control and a review of raw model or builder evidence are different. Source revisions of earlier negative controls remain explicit in the referenced records.",
+    "Technical recheck results are separate from governance state, release permission and owner risk decisions. The external decisions are unresolved."
+  ],
+  "method_index": [
+    [
+      "tests.device.test_connectivity.ConnectionTests.test_deadline_backoff_cancellation_and_stale_notifications",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_all_nine_targets_feed_real_provider_and_input_hashes",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_auxiliary_engines_are_not_application_cores",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_customer_board_and_target_need_no_engine_changes",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_external_c6_is_not_a_native_radio_or_a_source_of_free_pads",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_module_crystal_survives_sdk_auto_detection",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_pwm_claims_the_timer_and_wireless_is_a_soc_fact",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_selected_external_provider_supplies_the_static_binding",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_hardware.EspConsumerTests.test_unavailable_exposed_input_only_and_console_pads",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_idf.EspIdfSelectionTests.test_cmake_main_processor_wins_over_ulp_and_rejects_preview",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_idf.EspIdfSelectionTests.test_generated_nano_specs_are_portable_and_content_bound",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_idf.EspIdfSelectionTests.test_mixed_c_and_cpp_use_their_own_driver_and_declared_abi",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_idf.EspIdfSelectionTests.test_rejects_swapped_or_truncated_elf",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_idf.EspIdfSelectionTests.test_rom_symbols_use_sdk_directory_separator_contract",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_disabled_board_wiring_and_dynamic_pools_are_not_fixture_endpoints",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_dynamic_allocations_are_budgeted_without_claiming_specific_channels",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_extension_cannot_release_onboard_pins_or_redirect_fixed_signals",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_raw_claims_never_reuse_the_phy_pads",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_rmii_iomux_and_gpio_management_signals_and_irq",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_s3_station_owns_fixed_devices_and_budgets_dynamic_channels",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_onboard.OnboardTests.test_sdmmc_and_audio_can_coexist_with_ethernet",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_qemu.EspQemuTests.test_flash_image_honors_capacity_nested_paths_and_offsets",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_qemu.EspQemuTests.test_no_model_for_unlisted_chip",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_qemu.EspQemuTests.test_receipts_bind_the_exact_machine_tools_console_and_every_vector",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_qemu.EspQemuTests.test_requires_nonempty_output_and_uart_access",
+      "history.log"
+    ],
+    [
+      "tests.device.test_esp_services.ESPServices.test_802154_stack_and_ble_station_require_their_radios",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_services.ESPServices.test_real_p4_mac_driver_has_one_hardware_owner",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_esp_services.ESPServices.test_shared_gateway_source_selected_in_every_real_project",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_fixture_ownership.OwnershipTests.test_fixture_cannot_grant_itself_another_module_output_or_excess_bytes",
+      "history.log"
+    ],
+    [
+      "tests.device.test_fixture_ownership.OwnershipTests.test_fixture_owns_free_pin_and_cannot_reserve_product_pin",
+      "history.log"
+    ],
+    [
+      "tests.device.test_fixture_ownership.OwnershipTests.test_irqs_follow_handlers_and_weak_uart_fallback",
+      "history.log"
+    ],
+    [
+      "tests.device.test_fixture_ownership.OwnershipTests.test_model_uart_needs_existing_endpoint_and_explicit_peer_access",
+      "history.log"
+    ],
+    [
+      "tests.device.test_fixture_ownership.OwnershipTests.test_native_boot_console_and_gateway_cannot_be_reallocated",
+      "history.log"
+    ],
+    [
+      "tests.device.test_fixture_ownership.OwnershipTests.test_xdata_input_cannot_double_as_observation",
+      "history.log"
+    ],
+    [
+      "tests.device.test_foundation.FoundationInstallTest.test_disabled_logging_emits_no_sink_or_argument_references",
+      "history.log"
+    ],
+    [
+      "tests.device.test_foundation.FoundationInstallTest.test_standalone_consumers",
+      "history.log"
+    ],
+    [
+      "tests.device.test_g474_boot.BootArtifacts.test_archived_products_and_signed_test_identities",
+      "history.log"
+    ],
+    [
+      "tests.device.test_g474_boot.ModelFixtureTests.test_reset_registers_and_uart_access_are_limited_to_boot_probe",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_module_contracts.ModuleContracts.test_a_strong_definition_overrides_a_reachable_weak_default",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_module_contracts.ModuleContracts.test_board_table_and_embedded_blob_are_frozen_inputs",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_module_contracts.ModuleContracts.test_collect2_linker_selected_by_a_board_driver_is_locked",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_module_contracts.ModuleContracts.test_gnu_compiler_detects_incompatible_byte_order_and_representation",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_module_contracts.ModuleContracts.test_sibling_header_and_strong_symbol_need_a_declared_dependency",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_numeric_ram_budget_requires_a_matching_physical_bank",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_physical_aliases_padding_and_reserved_storage",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_second_physical_ram_bank_is_in_the_linked_budget",
+      "history.log"
+    ],
+    [
+      "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_unmapped_elf_cannot_supply_a_freestanding_ram_budget",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_avr_discrete_and_st_timer_divisor",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_board_graph_binding_resources_and_init_order",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_board_instance_conflicts_and_unreachable_bindings",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_different_well_formed_contract_and_incomplete_pinout",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_duplicate_provider_selectors_and_part_excluded_dma_source",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_external_board_imports_installed_part_and_strict_board_parent",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_external_soc_clock_pin_and_catalog_rejections",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_hardware_fact_wrong_kind_or_fields",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_init_dependencies_and_c_symbol_collision",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_memory_uses_address_spaces_and_detects_overlaps",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_missing_instance_provider_and_wrong_contract",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_optional_part_filters_and_implicit_uart_clock_claim",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_physical_identity_and_detect_changed_input",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_project_owned_hardware_package_and_empty_device_set",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_reserved_gpio_and_peripheral_claims",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_resource_clock_trigger_timer_dma_rejections_name_owners",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_single_dma_request_owner_across_channels",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_soc_checks_signal_and_alternate_function_against_board_route",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_sparse_packages_and_timer_parent_refusal",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.DevicePlanTests.test_typed_capability_and_baud_constraints",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_compiler_tuple_rejects_a_board_of_another_architecture",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_external_board_bytes_are_locked_before_rebuild",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_external_product_resolves_new_instances_and_reports_negative",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_g474_targets_reject_incompatible_reset_clocks",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_mmio_provider_rejected_for_other_soc_before_linking",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_runtime_owns_its_wired_resources_and_clock",
+      "history.log"
+    ],
+    [
+      "tests.device.test_hardware_composition.HardwareCLITests.test_static_uart_alongside_executor_with_distinct_uart",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_custom_uart_pins_do_not_need_a_uart0_on_the_package",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_default_and_equivalent_custom_console",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_density_and_bus_constraints_are_independent",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_fixed_crystal_matches_the_board_and_auto_detection_is_explicit",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_legacy_s3_protects_uart0_and_usb",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_non_integral_flash_mib_must_not_round_down",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_psram_must_use_the_module_bus_even_when_auto_detecting_density",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_sdk_console_cannot_silently_take_another_uart_or_pin",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_usb_primary_or_no_console_does_not_match_the_board",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_usb_secondary_cannot_borrow_another_device_reservation",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_console.ConsoleTests.test_usb_secondary_cannot_steal_an_unreserved_pad",
+      "history.log"
+    ],
+    [
+      "tests.device.test_idf_faults.IDFProviderFaults.test_native_flash_abort_and_rollback_failures",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_faults.IDFProviderFaults.test_p4_partial_start_usb_timeout_and_stop_failure",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_faults.IDFProviderFaults.test_partial_driver_start_timeout_and_release_retry",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_faults.IDFProviderFaults.test_smp_publication_quiescence_and_reuse",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_instances.IDFInstances.test_dual_ownership_and_compilation_inputs",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_instances.IDFInstances.test_dual_routes_conflict_and_recover",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_instances.IDFInstances.test_p4_capture_owns_both_dmas_and_real_onboard_bindings",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_instances.IDFInstances.test_runtime_distinguishes_isa_and_selected_source",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_instances.IDFInstances.test_station_owns_its_timing_and_twai_resources",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_instances.IDFInstances.test_wrong_signal_direction_and_contract_refused",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_ota_probe.IDFOtaProbe.test_flash_roles_encryption_and_duplicate_offsets",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_ota_probe.IDFOtaProbe.test_only_standalone_uart_records",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_idf_ota_probe.IDFOtaProbe.test_persistent_store_exact_images_crc_and_unused_bytes",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_board_cannot_restore_a_module_pin_or_duplicate_storage",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_claimants_cannot_impersonate_a_reserved_owner",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_claims_also_obey_visibility_and_implicit_resources",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_illegal_matrix_direction_missing_signal_and_fixed_mux",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_implicit_exclusions_are_not_bypassed_by_extensions",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_matrix_routes_irq_and_module_identity",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_matrix_selectors_are_physical_even_with_different_default_providers",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_module_fixed_clocks_obey_soc_constraints",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_module_hardware_claims_cannot_be_extended_by_an_unrelated_owner",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_nonexistent_package_pin_is_named",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_sdk_owned_timer_does_not_offer_a_fictitious_static_divider",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_matrix.MatrixTests.test_sdk_pool_requires_native_execution_and_ownership",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_cmake_configuration_binds_the_modules_it_read",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_cmake_launchers_lock_the_real_program",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_compiler_identity_follows_launchers_to_gnu_programs",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_idf_ram_physical_regions_and_load_copies_are_distinct",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_map_preserves_symbols_and_similar_paths_when_normalizing_roots",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_model_shutdown_failure_invalidates_observations",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_native_paths_are_literal_and_ambiguous_flags_rejected",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_native_report_identifies_sections_and_scope",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_native_runtime_follows_the_driver_and_rejects_other_link_inputs",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_native_system_headers_are_portable_and_guarded",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_nested_include_aliases_remain_visible_and_cycles_are_rejected",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_postflight_rechecks_native_configuration_and_tools",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_project_compiler_arguments_preserve_options_and_relocation",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_project_compiler_must_match_locked_tool",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_python_package_drift_with_the_same_version",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_qemu_lock_includes_the_selected_rom",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_requested_kconfig_must_take_effect",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_sdk_identity_rejects_wrong_commit_and_dirty_files",
+      "history.log"
+    ],
+    [
+      "tests.device.test_native_backend.NativeBackendTests.test_source_inventory_rejects_missing_or_extra_project_unit",
+      "history.log"
+    ],
+    [
+      "tests.device.test_robot_gateway.RobotGatewayContracts.test_configuration_integrity_sessions_wrap_restart_and_timeout",
+      "targeted.log"
+    ],
+    [
+      "tests.device.test_rv32.Rv32ModelTests.test_model_and_wrong_expected_value",
+      "models.log"
+    ],
+    [
+      "tests.device.test_sdcc_backend.ConsumerTests.test_absolute_and_paged_storage_in_their_own_address_spaces",
+      "history.log"
+    ],
+    [
+      "tests.device.test_sdcc_backend.ConsumerTests.test_linker_must_only_search_the_staged_runtime_libraries",
+      "history.log"
+    ],
+    [
+      "tests.device.test_sdcc_backend.ConsumerTests.test_replay_relocation_and_last_good_image",
+      "history.log"
+    ],
+    [
+      "tests.device.test_sdcc_backend.TargetLayoutTests.test_malformed_model_probe_exits_before_running_an_image",
+      "history.log"
+    ],
+    [
+      "tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records",
+      "models.log"
+    ],
+    [
+      "tests.device.test_sdk_extensions.StreamTransferTests.test_posix_capture_waits_for_end_of_observation",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_abi_mismatch_rejected_before_compilation",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_duplicate_target_rejected",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_external_target_and_namespaced_headers_reach_the_ir",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_fixture_inputs_validate_symbol_address_space_and_buffer_size",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_namespace_exports_allow_distinct_status_headers_and_reject_alias",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_nan_and_yaml_dates_cannot_enter_a_lock",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.EngineIRTests.test_provider_claims_require_hardware_and_own_their_identity",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.TargetValidationTests.test_compiler_may_refine_byte_order_on_a_compiler_defined_architecture",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.TargetValidationTests.test_contract_major_parameters_are_validated_at_the_owner",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.TargetValidationTests.test_duplicate_manifest_references_between_target_and_product_share_one_definition",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.TargetValidationTests.test_invalid_metadata_rejects_before_emitting_ir",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.TargetValidationTests.test_locks_board_support_test_inputs_and_tightest_budget",
+      "history.log"
+    ],
+    [
+      "tests.host.test_engine_ir.TargetValidationTests.test_target_default_pin_selects_one_abi_and_product_pin_wins",
+      "history.log"
+    ],
+    [
+      "tests.host.test_flash_layout.FlashLayout.test_flash_offsets_capacity_and_role",
+      "history.log"
+    ],
+    [
+      "tests.host.test_flash_layout.FlashLayout.test_rollback_requires_second_slot",
+      "history.log"
+    ],
+    [
+      "tests.host.test_flash_layout.FlashLayout.test_valid_and_mutated_table",
+      "history.log"
+    ],
+    [
+      "tests.host.test_flash_layout.FlashLayout.test_vendor_app_role_chip_elf_and_payload",
+      "history.log"
+    ],
+    [
+      "tests.host.test_host_boundaries.HostBoundaryTests.test_core_imports_only_packaged_implementations",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_host_boundaries.HostBoundaryTests.test_external_cli_uses_data_root_without_importing_its_code",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_host_boundaries.HostBoundaryTests.test_schema_one_prompts_for_original_version",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_duplicate_config_is_not_last_writer_wins",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_explicit_sdk_selection_and_incomplete_offline_cache",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_generated_graph_and_input_drift",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_managed_edges_have_header_and_link_owners",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_managed_private_implementation_header_is_not_exported",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_offline_registry_metadata_and_bytes",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_private_headers_belong_only_to_the_declaring_component",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_product_cannot_override_physical_default_or_unknown_disabled_symbol",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_registry_edges_must_reproduce_the_vendor_manifest",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_reject_ambiguous_role_or_missing_header",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_unsupported_manager_sources_stop_before_native_probe",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_components.ComponentPlan.test_vendor_public_dependency_key_order_is_not_semantic",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_device_checks_capacity_and_identity_before_vendor_write",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_execution_reprobes_native_inputs_and_requires_a_connection_marker",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_explicit_target_and_device_are_required_before_io",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_helper_and_included_openocd_scripts_are_operation_inputs",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_monitor_requires_open_and_rejects_disconnect_or_wrong_usb_serial",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_no_io_on_scope_drift_and_cancellation_has_a_receipt",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_port_lock_refuses_a_second_operator_and_recovers",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board",
+      "history.log"
+    ],
+    [
+      "tests.host.test_idf_station.WorkstationTests.test_vendor_invocations_are_bound_to_chip_and_plan",
+      "history.log"
+    ],
+    [
+      "tests.host.test_native_python_inputs.NativePythonInputsTests.test_offline_archive_hash_and_missing_input_fail_before_caching",
+      "history.log"
+    ],
+    [
+      "tests.host.test_plugin_inputs.PluginInputTests.test_command_uses_the_child_process_search_path",
+      "history.log"
+    ],
+    [
+      "tests.host.test_plugin_inputs.PluginInputTests.test_direct_board_command_and_external_calibration",
+      "history.log"
+    ],
+    [
+      "tests.host.test_plugin_inputs.PluginInputTests.test_unregistered_file_is_distinct_from_staged_output",
+      "history.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_catalog_lists_exact_pins_and_missing_install_never_falls_back",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_catalog_rejects_broken_records_and_location_drift_before_running_tools",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_corrupt_registration_is_refused_by_inspect_and_consumer",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_failed_copy_does_not_register_and_unknown_versions_are_rejected",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_installed_auxiliary_tools_reject_version_drift_and_identify_rom_bytes",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_interrupted_restore_releases_only_the_new_destination",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_license_declarations_match_the_observed_python_inventory",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_missing_cache_stops_before_extracting_the_runtime",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_sdk_registry.SdkRegistryTests.test_native_recovery_needs_exact_pins_before_creating_runtime",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_doctor_uses_resolved_target_and_keeps_explicit_override",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_init_to_locked_external_build",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_invalid_name_does_not_write_project",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_inventory_rejects_unsupported_target_filter_and_invalid_module",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_lists_and_missing_target_tools",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_nonobject_project_revokes_previous_test_and_keeps_the_image",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_platform_failure_preserves_help_and_revokes_test_eligibility",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_signal_delivered_during_observer_startup_reaps_child",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_sigterm_cancels_the_active_host_observer",
+      "targeted.log"
+    ],
+    [
+      "tests.host.test_workspace.WorkspaceTests.test_successful_observer_cleans_up_a_sleeping_helper",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_backend_cannot_change_the_frozen_plan",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_backend_must_supply_an_image_payload",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_changed_input_or_unlisted_header_cannot_enter_build",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_cli_rejects_truncated_composition_zip_without_traceback",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_concurrent_package_and_failed_execution_preserve_complete_generation",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_corrupt_ir_and_over_budget_do_not_publish",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_cross_test_requires_an_executor",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_current_test_binds_project_attempt_and_live_inputs",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_current_verification_checks_the_test_owners_live_sources",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_executor_must_not_change_the_tested_payload",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_executor_must_supply_a_successful_observation",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_host_signal_and_timeout_disqualify_superseded_observation",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_locked_build_consumes_frozen_ir_without_resolving_again",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_locked_build_rejects_changed_preprocessed_input",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_locked_checks_g474_startup_and_linker_before_preprocessing",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_locked_edits_and_failed_build_leave_last_success",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_optional_header_decision_is_locked_without_an_include_dependency",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_posix_system_headers_exported_through_symlinks_are_locked",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_postlink_heap_policy_catches_undeclared_allocations",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_registered_cross_toolchains_link_declared_application",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_schema_change_before_running_revokes_previous_qualification",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_selected_objects_run_and_archives_are_reproducible",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_stage_specific_driver_options_are_frozen",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_staged_sources_have_reproducible_timestamps",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_composition_build.CompositionBuildTests.test_test_rejects_live_input_change_during_execution",
+      "targeted.log"
+    ],
+    [
+      "tests.integration.test_installed_engine.InstalledEngineTests.test_clean_install_executes_from_outside_checkout",
+      "install-case.log"
+    ],
+    [
+      "tests.integration.test_product_notices.ProductNoticesTests.test_archive_identity_requires_reviewed_bytes_despite_local_name",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_product_notices.ProductNoticesTests.test_linked_runtime_requires_notices_only_for_selected_inputs",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_product_notices.ProductNoticesTests.test_unknown_linked_sdcc_runtime_requires_reviewed_notice_identity",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_registered_backend.RegisteredBackendTests.test_direct_url_checks_archive_hash_revision_and_source_subdirectory",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_registered_backend.RegisteredBackendTests.test_external_target_and_installed_plugin_without_core_changes",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_registered_backend.RegisteredBackendTests.test_g474_flash_budget_counts_linker_alignment_holes",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_registered_backend.RegisteredBackendTests.test_plugin_dependencies_include_transitive_extras_and_file_changes",
+      "history.log"
+    ],
+    [
+      "tests.integration.test_registered_backend.RegisteredBackendTests.test_python_plugin_requires_its_imported_wheel_even_when_preloaded",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_accepts_only_the_pinned_bytes_at_a_legacy_path",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_checks_an_owned_and_trackable_tree",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_discovery_checks_patterns_and_duplicate_commands",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_discovery_refuses_empty_and_expected_failure_in_pinned_run",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_distribution_closure_rejects_missing_formal_source_and_historical_input",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_public_schema_is_owned_by_its_canonical_path",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_boundary_escape_and_bad_pinned_hardware_references",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_duplicate_manifest_ids_missing_dependencies_and_schema_refs",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_duplicate_python_module_identity",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_engineering_imports_and_unapproved_import_mechanisms",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_paths_that_resolve_outside_a_tracked_regular_file",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_public_contract_provider_and_undeclared_sibling_headers",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_platform_source_and_unknown_manifest_fields",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_wildcard_exception_even_when_its_adr_exists",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_cold_receipts_cover_every_compilation_and_model_run",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_component_maps_only_normalize_local_roots",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_delivery_rejects_an_inconsistent_spi_plan_or_disabled_gateway_rollback",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_identical_root_is_not_a_second_build",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_independent_builds_reject_relinked_outputs_even_without_a_model",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_product_matches_the_complete_shared_image_inventory",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_runtime_preserves_independent_watermarks_but_rejects_leaks",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_esp_delivery.ESPDelivery.test_stable_archive_and_drift",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_governance.PromotionTests.test_assets_require_correct_revision_scope_inventory_and_two_builds",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_governance.PromotionTests.test_recovery_requires_p3_closure_or_recorded_risk_disposition",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_governance.PromotionTests.test_source_and_task_acceptance_cannot_drift",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_governance.PromotionTests.test_status_and_done_require_current_evidence_and_local_blocker_resolution",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_native_bootstrap.NativeBootstrapTests.test_each_offline_mount_failure_stops_the_worker",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_native_bootstrap.NativeBootstrapTests.test_missing_tool_manifest_prevents_installation",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_native_bootstrap.NativeBootstrapTests.test_pinned_inputs_resolve_from_an_external_directory",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_qualification.QualificationTests.test_changed_qualification_and_backlog_rejected",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_qualification.QualificationTests.test_completion_needs_independent_approval",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_qualification.QualificationTests.test_no_historical_claim_without_identified_assets",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_qualification.QualificationTests.test_real_board_modes_and_exact_candidate_required",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_qualification.QualificationTests.test_signed_fixture_is_bound_to_actual_release_and_report",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_release_matrix.ReleaseMatrixTests.test_host_inventory_identifies_the_image_and_manifest_that_ran",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_release_sbom.InventoryTests.test_analyzed_file_group_has_spdx_verification_code",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_release_sbom.InventoryTests.test_archive_on_linker_command_line_is_only_a_build_input_until_selected",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_release_sbom.InventoryTests.test_bad_archive_members_are_rejected_without_extraction",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_release_sbom.InventoryTests.test_native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_release_sbom.InventoryTests.test_sdcc_unknown_linked_object_rejected_by_notices",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_release_sbom.InventoryTests.test_write_inside_asset_directory_and_preserve_report_when_input_changes",
+      "targeted.log"
+    ],
+    [
+      "tests.qualification.test_software_release.ReleaseTests.test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_software_release.ReleaseTests.test_governance_public_entry_can_delegate_to_verify_without_recursion",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_software_release.ReleaseTests.test_partial_native_receipt_can_be_retried_at_the_same_destination",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_software_release.ReleaseTests.test_release_entry_is_callable_from_a_clean_interpreter",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_software_release.ReleaseTests.test_staging_requires_latest_successful_main_push_for_each_workflow",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_software_release.ReleaseTests.test_successful_workflow_needs_actual_required_job_results",
+      "history.log"
+    ],
+    [
+      "tests.qualification.test_v03_coverage_cases.ReleaseCoverageTests.test_gate_checks_each_exact_fraction_and_rejects_missing_counters",
+      "history.log"
+    ],
+    [
+      "tests.system.test_esp_robot_gateway.GatewaySystem.test_host_product_network_recovery_and_failed_member",
+      "targeted.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_all_frozen_inputs_are_rechecked_before_publishing_product_state",
+      "targeted.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_concurrent_packaging_after_interrupted_product_test",
+      "targeted.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_default_product_output_revokes_proof_before_member_validation",
+      "history.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_detached_verification_rejects_incomplete_producer_output_even_with_matching_hashes",
+      "targeted.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_external_product_round_trip_and_atomic_failure",
+      "history.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_locked_notice_travels_with_the_product_and_verifies_offline",
+      "history.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_member_attempt_must_belong_to_the_complete_product_test",
+      "history.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_packaging_requires_latest_success_and_keeps_previous_release_verifiable",
+      "history.log"
+    ],
+    [
+      "tests.system.test_product_composition.ProductCompositionTests.test_plan_detects_cycle_duplicate_identity_and_path_escape",
+      "targeted.log"
+    ]
+  ],
+  "records": {
+    "CI-OFFLINE-MOUNT-CHECK": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "隔离容器实际只读，但挂载自检中 AND 列表的前置失败不能终止 Bash，且未逐项检查运行时与重定位目录。",
+      "original_evidence": "tests/qualification/test_native_bootstrap.py",
+      "original_sha256": "ca575e316672c095dbf02433e277334248c90fc247b391b80bb26598e7cd1671",
+      "methods": [
+        267
+      ],
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "ENG-EXEC": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
+      "original_evidence": "tests/integration/test_composition_build.py",
+      "original_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "methods": [
+        213,
+        214,
+        297
+      ],
+      "additional_records": [
+        "transaction.json",
+        "package.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "ENG-ENTRY": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
+      "original_evidence": "tests/integration/test_installed_engine.py",
+      "original_sha256": "2e10aefdffea412b423bec0e9d6f5d29bded5c5e67b69151731458d6730c8f24",
+      "methods": [
+        228
+      ],
+      "additional_records": [
+        "cli.json",
+        "wheel.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "ENG-PLUGIN": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
+      "original_evidence": "tests/integration/test_registered_backend.py",
+      "original_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "methods": [
+        233,
+        235
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "H1": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
+      "original_evidence": "tests/device/test_gnu_physical_memory.py",
+      "original_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "methods": [
+        41
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "H2": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
+      "original_evidence": "tests/device/test_gnu_physical_memory.py",
+      "original_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "methods": [
+        43,
+        46
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "H3": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
+      "original_evidence": "tests/device/test_gnu_module_contracts.py",
+      "original_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "methods": [
+        42
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "H4": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
+      "original_evidence": "tests/device/test_gnu_module_contracts.py",
+      "original_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "methods": [
+        39
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "DEV-RESOURCE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
+      "original_evidence": "tests/device/test_hardware_composition.py",
+      "original_sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+      "methods": [
+        29,
+        73
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "DEV-UART": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
+      "original_evidence": "tests/device/test_hardware_composition.py",
+      "original_sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+      "methods": [
+        51,
+        74
+      ],
+      "additional_records": [
+        "portable.json",
+        "guide-result.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "NAT-1": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        112,
+        113
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "SUP-01": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
+      "original_evidence": "tests/integration/test_product_notices.py",
+      "original_sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+      "methods": [
+        229,
+        230
+      ],
+      "additional_records": [
+        "old-eight.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "SUP-02": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "公开双构建的两条链复用同一对原生执行结果",
+      "original_evidence": ".github/workflows/reproducibility.yml",
+      "original_sha256": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca",
+      "methods": [
+        263
+      ],
+      "additional_records": [
+        "old-eight.json",
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "SUP-03": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
+      "original_evidence": "tests/qualification/test_software_release.py",
+      "original_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "methods": [
+        284
+      ],
+      "additional_records": [
+        "old-eight.json",
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "SUP-04": {
+      "severity": "P1",
+      "ledger_state": "BLOCKED",
+      "trigger": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "original_evidence": "engineering/governance/distribution-authorization.json",
+      "original_sha256": "39c1050f65d410f006c4b959106a7cebc59d7f4f7c26a721ac01dc7c5343feb9",
+      "methods": [],
+      "additional_records": [
+        "old-eight.json",
+        "ecosystem.json"
+      ],
+      "technical_result": "EXTERNAL_DECISION_PENDING",
+      "boundary": "自有代码发布许可由权利人决定。",
+      "current_evidence": "engineering/governance/distribution-authorization.json",
+      "current_sha256": "39c1050f65d410f006c4b959106a7cebc59d7f4f7c26a721ac01dc7c5343feb9",
+      "check": "检查实际 SPDX 及授权状态。自有代码和所涉依赖的发布权利需由权利方明确。"
+    },
+    "SUP-06": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
+      "original_evidence": "tests/host/test_native_python_inputs.py",
+      "original_sha256": "cd7178baf7b6522c948a5353c12f0ce5d0b51c6c6aa1ec72e0217252632e52bb",
+      "methods": [
+        180
+      ],
+      "additional_records": [
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "DEV-POSIX": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
+      "original_evidence": "platform/providers/runtime/posix/tests/test_linux_port.c",
+      "original_sha256": "cc540559e7a3f3c16241e5d32bb321238b41272b93f4b693db1431a26668f963",
+      "methods": [],
+      "additional_records": [
+        "runtime.log"
+      ],
+      "technical_result": "PASS",
+      "check": "原生 Linux 端口 C 测试检查 SIGPIPE 处理器、标志及屏蔽字恢复。"
+    },
+    "QA-TX-TEST": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
+      "original_evidence": "platform/components/stream-transfer/tests/test_transfer.c",
+      "original_sha256": "bf7ab4a4cd59b49e224fd7189498b3bd1cc74b50a2254742b25e2fc8f6650391",
+      "methods": [],
+      "additional_records": [
+        "controls.json",
+        "transfer.log"
+      ],
+      "technical_result": "PASS",
+      "check": "主机正常序列通过。将短写后错误改为 DONE 的受控变体触发断言。"
+    },
+    "DOC-COVER": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "发行说明把十个指定文件的计数描述为函数路径覆盖",
+      "original_evidence": "docs/v0.4/delivery.md",
+      "original_sha256": "4e9ebc10246e6038b7edef4106b9a1a286d9d73dbf91c476aae09605282ce5ac",
+      "methods": [
+        288
+      ],
+      "additional_records": [
+        "old-eight.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "DOC-SDK": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "独立 C SDK 文档让用户运行归档不存在的脚本",
+      "original_evidence": "docs/guides/foundation-components.md",
+      "original_sha256": "ab5536fbe65ee6a42488a73730af10ed37f7e34950d5afd93d7b1fc67d4f39e6",
+      "methods": [
+        34,
+        35
+      ],
+      "additional_records": [
+        "old-eight.json",
+        "catalog-check.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "SUP-07": {
+      "severity": "P2",
+      "ledger_state": "BLOCKED",
+      "trigger": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "original_evidence": "engineering/ci/ci/run-native-offline.sh",
+      "original_sha256": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3",
+      "methods": [],
+      "additional_records": [
+        "sdk-cold.json",
+        "supply-handoff.json",
+        "sdk-inputs.json"
+      ],
+      "technical_result": "EXTERNAL_DECISION_PENDING",
+      "boundary": "隔离构建提供软件边界，依赖公告风险须由责任人单独处置。",
+      "current_evidence": "engineering/ci/ci/run-native-offline.sh",
+      "current_sha256": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3",
+      "check": "核对 5.4.2 和 5.5.6 的真实 Python 包清单、工具链与厂商版本约束。无组织风险接受决定。"
+    },
+    "SUP-05": {
+      "severity": "P2",
+      "ledger_state": "BLOCKED",
+      "trigger": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "original_evidence": "engineering/governance/main-ruleset.json",
+      "original_sha256": "18710c81cd727d315a1e203e8d2f9534ec67f5ea0e6b5c165ed2ed40e18de206",
+      "methods": [],
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "EXTERNAL_DECISION_PENDING",
+      "boundary": "受保护分支和强制检查策略由仓库管理方决定。",
+      "current_evidence": "engineering/governance/main-ruleset.json",
+      "current_sha256": "18710c81cd727d315a1e203e8d2f9534ec67f5ea0e6b5c165ed2ed40e18de206",
+      "check": "本轮工作流实际执行和托管证据已核对。分支保护由项目管理方决定，此处不宣称读取或更改本轮分支规则。"
+    },
+    "REC-STALE-TEST": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "测试预检查早退仍让上一轮成功取得封包资格。",
+      "original_evidence": "tests/system/test_product_composition.py",
+      "original_sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e",
+      "methods": [
+        223,
+        292
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-EMPTY-OBSERVATION": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
+      "original_evidence": "tests/integration/test_composition_build.py",
+      "original_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "methods": [
+        212,
+        213
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-ARCHIVE-READ": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
+      "original_evidence": "tests/system/test_product_composition.py",
+      "original_sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e",
+      "methods": [
+        294
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-MODEL-TOOLS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "常规模拟器文件漂移不影响构建锁。",
+      "original_evidence": "host/src/xplat_engine/verification/executors/ucsim.py",
+      "original_sha256": "3ff0568a36a1ad67fa9c1ce85341c5e1f82e8405835513405666b38fe81ba72d",
+      "methods": [
+        127,
+        132
+      ],
+      "additional_records": [
+        "controls.json",
+        "models.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-DRIVER-DECISIONS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "可选头、普通包装器默认参数及实际编译/链接阶段编排均可绕开旧输入锁。",
+      "original_evidence": "engineering/records/v0.4.1/iteration.json",
+      "original_sha256": "9c212763b208257646ef355b3ae3f90e79a36db9079ba5d63ab855b438531b54",
+      "methods": [
+        40,
+        219,
+        225
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-PLUGIN-IMPORT": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
+      "original_evidence": "tests/integration/test_registered_backend.py",
+      "original_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "methods": [
+        233
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-PLUGIN-INPUTS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "外部插件进程、声明外文件和环境读取未被旧锁约束。",
+      "original_evidence": "host/src/xplat_engine/plugins/inputs.py",
+      "original_sha256": "756ae6f32e2c981b3b05e9e07938d770b345d739c521a48287225994c3eb1352",
+      "methods": [
+        182,
+        183
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-ENGINE-CACHE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "引擎源码摘要与正常缓存载入的实际代码可以不符。",
+      "original_evidence": "host/src/xplat_engine/build/__init__.py",
+      "original_sha256": "ccad890af7261970fd351937473ba8e12fc38c2829bcf9b7a0340ad9ae5bcc52",
+      "methods": [],
+      "additional_records": [
+        "controls.json"
+      ],
+      "technical_result": "PASS",
+      "check": "独立副本中的引擎缓存与源码发生漂移，加载前被拒绝。"
+    },
+    "REC-MEMORY-WINDOWS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
+      "original_evidence": "tests/device/test_gnu_physical_memory.py",
+      "original_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "methods": [
+        45,
+        234
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-8051-ABSOLUTE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
+      "original_evidence": "tests/device/test_sdcc_backend.py",
+      "original_sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459",
+      "methods": [
+        133
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-ACCOUNTING": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        119
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-FIXTURE-UART": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
+      "original_evidence": "tests/device/test_fixture_ownership.py",
+      "original_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "methods": [
+        24,
+        31
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-FIXTURE-XDATA": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
+      "original_evidence": "tests/device/test_fixture_ownership.py",
+      "original_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "methods": [
+        28,
+        33
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-IRQ-OWNERSHIP": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
+      "original_evidence": "tests/device/test_fixture_ownership.py",
+      "original_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "methods": [
+        30,
+        32
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-BOOT-PREALLOCATION": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
+      "original_evidence": "examples/hardware/g474-boot/renode-fixture.json",
+      "original_sha256": "2ce3df85d5056baa3b548b5b1147ad3d21e9be5e607ad2e151c084168330e4d8",
+      "methods": [
+        36,
+        37
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-INPUTS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        111,
+        126,
+        127
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-CACHE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        126
+      ],
+      "additional_records": [
+        "sdk-cold.json",
+        "old-eight.json",
+        "ci-current.json",
+        "profiles.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-CONFIG": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        128
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-EXIT": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
+      "original_evidence": "platform/providers/native/esp-idf/tests/qemu_probe.py",
+      "original_sha256": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2",
+      "methods": [
+        117
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-ROUTING": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "不同模型元组的旧收据可被早期组装步骤错误归类。",
+      "original_evidence": "tests/qualification/test_software_release.py",
+      "original_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "methods": [
+        282,
+        284
+      ],
+      "additional_records": [
+        "old-eight.json",
+        "model-current.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-NOTICE-CLOSURE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
+      "original_evidence": "tests/integration/test_product_notices.py",
+      "original_sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+      "methods": [
+        230,
+        295
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-INTEGRATION-FIXTURES": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
+      "original_evidence": "tests/device/test_hardware_composition.py",
+      "original_sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+      "methods": [
+        52,
+        53,
+        60,
+        65,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "additional_records": [
+        "strict.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-INTEGRATION-LOCK": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
+      "original_evidence": "host/src/xplat_engine/product/__init__.py",
+      "original_sha256": "3a193a125d24abd668066fcca324d7e5d87df2c61d1cc0b821c5ed2aafec868f",
+      "methods": [
+        210,
+        294
+      ],
+      "additional_records": [
+        "transaction.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-PLUGIN-PATH": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
+      "original_evidence": "tests/host/test_plugin_inputs.py",
+      "original_sha256": "2ae327e1880b73837231fc82af9a2a84e2acb6775da0286e857a87b5a4f8c3a7",
+      "methods": [
+        181
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-RELEASE-ENTRY": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
+      "original_evidence": "tests/qualification/test_software_release.py",
+      "original_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "methods": [
+        283,
+        285
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-PYC": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        126
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-DIRECT-ORIGIN": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
+      "original_evidence": "tests/integration/test_registered_backend.py",
+      "original_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "methods": [
+        232
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-RUNNER-CHECKOUT": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
+      "original_evidence": ".github/workflows/rebuild-targets.yml",
+      "original_sha256": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9",
+      "methods": [],
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS",
+      "check": "Git 所有权检查在独立 HOME 内先返回 128。原工作流脚本登记后成功，错误修订仍失败。"
+    },
+    "REC-MATRIX-TESTED-IMAGE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
+      "original_evidence": "tests/qualification/test_release_matrix.py",
+      "original_sha256": "d0778c11f9cd631df00594f9b089ee6f4978bf64aca843717bfbae8b802f54c8",
+      "methods": [
+        275
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-G474-CCM-ALIAS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
+      "original_evidence": "tests/device/test_gnu_physical_memory.py",
+      "original_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "methods": [
+        43
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-UNRESOLVED-BUDGET": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
+      "original_evidence": "tests/device/test_gnu_physical_memory.py",
+      "original_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "methods": [
+        44,
+        47,
+        119
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-GNU-LINKER-PHASE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
+      "original_evidence": "tests/device/test_gnu_module_contracts.py",
+      "original_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "methods": [
+        40
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-WEAK-DEPENDENCY": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
+      "original_evidence": "tests/device/test_gnu_module_contracts.py",
+      "original_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "methods": [
+        38,
+        42
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-STAGE-REVISION": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "阶段回执在已审实现发生变化后仍能让工作包通过",
+      "original_evidence": "tests/qualification/test_governance.py",
+      "original_sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba",
+      "methods": [
+        265,
+        266
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-P3-QUALIFICATION": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "恢复版本的开放 P3 未参与放行阻塞判定",
+      "original_evidence": "tests/qualification/test_governance.py",
+      "original_sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba",
+      "methods": [
+        264
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-HOSTED-JOBS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
+      "original_evidence": "tests/qualification/test_software_release.py",
+      "original_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "methods": [
+        286,
+        287
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-SBOM": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
+      "original_evidence": "tests/qualification/test_release_sbom.py",
+      "original_sha256": "43c6bd66b8c5060ecaab0ee4a0679464b22b65c4f666a5d4975b1bd1f0ffc579",
+      "methods": [
+        279
+      ],
+      "additional_records": [
+        "old-eight.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-SDCC-NOTICE-IDENTITY": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
+      "original_evidence": "tests/integration/test_product_notices.py",
+      "original_sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+      "methods": [
+        231,
+        280
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-DOC-CONSUMER": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "开发指南和参考产品使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
+      "original_evidence": "docs/guides/developer.md",
+      "original_sha256": "1fd8ef12249c730c7880b48545983b4a507df49bbf40b39623e45b648820aeaf",
+      "methods": [],
+      "additional_records": [
+        "guide-result.json",
+        "old-eight.json"
+      ],
+      "technical_result": "PASS",
+      "check": "仓外 G474 构建、资源冲突反例、外部 CRC 运行。旧产品名核对实际描述符、包名和库存。"
+    },
+    "REC-TEST-ATTEMPT": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
+      "original_evidence": "tests/system/test_product_composition.py",
+      "original_sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e",
+      "methods": [
+        210,
+        296
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-TEST-OWNER": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
+      "original_evidence": "tests/integration/test_composition_build.py",
+      "original_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "methods": [
+        210,
+        211
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-EXEC-OBSERVATION-SCOPE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
+      "original_evidence": "tests/integration/test_composition_build.py",
+      "original_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "methods": [
+        213,
+        282
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-POSIX-OUTPUT-EOF": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
+      "original_evidence": "tests/integration/test_composition_build.py",
+      "original_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "methods": [
+        138,
+        214
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-SDCC-LINK-INPUTS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
+      "original_evidence": "tests/device/test_sdcc_backend.py",
+      "original_sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459",
+      "methods": [
+        134,
+        135
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-RELEASE-OBSERVATION": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "发行支持摘要接受只含模型元数据的当前回执",
+      "original_evidence": "tests/qualification/test_software_release.py",
+      "original_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "methods": [
+        282
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-MODEL-VERSION-BOUNDS": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "模型版本子进程存在无超时或继承未锁定父环境的路径",
+      "original_evidence": "tests/device/test_rv32.py",
+      "original_sha256": "555bfa6e33e75413cb735b4e27ad7b1dc2f4662877384a602cdbda28c5d1539e",
+      "methods": [
+        132,
+        136
+      ],
+      "additional_records": [
+        "models.json",
+        "strict.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-COMPILER-CLOSURE": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        121,
+        125
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-ESP-UART-MUX": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
+      "original_evidence": "tests/device/test_fixture_ownership.py",
+      "original_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "methods": [
+        32
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-PLUGIN-UNDECLARED-IMPORT": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
+      "original_evidence": "tests/integration/test_registered_backend.py",
+      "original_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "methods": [
+        236
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-NATIVE-RUNTIME-ARCHIVES": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
+      "original_evidence": "tests/device/test_native_backend.py",
+      "original_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "methods": [
+        114,
+        120
+      ],
+      "additional_records": [],
+      "technical_result": "PASS"
+    },
+    "REC-HOSTED-NATIVE-INPUT-DRIFT": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
+      "original_evidence": ".github/workflows/native-adapters.yml",
+      "original_sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+      "methods": [
+        121,
+        269
+      ],
+      "additional_records": [
+        "ci-current.json",
+        "old-eight.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "REC-CI-NATIVE-PYTHON-LOADER": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
+      "original_evidence": ".github/workflows/native-adapters.yml",
+      "original_sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+      "methods": [],
+      "additional_records": [
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS",
+      "check": "逐项核对固定解释器、系统加载器缓存、只读挂载和四个原生作业的同修订结果。"
+    },
+    "V06-KCONFIG": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "冲突重复项与未知禁用符号被接受",
+      "original_evidence": "engineering/records/v0.6.0/m0-review.json",
+      "original_sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c",
+      "methods": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "matrix.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-FLASH": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "烧录区间重叠和越界未被拒绝",
+      "original_evidence": "engineering/records/v0.6.0/m0-review.json",
+      "original_sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c",
+      "methods": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "additional_records": [
+        "matrix.json",
+        "gates.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-ZEPHYR": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Zephyr 导出的工程所有权与 SDK 调度所有权矛盾",
+      "original_evidence": "engineering/records/v0.6.0/m0-review.json",
+      "original_sha256": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c",
+      "methods": [
+        228
+      ],
+      "additional_records": [
+        "old-eight.json",
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-01": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "The prepared project request idf_component.yml can drift from ==0.2.0 to ==0.3.0 without changing resolved IR. Resolution watches a second materialized copy under deps. Fresh resolution also imports managed.json version 9.9.9 over the unchanged native 0.2.0 lock and accepts changed bytes when the local file digest alone is refreshed, even though CHECKSUMS.json and component_hash still attest the previous bytes. A source-only change is correctly rejected. This checks fresh resolution, not a post-freeze change to an already signed lock.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "managed_review.json",
+        "managed_extra.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-02": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "Malformed managed metadata with an empty source object leaks an uncaught KeyError from resolve.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "managed_review.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-03": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Managed header and source ownership is dropped by module checks. In an observed C3 graph extended with an unrelated application module without dependencies, compiler_inputs includes both qrcode.h and qrcodegen.h. check_symbol_dependencies allows a call from this module to a symbol defined by the managed component. No complete compile with this synthetic module was attempted.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "vendor-private.json",
+        "transitive.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-04": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Preparing components records the union of native CMake and Component Manager requirements. Locked builds disable the manager and add component paths without regenerating manifest-only edges. Passing a single QR component cannot establish correct transitive replay. This is an unclosed design issue, not a demonstrated failure of an end-to-end transitive build.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [],
+      "additional_records": [
+        "transitive.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "technical_result": "PASS",
+      "check": "真实 C3 原生配置中触摸屏依赖公开且解析成功。虚假 QR 原生边在生成项目核对时被拒绝。"
+    },
+    "V06-IR-05": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "The image collector accepts a bootloader substituted as the application, a 32-byte truncated image, wrong BIN chip ID, a different app descriptor ELF digest and an inconsistent flash mode. The fixture uses historical C3 binary bytes and reconstructed IDF build metadata. Its overlapping/misaligned case is rejected. Independently, flash PLAN_ONLY rejects tampering after generation publication.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "additional_records": [
+        "matrix.json",
+        "firmware_spi.json",
+        "gates.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-06": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "owners.setdefault retains a baseline owner even if the board repeats the same value. An explicit product override then changes a board constraint. Without the initial baseline, the same override is correctly rejected.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "portable.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-07": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "The real S3 project with a synthetic menu and effective config accepts Quad PSRAM mode with automatic density on a module whose vendor datasheet requires 8 MB Octal PSRAM. Only an explicit density is checked. No physical device was used.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "additional_records": [
+        "matrix.json",
+        "portable.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-08": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "For the historical C3 sample the initialized_ram_copy_bytes value is 5560, equal to .dram0.data. The name filter excludes another 32 bytes in .rtc.force_slow carrying DATA, CONTENTS, ALLOC and LOAD. RAM-loaded code in .iram0.text is a separate 46670 bytes. These are not additional amounts to sum onto a physical bank budget. static_ram_bytes is absent in this report.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "additional_records": [
+        "matrix.json",
+        "gates.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-09": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Changing the actual flash helper file in a disposable host copy changes its digest but not the operation token. A real Python executable and the action payload are distinct inputs. The execution path also compares package records separately. No execution or physical IO was requested.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "additional_records": [
+        "plans.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-10": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Vendor interactive GDB reports a refused pipe connection to the local /usr/bin/false process and still exits 0. Relying solely on process exit can mark a failed connection completed. A separate -ex echo marker also runs after failure, whereas a single -x file stops before the marker. This is a local GDB control, not an actual debug operation.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "additional_records": [
+        "plans.json",
+        "ci-current.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS",
+      "check": "真实本地 GDB 管道连接失败，未连接探针。"
+    },
+    "V06-IR-11": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "Constructed builtin and FTDI choices include five board scripts absent from the supplied OpenOCD installation. No assumption is made about physical availability of other interfaces.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "additional_records": [
+        "plans.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-IR-13": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "The release declares ten upstream targets while the registry advertises nine. esp32c61 is present upstream and absent from the reviewed registry. Absence from the registry is not a test failure by itself.",
+      "original_evidence": "engineering/records/v0.6.0/interim-review.json",
+      "original_sha256": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+      "methods": [],
+      "additional_records": [
+        "controls.json",
+        "catalog.log"
+      ],
+      "technical_result": "PASS",
+      "check": "IDF 清单有十项，当前正式支持九项。第十项 esp32c61 未冒充已获资格。"
+    },
+    "V06-RR-01": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "In a new resolution, two changed request copies ==0.3.0 and a refreshed local manifest digest retain the untouched vendor lock at 0.2.0 yet resolve. The vendor ProjectRequirements([ManifestManager(path, \"main\").load()]) reproduces the original manifest_hash and rejects the changed request hash. Separate controls show an arbitrary valid-shape manifest_hash, missing direct dependency, unknown transitive dependency, incompatible target filter or joint version edit inconsistent with the actual component manifest are accepted after refreshing metadata hashes. These are fresh-resolution consistency tests, not a claim of undetected mutation under an existing frozen build lock.",
+      "original_evidence": "engineering/records/v0.6.0/interim-retest.json",
+      "original_sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "managed_extra.json",
+        "manifest_shapes.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-RR-02": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "Changing only managed.json QR requires to esp_timer is accepted. The actual IDF 5.5.6 CMake configuration changes its observed QR reqs from [] to [esp_timer] and check_project accepts both. Native lock and original payload CMake contain no such requirement.",
+      "original_evidence": "engineering/records/v0.6.0/interim-retest.json",
+      "original_sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "transitive.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-RR-03": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "After refreshing the trailing SHA-256 without changing segment bytes, the complete collector accepts C3 app headers with mode 0xff or mode, clock and capacity inconsistent with the actual C3 plan. This differs from the now-rejected inconsistency between flasher_args.json and sdkconfig.json.",
+      "original_evidence": "engineering/records/v0.6.0/interim-retest.json",
+      "original_sha256": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024",
+      "methods": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "additional_records": [
+        "firmware_spi.json",
+        "gates.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-OTA-RETRY": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "截断重试可能复用旧 OTA 签名扇区",
+      "original_evidence": "engineering/records/v0.6.0/engineering-checks.json",
+      "original_sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce",
+      "methods": [],
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "technical_result": "PASS",
+      "check": "复核两套 SDK 的签名分区模型与截断重试，物理断电和生产签名不在范围。"
+    },
+    "V06-C2-NANO": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "C2 nano 运行库未纳入初始链接闭包",
+      "original_evidence": "engineering/records/v0.6.0/engineering-checks.json",
+      "original_sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce",
+      "methods": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "additional_records": [
+        "matrix.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-PARTIAL": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "部分硬件清单和架构 ABI 细化回归失败",
+      "original_evidence": "engineering/records/v0.6.0/engineering-checks.json",
+      "original_sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce",
+      "methods": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "additional_records": [
+        "portable.json",
+        "strict.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "V06-RENODE": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "并发编译负载下的旧 Renode 模型超时",
+      "original_evidence": "engineering/records/v0.6.0/engineering-checks.json",
+      "original_sha256": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce",
+      "methods": [
+        137
+      ],
+      "additional_records": [
+        "models.json",
+        "strict.json"
+      ],
+      "technical_result": "PASS",
+      "check": "同源首轮在 60 秒超时，之后独占 CPU、保留原断言和时限，三次定向重放、独立重放和完整严格回归均通过。共享宿主无法证明唯一根因。"
+    },
+    "CR-01": {
+      "severity": "P2",
+      "ledger_state": "CLOSED",
+      "trigger": "官方可接受的依赖对象字段顺序或顶层 description 在 35f 被错误拒绝。",
+      "original_evidence": "engineering/records/v0.6.0/manifest-shapes.json",
+      "original_sha256": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1",
+      "methods": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "additional_records": [
+        "manifest_shapes.json"
+      ],
+      "technical_result": "PASS",
+      "check": "将官方 manifest 规范化与六种语法的实际 resolve 结果对照。"
+    },
+    "V06-CI-GDB": {
+      "severity": "P1",
+      "ledger_state": "CLOSED",
+      "trigger": "rebuild-first 的固定快照缺少 GDB，工作站失败路径用例跳过，托管零跳过检查拒绝通过。",
+      "original_evidence": "engineering/records/v0.6.0/ci/verification.json",
+      "original_sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5",
+      "methods": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "additional_records": [
+        "ci-current.json",
+        "strict.json",
+        "profiles.json"
+      ],
+      "technical_result": "PASS"
+    },
+    "F14-R01": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "重算外部摘要后分别提交空载荷、缺资源、旧格式、IR 分歧及无效资源。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+      "changed_files": [
+        "host/src/xplat_engine/product/__init__.py",
+        "host/src/xplat_engine/verification/images.py",
+        "tests/integration/test_composition_build.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "methods": [
+        293
+      ],
+      "additional_records": [
+        "package.json",
+        "product-AB.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "重新计算摘要的缺失与无效成员仍须拒绝。",
+      "technical_result": "PASS"
+    },
+    "F14-R02": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "C3 编译外部库和应用，相对路径引用私有头，核对 Ninja 实际输入。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+      "changed_files": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/model/idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "methods": [
+        165
+      ],
+      "additional_records": [
+        "private.json",
+        "private-configure.json"
+      ],
+      "check": "实际 C3 编译及 Ninja 依赖记录核对所有者和应用的私有头访问。",
+      "technical_result": "PASS"
+    },
+    "F14-R03": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "双 Host 进程控制最后一个成员等待，改第一份输入，与单节点锁定检查对照。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "819cdb6336977a39a047f8f870192fe01cd978ab",
+      "changed_files": [
+        "host/src/xplat_engine/product/__init__.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "methods": [
+        290
+      ],
+      "additional_records": [
+        "transaction.json",
+        "product-AB.json"
+      ],
+      "check": "在后一个成员执行时改变第一成员源码，旧包不变，未重新测试前不能重新封包。",
+      "technical_result": "PASS"
+    },
+    "F14-R04": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "向 S3 归档置换 C3、AVR、G474 回执及控制台、向量和 ROM",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "d680da1a966a93642179a576a326164881d18824",
+      "changed_files": [
+        "host/packaging/files.txt",
+        "host/src/xplat_engine/catalog/paths.py",
+        "host/src/xplat_engine/infrastructure/files.py",
+        "host/src/xplat_engine/verification/execution.py",
+        "host/src/xplat_engine/verification/executors/esp_qemu.py",
+        "host/src/xplat_engine/verification/images.py",
+        "host/src/xplat_engine/verification/receipts.py",
+        "tests/device/test_esp_qemu.py"
+      ],
+      "methods": [
+        23
+      ],
+      "additional_records": [
+        "model-4a.json",
+        "model-current.json"
+      ],
+      "check": "实际归档中的执行器、ROM、控制台或向量漂移均应拒绝。",
+      "technical_result": "PASS"
+    },
+    "F14-R05": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "共用 P4 目录、六项目录及硬链接",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "7de553a7454a83ba8c159a50e3a69b26f506eb05",
+      "changed_files": [
+        "engineering/release/esp_delivery.py",
+        "engineering/release/esp_matrix.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "methods": [
+        259
+      ],
+      "additional_records": [
+        "gates.json",
+        "matrix.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "对照共享目录、硬链接、操作 ID 和实际两次输出。",
+      "technical_result": "PASS"
+    },
+    "F14-R06": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "同时修改两个 SPI 头或 Flash 计划，偏移应用或 bank 计数",
+      "originally_observed_at": "8b0c472a838b1135eb97a2e146363c419127a528",
+      "fix": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
+      "changed_files": [
+        "engineering/release/esp_matrix.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "methods": [
+        257
+      ],
+      "additional_records": [
+        "gates.json",
+        "firmware_spi.json",
+        "matrix.json"
+      ],
+      "check": "对照头、烧录计划、角色、RAM 银行、负载和 ELF。",
+      "technical_result": "PASS"
+    },
+    "F14-R07": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "删除 ELF 或更名 MAP 符号并保留归一摘要",
+      "originally_observed_at": "4f71b4a0ffda27a8c0f20795a31cdbc1f5a30a84",
+      "fix": "e9dd4c0f5a8eb6348ee62c3e14959286fccdc414",
+      "changed_files": [
+        "engineering/ci/flagship.py",
+        "engineering/quality/check_idf_sdk.py",
+        "engineering/quality/check_managed_idf.py",
+        "engineering/release/esp_consumers.py",
+        "engineering/release/esp_delivery.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "methods": [],
+      "additional_records": [
+        "consumer.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "六份 CMake 输出、MAP 原文及归一结果。早期临时副本只用于验证拒绝条件。",
+      "technical_result": "PASS"
+    },
+    "F15-ZIP": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "仓外安装后 init、test、package，将副本截成 128 字节再 verify。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "0c9fce669b8b8a4469063184bb7412ca22665b4a",
+      "changed_files": [
+        "host/src/xplat_engine/product/__init__.py",
+        "host/src/xplat_engine/verification/images.py",
+        "tests/integration/test_composition_build.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "methods": [
+        206
+      ],
+      "additional_records": [
+        "cli.json"
+      ],
+      "check": "实际安装版的单镜像 ZIP 截成 128 字节后拒绝，未输出回溯。",
+      "technical_result": "PASS"
+    },
+    "F03-SELECT": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "外部 UART 项目显式选择 bench.uart，实际被 esp-idf.io 约束拒绝。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "31acaa0f33a7733b4a32c0cddc43bd692c887afe",
+      "changed_files": [
+        "host/src/xplat_engine/resolver/__init__.py",
+        "host/src/xplat_engine/resolver/devices.py",
+        "tests/device/test_esp_hardware.py"
+      ],
+      "methods": [
+        7
+      ],
+      "additional_records": [
+        "catalog-check.json",
+        "portable.json"
+      ],
+      "check": "外置 UART 的两组绑定与链接 ELF 和软件模型相符。",
+      "technical_result": "PASS"
+    },
+    "F04-EDGES": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "Touch 离线锁更改传递版本或 registry 后重算元数据，解析未拒绝。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "1ebce792c7cff36a7c5eaecdaa7db0932360693a",
+      "changed_files": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/model/idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "methods": [
+        167
+      ],
+      "additional_records": [
+        "transitive.json",
+        "managed_extra.json",
+        "catalog-check.json"
+      ],
+      "check": "传递版本、registry、依赖可见性及额外要求核对。",
+      "technical_result": "PASS"
+    },
+    "F02-RAM": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "复核旧 Gateway 实际镜像，C5 HP SRAM 134566 未汇总，P4 .spm.text 18 与 .spm.data 56 字节未计加载。",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "83d83953707feef56b83e312864d6d23f79c141d",
+      "changed_files": [
+        "docs/specifications/native-sdk.md",
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "methods": [],
+      "additional_records": [
+        "gates.json",
+        "matrix.json"
+      ],
+      "check": "比较修复前原始 C5 与 P4 输入，以及冻结后两链的重新计算值。",
+      "technical_result": "PASS"
+    },
+    "F10-DOCTOR": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "模板工程不显式选目标，错误拒绝 C++",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "7747bf3cad4666a34e19c297f4413198f42f6b40",
+      "changed_files": [
+        "host/src/xplat_engine/cli/workspace.py",
+        "host/src/xplat_engine/workspace/__init__.py",
+        "tests/host/test_workspace.py"
+      ],
+      "methods": [
+        193
+      ],
+      "additional_records": [
+        "cli.json"
+      ],
+      "check": "无显式目标与给出目标均诊断约定的 SDK。",
+      "technical_result": "PASS"
+    },
+    "F10-ROOT": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "失败重试、恢复目录后要求当前资格及异版平台",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+      "changed_files": [
+        "docs/guides/developer.md",
+        "host/src/xplat_engine/catalog/paths.py",
+        "host/src/xplat_engine/cli/__init__.py",
+        "host/src/xplat_engine/cli/idf.py",
+        "host/src/xplat_engine/infrastructure/files.py",
+        "tests/host/test_workspace.py"
+      ],
+      "methods": [
+        199
+      ],
+      "additional_records": [
+        "cli.json",
+        "wheel.json"
+      ],
+      "check": "错误目录使旧测试资格失效，恢复后仍需重新执行。",
+      "technical_result": "PASS"
+    },
+    "F10-GUIDE": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "执行开发指南第七节并直接编译共用契约",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "4473f427975b434921a6da36fe9624e9454b9168",
+      "changed_files": [
+        "docs/guides/developer.md",
+        "host/src/xplat_engine/catalog/paths.py",
+        "host/src/xplat_engine/cli/__init__.py",
+        "host/src/xplat_engine/cli/idf.py",
+        "host/src/xplat_engine/infrastructure/files.py",
+        "tests/host/test_workspace.py"
+      ],
+      "methods": [],
+      "additional_records": [
+        "guide-result.json",
+        "catalog-check.json"
+      ],
+      "check": "执行文档中的仓外板和 CRC 示例。",
+      "technical_result": "PASS"
+    },
+    "F01-SDK": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "注册表替换为数组、修改辅助工具路径",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "bb9a7e3df603b5fe6dc5239f02841e6dd5319d37",
+      "changed_files": [
+        "host/src/xplat_engine/backends/native/toolchain.py",
+        "host/src/xplat_engine/cli/native_sdk.py",
+        "host/src/xplat_engine/model/native_sdk.py",
+        "host/src/xplat_engine/workspace/native_sdk.py",
+        "tests/host/test_sdk_registry.py"
+      ],
+      "methods": [
+        185
+      ],
+      "additional_records": [
+        "sdk-cold.json",
+        "catalog-check.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "check": "错误注册表和辅助工具路径漂移拒绝。",
+      "technical_result": "PASS"
+    },
+    "F01-RETRY": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "中断恢复后向原目的地重试",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "c8c73ece83a1bfc3f9fe7bd4436b562ba215c604",
+      "changed_files": [
+        "engineering/ci/ci/prepare-idf55.py",
+        "tests/host/test_sdk_registry.py"
+      ],
+      "methods": [
+        189
+      ],
+      "additional_records": [
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json"
+      ],
+      "check": "中断后的目标回收与同路径重试。",
+      "technical_result": "PASS"
+    },
+    "F04-VENDOR": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "QR 的 qrcodegen.h 相对引用及组件自身正常引用",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "5e814f8b271570eb67825580cbc8f5f7df35ea5f",
+      "changed_files": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/backends/native/input_audit.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "methods": [
+        163
+      ],
+      "additional_records": [
+        "vendor-private.json"
+      ],
+      "check": "真实 QR 组件可包含 qrcodegen.h，应用直接按相对路径包含时拒绝。",
+      "technical_result": "PASS"
+    },
+    "F03-CLOCK": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "官方资料、SDK 头文件、板卡与模组不匹配覆盖",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "99cefda8b6ad624d327ef75aeb4dc5cc7f08ae5d",
+      "changed_files": [
+        "docs/guides/esp-hardware.md",
+        "docs/specifications/hardware-model.md",
+        "host/src/xplat_engine/backends/native/configuration.py",
+        "host/src/xplat_engine/catalog/hardware.py",
+        "host/src/xplat_engine/catalog/pinmux.py",
+        "platform/hardware/boards/esp32-c5-devkitc-1/v1.2.json",
+        "platform/hardware/modules/esp32-c3-mini-1-n4.json",
+        "platform/hardware/modules/esp32-c5-wroom-1-n8r8.json",
+        "platform/hardware/modules/esp32-c6-wroom-1-n8.json",
+        "platform/hardware/modules/esp32-h2-mini-1-h4s.json",
+        "platform/hardware/modules/esp32-s2-wrover.json",
+        "platform/hardware/modules/esp32-s3-wroom-1-n8r8.json",
+        "platform/hardware/modules/esp32-wroom-32e-n4.json",
+        "platform/hardware/modules/esp8684-mini-1-h4x.json",
+        "platform/hardware/socs/esp32c5.json",
+        "platform/schemas/hardware.schema.json",
+        "tests/device/test_esp_hardware.py",
+        "tests/device/test_idf_console.py"
+      ],
+      "methods": [
+        106
+      ],
+      "additional_records": [
+        "portable.json",
+        "catalog.log"
+      ],
+      "check": "板级、模组、SoC 限制交叉检验，未测电气频率。",
+      "technical_result": "PASS"
+    },
+    "F05-TASK": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "强制抢占及双核回收",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "ea471ff708b6b8d9227adde89257aa65895e40cc",
+      "changed_files": [
+        "examples/native/esp-runtime/README.md",
+        "examples/native/esp-runtime/app/runtime.c",
+        "platform/providers/native/esp-idf/runtime/include/xp_idf_runtime.h",
+        "platform/providers/native/esp-idf/runtime/src/execution.c",
+        "tests/device/idf_faults/common.h",
+        "tests/device/idf_faults/runtime.c",
+        "tests/device/idf_faults/runtime_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "methods": [
+        89
+      ],
+      "additional_records": [
+        "device.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "device-pack.json",
+        "devices.json",
+        "handoff-sample.json",
+        "instrument/result.json"
+      ],
+      "check": "受控 SMP 抢占与回收，模型不能替代物理双核压力测试。",
+      "technical_result": "PASS"
+    },
+    "F05-IO": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "UART 参数拒绝和 SPI 超时恢复",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "0831023bb010fcae8b64d7f3e99ddc7b8a291177",
+      "changed_files": [
+        "examples/native/esp-devices/README.md",
+        "platform/providers/native/esp-idf/io/include/xp_idf_io.h",
+        "platform/providers/native/esp-idf/io/src/io.c",
+        "tests/device/idf_faults/io.c",
+        "tests/device/idf_faults/io_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "methods": [
+        88
+      ],
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "主机受控 UART、SPI 启停与失败恢复。",
+      "technical_result": "PASS"
+    },
+    "F05-P4": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "失败后清理重试与隔离",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "a0a89b2eaeb174c9f08eb9ad1261dfd2dbd71e58",
+      "changed_files": [
+        "examples/native/esp-p4-capture/README.md",
+        "platform/providers/native/esp-idf/p4-av/src/station.c",
+        "tests/device/idf_faults/p4_av.c",
+        "tests/device/idf_faults/p4_av_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "methods": [
+        87
+      ],
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "主机受控失败路径及 P4 链接产物，无实体传输。",
+      "technical_result": "PASS"
+    },
+    "F07-CLEAN": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "原生擦除故障和退出重试",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "0e17154dd3513ac894933d7fc43bb94152f5fb04",
+      "changed_files": [
+        "examples/native/esp32s3-ota/README.md",
+        "examples/native/esp32s3-ota/build.py",
+        "examples/native/esp32s3-ota/check.py",
+        "examples/native/esp32s3-ota/main/CMakeLists.txt",
+        "examples/native/esp32s3-ota/main/main.c",
+        "platform/providers/native/esp-idf/ota/include/xp_idf_ota.h",
+        "platform/providers/native/esp-idf/ota/src/ota.c",
+        "tests/device/idf_faults/ota.c",
+        "tests/device/idf_faults/ota_double.h",
+        "tests/device/test_idf_faults.py"
+      ],
+      "methods": [
+        86
+      ],
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "原生失败注入和受控模型升级回滚。",
+      "technical_result": "PASS"
+    },
+    "F07-MARKER": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "混杂标记和嵌套签名控制",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "e24a0c7678b0b1a801811f7864aaadc5bbf0e528",
+      "changed_files": [
+        "examples/native/esp32s3-ota/build.py",
+        "examples/native/esp32s3-ota/check.py",
+        "tests/device/test_idf_ota_probe.py"
+      ],
+      "methods": [
+        97
+      ],
+      "additional_records": [
+        "device.json",
+        "device-pack.json",
+        "devices.json",
+        "instrument/result.json"
+      ],
+      "check": "混杂标记拒绝，完整观察记录才通过。",
+      "technical_result": "PASS"
+    },
+    "F06-IP": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "断开 MQTT 后 UDP 仍应运行",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
+      "changed_files": [
+        "host/packaging/files.txt",
+        "platform/components/connectivity/include/xp_connection.h",
+        "platform/components/connectivity/src/connection.c",
+        "platform/components/connectivity/tests/lifecycle.c",
+        "platform/providers/service/esp-network/include/xp_idf_network.h",
+        "platform/providers/service/esp-network/src/network.c",
+        "products/esp-robot-gateway/idf/component.json",
+        "products/esp-robot-gateway/idf/main.c",
+        "products/esp-robot-gateway/linux/main.c",
+        "products/esp-robot-gateway/tests/network/component.json",
+        "products/esp-robot-gateway/tests/network/lifecycle.c",
+        "products/esp-robot-gateway/tests/nvs.py",
+        "products/esp-robot-gateway/tests/openeth/README.md",
+        "products/esp-robot-gateway/tests/openeth/openeth.c",
+        "products/esp-robot-gateway/tests/openeth/openeth.py",
+        "products/esp-robot-gateway/tests/openeth/prepare.py",
+        "products/esp-robot-gateway/tests/openeth/sdkconfig.defaults",
+        "tests/system/test_esp_robot_gateway.py"
+      ],
+      "methods": [
+        0
+      ],
+      "additional_records": [
+        "network.json",
+        "ecosystem.json",
+        "maintenance.json",
+        "network-qa.json"
+      ],
+      "check": "断开 broker 后区分 IP、UDP 与 MQTT 生命周期。",
+      "technical_result": "PASS"
+    },
+    "F06-OWNER": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "交叉编译并验证失败处理与注册顺序",
+      "originally_observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "fix": "cf8f549d6bf6ceb7cc86be83a5e88fff78b96df0",
+      "changed_files": [
+        "products/esp-robot-gateway/ethernet/observe.c",
+        "products/esp-robot-gateway/provision/enroll.c",
+        "products/esp-robot-gateway/thread/join.c"
+      ],
+      "methods": [
+        26
+      ],
+      "additional_records": [
+        "network.json",
+        "ecosystem.json",
+        "maintenance.json",
+        "network-qa.json"
+      ],
+      "check": "静态所有权及服务启停源码、实际构建和适用模型，对实物和射频无结论。",
+      "technical_result": "PASS"
+    },
+    "F06-NVS": {
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "S3 模型预置同名字符串，按 blob 读取时误走首次初始化，后续需先核对实际键类型。",
+      "originally_observed_at": "ff56c178aef72aec0bb38362c0ae43566807f870",
+      "fix": "0ca6226a46c64e3acf3848dacbef645c29130421",
+      "changed_files": [
+        "products/esp-robot-gateway/idf/main.c",
+        "products/esp-robot-gateway/idf/update.c",
+        "products/esp-robot-gateway/tests/nvs.py"
+      ],
+      "methods": [
+        131
+      ],
+      "additional_records": [
+        "network.json",
+        "ecosystem.json",
+        "maintenance.json",
+        "network-qa.json"
+      ],
+      "check": "核对同名键类型冲突和重启路径。",
+      "technical_result": "PASS"
+    },
+    "F10-METADATA": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "安装 Wheel 后移走 _platform，设置 XPLAT_ROOT 到 VERSION 为 999.0.0 的独立包。target list 与 init 均误返 0。原始 QA 记录 SHA-256 9f67fad9ae18836a9e700328dd6a2b84c93b2a927b91192b315b9a95fd4e8785。",
+      "originally_observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "fix": "657ff8f433312d3d045bcae42f8d5ed9dba82b7b",
+      "changed_files": [
+        "docs/architecture/host-engine.md",
+        "host/src/xplat_engine/catalog/paths.py",
+        "tests/integration/test_installed_engine.py"
+      ],
+      "methods": [
+        228
+      ],
+      "additional_records": [
+        "wheel.json",
+        "cli.json"
+      ],
+      "check": "两份候选 Wheel、旧轮子对照及实际独立平台包 VERSION=999.0.0。脱离安装元数据的开发源目录不授予 Wheel 资格。",
+      "technical_result": "PASS"
+    },
+    "F12-SHARED": {
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "保持 ELF、BIN 等原六项不动，替换资源报告、锁文件或移除其余项目。重合映像必须核对完整文件集合和所有摘要。",
+      "originally_observed_at": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "fix": "196fb5d4a04c8d43da52cb15bb2ace1236271d5d",
+      "changed_files": [
+        "engineering/release/esp_delivery.py",
+        "products/esp-robot-gateway/tests/acceptance.py",
+        "tests/qualification/test_esp_delivery.py"
+      ],
+      "methods": [
+        260
+      ],
+      "additional_records": [
+        "shared-4a.json",
+        "shared-current.json",
+        "product-AB.json",
+        "paired-review.json",
+        "consumer-outputs.json",
+        "handoff-sample.json"
+      ],
+      "check": "Linux 和 S3 的整个文件集合及摘要，含缺项、额外项和变更项。",
+      "technical_result": "PASS"
+    }
+  },
+  "evidence": {
+    "ci-current.json": "6fbd9c000a292bba0229d0d9715e4d1c0c07563bc683f59e8cc9da01b0d1c34b",
+    "transaction.json": "45b76d3efe2edf15df17b6695204fd243466c467d5c34eda5833c03eec3afa52",
+    "package.json": "be7353acc2857f8d2b0748ac33ca81d9a69819910272b101c348cbb308261393",
+    "cli.json": "90b4ef1c26f435d6bbd88f2cd8fb6ac789cd9ec9c6f27ce3caaf33514c3c02bc",
+    "wheel.json": "f4cc64f25908dbe6d0be923ce5aa217b1b749e76d54b155da8ccd5026b996b22",
+    "portable.json": "58d5ccb9e27a6575cadfda4792ceb457944791c20c982c4b0f68aa7abbd95bf1",
+    "guide-result.json": "2ce51f9508379f55694c22222f8d28dc28e85d63616b0bc8dba9343ee705afcc",
+    "old-eight.json": "43fd4f0d2c6c0a72477820c6c8f64171ef98a47c2d5166bf72ab192b6b4c6aa4",
+    "ecosystem.json": "562ee967abb26fe2884abe56a32ce561de1e5b6c2c38333d0ca62cd4bc7da49d",
+    "sdk-cold.json": "7ca6b5ee6445e236c9052d6f9beab195254440475d67de3dc61aacd460a8e790",
+    "runtime.log": "27da82bc2e40e6605564931010bbff993c840d49a5ec3f5193ed623e44c07ee5",
+    "controls.json": "84a355d87b522814be959b57e638a3a003d2713200f41041290fb983f8469fcb",
+    "transfer.log": "e0102e0c2272fe234629e3dd87f999a119469fde8c08a6a1dba47264dd74a817",
+    "catalog-check.json": "1fff7bb963aba85aad709de84f071865d5132fc462bdd803f526e14905a15020",
+    "supply-handoff.json": "4fa41b6e3b3a6ff0b37cd6b78aa582a0c780e7086139e76cdda7f38af658b241",
+    "profiles.json": "bee109530793686928b9ed58d101702af9ed09013a43da29a4776e6faada08f7",
+    "models.json": "9d44d43155d4fcf0eb11f53849f2c3a23d15fcbe9125a8ec90db316aeea805fe",
+    "model-current.json": "1226c2638b545a643b2abf0f5d4d52c1aa9ed403802fddb6be04ee696c121cc7",
+    "strict.json": "42aa67d4b27607bceb3fecd7945e61884714bd90fa66011c84d60cf1c8cfb332",
+    "paired-review.json": "9e127ebf4e2e259ee5bd4b127c6f6d74f5b255e5041dd5b4c3b86d0370ae9f64",
+    "matrix.json": "e6f6e964cf4dc1bad824b9c16868fd66b49bdc3f76bd94557fe29fba8a553bdd",
+    "gates.json": "cf4e805fb10332c677dc351b33604dbd6d7bf53f77d02725cf4613199a2981e1",
+    "managed_review.json": "1cdd1c70e09b5b9371b43ec50d0a65d876a08523dc475aa22cea63448f29bcc8",
+    "managed_extra.json": "2db491fe5f1f05c61380f1a112e678fbf2bd4186aca7d892998557917f38af47",
+    "vendor-private.json": "a8016178324b32cd19531d2a9a6d8e7fe13ca119d4da371e2851af715614c038",
+    "transitive.json": "aaacc317e6200deb4209c2642f314fe1a25d0ebd376e0a944d7a8f29cf95d494",
+    "firmware_spi.json": "b68398497b6e3343d78c0060cd873c2ac7863b31394dfc6d210c30ec0506b855",
+    "plans.json": "5d4ef5d080387b22fedec3b4b88ae4c32522417d04f9c28b51a601c5dfc23ff7",
+    "catalog.log": "62b32ceddc5d24d1f98537f9b72edeefbcc2e2eec8f2df8b4615c1fc314a0b73",
+    "manifest_shapes.json": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1",
+    "device.json": "864ebd060ebb54b952c80dd867a9b383d81a031c8d904dd5829ab121c0576cfc",
+    "product-AB.json": "77bbfbc0115620d7aaec70586c12fd8a548d5ba8afcbdfb5c857dae91569a327",
+    "private.json": "aad77afa56e5889a3f1ae1a2127b6a3b530f42b7629075e3684ce66664ce9bd2",
+    "private-configure.json": "46174c3e1c8af7fce3a2de47c8cdd728692b778b248909b2544e772fc872e3a3",
+    "model-4a.json": "0628e31164fe3f1880b0043f5c8509399f1ecf1606714648270d4df914d2315d",
+    "consumer.json": "aec42f2bb709add949476503d631e0b4cb429a8a9fb2489e95d36115f2165c2e",
+    "network.json": "dbb0e2d8e5f969ff455c637461be7206ac549063e267ce8ad855dcb473a2a19e",
+    "shared-4a.json": "e85458476a3dd6072b2b319a1a30719825a9142c6d6ef37df8f7da208169ff25",
+    "shared-current.json": "c1e10de8d6fa7afc07b614eb62493193ee129892da6227dfee7f860b09795823",
+    "sdk-inputs.json": "cefbe5c12dc774758f354df2d7807ff7f64f304c8a23f71dab08983bcd410118",
+    "consumer-outputs.json": "39bc1b01c0b630d89708c427bec117b9d712b9b79c86234dcbb8768b4639ca9b",
+    "handoff-sample.json": "e0a4fda809fc3029c74dc844e079607f517adfa6c93b1d07fd09deae38365171",
+    "device-pack.json": "a67647121d763b72a21c5561f19267ff081f5c34014d05be1b7a61dc46aa5275",
+    "devices.json": "3bce05e25f0042447d0895479f97b5426d3a1b641c0f73a771f14af8ce59019b",
+    "instrument/result.json": "739190efd8ab4f5a34f2fcf95b117f446f52e698d80034c9cb3d0f52ae652a9c",
+    "maintenance.json": "dd95ccb748166f97ea22d1b1bfa88cf9c81b38facebc10342716cc8009f80cfe",
+    "network-qa.json": "059eda050664c18615cb6e351f62aefe885b9ef6d077981bb7aa30e673ad7192"
+  },
+  "pending": [],
+  "method_results": [
+    {
+      "observed": "PASS",
+      "duration_s": 0.56
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.345
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.307
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.765
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.29
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.38
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.092
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.047
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.206
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.108
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.093
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.033
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.008
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.009
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.061
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.035
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.072
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.593
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.016
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.061
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.043
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.098
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.201
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.066
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.946
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.164
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.115
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.922
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.258
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.593
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.969
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 7.899
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.424
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.093
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 20.308
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 28.801
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.395
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 28.027
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 47.076
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.699
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.74
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.264
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.36
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.002
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.024
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.052
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.052
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.191
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.037
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.459
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.103
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.02
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.019
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.015
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.078
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.147
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.105
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.02
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.27
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.019
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.105
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.049
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.135
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.426
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 18.437
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.267
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.372
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.466
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.33
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.947
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.127
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.112
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.115
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.103
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.117
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.05
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.359
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.053
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.089
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.053
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.052
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.582
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.617
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.884
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.642
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.794
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.612
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.766
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.103
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.058
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.016
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.011
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.054
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.024
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.05
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.033
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.055
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.022
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.017
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.015
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.037
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.022
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.002
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.018
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.029
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.041
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.208
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.613
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.354
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.226
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.57
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.29
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.02
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.083
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.012
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.341
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.123
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.013
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.842
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.02
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.527
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 17.285
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 47.959
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 11.528
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 41.538
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.025
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 33.533
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.18
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.034
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.002
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.299
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.161
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.032
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.32
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.043
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.045
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.138
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.028
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.438
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.057
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.073
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.012
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.994
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 34.228
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.793
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.048
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.176
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.281
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.043
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.021
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.024
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.013
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.062
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.003
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.388
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.057
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.034
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.016
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.021
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.267
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.316
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.423
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.017
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.787
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.118
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.466
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 4.598
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 9.174
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.252
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.805
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.582
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.044
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.032
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.557
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.392
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 8.785
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 13.703
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.603
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.661
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.929
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 7.329
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 19.656
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.041
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.598
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.296
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 10.601
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.597
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 9.304
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 10.716
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 18.719
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 11.483
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.047
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 25.535
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 4.546
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 10.34
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 51.409
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 41.031
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 11.766
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 10.466
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 8.32
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 13.911
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 93.002
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.737
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.781
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 12.772
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 16.644
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 15.523
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 112.846
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.591
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 6.061
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 84.733
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.285
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.065
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 263.443
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 155.44
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.617
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 23.468
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.585
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.177
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.265
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.475
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.859
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.335
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.199
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.866
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.846
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.778
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.8
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.193
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.004
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 3.991
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.246
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.391
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.896
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 7.782
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.003
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.023
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.016
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.049
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.016
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 12.716
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 14.275
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.017
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 4.599
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.526
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.267
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.524
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.572
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.534
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 2.516
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 4.217
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 5.3
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 116.518
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.002
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.092
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.12
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.021
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.003
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 1.829
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.951
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 9.584
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.001
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.105
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.367
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 58.311
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 58.166
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 9.954
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 113.346
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 8.117
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 336.982
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 168.628
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 396.72
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 134.695
+    },
+    {
+      "observed": "PASS",
+      "duration_s": 0.013
+    }
+  ],
+  "method_index_format": "Zero-based method IDs in records are shared positions in method_index and method_results. Pairs in method_index contain the exact method identifier and the real log. A recorded PASS refers to that method only. Technical results additionally require the named supplementary evidence.",
+  "method_outcomes": {
+    "PASS": 299
+  },
+  "counts": {
+    "PASS": 123,
+    "EXTERNAL_DECISION_PENDING": 3
+  }
+}
