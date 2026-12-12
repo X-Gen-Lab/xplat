@@ -98,6 +98,16 @@ class PromotionTests(unittest.TestCase):
                              if state == "VERIFIED" else None)
         self.write(name, authorization)
 
+    def test_internal_candidate_still_requires_independent_evidence_and_cannot_be_promoted(self):
+        self.authorize("BLOCKED")
+        self.source = self.commit()
+        with self.assertRaises(ValueError):
+            self.gate("internal-candidate")
+        self.approve()
+        self.assertEqual(self.gate("internal-candidate")["public_distribution"], "BLOCKED")
+        with self.assertRaisesRegex(ValueError, "authorization"):
+            self.gate("candidate")
+
     def test_release_accepts_independent_committed_observations(self):
         self.approve()
         self.assertEqual(set(self.gate("release")["accepted"]), set(self.task_ids))

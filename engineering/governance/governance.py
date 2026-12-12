@@ -260,10 +260,11 @@ def check(root, revision, action):
                     receipt(role, tree, plan, at, tasks[key], tasks)
                 else:
                     roles.add(role)
-    if action in {"candidate", "release"}:
-        require(rights in {None, "VERIFIED"}, "public software distribution authorization BLOCKED")
+    if action in {"internal-candidate", "candidate", "release"}:
+        if action != "internal-candidate":
+            require(rights in {None, "VERIFIED"}, "public software distribution authorization BLOCKED")
         require(not open_blockers, f"open software blockers: {open_blockers}")
-        required = {"REVIEW", "DONE"} if action == "candidate" else {"DONE"}
+        required = {"REVIEW", "DONE"} if action != "release" else {"DONE"}
         require(all(t["state"] in required for t in tasks.values()), f"tasks outside required states {sorted(required)}")
         roles.update(("review", "qa"))
     if action == "release" or (action in {"status", "validate"} and len(done) == len(tasks)):
@@ -371,7 +372,7 @@ def verify_assets(directory, plan, revision, *, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("status", "validate", "candidate", "release", "public-distribution"):
+    for name in ("status", "validate", "internal-candidate", "candidate", "release", "public-distribution"):
         p = sub.add_parser(name)
         p.add_argument("--revision", default="HEAD", help="committed Git tree to check")
         if name == "release":
