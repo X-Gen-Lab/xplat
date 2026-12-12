@@ -12,7 +12,7 @@ class DeviceContracts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             image = Path(tmp) / name
             subprocess.run(["gcc", "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                            "-Itests/device/cube", *["-I" + p for p in paths],
+                            *["-I" + p for p in paths], "-Itests/device/cube",
                             f"tests/device/cube/{name}.c", *sources, "-o", image],
                            cwd=ROOT, check=True)
             subprocess.run([image], timeout=5, check=True)
@@ -20,3 +20,7 @@ class DeviceContracts(unittest.TestCase):
     def test_gpio_order_context_and_lifecycle(self):
         self.exercise("output", ["platform/contracts/device/output"],
                       "platform/providers/device/cube-output/src/output.c")
+
+    def test_cooperative_wrap_overrun_and_reentry(self):
+        self.exercise("cooperative", ["platform/contracts/execution/periodic", "tests/device/cooperative"],
+                      "platform/providers/runtime/cortex-coop/src/periodic.c")
