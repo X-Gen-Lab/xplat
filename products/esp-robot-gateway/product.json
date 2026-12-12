@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "product",
+  "id": "esp-robot-gateway",
+  "version": "0.6.0",
+  "notices": {
+    "FreeRTOS-Kernel-attribution.txt": "@xplat/licenses/FreeRTOS-Kernel-attribution.txt",
+    "FreeRTOS-Kernel.txt": "@xplat/licenses/FreeRTOS-Kernel.txt",
+    "GCC-runtime-exception.txt": "@xplat/licenses/GCC-runtime-exception.txt",
+    "GPL-2.txt": "@xplat/licenses/GPL-2.txt",
+    "GPL-3.txt": "@xplat/licenses/GPL-3.txt",
+    "SDCC-MCS51-runtime.json": "@xplat/licenses/SDCC-MCS51-runtime.json",
+    "SDCC-MCS51-runtime.txt": "@xplat/licenses/SDCC-MCS51-runtime.txt",
+    "avr-libc.txt": "@xplat/licenses/avr-libc.txt"
+  },
+  "images": [
+    {
+      "id": "remote-app",
+      "node": "remote",
+      "image": "app",
+      "target": "avr",
+      "profile": "tiny",
+      "board": "atmega328p-16mhz-ref",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/communication/project.json",
+      "depends_on": []
+    },
+    {
+      "id": "controller-app",
+      "node": "controller",
+      "image": "app",
+      "target": "g474-freertos",
+      "profile": "standard",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/communication/project.json",
+      "depends_on": [
+        "remote-app"
+      ]
+    },
+    {
+      "id": "sensor-check",
+      "node": "sensor",
+      "image": "app",
+      "target": "at89s52",
+      "profile": "nano",
+      "board": "at89s52-xram-ref",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/8051/project.json",
+      "depends_on": []
+    },
+    {
+      "id": "io-app",
+      "node": "power-io",
+      "image": "app",
+      "target": "g474-bare",
+      "profile": "standard",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "project": "@xplat/examples/hardware/dual-uart/project.json",
+      "depends_on": []
+    },
+    {
+      "id": "gateway-app",
+      "node": "gateway",
+      "image": "app",
+      "target": "esp32s3-idf55",
+      "profile": "advanced",
+      "board": "esp32-s3-devkitc-1",
+      "revision": "v1.1",
+      "project": "project.json",
+      "depends_on": [
+        "controller-app",
+        "sensor-check",
+        "io-app"
+      ]
+    },
+    {
+      "id": "linux-observer",
+      "node": "linux-observer",
+      "image": "app",
+      "target": "host",
+      "profile": "host",
+      "board": "linux-x86-64",
+      "revision": "contract-v1",
+      "project": "host.json",
+      "depends_on": [
+        "gateway-app"
+      ]
+    }
+  ]
+}

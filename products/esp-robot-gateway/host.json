@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "name": "robot-linux",
+  "target": "host",
+  "profile": "host",
+  "application": "robot.linux",
+  "manifests": [
+    "linux/component.json",
+    "gateway/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/components/foundation.codec/component.json",
+    "@xplat/platform/components/connectivity/component.json"
+  ],
+  "providers": {}
+}
