@@ -172,3 +172,51 @@ xplat inspect --memory --out-dir "$work/board"
 此目标只接受可移植组件，禁止并入 XPlat 设备 Provider、外设申请或 native_sim 执行器。
 构建要通过实际 CMake 输入、Kconfig、Devicetree、编译器选项、GNU MAP、物理内存、ELF 与 BIN/HEX 比对。
 `verify` 验证构建结果，不会启动 MCU。模型执行仅适用于另一个目标 `zephyr-native`。
+
+## 由 Cube 工程维护启动、初始化和链接
+
+`g474-cube-project` 适用于保留原生 CMake 入口的工程。
+示例在原工程中选择官方 G474 启动文件、SystemInit 与 HAL，维护 main、SysTick 初始化与中断、HAL 配置头和链接脚本。
+XPlat 导出 `xplat_components` 静态库的 CMake 描述和实际可达源文件。
+导出物不含启动文件、驱动实现、链接脚本和整个 SDK。
+`xplat-components.json` 绑定组件关系、资源归属、芯片与 ABI、源文件摘要、SDK 身份和工程解析结果。
+
+先按上文安装 `stm32cube-g4@1.6.3` 并准备 GNU Arm Embedded、newlib、CMake 与 Ninja。
+下面在仓库外分别用工程原生入口和 XPlat 的 native 后端构建同一个工程。
+
+```sh
+work="$(mktemp -d)"
+cd "$work"
+xplat init consumer --template cube-project
+project="$work/consumer/project.json"
+xplat doctor --project "$project"
+xplat component export --project "$project" --out-dir "$work/export"
+sdk="$(xplat sdk verify stm32cube-g4@1.6.3 | python3 -c 'import json,sys;print(json.load(sys.stdin)["root"])')"
+cmake -S consumer -B native -GNinja -DCMAKE_SYSTEM_NAME=Generic \
+    -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+    -DCMAKE_C_COMPILER=arm-none-eabi-gcc -DCMAKE_ASM_COMPILER=arm-none-eabi-gcc \
+    -DXPLAT_EXPORT="$work/export" -DSTM32CUBE_ROOT="$sdk"
+cmake --build native
+xplat configure --project "$project" --out-dir image
+xplat build --project "$project" --out-dir image --locked
+xplat verify --project "$project" --out-dir image
+xplat component verify --project "$project" --out-dir export --native-build native --image-dir image
+xplat inspect --out-dir image --memory
+```
+
+接入已有项目时，在[工程描述](../../examples/native/cube-project/project.json)的 `cube` 中列出工程文件、官方 SDK 编译单元、需要实际消费的组件符号和用于核算的内存区域名。
+工程的 [CMakeLists.txt](../../examples/native/cube-project/CMakeLists.txt) 通过 `add_subdirectory("${XPLAT_EXPORT}" xplat)` 和 `target_link_libraries(app.elf PRIVATE xplat_components)` 消费导出库。
+目标描述用 `hardware_claims` 声明由原生工程持有的资源。
+XPlat 组件不能额外声明设备或占用引脚、中断，也不能提供 main、HAL、MX 初始化或启动符号。
+
+当前适配范围为 GNU Arm C/ASM、Ninja、单个在构建根目录生成的 `app.elf` 和 `link.map`、官方 CMSIS GCC 启动及系统初始化文件。
+现有 CubeMX 或 CubeIDE 项目可通过该 CMake 边界接入，工程继续自行管理生成的初始化代码。
+不读取或改写 IDE 工程文件及 `.ioc`。
+`component verify` 单独运行时复验导出树，附加两个构建目录时还要求两次链接的 ELF 字节、路径规范化后的编译命令和 GNU MAP 一致。
+XPlat 构建另外核对模块依赖、实际头文件、链接对象、向量地址、初始栈指针与存储范围。
+链接检查没有测量运行时栈峰值或实际中断时序。
+修改原工程、目标、SDK 或依赖后，复核变动，再导出到新目录并重新配置。
+
+仓内可用 `python3 engineering/ci/ci/replay-cube-project.py` 在临时仓外目录重放两条入口。
+加 `--installed` 时使用已安装的 xplat。
+重放还逐个检查被改动的 ELF、编译命令、MAP、锁定源码及不匹配的芯片宏，最后恢复并复验。

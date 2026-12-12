@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "g474-cube-project",
+  "board": "nucleo-g474re",
+  "revision": "contract-v1",
+  "domain": "native-owned",
+  "owner": "native-owned",
+  "image": "app",
+  "backend": "native",
+  "config": {"framework": "stm32cube", "sdk": "stm32cube-g4@1.6.3"},
+  "hardware_claims": [
+    {"resource": "irq.SVCALL"},
+    {"resource": "irq.PENDSV"},
+    {"resource": "irq.SYSTICK"}
+  ],
+  "test": {"executor": null},
+  "abi": {"architecture_id": "armv7e-m"}
+}

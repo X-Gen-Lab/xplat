@@ -137,7 +137,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     inputs = Inputs(path.parent.resolve(), Path(platform_root).resolve())
     project_doc = declaration(inputs, path.name, "project", inputs.roots["project"], "project")
     project = project_doc.data
-    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf", "layout"})
+    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf", "layout", "cube"})
     if not isinstance(project["name"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", project["name"]):
         raise ProjectError(f"{project_doc.key}: invalid project name")
     registry = TargetCatalog(inputs, project)
@@ -228,8 +228,10 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "modules": order, "module_graph": graph, "packages": packages, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}
+    from xplat_engine.resolver.cube import resolve_cube
     from xplat_engine.resolver.esp_idf import resolve_idf
     from xplat_engine.resolver.zephyr import resolve_zephyr
     resolve_idf(plan, project_doc, modules, inputs)
     resolve_zephyr(plan, inputs)
+    resolve_cube(plan, project_doc, inputs)
     return plan, inputs.paths

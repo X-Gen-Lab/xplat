@@ -3,7 +3,7 @@ import shutil
 import subprocess
 
 from xplat_engine.backends.inputs import check_symbol_dependencies
-from xplat_engine.backends.native import components, firmware, zephyr
+from xplat_engine.backends.native import components, cube, firmware, zephyr
 from xplat_engine.backends.native.configuration import check_kconfig, native_config
 from xplat_engine.backends.native.contract import NativeBuild, cmake_string
 from xplat_engine.backends.native.environment import native_env, python_identity, sdk_identity
@@ -13,13 +13,19 @@ from xplat_engine.backends.native.input_audit import (
     copy_link_map, project_units,
 )
 from xplat_engine.backends.native.toolchain import (
-    cmake_program, compiler_include_roots, compiler_programs, compiler_runtime_inputs, include_inputs, probe,
+    cmake_program, compiler_include_roots, compiler_programs, compiler_runtime_inputs, include_inputs, probe as probe_runtime,
 )
 from xplat_engine.infrastructure.files import require
 from xplat_engine.infrastructure.toolchain import allocated_elf_sections, object_symbols
 
 
+def probe(plan, env):
+    return cube.probe(plan, env) if "cube" in plan else probe_runtime(plan, env)
+
+
 def prepare(plan, stage, tools, env):
+    if "cube" in plan:
+        return cube.prepare(plan, stage, tools, env)
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
     project = stage / "native-project"
@@ -51,6 +57,8 @@ def prepare(plan, stage, tools, env):
 
 
 def verify_inputs(plan, stage, prepared, tools, env):
+    if "cube" in plan:
+        return cube.verify_inputs(plan, stage, prepared, tools, env)
     require(configured_units(plan, stage, tools, prepared.directory) ==
             (prepared.units, prepared.inputs["source_commands_sha256"]),
             "native compiler commands changed during build")
@@ -79,6 +87,8 @@ def verify_inputs(plan, stage, prepared, tools, env):
 
 
 def build(plan, stage, prepared, tools, env):
+    if "cube" in plan:
+        return cube.build(plan, stage, prepared, tools, env)
     build_dir, native, units = prepared.directory, prepared.env, prepared.units
     subprocess.run([tools["cmake"], "--build", build_dir, "--parallel", "4"], env=native, check=True)
     audit_includes(plan, stage, tools, build_dir, units, native)
@@ -104,6 +114,8 @@ def build(plan, stage, prepared, tools, env):
 
 
 def inspect(plan, image, tools, env):
+    if "cube" in plan:
+        return cube.inspect(plan, image, tools, env)
     if "zephyr_board" in tools:
         return zephyr.inspect_board(plan, image, tools, env)
     elf = image / "app.elf"

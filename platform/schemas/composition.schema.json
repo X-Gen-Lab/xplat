@@ -102,6 +102,25 @@
             "$ref": "#/$defs/id"
           }
         },
+        "cube": {
+          "type": "object", "additionalProperties": false,
+          "required": ["files", "sdk_sources", "symbols", "memory_regions"],
+          "properties": {
+            "files": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"$ref": "#/$defs/path"}},
+            "sdk_sources": {"type": "array", "uniqueItems": true, "minItems": 2, "items": {"$ref": "#/$defs/path"}},
+            "symbols": {
+              "type": "array", "uniqueItems": true, "minItems": 1,
+              "items": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z_0-9]*$"}
+            },
+            "memory_regions": {
+              "type": "object", "required": ["ram", "flash"],
+              "propertyNames": {"enum": ["ram", "flash", "stack"]},
+              "additionalProperties": {
+                "type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        },
         "layout": {
           "type": "object", "additionalProperties": false,
           "properties": {
