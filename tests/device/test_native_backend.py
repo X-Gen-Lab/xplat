@@ -13,6 +13,7 @@ import unittest
 from unittest.mock import patch
 
 from xplat_engine.backends import native
+from xplat_engine.backends.native.firmware import ram_usage
 from xplat_engine.model.build import check_budget
 from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.verification.executors import esp32s3_qemu
@@ -20,6 +21,32 @@ from xplat_engine.infrastructure.tool_inputs import ToolFiles
 
 
 class NativeBackendTests(unittest.TestCase):
+    def test_idf_ram_physical_regions_and_load_copies_are_distinct(self):
+        banks = {name: {"used": value} for name, value in
+                 (("Flash", 560160), ("DIRAM", 83432), ("HP core RAM", 74), ("LP RAM", 24))}
+        sections = [dict(name=name, flags=["LOAD", flag], file_payload_bytes=size)
+                    for name, flag, size in ((".spm.data", "DATA", 56), (".spm.text", "CODE", 18),
+                                             (".flash.text", "CODE", 4096), (".dram0.data", "DATA", 12))]
+        data = ram_usage(banks, sections)
+        self.assertEqual(data["internal_ram_bytes"], 83506)
+        self.assertEqual(data["retention_ram_bytes"], 24)
+        self.assertEqual(data["static_ram_bytes"], 83530)
+        self.assertEqual(data["ram_code_copy_bytes"], 18)
+        self.assertEqual(data["initialized_ram_copy_bytes"], 68)
+        self.assertEqual(data["ram_load_bytes"], 86)
+        check_budget({"target": "p4", "budget": {"static_ram_bytes": 83530}}, data)
+        with self.assertRaisesRegex(ValueError, "exceeds budget"):
+            check_budget({"target": "p4", "budget": {"static_ram_bytes": 83529}}, data)
+        c5 = ram_usage({"HP SRAM": {"used": 134566}, "LP SRAM": {"used": 24}}, [])
+        self.assertEqual(c5["internal_ram_bytes"], 134566)
+        self.assertEqual(c5["static_ram_bytes"], 134590)
+        unknown = ram_usage({**banks, "undocumented": {"used": 100}}, sections)
+        self.assertNotIn("static_ram_bytes", unknown)
+        with self.assertRaisesRegex(ValueError, "cannot measure"):
+            check_budget({"budget": {"static_ram_bytes": 1000000}}, unknown)
+        with self.assertRaisesRegex(ValueError, "unclassified"):
+            ram_usage(banks, [{**sections[0], "name": ".unknown.data"}])
+
     @unittest.skipUnless(shutil.which("gcc") and shutil.which("ar"), "requires GNU compiler and archiver")
     def test_native_runtime_follows_the_driver_and_rejects_other_link_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -101,27 +101,46 @@ def inspect(plan, image, tools, env, report):
         require(name not in banks and type(area["used"]) is int and 0 <= area["used"],
                 "duplicate or invalid physical memory region")
         banks[name] = area
-    # IDF resolves primary/secondary windows (DIRAM) before computing these totals.
-    # Do not add alias, dummy or load-copy section sizes to the physical totals.
-    ram = {name: area["used"] for name, area in banks.items() if name in ("IRAM", "DRAM", "DIRAM")}
     segments = report["sections"]
-    loads = [s for s in segments if "LOAD" in s["flags"] and s["name"].startswith(
-        (".data", ".iram", ".dram", ".rtc", ".lp_", ".sram", ".ext_ram"))]
-    copies = {s["name"]: s["file_payload_bytes"] for s in loads}
+    report.update(ram_usage(banks, segments))
     report.update(scope="ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
                   flash_bytes=sum(item["bytes"] for item in flash["images"]),
                   flash_capacity_bytes=capacity(flash["flash_settings"]["flash_size"]),
                   partition_reserved_bytes=sum(part["bytes"] for part in flash["partitions"]),
                   partitions=flash["partitions"], physical_bank_accounting="esp-idf-size (merged aliases)",
-                  banks=banks, internal_ram_bytes=sum(ram.values()) if ram else None,
+                  banks=banks,
                   main_task_stack_bytes=config.get("ESP_MAIN_TASK_STACK_SIZE"),
                   rtc_sections={s["name"]: s["size"] for s in segments if s["name"].startswith(".rtc")},
                   psram_bytes=plan.get("hardware", {}).get("storage", {}).get("psram_bytes"),
                   psram_enabled=config.get("SPIRAM", False),
-                  ram_load_segments=copies, ram_load_bytes=sum(copies.values()),
-                  ram_code_copy_bytes=sum(s["file_payload_bytes"] for s in loads if "CODE" in s["flags"]),
-                  initialized_ram_copy_bytes=sum(s["file_payload_bytes"] for s in loads if "DATA" in s["flags"]),
                   size_tool_image_bytes=layout["total_size"])
-    if ram and all(name.startswith("Flash") or name in ram for name in banks):
-        report["static_ram_bytes"] = sum(ram.values())
     return report
+
+
+def ram_usage(banks, sections):
+    """Count each IDF physical bank once. File payloads are a separate measurement."""
+    main = {"IRAM", "DRAM", "DIRAM", "HP SRAM", "HP core RAM"}
+    retention = {"RTC FAST", "RTC SLOW", "LP RAM", "LP SRAM"}
+    memory = {key: row["used"] for key, row in banks.items() if not key.startswith("Flash")}
+    result = {}
+    for field, names in (("internal_ram_bytes", main), ("retention_ram_bytes", retention)):
+        present = names.intersection(memory)
+        result[field] = sum(memory[key] for key in present) if present else None
+    if main.intersection(memory) and memory.keys() <= main | retention:
+        result["static_ram_bytes"] = sum(memory.values())
+
+    code, data, copies = 0, 0, {}
+    for section in sections:
+        name, flags = section["name"], section["flags"]
+        if "LOAD" not in flags or name.startswith(".flash") or not section["file_payload_bytes"]:
+            continue
+        require(name.startswith((".data", ".iram", ".dram", ".rtc", ".lp_", ".sram", ".ext_ram", ".spm."))
+                and name not in copies and (("CODE" in flags) != ("DATA" in flags)),
+                f"duplicate or unclassified ESP RAM payload: {name}")
+        copies[name] = section["file_payload_bytes"]
+        if "CODE" in flags:
+            code += copies[name]
+        else:
+            data += copies[name]
+    return dict(result, ram_load_segments=copies, ram_load_bytes=code + data,
+                ram_code_copy_bytes=code, initialized_ram_copy_bytes=data)
