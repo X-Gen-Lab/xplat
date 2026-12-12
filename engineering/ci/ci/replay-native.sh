@@ -33,3 +33,32 @@ if [[ "$1" == zephyr ]]; then
     grep -F "undeclared native compiler input:" "$work/build.log"
     test ! -e "$work/negative/out/current"
 fi
+
+# The native jobs precede final assembly. Build the consumer inputs privately, then
+# require their digests to match the assembler's bytes before accepting this run.
+if [[ "${2:-}" == first ]]; then
+    export PIP_FIND_LINKS=/opt/xplat-release-archives
+    bash engineering/ci/ci/release-python.sh "$work/packaging" "$work/cache"
+    git clone -q --no-local . "$work/source"
+    cd "$work/source"
+    export SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)
+    export PYTHONHASHSEED=0 TZ=UTC
+    umask 022
+    py="$work/packaging/bin/python"
+    "$py" -I -m build --no-isolation --sdist --outdir "$work/assets"
+    "$py" -I -m pip wheel --no-deps --no-build-isolation --no-index --no-cache-dir \
+        --wheel-dir "$work/assets" "$work/assets"/*.tar.gz
+    PYTHONPATH=host/src "$py" - "$work/assets" <<'PYTHON'
+from pathlib import Path
+import sys
+from engineering.release.release_layout import Source, build_sdk, platform_sources
+source = Source("HEAD")
+name = source.layout.platform
+(Path(sys.argv[1]) / name).write_bytes(build_sdk(source.blob, platform_sources(source.blob),
+                                                 name.removesuffix(".tar.gz"), source.epoch))
+PYTHON
+    python3 tests/independent/installed_matrix.py --suite "$1" --wheel "$work/assets"/*.whl --out "$work/installed"
+    python3 tests/independent/installed_matrix.py --suite "$1" --wheel "$work/assets"/*.whl \
+        --bundle "$work/assets"/xplat-platform-*.tar.gz --out "$work/relocated"
+    (cd "$work/assets" && sha256sum *.whl xplat-platform-*.tar.gz) > /out/native-receipt/consumers.sha256
+fi

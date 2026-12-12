@@ -2,7 +2,7 @@ name: Independent firmware rebuild
 on:
   pull_request:
   push:
-    branches: [main, 'recovery/**', 'refactor/v0.5-architecture-consolidation']
+    branches: [main, 'release/**', 'recovery/**', 'refactor/v0.5-architecture-consolidation']
   workflow_dispatch:
 permissions:
   contents: read

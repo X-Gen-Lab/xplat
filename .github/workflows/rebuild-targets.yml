@@ -131,9 +131,28 @@ jobs:
           set -euo pipefail
           receipts="$RUNNER_TEMP/native-evidence"
           for target in esp32s3-idf zephyr-native; do mv "$receipts/$RECEIPT_PREFIX-$target" "$receipts/$target"; done
+          if [[ "$RECEIPT_PREFIX" == native-first ]]; then
+            for target in esp32s3-idf zephyr-native; do
+              mv "$receipts/$target/consumers.sha256" "$RUNNER_TEMP/$target.sha256"
+            done
+          fi
           python3 engineering/release/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
           (cd "$RUNNER_TEMP/software-release" && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/software-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify native consumer inputs and run external wheel and relocated consumers
+        if: inputs.builder == 'first'
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/software-release"
+          for target in esp32s3-idf zephyr-native; do
+            list="$RUNNER_TEMP/$target.sha256"
+            (cd "$assets" && sha256sum *.whl xplat-platform-*.tar.gz) | cmp - "$list"
+          done
+          python3 tests/independent/field_meter_qa.py --wheel "$assets"/*.whl --out "$RUNNER_TEMP/field-meter.json"
+          python3 tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl --out "$RUNNER_TEMP/installed"
+          python3 tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl \
+            --bundle "$assets"/xplat-platform-*.tar.gz --out "$RUNNER_TEMP/relocated"
       - name: Read rights decision for a publishable bundle
         id: rights
         if: inputs.publish_bundle

@@ -13,6 +13,7 @@ docker run -i --rm \
 {
     cd /provision/engineering/ci/ci
     bash ubuntu-snapshot.sh native
+    export CURL_CA_BUNDLE=/tmp/xplat-bootstrap-ca.pem GIT_SSL_CAINFO=/tmp/xplat-bootstrap-ca.pem
     python=/opt/xplat-python312
     mkdir "$python"
     curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' \
@@ -24,6 +25,7 @@ docker run -i --rm \
     ldconfig
     export PATH="$python/bin:$PATH"
     python3 -I -c 'import sys; assert sys.version_info[:3] == (3, 12, 16)'
+    python3 -I native-python-inputs.py --cache /opt/xplat-release-archives release-python.txt
     sdk="/opt/xplat-sdk-$1"
     bash native-environment.sh "$1" "$sdk"
     if [[ "$1" == zephyr ]]; then
@@ -32,6 +34,10 @@ docker run -i --rm \
     fi
 } >&2
 # Do not import root's home, job state or download caches into the offline phase.
-tar -C / --exclude='*/python-archives' --exclude='*/__pycache__' --exclude='opt/xplat-sdk-esp-idf/xtensa-esp-elf-14.2.0_20241119-x86_64-linux-gnu.tar.xz' \
-    --exclude='opt/xplat-sdk-esp-idf/qemu-xtensa-softmmu-esp_develop_9.0.0_20240606-x86_64-linux-gnu.tar.xz' --exclude='opt/xplat-sdk-esp-idf/esp-idf-v5.4.2.zip' -cf - usr opt etc/ld.so.cache
+case "$1" in
+    zephyr) inputs=(opt/xplat-sdk-zephyr/zephyr) ;;
+    esp-idf) inputs=(opt/xplat-sdk-esp-idf/{esp-idf-v5.4.2,xtensa-esp-elf,qemu-xtensa,tools}) ;;
+esac
+tar --exclude='*/python-archives' --exclude='*/__pycache__' -cf - -C / usr etc/ld.so.cache \
+    opt/xplat-python312 opt/xplat-release-archives "opt/xplat-sdk-$1/environment" "opt/xplat-sdk-$1/venv" "${inputs[@]}"
 BOOTSTRAP

@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import venv
 
@@ -69,7 +70,7 @@ def observations(target, data):
     raise ValueError(f"missing acceptance observations for {target}")
 
 
-def run(wheel, suite, out):
+def run(wheel, suite, out, bundle=None):
     require(not out.exists(), f"output directory already exists: {out}")
     out.mkdir(parents=True)
     env = dict(os.environ, PYTHONNOUSERSITE="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
@@ -88,6 +89,18 @@ def run(wheel, suite, out):
             "print(d.locate_file(next(p for p in d.files if str(p).endswith('/examples/communication/project.json'))))"],
             cwd=tmp, text=True, env=env)
         examples = Path(files.strip()).parents[1]
+        if bundle:
+            # Make a silent fallback to the wheel's platform data impossible.
+            root = examples.parent.resolve()
+            require(root.name == "_platform" and root.is_relative_to(environment), "unexpected installed data root")
+            root.rename(tmp / "unused")
+            with tarfile.open(bundle, "r:gz") as archive:
+                require(all(m.isfile() for m in archive), "bundle contains a non-file")
+                archive.extractall(tmp / "unpacked", filter="data")
+            data, = (tmp / "unpacked").iterdir()
+            relocated = data.rename(tmp / "separate data")
+            examples = relocated / "examples"
+            env["XPLAT_ROOT"] = str(relocated)
         results = {}
         for target, example, profile, payload, level in FIRMWARE if suite == "firmware" else [NATIVE[suite]]:
             consumer = shutil.copytree(examples / example, tmp / target)
@@ -98,6 +111,9 @@ def run(wheel, suite, out):
                 trailing = ["--locked"] if command == verb else []
                 subprocess.run([environment / "bin/xplat", command, *args, *trailing], cwd=consumer,
                                env=env, check=True)
+            subprocess.run([environment / "bin/xplat", "verify", "--require-test", "--project",
+                            consumer / "project.json", "--target", target, "--out-dir", dest],
+                           cwd=consumer, env=env, check=True)
             current = dest / "current"
             data = read(current / "test-result.json")
             require(data["level"] == level and observations(target, data), f"{target}: unexpected observation {data}")
@@ -106,6 +122,8 @@ def run(wheel, suite, out):
             results[target] = {"level": level, "payload_sha256": digest(current / payload),
                                "observations_sha256": digest(current / "test-result.json")}
     result = {"wheel_sha256": digest(wheel), "targets": results, "physical_runs": 0}
+    if bundle:
+        result["platform_sha256"] = digest(bundle)
     (out / "observations.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result
 
@@ -115,5 +133,6 @@ if __name__ == "__main__":
     parser.add_argument("--wheel", required=True, type=Path)
     parser.add_argument("--suite", choices=["firmware", *NATIVE], required=True)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--bundle", type=Path, help="remove installed data and execute a relocated Platform Bundle")
     args = parser.parse_args()
-    print(json.dumps(run(args.wheel.resolve(), args.suite, args.out.resolve()), indent=2))
+    print(json.dumps(run(args.wheel.resolve(), args.suite, args.out.resolve(), args.bundle), indent=2))
