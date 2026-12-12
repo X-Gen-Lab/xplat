@@ -81,9 +81,13 @@ def _plan(args, image, bundle, root):
             "expected an STM32Cube GNU image")
     hw = ir["hardware"]
     chip = hw["part"]["id"]
-    profiles = read_json(root / "platform/hardware/stm32-probes.json")
-    require(profiles["schema"] == 1 and chip in profiles["parts"], "unregistered STM32 probe profile")
-    profile = profiles["parts"][chip]
+    from xplat_engine.catalog.stm32 import PACKS, PROBES, check_package
+    from xplat_engine.model.manifest import Inputs
+    inputs = Inputs(root, root)
+    profile = check_package(hw, inputs)
+    for name in (PACKS, PROBES):
+        key = "platform/" + name
+        require(inputs.digests[key] == ir["inputs"].get(key), "probe profile changed after configuration")
     part = read_json(root / "platform/hardware/parts" / (chip + ".json"))
     require(part == hw["part"] and chip in sdk["identity"]["release"]["targets"] and
             ir["abi"]["part_id"] == chip and ir["abi"]["soc_id"] == hw["soc"]["id"] and
@@ -104,6 +108,8 @@ def _plan(args, image, bundle, root):
         key = ir["test"].get("files", {}).get("model")
         require(ir["test"].get("executor") == "renode-cortex" and key in ir["inputs"] and key.endswith(".repl"),
                 "missing locked Renode board model")
+        from xplat_engine.verification.executors.renode_cortex import registered_model
+        registered_model(ir, input_path(key, {"platform": root}))
         files["board.repl"] = input_path(key, {"platform": root}).read_bytes()
         require(sha(files["board.repl"]) == ir["inputs"][key], "Renode model digest changed")
     spec["command"] = _adapter(args, profile, spec, files)

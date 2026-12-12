@@ -80,6 +80,26 @@ def compiler_inputs(plan, stage, *, managed_exports=None):
             result[key] = visible | {stage / key}
     return result
 
+def check_cortex_symbol(plan, owner, symbol):
+    """Weak vendor hooks and vector aliases still have one hardware owner."""
+    claims = plan["resource_assignments"]
+    package = plan["packages"][owner]
+    if symbol.endswith("_IRQHandler"):
+        irq = "irq." + symbol.removesuffix("_IRQHandler")
+        if package["kind"] == "provider" and claims.get(irq, {}).get("owner") == owner:
+            return
+    elif symbol.startswith(("HAL_", "vApplication")):
+        if (plan["domain"] == "freertos" and package["kind"] == "provider" and
+                claims.get("irq.SYSTICK", {}).get("owner") == owner and symbol in {
+                    "HAL_GetTick", "HAL_InitTick", "HAL_SuspendTick", "HAL_ResumeTick",
+                    "vApplicationTickHook", "vApplicationStackOverflowHook"}):
+            return
+    elif symbol not in {"SystemInit", "SystemCoreClock", "SystemCoreClockUpdate", "__libc_init_array",
+                         "g_pfnVectors", "__wrap_main", "__wrap_SystemInit"} and not symbol.endswith("_Handler"):
+        return
+    raise ValueError(f"{owner}: unauthorized Cortex firmware symbol {symbol}")
+
+
 def check_symbol_dependencies(plan, symbols):
     """Require strong references to resolve within the declared module closure."""
     accessible = module_closures(plan)
@@ -92,6 +112,8 @@ def check_symbol_dependencies(plan, symbols):
             if owner is not None:
                 required.append((owner, source, symbol))
         else:
+            if owner is not None and plan.get("build", {}).get("source_sdk", {}).get("adapter") == "stm32cube":
+                check_cortex_symbol(plan, owner, symbol)
             definitions.setdefault(symbol, set()).add((owner, kind == "weak"))
     for owner, source, symbol in required:
         offering = definitions.get(symbol, ())

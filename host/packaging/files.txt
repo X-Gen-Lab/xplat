@@ -145,6 +145,7 @@ host/src/xplat_engine/catalog/modules.py
 host/src/xplat_engine/catalog/paths.py
 host/src/xplat_engine/catalog/pinmux.py
 host/src/xplat_engine/catalog/registry.py
+host/src/xplat_engine/catalog/stm32.py
 host/src/xplat_engine/catalog/targets.py
 host/src/xplat_engine/cli/__init__.py
 host/src/xplat_engine/cli/idf.py
@@ -418,6 +419,7 @@ platform/hardware/socs/stm32g071.json
 platform/hardware/socs/stm32g474.json
 platform/hardware/socs/stm32h743.json
 platform/hardware/socs/stm32u575.json
+platform/hardware/stm32-packs.json
 platform/hardware/stm32-probes.json
 platform/hardware/update-layouts.json
 platform/profiles/advanced.json
@@ -636,6 +638,12 @@ products/stm32-robot-controller/chassis.json
 products/stm32-robot-controller/chassis/main.c
 products/stm32-robot-controller/endpoint/endpoint.c
 products/stm32-robot-controller/endpoint/endpoint.h
+products/stm32-robot-controller/gateway.json
+products/stm32-robot-controller/gateway/bridge/bridge.c
+products/stm32-robot-controller/gateway/bridge/bridge.h
+products/stm32-robot-controller/gateway/bridge/component.json
+products/stm32-robot-controller/gateway/component.json
+products/stm32-robot-controller/gateway/main.c
 products/stm32-robot-controller/host.json
 products/stm32-robot-controller/left.component.json
 products/stm32-robot-controller/left.json

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "host/src"))
 
 from xplat_engine.catalog.hardware import load_hardware
+from xplat_engine.catalog.stm32 import PACKS, PROBES, package_identity
 from xplat_engine.infrastructure.files import encoded, file_hash, require, sha
 from xplat_engine.model.manifest import Inputs, read_object
 from xplat_engine.model.native_sdk import source_sdk
@@ -96,8 +97,12 @@ def audit(hw, sdk, packs):
     changes = difference(expected, facts)
     result = dict(sdk=sdk, device=device, commit=identity["release"]["components"]["device"]["commit"],
                   header_sha256=file_hash(header), facts={k: facts.get(k) for k in expected}, differences=changes)
+    pin = read_object(ROOT / PACKS)["parts"][part]
+    binding = dict(abi_sha256=package_identity(hw),
+                   probe_sha256=sha(encoded(read_object(ROOT / PROBES)["parts"][part])))
+    changes.extend(difference({k: pin.get(k) for k in binding}, binding))
+    result.update(binding)
     if packs:
-        pin = read_object(Path(__file__).with_name("stm32-packs.json"))["parts"][part]
         extra = pack_facts(packs / pin["url"].split("/")[-1], pin, soc)
         flash = hw["memory"]["flash"]
         expected.update({"flash.origin": flash["origin"], "flash.size": flash["size"]})

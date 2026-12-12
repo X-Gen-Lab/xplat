@@ -35,6 +35,9 @@ def partition_layout(request, image, hardware, default_ram):
         identifier(name, "RAM bank")
         require(name in memory and memory[name]["usage"] == "sram" and "alias_of" not in memory[name],
                 f"expected a primary SRAM bank: {name}")
+    for name in ("flash", default_ram, dma):
+        require(memory[name].get("security", "shared") in ("shared", "nonsecure"),
+                f"nonsecure Cortex image cannot access {name}")
     ram = memory[default_ram]
     require(stack + heap < ram["size"] and ram.get("executable"), "invalid RAM function, stack or heap placement")
     paths = memory[dma].get("dma", [])

@@ -162,6 +162,10 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
 
     policy = _read_profile(inputs, profile)
     abi, hardware = _hardware(project, desc, inputs)
+    if hardware and (target_spec.get("source_sdk", {}).get("adapter") == "stm32cube" or
+                     target_spec["backend"] == "native" and "cmsis_device" in abi):
+        from xplat_engine.catalog.stm32 import check_package
+        check_package(hardware, inputs)
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]

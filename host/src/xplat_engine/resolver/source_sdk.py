@@ -57,6 +57,8 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     fields(spec, {"adapter", "id", "hal", "ll", "ram"}, "Cube SDK", {"revision"})
     require(data["domain"] in {"bare", "freertos"} and data["image"] in {"boot", "app", "staging", "a", "b"},
             "unsupported Cube runtime or image role")
+    require(data.get("abi", {}).get("security_domain", "nonsecure") == "nonsecure",
+            "source SDK only supports nonsecure application images")
     hardware = hw["hardware"]
     require(hardware["part"]["id"] in identity["release"]["targets"], "SDK incompatible with physical part")
     device = hardware["soc"]["capabilities"].get("cmsis_device")

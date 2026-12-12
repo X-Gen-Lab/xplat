@@ -40,7 +40,7 @@ Target 选择执行域、ABI、编译器、Backend、Provider 及模型执行器
 
 更换芯片时，在 SoC 登记可用 IP、CMSIS 宏、有效优先级位、DMA 线路与选择号。Core 选择 CPU 和 FPU。Part 的每段 `erase` 按物理地址依次指定 Bank 编号、块数、每块字节数。运行时不得根据镜像大小推定双 Bank 选项。选择受锁定 SDK 支持的完整订货号，沿用对应 IP 的 Provider，再在目标构建中核对 ELF 与传输镜像。只开放目录中登记的子集。
 
-先通过 SDK 注册表安装相应 STM32Cube 版本。在源检出根运行以下命令。省去 `--sdk` 会检查本版本所有系列。可选的 `--packs` 目录放置[版本清单](../../engineering/quality/stm32-packs.json)中 URL 对应的原名文件，归档由使用者按上游条件取得，平台包不含这些文件。
+先通过 SDK 注册表安装相应 STM32Cube 版本。在源检出根运行以下命令。省去 `--sdk` 会检查本版本所有系列。可选的 `--packs` 目录放置[版本清单](../../platform/hardware/stm32-packs.json)中 URL 对应的原名文件，归档由使用者按上游条件取得，平台包不含这些文件。
 
 ```sh
 python3 engineering/quality/check_stm32_hardware.py --sdk stm32cube-g4@1.6.3
