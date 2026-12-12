@@ -12,7 +12,19 @@ docker run -i --rm --tmpfs /opt:rw,exec,nosuid,nodev,size=6g \
     "$image" bash -seu -o pipefail -- "$framework" <<'BOOTSTRAP' | tar -C "$runtime" --no-same-owner -xf -
 {
     cd /provision/engineering/ci/ci
-    bash ubuntu-snapshot.sh native
+    if [[ "$1" == zephyr ]]; then
+        bash ubuntu-snapshot.sh native-zephyr
+        # The read-only offline mount contains /usr, not Debian's /etc/alternatives.
+        for link in /usr/lib/arm-none-eabi/{include,lib}; do
+            if [[ -L "$link" ]]; then
+                real=$(realpath -e "$link")
+                [[ "$real" == /usr/* ]]
+                ln -sfn "$real" "$link"
+            fi
+        done
+    else
+        bash ubuntu-snapshot.sh native
+    fi
     export CURL_CA_BUNDLE=/tmp/xplat-bootstrap-ca.pem GIT_SSL_CAINFO=/tmp/xplat-bootstrap-ca.pem
     python=/opt/xplat-python312
     mkdir "$python"

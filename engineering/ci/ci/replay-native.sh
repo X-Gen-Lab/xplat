@@ -22,6 +22,16 @@ fi
 python3 engineering/release/release_matrix.py --capture-native "$target" \
     --current "$work/first/out/current" --out /out/native-receipt
 if [[ "$1" == zephyr ]]; then
+    (
+        export XPLAT_SDK_HOME="$work/registry"
+        python3 xplat.py sdk install zephyr-stm32@4.2.0 --offline --cache /opt/xplat-zephyr-modules --from /opt/xplat-sdk-zephyr
+        python3 xplat.py sdk verify zephyr-stm32@4.2.0 > "$work/installed-board.json"
+        cp -R examples/native/zephyr-stm32 "$work/consumer"
+        args=(--project "$work/consumer/project.json" --out-dir "$work/board")
+        python3 xplat.py configure "${args[@]}"
+        python3 xplat.py build --locked "${args[@]}"
+        python3 xplat.py verify "${args[@]}"
+    )
     cp -R examples/native/zephyr "$work/negative"
     touch "$work/foreign.h"
     sed -i "1i#include \"$work/foreign.h\"" "$work/negative/application.c"

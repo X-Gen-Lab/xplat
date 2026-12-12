@@ -3,7 +3,14 @@ on:
   pull_request:
   push:
     branches: [main, 'release/**', 'recovery/**', 'refactor/v0.5-architecture-consolidation']
+  schedule:
+    - cron: '17 19 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:

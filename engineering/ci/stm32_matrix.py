@@ -58,6 +58,15 @@ def exercise(cli, source, name, case, project, out, models):
             "level": "MODEL_VERIFIED" if test else "BUILD_VERIFIED"}
 
 
+def scenarios(name, source):
+    """Project and image coverage shared with the CI dependency selector."""
+    domain = TARGETS[name]["domain"]
+    project = {"freertos": "rtos-project.json", "bare": "project.json"}[domain]
+    yield name, project
+    if name == read(source / "offset.json")["target"]:
+        yield "offset", "offset.json"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--targets", nargs="+", choices=sorted(TARGETS), default=sorted(TARGETS))
@@ -68,18 +77,16 @@ def main():
     cli = [args.cli.resolve()] if args.cli else [sys.executable, ROOT / "xplat.py"]
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    if len(set(args.targets)) != len(args.targets):
-        parser.error("duplicate matrix target")
+    if not args.targets or len(set(args.targets)) != len(args.targets):
+        parser.error("empty or duplicate matrix target")
     records = {}
     with tempfile.TemporaryDirectory() as temp:
         src = Path(temp) / "consumer"
         shutil.copytree(ROOT / "examples/stm32", src, ignore=shutil.ignore_patterns("build"))
         for name in args.targets:
-            project = "rtos-project.json" if TARGETS[name]["domain"] == "freertos" else "project.json"
-            records[name] = exercise(cli, src, name, name, project, out, args.models)
-            print(name, records[name]["level"], flush=True)
-            if name == read(src / "offset.json")["target"]:
-                records["offset"] = exercise(cli, src, name, "offset", "offset.json", out, args.models)
+            for case, project in scenarios(name, src):
+                records[case] = exercise(cli, src, name, case, project, out, args.models)
+                print(case, records[case]["level"], flush=True)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
     evidence = {"revision": revision, "dirty": dirty, "hardware": "HARDWARE_NOT_EVALUATED", "cases": records}

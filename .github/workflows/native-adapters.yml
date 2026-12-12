@@ -31,6 +31,16 @@ jobs:
         env:
           FRAMEWORK: ${{ matrix.framework }}
         run: bash engineering/ci/ci/provision-native.sh "$FRAMEWORK" "$RUNNER_TEMP/runtime"
+      - name: Prepare pinned board modules for the offline Zephyr builder
+        if: matrix.framework == 'zephyr'
+        run: |
+          PYTHONPATH=host/src python3 - "$RUNNER_TEMP/runtime/opt/xplat-zephyr-modules" <<'PYTHON'
+          from pathlib import Path
+          import sys
+          from xplat_engine.model.sdk_manifest import read_catalog
+          from xplat_engine.workspace.sdk_sources import cache_sources
+          cache_sources(read_catalog()["zephyr-stm32@4.2.0"], Path(sys.argv[1]), offline=False, repair=False)
+          PYTHON
       - name: Execute and relocate the native model offline with no privileges
         shell: bash
         env:

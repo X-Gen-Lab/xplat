@@ -1,13 +1,23 @@
 name: XPlat host and product checks
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: [main, 'release/**', 'recovery/**', 'refactor/v0.5-architecture-consolidation']
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
   host:
-    name: Host contracts and product package
+    name: Host regression and product package
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -65,3 +75,111 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-jsonschema
           /usr/bin/python3 -c 'from jsonschema import Draft202012Validator'
           PATH="/usr/bin:$PATH" bash engineering/ci/check.sh
+
+  impact:
+    name: Plan affected builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python3 engineering/ci/impact.py --base "$BASE" --github-output "$GITHUB_OUTPUT" | tee "$RUNNER_TEMP/impact.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: impact-${{ github.sha }}
+          path: ${{ runner.temp }}/impact.json
+          if-no-files-found: error
+
+  cortex:
+    name: STM32 firmware (${{ matrix.sdk }})
+    needs: impact
+    if: needs.impact.outputs.jobs != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.impact.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore GNU Arm downloads
+        id: tools
+        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: ${{ runner.temp }}/arm
+          key: arm-noble-amd64-${{ hashFiles('engineering/ci/ci/arm-tools.sha256') }}
+      - name: Verify and install the pinned compiler and headers
+        run: bash engineering/ci/ci/arm-tools.sh "$RUNNER_TEMP/arm" install
+      - name: Install QEMU for the Cortex port suite
+        if: matrix.qemu
+        run: sudo apt-get install -y --no-install-recommends qemu-system-arm
+      - name: Restore the Renode download
+        if: matrix.models[0] || toJSON(matrix.devices) != '{}'
+        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: ${{ runner.temp }}/renode.tar.gz
+          key: renode-linux-x64-${{ hashFiles('engineering/ci/ci/renode.sh') }}
+      - name: Check the model runner digest before extraction
+        if: matrix.models[0] || toJSON(matrix.devices) != '{}'
+        run: bash engineering/ci/ci/renode.sh "$RUNNER_TEMP/renode.tar.gz"
+      - name: Restore content-addressed SDK source archives
+        id: sdk
+        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: ${{ runner.temp }}/archives/*.tar.gz
+          key: sdk-source-${{ matrix.digest }}
+      - name: Install into a fresh registry and verify every assigned build and model
+        env:
+          ROW: ${{ toJSON(matrix) }}
+          SDK_HIT: ${{ steps.sdk.outputs.cache-hit }}
+          TOOLS_HIT: ${{ steps.tools.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$SDK_HIT" == true ]]; then args+=(--offline); fi
+          printf 'Toolchain cache hit %s, SDK cache hit %s\n' "$TOOLS_HIT" "$SDK_HIT" >> "$GITHUB_STEP_SUMMARY"
+          /usr/bin/python3 engineering/ci/stm32_job.py --row "$ROW" --out "$RUNNER_TEMP/stm32" \
+            --cache "$RUNNER_TEMP/archives" "${args[@]}"
+      - name: Retain only reports, including partial logs from failed jobs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stm32-${{ matrix.sdk }}-${{ github.sha }}
+          path: ${{ runner.temp }}/stm32/reports/
+          if-no-files-found: error
+          retention-days: 14
+
+  gate:
+    name: Host contracts and product package
+    needs: [impact, host, cortex]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require the selected jobs and allow only explicit empty PR matrices
+        env:
+          PLANNER: ${{ needs.impact.result }}
+          HOST: ${{ needs.host.result }}
+          CORTEX: ${{ needs.cortex.result }}
+          COUNT: ${{ needs.impact.outputs.jobs }}
+        run: |
+          set -euo pipefail
+          [[ "$PLANNER" == success && "$HOST" == success ]]
+          if [[ "$COUNT" == 0 ]]; then
+            [[ "$GITHUB_EVENT_NAME" == pull_request && "$CORTEX" == skipped ]]
+          else
+            [[ "$COUNT" =~ ^[1-9][0-9]*$ && "$CORTEX" == success ]]
+          fi
