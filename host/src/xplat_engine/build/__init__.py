@@ -93,6 +93,8 @@ def run(args: BuildRequest, project_path, platform_root):
             package(image, plan["name"])
             inspect_bundle(image)
         elif command != "configure":
+            if plan["build"]["backend"] == "gnu" and plan["build"].get("source_sdk"):
+                tools["cache_identity"] = sha(encoded({k: header[k] for k in ("engine", "plugins", "tools")}))
             image = backend.build(plan, stage, prepared, tools, env)
             require(image == stage / "image" and image.is_dir() and not image.is_symlink() and
                     all(p.is_file() and not p.is_symlink() for p in image.iterdir()),

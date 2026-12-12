@@ -11,6 +11,7 @@ import tempfile
 from xplat_engine.backends.inputs import check_symbol_dependencies, compiler_inputs
 from xplat_engine.infrastructure.files import file_hash, require, sha
 from xplat_engine.backends.gnu_driver import trace_driver
+from xplat_engine.backends.gnu_cache import ObjectCache
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import (
     allocated_elf_sections,
@@ -260,6 +261,7 @@ def build(plan, stage, prepared, tools, env):
     output.mkdir()
     objects = {}
     support = {stage / key for key in plan["build"]["files"].values()}
+    cache = ObjectCache(plan, stage, decisions, tools["cache_identity"]) if "cache_identity" in tools else None
     for index, source in enumerate(plan["sources"]):
         obj = f"obj/{index}.o"
         dep = f"obj/{index}.as.d"
@@ -267,6 +269,9 @@ def build(plan, stage, prepared, tools, env):
         require(file_hash(stage / intermediate) == decisions["translation/" + source],
                 f"GNU preprocessed input changed: {source}")
         command = compile_command(gcc, options, index, intermediate)
+        if cache and cache.restore(source, stage / obj):
+            objects[obj] = source
+            continue
         actual, _ = trace_driver(command, stage, env, tools["observed"], phases, execute=True)
         require(actual == decisions["driver/" + source], f"GNU compiler driver command changed for {source}")
         assembly = source if source.endswith(".s") else f"obj/{index}.s"
@@ -277,8 +282,12 @@ def build(plan, stage, prepared, tools, env):
             if name in (assembly, Path(source).name):
                 continue
             require((stage / name).resolve() in support, f"undeclared GNU assembler input: {name}")
+        if cache:
+            cache.remember(source, stage / obj)
         objects[obj] = source
     check_symbol_dependencies(plan, object_symbols(tools["nm"], objects, stage, env))
+    if cache:
+        cache.check(objects, stage)
     used = link_inputs(gcc, config, stage, objects, board_link_flags(plan), "image/app.elf", env,
                        observed=tools["observed"], expected=decisions["decisions/gnu-link"])
     staged = {stage / name for name in (*objects, *plan["build"]["files"].values())}
