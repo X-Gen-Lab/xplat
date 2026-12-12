@@ -1,5 +1,6 @@
 """Verify native signed update and rollback on persistent ESP32-S3 QEMU flash."""
 import argparse
+import base64
 import binascii
 import hashlib
 import json
@@ -11,6 +12,8 @@ import subprocess
 import tempfile
 import time
 
+SDK_COMMITS = {"ESP-IDF v5.4.2": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+               "ESP-IDF v5.5.6": "880a203ae603d08a94d06aa01e0d6761958e5e9e"}
 FLASH = 0x200000
 SLOTS = {"ota_0": 0x10000, "ota_1": 0x100000}
 SIZE = 0xf0000
@@ -24,6 +27,16 @@ def make_flash(build):
     factory = build / "factory"
     native = json.loads((factory / "flasher_args.json").read_bytes())
     manifest = json.loads((build / "manifest.json").read_bytes())
+    if (manifest["target"] != "esp32s3" or manifest["idf"] not in SDK_COMMITS or
+            SDK_COMMITS[manifest["idf"]] != manifest["sdk_commit"] or manifest["rollback"] is not True or
+            manifest["signed_update"] != "RSA-3072 engineering"):
+        raise ValueError("unexpected model, SDK or signed update policy")
+    public = (build / "engineering-public.pem").read_bytes().splitlines()
+    if (len(public) < 3 or public[0] != b"-----BEGIN PUBLIC KEY-----" or
+            public[-1] != b"-----END PUBLIC KEY-----" or
+            hashlib.sha256(base64.b64decode(b"".join(public[1:-1]), validate=True)).hexdigest() !=
+            manifest["test_signer_spki_sha256"]):
+        raise ValueError("engineering key identity differs from manifest")
     if native["flash_settings"]["flash_size"] not in ("2MB", "keep") or manifest["flash_bytes"] != FLASH:
         raise ValueError("expected registered 2 MiB geometry")
     offsets = {int(k, 0): v for k, v in native["flash_files"].items()}
@@ -52,8 +65,11 @@ def make_flash(build):
         raise ValueError(f"partition layout differs: {rows}")
     for stage in ["base", "ready", "reject"]:
         data = (build / f"{stage}.bin").read_bytes()
-        if (len(data) > SIZE or len(data) != manifest["stages"][stage]["size"] or
-                hashlib.sha256(data).hexdigest() != manifest["stages"][stage]["sha256"]):
+        expected = manifest["stages"][stage]
+        if (not 4096 < len(data) <= SIZE or len(data) != expected["size"] or
+                data[-4096:-4094] != b"\xe7\x02" or
+                hashlib.sha256(data[:-4096]).hexdigest() != expected["payload_sha256"] or
+                hashlib.sha256(data).hexdigest() != expected["sha256"]):
             raise ValueError(f"{stage} image identity or size mismatch")
     image = bytearray(b"\xff" * FLASH)
     for offset, limit in [(0, 0x8000), (0x8000, 0x9000), (0xe000, 0x10000), (0x10000, 0x100000)]:
@@ -71,11 +87,11 @@ def make_flash(build):
 
 def wait_for_run(qemu, flash, log, expected):
     expected = ("XP021 " + expected).encode()
-    cmd = [qemu, "-machine", "esp32s3", "-display", "none", "-monitor", "none",
+    cmd = [qemu, "-machine", "esp32s3", "-accel", "tcg,thread=single", "-display", "none", "-monitor", "none",
            "-serial", f"file:{log}", "-drive", f"file={flash},if=mtd,format=raw"]
     with subprocess.Popen(cmd, stdout=subprocess.DEVNULL) as proc:
         try:
-            deadline = time.monotonic() + 180
+            deadline = time.monotonic() + 480
             while time.monotonic() < deadline and proc.poll() is None:
                 if log.exists() and expected in log.read_bytes():
                     proc.terminate()
@@ -85,7 +101,8 @@ def wait_for_run(qemu, flash, log, expected):
                     return
                 time.sleep(0.05)
             latest = log.read_text(errors="replace")[-6000:] if log.exists() else ""
-            raise RuntimeError("expected settled state missing:\n" + latest)
+            outcome = "timed out" if proc.poll() is None else f"exited with {proc.returncode}"
+            raise RuntimeError(f"expected settled state missing, QEMU {outcome}:\n" + latest)
         finally:
             if proc.poll() is None:
                 proc.kill()
@@ -121,7 +138,8 @@ def main():
     ap.add_argument("--records", type=Path, help="save all raw UART0 captures")
     ap.add_argument("--qemu", default="qemu-system-xtensa")
     args = ap.parse_args()
-    print(subprocess.check_output([args.qemu, "--version"], text=True).splitlines()[0], flush=True)
+    version = subprocess.check_output([args.qemu, "--version"], text=True).splitlines()[0]
+    print(version, flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         flash, log = Path(tmp) / "flash.bin", Path(tmp) / "uart0.log"
         fresh = make_flash(args.build)
@@ -169,6 +187,15 @@ def main():
             shutil.copyfile(cold_log, args.records / "cold-uart0.log")
             shutil.copyfile(trial_log, args.records / "trial-uart0.log")
             shutil.copyfile(recovery_log, args.records / "recovery-uart0.log")
+            report = {
+                "scope": "esp32s3-qemu-signed-ota", "qemu": version, "accel": "tcg,thread=single",
+                "check_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "manifest_sha256": hashlib.sha256((args.build / "manifest.json").read_bytes()).hexdigest(),
+                "uart0_sha256": {name: hashlib.sha256((args.records / name).read_bytes()).hexdigest()
+                                 for name in ("update-uart0.log", "cold-uart0.log", "trial-uart0.log",
+                                              "recovery-uart0.log")},
+            }
+            (args.records / "evidence.json").write_text(json.dumps(report, indent=2) + "\n")
         print("PASS cold boot retained confirmed ota_1; rejected ota_0 stayed invalid")
 
 

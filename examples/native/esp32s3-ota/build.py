@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from check import SDK_COMMITS
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -23,10 +25,8 @@ def build(output):
     idf = Path(os.environ["IDF_PATH"]).resolve()
     cmd = [sys.executable, str(idf / "tools/idf.py")]
     version = subprocess.check_output(cmd + ["--version"], text=True).strip()
-    supported = {"ESP-IDF v5.4.2": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
-                 "ESP-IDF v5.5.6": "880a203ae603d08a94d06aa01e0d6761958e5e9e"}
     revision = subprocess.check_output(["git", "-C", idf, "rev-parse", "HEAD"], text=True).strip()
-    if supported.get(version) != revision:
+    if SDK_COMMITS.get(version) != revision:
         raise ValueError(f"unexpected ESP-IDF {version} {revision}")
     record = {"idf": version, "sdk_commit": revision, "target": "esp32s3", "flash_bytes": 2 * 1024 * 1024,
               "rollback": True, "signed_update": "RSA-3072 engineering", "stages": {}}
@@ -34,7 +34,7 @@ def build(output):
     def sources():
         return {str(path.relative_to(HERE.parents[2])): digest(path)
                 for path in [provider / "src/ota.c", provider / "include/xp_idf_ota.h",
-                             provider / "provider.json", HERE / "partitions.csv", HERE / "build.py",
+                             provider / "provider.json", HERE / "partitions.csv", HERE / "build.py", HERE / "check.py",
                              HERE / "sdkconfig.defaults", HERE / "CMakeLists.txt", HERE / "main/main.c",
                              HERE / "main/CMakeLists.txt"]}
 
@@ -66,7 +66,13 @@ def build(output):
             shutil.copyfile(work / "xplat_s3_ota.bin", image)
             if image.stat().st_size > 0xF0000:
                 raise ValueError(f"{stage} exceeds the registered slot")
-            record["stages"][stage] = {"size": image.stat().st_size, "sha256": digest(image)}
+            payload = work / "xplat_s3_ota-unsigned.bin"
+            if payload.read_bytes() != image.read_bytes()[:-4096]:
+                raise ValueError(f"{stage} signing altered the IDF payload")
+            subprocess.run([sys.executable, "-m", "espsecure", "verify_signature", "--version", "2",
+                            "--keyfile", str(output / "engineering-public.pem"), str(image)], check=True)
+            record["stages"][stage] = {"size": image.stat().st_size, "sha256": digest(image),
+                                       "payload_sha256": digest(payload)}
             candidate = str(image)
     flasher = json.loads((work / "flasher_args.json").read_bytes())
     for relative in flasher["flash_files"].values():

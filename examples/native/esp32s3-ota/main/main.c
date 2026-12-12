@@ -42,7 +42,7 @@ extern const uint8_t next_end[] asm("_binary_next_image_end");
 /* The only candidate source in this engineering build is a linked resource.
  * Copy into RAM before writing the inactive flash partition. */
 static esp_err_t stage(xp_idf_ota* job, size_t length, bool wrong_digest) {
-    uint8_t buffer[512];
+    uint8_t buffer[4096];
     uint8_t digest[32];
     size_t offset = 0;
     if (mbedtls_sha256(next_image, length, digest, 0))
