@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -14,14 +15,13 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
-from engineering.release.esp_matrix import PROJECTS, record, targets
+from engineering.release.esp_matrix import PROJECTS, execution, measure, record, targets
 from engineering.release.rc_inventory import relative
 from engineering.release.release_layout import Source
 from engineering.release.release_matrix import digest, document, encoded, require
 from engineering.release.release_sbom import Inventory, read_zip, sha
 from xplat_engine.build.idf import export_components
 from xplat_engine.model.idf import vendor_solution, verify_metadata, verify_registry
-from xplat_engine.verification.images import tested_image
 
 
 def archive(path, members):
@@ -33,40 +33,90 @@ def archive(path, members):
     require(read_zip(path.read_bytes()) == members, f"archive round trip differs: {path.name}")
 
 
-def identity(src):
+def identity(src, project="gateway"):
     return {"commit": src.commit, "tree": src.git("rev-parse", src.commit + "^{tree}").decode().strip(),
-            "project": "gateway"}
+            "project": project}
 
 
-def cold_builds(src, first, second):
-    """Two receipts are independent. All semantic records, including model observations, must match."""
+def distinct_outputs(first, second, target, files):
+    """A different matrix root does not imply an independent compilation."""
+    roots = []
+    for side in (first, second):
+        directory = side / target
+        image = (directory / "current").resolve(strict=True)
+        require(directory.resolve() == directory and image.parent == directory / "generations",
+                f"{target}: generation outside independent build")
+        roots.append(image)
+    for name in files:
+        require(not (roots[0] / relative(name)).samefile(roots[1] / name), f"{target}: shared artifact: {name}")
+
+
+def check_attempts(matrix, pair):
+    project = matrix["source"]["project"]
+    require(isinstance(pair, list) and len(pair) == 2 and pair[0]["checkout"] != pair[1]["checkout"],
+            "require two independent checkouts")
+    operations, attempts = set(), set()
+    for ledger in pair:
+        require(ledger["source"] == matrix["source"] and ledger["builds"].keys() == matrix["images"].keys()
+                and re.fullmatch("[0-9a-f]{64}", ledger["checkout"]), "wrong cold build provenance")
+        for target, level, _ in targets(project):
+            row = ledger["builds"][target]
+            op = row["operation"]
+            attempt = row["attempt"]
+            require(re.fullmatch("[0-9a-f]{32}", op) and op not in operations and
+                    type(row["elapsed_ns"]) is int and row["elapsed_ns"] > 0 and
+                    re.fullmatch("[0-9a-f]{64}", row["log_sha256"]) and
+                    row["manifest"] == matrix["images"][target]["files"]["manifest.json"] and
+                    row["action"] == ("build" if level == "build" else "test"), f"{target}: wrong build operation")
+            operations.add(op)
+            if level == "build":
+                require(attempt is None, f"{target}: unexpected test attempt")
+            else:
+                require(attempt and re.fullmatch("[0-9a-f]{32}", attempt) and attempt not in attempts,
+                        f"{target}: repeated execution attempt")
+                attempts.add(attempt)
+
+
+def shared(folders):
+    script = ROOT / PROJECTS["gateway"] / "tests/shared.py"
+    return document(subprocess.check_output([sys.executable, script, "--complete", *folders]))
+
+
+def cold_builds(src, first, second, project="gateway"):
     require(not first.samefile(second), "need two independent directories")
-    results, attempts = [], {}
-    source = ROOT / PROJECTS["gateway"]
+    source = ROOT / PROJECTS[project]
+    results, ledgers = [], []
     for directory in (first, second):
         matrix = document((directory / "matrix.json").read_bytes())
-        require(matrix["source"] == identity(src) and not matrix["failures"] and
-                set(matrix["images"]) == {t for t, _, _ in targets("gateway")}, "wrong or incomplete matrix")
-        actual = {}
+        require(matrix["source"] == identity(src, project) and not matrix["failures"] and
+                set(matrix["images"]) == {t for t, _, _ in targets(project)}, "wrong or incomplete matrix")
+        ledger = document((directory / "builds.json").read_bytes())
         folders = []
-        for target, level, manifest in targets("gateway"):
+        for target, level, manifest in targets(project):
             out = directory / target
             folders.append(out / "current")
-            actual[target] = record(out, source / manifest, target, level)
-            require(actual[target] == matrix["images"][target], f"matrix differs from generation: {target}")
-            if level != "build":
-                _, _, attempt = tested_image(out)
-                history = attempts.setdefault(target, [])
-                require(attempt and attempt not in history, f"{target}: repeated execution attempt")
-                history.append(attempt)
-        command = [sys.executable, source / "tests/shared.py", "--complete", *folders]
-        linked = document(subprocess.check_output(command))
-        require(linked == document((directory / "shared.json").read_bytes()), "shared symbol report differs")
+            if directory == first:
+                distinct_outputs(first, second, target, matrix["images"][target]["files"])
+            actual = record(out, source / manifest, target, level)
+            require(actual == matrix["images"][target], f"matrix differs from generation: {target}")
+            require(all(ledger["builds"][target][k] == v for k, v in execution(out, target, level).items()),
+                    f"{target}: changed cold build evidence")
+        if project == "gateway":
+            linked = shared(folders)
+            require(linked == document((directory / "shared.json").read_bytes()), "different shared symbols")
+        else:
+            linked = None
         results.append((matrix, linked))
+        ledgers.append(ledger)
     require(results[0] == results[1], "independent firmware, compiler or observation mismatch")
     matrix, linked = results[0]
-    return {"matrix.json": encoded(matrix), "shared.json": encoded(linked),
-            "attempts.json": encoded({"host_scope": "independent directories, one Linux host", "attempts": attempts})}
+    check_attempts(matrix, ledgers)
+    # Both assemblers record both unmodified observations in canonical checkout order.
+    proof = {"matrix.json": encoded(matrix),
+             "attempts.json": encoded(sorted(ledgers, key=lambda row: row["checkout"]))}
+    if linked:
+        proof["shared.json"] = encoded(linked)
+    return proof
 
 
 def firmware_members(root, matrix):
@@ -168,6 +218,103 @@ def inventory(src, assets):
     return inv.document(src)
 
 
+def check_recovery(src, recovered):
+    expected = {}
+    for example, pin in document(src.blob("engineering/ci/ci/managed-components.json")).items():
+        prefix = example + "/"
+        expected[prefix + "managed.json"] = pin
+        raw = recovered[prefix + "managed.json"]
+        require(sha(raw) == pin, "wrong registry solution: " + example)
+        metadata = document(raw)
+        for name in ("dependencies.lock", "idf_component.yml"):
+            expected[prefix + name] = metadata["metadata"][name]
+        for name, row in metadata["components"].items():
+            for key in [*row["licenses"], "CHECKSUMS.json", "idf_component.yml"]:
+                expected[prefix + name + "/" + key] = row["files"][key]
+    require({k: sha(v) for k, v in recovered.items()} == expected, "wrong managed recovery inventory")
+
+
+def gateway_archive(side, version):
+    return side / "product/verified" / f"esp-robot-gateway-{version}.zip"
+
+
+def compare_consumers(src, paths):
+    """Preserve original MAPs' hashes. Only the two documented root prefixes can vary."""
+    evidence, normalized = [], []
+    for side in paths:
+        result = document((side / "component/result.json").read_bytes())
+        require(result["commit"] == src.commit and result["level"] == "external-idf-build" and
+                result["sha256"] == digest(side / "component" / relative(result["archive"])),
+                "different external component consumer")
+        for name, expected in result["files"].items():
+            binary = side / "component/build" / relative(name)
+            require(digest(binary) == expected and not (paths[0] / "component/build" / name).samefile(
+                    paths[1] / "component/build" / name), "changed or shared CMake output")
+        evidence.append(result)
+        files = dict(result["files"])
+        files.pop("xplat_consumer.map")
+        normalized.append(dict(result, files=files))
+    require(normalized[0] == normalized[1], "different external CMake builds")
+    return sorted(evidence, key=encoded)
+
+
+def collect(src, first, second):
+    proof, firmware = {}, {}
+    for project in ("gateway", "family"):
+        prefix = "" if project == "gateway" else "family/"
+        paired = cold_builds(src, first / project, second / project, project)
+        matrix = document(paired["matrix.json"])
+        members = firmware_members(first / project, matrix)
+        proof.update({prefix + k: v for k, v in paired.items()})
+        firmware.update({prefix + k: v for k, v in members.items()})
+    proof["component.json"] = encoded(compare_consumers(src, (first, second)))
+    for name in ("managed", "runtime"):
+        data = (first / name / "result.json").read_bytes()
+        require(document(data)["commit"] == src.commit and data == (second / name / "result.json").read_bytes(),
+                f"{name}: independent results differ")
+        proof[name + ".json"] = data
+    return proof, firmware
+
+
+def check_archived(src, proof, firmware, component_digest):
+    required = {"component.json", "managed.json", "runtime.json", "shared.json",
+                "attempts.json", "matrix.json", "family/attempts.json", "family/matrix.json"}
+    require(set(proof) == required, "incomplete ESP evidence archive")
+    components = document(proof["component.json"])
+    require(len(components) == 2 and all(row["commit"] == src.commit and row["sha256"] == component_digest
+            for row in components), "different component SDK evidence")
+    for name in ("managed", "runtime"):
+        require(document(proof[name + ".json"])["commit"] == src.commit, "wrong consumer source")
+    checkouts, files = None, set()
+    with tempfile.TemporaryDirectory() as tmp:
+        for project in ("gateway", "family"):
+            prefix = "" if project == "gateway" else "family/"
+            matrix = document(proof[prefix + "matrix.json"])
+            require(matrix["source"] == identity(src, project) and not matrix["failures"] and
+                    set(matrix["images"]) == {k for k, _, _ in targets(project)}, "different firmware source")
+            pair = document(proof[prefix + "attempts.json"])
+            check_attempts(matrix, pair)
+            builders = [row["checkout"] for row in pair]
+            require(checkouts is None or checkouts == builders, "mixed builder pairs")
+            checkouts = builders
+            folders = []
+            for target, level, manifest in targets(project):
+                image = Path(tmp) / project / target
+                image.mkdir(parents=True)
+                folders.append(image)
+                row = matrix["images"][target]
+                for member in row["files"]:
+                    require(relative(member) == Path(member).name, "expected flat image")
+                    key = prefix + target + "/" + member
+                    files.add(key)
+                    (image / member).write_bytes(firmware[key])
+                actual = measure(image, ROOT / PROJECTS[project] / manifest, target, level)
+                require(actual == row, f"{project}/{target}: receipt differs from archived image")
+            if project == "gateway":
+                require(shared(folders) == document(proof["shared.json"]), "incorrect shared business evidence")
+    require(files == firmware.keys(), "unexpected firmware archive inventory")
+
+
 def assemble(src, first, second, product, product_sha256, caches, destination):
     require(src.git("rev-parse", "HEAD").decode().strip() == src.commit and not src.git("status", "--porcelain"),
             "assemble from a clean checkout of the specified revision")
@@ -177,18 +324,19 @@ def assemble(src, first, second, product, product_sha256, caches, destination):
         stage = Path(temp) / "assets"
         stage.mkdir()
         version = src.layout.version
-        proof = cold_builds(src, first, second)
+        own = gateway_archive(first, version)
+        peer = gateway_archive(second, version)
+        require(product.samefile(own) and not own.samefile(peer) and digest(peer) == product_sha256,
+                "need two independently built matching gateway products")
+        proof, firmware = collect(src, first, second)
         archive(stage / f"xplat-esp-evidence-{version}.zip", proof)
-        archive(stage / f"xplat-esp-firmware-{version}.zip",
-                firmware_members(first, document(proof["matrix.json"])))
+        archive(stage / f"xplat-esp-firmware-{version}.zip", firmware)
+        del firmware
         archive(stage / f"xplat-idf-sdk-{version}.zip", component_members(src))
         archive(stage / f"xplat-managed-recovery-{version}.zip", managed_members(src, caches))
         gateway = stage / f"esp-robot-gateway-{version}.zip"
         shutil.copyfile(product, gateway)
         require(digest(gateway) == product_sha256, "gateway archive identity mismatch")
-        subprocess.run([sys.executable, ROOT / "xplat.py", "verify", "--product",
-                        ROOT / PROJECTS["gateway"] / "product.json", "--archive", gateway, "--sha256",
-                        product_sha256], check=True)
         sbom = stage / f"xplat-native-{version}.spdx.json"
         sbom.write_bytes(inventory(src, stage.glob("*.zip")))
         sums = "".join(f"{digest(path)}  {path.name}\n" for path in sorted(stage.iterdir()))
@@ -210,13 +358,14 @@ def verify(src, folder, expected):
     require(checks.encode() == (folder / "SHA256SUMS").read_bytes(), "changed delivery bytes")
     require(inventory(src, folder.glob("*.zip")) == sbom.read_bytes(), "supplemental SPDX mismatch")
     proof = read_zip((folder / f"xplat-esp-evidence-{version}.zip").read_bytes())
-    matrix = document(proof["matrix.json"])
-    require(matrix["source"] == identity(src) and not matrix["failures"] and
-            set(matrix["images"]) == {key for key, _, _ in targets("gateway")}, "different firmware source")
-    actual = read_zip((folder / f"xplat-esp-firmware-{version}.zip").read_bytes())
-    require({path: sha(data) for path, data in actual.items()} ==
-            {f"{target}/{name}": digest for target, row in matrix["images"].items()
-             for name, digest in row["files"].items()}, "firmware differs from independent matrices")
+    package = folder / f"xplat-idf-sdk-{version}.zip"
+    require(read_zip(package.read_bytes()) == component_members(src), "SDK differs from frozen source")
+    check_recovery(src, read_zip((folder / f"xplat-managed-recovery-{version}.zip").read_bytes()))
+    check_archived(src, proof, read_zip((folder / f"xplat-esp-firmware-{version}.zip").read_bytes()), digest(package))
+    gateway = gateway_archive(folder, version).name
+    subprocess.run([sys.executable, ROOT / "xplat.py", "verify", "--product",
+                    ROOT / PROJECTS["gateway"] / "product.json", "--archive", folder / gateway, "--sha256",
+                    digest(folder / gateway)], check=True)
 
 
 if __name__ == "__main__":
