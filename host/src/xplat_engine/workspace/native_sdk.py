@@ -1,17 +1,22 @@
 """Install and revalidate pinned native SDK runtimes without fetching build dependencies."""
 import hashlib
+from importlib import metadata
+import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import tempfile
 
+from xplat_engine.backends.native.environment import python_layout
 from xplat_engine.backends.native.esp_idf import target_toolchain
 from xplat_engine.backends.native.toolchain import probe_runtime
 from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, publish, require, sha
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import build_env
-from xplat_engine.model.native_sdk import RELEASES, activate, installation, registry_root, runtime_layout
+from xplat_engine.model.native_sdk import IDF_TOOLS, RELEASES, activate, installation, registry_root, runtime_layout
 
 
 def list_sdks():
@@ -30,6 +35,54 @@ def archive_digest(sdk, commit, env):
     return digest.hexdigest()
 
 
+def python_licenses(python, env, packages):
+    """Preserve the distribution's own declaration. Classifiers are not SPDX expressions."""
+    paths, _, _ = python_layout(python, env)
+    licenses = []
+    for dist in metadata.distributions(path=paths):
+        meta = dist.metadata
+        classifiers = [entry for entry in meta.get_all("Classifier", []) if entry.startswith("License ::")]
+        licenses.append({"distribution": dist.name, "version": dist.version,
+                         "expression": meta.get("License-Expression"), "license": meta.get("License"),
+                         "classifiers": sorted(classifiers), "files": sorted(meta.get_all("License-File", []))})
+
+    def key(entry):
+        return entry["distribution"], entry["version"]
+
+    require(sorted(map(key, licenses)) == sorted(map(key, packages)),
+            "SDK Python installation changed while reading licenses")
+    return sorted(licenses, key=key)
+
+
+def idf_tools(root, sdk, env):
+    """Read installed ESP-IDF release tools, including optional debuggers and QEMU assets."""
+    observed = ToolFiles(env)
+    records = {}
+    manifest = json.loads((sdk / "tools/tools.json").read_bytes())
+    for tool in manifest["tools"]:
+        name = tool["name"]
+        if name not in IDF_TOOLS or not (root / name).is_dir():
+            continue
+        release, = (item for item in tool["versions"] if item["status"] == "recommended")
+        package = release["any"] if name == "esp-rom-elfs" else release["linux-amd64"]
+        item = records[name] = {"recommended": release["name"], "license": tool["license"], "archive": package}
+        if name == "esp-rom-elfs":
+            item["files"] = {p.name: observed.digest(p) for p in sorted((root / name).glob("*.elf"))}
+            require(item["files"], "missing installed ROM ELF inputs")
+            continue
+        executable, *args = tool["version_cmd"]
+        program = root / name / "bin" / executable
+        item["program"] = observed.program(program)
+        output = subprocess.check_output([program, *args], env=env, text=True, stderr=subprocess.STDOUT, timeout=30)
+        match = re.search(tool["version_regex"], output)
+        require(match and match[1] == release["name"], f"{name}: installed tool differs from SDK recommendation")
+        item["version"] = match[1]
+        if name.startswith("qemu-"):
+            item["roms"] = {p.name: observed.digest(p) for p in sorted((root / name).rglob("esp*rom*.bin"))}
+    observed.verify()
+    return records
+
+
 def observe(name, root):
     release = RELEASES[name]
     framework, version = name.split("@")
@@ -39,12 +92,6 @@ def observe(name, root):
     require((sdk / ".git").exists(), f"missing Git metadata in {sdk}")
     require((python.parent / "cmake").is_file() and (python.parent / "ninja").is_file(),
             f"{name}: install CMake and Ninja in the prepared Python environment")
-    if framework == "esp-idf":
-        subprocess.run([python, "-B", sdk / "tools/check_python_dependencies.py",
-                        "-c", root / "tools" / release["constraints"],
-                        "-r", sdk / "tools/requirements/requirements.core.txt"],
-                       check=True, env=env, stdout=subprocess.DEVNULL)
-    subprocess.run([python, "-I", "-m", "pip", "check"], env=env, check=True, stdout=subprocess.DEVNULL)
     profiles, fingerprints = {}, {}
     for board in release["targets"]:
         # Several RISC-V targets share exactly the same SDK tool definition and ABI probe.
@@ -61,6 +108,12 @@ def observe(name, root):
             tools["observed"].verify()
             profiles[profile] = record
         fingerprints[board] = sha(encoded(profiles[profile]))
+    if framework == "esp-idf":
+        subprocess.run([python, "-B", sdk / "tools/check_python_dependencies.py",
+                        "-c", root / "tools" / release["constraints"],
+                        "-r", sdk / "tools/requirements/requirements.core.txt"],
+                       check=True, env=env, stdout=subprocess.DEVNULL)
+    subprocess.run([python, "-I", "-m", "pip", "check"], env=env, check=True, stdout=subprocess.DEVNULL)
     base = next(iter(profiles.values()))
     compilers = {key: {name: record[name] for name in ("cc", "cxx", "ld", "compiler_programs", "sdk_toolchain")
                        if name in record} for key, record in profiles.items()}
@@ -72,6 +125,8 @@ def observe(name, root):
         "qualification": "installed only; target build, execution and distribution require separate evidence",
         "configuration": "native CMake with GNU tools, offline dependencies and a clean pinned Git checkout",
         "python": base["python"], "python_distributions": base["python_distributions"],
+        "python_licenses": python_licenses(python, env, base["python_distributions"]),
+        "sdk_tools": idf_tools(root, sdk, env) if framework == "esp-idf" else {},
         "cmake": base["cmake"], "ninja": base["ninja"], "compilers": compilers, "toolchains": fingerprints,
     }
 
@@ -80,8 +135,7 @@ def copy_runtime(source, root, name):
     sdk, python = runtime_layout(source, name)
     parts = [sdk.name, "venv"]
     if name.startswith("esp-idf@"):
-        parts += ["tools", "esp-rom-elfs", "xtensa-esp-elf", "riscv32-esp-elf", "qemu-xtensa", "qemu-riscv32",
-                  "openocd-esp32", "xtensa-esp-elf-gdb", "riscv32-esp-elf-gdb"]
+        parts += ["tools", *IDF_TOOLS]
     for part in parts:
         if (source / part).is_dir():
             shutil.copytree(source / part, root / part, symlinks=True, ignore=shutil.ignore_patterns("__pycache__"))
