@@ -55,7 +55,7 @@ def update_trial(archive, vendor, destination):
             record = json.loads(receipt.read_bytes())
             details = record["manifest"]
             if (details["payload_digest"] != digest(raw) or details["link_address"] != layout["origin"]
-                    or details["component"] != component or not record["authenticated"]):
+                    or details["component_id"] != component or not record["authenticated"]):
                 raise ValueError("different image identity after UFI1 verification")
             damaged = Path(work) / "damaged.ufi"
             damaged.write_bytes(signed[:-1] + bytes([signed[-1] ^ 1]))
