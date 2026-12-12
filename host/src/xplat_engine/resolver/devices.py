@@ -71,7 +71,7 @@ def reserve_platform(model, target, where, allocations, timers):
                       where, allocations, timers)
 
 
-def resolve_devices(product, model, modules, where, allocations, timers):
+def resolve_devices(product, model, modules, where, allocations, timers, providers):
     devices = {}
     soc, board = model["soc"], model["board"]
     for logical, request in sorted(obj(product.get("devices", {}), where + " devices").items()):
@@ -83,9 +83,13 @@ def resolve_devices(product, model, modules, where, allocations, timers):
         route = board["routes"][route_id]
         instance = route["instance"]
         spec = peripheral(soc, instance, owner)
-        provider = spec.get("provider")
         contract = spec["contract"]
         capability, major = contract.rsplit("@", 1)
+        # For matrix devices the selected contract provider supplies the static
+        # binding ABI. A board's default is not a second provider selection.
+        provider = spec.get("provider")
+        if "gpio_matrix" in soc and providers is not None:
+            provider = providers.get(capability)
         require(provider in modules and modules[provider]["provides"].get(capability) == int(major),
                 f"{owner}: {instance} requires reachable provider {provider!r} for {contract}")
         clock = spec["clock"]
@@ -268,13 +272,13 @@ def generate(devices, bindings, order, where):
     return {"generated/xp_devices.h": "\n".join(header), "generated/xp_devices.c": "\n".join(source)}
 
 
-def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None, fixture=None):
+def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None, fixture=None, providers=None):
     model = model if model is not None else load_hardware(product_hw, target, inputs)
     board = model["board"]
     where = f"{board['id']}@{board['revision']}"
     allocations, timers = {}, {}
     reserve_platform(model, target, where, allocations, timers)
-    devices = resolve_devices(product_hw, model, selected_modules, where, allocations, timers)
+    devices = resolve_devices(product_hw, model, selected_modules, where, allocations, timers, providers)
     for logical, device in devices.items():
         clock = allocations.setdefault("clock." + device["clock"], {"owners": [], "frequency_hz": device["clock_hz"]})
         clock["owners"].append(logical)

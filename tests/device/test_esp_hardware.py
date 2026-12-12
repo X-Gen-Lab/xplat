@@ -1,6 +1,7 @@
 """Resolve actual ESP providers and a board supplied entirely by an out-of-tree consumer."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -73,6 +74,24 @@ class EspConsumerTests(unittest.TestCase):
                         directory = "platform/platform/hardware/" + level + "s/"
                         self.assertTrue(any(key.startswith(directory) for key in plan["inputs"]), directory)
                 self.assertTrue(any(key.endswith("/idf.defaults") for key in plan["inputs"]))
+
+    def test_selected_external_provider_supplies_the_static_binding(self):
+        driver = self.path / "driver"
+        shutil.copytree(ROOT / "platform/providers/native/esp-idf/io", driver)
+        provider = json.loads((driver / "provider.json").read_bytes())
+        provider["id"] = "station.driver"
+        self.save("driver/provider.json", provider)
+        self.project["manifests"].append("driver/provider.json")
+        self.project["providers"]["device.idf-uart"] = provider["id"]
+        plan = self.solve()
+        self.assertEqual(plan["providers"]["device.idf-uart"], "station.driver")
+        self.assertEqual(plan["device_bindings"]["instances"]["peer"]["provider"], "station.driver")
+        self.assertIn("project/driver/src/io.c", plan["sources"])
+        self.assertNotIn("esp-idf.io", plan["modules"])
+        del provider["device_bindings"]["device.idf-uart@1"]
+        self.save("driver/provider.json", provider)
+        with self.assertRaisesRegex(ValueError, "static binding ABI.*device.idf-uart"):
+            self.solve()
 
     def test_customer_board_and_target_need_no_engine_changes(self):
         board = json.loads((ROOT / "platform/hardware/boards/esp32-s3-devkitc-1/v1.1.json").read_bytes())
