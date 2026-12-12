@@ -43,7 +43,8 @@
     "usb": ["gpio.GPIO24", "gpio.GPIO25", "gpio.GPIO26", "gpio.GPIO27"],
     "crystal": ["gpio.GPIO0", "gpio.GPIO1"],
     "i2c": ["gpio.GPIO7", "gpio.GPIO8"],
-    "audio": ["gpio.GPIO9", "gpio.GPIO10", "gpio.GPIO11", "gpio.GPIO12", "gpio.GPIO13", "gpio.GPIO53"],
+    "audio": ["gpio.GPIO9", "gpio.GPIO10", "gpio.GPIO11", "gpio.GPIO12", "gpio.GPIO13"],
+    "amplifier": ["gpio.GPIO53"],
     "c6": [
       "gpio.GPIO14",
       "gpio.GPIO15",
@@ -53,15 +54,8 @@
       "gpio.GPIO19",
       "gpio.GPIO54"
     ],
-    "sdmmc": [
-      "gpio.GPIO39",
-      "gpio.GPIO40",
-      "gpio.GPIO41",
-      "gpio.GPIO42",
-      "gpio.GPIO43",
-      "gpio.GPIO44",
-      "gpio.GPIO45"
-    ],
+    "sdcard": ["gpio.GPIO39", "gpio.GPIO40", "gpio.GPIO41", "gpio.GPIO42", "gpio.GPIO43", "gpio.GPIO44"],
+    "sd-power": ["gpio.GPIO45"],
     "ethernet": [
       "gpio.GPIO28",
       "gpio.GPIO29",
@@ -76,7 +70,48 @@
     ]
   },
   "console": "console",
+  "onboard": ["ethernet", "audio", "sdcard"],
   "routes": {
+    "ethernet": {
+      "instance": "emac.EMAC0",
+      "function": 3,
+      "matrix_signals": ["mdc", "mdio", "reset"],
+      "pins": {
+        "rxdv": "gpio.GPIO28",
+        "rxd0": "gpio.GPIO29",
+        "rxd1": "gpio.GPIO30",
+        "mdc": "gpio.GPIO31",
+        "txd0": "gpio.GPIO34",
+        "txd1": "gpio.GPIO35",
+        "txen": "gpio.GPIO49",
+        "clk": "gpio.GPIO50",
+        "reset": "gpio.GPIO51",
+        "mdio": "gpio.GPIO52"
+      }
+    },
+    "audio": {
+      "instance": "i2s.I2S0",
+      "function": 1,
+      "pins": {
+        "mclk": "gpio.GPIO13",
+        "bclk": "gpio.GPIO12",
+        "ws": "gpio.GPIO10",
+        "dout": "gpio.GPIO9",
+        "din": "gpio.GPIO11"
+      }
+    },
+    "sdcard": {
+      "instance": "sdmmc.SLOT0",
+      "function": 0,
+      "pins": {
+        "d0": "gpio.GPIO39",
+        "d1": "gpio.GPIO40",
+        "d2": "gpio.GPIO41",
+        "d3": "gpio.GPIO42",
+        "cmd": "gpio.GPIO44",
+        "clk": "gpio.GPIO43"
+      }
+    },
     "console": {"instance": "uart.UART0", "pins": {"tx": "gpio.GPIO37", "rx": "gpio.GPIO38"}, "function": 0},
     "uart1": {"instance": "uart.UART1", "pins": {"tx": "gpio.GPIO21", "rx": "gpio.GPIO22"}, "function": 1},
     "uart2": {"instance": "uart.UART2", "pins": {"tx": "gpio.GPIO32", "rx": "gpio.GPIO33"}, "function": 1},

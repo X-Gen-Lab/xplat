@@ -6,7 +6,7 @@ from xplat_engine.resolver.device_binding import static_initializer, uart_initia
 from xplat_engine.catalog.hardware import check_rule, load_hardware
 from xplat_engine.catalog.pinmux import peripheral
 from xplat_engine.model.hardware import fields, integer, name, obj, require, scalar, tokens
-from xplat_engine.resolver.resource_claims import reserve
+from xplat_engine.resolver.resource_claims import budget_pool, reserve
 from xplat_engine.resolver.fixture import permissions
 
 
@@ -55,15 +55,19 @@ def reserve_route(soc, route, owner, where, allocations, timers):
 def reserve_platform(model, target, where, allocations, timers):
     for resource, owners in model.get("reserved", {}).items():
         reserve(where, resource, "+".join(owners), None, allocations, timers)
+        allocations[resource]["policy"] = "reserved"
     soc, board = model["soc"], model["board"]
+    # Catalog inspection may only specify board and revision, without a build target.
+    catalog_only = set(target) == {"board", "revision"}
+    identity = board["id"] if catalog_only else target.get("id")
     pools = soc.get("sdk_pools", {})
     if pools:
-        require(target.get("domain") == "native-owned", f"{where}: SDK pools need a native owner")
+        require(catalog_only or target.get("domain") == "native-owned", f"{where}: SDK pools need a native owner")
         for pool, capacity in pools.items():
-            reserve(where, pool, "sdk." + target["id"], None, allocations, timers)
+            reserve(where, pool, "sdk." + name(identity, where), None, allocations, timers)
             allocations[pool].update(policy="dynamic", capacity=capacity)
     if "console" in board:
-        reserve_route(soc, board["routes"][board["console"]], "target." + target["id"],
+        reserve_route(soc, board["routes"][board["console"]], "target." + name(identity, where),
                       where, allocations, timers)
 
 
@@ -93,11 +97,18 @@ def resolve_devices(product, model, modules, where, allocations, timers):
                     f"{owner}: {instance} does not support {key}={value!r}")
         if instance in soc["pins"] and params.get("output"):
             require(instance not in soc["gpio_matrix"]["input_only"], f"{owner}: {instance} is input-only")
+        # Only the exact board route may take over its hard-wired pads.
+        if route_id in board.get("onboard", []):
+            for pin in route["pins"].values():
+                if allocations[pin].get("policy") == "reserved":
+                    del allocations[pin]
         reserve_route(soc, route, logical, where, allocations, timers)
         device = dict(contract=contract, provider=provider, instance=instance, route=route_id,
                       selector=spec["selector"], pins={k: soc["pins"][v] for k, v in route["pins"].items()},
                       function=route["function"], clock=clock, clock_hz=hz, params=params,
                       after=sorted(tokens(request.get("after", []), owner + " after")))
+        if "matrix_signals" in route:
+            device["matrix_signals"] = sorted(route["matrix_signals"])
         if contract == "device.uart@1":
             device["divisor"] = uart_divisor(params, route, spec, hz, clock, owner)
         else:
@@ -158,7 +169,8 @@ def allocate_claims(claims, model, where, allocations, bases):
         extra = {}
         frequency = None
         if resource in soc.get("sdk_pools", {}):
-            raise ValueError(f"{where} {resource}: {allocations[resource]['owner']} manages this pool, conflicts with {owner}")
+            budget_pool(where, claim, allocations[resource])
+            continue
         if resource.startswith("clock."):
             fields(claim, ("owner", "resource", "frequency_hz"), (), at)
             clock = resource.removeprefix("clock.")
@@ -277,6 +289,9 @@ def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None
                     for entry in (*provider_claims, *target_claims, *claims))
         require(not collides, f"{where}: firmware owner collides with {fixture['id']}")
         fixture_claims = [dict(claim, owner=fixture["id"]) for claim in fixture["claims"]]
+        for claim in fixture_claims:
+            require(isinstance(claim["resource"], str) and claim["resource"] not in model["soc"].get("sdk_pools", {}),
+                    f"{where}: {fixture['id']} cannot claim an SDK pool")
     allocate_claims([*target_claims, *provider_claims, *claims, *fixture_claims], model, where, allocations, timers)
     edges = {key: row["after"] for key, row in devices.items()}
     for key, deps in edges.items():

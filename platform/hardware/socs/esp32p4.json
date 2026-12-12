@@ -9,6 +9,8 @@
     "ieee802154": false,
     "emac": true,
     "usb_otg": true,
+    "mipi_csi": true,
+    "mipi_dsi": true,
     "sdmmc": true,
     "i2s": true,
     "pcnt": true,
@@ -93,9 +95,18 @@
     "irq.I2C1": 45,
     "irq.SPI2": 25,
     "irq.SPI3": 26,
-    "irq.LEDC": 52
+    "irq.LEDC": 52,
+    "irq.EMAC0": 92,
+    "irq.I2S0": 27,
+    "irq.SDMMC0": 23,
+    "irq.DW_GDMA": 24,
+    "irq.USB_OTG": 93,
+    "irq.CSI_BRIDGE": 85,
+    "irq.DSI_BRIDGE": 86,
+    "irq.CSI": 87,
+    "irq.DSI": 88
   },
-  "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.AHB_GDMA": 3, "dma.AXI_GDMA": 3},
+  "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.AHB_GDMA": 3, "dma.AXI_GDMA": 3, "dma.DW_GDMA": 4},
   "dma": {},
   "timers": {
     "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
@@ -104,6 +115,59 @@
     "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1}
   },
   "peripherals": {
+    "emac.EMAC0": {
+      "contract": "device.idf-emac@1",
+      "provider": "esp-idf.emac",
+      "selector": 0,
+      "clock": "apb",
+      "parameters": {},
+      "pinmux": {
+        "rxdv": {"gpio.GPIO28": [3], "gpio.GPIO45": [3], "gpio.GPIO51": [3]},
+        "rxd0": {"gpio.GPIO29": [3], "gpio.GPIO46": [3], "gpio.GPIO52": [3]},
+        "rxd1": {"gpio.GPIO30": [3], "gpio.GPIO47": [3], "gpio.GPIO53": [3]},
+        "txd0": {"gpio.GPIO34": [3], "gpio.GPIO41": [3]},
+        "txd1": {"gpio.GPIO35": [3], "gpio.GPIO42": [3]},
+        "txen": {"gpio.GPIO33": [3], "gpio.GPIO40": [3], "gpio.GPIO49": [3]},
+        "clk": {"gpio.GPIO32": [3], "gpio.GPIO44": [3], "gpio.GPIO50": [3]}
+      },
+      "matrix": {"mdc": "out", "mdio": "inout", "reset": "out"},
+      "claims": ["irq.EMAC0"]
+    },
+    "i2s.I2S0": {
+      "contract": "device.idf-i2s@1",
+      "provider": "esp-idf.p4-av",
+      "selector": 0,
+      "clock": "apb",
+      "parameters": {"sample_rate": {"values": [16000]}},
+      "pinmux": {},
+      "matrix": {"mclk": "out", "bclk": "out", "ws": "out", "dout": "out", "din": "in"},
+      "claims": ["irq.I2S0"]
+    },
+    "sdmmc.SLOT0": {
+      "contract": "device.idf-sdmmc@1",
+      "provider": "esp-idf.p4-av",
+      "selector": 0,
+      "clock": "apb",
+      "parameters": {},
+      "pinmux": {
+        "d0": {"gpio.GPIO39": [0]},
+        "d1": {"gpio.GPIO40": [0]},
+        "d2": {"gpio.GPIO41": [0]},
+        "d3": {"gpio.GPIO42": [0]},
+        "cmd": {"gpio.GPIO44": [0]},
+        "clk": {"gpio.GPIO43": [0]}
+      },
+      "claims": ["irq.SDMMC0"]
+    },
+    "usb.OTG_HS": {
+      "contract": "device.idf-usb-host@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
+    },
+    "mipi.CSI": {
+      "contract": "device.idf-csi@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
+    },
+    "mipi.DSI": {
+      "contract": "device.idf-dsi@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
+    },
     "uart.UART0": {
       "contract": "device.idf-uart@1",
       "provider": "esp-idf.io",
