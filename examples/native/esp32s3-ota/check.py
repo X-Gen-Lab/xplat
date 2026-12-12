@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import signal
 import struct
 import subprocess
 import tempfile
@@ -28,6 +29,10 @@ def make_flash(build):
     offsets = {int(k, 0): v for k, v in native["flash_files"].items()}
     if offsets != FACTORY_FILES or native["extra_esptool_args"]["chip"] != "esp32s3":
         raise ValueError("unrecognized native flash addresses")
+    observed = {name: hashlib.sha256((factory / name).read_bytes()).hexdigest()
+                for name in [*FACTORY_FILES.values(), "flasher_args.json"]}
+    if observed != manifest["factory_sha256"]:
+        raise ValueError("factory image identity differs from manifest")
     table = (factory / offsets[0x8000]).read_bytes()
     if hashlib.sha256(table).hexdigest() != manifest["partition_table_sha256"]:
         raise ValueError("native partition table digest mismatch")
@@ -64,24 +69,25 @@ def make_flash(build):
     return bytes(image)
 
 
-def wait_for_run(qemu, flash, log):
-    expected = b"XP021 settled=ota_1 state=valid rejected=ota_0 state=invalid"
+def wait_for_run(qemu, flash, log, expected):
+    expected = ("XP021 " + expected).encode()
     cmd = [qemu, "-machine", "esp32s3", "-display", "none", "-monitor", "none",
            "-serial", f"file:{log}", "-drive", f"file={flash},if=mtd,format=raw"]
     with subprocess.Popen(cmd, stdout=subprocess.DEVNULL) as proc:
         try:
-            deadline = time.monotonic() + 100
+            deadline = time.monotonic() + 180
             while time.monotonic() < deadline and proc.poll() is None:
                 if log.exists() and expected in log.read_bytes():
+                    proc.terminate()
+                    status = proc.wait(timeout=5)
+                    if status not in (0, -signal.SIGTERM):
+                        raise RuntimeError(f"QEMU failed during shutdown: {status}")
                     return
-                time.sleep(0.1)
+                time.sleep(0.05)
             latest = log.read_text(errors="replace")[-6000:] if log.exists() else ""
             raise RuntimeError("expected settled state missing:\n" + latest)
         finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
+            if proc.poll() is None:
                 proc.kill()
                 proc.wait()
 
@@ -91,7 +97,7 @@ def markers(log):
             if "XP021 " in line]
 
 
-def verify_store(build, raw):
+def verify_store(build, raw, rejected):
     for stage, slot in [("ready", "ota_1"), ("reject", "ota_0")]:
         signed = (build / f"{stage}.bin").read_bytes()
         if raw[SLOTS[slot]:SLOTS[slot]+len(signed)] != signed:
@@ -103,7 +109,7 @@ def verify_store(build, raw):
             raise ValueError(f"invalid OTA selection entry @ {offset:#x}")
         observed[(seq-1) % 2] = state
         print(f"otadata 0x{offset:05x} seq={seq} slot=ota_{(seq-1)%2} state={state} CRC=OK")
-    if observed != {0: 3, 1: 2}:
+    if observed != {0: rejected, 1: 2}:
         raise ValueError(f"persisted OTA states {observed}")
     if raw[0x1f0000:] != b"\xff" * 0x10000:
         raise ValueError("reserved tail was modified")
@@ -112,37 +118,57 @@ def verify_store(build, raw):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("build", type=Path)
-    ap.add_argument("--records", type=Path, help="save both raw UART0 captures")
+    ap.add_argument("--records", type=Path, help="save all raw UART0 captures")
     ap.add_argument("--qemu", default="qemu-system-xtensa")
     args = ap.parse_args()
     print(subprocess.check_output([args.qemu, "--version"], text=True).splitlines()[0], flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         flash, log = Path(tmp) / "flash.bin", Path(tmp) / "uart0.log"
-        flash.write_bytes(make_flash(args.build))
-        wait_for_run(args.qemu, flash, log)
-        actual = markers(log)
+        fresh = make_flash(args.build)
+        flash.write_bytes(fresh)
         desc = json.loads((args.build / "manifest.json").read_bytes())["stages"]
         expected = ["boot=base slot=ota_0 state=valid",
+                    "cancelled incomplete invalid-write wrong-digest boot=unchanged",
                     "no-signature=ESP_ERR_OTA_VALIDATE_FAILED boot-slot=ota_0",
                     f"selected=ota_1 bytes={desc['ready']['size']}",
                     "boot=ready slot=ota_1 state=pending", "confirmed=ota_1 state=valid",
                     f"selected=ota_0 bytes={desc['reject']['size']}",
                     "boot=reject slot=ota_0 state=pending", "self-test=failed rollback=requested",
                     "boot=ready slot=ota_1 state=valid", "settled=ota_1 state=valid rejected=ota_0 state=invalid"]
+        wait_for_run(args.qemu, flash, log, expected[-1])
+        actual = markers(log)
         if actual != expected:
             raise RuntimeError(f"native state sequence differs: {actual}")
         print("\n".join(actual))
-        verify_store(args.build, flash.read_bytes())
+        verify_store(args.build, flash.read_bytes(), 3)
         # A new process uses the same persistent flash, checking the actual boot
         # decision after removing the emulated CPU and its RAM.
         cold_log = Path(tmp) / "cold.log"
-        wait_for_run(args.qemu, flash, cold_log)
+        wait_for_run(args.qemu, flash, cold_log, expected[-1])
         if markers(cold_log) != expected[-2:]:
             raise RuntimeError("cold boot did not retain the stable slot")
+        verify_store(args.build, flash.read_bytes(), 3)
+        # Stop a second, fresh boot during the pending trial. No writes by
+        # the host to otadata. IDF itself must mark the slot ABORTED.
+        trial_log = Path(tmp) / "trial.log"
+        recovery_log = Path(tmp) / "recovery.log"
+        flash.write_bytes(fresh)
+        wait_for_run(args.qemu, flash, trial_log, expected[-4])
+        if markers(trial_log) != expected[:-3]:
+            raise RuntimeError("did not stop the second trial before confirmation")
+        verify_store(args.build, flash.read_bytes(), 1)
+        recovered = [expected[-2], expected[-1].replace("invalid", "aborted")]
+        wait_for_run(args.qemu, flash, recovery_log, recovered[-1])
+        if markers(recovery_log) != recovered:
+            raise RuntimeError("interrupted trial was not rolled back")
+        verify_store(args.build, flash.read_bytes(), 4)
+        print("PASS interrupted pending trial automatically recovered from persistent flash")
         if args.records:
             args.records.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(log, args.records / "update-uart0.log")
             shutil.copyfile(cold_log, args.records / "cold-uart0.log")
+            shutil.copyfile(trial_log, args.records / "trial-uart0.log")
+            shutil.copyfile(recovery_log, args.records / "recovery-uart0.log")
         print("PASS cold boot retained confirmed ota_1; rejected ota_0 stayed invalid")
 
 
