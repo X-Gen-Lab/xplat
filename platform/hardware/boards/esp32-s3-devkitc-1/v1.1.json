@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "esp32-s3-devkitc-1",
+  "revision": "v1.1",
+  "module": "../../modules/esp32-s3-wroom-1-n8r8.json",
+  "clocks": {"apb": 80000000, "xtal": 40000000},
+  "connectors": {
+    "j1": {
+      "4": "gpio.GPIO4",
+      "5": "gpio.GPIO5",
+      "6": "gpio.GPIO6",
+      "7": "gpio.GPIO7",
+      "8": "gpio.GPIO15",
+      "9": "gpio.GPIO16",
+      "10": "gpio.GPIO17",
+      "11": "gpio.GPIO18",
+      "12": "gpio.GPIO8",
+      "13": "gpio.GPIO3",
+      "14": "gpio.GPIO46",
+      "15": "gpio.GPIO9",
+      "16": "gpio.GPIO10",
+      "17": "gpio.GPIO11",
+      "18": "gpio.GPIO12",
+      "19": "gpio.GPIO13",
+      "20": "gpio.GPIO14"
+    },
+    "j3": {
+      "2": "gpio.GPIO43",
+      "3": "gpio.GPIO44",
+      "4": "gpio.GPIO1",
+      "5": "gpio.GPIO2",
+      "6": "gpio.GPIO42",
+      "7": "gpio.GPIO41",
+      "8": "gpio.GPIO40",
+      "9": "gpio.GPIO39",
+      "10": "gpio.GPIO38",
+      "11": "gpio.GPIO37",
+      "12": "gpio.GPIO36",
+      "13": "gpio.GPIO35",
+      "14": "gpio.GPIO0",
+      "15": "gpio.GPIO45",
+      "16": "gpio.GPIO48",
+      "17": "gpio.GPIO47",
+      "18": "gpio.GPIO21",
+      "19": "gpio.GPIO20",
+      "20": "gpio.GPIO19"
+    }
+  },
+  "reserved": {
+    "jtag": ["gpio.GPIO39", "gpio.GPIO40", "gpio.GPIO41", "gpio.GPIO42"],
+    "usb": ["gpio.GPIO19", "gpio.GPIO20"],
+    "rgb": ["gpio.GPIO38"]
+  },
+  "console": "console",
+  "routes": {
+    "console": {"instance": "uart.UART0", "pins": {"tx": "gpio.GPIO43", "rx": "gpio.GPIO44"}, "function": 0},
+    "uart1": {"instance": "uart.UART1", "pins": {"tx": "gpio.GPIO17", "rx": "gpio.GPIO18"}, "function": 2},
+    "uart2": {"instance": "uart.UART2", "pins": {"tx": "gpio.GPIO15", "rx": "gpio.GPIO16"}, "function": 1},
+    "gpio1": {"instance": "gpio.GPIO1", "pins": {"io": "gpio.GPIO1"}, "function": 1},
+    "gpio2": {"instance": "gpio.GPIO2", "pins": {"io": "gpio.GPIO2"}, "function": 1},
+    "i2c0": {"instance": "i2c.I2C0", "pins": {"sda": "gpio.GPIO4", "scl": "gpio.GPIO5"}, "function": 1},
+    "i2c1": {"instance": "i2c.I2C1", "pins": {"sda": "gpio.GPIO6", "scl": "gpio.GPIO7"}, "function": 1},
+    "spi2": {
+      "instance": "spi.SPI2",
+      "pins": {"mosi": "gpio.GPIO11", "miso": "gpio.GPIO13", "sclk": "gpio.GPIO12", "cs": "gpio.GPIO10"},
+      "function": 4
+    },
+    "spi3": {
+      "instance": "spi.SPI3",
+      "pins": {"mosi": "gpio.GPIO8", "miso": "gpio.GPIO9", "sclk": "gpio.GPIO14", "cs": "gpio.GPIO21"},
+      "function": 1
+    },
+    "pwm0": {"instance": "pwm.LEDC0", "pins": {"out": "gpio.GPIO47"}, "function": 1},
+    "pwm1": {"instance": "pwm.LEDC1", "pins": {"out": "gpio.GPIO48"}, "function": 1}
+  }
+}

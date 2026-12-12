@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "esp32",
+  "core": "../cores/esp32-lx6.json",
+  "capabilities": {
+    "wifi": true,
+    "ble": true,
+    "ieee802154": false,
+    "emac": true,
+    "usb_otg": false,
+    "sdmmc": true,
+    "i2s": true,
+    "pcnt": true,
+    "rmt": true,
+    "mcpwm": true,
+    "twai": true,
+    "wifi_5ghz": false
+  },
+  "memory": {},
+  "clocks": {"apb": {"max_hz": 80000000}, "xtal": {"max_hz": 40000000}},
+  "pins": {
+    "gpio.GPIO0": 0,
+    "gpio.GPIO1": 1,
+    "gpio.GPIO2": 2,
+    "gpio.GPIO3": 3,
+    "gpio.GPIO4": 4,
+    "gpio.GPIO5": 5,
+    "gpio.GPIO6": 6,
+    "gpio.GPIO7": 7,
+    "gpio.GPIO8": 8,
+    "gpio.GPIO9": 9,
+    "gpio.GPIO10": 10,
+    "gpio.GPIO11": 11,
+    "gpio.GPIO12": 12,
+    "gpio.GPIO13": 13,
+    "gpio.GPIO14": 14,
+    "gpio.GPIO15": 15,
+    "gpio.GPIO16": 16,
+    "gpio.GPIO17": 17,
+    "gpio.GPIO18": 18,
+    "gpio.GPIO19": 19,
+    "gpio.GPIO20": 20,
+    "gpio.GPIO21": 21,
+    "gpio.GPIO22": 22,
+    "gpio.GPIO23": 23,
+    "gpio.GPIO25": 25,
+    "gpio.GPIO26": 26,
+    "gpio.GPIO27": 27,
+    "gpio.GPIO32": 32,
+    "gpio.GPIO33": 33,
+    "gpio.GPIO34": 34,
+    "gpio.GPIO35": 35,
+    "gpio.GPIO36": 36,
+    "gpio.GPIO37": 37,
+    "gpio.GPIO38": 38,
+    "gpio.GPIO39": 39
+  },
+  "gpio_matrix": {
+    "function": 2,
+    "input_only": ["gpio.GPIO34", "gpio.GPIO35", "gpio.GPIO36", "gpio.GPIO37", "gpio.GPIO38", "gpio.GPIO39"],
+    "strapping": ["gpio.GPIO0", "gpio.GPIO2", "gpio.GPIO5", "gpio.GPIO12", "gpio.GPIO15"],
+    "io": {"clock": "apb", "provider": "esp-idf.io", "contract": "device.idf-gpio@1"}
+  },
+  "interrupts": {
+    "irq.UART0": 34,
+    "irq.UART1": 35,
+    "irq.UART2": 36,
+    "irq.I2C0": 49,
+    "irq.I2C1": 50,
+    "irq.SPI2": 30,
+    "irq.SPI3": 31,
+    "irq.LEDC": 43
+  },
+  "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.SPI": 2},
+  "dma": {},
+  "timers": {
+    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
+    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
+    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
+    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1}
+  },
+  "peripherals": {
+    "uart.UART0": {
+      "contract": "device.idf-uart@1",
+      "provider": "esp-idf.io",
+      "selector": 0,
+      "clock": "apb",
+      "parameters": {"baudrate": {"min": 1200, "max": 1000000}},
+      "pinmux": {"tx": {"gpio.GPIO1": [0]}, "rx": {"gpio.GPIO3": [0]}},
+      "matrix": {"tx": "out", "rx": "in"},
+      "claims": ["irq.UART0"]
+    },
+    "uart.UART1": {
+      "contract": "device.idf-uart@1",
+      "provider": "esp-idf.io",
+      "selector": 1,
+      "clock": "apb",
+      "parameters": {"baudrate": {"min": 1200, "max": 1000000}},
+      "pinmux": {"tx": {"gpio.GPIO10": [4]}, "rx": {"gpio.GPIO9": [4]}},
+      "matrix": {"tx": "out", "rx": "in"},
+      "claims": ["irq.UART1"]
+    },
+    "uart.UART2": {
+      "contract": "device.idf-uart@1",
+      "provider": "esp-idf.io",
+      "selector": 2,
+      "clock": "apb",
+      "parameters": {"baudrate": {"min": 1200, "max": 1000000}},
+      "pinmux": {"tx": {"gpio.GPIO17": [4]}, "rx": {"gpio.GPIO16": [4]}},
+      "matrix": {"tx": "out", "rx": "in"},
+      "claims": ["irq.UART2"]
+    },
+    "i2c.I2C0": {
+      "contract": "device.idf-i2c@1",
+      "provider": "esp-idf.io",
+      "selector": 0,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 10000, "max": 400000}},
+      "pinmux": {},
+      "matrix": {"sda": "inout", "scl": "inout"},
+      "claims": ["irq.I2C0"]
+    },
+    "i2c.I2C1": {
+      "contract": "device.idf-i2c@1",
+      "provider": "esp-idf.io",
+      "selector": 1,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 10000, "max": 400000}},
+      "pinmux": {},
+      "matrix": {"sda": "inout", "scl": "inout"},
+      "claims": ["irq.I2C1"]
+    },
+    "spi.SPI2": {
+      "contract": "device.idf-spi@1",
+      "provider": "esp-idf.io",
+      "selector": 1,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 100000, "max": 10000000}},
+      "pinmux": {
+        "mosi": {"gpio.GPIO13": [1]},
+        "miso": {"gpio.GPIO12": [1]},
+        "sclk": {"gpio.GPIO14": [1]},
+        "cs": {"gpio.GPIO15": [1]}
+      },
+      "matrix": {"mosi": "out", "miso": "in", "sclk": "out", "cs": "out"},
+      "claims": ["irq.SPI2"]
+    },
+    "spi.SPI3": {
+      "contract": "device.idf-spi@1",
+      "provider": "esp-idf.io",
+      "selector": 2,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 100000, "max": 10000000}},
+      "pinmux": {
+        "mosi": {"gpio.GPIO23": [1]},
+        "miso": {"gpio.GPIO19": [1]},
+        "sclk": {"gpio.GPIO18": [1]},
+        "cs": {"gpio.GPIO5": [1]}
+      },
+      "matrix": {"mosi": "out", "miso": "in", "sclk": "out", "cs": "out"},
+      "claims": ["irq.SPI3"]
+    },
+    "pwm.LEDC0": {
+      "contract": "device.idf-pwm@1",
+      "provider": "esp-idf.io",
+      "selector": 0,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 100, "max": 50000}},
+      "pinmux": {},
+      "matrix": {"out": "out"},
+      "claims": ["timer.LEDC0"]
+    },
+    "pwm.LEDC1": {
+      "contract": "device.idf-pwm@1",
+      "provider": "esp-idf.io",
+      "selector": 1,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 100, "max": 50000}},
+      "pinmux": {},
+      "matrix": {"out": "out"},
+      "claims": ["timer.LEDC1"]
+    },
+    "pwm.LEDC2": {
+      "contract": "device.idf-pwm@1",
+      "provider": "esp-idf.io",
+      "selector": 2,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 100, "max": 50000}},
+      "pinmux": {},
+      "matrix": {"out": "out"},
+      "claims": ["timer.LEDC2"]
+    },
+    "pwm.LEDC3": {
+      "contract": "device.idf-pwm@1",
+      "provider": "esp-idf.io",
+      "selector": 3,
+      "clock": "apb",
+      "parameters": {"frequency_hz": {"min": 100, "max": 50000}},
+      "pinmux": {},
+      "matrix": {"out": "out"},
+      "claims": ["timer.LEDC3"]
+    }
+  },
+  "triggers": {}
+}

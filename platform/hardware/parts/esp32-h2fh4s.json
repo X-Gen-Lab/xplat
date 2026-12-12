@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "part",
+  "id": "esp32-h2fh4s",
+  "package": "QFN32",
+  "soc": "../socs/esp32h2.json",
+  "pins": [
+    "gpio.GPIO0",
+    "gpio.GPIO1",
+    "gpio.GPIO2",
+    "gpio.GPIO3",
+    "gpio.GPIO4",
+    "gpio.GPIO5",
+    "gpio.GPIO8",
+    "gpio.GPIO9",
+    "gpio.GPIO10",
+    "gpio.GPIO11",
+    "gpio.GPIO12",
+    "gpio.GPIO13",
+    "gpio.GPIO14",
+    "gpio.GPIO22",
+    "gpio.GPIO23",
+    "gpio.GPIO24",
+    "gpio.GPIO25",
+    "gpio.GPIO26",
+    "gpio.GPIO27"
+  ],
+  "memory": {}
+}

@@ -4,7 +4,9 @@
   "id": "esp32-s3-devkitc-1",
   "revision": "contract-v1",
   "soc": "../../socs/esp32s3.json",
-  "clocks": {"apb": 80000000},
+  "clocks": {
+    "apb": 80000000
+  },
   "routes": {
     "link": {
       "instance": "uart.UART1",
@@ -13,6 +15,16 @@
         "rx": "gpio.GPIO18"
       },
       "function": 2
+    }
+  },
+  "connectors": {
+    "j1": {
+      "10": "gpio.GPIO17",
+      "11": "gpio.GPIO18"
+    },
+    "j3": {
+      "2": "gpio.GPIO43",
+      "3": "gpio.GPIO44"
     }
   }
 }
