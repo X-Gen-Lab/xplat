@@ -126,6 +126,11 @@ def check_idf_config(plan, stage, menu):
                 "Kconfig flash size differs from board storage")
         if selected.get("CONFIG_SPIRAM") == "y":
             require(storage.get("psram_bytes", 0) > 0, "Kconfig requests PSRAM on a board without PSRAM")
+            modes = {"quad": "QUAD", "octal": "OCT", "hex": "HEX"}
+            mode = modes.get(storage.get("psram_mode"))
+            active = [bus for bus in modes.values() if selected.get("CONFIG_SPIRAM_MODE_" + bus) == "y"]
+            require(mode and active == [mode],
+                    f"PSRAM bus differs from board storage, expected CONFIG_SPIRAM_MODE_{mode}=y, got {active}")
             for size in (2, 4, 8, 16, 32, 64):
                 if selected.get(f"CONFIG_SPIRAM_TYPE_ESPPSRAM{size * 8}") == "y":
                     require(size * 1048576 == storage["psram_bytes"], "configured PSRAM density differs from module")

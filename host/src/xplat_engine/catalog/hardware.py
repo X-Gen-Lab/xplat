@@ -107,6 +107,11 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
                 and pool not in timer_ids | soc["dma"].keys() | interrupts.keys() | die_peripherals,
                 f"{where}: invalid or overlapping SDK resource pool {pool}")
         integer(capacity, 1, 65535, f"{where} {pool} capacity")
+    # Fixed blocks with no signal route or static binding are claim-only resources.
+    for block in tokens(soc.get("controllers", []), where + " controllers"):
+        require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", block)
+                and block.partition(".")[0] not in ("gpio", "clock", "timer", "dma", "irq", "trigger")
+                and block not in die_peripherals | pools.keys(), f"{where}: invalid or overlapping controller {block}")
     selectors = {}
     for peripheral, spec in obj(soc["peripherals"], where).items():
         require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", peripheral) and
@@ -216,7 +221,7 @@ def load_hardware(product_hw, target, inputs):
         part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
         require(isinstance(part["package"], str) and part["package"], f"{where}: missing part package")
     soc = read("soc", (part or board)["soc"],
-               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools", "capabilities"))
+               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools", "capabilities", "controllers"))
     core = read("core", soc["core"], ("architecture", "capabilities"))
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))

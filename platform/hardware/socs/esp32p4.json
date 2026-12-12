@@ -11,6 +11,7 @@
     "usb_otg": true,
     "mipi_csi": true,
     "mipi_dsi": true,
+    "isp": true,
     "sdmmc": true,
     "i2s": true,
     "pcnt": true,
@@ -104,7 +105,8 @@
     "irq.CSI_BRIDGE": 85,
     "irq.DSI_BRIDGE": 86,
     "irq.CSI": 87,
-    "irq.DSI": 88
+    "irq.DSI": 88,
+    "irq.ISP": 100
   },
   "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.AHB_GDMA": 3, "dma.AXI_GDMA": 3, "dma.DW_GDMA": 4},
   "dma": {},
@@ -114,6 +116,7 @@
     "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
     "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1}
   },
+  "controllers": ["usb.OTG_HS", "mipi.CSI", "mipi.DSI", "isp.ISP", "ldo.LDO3", "ldo.LDO4"],
   "peripherals": {
     "emac.EMAC0": {
       "contract": "device.idf-emac@1",
@@ -158,15 +161,6 @@
         "clk": {"gpio.GPIO43": [0]}
       },
       "claims": ["irq.SDMMC0"]
-    },
-    "usb.OTG_HS": {
-      "contract": "device.idf-usb-host@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
-    },
-    "mipi.CSI": {
-      "contract": "device.idf-csi@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
-    },
-    "mipi.DSI": {
-      "contract": "device.idf-dsi@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
     },
     "uart.UART0": {
       "contract": "device.idf-uart@1",

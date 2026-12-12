@@ -111,9 +111,14 @@ def package_constraints(model, where):
         available = visible
     if module or "storage" in board:
         storage = (module or board)["storage"]
-        fields(storage, ("flash_bytes", "psram_bytes"), (), where + " storage")
+        fields(storage, ("flash_bytes", "psram_bytes"), ("psram_mode",), where + " storage")
         integer(storage["flash_bytes"], 1, 2**63 - 1, where + " flash_bytes")
         integer(storage["psram_bytes"], 0, 2**63 - 1, where + " psram_bytes")
+        if storage["psram_bytes"]:
+            require(storage.get("psram_mode") in ("quad", "octal", "hex"),
+                    f"{where}: installed PSRAM requires psram_mode (quad, octal, hex)")
+        else:
+            require("psram_mode" not in storage, f"{where}: psram_mode without PSRAM")
         model["storage"] = storage
     _reserved_pins(board, available, restrictions, where)
     onboard = set()
