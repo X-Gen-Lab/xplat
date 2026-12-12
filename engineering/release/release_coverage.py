@@ -14,12 +14,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 MIN_PERCENT = 90
 PYTHON_MODULES = tuple("host/src/xplat_engine/" + name + ".py" for name in (
-    "catalog/hardware", "catalog/modules", "model/device_binding", "model/hardware", "model/modules",
+    "catalog/hardware", "catalog/modules", "catalog/pinmux", "model/device_binding", "model/hardware", "model/modules",
     "resolver/__init__", "resolver/capabilities", "resolver/device_binding", "resolver/devices",
     "resolver/resource_claims"))
 PYTHON_TESTS = ("tests/host/test_composition.py", "tests/host/test_engine_ir.py",
                 "tests/device/test_hardware_composition.py", "tests/qualification/test_v03_coverage_cases.py",
-                "tests/device/test_sdk_extensions.py")
+                "tests/device/test_sdk_extensions.py", "tests/device/test_matrix.py", "tests/device/test_idf_console.py",
+                "tests/device/test_esp_onboard.py", "tests/device/test_esp_services.py")
 C_SOURCES = ("platform/components/adapters/link-v1/src/xplat_link.c", "platform/components/link.session/src/session.c",
              "platform/components/adapters/link-v1/src/link_packet.c", "platform/components/link.session/src/link_work.c", "platform/components/stream-transfer/src/xp_transfer.c")
 C_CONTRACTS = {
