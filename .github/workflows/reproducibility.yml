@@ -14,23 +14,61 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      run: ${{ steps.impact.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: impact
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          run=true
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BASE" =~ ^[a-f0-9]{40}$ ]] &&
+             git merge-base --is-ancestor "$BASE" HEAD &&
+             git diff --quiet "$BASE" HEAD -- . ':(exclude)README.md' ':(exclude)docs/**/*.md' &&
+             git diff --quiet "$BASE" HEAD -- docs/releases docs/specifications docs/guides; then
+            run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
   first:
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
     uses: ./.github/workflows/rebuild-targets.yml
     with:
       builder: first
       publish_bundle: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
   second:
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
     uses: ./.github/workflows/rebuild-targets.yml
     with:
       builder: second
   compare:
     name: Compare independent firmware locks and bytes
-    needs: [first, second]
+    needs: [scope, first, second]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
+      - name: Require a resolved rebuild scope
+        env:
+          STATUS: ${{ needs.scope.result }}
+          RUN: ${{ needs.scope.outputs.run }}
+        run: |
+          [[ "$STATUS" == success && "$RUN" =~ ^(true|false)$ ]]
+          if [[ "$RUN" == false ]]; then
+            [[ "$GITHUB_EVENT_NAME" == pull_request ]]
+            echo 'Documentation-only PR. No rebuild receipt was issued.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Require identical target inventories from both runners
+        if: needs.scope.outputs.run == 'true'
         shell: bash
         env:
           FIRST_STATUS: ${{ needs.first.result }}
@@ -54,6 +92,7 @@ jobs:
             > "$RUNNER_TEMP/builders.json"
           echo "Independent builders reproduced all candidate assets. SHA256SUMS digest: $SUMS_FIRST" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve both independent inventory digests
+        if: needs.scope.outputs.run == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: xplat-independent-rebuild

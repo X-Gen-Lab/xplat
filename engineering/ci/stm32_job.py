@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
-from engineering.ci.impact import git
+from engineering.ci.impact import compatibility, git
 from engineering.ci.stm32_matrix import read
 from xplat_engine.infrastructure.files import encoded, require, sha
 from xplat_engine.model.sdk_manifest import read_catalog
@@ -63,7 +63,8 @@ def execute(row, out, cache, offline):
     (reports / "matrix.json").write_bytes(encoded(report))
     for project, name in row["devices"].items():
         file = (ROOT / project).resolve(strict=True)
-        require(file.is_relative_to(ROOT / "tests/device") and read(file)["target"] == name and name in row["targets"],
+        declared = {read(file)["target"]} | compatibility().get(project, set())
+        require(file.is_relative_to(ROOT / "tests/device") and name in declared and name in row["targets"],
                 "unplanned device project")
         model = name in read(file).get("tests", {})
         case = "device-" + file.parent.name + "-" + file.stem

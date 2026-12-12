@@ -11,6 +11,19 @@ from engineering.ci.stm32_job import verify
 
 
 class ImpactTests(unittest.TestCase):
+    def test_implicit_port_archive_and_shared_hal_consumer(self):
+        result = select(["platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"])
+        rows = result["matrix"]["include"]
+        self.assertFalse(result["full"])
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(sum(r["qemu"] for r in rows), 1)
+        self.assertIn("stm32-robot-controller", result["products"])
+        self.assertTrue(all(n.endswith("-freertos") for row in rows for n in row["targets"]))
+        result = select(["platform/providers/device/cube-serial/src/serial.c"])
+        rows = result["matrix"]["include"]
+        self.assertEqual(len(rows), 6)
+        self.assertTrue(all("tests/device/serial/project.json" in r["devices"] for r in rows))
+
     def test_board_and_indirect_core_consumers(self):
         result = select(["platform/hardware/boards/stm32f407vg-ref/contract-v1.json"])
         self.assertFalse(result["full"], result["reasons"])

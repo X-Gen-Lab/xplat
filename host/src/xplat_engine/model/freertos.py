@@ -4,6 +4,7 @@ from xplat_engine.model.manifest import ProjectError, strings
 
 # FreeRTOS V11.1.0 GCC ARM_CM4F/port.c also serves later M7 revisions.
 # r0p0 and r0p1 need the separate GCC ARM_CM7 workaround for erratum 837070.
+KERNEL_FILE = "@xplat/platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz"
 _PORTS = {
     "cortex-m0plus": ("ARM_CM0", None),
     "cortex-m3": ("ARM_CM3", None),
@@ -73,7 +74,7 @@ def cortex_kernel(cpu, abi, *, mpu=False, trustzone=False, revision=None):
         headers.append(prefix + "portmacrocommon.h")
     return {
         "id": "freertos-kernel",
-        "file": "@xplat/platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz",
+        "file": KERNEL_FILE,
         "sha256": "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea",
         "prefix": "FreeRTOS-Kernel-dbf70559b27d39c1fdb68dfb9a32140b6a6777a0",
         "sources": sources,

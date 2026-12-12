@@ -16,6 +16,7 @@ from engineering.ci.stm32_matrix import TARGETS, read, scenarios
 from xplat_engine.catalog.hardware import load_hardware
 from xplat_engine.infrastructure.files import encoded, require, sha
 from xplat_engine.model.manifest import Inputs
+from xplat_engine.model.freertos import KERNEL_FILE
 from xplat_engine.model.native_sdk import release_name
 from xplat_engine.model.sdk_manifest import read_catalog
 
@@ -56,6 +57,8 @@ def dependencies(file, document, name):
             source(owner, package["file"])
 
     sources(file, document)
+    if document.get("source_sdk") and document.get("domain") == "freertos":
+        source(file, KERNEL_FILE)
     for value in document.get("cube", {}).get("files", []):
         source(file, value)
     for reference in document.get("manifests", []):
@@ -71,6 +74,11 @@ def dependencies(file, document, name):
     if "profile" in document:
         source(file, f"@xplat/platform/profiles/{document['profile']}.json")
     return paths
+
+
+def compatibility():
+    """Also compile the common serial consumer against every supported Cube HAL generation."""
+    return {"tests/device/serial/project.json": {n for n, t in TARGETS.items() if t["domain"] == "bare"}}
 
 
 def graph(targets, products):
@@ -90,6 +98,9 @@ def graph(targets, products):
             folder = ROOT / "examples/stm32"
             for case, project in scenarios(name, folder):
                 consumers[folder / project].add(name)
+
+    for project, names in compatibility().items():
+        consumers[ROOT / project].update(names)
 
     for file, product in products.items():
         for image in product["images"]:
@@ -189,6 +200,10 @@ def select(changes):
                 if name in read(ROOT / "examples/stm32" / project).get("tests", {}):
                     models.append(case)
         devices = {path: target for path, target in device_projects.items() if target in names}
+        for project, supported in compatibility().items():
+            for name in supported.intersection(names):
+                require(project not in devices or devices[project] == name, "ambiguous compatibility consumer")
+                devices[project] = name
         cpu_models = not scheduled_runtime and any(TARGETS[name]["domain"] == "freertos" for name in names)
         scheduled_runtime |= cpu_models
         rows.append(dict(sdk=sdk, targets=names, cases=work, models=models, devices=devices, qemu=cpu_models,
