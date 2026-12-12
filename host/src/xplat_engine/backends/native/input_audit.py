@@ -110,10 +110,36 @@ def configuration_inputs(build_dir, project, sdk, idf):
     return inputs
 
 
+def managed_exports(plan, stage, build_dir):
+    """Use the public include roots actually exported by each vendor CMake registration."""
+    managed = plan.get("esp_idf", {}).get("managed", {})
+    if not managed:
+        return {}
+    rows = json.loads((build_dir / "project_description.json").read_bytes())["build_component_info"]
+    public = {}
+    for name, part in managed.items():
+        row = rows[name]
+        roots = row.get("include_dirs")
+        require(isinstance(roots, list) and all(isinstance(path, str) and path for path in roots),
+                f"missing public include declaration: {name}")
+        public[name] = set()
+        folder = (stage / part["root"]).resolve()
+        wrapper = stage / "native-project/components" / name
+        for entry in roots:
+            # Managed components have a generated CMake wrapper with symlinks
+            # back to the unchanged vendor payload, including private headers.
+            path = (wrapper / entry).resolve()
+            if path == wrapper:
+                path = folder
+            require(path.is_relative_to(folder) and path.is_dir(), f"managed include escapes {name}: {entry}")
+            public[name].add(path)
+    return public
+
+
 def audit_includes(plan, stage, tools, build_dir, units, env):
     # Ninja records dependencies from the actual compiler invocations. The SDK
     # owns native-generated sources. Component headers must be in the frozen IR.
-    allowed = compiler_inputs(plan, stage)
+    allowed = compiler_inputs(plan, stage, managed_exports=managed_exports(plan, stage, build_dir))
     for obj, source in units.items():
         deps = subprocess.check_output([tools["ninja"], "-C", build_dir, "-t", "deps", obj], text=True, env=env)
         require("#deps" in deps and "deps not found" not in deps, f"missing native compiler dependencies for {source}")
