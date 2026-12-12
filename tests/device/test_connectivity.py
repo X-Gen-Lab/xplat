@@ -17,4 +17,5 @@ class ConnectionTests(unittest.TestCase):
                             "-I", MODULE / "include", MODULE / "src/connection.c",
                             MODULE / "tests/lifecycle.c", "-o", binary], check=True)
             observed = subprocess.check_output([binary], text=True, timeout=5)
+            self.assertIn("12 host sessions, 120000 connect / loss / retry cycles passed", observed)
             self.assertIn("late completion / cancellation passed", observed)

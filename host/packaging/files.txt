@@ -476,6 +476,7 @@ products/esp-robot-gateway/tests/network.json
 products/esp-robot-gateway/tests/network/component.json
 products/esp-robot-gateway/tests/network/lifecycle.c
 products/esp-robot-gateway/tests/network/sdkconfig.defaults
+products/esp-robot-gateway/tests/network_soak.py
 products/esp-robot-gateway/tests/nvs.py
 products/esp-robot-gateway/tests/openeth/README.md
 products/esp-robot-gateway/tests/openeth/openeth.c

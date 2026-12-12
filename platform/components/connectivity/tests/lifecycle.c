@@ -2,7 +2,32 @@
 #include <assert.h>
 #include <stdio.h>
 
+/* Drive many reconnects without yielding the same owner or resetting the
+ * synthetic monotonic clock. The host test covers only policy and counters. */
+static void repeated_sessions(void) {
+    xp_connection link = {0};
+    uint32_t now = UINT32_MAX - 100;
+    for (unsigned session = 0; session < 12; ++session) {
+        assert(xp_connection_init(&link, 200, 4, 32));
+        assert(!link.failures && !link.connects && !link.token);
+        for (unsigned i = 0; i < 10000; ++i) {
+            uint32_t token = xp_connection_step(&link, now);
+            assert(token && !xp_connection_ready(&link, token - 1, now));
+            assert(xp_connection_ready(&link, token, now + 1));
+            assert(xp_connection_lost(&link, token, now + 2, 23));
+            assert(!xp_connection_step(&link, now + 5));
+            assert(link.delay_ms == 4 && link.error == 23);
+            now += 6;
+        }
+        assert(link.connects == 10000 && link.failures == 10000);
+        xp_connection_cancel(&link);
+        assert(!xp_connection_step(&link, now));
+    }
+    puts("12 host sessions, 120000 connect / loss / retry cycles passed");
+}
+
 int main(void) {
+    repeated_sessions();
     assert(!xp_endpoint_valid(NULL, false));
     assert(xp_endpoint_valid("localHost", false));
     assert(xp_endpoint_valid("a-b.c2", false));

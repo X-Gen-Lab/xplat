@@ -9,7 +9,7 @@ def check(condition, problem):
         raise RuntimeError(problem)
 
 
-def check_generation(folder, source_hash):
+def check_generation(folder, source_hash, *, source="project/gateway/gateway.c"):
     """Check file consistency of a trusted local XPlat build before use."""
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check(manifest["format"] == "xplat-build-image-v2", "unexpected image format")
@@ -20,7 +20,7 @@ def check_generation(folder, source_hash):
         check(file.name == name and not file.is_symlink() and sha256(file.read_bytes()).hexdigest() == expected,
               f"invalid image member {name}")
     ir = json.loads((folder / "build-ir.json").read_bytes())
-    check(ir["inputs"]["project/gateway/gateway.c"] == source_hash, "different gateway source")
+    check(ir["inputs"][source] == source_hash, f"different input {source}")
     return manifest["files"]["app.elf"]
 
 
