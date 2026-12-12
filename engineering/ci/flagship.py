@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
+from engineering.release.esp_consumers import RUNTIME, runtime_marker
 from engineering.release.esp_delivery import assemble, gateway_archive, managed_members, verify
 from engineering.release.esp_matrix import PROJECTS, checkout_id, git
 from engineering.release.release_layout import Source
@@ -43,17 +44,13 @@ def prepare(src, out, args, run):
 def runtime(src, out, cli, run):
     rows = {}
     project = ROOT / "examples/native/esp-runtime/project.json"
-    for target, cores in (("esp32c3-idf", 1), ("esp32s3-idf55", 2)):
+    for target, cores in RUNTIME.items():
         directory = out / "runtime" / target
         args = ["--project", project, "--target", target, "--out-dir", directory]
         run("runtime-" + target, [cli, "test", *args])
         run("verify-" + target, [cli, "verify", "--require-test", *args])
         image, report, _ = tested_image(directory)
-        marker = report["observations"][0]["console"]
-        match = re.fullmatch(r"XPLAT PASS runtime cores=(\d+) min_free_stack_bytes=(\d+) min_heap=(\d+) "
-                             r"reuses=(\d+) heap_before=(\d+) heap_after=(\d+)", marker)
-        require(match and int(match[1]) == cores and min(map(int, match.groups())) > 0 and int(match[4]) >= 32
-                and int(match[6]) >= int(match[5]), f"{target}: failed lifecycle or heap check")
+        runtime_marker(report, cores)
         rows[target] = {"test": report, "files": document((image / "manifest.json").read_bytes())["files"]}
     (out / "runtime/result.json").write_bytes(encoded({"commit": src.commit, "images": rows}))
 

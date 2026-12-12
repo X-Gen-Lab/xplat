@@ -13,17 +13,11 @@ if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
 from engineering.quality.check_idf_sdk import clean_source
+from engineering.release.esp_consumers import OBSERVATIONS
 from engineering.release.esp_delivery import managed_members
 from engineering.release.release_matrix import digest, document, encoded, require
 from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.model.native_sdk import installation_for
-
-OBSERVATIONS = {
-    "managed-qr": ("XPLAT PASS enrollment QR width=25", ["esp_qrcode_generate", "qrcodegen_encodeText"]),
-    "managed-touch": ("XPLAT PASS touch invalid IO rejected before transfer",
-                      ["esp_lcd_touch_new_i2c_ft5x06", "esp_lcd_touch_register_interrupt_callback"]),
-}
-
 
 def check_wheel(src, executable, env, cwd):
     """Check the installed code and platform against this clean source revision."""

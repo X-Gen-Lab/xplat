@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
+from engineering.release.esp_consumers import CMAKE_OUTPUTS, normalized_map
 from engineering.release.esp_delivery import archive, component_members
 from engineering.release.rc_inventory import relative
 from engineering.release.release_layout import Source
@@ -81,17 +82,10 @@ def build_consumer(src, out, target, jobs, supplied):
     require(set(symbols) <= {line.split()[-1] for line in listing.splitlines() if line.split()},
             "linked ELF lacks component definitions")
     tools["observed"].verify()
-    files = ["xplat_consumer.elf", "xplat_consumer.bin", "xplat_consumer.map", "bootloader/bootloader.bin",
-             "partition_table/partition-table.bin", "config/sdkconfig.h"]
-    # Keep the raw map digest alongside a second comparison with only the two
-    # machine-local prefixes replaced. No address or object name is discarded.
-    normalized = (build / "xplat_consumer.map").read_bytes()
-    for path, alias in ((out, b"/WORK"), (tools["sdk"].parent, b"/SDK")):
-        normalized = normalized.replace(str(path).encode() + b"/", alias + b"/")
     result = {"schema": 1, "commit": src.commit, "target": target, "level": "external-idf-build",
               "archive": package.name, "sha256": digest(package), "tools": record, "symbols": symbols,
-              "normalized_map_sha256": sha(normalized), "units": units,
-              "files": {name: digest(build / name) for name in files}}
+              "normalized_map_sha256": normalized_map(out), "units": units,
+              "files": {name: digest(build / name) for name in CMAKE_OUTPUTS}}
     (out / "result.json").write_bytes(encoded(result))
     print(f"{digest(package)}  {package}")
 

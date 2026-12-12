@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
+from engineering.release.esp_consumers import check_component_pair, compare_consumers, model_pair, validate_models
 from engineering.release.esp_matrix import PROJECTS, execution, measure, record, targets
 from engineering.release.rc_inventory import relative
 from engineering.release.release_layout import Source
@@ -242,26 +243,6 @@ def gateway_archive(side, version):
     return side / "product/verified" / f"esp-robot-gateway-{version}.zip"
 
 
-def compare_consumers(src, paths):
-    """Preserve original MAPs' hashes. Only the two documented root prefixes can vary."""
-    evidence, normalized = [], []
-    for side in paths:
-        result = document((side / "component/result.json").read_bytes())
-        require(result["commit"] == src.commit and result["level"] == "external-idf-build" and
-                result["sha256"] == digest(side / "component" / relative(result["archive"])),
-                "different external component consumer")
-        for name, expected in result["files"].items():
-            binary = side / "component/build" / relative(name)
-            require(digest(binary) == expected and not (paths[0] / "component/build" / name).samefile(
-                    paths[1] / "component/build" / name), "changed or shared CMake output")
-        evidence.append(result)
-        files = dict(result["files"])
-        files.pop("xplat_consumer.map")
-        normalized.append(dict(result, files=files))
-    require(normalized[0] == normalized[1], "different external CMake builds")
-    return sorted(evidence, key=encoded)
-
-
 def collect(src, first, second):
     proof, firmware = {}, {}
     for project in ("gateway", "family"):
@@ -273,10 +254,7 @@ def collect(src, first, second):
         firmware.update({prefix + k: v for k, v in members.items()})
     proof["component.json"] = encoded(compare_consumers(src, (first, second)))
     for name in ("managed", "runtime"):
-        data = (first / name / "result.json").read_bytes()
-        require(document(data)["commit"] == src.commit and data == (second / name / "result.json").read_bytes(),
-                f"{name}: independent results differ")
-        proof[name + ".json"] = data
+        proof[name + ".json"] = encoded(model_pair(src, name, (first, second)))
     return proof, firmware
 
 
@@ -285,10 +263,9 @@ def check_archived(src, proof, firmware, component_digest):
                 "attempts.json", "matrix.json", "family/attempts.json", "family/matrix.json"}
     require(set(proof) == required, "incomplete ESP evidence archive")
     components = document(proof["component.json"])
-    require(len(components) == 2 and all(row["commit"] == src.commit and row["sha256"] == component_digest
-            for row in components), "different component SDK evidence")
+    check_component_pair(src, components, component_digest)
     for name in ("managed", "runtime"):
-        require(document(proof[name + ".json"])["commit"] == src.commit, "wrong consumer source")
+        validate_models(src, name, document(proof[name + ".json"]))
     checkouts, files = None, set()
     with tempfile.TemporaryDirectory() as tmp:
         for project in ("gateway", "family"):

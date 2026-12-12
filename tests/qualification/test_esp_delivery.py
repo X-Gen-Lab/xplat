@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from engineering.release.esp_consumers import normalized_map, runtime_marker
 from engineering.release.esp_matrix import check_flash_settings
 from engineering.release.esp_delivery import (
     archive, check_attempts, cold_builds, distinct_outputs, firmware_members, read_zip, sha, targets,
@@ -76,6 +77,28 @@ class ESPDelivery(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "SPI settings"):
                 altered = {**flash, "flash_settings": {**flash["flash_settings"], field: value}}
                 check_flash_settings(config, altered, None, "robot.esp")
+
+    def test_component_maps_only_normalize_local_roots(self):
+        for side in ("A", "B"):
+            root = self.base / side
+            build = root / "build"
+            build.mkdir(parents=True)
+            (build / "project_description.json").write_text('{"idf_path":"/opt/sdk/esp-idf"}')
+            (build / "xplat_consumer.map").write_text(f"{root}/build/one.o /opt/sdk/tool/lib.a xplat_link_init")
+        expected = normalized_map(self.base / "A")
+        self.assertEqual(expected, normalized_map(self.base / "B"))
+        changed = self.base / "B/build/xplat_consumer.map"
+        changed.write_text(changed.read_text().replace("xplat_link_init", "different"))
+        self.assertNotEqual(expected, normalized_map(self.base / "B"))
+
+    def test_runtime_preserves_independent_watermarks_but_rejects_leaks(self):
+        def capture(remaining, minimum):
+            line = f"XPLAT PASS runtime cores=2 min_free_stack_bytes=3248 min_heap={minimum} reuses=32 "
+            return {"observations": [{"console": line + f"heap_before=2000 heap_after={remaining}"}]}
+        self.assertEqual(runtime_marker(capture(2000, 1000), 2), runtime_marker(capture(2000, 984), 2))
+        for report in (capture(1999, 1000), capture(2000, 0)):
+            with self.assertRaisesRegex(ValueError, "lifecycle"):
+                runtime_marker(report, 2)
 
     def test_stable_archive_and_drift(self):
         image = self.base / "example/current"
