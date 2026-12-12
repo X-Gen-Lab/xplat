@@ -28,7 +28,7 @@ Host 对声明、目标能力、源文件集合、资源申请和发布事务负
 
 工程可以通过 `esp_idf.overrides` 精确列出要改变的功能默认值。缺少相应冲突、重复列出、覆盖物理约束或其他层间冲突都会失败。即使 SoC 或板约束恰好与 SDK 基线相同也保持约束。SDK 配置后通过 kconfig_menus.json 比对已知符号，再与实际 sdkconfig 逐个比较。符号从未定义和符号已定义但因依赖关闭而缺省分别处理。Zephyr 使用原生 Kconfig 文件及有效值核对，不借用 IDF 的菜单。
 
-提供 `esp_idf.partitions` 时生成固定文件名 partitions.csv，同时要求自定义分区开关和文件名一致。固件起始地址、控制台、Flash 容量和已启用的 PSRAM 总线需与板级事实相符。分区样例见[网关分区表](../../products/esp-robot-gateway/partitions.csv)。
+提供 `esp_idf.partitions` 时生成固定文件名 partitions.csv，同时要求自定义分区开关和文件名一致。固件起始地址、控制台、Flash 容量和已启用的 PSRAM 总线需与板级事实相符。在最小 IDF 组件集合中，使用 SPIRAM 前将 esp_psram 加入使用模块的 priv_requires，否则菜单中可能没有该符号。分区样例见[网关分区表](../../products/esp-robot-gateway/partitions.csv)。
 
 ## 固件工件与计量
 

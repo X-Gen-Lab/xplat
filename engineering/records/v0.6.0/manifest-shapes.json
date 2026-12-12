@@ -1,0 +1,98 @@
+{
+  "control": {
+    "vendor": {
+      "manifest": "{\"name\":\"main\",\"dependencies\":{\"espressif/qrcode\":\"==0.2.0\"}}",
+      "hash": "593e6b3af365ecde5e7b9ecd9bfc6fa57c43621861b9a26edb21b28833f0094f",
+      "direct": [
+        "espressif/qrcode"
+      ],
+      "requirements": [
+        [
+          "espressif/qrcode",
+          "==0.2.0"
+        ]
+      ]
+    },
+    "resolve": 0
+  },
+  "short-name": {
+    "vendor": {
+      "manifest": "{\"name\":\"main\",\"dependencies\":{\"qrcode\":\"==0.2.0\"}}",
+      "hash": "1ea2451afefe575094df24ae57927f48d20ec93e76ba554f3c37807f7ea99491",
+      "direct": [
+        "espressif/qrcode"
+      ],
+      "requirements": [
+        [
+          "espressif/qrcode",
+          "==0.2.0"
+        ]
+      ]
+    },
+    "resolve": 0
+  },
+  "dict": {
+    "vendor": {
+      "manifest": "{\"name\":\"main\",\"dependencies\":{\"espressif/qrcode\":{\"version\":\"==0.2.0\"}}}",
+      "hash": "bcbdfad2735fcd72172971f4029eb53b11e7aa55ce2e44dc33a8c9867e583f40",
+      "direct": [
+        "espressif/qrcode"
+      ],
+      "requirements": [
+        [
+          "espressif/qrcode",
+          "==0.2.0"
+        ]
+      ]
+    },
+    "resolve": 0
+  },
+  "public-last": {
+    "vendor": {
+      "manifest": "{\"name\":\"main\",\"dependencies\":{\"espressif/qrcode\":{\"version\":\"==0.2.0\",\"public\":true}}}",
+      "hash": "17ee5b0ed82bc970361161b942cfa9cdf77e30cf35aab62b50e02204bcba0181",
+      "direct": [
+        "espressif/qrcode"
+      ],
+      "requirements": [
+        [
+          "espressif/qrcode",
+          "==0.2.0"
+        ]
+      ]
+    },
+    "resolve": 0
+  },
+  "public-first": {
+    "vendor": {
+      "manifest": "{\"name\":\"main\",\"dependencies\":{\"espressif/qrcode\":{\"version\":\"==0.2.0\",\"public\":true}}}",
+      "hash": "17ee5b0ed82bc970361161b942cfa9cdf77e30cf35aab62b50e02204bcba0181",
+      "direct": [
+        "espressif/qrcode"
+      ],
+      "requirements": [
+        [
+          "espressif/qrcode",
+          "==0.2.0"
+        ]
+      ]
+    },
+    "resolve": 0
+  },
+  "described": {
+    "vendor": {
+      "manifest": "{\"name\":\"main\",\"description\":\"Enrollment\",\"dependencies\":{\"espressif/qrcode\":\"==0.2.0\"}}",
+      "hash": "138d8ebe32ebf013648348a53c210d805543c2cce897cabc249caf025510c00f",
+      "direct": [
+        "espressif/qrcode"
+      ],
+      "requirements": [
+        [
+          "espressif/qrcode",
+          "==0.2.0"
+        ]
+      ]
+    },
+    "resolve": 0
+  }
+}

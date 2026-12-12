@@ -135,3 +135,20 @@ class ComponentPlan(unittest.TestCase):
         (self.root / "native-project/sdkconfig").write_text("")
         with self.assertRaisesRegex(ValueError, "unknown Kconfig symbol"):
             check_idf_config(plan, self.root, [])
+
+    def test_vendor_public_dependency_key_order_is_not_semantic(self):
+        from xplat_engine.model.idf import _project_requirements
+        # IDF 5.5.6 ManifestManager and ProjectRequirements for both requests.
+        solution = dict(manifest_hash="17ee5b0ed82bc970361161b942cfa9cdf77e30cf35aab62b50e02204bcba0181",
+                        direct_dependencies=["espressif/qrcode"])
+        rows = {"espressif/qrcode": dict(version="0.2.0")}
+        request = self.root / "request.json"
+        for constraint in [dict(public=True, version="==0.2.0"), dict(version="==0.2.0", public=True)]:
+            request.write_text(json.dumps({"dependencies": {"espressif/qrcode": constraint}}))
+            _project_requirements(request, solution, rows)
+            with self.assertRaisesRegex(ValueError, "direct edges"):
+                _project_requirements(request, dict(solution, direct_dependencies=[]), rows)
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            _project_requirements(request, dict(solution, manifest_hash="0" * 64), rows)
+        with self.assertRaisesRegex(ValueError, "version mismatch"):
+            _project_requirements(request, solution, {"espressif/qrcode": dict(version="0.3.0")})

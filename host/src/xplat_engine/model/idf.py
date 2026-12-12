@@ -27,11 +27,24 @@ def _hash_object(value):
 
 def _project_requirements(path, lock, rows):
     request = read_document(path)
-    fields(request, {"dependencies"}, path)
+    metadata = ("version", "targets", "maintainers", "description", "license", "tags", "url",
+                "repository", "documentation", "issues", "discussion")
+    fields(request, {"dependencies"}, path, metadata)
     require(isinstance(request["dependencies"], dict), "expected a dependency table")
+    # IDF serializes declared model fields in definition order and keeps
+    # dependency map keys in declaration order. Never sort component names.
+    ordered = {"name": "main", **{key: request[key] for key in metadata[:6] if key in request}}
+    deps = ordered["dependencies"] = {}
+    for key, value in request["dependencies"].items():
+        if isinstance(value, dict):
+            options = ("version", "public", "registry_url", "require")
+            fields(value, {"version"}, key, options[1:])
+            value = {field: value[field] for field in options if field in value}
+        deps[key] = value
+    ordered.update({key: request[key] for key in metadata[6:] if key in request})
     # ManifestManager(path, "main") adds the component name. ProjectRequirements
     # hashes the sorted list of manifest digests. This adapter has one requester.
-    manifest = json.dumps({"name": "main", **request}, ensure_ascii=False, separators=(",", ":"))
+    manifest = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
     require(_hash_object([_hash_object(manifest)]) == lock["manifest_hash"],
             "Component Manager manifest hash mismatch")
     direct = set()
