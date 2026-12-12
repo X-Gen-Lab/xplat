@@ -394,6 +394,9 @@ platform/targets/g474-bare.json
 platform/targets/g474-freertos.json
 platform/targets/host.json
 platform/targets/zephyr-native.json
+products/esp-robot-gateway/compact.json
+products/esp-robot-gateway/compact/component.json
+products/esp-robot-gateway/compact/receive.c
 products/esp-robot-gateway/gateway/component.json
 products/esp-robot-gateway/gateway/contract.c
 products/esp-robot-gateway/gateway/gateway.c
@@ -410,9 +413,12 @@ products/esp-robot-gateway/peer/component.json
 products/esp-robot-gateway/peer/main.c
 products/esp-robot-gateway/peer/transport.c
 products/esp-robot-gateway/peer/transport.h
+products/esp-robot-gateway/peer/transport.json
 products/esp-robot-gateway/product.json
 products/esp-robot-gateway/project.json
 products/esp-robot-gateway/sdkconfig.defaults
+products/esp-robot-gateway/tests/boot_host.py
+products/esp-robot-gateway/tests/compact.py
 products/robot-lab/README.md
 products/robot-lab/product.json
 tests/vectors/link-v1.json
