@@ -101,15 +101,17 @@ class EspConsumerTests(unittest.TestCase):
         board = json.loads((ROOT / "platform/hardware/boards/esp32-c5-devkitc-1/v1.2.json").read_bytes())
         board["module"] = "@xplat/platform/hardware/modules/esp32-c5-wroom-1-n8r8.json"
         self.project["hardware"]["board"] = "board.json"
-        for frequency in (40000000, None):
-            with self.subTest(xtal=frequency):
-                if frequency:
-                    board["clocks"]["xtal"] = frequency
-                else:
-                    del board["clocks"]["xtal"]
-                self.save("board.json", board)
-                with self.assertRaisesRegex(ValueError, "esp32-c5-devkitc-1@v1.2.*xtal.*esp32-c5-wroom.*48000000"):
-                    self.solve("esp32c5-idf")
+        # The module provides the crystal. The independent board bus stays at 40 MHz.
+        self.assertEqual(board["clocks"], {"apb": 40000000})
+        for clocks in ({"apb": 40000000}, {"apb": 40000000, "xtal": 48000000}):
+            with self.subTest(clocks=clocks):
+                self.save("board.json", dict(board, clocks=clocks))
+                plan = self.solve("esp32c5-idf")
+                self.assertEqual(plan["hardware"]["clocks"], {"apb": 40000000, "xtal": 48000000})
+        board["clocks"]["xtal"] = 40000000
+        self.save("board.json", board)
+        with self.assertRaisesRegex(ValueError, "esp32-c5-devkitc-1@v1.2.*xtal.*esp32-c5-wroom.*48000000"):
+            self.solve("esp32c5-idf")
 
     def test_external_c6_is_not_a_native_radio_or_a_source_of_free_pads(self):
         plan = self.solve("esp32p4-idf")

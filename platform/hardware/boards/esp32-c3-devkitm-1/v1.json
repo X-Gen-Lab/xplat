@@ -4,7 +4,7 @@
   "id": "esp32-c3-devkitm-1",
   "revision": "v1",
   "module": "../../modules/esp32-c3-mini-1-n4.json",
-  "clocks": {"apb": 80000000, "xtal": 40000000},
+  "clocks": {"apb": 80000000},
   "connectors": {
     "j1": {
       "4": "gpio.GPIO2",

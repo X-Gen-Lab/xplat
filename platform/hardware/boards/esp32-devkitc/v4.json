@@ -4,7 +4,7 @@
   "id": "esp32-devkitc",
   "revision": "v4",
   "module": "../../modules/esp32-wroom-32e-n4.json",
-  "clocks": {"apb": 80000000, "xtal": 40000000},
+  "clocks": {"apb": 80000000},
   "connectors": {
     "j2": {
       "3": "gpio.GPIO36",

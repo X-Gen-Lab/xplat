@@ -59,6 +59,16 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(self.solve()["hardware"]["storage"]["flash_bytes"], 8388608)
         self.assertNotEqual(previous, self.inputs.digests["project/module.json"])
 
+    def test_module_fixed_clocks_obey_soc_constraints(self):
+        self.module["clocks"] = {"xtal": 26000000}
+        with self.assertRaisesRegex(ValueError, "unknown clock xtal"):
+            self.solve()
+        self.soc["clocks"]["xtal"] = {"max_hz": 24000000}
+        with self.assertRaisesRegex(ValueError, "xtal.*24000000"):
+            self.solve()
+        self.soc["clocks"]["xtal"]["max_hz"] = 40000000
+        self.assertEqual(self.solve()["hardware"]["clocks"], {"bus": 1000000, "xtal": 26000000})
+
     def test_claims_also_obey_visibility_and_implicit_resources(self):
         for resource, owner in [("irq.UART", "peer"), ("gpio.P3", "connector"),
                                 ("gpio.P4", "flash"), ("dma.DMA", "sdk")]:

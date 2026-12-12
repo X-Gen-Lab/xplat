@@ -4,7 +4,7 @@
   "id": "esp8684-devkitm-1",
   "revision": "v1.1",
   "module": "../../modules/esp8684-mini-1-h4x.json",
-  "clocks": {"apb": 40000000, "xtal": 26000000},
+  "clocks": {"apb": 40000000},
   "connectors": {
     "j1": {
       "4": "gpio.GPIO2",

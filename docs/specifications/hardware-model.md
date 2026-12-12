@@ -6,7 +6,7 @@ Architecture 登记 ISA、字节顺序、位宽和地址空间。Core 描述计�
 
 Target 选择执行域、ABI、编译器、Backend、Provider 及模型执行器。Product 申请逻辑设备和共享资源。Resolver 跟踪参与解析的每一份输入，汇总各层标识和 ABI 能力。选用 ESP-IDF 时，SDK 的目标芯片必须与 SoC 一致。
 
-同一板只引用 `module`、`part`、`soc` 之一。如果模组提供固定时钟，`module.clocks` 按 Hz 记录频率。板上的同名时钟必须存在且频率相同。存储由最接近装配的单个层级声明，容量使用字节，`psram_bytes` 为正时需要 `psram_mode`。同一芯片可以配不同容量和走线。具体板型、资料出处、SDK 核对命令和仓外板示例见 [ESP 参考板指南](../guides/esp-hardware.md)。
+同一板只引用 `module`、`part`、`soc` 之一。如果模组提供固定时钟，`module.clocks` 按 Hz 记录频率。板卡自动继承模组提供的时钟。如果保留旧板描述中的同名字段，频率必须相同。独立的板级振荡源由 Board 声明。两类时钟都受 SoC 频率上限约束。存储由最接近装配的单个层级声明，容量使用字节，`psram_bytes` 为正时需要 `psram_mode`。同一芯片可以配不同容量和走线。具体板型、资料出处、SDK 核对命令和仓外板示例见 [ESP 参考板指南](../guides/esp-hardware.md)。
 
 ## 信号、引脚与硬接线
 

@@ -34,7 +34,7 @@ PYTHONPATH=host/src python3 -m unittest tests.device.test_esp_hardware tests.dev
 
 核对器读取 [SUPPORTED_TARGETS][targets]，检查 SDK 提交及相关已跟踪文件，再用真实头文件编译静态断言。范围涵盖核心数量、FPU、外设能力、GPIO 有效掩码和输出掩码、USB 差分对、UART/SPI 固定功能、中断源、计时器和 DMA 容量，以及 P4 RMII 与 SDMMC 的固定引脚。引脚排针与模组容量另据上表人工核对。
 
-[目标编译选项][march]把 ESP32、S2、S3 交给 Xtensa 工具链。C2/C3 使用 RV32IMC，C5/C6/H2 使用 RV32IMAC，P4 使用 RV32IMAFC。RISC-V 前两组使用 ilp32，P4 使用 ilp32f 和 pre-v3 的 xesppie 扩展。实际编译器、扩展和版本以 SDK 与执行记录为准。板级晶振 `clocks.xtal` 须与模组一致，另对照 SDK 的 `CONFIG_XTAL_FREQ` 校验。C5 使用自动探测，启用 `CONFIG_XTAL_FREQ_AUTO` 时的 0 代表上电判定，软件无法证明实物频率。板级 APB 取常规运行频率，动态电源管理期间的瞬时频率由 SDK 控制。
+[目标编译选项][march]把 ESP32、S2、S3 交给 Xtensa 工具链。C2/C3 使用 RV32IMC，C5/C6/H2 使用 RV32IMAC，P4 使用 RV32IMAFC。RISC-V 前两组使用 ilp32，P4 使用 ilp32f 和 pre-v3 的 xesppie 扩展。实际编译器、扩展和版本以 SDK 与执行记录为准。八块模组板继承 `module.clocks.xtal`，P4 直接装配芯片，晶振由板卡声明。旧板描述可保留与模组相同的显式频率。解析后的 `hardware.clocks.xtal` 另对照 SDK 的 `CONFIG_XTAL_FREQ` 校验。C5 使用自动探测，启用 `CONFIG_XTAL_FREQ_AUTO` 时的 0 代表上电判定，软件无法证明实物频率。板级 APB 取常规运行频率，动态电源管理期间的瞬时频率由 SDK 控制。
 
 `abi.cores` 只计算应用处理器。ESP32、S3 和 P4 为双核，其他六款为单核。低功耗辅助处理器按 SDK 的 `soc_caps.h` 单独声明，组件可以通过 `abi` 限定所需能力。
 

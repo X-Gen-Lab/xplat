@@ -4,7 +4,7 @@
   "id": "esp32-h2-devkitm-1",
   "revision": "v1.3",
   "module": "../../modules/esp32-h2-mini-1-h4s.json",
-  "clocks": {"apb": 32000000, "xtal": 32000000},
+  "clocks": {"apb": 32000000},
   "connectors": {
     "j1": {
       "3": "gpio.GPIO0",
