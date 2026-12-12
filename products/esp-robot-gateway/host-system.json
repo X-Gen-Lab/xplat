@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "product",
+  "id": "robot-host-system",
+  "version": "0.6.0",
+  "notices": {
+    "GCC-runtime-exception.txt": "@xplat/licenses/GCC-runtime-exception.txt",
+    "GPL-3.txt": "@xplat/licenses/GPL-3.txt"
+  },
+  "images": [
+    {
+      "id": "peer",
+      "node": "peer",
+      "image": "app",
+      "target": "host",
+      "profile": "host",
+      "board": "linux-x86-64",
+      "revision": "contract-v1",
+      "project": "peer.json",
+      "depends_on": []
+    },
+    {
+      "id": "gateway",
+      "node": "gateway",
+      "image": "app",
+      "target": "host",
+      "profile": "host",
+      "board": "linux-x86-64",
+      "revision": "contract-v1",
+      "project": "host.json",
+      "depends_on": [
+        "peer"
+      ]
+    }
+  ]
+}

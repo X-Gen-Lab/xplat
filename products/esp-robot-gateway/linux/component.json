@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.linux",
+  "version": "1.0.0",
+  "sources": ["main.c"],
+  "headers": [],
+  "dependencies": ["robot.gateway", "service.connectivity", "link.codec"],
+  "requires": {},
+  "provides": {},
+  "uses": [],
+  "abi": {"architecture_id": "x86-64"}
+}
