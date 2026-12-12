@@ -103,6 +103,9 @@ def configuration_inputs(build_dir, project, sdk, idf, modules=None):
     inputs = {"configuration": file_hash(config_file),
               "cmake_inputs_sha256": cmake_inputs(build_dir, project, sdk, modules)}
     if modules:
+        # Zephyr includes absolute module roots in generated Kconfig section comments.
+        raw = config_file.read_bytes().replace(os.fsencode(modules) + b"/", b"/XPLAT_MODULES/")
+        inputs["configuration"] = sha(raw)
         inputs["devicetree_sha256"] = file_hash(build_dir / "zephyr/zephyr.dts")
     if idf:
         # IDF embeds its Git description and the selected application version.
