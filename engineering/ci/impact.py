@@ -101,17 +101,18 @@ def graph(targets, products):
             reverse[file].add(name)
 
     paths = git("ls-files", "-z", "--", "examples/*.json", "products/*.json", "tests/device/*/*.json").decode().split("\0")
-    for relative in filter(None, paths):
-        file = ROOT / relative
+    # Explicit product references are inputs even during local development before git add.
+    files = {ROOT / relative for relative in paths if relative} | consumers.keys()
+    for file in sorted(files):
         project = read(file)
         if not isinstance(project, dict) or "application" not in project or "manifests" not in project:
             continue
         names = consumers.pop(file, set()) | {project["target"]} | set(project.get("tests", {}))
-        require(names <= targets.keys(), f"unknown project target at {relative}")
+        require(names <= targets.keys(), f"unknown project target at {file}")
         for name in names:
             for path in dependencies(file, project, name):
                 reverse[path].add(name)
-    require(not consumers, f"untracked or unsupported project(s): {sorted(consumers)}")
+    require(not consumers, f"unsupported project(s): {sorted(consumers)}")
     return reverse, products_by_target
 
 
