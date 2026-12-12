@@ -18,6 +18,9 @@
       "$ref": "#/$defs/part"
     },
     {
+      "$ref": "#/$defs/module"
+    },
+    {
       "$ref": "#/$defs/boardExtension"
     }
   ],
@@ -271,6 +274,12 @@
         "provider": {
           "$ref": "#/$defs/id"
         },
+        "matrix": {
+          "type": "object", "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {"enum": ["in", "out", "inout"]}
+        },
+        "claims": {"type": "array", "items": {"$ref": "#/$defs/resource"}, "uniqueItems": true},
         "baud_divider": {
           "type": "object",
           "required": [
@@ -458,6 +467,29 @@
             "maximum": 65535
           }
         },
+        "capabilities": {"$ref": "#/$defs/core/properties/capabilities"},
+        "sdk_pools": {
+          "type": "object", "propertyNames": {"pattern": "^(dma|irq|timer)[.][A-Za-z0-9_]+$"},
+          "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 65535}
+        },
+        "gpio_matrix": {
+          "type": "object", "additionalProperties": false,
+          "required": ["function", "input_only", "strapping", "io"],
+          "properties": {
+            "function": {"type": "integer", "minimum": 0, "maximum": 65535},
+            "input_only": {"$ref": "#/$defs/pads"},
+            "strapping": {"$ref": "#/$defs/pads"},
+            "io": {
+              "type": "object", "additionalProperties": false,
+              "required": ["clock", "provider", "contract"],
+              "properties": {
+                "clock": {"$ref": "#/$defs/id"},
+                "provider": {"$ref": "#/$defs/id"},
+                "contract": {"$ref": "#/$defs/contract"}
+              }
+            }
+          }
+        },
         "interrupts": {
           "type": "object", "propertyNames": {"pattern": "^irq[.][A-Za-z0-9_]+$"},
           "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 65535}
@@ -530,6 +562,36 @@
         }
       },
       "additionalProperties": false
+    },
+    "storage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["flash_bytes", "psram_bytes"],
+      "properties": {
+        "flash_bytes": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "psram_bytes": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807}
+      }
+    },
+    "pads": {
+      "type": "array", "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^gpio[.][A-Za-z0-9_]+$"}
+    },
+    "reserved": {
+      "type": "object", "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/pads"}
+    },
+    "module": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "kind", "id", "part", "pins", "storage", "antenna"],
+      "properties": {
+        "schema": {"const": 1},
+        "kind": {"const": "module"},
+        "id": {"$ref": "#/$defs/id"},
+        "part": {"$ref": "#/$defs/path"},
+        "storage": {"$ref": "#/$defs/storage"},
+        "antenna": {"type": "string", "minLength": 1},
+        "pins": {"$ref": "#/$defs/pads", "minItems": 1},
+        "reserved": {"$ref": "#/$defs/reserved"}
+      }
     },
     "board": {
       "type": "object",
@@ -610,12 +672,25 @@
             "$ref": "#/$defs/region"
           }
         },
-        "part": {
-          "$ref": "#/$defs/path"
+        "part": {"$ref": "#/$defs/path"},
+        "module": {"$ref": "#/$defs/path"},
+        "reserved": {"$ref": "#/$defs/reserved"},
+        "storage": {"$ref": "#/$defs/storage"},
+        "console": {"$ref": "#/$defs/id"},
+        "connectors": {
+          "type": "object", "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {
+            "type": "object", "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+            "additionalProperties": {"type": "string", "pattern": "^gpio[.][A-Za-z0-9_]+$"}
+          }
         }
       },
       "additionalProperties": false,
+      "dependentRequired": {"module": ["connectors"]},
+      "not": {"required": ["module", "storage"]},
       "oneOf": [
+        {"required": ["module"]},
         {
           "required": [
             "soc"

@@ -6,7 +6,7 @@ from xplat_engine.model.manifest import Inputs, read_document
 
 def hardware_inventory(root, project_path):
     packages = {}
-    for category in ("architectures", "cores", "socs", "parts", "boards"):
+    for category in ("architectures", "cores", "socs", "parts", "modules", "boards"):
         entries = []
         for path in sorted((root / "platform/hardware" / category).rglob("*.json")):
             data = read_document(path)
