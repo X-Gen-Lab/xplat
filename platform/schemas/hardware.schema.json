@@ -337,10 +337,15 @@
       "required": [
         "channels",
         "clock",
-        "parameters",
-        "prescalers"
+        "parameters"
+      ],
+      "oneOf": [
+        {"required": ["prescalers"], "not": {"required": ["divider_owner"]}},
+        {"required": ["divider_owner"], "not": {"required": ["prescalers"]},
+         "properties": {"channels": {"maxItems": 0}}}
       ],
       "properties": {
+        "divider_owner": {"const": "sdk"},
         "channels": {
           "type": "array",
           "items": {

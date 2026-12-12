@@ -94,10 +94,10 @@
   },
   "dma": {},
   "timers": {
-    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1},
-    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1},
-    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1},
-    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1}
+    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "divider_owner": "sdk"},
+    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "divider_owner": "sdk"},
+    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "divider_owner": "sdk"},
+    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "divider_owner": "sdk"}
   },
   "controllers": ["adc.ADC1", "mcpwm.CAPTURE0", "twai.TWAI0"],
   "peripherals": {

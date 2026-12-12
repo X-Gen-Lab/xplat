@@ -111,10 +111,10 @@
   "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.AHB_GDMA": 3, "dma.AXI_GDMA": 3, "dma.DW_GDMA": 4},
   "dma": {},
   "timers": {
-    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
-    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
-    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
-    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1}
+    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"},
+    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"},
+    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"},
+    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"}
   },
   "controllers": ["usb.OTG_HS", "mipi.CSI", "mipi.DSI", "isp.ISP", "ldo.LDO3", "ldo.LDO4"],
   "peripherals": {

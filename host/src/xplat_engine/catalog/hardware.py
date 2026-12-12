@@ -85,7 +85,8 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         route["requests"] = active
     for timer, spec in obj(soc["timers"], where).items():
         require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
-        fields(spec, ("channels", "clock", "parameters", "prescalers"), ("complementary",), where + " " + timer)
+        fields(spec, ("channels", "clock", "parameters"), ("prescalers", "divider_owner", "complementary"),
+               where + " " + timer)
         channels = tokens(spec["channels"], where + " " + timer)
         require(all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid channels or clock for {timer}")
@@ -94,6 +95,11 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         params = obj(spec["parameters"], where)
         require(all(scalar(v) for v in params.values()), f"{where}: invalid timer parameter")
         integer(params.get("width_bits"), 1, 32, where + " timer width_bits")
+        if "divider_owner" in spec:
+            require(spec["divider_owner"] == "sdk" and not channels and "prescalers" not in spec
+                    and soc.get("sdk_pools"), f"{where} {timer}: SDK divider needs a whole SDK-managed timer")
+            continue
+        require("prescalers" in spec, f"{where} {timer}: missing prescalers")
         presc = spec["prescalers"]
         if isinstance(presc, list):
             require(presc and all(type(n) is int and 1 <= n <= 65536 for n in presc)
