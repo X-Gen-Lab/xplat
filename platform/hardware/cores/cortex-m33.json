@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "cortex-m33",
+  "architecture": "../architectures/armv8-m-main.json",
+  "capabilities": {
+    "cpu": "cortex-m33",
+    "fpu": true,
+    "mpu": true,
+    "vtor": true,
+    "trustzone": true,
+    "icache": false,
+    "dcache": false,
+    "fpu_type": "fpv5-sp-d16"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "part",
+  "id": "stm32h743zit6",
+  "package": "LQFP144",
+  "soc": "../socs/stm32h743.json",
+  "memory": {
+    "flash": {
+      "space": "unified",
+      "origin": 134217728,
+      "size": 2097152,
+      "usage": "flash"
+    },
+    "axi": {
+      "space": "unified",
+      "origin": 603979776,
+      "size": 524288,
+      "usage": "sram"
+    },
+    "itcm": {
+      "space": "unified",
+      "origin": 0,
+      "size": 65536,
+      "usage": "sram"
+    },
+    "dtcm": {
+      "space": "unified",
+      "origin": 536870912,
+      "size": 131072,
+      "usage": "sram"
+    },
+    "sram1": {
+      "space": "unified",
+      "origin": 805306368,
+      "size": 131072,
+      "usage": "sram"
+    },
+    "sram2": {
+      "space": "unified",
+      "origin": 805437440,
+      "size": 131072,
+      "usage": "sram"
+    },
+    "sram3": {
+      "space": "unified",
+      "origin": 805568512,
+      "size": 32768,
+      "usage": "sram"
+    },
+    "sram4": {
+      "space": "unified",
+      "origin": 939524096,
+      "size": 65536,
+      "usage": "sram"
+    }
+  },
+  "pins": [
+    "gpio.PA10",
+    "gpio.PA13",
+    "gpio.PA14",
+    "gpio.PA2",
+    "gpio.PA3",
+    "gpio.PA5",
+    "gpio.PA9"
+  ]
+}

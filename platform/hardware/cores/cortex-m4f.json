@@ -4,6 +4,13 @@
   "id": "cortex-m4f",
   "architecture": "../architectures/armv7e-m.json",
   "capabilities": {
-    "fpu": true
+    "cpu": "cortex-m4",
+    "fpu": true,
+    "mpu": true,
+    "vtor": true,
+    "trustzone": false,
+    "icache": false,
+    "dcache": false,
+    "fpu_type": "fpv4-sp-d16"
   }
 }

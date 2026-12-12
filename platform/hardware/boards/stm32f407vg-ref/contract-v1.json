@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "stm32f407vg-ref",
+  "revision": "contract-v1",
+  "part": "../../parts/stm32f407vgt6.json",
+  "clocks": {
+    "cpu": 16000000
+  },
+  "routes": {},
+  "reserved": {
+    "swd": [
+      "gpio.PA13",
+      "gpio.PA14"
+    ]
+  }
+}

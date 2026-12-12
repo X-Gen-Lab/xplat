@@ -38,11 +38,26 @@
     }
   },
   "pins": [
+    "gpio.PA0",
+    "gpio.PA1",
     "gpio.PA10",
+    "gpio.PA11",
+    "gpio.PA12",
+    "gpio.PA13",
+    "gpio.PA14",
     "gpio.PA2",
     "gpio.PA3",
     "gpio.PA5",
+    "gpio.PA6",
+    "gpio.PA7",
+    "gpio.PA8",
     "gpio.PA9",
+    "gpio.PB12",
+    "gpio.PB13",
+    "gpio.PB4",
+    "gpio.PB5",
+    "gpio.PB8",
+    "gpio.PB9",
     "gpio.PC13"
   ],
   "peripherals": [

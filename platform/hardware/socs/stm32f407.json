@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "stm32f407",
+  "core": "../cores/cortex-m4f.json",
+  "memory": {},
+  "clocks": {
+    "cpu": {
+      "max_hz": 168000000
+    }
+  },
+  "pins": {
+    "gpio.PA10": 10,
+    "gpio.PA13": 13,
+    "gpio.PA14": 14,
+    "gpio.PA2": 2,
+    "gpio.PA3": 3,
+    "gpio.PA5": 5,
+    "gpio.PA9": 9
+  },
+  "interrupts": {
+    "irq.SVCALL": 11,
+    "irq.PENDSV": 14,
+    "irq.SYSTICK": 15,
+    "irq.RTC_WKUP": 19,
+    "irq.EXTI0": 22,
+    "irq.DMA1_Stream0": 27,
+    "irq.DMA1_Stream1": 28,
+    "irq.ADC": 34,
+    "irq.EXTI9_5": 39,
+    "irq.TIM1_CC": 43,
+    "irq.TIM2": 44,
+    "irq.TIM3": 45,
+    "irq.I2C1_EV": 47,
+    "irq.I2C1_ER": 48,
+    "irq.SPI1": 51,
+    "irq.USART1": 53,
+    "irq.USART2": 54,
+    "irq.EXTI15_10": 56,
+    "irq.TIM8_CC": 62,
+    "irq.TIM6_DAC": 70,
+    "irq.TIM7": 71
+  },
+  "dma": {},
+  "timers": {
+    "SYSTICK": {
+      "channels": [],
+      "clock": "cpu",
+      "parameters": {
+        "width_bits": 24
+      },
+      "prescalers": [
+        1,
+        8
+      ]
+    }
+  },
+  "peripherals": {},
+  "triggers": {},
+  "controllers": [
+    "adc.ADC1",
+    "spi.SPI1",
+    "i2c.I2C1",
+    "rtc.RTC",
+    "watchdog.IWDG",
+    "flash.FLASH",
+    "power.PWR",
+    "can.CAN1",
+    "uart.USART1",
+    "uart.USART2"
+  ],
+  "capabilities": {
+    "nvic_priority_bits": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "stm32g071rb-ref",
+  "revision": "contract-v1",
+  "part": "../../parts/stm32g071rbt6.json",
+  "clocks": {
+    "cpu": 16000000
+  },
+  "routes": {},
+  "reserved": {
+    "swd": [
+      "gpio.PA13",
+      "gpio.PA14"
+    ]
+  }
+}

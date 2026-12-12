@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "cortex-m0plus",
+  "architecture": "../architectures/armv6-m.json",
+  "capabilities": {
+    "cpu": "cortex-m0plus",
+    "fpu": false,
+    "mpu": true,
+    "vtor": true,
+    "trustzone": false,
+    "icache": false,
+    "dcache": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "part",
+  "id": "stm32u575zit6q",
+  "package": "LQFP144",
+  "soc": "../socs/stm32u575.json",
+  "memory": {
+    "flash": {
+      "space": "unified",
+      "origin": 134217728,
+      "size": 2097152,
+      "usage": "flash"
+    },
+    "sram1": {
+      "space": "unified",
+      "origin": 536870912,
+      "size": 196608,
+      "usage": "sram"
+    },
+    "sram2": {
+      "space": "unified",
+      "origin": 537067520,
+      "size": 65536,
+      "usage": "sram"
+    },
+    "sram3": {
+      "space": "unified",
+      "origin": 537133056,
+      "size": 524288,
+      "usage": "sram"
+    },
+    "sram4": {
+      "space": "unified",
+      "origin": 671088640,
+      "size": 16384,
+      "usage": "sram"
+    }
+  },
+  "pins": [
+    "gpio.PA10",
+    "gpio.PA13",
+    "gpio.PA14",
+    "gpio.PA2",
+    "gpio.PA3",
+    "gpio.PA5",
+    "gpio.PA9"
+  ]
+}

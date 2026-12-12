@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "soc",
+  "id": "stm32g071",
+  "core": "../cores/cortex-m0plus.json",
+  "memory": {},
+  "clocks": {
+    "cpu": {
+      "max_hz": 64000000
+    }
+  },
+  "pins": {
+    "gpio.PA10": 10,
+    "gpio.PA13": 13,
+    "gpio.PA14": 14,
+    "gpio.PA2": 2,
+    "gpio.PA3": 3,
+    "gpio.PA5": 5,
+    "gpio.PA9": 9
+  },
+  "interrupts": {
+    "irq.SVCALL": 11,
+    "irq.PENDSV": 14,
+    "irq.SYSTICK": 15,
+    "irq.DMA1_Channel1": 25,
+    "irq.TIM1_CC": 30,
+    "irq.TIM2": 31,
+    "irq.TIM3": 32,
+    "irq.SPI1": 41,
+    "irq.USART1": 43,
+    "irq.USART2": 44
+  },
+  "dma": {},
+  "timers": {
+    "SYSTICK": {
+      "channels": [],
+      "clock": "cpu",
+      "parameters": {
+        "width_bits": 24
+      },
+      "prescalers": [
+        1,
+        8
+      ]
+    }
+  },
+  "peripherals": {},
+  "triggers": {},
+  "controllers": [
+    "adc.ADC1",
+    "spi.SPI1",
+    "i2c.I2C1",
+    "rtc.RTC",
+    "watchdog.IWDG",
+    "flash.FLASH",
+    "power.PWR",
+    "uart.USART1",
+    "uart.USART2"
+  ],
+  "capabilities": {
+    "nvic_priority_bits": 2
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "cortex-m3",
+  "architecture": "../architectures/armv7-m.json",
+  "capabilities": {
+    "cpu": "cortex-m3",
+    "fpu": false,
+    "mpu": false,
+    "vtor": true,
+    "trustzone": false,
+    "icache": false,
+    "dcache": false
+  }
+}
