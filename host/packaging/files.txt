@@ -467,6 +467,7 @@ products/esp-robot-gateway/provision/component.json
 products/esp-robot-gateway/provision/enroll.c
 products/esp-robot-gateway/provision/sdkconfig.defaults
 products/esp-robot-gateway/sdkconfig.defaults
+products/esp-robot-gateway/tests/acceptance.py
 products/esp-robot-gateway/tests/boot_host.py
 products/esp-robot-gateway/tests/compact.py
 products/esp-robot-gateway/tests/joint.py
