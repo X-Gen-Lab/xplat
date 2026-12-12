@@ -83,3 +83,26 @@ class InstalledEngineTests(unittest.TestCase):
             memory = json.loads(run([cli, "inspect", "--memory"], consumer))
             self.assertGreater(memory["static_ram_bytes"], 0)
             self.assertTrue(json.loads(run([cli, "verify"], consumer))["verified"])
+
+            # Independent data relocation must still work when the bundled
+            # catalog is absent, without losing the installed engine identity.
+            bundled, = destination.glob("lib/python*/site-packages/xplat_engine/_platform")
+            external = work / "external"
+            bundled.rename(external)
+            env["XPLAT_ROOT"] = str(external)
+            version = external / "VERSION"
+            original = version.read_bytes()
+            self.assertIn("g474-bare", run([cli, "target", "list"]))
+            for wrong in (b"999.0.0\n", None):
+                if wrong is None:
+                    version.unlink()
+                else:
+                    version.write_bytes(wrong)
+                for args in (["target", "list"], ["init", "incompatible", "--template", "host"]):
+                    bad = subprocess.run([cli, *args], cwd=work, env=env, text=True, capture_output=True)
+                    self.assertNotEqual(bad.returncode, 0)
+                    self.assertIn("VERSION", bad.stderr)
+                    self.assertNotIn("Traceback", bad.stderr)
+                    self.assertFalse((work / "incompatible").exists())
+            version.write_bytes(original)
+            run([cli, "init", "restored", "--template", "host"])
