@@ -112,7 +112,7 @@ def effective_abi(declared, hardware, owner):
         abi.update({k: arch[k] for k in ("c_byte_bits", "endianness", "address_spaces") if k in arch})
         abi.update(arch.get("capabilities", {}))
         abi.update(hardware["core"].get("capabilities", {}))
-        for key, value in hardware["soc"].get("capabilities", {}).items():
+        for key, value in hardware.get("soc", {}).get("capabilities", {}).items():
             if key in abi or key.endswith("_id"):
                 raise ProjectError(f"{owner}: SoC capability {key} shadows an ABI fact")
             abi[key] = value
