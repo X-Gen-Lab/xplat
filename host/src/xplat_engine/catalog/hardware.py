@@ -224,6 +224,7 @@ def load_hardware(product_hw, target, inputs):
     if module:
         model["module"] = module
     if target.get("config", {}).get("framework") == "esp-idf":
+        require("gpio_matrix" not in soc or "console" in board, f"{where}: missing ESP-IDF console route")
         require(target["config"].get("board") == soc["id"],
                 f"{where}: SDK target {target['config'].get('board')} differs from SoC {soc['id']}")
     if "extensions" in product_hw:

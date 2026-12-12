@@ -62,6 +62,7 @@
       "gpio.GPIO27",
       "gpio.GPIO28"
     ],
+    "usb_serial_jtag": ["gpio.GPIO13", "gpio.GPIO14"],
     "io": {"clock": "apb", "provider": "esp-idf.io", "contract": "device.idf-gpio@1"}
   },
   "interrupts": {"irq.UART0": 47, "irq.UART1": 48, "irq.I2C0": 56, "irq.SPI2": 77, "irq.LEDC": 49},

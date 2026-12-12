@@ -7,7 +7,9 @@
   "clocks": {
     "apb": 80000000
   },
+  "console": "console",
   "routes": {
+    "console": {"instance": "uart.UART0", "pins": {"tx": "gpio.GPIO43", "rx": "gpio.GPIO44"}, "function": 0},
     "link": {
       "instance": "uart.UART1",
       "pins": {
