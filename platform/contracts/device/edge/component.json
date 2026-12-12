@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.edge",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "xp_edge.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}
