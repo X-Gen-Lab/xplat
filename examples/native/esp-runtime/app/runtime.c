@@ -28,6 +28,17 @@ static rt_interest tick(void* opaque, rt_port* port) {
     return counter->calls >= 3 ? RT_WORK_DONE : RT_WORK_READY;
 }
 
+/* Immediately consume the published handle on the worker core. Reuse
+ * exactly the same task object and, on alternate passes, stack and TCB. */
+static rt_interest once(void* opaque, rt_port* port) {
+    xp_idf_task* active = opaque;
+    if (!port || active->handle != xTaskGetCurrentTaskHandle() ||
+        xPortGetCoreID() != active->config.core ||
+        xp_idf_task_join(active, 0) != ESP_ERR_INVALID_STATE)
+        return RT_WORK_FAILED;
+    return RT_WORK_DONE;
+}
+
 static rt_interest fail(void* opaque, rt_port* port) {
     (void)opaque;
     (void)port;
@@ -65,7 +76,8 @@ static void interrupt(void* arg) {
 }
 
 void app_main(void) {
-    sample counter = {.owner = xTaskGetCurrentTaskHandle()};
+    static sample counter;
+    counter.owner = xTaskGetCurrentTaskHandle();
     CHECK(rt_execute(NULL, NULL, 1) != 0 && rt_execute(tick, &counter, 0) != 0);
     CHECK(rt_execute(fail, NULL, 5) != 0);
     CHECK(rt_execute(tick, &counter, 5) == 0 && counter.calls == 3);
@@ -136,7 +148,26 @@ void app_main(void) {
               task.result == XP_IDF_DONE);
         CHECK(counter.calls == 2);
     }
-    printf("XPLAT PASS runtime cores=%u min_free_stack_bytes=%u min_heap=%u\n",
+    config.work = once;
+    config.context = &task;
+    const unsigned repetitions = 32;
+    uint32_t heap_before = esp_get_free_heap_size();
+    for (unsigned i = 0; i < repetitions; ++i) {
+        config.core = (i / 2) % configNUMBER_OF_CORES;
+        config.stack = i & 1 ? stack : NULL;
+        config.control = i & 1 ? &control : NULL;
+        CHECK(xp_idf_task_start(&task, &config) == ESP_OK);
+        CHECK(xp_idf_task_join(&task, 2000) == ESP_OK);
+        CHECK(task.result == XP_IDF_DONE && !task.handle &&
+              task.stack_free_min > 0 && task.stack_free_min < sizeof stack);
+        CHECK(xp_idf_task_cancel(&task) == ESP_ERR_INVALID_STATE);
+        CHECK(xp_idf_task_join(&task, 0) == ESP_ERR_INVALID_STATE);
+    }
+    uint32_t heap_after = esp_get_free_heap_size();
+    CHECK(heap_after >= heap_before);
+    printf("XPLAT PASS runtime cores=%u min_free_stack_bytes=%u min_heap=%u "
+           "reuses=%u heap_before=%u heap_after=%u\n",
            (unsigned)configNUMBER_OF_CORES, (unsigned)remaining,
-           (unsigned)esp_get_minimum_free_heap_size());
+           (unsigned)esp_get_minimum_free_heap_size(), repetitions,
+           (unsigned)heap_before, (unsigned)heap_after);
 }

@@ -14,14 +14,16 @@ extern "C" {
  * One exclusive updater task owns the inactive slot, its flash access and
  * this zero-initialized context through activation or cancellation. Every
  * operation is synchronous and may block for native flash I/O. No ISR use.
- * Treat fields as private. Cancellation is allowed between chunks.
+ * Treat fields as private. Never move or copy a live context. The exclusive
+ * updater must serialize calls. Cancellation is allowed between chunks.
  */
 typedef enum {
     XP_IDF_OTA_IDLE,
     XP_IDF_OTA_TRANSFER,
     XP_IDF_OTA_VERIFIED,
     XP_IDF_OTA_ACTIVATED,
-    XP_IDF_OTA_FAILED
+    XP_IDF_OTA_FAILED,
+    XP_IDF_OTA_CANCELLING
 } xp_idf_ota_phase;
 
 typedef struct {
@@ -47,7 +49,9 @@ esp_err_t xp_idf_ota_verify(xp_idf_ota* job);
 /** \brief Recheck the image and schedule the next boot. Caller reboots. */
 esp_err_t xp_idf_ota_activate(xp_idf_ota* job);
 /** \brief Discard a transfer or validation without changing the boot slot.
- * A failed release retains the handle for retry. Reuse after success.
+ * After any prepare/write/verify error call cancel before discarding the
+ * context. A failed release retains the handle for cancellation retry only.
+ * Reuse the context after successful cancellation.
  */
 esp_err_t xp_idf_ota_cancel(xp_idf_ota* job);
 /** \brief After startup self-tests, confirm a pending trial or request

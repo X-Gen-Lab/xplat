@@ -52,6 +52,9 @@ typedef struct {
     xp_idf_task_config config;
     xp_idf_result result;
     uint32_t stack_free_min;
+    /* Internal signal lease. Never copy or move an active task. */
+    unsigned signal_count;
+    unsigned* accepting;
 } xp_idf_task;
 
 /** \brief Drive a worker synchronously in the calling FreeRTOS task.
@@ -69,7 +72,8 @@ esp_err_t xp_idf_task_start(xp_idf_task* task,
 esp_err_t xp_idf_task_notify(const xp_idf_task* task);
 /** \brief ISR only, from a FreeRTOS API eligible interrupt with cache on.
  * Pass the interrupt's yield flag. The interrupt handler requests a yield
- * after servicing its peripherals. Unregister and quiesce before join.
+ * after servicing its peripherals. Keep the task object alive until all
+ * interrupt sources have been disabled and drained.
  */
 BaseType_t xp_idf_task_notify_from_isr(const xp_idf_task* task,
                                        BaseType_t* woken);
@@ -78,7 +82,10 @@ esp_err_t xp_idf_task_cancel(const xp_idf_task* task);
 /** \brief Wait for worker suspension and delete it. A zero timeout polls.
  * On timeout the task remains owned and join must be retried. After ESP_OK,
  * result and stack_free_min (bytes) are available and storage is reusable.
- * Stop all notifications and serialize access before joining.
+ * In-flight notifications delay deletion. Before reusing or freeing the
+ * task object, unregister all old producers and wait for them to quiesce.
+ * One owner serializes start and join. Other tasks and ISRs may signal
+ * a live object during join. Signals after worker retirement are refused.
  */
 esp_err_t xp_idf_task_join(xp_idf_task* task, uint32_t timeout_ms);
 

@@ -3,6 +3,11 @@
 
 #define WAKE   UINT32_C(1)
 #define CANCEL UINT32_C(2)
+#define START  UINT32_C(4)
+
+/* Only publication and refcounts run under this cross-core lock. Never
+ * call the scheduler, wait or run application code in the critical section. */
+static portMUX_TYPE lifecycle = portMUX_INITIALIZER_UNLOCKED;
 
 struct rt_port {
     const xp_idf_stream* stream;
@@ -104,8 +109,19 @@ int rt_execute(rt_work_fn work, void* context, uint16_t idle_ms) {
 
 static void worker(void* argument) {
     xp_idf_task* task = argument;
-    task->result = run(&task->config);
+    /* IDF can schedule a newly created task on either core before create()
+     * returns to the owner. Publish the handle before the first work step. */
+    uint32_t startup = 0;
+    do {
+        uint32_t events = 0;
+        (void)xTaskNotifyWait(0, UINT32_MAX, &events, portMAX_DELAY);
+        startup |= events;
+    } while (!(startup & START));
+    task->result = (startup & CANCEL) ? XP_IDF_CANCELLED : run(&task->config);
     task->stack_free_min = uxTaskGetStackHighWaterMark(NULL);
+    portENTER_CRITICAL_SAFE(&lifecycle);
+    task->accepting = NULL;
+    portEXIT_CRITICAL_SAFE(&lifecycle);
     /* A self-delete defers reclamation to Idle. Instead the owner deletes
      * this suspended, off-CPU task and can then reuse static stack/TCB. */
     for (;;)
@@ -137,37 +153,78 @@ esp_err_t xp_idf_task_start(xp_idf_task* task,
     }
     if (!handle)
         return ESP_ERR_NO_MEM;
+    portENTER_CRITICAL_SAFE(&lifecycle);
     task->handle = handle;
+    task->accepting = &task->signal_count;
+    portEXIT_CRITICAL_SAFE(&lifecycle);
+    /* FreeRTOS eSetBits always succeeds for a valid handle. */
+    (void)xTaskNotify(handle, START, eSetBits);
     return ESP_OK;
 }
 
-static esp_err_t signal_worker(const xp_idf_task* task, uint32_t mask) {
-    if (!task || !task->handle)
-        return ESP_ERR_INVALID_STATE;
-    return xTaskNotify(task->handle, mask, eSetBits) == pdPASS ? ESP_OK
-                                                               : ESP_FAIL;
+/* The task owns this counter through join. The published pointer doubles
+ * as admission control and preserves the read-only public signal interface. */
+static BaseType_t signal_worker(const xp_idf_task* task, uint32_t mask,
+                                BaseType_t* woken) {
+    if (!task)
+        return pdFAIL;
+    portENTER_CRITICAL_SAFE(&lifecycle);
+    unsigned* count = task->accepting;
+    TaskHandle_t handle = NULL;
+    if (count) {
+        ++*count;
+        handle = task->handle;
+    }
+    portEXIT_CRITICAL_SAFE(&lifecycle);
+    if (!count)
+        return pdFAIL;
+    BaseType_t result = woken
+                            ? xTaskNotifyFromISR(handle, mask, eSetBits, woken)
+                            : xTaskNotify(handle, mask, eSetBits);
+    portENTER_CRITICAL_SAFE(&lifecycle);
+    --*count;
+    portEXIT_CRITICAL_SAFE(&lifecycle);
+    return result;
 }
 
 esp_err_t xp_idf_task_notify(const xp_idf_task* task) {
-    return signal_worker(task, WAKE);
+    return signal_worker(task, WAKE, NULL) == pdPASS ? ESP_OK
+                                                     : ESP_ERR_INVALID_STATE;
 }
 
 BaseType_t xp_idf_task_notify_from_isr(const xp_idf_task* task,
                                        BaseType_t* woken) {
-    if (!task || !task->handle || !woken)
-        return pdFAIL;
-    return xTaskNotifyFromISR(task->handle, WAKE, eSetBits, woken);
+    return woken ? signal_worker(task, WAKE, woken) : pdFAIL;
 }
 
 esp_err_t xp_idf_task_cancel(const xp_idf_task* task) {
-    return signal_worker(task, CANCEL);
+    return signal_worker(task, CANCEL, NULL) == pdPASS ? ESP_OK
+                                                       : ESP_ERR_INVALID_STATE;
+}
+
+static bool retired(const xp_idf_task* task) {
+    portENTER_CRITICAL_SAFE(&lifecycle);
+    bool closed = !task->accepting && !task->signal_count;
+    portEXIT_CRITICAL_SAFE(&lifecycle);
+    if (!closed || eTaskGetState(task->handle) != eSuspended)
+        return false;
+#if CONFIG_FREERTOS_SMP && configNUMBER_OF_CORES > 1
+    /* The optional upstream SMP kernel checks list membership before
+     * run state. Once finally suspended this worker can never be scheduled
+     * again, so a core still running it can only delay reclamation. IDF's
+     * default kernel already makes this check under the kernel lock. */
+    for (int core = 0; core < configNUMBER_OF_CORES; ++core)
+        if (xTaskGetCurrentTaskHandleForCore(core) == task->handle)
+            return false;
+#endif
+    return true;
 }
 
 esp_err_t xp_idf_task_join(xp_idf_task* task, uint32_t timeout_ms) {
     if (!task || !task->handle || task->handle == xTaskGetCurrentTaskHandle())
         return ESP_ERR_INVALID_STATE;
     int64_t deadline = esp_timer_get_time() + (int64_t)timeout_ms * 1000;
-    while (eTaskGetState(task->handle) != eSuspended) {
+    while (!retired(task)) {
         if (esp_timer_get_time() >= deadline)
             return ESP_ERR_TIMEOUT;
         vTaskDelay(1);
