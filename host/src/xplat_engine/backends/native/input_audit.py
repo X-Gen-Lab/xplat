@@ -99,8 +99,14 @@ def configuration_inputs(build_dir, project, sdk, idf):
                       sdk_target=manifest["target"])
         flags = build_dir / "toolchain"
         if flags.is_dir():
-            inputs["toolchain_responses"] = {name: file_hash(flags / name)
-                                             for name in ("cflags", "cxxflags", "asmflags", "ldflags")}
+            # The SDK puts absolute paths to generated specs in ldflags. Lock the relative
+            # reference and the transformed bytes separately so fresh staging roots compare.
+            inputs["toolchain_responses"] = {
+                name: sha((flags / name).read_bytes().replace(os.fsencode(build_dir) + b"/", b"/XPLAT_BUILD/"))
+                for name in ("cflags", "cxxflags", "asmflags", "ldflags")}
+            specs = {p.relative_to(build_dir).as_posix(): file_hash(p) for p in build_dir.glob("specs/*.specs")}
+            if specs:
+                inputs["toolchain_specs"] = specs
     return inputs
 
 

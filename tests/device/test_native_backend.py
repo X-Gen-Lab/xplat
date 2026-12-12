@@ -59,6 +59,37 @@ class NativeBackendTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "undeclared native linker input"):
                 native.audit_linker_inputs(map_file, stage, stage, tools)
 
+    @unittest.skipUnless(shutil.which("gcc"), "requires GNU compiler")
+    def test_idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            runtime = work / "runtime"
+            runtime.mkdir()
+            gcc = shlex.quote(shutil.which("gcc"))
+            launcher = work / "target-gcc"
+            launcher.write_text(f'#!/bin/sh\nexec {gcc} {shlex.quote("-B" + str(runtime) + "/")} "$@"\n')
+            launcher.chmod(0o755)
+            env = build_env()
+            observed = ToolFiles(env)
+            tools = {"cc": launcher, "machine": "xtensa-esp-elf", "observed": observed, "sdk": work / "sdk"}
+            for name in ("nano.specs", "libc_nano.a", "libg_nano.a", "libm_nano.a", "unselected.a"):
+                (runtime / name).write_bytes(name.encode())
+            current, tools["runtime_paths"] = native.compiler_runtime_inputs(
+                {"framework": "esp-idf", "board": "esp32s3"}, tools, env)
+            self.assertIn("default/nano.specs", current)
+            self.assertIn("no-rtti/libc_nano.a", current)
+            stage = work / "stage"
+            stage.mkdir()
+            link = stage / "link.map"
+            link.write_text(f"LOAD {runtime}/libc_nano.a\nLOAD {runtime}/libm_nano.a\n")
+            native.audit_linker_inputs(link, stage, stage, tools)
+            link.write_text(f"LOAD {runtime}/unselected.a\n")
+            with self.assertRaisesRegex(ValueError, "undeclared native linker input"):
+                native.audit_linker_inputs(link, stage, stage, tools)
+            (runtime / "libc_nano.a").write_bytes(b"modified")
+            with self.assertRaisesRegex(ValueError, "tool input changed"):
+                observed.verify()
+
     def test_native_system_headers_are_portable_and_guarded(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)

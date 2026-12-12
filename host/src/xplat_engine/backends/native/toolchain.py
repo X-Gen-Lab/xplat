@@ -101,7 +101,11 @@ def compiler_include_roots(tools, env):
 def compiler_runtime_inputs(config, tools, env):
     """Resolve runtime objects in the compiler's supported native multilib modes."""
     modes = {"default": ()}
+    files = RUNTIME_FILES
     if config["framework"] == "esp-idf":
+        # newlib/project_include.cmake transforms nano.specs for CONFIG_LIBC_NEWLIB_NANO_FORMAT
+        # (the default for ESP32-C2). The specs redirect -lc, -lg and -lm for each multilib.
+        files += ("nano.specs", "libc_nano.a", "libg_nano.a", "libm_nano.a")
         modes["no-rtti"] = ("-fno-rtti",)
         # IDF chooses the final ISA and ABI in its generated response files.
         # Resolve the driver's supported runtime variants before configuration.
@@ -118,7 +122,7 @@ def compiler_runtime_inputs(config, tools, env):
                 modes[path] = flags
     records, paths = {}, set()
     for mode, flags in modes.items():
-        for name in RUNTIME_FILES:
+        for name in files:
             candidate = Path(run_text([tools["cc"], *flags, "-print-file-name=" + name], env))
             if candidate.is_absolute() and candidate.is_file():
                 paths.add(candidate.resolve())
