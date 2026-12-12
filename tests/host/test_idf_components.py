@@ -85,6 +85,43 @@ class ComponentPlan(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "without a dependency"):
             check_symbol_dependencies(plan, [("a.c", "encode", "strong"), ("lib.c", "encode", "U")])
 
+    def test_private_headers_belong_only_to_the_declaring_component(self):
+        from xplat_engine.backends.inputs import compiler_inputs
+        plan = {"modules": ["lib", "mid", "app"], "module_graph": {"lib": [], "mid": ["lib"], "app": ["mid"]},
+                "packages": {"lib": dict(sources=["lib.c"], headers=["private/internal/lib.h", "include/api.h"]),
+                             "mid": dict(sources=["mid.c"], headers=[]), "app": dict(sources=["app.c"], headers=[])},
+                "esp_idf": {"components": {"xp_lib": {"priv_include_dirs": ["private"]}}},
+                "application": "app", "headers": ["private/internal/lib.h", "include/api.h"],
+                "sources": ["lib.c", "mid.c", "app.c", "generated/bindings.c"]}
+        access = compiler_inputs(plan, self.root)
+        for source in plan["sources"]:
+            with self.subTest(source=source):
+                self.assertEqual(self.root / "private/internal/lib.h" in access[source], source == "lib.c")
+                self.assertIn(self.root / "include/api.h", access[source])
+
+    def test_registry_edges_must_reproduce_the_vendor_manifest(self):
+        from xplat_engine.model.idf import _vendor_edges
+        url = "https://components.espressif.com"
+        manifest = {"dependencies": {"sensor": {"version": "^1.2.0", "public": True}, "idf": ">=5.2"}}
+        sensor = dict(name="espressif/sensor", version="^1.2.0", require="public", registry_url=url)
+        sdk = dict(name="idf", version=">=5.2", require="private")
+        rows = {"espressif/sensor": {"source": {"type": "service", "registry_url": url + "/"}}, "idf": {}}
+
+        def edges(*dependencies):
+            return _vendor_edges("espressif/panel", {"dependencies": list(dependencies)}, rows, manifest)
+
+        self.assertEqual(edges(sensor, sdk), {"requires": ["espressif__sensor"], "priv_requires": []})
+        for changes in [{"version": "^1.1.0"}, {"require": "private"}, {"registry_url": "https://example.invalid"},
+                        {"rules": [{"if": "target == esp32c3"}]}]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                edges(dict(sensor, **changes), sdk)
+        for deps in [(sdk,), (sensor, sdk, sensor), (sensor, dict(sdk, version=">=4.4"))]:
+            with self.subTest(deps=deps), self.assertRaises(ValueError):
+                edges(*deps)
+        rows["espressif/sensor"]["source"]["registry_url"] = "https://changed.example.com"
+        with self.assertRaisesRegex(ValueError, "registry differs"):
+            edges(sensor, sdk)
+
     def test_offline_registry_metadata_and_bytes(self):
         import hashlib
         from xplat_engine.model.idf import verify_metadata, verify_registry
