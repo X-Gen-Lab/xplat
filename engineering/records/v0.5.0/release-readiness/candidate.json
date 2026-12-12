@@ -1,0 +1,151 @@
+{
+  "repository": "X-Gen-Lab/xplat",
+  "version": "0.5.0",
+  "original_consolidation_candidate": "83187851ac489d80e75c3a8754332327a89c137a",
+  "original_technical_candidate": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "previous_audit_evidence": "b8c9fe2f0296ad10620c1abe5dac3e92e6422372",
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "evidence_commit": "2295f878dedfca7cc38271c0d985728643a719a5",
+  "evidence_tree": "c3e4451c13e5bc1144f1b853c83ecf1cf520ba01",
+  "source_digest": "a22f9043525955025731089bd502ef4c3edd9c28f9c7e71b27f1bed72426c344",
+  "distribution_manifest_digest": "8b64584858de0502fc8d5d7870f6f75b1f9378d2557fad9f15059df126b47236",
+  "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "digest_spec": {
+    "algorithm": "SHA-256",
+    "source_digest": "git archive --format=tar 86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "distribution_manifest_digest": "host/packaging/files.txt at candidate_commit",
+    "asset_manifest_digest": "governance.asset_manifest, 10 unmodified payloads, file names sorted, compact JSON with sorted keys and LF",
+    "sha256sums_digest": "exact SHA256SUMS bytes"
+  },
+  "asset_directory": "build/candidates/0.5.0-86f0634f-native/",
+  "asset_count": 10,
+  "builder_profile": "native",
+  "diagnostics_only": "build/candidates/0.5.0-86f0634f/ 仅用于输入差异核对。正式候选仅使用带 -native 后缀的目录。",
+  "review_record": {
+    "path": "engineering/records/v0.5.0/release-readiness/review.json",
+    "sha256": "d315703fa5bff6080434b420dde8b3a534a19837fc8b42c72caf08d5929e6fbd"
+  },
+  "qa_record": {
+    "path": "engineering/records/v0.5.0/release-readiness/qa.json",
+    "sha256": "4677bd257320388a5ef0c16ce30ec52fdf8e8d4fea9cf80d2f1cfc1d46ea218c"
+  },
+  "qualification_state": "TECHNICALLY QUALIFIED — RELEASE BLOCKED",
+  "evidence_files": [
+    {
+      "path": "docs/README.md",
+      "sha256": "988d6006f39abf9da14c1cda657cf7229531b2636f74343b0754555995a15800"
+    },
+    {
+      "path": "docs/releases/0.5.0-release-readiness.md",
+      "sha256": "161969eb8edc39a85523450934c3ff9ab673c3da78aa6a1e0790889bd8a1583b"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/SHA256SUMS",
+      "sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/acceptance.json",
+      "sha256": "aaddf7ec218fc43ce64729a1e1d38cdd34098c5b48b6366afef2a9052b052f55"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/asset-inventory.json",
+      "sha256": "19b67f4f265f5abd97025e41b168f35ffd06115e1361fe878dc1f5a0cf6e2253"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/asset-manifest.json",
+      "sha256": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/authorization.json",
+      "sha256": "c54c412152126792d23258ec58cea19ce68b60274fc2fec4ecadaa9a172beabf"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/final-decision.json",
+      "sha256": "b6a76dac22ebb5289c8f937d4d750dba0ee12f8b49dbe691c9aa6c9e78173c11"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/governance.json",
+      "sha256": "6ee440651e55b16a119610b0a1be5fc3336d042f0acc3834a2011aad285af4c6"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/hil-plan.json",
+      "sha256": "b8f87d121ed513e4607af0e434addb9c39a638a0b8dbb63e01e5908e6044ea2d"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/hosted-ci.json",
+      "sha256": "6e996d4a50507763ec19fc45639b88f10f4729b3b5e3ca4d2779f6a1557f43d3"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/origin.json",
+      "sha256": "8c46420b68f983e5496b6ed91c222435a087911db8b851617e7d622e21250e67"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/profile-difference.json",
+      "sha256": "4c73d9b8737e4713a3f3233b6a54fdd7d7feaa0db1dee17970798c80fd4f82a7"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/qa.json",
+      "sha256": "4677bd257320388a5ef0c16ce30ec52fdf8e8d4fea9cf80d2f1cfc1d46ea218c"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/qa.md",
+      "sha256": "ea53108755265f3d00184931713f0a512b20476a0c76a85e81a5ee5756aa0cd5"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/qualification.json",
+      "sha256": "1569c34302b21a745c002c8a538df090672a1782513faea7f8e41b93b03de326"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/replay.json",
+      "sha256": "3584c82be5ac9c3777610419557288bdae3664a0c0620bc0b405e0915ae9b7fd"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/review.json",
+      "sha256": "d315703fa5bff6080434b420dde8b3a534a19837fc8b42c72caf08d5929e6fbd"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/review.md",
+      "sha256": "84360cfc2d1e195e3c59b0a775f96d1afd8a5570068975b5b4e913c58098de16"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/rights-audit.json",
+      "sha256": "4a6cca6ac111af3bcabe2eed2d44cf75b92169aff4250a0ec32d7f2c2649c967"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/supply-chain.json",
+      "sha256": "203f5c5b6788d3e89c8b9ac18a14b350ef5c9a16d2374b16640c93ef21bef44e"
+    },
+    {
+      "path": "engineering/records/v0.5.0/release-readiness/task-state.json",
+      "sha256": "74ec5bae6a6102ffb3921b0bc2cd23c364a387a7cab2c4ca1bf1b6a6af0263d5"
+    }
+  ],
+  "qualification_record": "engineering/records/v0.5.0/release-readiness/qualification.json",
+  "release_readiness": "docs/releases/0.5.0-release-readiness.md",
+  "followup_documentation": {
+    "scope": "evidence_commit",
+    "docs_tests_passed": 5,
+    "architecture_check": "PASS",
+    "site": {
+      "html_pages": 274,
+      "local_hrefs_and_assets": 1950,
+      "search_destination": "../../docs/architecture/constitution.html",
+      "help_commands": [
+        "xplat --help",
+        "xplat init --help",
+        "xplat resolve --help",
+        "xplat configure --help",
+        "xplat build --help",
+        "xplat test --help",
+        "xplat simulate --help",
+        "xplat inspect --help",
+        "xplat package --help",
+        "xplat verify --help"
+      ],
+      "outbound_requests": 0
+    }
+  },
+  "boundary": "候选提交唯一确定源码。直接后继只含文档和证据。再后继单独存放此索引，以免自引用。无发行签名、项目批准、远端运行或公开发行。"
+}
