@@ -36,6 +36,14 @@ class ImpactTests(unittest.TestCase):
         self.assertIn("robot-lab", result["products"])
         self.assertIn("esp-robot-gateway", result["products"])
 
+    def test_project_owned_files_reach_the_same_sdk_runner(self):
+        result = select(["examples/native/cube-project/app.ld"])
+        self.assertFalse(result["full"], result["reasons"])
+        self.assertIn("g474-cube-project", result["targets"])
+        self.assertIn("g474-cube", result["targets"])
+        self.assertEqual(len(result["matrix"]["include"]), 1)
+        self.assertIn("offset", result["matrix"]["include"][0]["cases"])
+
     def test_project_fixtures_and_peripheral_sources_are_inputs(self):
         result = select(["platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"])
         self.assertTrue({"g474-cube", "g474-cube-freertos"} <= set(result["targets"]))

@@ -56,6 +56,8 @@ def dependencies(file, document, name):
             source(owner, package["file"])
 
     sources(file, document)
+    for value in document.get("cube", {}).get("files", []):
+        source(file, value)
     for reference in document.get("manifests", []):
         if reference.startswith("vendor/") and not (file.parent / reference).exists():
             # Offline consumer dependencies are restored from this shared registry lock.
@@ -143,6 +145,14 @@ def select(changes):
     if reasons:
         affected = set(targets)
         selected_products = {product["id"] for product in products.values()}
+    # The project-owned replay and the cross-build share the same board SDK job.
+    for name in tuple(affected):
+        target = targets[name][1]
+        if target["config"].get("framework") == "stm32cube":
+            peers = [s for s, d in TARGETS.items() if d["board"] == target["board"] and d["domain"] == "bare"
+                     and d["source_sdk"]["id"] == target["config"]["sdk"]]
+            require(len(peers) == 1, f"{name}: no unambiguous source SDK worker")
+            affected.update(peers)
     groups, sdks = defaultdict(list), set()
     for name in sorted(affected):
         target = targets[name][1]
@@ -151,6 +161,8 @@ def select(changes):
             require(sdk in catalog and catalog[sdk]["adapter"] == "source", f"{name}: invalid source SDK")
             groups[sdk].append(name)
             sdks.add(sdk)
+        elif target["config"].get("framework") == "stm32cube":
+            sdks.add(target["config"]["sdk"])
         elif target["backend"] == "native":
             sdk = release_name(target["config"])
             require(sdk in catalog, f"{name}: missing native SDK")
