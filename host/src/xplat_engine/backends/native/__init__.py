@@ -7,6 +7,7 @@ from xplat_engine.backends.native import components, firmware, zephyr
 from xplat_engine.backends.native.configuration import check_kconfig, native_config
 from xplat_engine.backends.native.contract import NativeBuild, cmake_string
 from xplat_engine.backends.native.environment import native_env, python_identity, sdk_identity
+from xplat_engine.backends.native.esp_idf import check_elf
 from xplat_engine.backends.native.input_audit import (
     audit_includes, audit_linker_inputs, cmake_inputs, configuration_inputs, configured_units,
     copy_link_map, project_units,
@@ -39,6 +40,8 @@ def prepare(plan, stage, tools, env):
         config_file = project / "sdkconfig" if idf else build_dir / "zephyr/.config"
         check_kconfig(stage / conf, config_file)
     inputs = configuration_inputs(build_dir, project, tools["sdk"], idf)
+    if idf:
+        require(inputs["sdk_target"] == config["board"], "effective ESP-IDF target differs from the frozen plan")
     inputs.update(source_units=sorted(units.values()), source_commands_sha256=commands)
     return NativeBuild(build_dir, native, units, inputs), inputs
 
@@ -73,6 +76,8 @@ def build(plan, stage, prepared, tools, env):
     image = stage / "image"
     image.mkdir()
     if native_config(plan)["framework"] == "esp-idf":
+        check_elf(build_dir / "xplat_native.elf", tools["machine"])
+        check_elf(build_dir / "bootloader/bootloader.elf", tools["machine"])
         firmware.idf_images(build_dir, image)
         map_file = build_dir / "xplat_native.map"
         bootloader = build_dir / "bootloader"

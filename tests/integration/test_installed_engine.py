@@ -59,6 +59,7 @@ class InstalledEngineTests(unittest.TestCase):
                 native = json.loads(run([cli, "resolve"], project))
                 self.assertEqual(native["target"], target)
                 self.assertEqual(native["build"]["backend"], "native")
+                self.assertEqual(native["owner"], "native-owned")
                 self.assertTrue(native["sources"])
             run([cli, "init", "hello", "--template", "host"])
             self.assertEqual(json.loads((work / "hello/project.json").read_text())["schema"], 2)

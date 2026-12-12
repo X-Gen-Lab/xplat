@@ -70,6 +70,7 @@ host/src/xplat_engine/backends/native/components.py
 host/src/xplat_engine/backends/native/configuration.py
 host/src/xplat_engine/backends/native/contract.py
 host/src/xplat_engine/backends/native/environment.py
+host/src/xplat_engine/backends/native/esp_idf.py
 host/src/xplat_engine/backends/native/firmware.py
 host/src/xplat_engine/backends/native/input_audit.py
 host/src/xplat_engine/backends/native/toolchain.py

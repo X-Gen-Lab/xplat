@@ -5,6 +5,7 @@
   "board": "native-sim-64",
   "revision": "native-v1",
   "domain": "native-owned",
+  "owner": "native-owned",
   "image": "app",
   "backend": "native",
   "config": {
