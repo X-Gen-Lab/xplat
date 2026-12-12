@@ -79,7 +79,8 @@
     {"resource": "irq.PENDSV"},
     {"resource": "irq.SYSTICK"},
     {"resource": "timer.SYSTICK"},
-    {"resource": "clock.cpu", "frequency_hz": 16000000}
+    {"resource": "clock.cpu", "frequency_hz": 16000000},
+    {"resource": "clock.apb2", "frequency_hz": 16000000}
   ],
   "archives": [
     {

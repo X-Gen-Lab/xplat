@@ -395,6 +395,31 @@ class DevicePlanTests(unittest.TestCase):
 
 
 class HardwareCLITests(unittest.TestCase):
+    def test_g474_targets_reject_incompatible_reset_clocks(self):
+        cases = (
+            ("g474-bare", EXAMPLE, ("cpu", "apb1", "apb2")),
+            ("g474-freertos", ROOT / "examples/communication", ("apb2",)),
+        )
+        for target, example, clocks in cases:
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as temp:
+                consumer = Path(temp) / "consumer"
+                shutil.copytree(example, consumer)
+                project = consumer / "project.json"
+                spec = read(project)
+                spec.setdefault("hardware", {})["board"] = "board.json"
+                project.write_text(json.dumps(spec))
+                board = read(BOARD)
+                board["part"] = "@xplat/platform/hardware/parts/stm32g474ret6.json"
+                path = consumer / "board.json"
+                path.write_text(json.dumps(board))
+                plan, _ = resolve(project, ROOT, target=target)
+                for clock in clocks:
+                    self.assertIn("target." + target, plan["resource_assignments"]["clock." + clock]["owners"])
+                    changed = dict(board, clocks=dict(board["clocks"], **{clock: 32000000}))
+                    path.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError, rf"target\.{target} clock\.{clock}.*16000000.*32000000"):
+                        resolve(project, ROOT, target=target)
+
     def test_runtime_owns_its_wired_resources_and_clock(self):
         for target, provider, pin, timer, clock in [
                 ("avr", "runtime.avr", "gpio.PB5", "timer.TC0", "cpu"),

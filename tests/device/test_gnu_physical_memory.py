@@ -107,6 +107,35 @@ class PhysicalAddresses(unittest.TestCase):
             self.assertIn("overlap in physical bank ccm", double.stderr)
             self.assertEqual(current.resolve(), saved)
 
+    def test_numeric_ram_budget_requires_a_matching_physical_bank(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "main.c").write_text("void _start(void) {}\n")
+            (work / "memory.ld").write_text(
+                "MEMORY {\n FLASH (rx) : ORIGIN = 0x400000, LENGTH = 64K\n"
+                " RAM (rw) : ORIGIN = 0x600000, LENGTH = 64K\n}\n"
+                "SECTIONS { .text : { *(.text*) } > FLASH }\n")
+            subprocess.run(["gcc", "-no-pie", "-nostdlib", "-Tmemory.ld", "main.c",
+                            "-Wl,--build-id=none,-Map,link.map", "-o", "app.elf"], cwd=work, check=True)
+            banks = {"code": region("unified", 0x400000, 65536, "flash")}
+            layout = plan(banks)
+            layout.update(target="external", domain="bare", budget={"static_ram_bytes": 0})
+            layout["build"]["config"]["memory_regions"] = {"flash": ["FLASH"], "ram": ["RAM"]}
+            for data in (None, region("unified", 0x700000, 65536), region("unified", 0x600000, 65536, "other")):
+                with self.subTest(data=data):
+                    if data is not None:
+                        banks["data"] = data
+                    resources = gnu.inspect(layout, work, {"objdump": "objdump"}, build_env())
+                    self.assertIn("no authoritative ram window", resources["physical_bank_accounting"])
+                    self.assertNotIn("static_ram_bytes", resources)
+                    with self.assertRaisesRegex(ValueError, "cannot measure required budget static_ram_bytes"):
+                        check_budget(layout, resources)
+            banks["data"] = region("unified", 0x600000, 65536)
+            resources = gnu.inspect(layout, work, {"objdump": "objdump"}, build_env())
+            self.assertNotIn("physical_bank_accounting", resources)
+            self.assertEqual(resources["static_ram_bytes"], 0)
+            check_budget(layout, resources)
+
     def test_second_physical_ram_bank_is_in_the_linked_budget(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -150,7 +179,7 @@ class PhysicalAddresses(unittest.TestCase):
               .text : { *(.text*) } >FLASH
               .data : { *(.data*) } >DTCM AT>FLASH
               .bss : { *(.bss*) } >DTCM
-              .future 0x100400 (NOLOAD) : { . += 16; } >FLASH
+              .future 0x100400 (READONLY) : { . += 16; } >FLASH
               .arena 0x300020 (NOLOAD) : { . += 32; } >FAST
               .extension 0x400080 (NOLOAD) : { . += 8; } >MIRROR
             }"""
@@ -182,6 +211,8 @@ class PhysicalAddresses(unittest.TestCase):
             self.assertEqual(charges["ccm"]["padding_bytes"], 96)
             self.assertEqual(measured["static_ram_bytes"], 136 + charges["dtcm"]["charged_bytes"])
             self.assertIsNone(measured["stack_peak_bytes"])
+            with self.assertRaisesRegex(ValueError, r"\.bss has a writable VMA in read-only physical flash"):
+                measure(script.replace(".bss : { *(.bss*) } >DTCM", ".bss : { *(.bss*) } >FLASH"))
             with self.assertRaisesRegex(ValueError, r"overlap in physical bank ccm"):
                 measure(script.replace("0x400080", "0x400030"))
             with self.assertRaisesRegex(ValueError, "overlapping linker accounting regions"):

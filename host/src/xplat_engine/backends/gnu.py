@@ -58,7 +58,8 @@ def validate(plan):
                 and (len(switches) == 2 or switches[2] == "-R" and isinstance(switches[3], str)
                      and re.fullmatch(r"\.[a-zA-Z0-9_.]+", switches[3])), f"invalid GNU output {name}")
     regions = config["memory_regions"]
-    require(isinstance(regions, dict) and (not regions or set(regions) == {"flash", "ram"}) and
+    require(isinstance(regions, dict) and (not regions or {"flash", "ram"} <= regions.keys() <=
+            {"flash", "ram", "stack"}) and
             all(isinstance(names, list) and names and all(isinstance(s, str) and s for s in names)
                 for names in regions.values()), "invalid GNU memory region roles")
     physical_ranges(plan)
@@ -292,7 +293,7 @@ def physical_windows(plan):
         start = bank["origin"] + offsets[bank["space"]]
         end = start + bank["size"]
         require(0 <= start < end <= 2**64, f"GNU BFD address outside representable range for {name}")
-        windows.append((start, end, bank["space"], bank.get("usage"), name, bank.get("alias_of", name)))
+        windows.append((start, end, bank["space"], bank.get("usage", "other"), name, bank.get("alias_of", name)))
     windows.sort(key=lambda window: window[0])
     for left, right in zip(windows, windows[1:]):
         require(left[1] <= right[0], "overlapping hardware banks in GNU BFD address space")
@@ -357,6 +358,7 @@ def inspect(plan, image, tools, env):
     # Each range contributes its occupied high-water mark, including alignment
     # from its own origin. Keep physical banks distinct when no linker roles exist.
     roles = {"sram": "ram", "flash": "flash", "other": "other"}
+    role_usage = {"ram": "sram", "stack": "sram", "flash": "flash", "other": "other"}
     if not regions:
         regions = [(start, end, roles[usage]) for start, end, _, usage, _, _ in windows if usage in roles]
     else:
@@ -397,11 +399,15 @@ def inspect(plan, image, tools, env):
             for base, limit, space, usage, window, bank in covering or [(0, 2**64, "bfd", None, None, "bfd")]:
                 low, high = max(address, base), min(end, limit)
                 matches = [r for r in regions if r[0] <= low and high <= r[1]
-                           and (usage is None or r[2] == roles[usage])]
+                           and (usage is None or role_usage[r[2]] == usage)]
                 require(len(matches) == 1, f"ELF section {name} {kind} has no covering accounting region")
                 region, = matches
                 high_water[region] = max(high_water[region], high)
                 role = region[2]
+                require(kind != "VMA" or role != "flash" or "READONLY" in flags or not windows,
+                        f"ELF section {name} has a writable VMA in read-only physical flash")
+                require(role != "stack" or (name == ".stack" and not loaded),
+                        f"ELF section {name} conflicts with the reserved stack")
                 # Coordinates relative to one backing store also identify mirrored addresses.
                 start_offset, end_offset = low - base, high - base
                 source_offset = low - address
@@ -427,7 +433,7 @@ def inspect(plan, image, tools, env):
                 by_bank.setdefault((role, "bfd"), []).append((start, high))
             for base, limit, _, usage, _, bank in windows:
                 left, right = max(base, start), min(limit, high)
-                if left < right and (usage is None or roles.get(usage) == role):
+                if left < right and role_usage[role] == usage:
                     by_bank.setdefault((role, bank), []).append((left - base, right - base))
         for (role, bank), spans in sorted(by_bank.items()):
             extent = union_size(spans)
@@ -435,9 +441,17 @@ def inspect(plan, image, tools, env):
             charges.append(dict(bank=bank, role=role, charged_bytes=extent, allocated_bytes=allocated,
                                 padding_bytes=extent - allocated))
         if windows:
-            for role, field in (("ram", "static_ram_bytes"), ("flash", "flash_bytes")):
-                if any(region[2] == role for region in regions):
+            unresolved = []
+            for role, field in (("ram", "static_ram_bytes"), ("flash", "flash_bytes"),
+                                ("stack", "stack_reservation_bytes")):
+                accounting_windows = [(start, end) for start, end, kind in regions if kind == role]
+                if any(role_usage[role] == usage and start < limit and origin < end
+                       for origin, limit, _, usage, _, _ in windows for start, end in accounting_windows):
                     totals[field] = sum(bank["charged_bytes"] for bank in charges if bank["role"] == role)
+                elif accounting_windows:
+                    unresolved.append(role)
+            if unresolved:
+                totals["physical_bank_accounting"] = "unresolved: no authoritative " + ", ".join(unresolved) + " window"
     symbols = subprocess.check_output([tools["objdump"], "-t", "app.elf"], cwd=image, env=env, text=True)
     heap = {"malloc", "calloc", "realloc", "free", "aligned_alloc", "pvPortMalloc", "vPortFree",
             "_malloc_r", "_calloc_r", "_realloc_r", "_free_r", "__brkval", "__flp"}
@@ -447,6 +461,7 @@ def inspect(plan, image, tools, env):
             symbol = line.split()[-1].split("@")[0].removeprefix("__wrap_")
             if symbol in heap:
                 linked.add(symbol)
-    return {**totals, "sections": sections, "accounting_ranges": accounting, "bank_charges": charges,
-            "heap_symbols": sorted(linked), "stack_reservation_bytes": None, "heap_reservation_bytes": None,
+    return {"stack_reservation_bytes": None, **totals,
+            "sections": sections, "accounting_ranges": accounting, "bank_charges": charges,
+            "heap_symbols": sorted(linked), "heap_reservation_bytes": None,
             "stack_peak_bytes": None, "heap_peak_bytes": None}

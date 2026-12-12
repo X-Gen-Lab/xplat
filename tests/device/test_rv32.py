@@ -42,6 +42,26 @@ class Rv32Hardware(unittest.TestCase):
             match = re.search(rf"{section} \(.*?\)\s*:\s*ORIGIN = (0x[0-9A-Fa-f]+), LENGTH = (\d+)K", script)
             self.assertIsNotNone(match, section)
             self.assertEqual((int(match[1], 16), int(match[2]) * 1024), (origin, length))
+        self.assertIn("STACK_RESERVE = 256;", script)
+        self.assertIn("LENGTH = 20K - STACK_RESERVE", script)
+
+    @unittest.skipUnless(shutil.which("riscv64-unknown-elf-gcc"), "GNU RV32 cross-compiler required")
+    def test_linker_keeps_reserved_stack_outside_static_allocations(self):
+        script = ROOT / "platform/providers/bsp/ch32v203/linker/ch32v203.ld"
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            source = work / "main.c"
+            command = ["riscv64-unknown-elf-gcc", "-march=rv32imac", "-mabi=ilp32", "-nostdlib",
+                       "-T", script, source, "-o", work / "app.elf"]
+            for size, expected in ((20480 - 256, True), (20480 - 256 + 4, False)):
+                with self.subTest(static_bytes=size):
+                    source.write_text(f"unsigned char storage[{size}]; void _start(void) {{}}\n")
+                    result = subprocess.run(command, cwd=work, capture_output=True, text=True)
+                    if expected:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    else:
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertRegex(result.stderr, r"(?:not fit in region|region .* overflowed)")
 
 
 @unittest.skipUnless(shutil.which("riscv64-unknown-elf-gcc") and shutil.which("renode"),
@@ -71,6 +91,9 @@ class Rv32ModelTests(unittest.TestCase):
             result = json.loads((out / "current/test-result.json").read_bytes())
             self.assertEqual(result["symbols"]["xplat_example_crc"], 0xe3b3)
             self.assertEqual(result["exit_code"], 0)
+            resources = json.loads((out / "current/resources.json").read_bytes())
+            self.assertEqual(resources["stack_reservation_bytes"], 256)
+            self.assertIsNone(resources["stack_peak_bytes"])
             previous = (out / "current").resolve()
             spec["tests"]["ch32v203"]["probes"]["xplat_example_crc"][1] = 1
             project.write_text(json.dumps(spec))

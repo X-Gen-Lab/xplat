@@ -1,7 +1,9 @@
 ENTRY(_start)
+STACK_RESERVE = 256;
 MEMORY {
     FLASH (rx) : ORIGIN = 0x00000000, LENGTH = 64K
-    RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 20K
+    RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 20K - STACK_RESERVE
+    STACK (rw) : ORIGIN = 0x20000000 + 20K - STACK_RESERVE, LENGTH = STACK_RESERVE
 }
 SECTIONS {
     .text : {
@@ -21,5 +23,8 @@ SECTIONS {
         *(.bss .bss.* .sbss .sbss.* COMMON)
         __bss_end = .;
     } > RAM
-    __stack_top = ORIGIN(RAM) + LENGTH(RAM);
+    .stack (NOLOAD) : {
+        . += STACK_RESERVE;
+        __stack_top = .;
+    } > STACK
 }
