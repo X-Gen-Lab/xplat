@@ -1,0 +1,614 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "devices": {
+    "boundary": [
+      "esp-idf.io 提供可装配的 UART、GPIO、I2C、SPI 与 PWM 设备实例。初始化、释放、重试和资源所有权按实例检查。",
+      "esp-idf.instrument 是组合诊断工位。ADC、GPTimer、LEDC、MCPWM、PCNT、RMT、TWAI、看门狗、复位、电源和 Flash 分区等由 IDF 驱动和诊断消费。此处不授予任意业务可复用的通用设备权限。",
+      "esp-idf.p4-av 公开 I2S、SDMMC 与采集诊断契约。USB Host、ISP、Camera、LCD、DMA 属于 P4 专项链路。Ethernet、NVS、配网、Thread 与 BLE 结果见 gateway.json。未声明物理中断时延、时钟精度、存储器及外设实测。"
+    ],
+    "contracts": [
+      "test_dual_ownership_and_compilation_inputs",
+      "test_dual_routes_conflict_and_recover",
+      "test_p4_capture_owns_both_dmas_and_real_onboard_bindings",
+      "test_runtime_distinguishes_isa_and_selected_source",
+      "test_station_owns_its_timing_and_twai_resources",
+      "test_wrong_signal_direction_and_contract_refused",
+      "test_native_flash_abort_and_rollback_failures",
+      "test_p4_partial_start_usb_timeout_and_stop_failure",
+      "test_partial_driver_start_timeout_and_release_retry",
+      "test_smp_publication_quiescence_and_reuse",
+      "test_flash_roles_encryption_and_duplicate_offsets",
+      "test_only_standalone_uart_records",
+      "test_persistent_store_exact_images_crc_and_unused_bytes"
+    ],
+    "controlled": {
+      "bytes": 14123,
+      "location": "handoff",
+      "path": "checks/systems/instrument/result.json",
+      "sha256": "81d6755ceae8ad10906a95eb63ccb0b8cbc1070b68109ca143fc7302e100bdba"
+    },
+    "hosts": {
+      "normal": 1,
+      "quarantine": 23,
+      "recoverable": 53
+    },
+    "images": {
+      "esp-devices": {
+        "execution": "BUILD_VERIFIED",
+        "files": {
+          "app.bin": "8adc25199f25e519892aa389f9f6ed9fc7bf59ba67d48301e9fd4367fc6a2609",
+          "app.elf": "d143d49b356167cfdae750044cceeaa4c343fbf9efcd1cf6823084c39b1c2f65",
+          "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+          "build-ir.json": "332f726fa06c51d91b757cd05a67acf1558b4c356d034f96cdccd1f4150bdf90",
+          "composition.json": "332f726fa06c51d91b757cd05a67acf1558b4c356d034f96cdccd1f4150bdf90",
+          "flash-plan.json": "b81900838396a87db230270d888863ef29a93e8711584a76d0af36bd91ed4e01",
+          "flasher_args.json": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe",
+          "link.map": "d4591fe4bc172609dc7b2552abaa77d9c7ad6cff7849fd246744dbeea78ac960",
+          "manifest.json": "d57d16e69c57fad0b97b38b10fb086b2e0087482e9717578aaae041a4ab0ff7a",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "d615e39eb13c7dd0c884f0643327b2c43ce68d1669a85d50222432aeb01d2f71",
+          "resources.json": "a5e5d81c24558db1fa6b254d352e3ad2aca7be2d9e40456c759ca8be6a721674",
+          "sdkconfig": "c1ea371f0ab37f5d3441bc494e66f0fa7843009bf71054cbc4b978e440c19c59"
+        },
+        "symbols": [
+          "app_main",
+          "xp_devices_init",
+          "xp_idf_io_release_all",
+          "xp_idf_instrument",
+          "uart_tx_chars",
+          "uart_read_bytes",
+          "gpio_set_level",
+          "gpio_get_level",
+          "i2c_master_transmit_receive",
+          "spi_device_queue_trans",
+          "ledc_set_duty_and_update",
+          "adc_oneshot_read",
+          "gptimer_start",
+          "mcpwm_capture_timer_start",
+          "pcnt_unit_get_count",
+          "rmt_transmit",
+          "twai_new_node_onchip",
+          "esp_task_wdt_add_user",
+          "esp_pm_lock_acquire",
+          "esp_partition_get_sha256",
+          "esp_reset_reason"
+        ],
+        "target": "esp32s3-idf55"
+      },
+      "esp-p4-capture": {
+        "execution": "BUILD_VERIFIED",
+        "files": {
+          "app.bin": "d632d3a5169b22365364ece15a5d68688e4ee8073bbd2399016c10fd1228323e",
+          "app.elf": "e50baec0c38d4206f66629db78958da48ef59622d3811a1a1bbc19137099c2d2",
+          "bootloader.bin": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b",
+          "build-ir.json": "6a2bab3a1d7f8f01d45d1914072ae36bbe968676cbb9613aac2f63d435bd104b",
+          "composition.json": "6a2bab3a1d7f8f01d45d1914072ae36bbe968676cbb9613aac2f63d435bd104b",
+          "flash-plan.json": "8e2b853f93ba3045d9173545dc2815909a61ff872a43d430c788beb329c445b0",
+          "flasher_args.json": "8cf90903c6dc4a0696df58b5454119b73c4d3de483a3e69a094b6070a3aa0eaf",
+          "link.map": "d08f9fbf7f31f97ce04ae61a0eb576b8f37721f2145ed155633c1b8c5b21eb38",
+          "manifest.json": "781a68efbe1899dff1cfb0c4e3f8c72a6cfc512ae3fca13f97c5908b16aba695",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "765fa925ad87ef33f8905477a8ccf06ff367873e111f07c0ce8ebe1cb26fd595",
+          "resources.json": "446828d796e89c3e36208df42a164209a75ab594f9181c1afaf728d96193fdf4",
+          "sdkconfig": "708ea79eead7e8d6032978e21d425ddb5da426321e04b93c2109244ccd0c6051"
+        },
+        "symbols": [
+          "app_main",
+          "xp_devices_init",
+          "xp_idf_p4_capture",
+          "xp_idf_p4_forward_frame",
+          "i2s_channel_read",
+          "sdmmc_host_init_slot",
+          "usb_host_install",
+          "esp_isp_new_processor",
+          "esp_cam_new_csi_ctlr",
+          "esp_lcd_new_panel_dpi",
+          "dw_gdma_new_channel"
+        ],
+        "target": "esp32p4-idf"
+      }
+    },
+    "interfaces": {
+      "esp-idf.instrument": {
+        "contracts": {
+          "diagnostics.idf-instrument": 1
+        },
+        "provider": {
+          "bytes": 1035,
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/peripherals/provider.json",
+          "sha256": "471cc26f3e78dd69ed550e9efa4e82d5d966e3524d31052e341355d846b8130d"
+        }
+      },
+      "esp-idf.io": {
+        "contracts": {
+          "device.idf-gpio": 1,
+          "device.idf-i2c": 1,
+          "device.idf-pwm": 1,
+          "device.idf-spi": 1,
+          "device.idf-uart": 1
+        },
+        "provider": {
+          "bytes": 1544,
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/io/provider.json",
+          "sha256": "b07d8b28a0f705e2d900c73804132cfec2bc9a340b538442788db1fd3d970f22"
+        }
+      },
+      "esp-idf.ota": {
+        "contracts": {
+          "update.idf-ota": 1
+        },
+        "provider": {
+          "bytes": 316,
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/ota/provider.json",
+          "sha256": "5d3178f62b854d6d948e5d02a2c8310ba8b7a836a520e0edf517cc7dba9e636b"
+        }
+      },
+      "esp-idf.p4-av": {
+        "contracts": {
+          "device.idf-i2s": 1,
+          "device.idf-sdmmc": 1,
+          "diagnostics.idf-capture": 1
+        },
+        "provider": {
+          "bytes": 1734,
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/p4-av/provider.json",
+          "sha256": "438f5f3c325d704d1354cf2eba88152a20fb8f9ecc1b73a158e4a9d7a5d3034a"
+        }
+      },
+      "runtime.esp-idf": {
+        "contracts": {
+          "execution.work": 1,
+          "time.monotonic": 1,
+          "transport.stream": 1
+        },
+        "provider": {
+          "bytes": 452,
+          "location": "candidate",
+          "path": "platform/providers/native/esp-idf/runtime/provider.json",
+          "sha256": "7d2678dc9e45fbb89a0c573f546072fa40dddb9be52607bce7bee35be4265451"
+        }
+      }
+    },
+    "observations": [
+      {
+        "bytes": 94072,
+        "location": "handoff",
+        "path": "checks/systems/A/devices-5.5.6/result.json",
+        "sha256": "74da0494970c12ecf9d44b6f77ffd58ec2ef6f34e7ee3ea213bab5ed8485a8f8"
+      },
+      {
+        "bytes": 94182,
+        "location": "handoff",
+        "path": "checks/systems/B/devices-5.5.6/result.json",
+        "sha256": "31d29e506596a39c609ca8154cd7d3de69435f2fbb9f54d91ddadddd88f624e3"
+      }
+    ],
+    "qa": {
+      "bytes": 5049,
+      "location": "handoff",
+      "path": "checks/systems/devices-pair.json",
+      "sha256": "a6c1f46995308246dd60eddb5d393525572ba7b5f7d80e573eb0235fb5e98c2c"
+    }
+  },
+  "ota": {
+    "boundary": "每侧每版使用一对隔离的临时 RSA-3072 身份，交接仅保留公钥。签名含随机性，外层应用也可能嵌入已签名的下阶段镜像。分别记录签名前载荷和签名后镜像。独立验证同一载荷重新签名。四次模型启动分别校验升级、冷启动、中断试运行和恢复，额外按已签字节及槽选择项复算完整介质。未测物理掉电。",
+    "comparison": "每版 A 与 B 独立选择工程身份。base、ready 和 reject 各自的签名前载荷、最终签名镜像均未逐字相等。不同的信任输入、已签嵌套镜像和随机签名需要区分。各自用相同载荷复签并独立核对，检查信任与不信任分支。该专项不列入确定性固件清单。",
+    "controls": {
+      "bytes": 6485,
+      "location": "handoff",
+      "path": "checks/systems/negative-ota.py",
+      "sha256": "b2c967a74ce2a9c6cd61e6e15384d13ed2ecc33cba6b6f48a4bde35037917dfe"
+    },
+    "persistence": {
+      "bytes": 4678,
+      "location": "handoff",
+      "path": "checks/systems/verify-flash.py",
+      "sha256": "b18612cfd1feb35587a09da2c63ef60d374b82850fb12ae8bfde9f168ac94fef"
+    },
+    "qemu": {
+      "5.4.2": {
+        "runs": {
+          "A": {
+            "checkout": "ca38df59f9d505cb45fbffb1e6e84bf11499d6cd14798afaab4a3fbbc1321603",
+            "evidence": {
+              "bytes": 1229,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.4.2/records/evidence.json",
+              "sha256": "d77048e44e6f5603065adf557f39af48252d2a5bde17874be2267cb86b7522b9"
+            },
+            "manifest": {
+              "bytes": 3017,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.4.2/media/manifest.json",
+              "sha256": "d8889740710f2dfd482f00bf4481c55610432ac22547797422e8781ba2ba93ae"
+            },
+            "media_bytes": 2097152,
+            "negative": {
+              "bytes": 1762,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.4.2/negative.json",
+              "sha256": "4d11e86532226b94f5dd7e77fc359ca8b9e616604d098a370718e3189dd9ddab"
+            },
+            "other": "58bac336614eb82ee079cd4d4088297f9d2cdfc14e033ebbdf49fb22b0e1bfab",
+            "phases": {
+              "bytes": 2866,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.4.2/persistence.json",
+              "sha256": "0951d29f2fa1bc28df1a48a703ce161b6adf7607a06a03ab3f175e0e81f00f62"
+            },
+            "program": {
+              "bytes": 36918,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.4.2/result.json",
+              "sha256": "c4dde270986e79e709836fd1d9527846e3688c3bbeb993458b01c6d9e8ca4bd7"
+            },
+            "recovery": [
+              "XP021 boot=ready slot=ota_1 state=valid",
+              "XP021 settled=ota_1 state=valid rejected=ota_0 state=aborted"
+            ],
+            "refusals": 18,
+            "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+            "signer": "bebe664bf3f6eb2a67868b83d29bde3e74d88f25d19306124f33f9fe3002d256",
+            "stages": {
+              "base": {
+                "payload_sha256": "5ef911dd49546d11c18da1c5ce86d3dedf52a17922a289873dcae24058dee570",
+                "sha256": "f50f5273695c60dd987576b2ff22115de74919df0b5241fe5d69172fa53eae53",
+                "size": 790528
+              },
+              "ready": {
+                "payload_sha256": "7fb1593cfc1936ce2313394b726858489115edb7ce5809065f4b7c889f6fc89c",
+                "sha256": "2afe804b6a159b577ee067ad570fe40495882bc802454180f47fbd09322c9a27",
+                "size": 528384
+              },
+              "reject": {
+                "payload_sha256": "c7d2bd93d4006c1706a0e9ecf7d1bc14a320abe8b5cda8e9d3842623415b9df7",
+                "sha256": "de80651713cde1575c9ca4cc783a49da9d7d3f55850dbcafa87ee28989d1f52c",
+                "size": 266240
+              }
+            }
+          },
+          "B": {
+            "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+            "evidence": {
+              "bytes": 1229,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.4.2/records/evidence.json",
+              "sha256": "910920d35bac967dd9180378c122cfe0fd2643be51baf3bc034cf171e1802ae6"
+            },
+            "manifest": {
+              "bytes": 3017,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.4.2/media/manifest.json",
+              "sha256": "11da465d63135787ed5c39f35376e564bdd842cf14db14af0f718770f07888e6"
+            },
+            "media_bytes": 2097152,
+            "negative": {
+              "bytes": 1762,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.4.2/negative.json",
+              "sha256": "9ac9de8b0e6bbcae9ac5d484e440f8980e72d9610dfeba32b9ea06649a5a20d3"
+            },
+            "other": "eeb9a35e569675a4aa16bca1e199d828ce67881e50037f5c304ba6ffd114446a",
+            "phases": {
+              "bytes": 2866,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.4.2/persistence.json",
+              "sha256": "16fda74dfb7f2be2a9b82b60833ca02f3d6a7b6d0cc2d4422a5bcfe733cc250d"
+            },
+            "program": {
+              "bytes": 37165,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.4.2/result.json",
+              "sha256": "46ec3d76300d1fc5cc81b86991007a56c57c4e0c94ecedd743bcc31082963250"
+            },
+            "recovery": [
+              "XP021 boot=ready slot=ota_1 state=valid",
+              "XP021 settled=ota_1 state=valid rejected=ota_0 state=aborted"
+            ],
+            "refusals": 18,
+            "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+            "signer": "635393cfe9f8818a5b093112a0eab0fca342e41ebfa58e0fc52918bcd1557d62",
+            "stages": {
+              "base": {
+                "payload_sha256": "36e726f95d808f44e0c48c110145bb514428a20bbd3aadc7ed7a0b48544b813d",
+                "sha256": "6e503ca571fc97666ebdf12cc6914d5a779b0ebd9b8b9795282fb410d6d9abdc",
+                "size": 790528
+              },
+              "ready": {
+                "payload_sha256": "900e806d4eec17f5c930d590bad7aa038201dafee671f84ce661a15f4f110a21",
+                "sha256": "3b82938a8bf7fe53a7909f2efec6326024dcdae76d4e806e575a59e071bd227e",
+                "size": 528384
+              },
+              "reject": {
+                "payload_sha256": "579eb0c043494a0f90963a37fe4c9c5eac1515fb4a31aecf32427e34ed5b7aee",
+                "sha256": "3a1b4276d1468adf471bcd11c7ae60d9389198ae358d73cef640b6572836b1c9",
+                "size": 266240
+              }
+            }
+          }
+        },
+        "signed_equal": {
+          "base": false,
+          "ready": false,
+          "reject": false
+        },
+        "unsigned_equal": {
+          "base": false,
+          "ready": false,
+          "reject": false
+        }
+      },
+      "5.5.6": {
+        "runs": {
+          "A": {
+            "checkout": "ca38df59f9d505cb45fbffb1e6e84bf11499d6cd14798afaab4a3fbbc1321603",
+            "evidence": {
+              "bytes": 1229,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.5.6/records/evidence.json",
+              "sha256": "c4cb21b1b13c9cffc04326e83da7b6e2d487d4fb2f79c13145b7bcb0c2ccd45b"
+            },
+            "manifest": {
+              "bytes": 3017,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.5.6/media/manifest.json",
+              "sha256": "f9b6d5f8169ffe5a18c97ff74f4539572cbc44a987b38a2da11ac18802765f9a"
+            },
+            "media_bytes": 2097152,
+            "negative": {
+              "bytes": 1762,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.5.6/negative.json",
+              "sha256": "b56626a7e7e5965f3f5cc3199a5793e66e55cb45662fdc086d70e2c3bb29bb28"
+            },
+            "other": "dcd13c294cc0f6c17bc63032cb33204ed91c704449167dfcb67300c486744689",
+            "phases": {
+              "bytes": 2866,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.5.6/persistence.json",
+              "sha256": "1be99ef2ad4cb7b540ee7945c435ac9e3d5b49ec9f678ea1250d48edfc221f3f"
+            },
+            "program": {
+              "bytes": 39622,
+              "location": "handoff",
+              "path": "checks/systems/A/ota-5.5.6/result.json",
+              "sha256": "4d9707c70786677f9a01cef845d54cbe41cd7501d11bd7a6ec934b7c1a993a9a"
+            },
+            "recovery": [
+              "XP021 boot=ready slot=ota_1 state=valid",
+              "XP021 settled=ota_1 state=valid rejected=ota_0 state=aborted"
+            ],
+            "refusals": 18,
+            "sdk_commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+            "signer": "a753723f685dedbe06d729f1e9207db82fb7f704a2f1e0a6daf6067202e3eb1c",
+            "stages": {
+              "base": {
+                "payload_sha256": "b49b7a3515d0e632e1564b67a0348dc036a84244b6dcf6200fd49ef384d9f8f6",
+                "sha256": "6591be74c529bffbe81af1ec515ffc54989deaecc38f2b530eda57f73eb85662",
+                "size": 790528
+              },
+              "ready": {
+                "payload_sha256": "94d1998090886648d66521f8936a1ea91e99f9ca87e5f25b4caefee34888d53d",
+                "sha256": "0627601395356396e436b38fd6ef4fd3096e97ae5167a30ab2f8bb6e8a04dd48",
+                "size": 528384
+              },
+              "reject": {
+                "payload_sha256": "e59d3df217c955a348d315c365f5facf7ff559932dddac382a52a757bce36bb5",
+                "sha256": "cf8f214018320e2535285393ce96031266bf2c6a27cb4a805fe8b4d64c007eb2",
+                "size": 266240
+              }
+            }
+          },
+          "B": {
+            "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+            "evidence": {
+              "bytes": 1229,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.5.6/records/evidence.json",
+              "sha256": "5a8f3466a7d91b122847cd9c9d7a9160c42c3a00eee88382f2e5c40442463b42"
+            },
+            "manifest": {
+              "bytes": 3017,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.5.6/media/manifest.json",
+              "sha256": "329a5536df116930e3e14731a3c5ff0f36ffb233ff1b6ad4bd20efe88d6a4dd6"
+            },
+            "media_bytes": 2097152,
+            "negative": {
+              "bytes": 1762,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.5.6/negative.json",
+              "sha256": "e3c6493619801909c0fe14b7488384b2aeec0884291e65f98e3839971d7965a3"
+            },
+            "other": "9e746f870957c9e0f3a2c5562e9ce2eb4b6be05f84e3c86c7b2a9e24412eb7f4",
+            "phases": {
+              "bytes": 2866,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.5.6/persistence.json",
+              "sha256": "1b2cccf398abf6765955fb47829a65d2d338d8e738a8bcfebb23eb2c38654e2a"
+            },
+            "program": {
+              "bytes": 39869,
+              "location": "handoff",
+              "path": "checks/systems/B/ota-5.5.6/result.json",
+              "sha256": "1e0056e5e37435cef2b801141bae4cce4dbe66edb286c44772375dffd758764d"
+            },
+            "recovery": [
+              "XP021 boot=ready slot=ota_1 state=valid",
+              "XP021 settled=ota_1 state=valid rejected=ota_0 state=aborted"
+            ],
+            "refusals": 18,
+            "sdk_commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+            "signer": "89c62ea64dc9789c45e3612f904f5b66d10eec97b392a661c0e12ddf0b6fcb79",
+            "stages": {
+              "base": {
+                "payload_sha256": "23ed5485d22db013ffedf7e0adf7713900e2088166b6b3ef90ec9da23a949ab0",
+                "sha256": "b1478f408176aaa07e0169b828183ad8f95f6cdc10c6693df03898bab54430b2",
+                "size": 790528
+              },
+              "ready": {
+                "payload_sha256": "a93f3b1ead05f0b5bba78df7c6df8bede5422914d7591fa2adb6bea6b3ccdcf7",
+                "sha256": "087b9b45a88b269ae1e6195f4c907d758bbb6564be235dde3447a6399d2b46d1",
+                "size": 528384
+              },
+              "reject": {
+                "payload_sha256": "9cef448ab2e858d447342fe8e2cff26ba988943b8e2a7d470a6ad83a59b1d993",
+                "sha256": "8b684a454daad7fcd496ef6a094d3cbd43349e918534e667c4a8a1b3c0c8dd0a",
+                "size": 266240
+              }
+            }
+          }
+        },
+        "signed_equal": {
+          "base": false,
+          "ready": false,
+          "reject": false
+        },
+        "unsigned_equal": {
+          "base": false,
+          "ready": false,
+          "reject": false
+        }
+      }
+    }
+  },
+  "physical_runs": 0,
+  "runtime": {
+    "A": {
+      "esp32c3-idf": {
+        "build": {
+          "bytes": 74955,
+          "location": "handoff",
+          "path": "checks/flagship/A/logs/runtime-esp32c3-idf.log",
+          "sha256": "8a464af203820071df9922528a43e88262a764f7bee4ba23f9230430783155bf"
+        },
+        "elf": "e384167e56583bfdbeeedf746c34a266c61b16ea227b0aa77e897f5be4948d49",
+        "measurement": {
+          "cores": 1,
+          "heap_after": 317780,
+          "heap_before": 317780,
+          "min_free_stack_bytes": 3760,
+          "min_heap": 313304,
+          "reuses": 32
+        },
+        "model": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observation": {
+          "bytes": 3937,
+          "location": "handoff",
+          "path": "checks/flagship/A/runtime/result.json",
+          "sha256": "7cb6355e584d428f7d894f9cc66bf2024d5906dd7f21c20f7f313f3c4c4a69dd"
+        },
+        "verify": {
+          "bytes": 1247,
+          "location": "handoff",
+          "path": "checks/flagship/A/logs/verify-esp32c3-idf.log",
+          "sha256": "2ec56ed2be38ca2226a158b81c2c1bdf720f5984b525fc6598dca25ef5573fd7"
+        }
+      },
+      "esp32s3-idf55": {
+        "build": {
+          "bytes": 78800,
+          "location": "handoff",
+          "path": "checks/flagship/A/logs/runtime-esp32s3-idf55.log",
+          "sha256": "6d0ba6a6153ecf354e6fc3f202f7f77ddeff04f7462a44a6beb5baa07ef29209"
+        },
+        "elf": "ade453fdcc2c8c6b324eed7d6318817fdc8d4899550d4f8ae8e56c23ed828f07",
+        "measurement": {
+          "cores": 2,
+          "heap_after": 379468,
+          "heap_before": 379468,
+          "min_free_stack_bytes": 3248,
+          "min_heap": 374960,
+          "reuses": 32
+        },
+        "model": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observation": {
+          "bytes": 3937,
+          "location": "handoff",
+          "path": "checks/flagship/A/runtime/result.json",
+          "sha256": "7cb6355e584d428f7d894f9cc66bf2024d5906dd7f21c20f7f313f3c4c4a69dd"
+        },
+        "verify": {
+          "bytes": 1249,
+          "location": "handoff",
+          "path": "checks/flagship/A/logs/verify-esp32s3-idf55.log",
+          "sha256": "94e1ef0f65ec7b177f95f7042fd4c111f673ca3e4cadc95253bb94d82126f3ba"
+        }
+      }
+    },
+    "B": {
+      "esp32c3-idf": {
+        "build": {
+          "bytes": 74955,
+          "location": "handoff",
+          "path": "checks/flagship/B/logs/runtime-esp32c3-idf.log",
+          "sha256": "91abdd98e945da455cc70123a01dffeca141825fd0c48c46415d0980d661c379"
+        },
+        "elf": "e384167e56583bfdbeeedf746c34a266c61b16ea227b0aa77e897f5be4948d49",
+        "measurement": {
+          "cores": 1,
+          "heap_after": 317780,
+          "heap_before": 317780,
+          "min_free_stack_bytes": 3760,
+          "min_heap": 313304,
+          "reuses": 32
+        },
+        "model": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observation": {
+          "bytes": 3937,
+          "location": "handoff",
+          "path": "checks/flagship/B/runtime/result.json",
+          "sha256": "00b9c7699070d488ba8edb8755eac02fa7862b211da25aa34726089250e646de"
+        },
+        "verify": {
+          "bytes": 1247,
+          "location": "handoff",
+          "path": "checks/flagship/B/logs/verify-esp32c3-idf.log",
+          "sha256": "2ec56ed2be38ca2226a158b81c2c1bdf720f5984b525fc6598dca25ef5573fd7"
+        }
+      },
+      "esp32s3-idf55": {
+        "build": {
+          "bytes": 78800,
+          "location": "handoff",
+          "path": "checks/flagship/B/logs/runtime-esp32s3-idf55.log",
+          "sha256": "4ff2876c43c490690976a53f7822ef1dd752e64acc841b76c22b961901f4b25f"
+        },
+        "elf": "ade453fdcc2c8c6b324eed7d6318817fdc8d4899550d4f8ae8e56c23ed828f07",
+        "measurement": {
+          "cores": 2,
+          "heap_after": 379468,
+          "heap_before": 379468,
+          "min_free_stack_bytes": 3248,
+          "min_heap": 374976,
+          "reuses": 32
+        },
+        "model": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observation": {
+          "bytes": 3937,
+          "location": "handoff",
+          "path": "checks/flagship/B/runtime/result.json",
+          "sha256": "00b9c7699070d488ba8edb8755eac02fa7862b211da25aa34726089250e646de"
+        },
+        "verify": {
+          "bytes": 1249,
+          "location": "handoff",
+          "path": "checks/flagship/B/logs/verify-esp32s3-idf55.log",
+          "sha256": "93d113cba96998c75fad89977c004a10b45a05bcf297f2573ef906962b29a708"
+        }
+      }
+    }
+  },
+  "runtime_audit": {
+    "bytes": 19639,
+    "location": "handoff",
+    "path": "checks/systems/runtime-audit/result.json",
+    "sha256": "2b7aee473422129fa238598e52a09424a03676b1f980c59111271a5b97f5cd2e"
+  },
+  "runtime_variation": "S3 的最小空闲堆两次采样相差 16 字节。未判定来源。实际复用前后空闲堆均为 379468 字节。保留两份原始观察，不将其视为二进制内容差异。",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}
