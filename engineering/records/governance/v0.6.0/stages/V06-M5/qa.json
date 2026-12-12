@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "device_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I -B \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-consumers.py\" runtime\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/proof-device.py\" devices\npython3 -I \"/workspace/work/closure/device-proof/instrument/check_instrument.py\" --source \"/workspace/work/closure/R2/B8/src\" --revision \"ef6304ac5bd33199793e8b5b94880a14ab264c74\" --out \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/instrument\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。两端 Runtime C3 和 S3 均有模型执行。S3 与 P4 设备工程实建，核验 26 份文件和 32 个链接符号。执行 13 项主机故障用例及 77 个带 ASan、UBSan 的受控仪器状态机用例，其中 53 个恢复和 23 个隔离。结合严格回归核验多实例、超时和资源回收。未实测真实总线、物理中断调度或外设时序。",
+      "evidence": "engineering/records/v0.6.0/closure/device.json",
+      "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+    }
+  ]
+}

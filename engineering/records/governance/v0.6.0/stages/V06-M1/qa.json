@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "sdk_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/restore.sh\" esp-idf@5.4.2 zephyr@4.2.0\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/verify-idf55.py\" compare\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/recheck-supply.py\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。B 从离线缓存独立还原 IDF 5.4.2 及 Zephyr 4.2.0，分别核验 65 和 42 项输入。5.5.6 使用专项刚冷还原的完整树，B 自行校验 74 项输入、64 个 wheel、工具、登记和消费。重复注册及位置漂移被拒，还原后可用。供给包 160 成员、三份登记证据及 22 份工具锁复核一致。未接受 SUP-07 风险。",
+      "evidence": "engineering/records/v0.6.0/closure/supply.json",
+      "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+    }
+  ]
+}

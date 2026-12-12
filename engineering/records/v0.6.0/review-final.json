@@ -1,0 +1,1371 @@
+{
+  "schema": 1,
+  "report": "XPlat v0.6.0 冻结源与内部交付独立技术复验",
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "reviewed_utc": "2026-12-12T07:12:58+00:00",
+  "actor": "reviewer",
+  "agent": "/root/reviewer",
+  "role": "review",
+  "implementation_commits": 0,
+  "stage_receipts": false,
+  "release_signoff": false,
+  "risk_acceptance": false,
+  "authorization": false,
+  "physical_runs": 0,
+  "hosted_jobs_observed": 0,
+  "scope": "同一 Linux 宿主的独立干净检出。按冻结 Git 树、原始代、已交付归档及专项日志逐项核对，并单独运行下列复验。编译由专项团队完成，Reviewer 没有重复全量重编。仅为有边界的技术意见。",
+  "conclusion": {
+    "frozen_source_review": "PASS",
+    "internal_artifact_review": "PASS",
+    "qualification_review": "BLOCKED",
+    "release_review": "BLOCKED",
+    "definition_of_done_met": false,
+    "finding": "在列明构建、模型、主机及隔离调度条件内，M0 至 M9 具备本地技术复验依据。4 项历史 P1 缺少实际托管运行，Renode 曾超时。不能据此宣布整版通过或接受风险。",
+    "chronology": "以各报告的观测时间为准。保留前次待补和负向记录。本报告仅补全已实测的 M3、M4、C2、只读 SDK、Renode 与归档项目，未改变冻结台账。"
+  },
+  "frozen_iteration_sha256": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
+  "handoff_sha256": {
+    "release/SHA256SUMS": "e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1",
+    "native/SHA256SUMS": "deb55ba1a5ea139567216dfa70a442fdcc87d3b7a5df3323c9ed85f31173b0ef",
+    "native/esp-robot-gateway-0.6.0.zip": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+    "extra/SHA256SUMS": "2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d",
+    "checks/zephyr.config": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+    "checks/zephyr-config-capture.log": "020c67da7681c176cad0588f185a0e020a64d96292123d51ffa5546a86cbc081",
+    "records/ram-loads.json": "ddcf640feb983230420582f3f2b1052c4f9fe3361ed4ec1a0f7665d2e6b33fdd",
+    "records/target-evidence.json": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
+    "tools/ram_loads.py": "9dc98198895fe0ab08b00301f05c75497a8af44b659b0f750af1499e82bfc95d"
+  },
+  "gateway_matrix_sha256": [
+    "18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a",
+    "18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a"
+  ],
+  "family_matrix_sha256": "dc752319640d0373ed4d275882d4a09ef8c885ef16315990e05eab2001a5c5f5",
+  "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+  "test_scope": {
+    "distinct_cases_in_suites": 315,
+    "separate_renode_case": 1,
+    "skipped": 0,
+    "producer_ci_outside_counts": [
+      404,
+      7,
+      62
+    ],
+    "basis": "170 项冻结源码复验、143 项互异新增历史用例与 2 项基础用例。独立 Renode 另计一次。重跑、先前 35f 的 167 项、构建和其他专项检查均未累加。"
+  },
+  "observations": [
+    {
+      "task": "V06-M0",
+      "criterion": "architecture_review",
+      "technical_status": "PASS",
+      "observed": "核对 v0.5.0 基线与历史 86f0634 的 25 个差异路径、独立 M0 的 8 个检查和 9 份正负输入记录、18 组需求与 30 项交付映射。基线到本轮改动 280 文件，35f 到本轮为 7 文件。架构检查 1094 个跟踪文件、93 个 Host 模块、256 条导入。",
+      "limitations": "旧版资格仅作为历史对照。早期 35f 的 167 个测试未计入本轮。",
+      "evidence": [
+        "stage-review-index.json#/observations/0"
+      ]
+    },
+    {
+      "task": "V06-M1",
+      "criterion": "sdk_review",
+      "technical_status": "PASS",
+      "observed": "独立 inspect 与离线注册的 Zephyr 4.2.0 和 ESP-IDF 5.4.2、5.5.6 一致。核对 SDK commit、子模块、Python 包与许可、目标和工具，5.5.6 另以真实九目标 C/C++ 驱动探测。离线校验 74 份缓存，变更负例遭拒，64 份 Python 依赖按冻结恢复代码重装并对齐清单。重核 4a 旧版 S3 和 Zephyr 原始 ELF、构建及模型记录。另以当前候选确认只读 Zephyr 冷采集，并复核陈旧参考拒绝。",
+      "limitations": "完整 SDK 解包取自 24c495e 的早期记录，逐函数核对迁移后恢复逻辑和八项工具。复跑缓存检查、Python 恢复和 inspect，未重复安装三套完整 SDK，也未重启 Zephyr 模型。",
+      "evidence": [
+        "stage-review-index.json#/observations/1",
+        "technical-addendum.json#/REC-NATIVE-CACHE"
+      ]
+    },
+    {
+      "task": "V06-M2",
+      "criterion": "hardware_review",
+      "technical_status": "PASS",
+      "observed": "对照 IDF 5.5.6 的目标、GPIO、IO MUX、IRQ 及九份目录，检查外部板、内存和设备映射、控制器预留、资源冲突以及缺失 SoC 时的 ABI 细化。核对 v1.1 S3 N8R8 原始订购表。",
+      "limitations": "限定所列模组与板修订，未核对实体丝印、布线、电平或功能。",
+      "evidence": [
+        "stage-review-index.json#/observations/2"
+      ]
+    },
+    {
+      "task": "V06-M3",
+      "criterion": "build_review",
+      "technical_status": "PASS",
+      "observed": "两轮九款 ESP 和 Linux 的原始生成代每轮 137 个文件均逐字节匹配，核对 ELF、实际输入、IR、共享程序及每目标 7 个定义。ESP32、S3、C3 和 Linux 共有 8 个不同执行标识。安装态九款 C/C++ 样例的 frame.cpp 和两个 C 单元均链接，三个模型观测到 frame=9 payload=2，其余仅构建。",
+      "limitations": "双轮真实构建与 ELF 来自同一宿主。S2、C2、C5、C6、H2、P4 均只验证构建。",
+      "evidence": [
+        "stage-review-index.json#/observations/3",
+        "stage/final/verified.json",
+        "stage/final/support.json",
+        "stage/final/extra.json#/family",
+        "stage/final/family-complete.json"
+      ]
+    },
+    {
+      "task": "V06-M4",
+      "criterion": "component_review",
+      "technical_status": "PASS",
+      "observed": "核对工程和模块可见性、生成边、vendor 锁、组件来源和离线语义。八组件独立 ZIP 共 36 文件，两个全新消费者的六份关键文件逐字节一致，复跑模型 frame=9 payload=2。仓外注册组件已核对 managed-qr。真实 FT5x06 与 LCD Touch 的离线配置及负向依赖检查通过。八组件 36 文件的独立 SDK 消费、QR 0.2.0 以及 FT5x06 1.1.1 和 LCD Touch 1.2.1 两级依赖应用均已复核。核对归档 21 份文件和实际仓外链接、模型观测。",
+      "limitations": "消费者重新构建由专项团队执行，独立复核原始代、实际符号、输入和模型观测。触摸应用仅检查驱动在无效 IO 下的拒绝路径。",
+      "evidence": [
+        "stage-review-index.json#/observations/4",
+        "technical-addendum.json#/component_review",
+        "stage/final/verified.json#/sdk",
+        "stage/final/support.json#/managed_archive"
+      ]
+    },
+    {
+      "task": "V06-M5",
+      "criterion": "device_review",
+      "technical_status": "PASS",
+      "observed": "复核 40 份专项原始日志、6 个 ELF，其中 4 个平台生成代逐项同 4a 对齐，另两份为签名测试样本。新 QEMU 运行 C3 单核与 S3 双核，最小空闲栈 3776 与 3264 字节。检查任务、通知、超时与 ISR 路径，以及总线实例和冲突。S3 外设、P4 采集分别核对 21 与 11 个已链接函数。",
+      "limitations": "S3 最小堆重放为 374976，原始记录 374992。差异 16 字节，仅作动态诊断。外设与采集限构建和静态判据，未验证硬件时序、中断电气行为、实际图像和总线。",
+      "evidence": [
+        "stage-review-index.json#/observations/5"
+      ]
+    },
+    {
+      "task": "V06-M6",
+      "criterion": "service_review",
+      "technical_status": "PASS",
+      "observed": "检查按芯片选择无线电与 PHY、重连上限和过期通知。验证封存的 76 个文件和对应 OpenETH 模型输入，日志包含非信任 CA 拒绝、代理断开恢复以及两轮 MQTT QoS1 和 UDP。另行启动 S3 六项 NVS 场景，重启配置稳定，写入值 777 生效，三项损坏配置拒绝启用服务。安装态四份服务固件和 56 个文件已核对。网络生命周期与缺少工位记录时的拒绝路径各有模型证据。Thread 和以太网仅构建。",
+      "limitations": "OpenETH 为原始日志和源输入复核，未自行启动该代理。仅 IPv4 单播模型，无 RF、BLE、Thread、物理以太网和生产 PKI 证明。",
+      "evidence": [
+        "stage-review-index.json#/observations/6",
+        "stage/final/extra.json#/services"
+      ]
+    },
+    {
+      "task": "V06-M7",
+      "criterion": "firmware_review",
+      "technical_status": "PASS",
+      "observed": "对照分区、flash 布局、有效配置和内存预算，重跑历史负例及 SPI 字节边界。对 5.4.2 与 5.5.6 的独立 S3 测试镜像各执行更新、冷启动、试运行和中断恢复，分别重现全部 23 条应用标记，均拒绝无签名截断重试并保留确认分区。九款网关各以原始 ELF、MAP 和最小路径描述重跑 esp_idf_size。核对 bank 与 total_size。30 条镜像引用的非闪存载荷及四份 P4 SPM 另见专项计量。",
+      "limitations": "两轮 UART 全文随启动而变化，未宣称逐字节一致。只对发布端提供的测试镜像执行持久化模型重放。没有使用生产密钥、实体烧录、断电试验或板上测量。",
+      "evidence": [
+        "stage-review-index.json#/observations/7",
+        "stage/final/verified.json#/images",
+        "stage/final/ram.json",
+        "stage/final/targets.json#/matched"
+      ]
+    },
+    {
+      "task": "V06-M8",
+      "criterion": "tools_review",
+      "technical_status": "PASS",
+      "observed": "独立核对首批归档和 wheel、sdist 的 Git 内容，隔离安装 wheel 并在仓外生成 C3/S3/P4 工程，Host 走配置、锁定测试、查询和验包。核查旧原生模型记录及当前 QEMU 执行。实际 CLI 验证打包助手及调试配置漂移、缺失脚本，复跑 9 项 station 测试。复核九款的烧录、监控和调试共 27 份计划与 9 份阻塞的实物工位模板。",
+      "limitations": "CLI 设备入口止于 PLAN_ONLY。GDB 使用本地失败对照。未连接串口、调试器或 HIL，未运行实际设备命令。",
+      "evidence": [
+        "stage-review-index.json#/observations/8",
+        "stage/final/support.json#/station"
+      ]
+    },
+    {
+      "task": "V06-M9",
+      "criterion": "product_review",
+      "technical_status": "PASS",
+      "observed": "封包、锁、清单、93 份引擎文件及六个成员分别回溯 4a。两个构建路径共比对 59 份文件，文件未共享 inode，12 个尝试标识互异。归档哈希一致，历史 f20c44b 因引擎失配拒绝。核对失败成员退出 23 及失败后保留旧包。独立重放 S3 UART 对 Linux UDP 对端的九项交互与节点重启。Robot Lab v0.3.1 四成员记录、摘要及反例通过。与最终矩阵及补充包比对六成员归属、双冷构建封包及主机对端。",
+      "limitations": "两个冷构建来自同一台 Linux 主机的不同目录。五个模型与 Linux 成员各自验证，并对指定对端做软件联通。未证明六块物理设备同时运行。",
+      "evidence": [
+        "stage-review-index.json#/observations/9",
+        "stage/final/verified.json#/product",
+        "stage/final/support.json#/host_system"
+      ]
+    },
+    {
+      "task": "V06-QA",
+      "criterion": "qualification_review",
+      "technical_status": "BLOCKED",
+      "observed": "核对架构、分发、补充 SBOM 检查器、首批安装包和原生档案。专项 CI 的 404、7、62 项均无跳过，未计入 Reviewer 的独立测试。单独重跑 Renode 触发用例。本地双矩阵、原八目标、样例服务、补充归档、两组补充 SPDX 及历史复验已核。Renode 的证据仅覆盖隔离调度。未观察托管作业，未代行 QA 或治理回执。",
+      "limitations": "托管作业与独立 QA 结论超出本报告。本地通过不能签收全版或替代平台核验。",
+      "evidence": [
+        "stage-review-index.json#/observations/10",
+        "stage/final/verified.json",
+        "stage/final/support.json",
+        "stage/final/extra.json",
+        "stage/final/targets.json",
+        "renode-independent.json",
+        "historical-review-index.json",
+        "technical-addendum.json"
+      ]
+    },
+    {
+      "task": "V06-Release",
+      "criterion": "release_review",
+      "technical_status": "BLOCKED",
+      "observed": "冻结修订 validate 成功，已接受任务为空，公开分发 BLOCKED，Release 任务 BLOCKED。保留许可、风险、托管与物理生产边界。没有作出发布、签名、豁免或风险决定。",
+      "limitations": "本会话仅提供独立技术观察，不能代表权利人、发行负责人或风险接受人。",
+      "evidence": [
+        "stage-review-index.json#/observations/11"
+      ]
+    }
+  ],
+  "delivery": {
+    "gateway_files_per_round": 137,
+    "product_member_count": 6,
+    "product_repeat": "两轮产品核对 59 份不同 inode 的文件，封包 SHA-256、锁和 inventory 相同，执行标识共 12 个且各自独立。",
+    "internal_release_repeat_files": 10,
+    "native_repeat_files": 6,
+    "target_rows": 33,
+    "execution_levels": {
+      "model": 17,
+      "build": 14,
+      "host": 2
+    },
+    "limits": "33 行覆盖旧版、网关、混合样例、服务及两个托管组件应用，计数为目标记录。同一芯片出现多次。build 的执行状态仍为 BLOCKED。Zephyr 补交的有效配置与锁及原始采集相同，另核对新工位 8 份输出和验包成功记录。托管应用原始 ELF 和 BIN 在本地构建目录核对，交付使用资源记录。",
+    "native_spdx": {
+      "dependencies": 71,
+      "files": 261,
+      "packages": 77,
+      "relationships": 409
+    },
+    "extra_spdx": {
+      "dependencies": 75,
+      "files": 293,
+      "packages": 81,
+      "relationships": 573
+    },
+    "spdx_limit": "复验归档成员、依赖、校验码和关系覆盖，未据此确认许可证授权。"
+  },
+  "resource_review": {
+    "references": 30,
+    "distinct_elf": 29,
+    "matched_summary_records": 26,
+    "p4": {
+      "esp-family-final/esp32p4-idf": {
+        "elf_bytes": 84,
+        "bin_payload": 84,
+        "padding": 0,
+        "capacity": 8192,
+        "bank_free": 8108
+      },
+      "esp-p4-capture-final": {
+        "elf_bytes": 122,
+        "bin_payload": 124,
+        "padding": 2,
+        "capacity": 8192,
+        "bank_free": 8070
+      },
+      "ethernet": {
+        "elf_bytes": 152,
+        "bin_payload": 152,
+        "padding": 0,
+        "capacity": 8192,
+        "bank_free": 8040
+      },
+      "qa-esp-final/esp32p4-idf": {
+        "elf_bytes": 74,
+        "bin_payload": 76,
+        "padding": 2,
+        "capacity": 8192,
+        "bank_free": 8118
+      }
+    },
+    "c5_gateway": {
+      "app_bytes": 1045264,
+      "banks": {
+        "Flash": 936392,
+        "HP SRAM": 134566,
+        "LP SRAM": 24
+      },
+      "chip": "esp32c5",
+      "config_sha256": "1e4ae7d99747bb3bad9957373840c0bed9cfe001418e932430e9ee6831c91b64",
+      "flash_bytes": 1078368,
+      "flash_plan_sha256": "3cd2a84b913098e2fec71db74d74863e59ae67d53891f21ec1d01bb6ddda64d4",
+      "header": "023f",
+      "partitions": 5,
+      "ram_bytes": null,
+      "roles": [
+        "bootloader",
+        "partition-table",
+        "otadata",
+        "app"
+      ],
+      "settings": {
+        "flash_freq": "80m",
+        "flash_mode": "dio",
+        "flash_size": "8MB"
+      },
+      "size_tool_image_bytes": 1044898
+    },
+    "scope": "独立按 ELF 已分配的非闪存载荷段逐字节核对 BIN，排除 NOBITS。补充的 24 对 ELF/BIN 与 2 份托管应用资源清单均和原始测量匹配。只有四份 P4 的 .spm.text 与 .spm.data 在原前缀小计之外，已单列段字节和对齐。未把装载小计当作全部静态占用或板上测量。",
+    "diagnostic": "初次审查脚本将不存在的 DRAM、IRAM、DIRAM 小计错误推为 0，因而对 C5 报错。已核对厂商工具的原始 HP SRAM 134566/320928 和 LP SRAM 24/16384，保留聚合值 null。diagnostics 中的历史失败和探测仅作追溯，正式结果为 stage/final/verified.json。"
+  },
+  "findings_summary": {
+    "PASS": {
+      "P1": 16,
+      "P2": 6
+    },
+    "PASS_ISOLATED_SCHEDULING_ONLY": {
+      "P2": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "V06-KCONFIG",
+      "task": "V06-M7",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "重复项与未知关闭项被拒绝，有效 Kconfig 不一致也无法通过。",
+      "evidence": [
+        "stage-review-index.json#/defects/0"
+      ]
+    },
+    {
+      "id": "V06-FLASH",
+      "task": "V06-M7",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "偏移、容量、回滚分区及二进制分区表对照通过，重叠镜像遭拒。",
+      "evidence": [
+        "stage-review-index.json#/defects/1"
+      ]
+    },
+    {
+      "id": "V06-ZEPHYR",
+      "task": "V06-M1",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "检查 target 和 4a 模型原始代所有权均为 native-owned，重算同一 IR 和输入。",
+      "evidence": [
+        "stage-review-index.json#/defects/2"
+      ]
+    },
+    {
+      "id": "V06-IR-01",
+      "task": "V06-M4",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "标准 0.2.0 解析成功，修改项目请求、副本版本、源码或校验条目均拒绝。",
+      "evidence": [
+        "stage-review-index.json#/defects/3"
+      ]
+    },
+    {
+      "id": "V06-IR-02",
+      "task": "V06-M4",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "缺少 registry_url 与 type 时返回 1 和字段诊断，未泄露异常栈。",
+      "evidence": [
+        "stage-review-index.json#/defects/4"
+      ]
+    },
+    {
+      "id": "V06-IR-03",
+      "task": "V06-M4",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "无依赖探针看到零个 QR 头，引用 esp_qrcode_generate 被明确拒绝。",
+      "evidence": [
+        "stage-review-index.json#/defects/5"
+      ]
+    },
+    {
+      "id": "V06-IR-04",
+      "task": "V06-M4",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "用真实注册组件 FT5x06 生成公共 LCD Touch 边，关闭管理器后实际 CMake 仍看到公共依赖。缺边、版本不符和公共变私有均拒绝。仓外 FT5x06 1.1.1 与 LCD Touch 1.2.1 的传递依赖、冷构建链接和无效 IO 拒绝路径均已复核。",
+      "evidence": [
+        "stage-review-index.json#/defects/6",
+        "technical-addendum.json#/component_review"
+      ]
+    },
+    {
+      "id": "V06-IR-05",
+      "task": "V06-M7",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "合法基例通过，替代应用、错误芯片、截断、不同 ELF、错模式与重叠全部拒绝，变更已发布字节在 PLAN_ONLY 前失败。",
+      "evidence": [
+        "stage-review-index.json#/defects/7"
+      ]
+    },
+    {
+      "id": "V06-IR-06",
+      "task": "V06-M7",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "两组对照均拒绝产品覆盖板默认 CONFIG_A，包括基线同值情形。",
+      "evidence": [
+        "stage-review-index.json#/defects/8"
+      ]
+    },
+    {
+      "id": "V06-IR-07",
+      "task": "V06-M7",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "S3 N8R8 真实板计划加合成配置的 QUAD 被拒，明确要求 OCT。官方 v1.1 表含该 SKU。",
+      "evidence": [
+        "stage-review-index.json#/defects/9"
+      ]
+    },
+    {
+      "id": "V06-IR-08",
+      "task": "V06-M7",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "旧值 5560 加上 .rtc.force_slow 的 32 字节后为 5592。加载代码 46670 分列，RAM 加载共 52262，物理内部占用仍为 55902。原报告的加载字段只统计所列前缀。P4 的四份 SPM 另按 ELF、BIN 和填充独立复算。均未据此颁发通用静态 RAM 预算。",
+      "evidence": [
+        "stage-review-index.json#/defects/10",
+        "stage/final/ram.json#/p4",
+        "stage/final/targets.json#/matched"
+      ]
+    },
+    {
+      "id": "V06-IR-09",
+      "task": "V06-M8",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "临时副本仅修改助手时操作令牌改变，OpenOCD 目标脚本变更也改变令牌，始终处于 PLAN_ONLY。",
+      "evidence": [
+        "stage-review-index.json#/defects/11"
+      ]
+    },
+    {
+      "id": "V06-IR-10",
+      "task": "V06-M8",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "当前 station 套件真实本地 GDB 失败管道不生成连接标记。模拟命令成功但无标记时仍拒绝。",
+      "evidence": [
+        "stage-review-index.json#/defects/12"
+      ]
+    },
+    {
+      "id": "V06-IR-11",
+      "task": "V06-M8",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "底层参数拼接仍能构造五个缺失的板配置名。实际入口先解析路径，移走 C3 板脚本即返回 1，未创建操作回执。",
+      "evidence": [
+        "stage-review-index.json#/defects/13"
+      ]
+    },
+    {
+      "id": "V06-IR-13",
+      "task": "V06-M2",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "读取冻结 IDF SUPPORTED_TARGETS，差集仅 esp32c61。发行文档第 28 行明示 C61 缺少经核对的板包，未登记为支持对象。",
+      "evidence": [
+        "stage-review-index.json#/defects/14"
+      ]
+    },
+    {
+      "id": "V06-RR-01",
+      "task": "V06-M4",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "对照真实 ManifestManager。同步篡改请求、错误 manifest_hash、失去直接依赖、未知传递依赖、错误目标与联改版本分别遭拒，真实语义版本边界按生成阶段检查。",
+      "evidence": [
+        "stage-review-index.json#/defects/15"
+      ]
+    },
+    {
+      "id": "V06-RR-02",
+      "task": "V06-M4",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "单独更改 requires 被拒，伪造联合声明在真实 CMake 观察与核对阶段也被拒。FT5x06 公私边界有正、反例。",
+      "evidence": [
+        "stage-review-index.json#/defects/16"
+      ]
+    },
+    {
+      "id": "V06-RR-03",
+      "task": "V06-M7",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "调用原生 Python 的 ROM 表。正确镜像通过，频率、容量、模式错配和非法 0xff 四例均拒绝。",
+      "evidence": [
+        "stage-review-index.json#/defects/17"
+      ]
+    },
+    {
+      "id": "V06-OTA-RETRY",
+      "task": "V06-M7",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "检查 OTA_SIZE_UNKNOWN 对整个目标槽的擦除路径。两份 SDK 分别通过四次启动，先错误摘要后无签名更新均出现 ESP_ERR_OTA_VALIDATE_FAILED，冷启动保留有效槽，未确认试用恢复为 aborted。",
+      "evidence": [
+        "stage-review-index.json#/defects/18"
+      ]
+    },
+    {
+      "id": "V06-C2-NANO",
+      "task": "V06-M3",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "两轮 4a 网关 C2 实物档案的 nano.specs、libc_nano.a、libm_nano.a 与编译器多库输入一致。混合样例的实际 C2 构建已核对。",
+      "evidence": [
+        "stage-review-index.json#/defects/19",
+        "technical-addendum.json#/V06-C2-NANO",
+        "stage/final/family-complete.json#/family/esp32c2-idf"
+      ]
+    },
+    {
+      "id": "V06-PARTIAL",
+      "task": "V06-M2",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "PASS",
+      "observed": "复验空设备集、稀疏硬件、部分选择器、架构和 ABI 选择、运行时保留及 IDF 实例所有权，所选用例均通过。",
+      "evidence": [
+        "stage-review-index.json#/defects/20"
+      ]
+    },
+    {
+      "id": "V06-RENODE",
+      "task": "V06-QA",
+      "severity": "P2",
+      "frozen_state": "REPRODUCED",
+      "technical_status": "PASS_ISOLATED_SCHEDULING_ONLY",
+      "observed": "保留 QA 子进程超时与两次隔离成功记录。本次 60 秒原判据下使用分离的 CPU 集复跑 10.102 秒通过，同时观察 36 个有进展的编译进程。未证实共享宿主环境的唯一成因和无限制并发稳定性。",
+      "evidence": [
+        "stage-review-index.json#/defects/21",
+        "renode-independent.json"
+      ]
+    },
+    {
+      "id": "CR-01",
+      "task": "V06-M4",
+      "severity": "P2",
+      "frozen_state": "REVIEW_FINDING_OUTSIDE_FROZEN_LEDGER",
+      "technical_status": "PASS",
+      "observed": "按真实 ManifestManager 对照六种请求写法。原先失败的 public-first 和 described 均通过，public-first 与 public-last 厂商哈希一致。",
+      "evidence": [
+        "stage-review-index.json#/additional_finding"
+      ]
+    }
+  ],
+  "historical_summary": {
+    "CONFIRMED": {
+      "P2": 12,
+      "P1": 55
+    },
+    "HOSTED_NOT_RUN": {
+      "P1": 4
+    }
+  },
+  "historical": [
+    {
+      "id": "CI-OFFLINE-MOUNT-CHECK",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "逐项拒绝源、运行时和迁移挂载可写及输出不可写。",
+      "evidence": [
+        "historical-review-index.json#/rows/0"
+      ]
+    },
+    {
+      "id": "ENG-EXEC",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "本地退出 23、信号和超时拒绝资格，失败成员阻止重新封包。",
+      "evidence": [
+        "historical-review-index.json#/rows/1"
+      ]
+    },
+    {
+      "id": "ENG-ENTRY",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "安装版在空目录执行四个命令均报缺少项目，未悄然运行默认示例。",
+      "evidence": [
+        "historical-review-index.json#/rows/2"
+      ]
+    },
+    {
+      "id": "ENG-PLUGIN",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "覆盖传递依赖、额外功能组、包内容与锁失配。",
+      "evidence": [
+        "historical-review-index.json#/rows/3"
+      ]
+    },
+    {
+      "id": "H1",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "以实际编译器拒绝相反字节序和表示声明。补充证据来自 GNU module contracts。",
+      "evidence": [
+        "historical-review-index.json#/rows/4"
+      ]
+    },
+    {
+      "id": "H2",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "第二 SRAM 及 CCM 物理记账和预算检查通过。",
+      "evidence": [
+        "historical-review-index.json#/rows/5"
+      ]
+    },
+    {
+      "id": "H3",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "兄弟模块头和符号均需显式依赖。",
+      "evidence": [
+        "historical-review-index.json#/rows/6"
+      ]
+    },
+    {
+      "id": "H4",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "实际板级表与嵌入数据变化进入冻结检查。",
+      "evidence": [
+        "historical-review-index.json#/rows/7"
+      ]
+    },
+    {
+      "id": "DEV-RESOURCE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "产品与执行器不能重复请求受占引脚或时钟。",
+      "evidence": [
+        "historical-review-index.json#/rows/8"
+      ]
+    },
+    {
+      "id": "DEV-UART",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "双实例使用独立 UART，错误契约和不完整管脚配置被拒。",
+      "evidence": [
+        "historical-review-index.json#/rows/9"
+      ]
+    },
+    {
+      "id": "NAT-1",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "核查转发后的真实编译器与 cc1 等程序。",
+      "evidence": [
+        "historical-review-index.json#/rows/10"
+      ]
+    },
+    {
+      "id": "SUP-01",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "归档内 FreeRTOS 许可及署名与冻结 Git 文件逐字节一致。",
+      "evidence": [
+        "historical-review-index.json#/rows/11"
+      ]
+    },
+    {
+      "id": "SUP-02",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "HOSTED_NOT_RUN",
+      "observed": "两份本地候选的 10 个资产及原生 14 + 8 个文件 SHA 相同，inode 不同。核对独立 capture 事件及 builder 名称隔离。",
+      "evidence": [
+        "historical-review-index.json#/rows/12"
+      ]
+    },
+    {
+      "id": "SUP-03",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "核对 capture_native 重新检出、执行、比较后才写回执。真实两目标改旧 source_revision 均拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/13"
+      ]
+    },
+    {
+      "id": "SUP-06",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "包名、版本和逐包摘要可回溯。归档不匹配或缺失均拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/14"
+      ]
+    },
+    {
+      "id": "DEV-POSIX",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "运行原 Linux C 测试，执行器恢复 SIGPIPE 处理函数、掩码及标志，管道 88000 字节并达到 EOF。",
+      "evidence": [
+        "historical-review-index.json#/rows/15"
+      ]
+    },
+    {
+      "id": "QA-TX-TEST",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "原测试通过。临时源码副本只在写端接受一个字节后将 FAULT 改 DONE，write_fault_after_progress 断言失败。",
+      "evidence": [
+        "historical-review-index.json#/rows/16"
+      ]
+    },
+    {
+      "id": "DOC-COVER",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "v0.4 文档按分支与可执行行描述。冻结候选独立核对 11 份分支、5 份行覆盖，逐文件门槛 90%。",
+      "evidence": [
+        "historical-review-index.json#/rows/17"
+      ]
+    },
+    {
+      "id": "DOC-SDK",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "在实际独立归档执行文档安装、CRC、链路演示与 make test。源码专属用例单独运行。",
+      "evidence": [
+        "historical-review-index.json#/rows/18"
+      ]
+    },
+    {
+      "id": "REC-STALE-TEST",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "早退和成员校验失败均撤销旧测试资格。",
+      "evidence": [
+        "historical-review-index.json#/rows/19"
+      ]
+    },
+    {
+      "id": "REC-EMPTY-OBSERVATION",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "拒绝空观测、错状态和执行后载荷变化。",
+      "evidence": [
+        "historical-review-index.json#/rows/20"
+      ]
+    },
+    {
+      "id": "REC-ARCHIVE-READ",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "路径读取期间替换 ZIP 的对照仍校验原字节，不混用第二个文件。",
+      "evidence": [
+        "historical-review-index.json#/rows/21"
+      ]
+    },
+    {
+      "id": "REC-MODEL-TOOLS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "同名 s51 测试文件替换后真实 tool_identity 哈希改变，另核 QEMU ROM 锁与 RV32 模型。",
+      "evidence": [
+        "historical-review-index.json#/rows/22"
+      ]
+    },
+    {
+      "id": "REC-DRIVER-DECISIONS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "可选头、阶段选项和真实 ld 决策均受约束。",
+      "evidence": [
+        "historical-review-index.json#/rows/23"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-IMPORT",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "同名路径遮盖和同时间戳缓存对照通过。",
+      "evidence": [
+        "historical-review-index.json#/rows/24"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-INPUTS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "插件命令、校准文件及环境依赖检查通过。",
+      "evidence": [
+        "historical-review-index.json#/rows/25"
+      ]
+    },
+    {
+      "id": "REC-ENGINE-CACHE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "在一次性引擎副本中保持时间戳和长度不变，旧缓存与源码不一致，engine_fingerprint 主动拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/26"
+      ]
+    },
+    {
+      "id": "REC-MEMORY-WINDOWS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "复核别名、NOLOAD、对齐填充与预留区归属。",
+      "evidence": [
+        "historical-review-index.json#/rows/27"
+      ]
+    },
+    {
+      "id": "REC-8051-ABSOLUTE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "SDCC 绝对地址与分页数据按独立空间计量。",
+      "evidence": [
+        "historical-review-index.json#/rows/28"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-ACCOUNTING",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "原生资源报告显示 ELF 分段、范围及不可确定的映射。",
+      "evidence": [
+        "historical-review-index.json#/rows/29"
+      ]
+    },
+    {
+      "id": "REC-FIXTURE-UART",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "模型串口依赖已有端点与对等权限，空观测失败。",
+      "evidence": [
+        "historical-review-index.json#/rows/30"
+      ]
+    },
+    {
+      "id": "REC-FIXTURE-XDATA",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "8051 输入与观测不能复用越界存储，访问限对象大小。",
+      "evidence": [
+        "historical-review-index.json#/rows/31"
+      ]
+    },
+    {
+      "id": "REC-IRQ-OWNERSHIP",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "中断随实际处理函数和弱处理回退确定，控制台和网关资源不可重用。",
+      "evidence": [
+        "historical-review-index.json#/rows/32"
+      ]
+    },
+    {
+      "id": "REC-BOOT-PREALLOCATION",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "Boot 预置值、UART 和复位寄存器只允许特定探针，核对转存测试身份。",
+      "evidence": [
+        "historical-review-index.json#/rows/33"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-INPUTS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "覆盖读取的 CMake 文件、同版本 Python 内容变化及实际 ROM 输入。",
+      "evidence": [
+        "historical-review-index.json#/rows/34"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-CACHE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "两个独立 stage 的 HOME、Python 字节码与 Zephyr USER_CACHE_DIR 指向各自路径，实际安装和重定位产物相同。 独立以普通 UID 在只读 Zephyr 4.2.0 上冷采集，5 份证明和 8 份产物一致，58,552 个目录或文件的权限及元数据未变。另核对 QA 旧参考多一个换行被拒。",
+      "evidence": [
+        "historical-review-index.json#/rows/35",
+        "technical-addendum.json#/REC-NATIVE-CACHE"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-CONFIG",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "请求值与生效配置不符时拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/36"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-EXIT",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "已有业务输出后模型故障退出也不能通过。",
+      "evidence": [
+        "historical-review-index.json#/rows/37"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-ROUTING",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "以真实 S3 及 Zephyr 回执各改板型、板修订、源码版本和执行层级，八组均拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/38"
+      ]
+    },
+    {
+      "id": "REC-NOTICE-CLOSURE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "实际选用运行库才需要通知，归档通知纳入锁与脱机核验。",
+      "evidence": [
+        "historical-review-index.json#/rows/39"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-FIXTURES",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "独立提取 352a946 与 47ff075 源码，各运行相同的 29 项原测。修复前出现 9 次断言失败、1 个错误，含同一用例的两个子场景。修复后 29 项全通过，当前 4a 亦逐名确认这 29 项通过。",
+      "evidence": [
+        "historical-review-index.json#/rows/40"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-LOCK",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "真实产品配置、锁、封包和测试资格可独立使用。",
+      "evidence": [
+        "historical-review-index.json#/rows/41"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-PATH",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "子进程 PATH 实际命令与声明不符时拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/42"
+      ]
+    },
+    {
+      "id": "REC-RELEASE-ENTRY",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "干净解释器中可启动发行入口并委托校验。",
+      "evidence": [
+        "historical-review-index.json#/rows/43"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-PYC",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "同长度同时间戳包内容变化和隔离 Python 缓存均有对照。",
+      "evidence": [
+        "historical-review-index.json#/rows/44"
+      ]
+    },
+    {
+      "id": "REC-DIRECT-ORIGIN",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "PEP 610 归档哈希、Git 修订和子目录变化均受约束。",
+      "evidence": [
+        "historical-review-index.json#/rows/45"
+      ]
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "HOSTED_NOT_RUN",
+      "observed": "检查 workflow 在容器校验前对当前 GITHUB_WORKSPACE 配置 safe.directory。",
+      "evidence": [
+        "historical-review-index.json#/rows/46"
+      ]
+    },
+    {
+      "id": "REC-MATRIX-TESTED-IMAGE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "发行矩阵的 Host 清单对应已完成测试的实际执行代。",
+      "evidence": [
+        "historical-review-index.json#/rows/47"
+      ]
+    },
+    {
+      "id": "REC-G474-CCM-ALIAS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "CCM 主窗口与 0x20018000 别名统一归入物理银行。",
+      "evidence": [
+        "historical-review-index.json#/rows/48"
+      ]
+    },
+    {
+      "id": "REC-UNRESOLVED-BUDGET",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "无映射 ELF 和应用镜像字节不可替代 RAM 银行预算。",
+      "evidence": [
+        "historical-review-index.json#/rows/49"
+      ]
+    },
+    {
+      "id": "REC-GNU-LINKER-PHASE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "包装器在最终链接阶段选择的链接器进入锁。",
+      "evidence": [
+        "historical-review-index.json#/rows/50"
+      ]
+    },
+    {
+      "id": "REC-WEAK-DEPENDENCY",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "强引用不可跨未声明边调用弱定义，已声明默认与强定义优先级亦有对照。",
+      "evidence": [
+        "historical-review-index.json#/rows/51"
+      ]
+    },
+    {
+      "id": "REC-STAGE-REVISION",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "已审源码或任务条件漂移后拒绝沿用阶段资格。",
+      "evidence": [
+        "historical-review-index.json#/rows/52"
+      ]
+    },
+    {
+      "id": "REC-P3-QUALIFICATION",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "P3 仅在关闭或有合规处置后才可放行。仅测试治理规则。",
+      "evidence": [
+        "historical-review-index.json#/rows/53"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-JOBS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "模拟托管响应缺少要求的作业、错误修订或非主线事件会失败。",
+      "evidence": [
+        "historical-review-index.json#/rows/54"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-SBOM",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "在实际 SPDX 中逐个核对 S3 的 61 个和 Zephyr 的 41 个 Python 包，名称、版本、哈希及对应目标关系完整。",
+      "evidence": [
+        "historical-review-index.json#/rows/55"
+      ]
+    },
+    {
+      "id": "REC-SDCC-NOTICE-IDENTITY",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "未知运行库或链接对象无法绕过适用通知条目。",
+      "evidence": [
+        "historical-review-index.json#/rows/56"
+      ]
+    },
+    {
+      "id": "REC-DOC-CONSUMER",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "以安装版和独立平台包运行开发指南外部板片段。G474 新修订完成 graph/configure/build，未调用不匹配模型。真实 Robot Lab 使用本版产品 ZIP 路径。",
+      "evidence": [
+        "historical-review-index.json#/rows/57"
+      ]
+    },
+    {
+      "id": "REC-TEST-ATTEMPT",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "重放旧成功记录和跨尝试混用成员均遭拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/58"
+      ]
+    },
+    {
+      "id": "REC-TEST-OWNER",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "同内容仓外消费者的资格仍绑定项目路径和当前输入。",
+      "evidence": [
+        "historical-review-index.json#/rows/59"
+      ]
+    },
+    {
+      "id": "REC-EXEC-OBSERVATION-SCOPE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "拒绝只有状态、元数据和层级不匹配的报告。",
+      "evidence": [
+        "historical-review-index.json#/rows/60"
+      ]
+    },
+    {
+      "id": "REC-POSIX-OUTPUT-EOF",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "输出尾部、通道未关闭、信号及超时有显式失败路径。",
+      "evidence": [
+        "historical-review-index.json#/rows/61"
+      ]
+    },
+    {
+      "id": "REC-SDCC-LINK-INPUTS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "仅接受暂存运行库及预期工具阶段，重定位和失败保留上次良好产物。",
+      "evidence": [
+        "historical-review-index.json#/rows/62"
+      ]
+    },
+    {
+      "id": "REC-RELEASE-OBSERVATION",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "仅有模型元数据的发行记录不合格。",
+      "evidence": [
+        "historical-review-index.json#/rows/63"
+      ]
+    },
+    {
+      "id": "REC-MODEL-VERSION-BOUNDS",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "模型版本命令使用受控环境，检查 Renode 和 uCsim 的 15 秒上限。未实等所有命令超时。",
+      "evidence": [
+        "historical-review-index.json#/rows/64"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-COMPILER-CLOSURE",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "工具链头与系统头内容和编译工具身份受约束。",
+      "evidence": [
+        "historical-review-index.json#/rows/65"
+      ]
+    },
+    {
+      "id": "REC-ESP-UART-MUX",
+      "severity": "P2",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "实际旧 S3 UART1 GPIO17/18 声明均选择 IOMUX 2，控制台、引脚和 IRQ 有所有者。",
+      "evidence": [
+        "historical-review-index.json#/rows/66"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "未声明第三方模块，无论是否预加载，普通导入均拒绝。",
+      "evidence": [
+        "historical-review-index.json#/rows/67"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "CONFIRMED",
+      "observed": "校验真实编译器运行库、启动对象以及 nano 选项，未按目录整体放行。",
+      "evidence": [
+        "historical-review-index.json#/rows/68"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "HOSTED_NOT_RUN",
+      "observed": "本地两组 Zephyr 原生生成代及重定位逐文件一致。核对固定 Ubuntu 镜像、快照和归档约束。",
+      "evidence": [
+        "historical-review-index.json#/rows/69"
+      ]
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "severity": "P1",
+      "frozen_state": "FIXED",
+      "technical_status": "HOSTED_NOT_RUN",
+      "observed": "静态核对 CPython 3.12.16 归档 SHA、ldconfig、离线 ld.so.cache 挂载和版本断言。",
+      "evidence": [
+        "historical-review-index.json#/rows/70"
+      ]
+    }
+  ],
+  "hosted_missing": [
+    "REC-CI-NATIVE-PYTHON-LOADER",
+    "REC-HOSTED-NATIVE-INPUT-DRIFT",
+    "REC-RUNNER-CHECKOUT",
+    "SUP-02"
+  ],
+  "separate_blockers": [
+    {
+      "id": "SUP-04",
+      "state": "BLOCKED",
+      "severity": "P1",
+      "reason": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "scope": "冻结台账记录，未重新访问托管服务或作出风险及授权决定。"
+    },
+    {
+      "id": "SUP-07",
+      "state": "BLOCKED",
+      "severity": "P2",
+      "reason": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "scope": "冻结台账记录，未重新访问托管服务或作出风险及授权决定。"
+    },
+    {
+      "id": "SUP-05",
+      "state": "BLOCKED",
+      "severity": "P2",
+      "reason": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "scope": "冻结台账记录，未重新访问托管服务或作出风险及授权决定。"
+    }
+  ],
+  "scope_controls": "23 项由冻结台账 22 项和第 23 项 CR-01 组成。IR-12 的历史订购表问题按边界核验记录。历史 71 项原状态均为 FIXED，独立复验意见按各自触发条件记录。另 3 项治理及风险阻塞不在这两组内。没有实体串口、烧录、调试、射频、断电、生产密钥、HIL、公开发行或托管规则读回结论。",
+  "replay": {
+    "root": "4a91357/",
+    "details": "索引和证据路径相对归档根 4a91357/。四份既有重放 ZIP 保持原字节与原目录。最终脚本在独立冻结检出执行，须提供相同 Linux 依赖、离线工具、原始构建及测试目录和 handoff-4a91357。解包到独立工作副本后运行，保留原归档。各命令成功退出后继续。",
+    "commands": [
+      "source ../esp/environment",
+      "source ../qa-artifacts/environment",
+      "export PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1",
+      "d=../review-artifacts/4a91357",
+      "s=\"$d/stage\"",
+      "t=\"$s/final\"",
+      "for m in qa-esp-final second-final; do python3 products/esp-robot-gateway/tests/shared.py --complete ../$m/*/current > \"$t/shared-$m.json\" || exit 1; done",
+      "python3 -B \"$t/independent_delivery_final.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --folder ../handoff-4a91357/native --first ../qa-esp-final --second ../second-final --first-sha256 18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a --second-sha256 18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a --sha256 deb55ba1a5ea139567216dfa70a442fdcc87d3b7a5df3323c9ed85f31173b0ef --product-sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811 --qr ../managed-proof/deps --touch ../lcd-app/deps2 > \"$t/verified.json\"",
+      "python3 -B \"$s/family_managed.py\" .. --complete > \"$t/family-complete.json\"",
+      "python3 -B \"$t/support.py\" .. > \"$t/support.json\"",
+      "python3 -B \"$t/extra_check.py\" .. 2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d > \"$t/extra.json\"",
+      "\"$XPLAT_NATIVE_PYTHON\" -I \"$t/ram_recheck.py\" .. > \"$t/ram.json\"",
+      "python3 -B ../handoff-4a91357/tools/ram_loads.py > \"$t/producer-ram.json\"",
+      "python3 -B \"$t/targets_recheck.py\" ../handoff-4a91357 > \"$t/targets.json\""
+    ]
+  },
+  "archive_contents_sha256": {
+    "delivery-checks.json": "fbdf7deb294da27b06df31b665abb765dc5bd5daae3f4ab6c3fd722bc1640028",
+    "diagnostics/c5-elf-map.json": "b26adf87e839dea11ac664f2d2ff2466f83672f7d35645c8b24395ed9eeeb7ca",
+    "diagnostics/c5-elf-vendor.json": "ae0af7274ef14b727538ffbb21835c744e44d0d8a9396f7484c34b5206e546e0",
+    "diagnostics/c5-measurement.json": "b26adf87e839dea11ac664f2d2ff2466f83672f7d35645c8b24395ed9eeeb7ca",
+    "diagnostics/gateway-complete.err": "e3786560768e078ca983e4a2a21dfdf61b5da07cd21c717039ec55e3f9c25ab2",
+    "diagnostics/gateway-complete.json": "015fa5e6173f75705cc966e6af24410000f784ac81c1dead4d2db4af6aca177e",
+    "frozen-source-review.json": "2a39e5af50b661948251a35afb2f1613c38f3bf7606297183f941ebc35c182ee",
+    "historical-replay.zip": "89c316b28fecce7cad4c95a4617a939aa70156c34cb46021eb2aa9555e30fded",
+    "historical-review-index.json": "942977e244e5e17429ae4773d54102291d6d0ccdc292b37d35d21b830ca02ace",
+    "independent-product-review.json": "c91a7b6797e4a244a7f264482e2d1e06affdddef5d86e11b360984a8f8e8eda4",
+    "independent_delivery.py": "84e09d438a98e1c85dd1d4675a77966851ff565398b2b92d137d2290d1d94bdb",
+    "product_source_check.py": "6f98f806789e6e778a382cc034dd0f0a30d749d90576dadbc7e477b3827087ed",
+    "renode-independent.json": "7f4f1c47b6ad30e2f02e0ded3b04d1ab6582a92fdedaeab3edce3adf92a7f195",
+    "renode-independent.zip": "210420cdc1595653134ec33aa910bff8982eab1dd2bd399629b8e0160a4e4e08",
+    "stage-replay.zip": "d12d3b308b45143e295c05da46ee0c4f8afa3e4c7df50c7b616bec0e1898c7af",
+    "stage-review-index.json": "519e3ce20d7c91c294c3ad4135e2f58426cad120371e9f343769a462e4c62962",
+    "stage/family_managed.py": "f6076750641e3793329dbe27b3a17e42dd5a2b331bd53c0deaa8e4c6f0c1d2cb",
+    "stage/final/assemble_final.py": "c86a6525ae4fac61649b2c9a594389460ee2bb9e3cde9451d186a8888028389e",
+    "stage/final/extra.json": "e6b9f3215ff6613c55c5b728f1fd2ccb0a5b0f17bb3b9b41c09338cbc9a945ba",
+    "stage/final/extra_check.py": "d2d7876aae7f42162e17398bca24958921880a9552e5e155e016a4528e01cee0",
+    "stage/final/family-complete.json": "c27ac49a6b054e8abce1de77b671fa0905e4d03a390b801e55f8aba8b0520b32",
+    "stage/final/independent_delivery_final.py": "3c36d3032b8c2ded9516c6d73867bcfc6957ac9bd1cf8ee2ca0b6a9bd05c3776",
+    "stage/final/producer-ram.json": "ddcf640feb983230420582f3f2b1052c4f9fe3361ed4ec1a0f7665d2e6b33fdd",
+    "stage/final/ram.json": "bdbef6068124b559c261d65a190d1fc4e411fcb7716d4d28eedcf9d968217f2b",
+    "stage/final/ram_recheck.py": "ad192e470a408e85149c57134b881089ba9810933a192ff8e18cb25362a4fda6",
+    "stage/final/shared-qa-esp-final.json": "94e8f16e21130b2006318f6e9ef2665c9890be363ae909add6cbffd87fe18136",
+    "stage/final/shared-second-final.json": "94e8f16e21130b2006318f6e9ef2665c9890be363ae909add6cbffd87fe18136",
+    "stage/final/support.json": "7932e7c2ec9b7e827f42ce4761830b5495c6a478ddf86dea212f98745f9d50bc",
+    "stage/final/support.py": "3af84f76b7b126c0511c1e634b91e4fd6e19833da34b7ad265bb6958e7d2f23e",
+    "stage/final/targets.json": "126f8e4d5b504c57db572cb22bb2341b8e70e2d7b59e898264de27c602dd50b4",
+    "stage/final/targets_recheck.py": "a2540a549a7cbde9fb011ad4b25276f39678fcf141da3a353095b39bfd942047",
+    "stage/final/verified.json": "a323f4c6fe1aa3584b07417a0d80eacf424c83b1d583e688745797473474e127",
+    "stage/installed.json": "04eca425973dacf358da732bbbbaf4f3da4a8c6f7a2dd228da8bfe4a3767af13",
+    "stage/sdk-stage-current.json": "7a3d4392dc2eb8f85ca1aa67ac275c668c24b4f6980612adbee22a239fe89bd4",
+    "technical-addendum.json": "6df31ec43f2743712a45d9280c16d4974c0defceafc3fb0205192fdadc2f20cb",
+    "technical-replay.zip": "a596afe720790ea34ce66ab6683dd30107849f69d005307c4cbb04d0c5192563"
+  }
+}

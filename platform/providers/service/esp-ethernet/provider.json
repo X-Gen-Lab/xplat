@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "esp-idf.emac",
+  "version": "1.0.0",
+  "sources": ["src/ethernet.c"],
+  "headers": ["include/xp_idf_emac.h"],
+  "dependencies": [],
+  "requires": {},
+  "provides": {"device.idf-emac": 1},
+  "device_bindings": {
+    "device.idf-emac@1": {
+      "header": "xp_idf_emac.h",
+      "type": "xp_idf_emac",
+      "init": "xp_idf_emac_init",
+      "fields": ["selector", "pin.rxdv", "pin.rxd0", "pin.rxd1", "pin.mdc", "pin.txd0", "pin.txd1", "pin.txen", "pin.clk", "pin.reset", "pin.mdio"]
+    }
+  },
+  "uses": ["heap", "threads"],
+  "abi": {"board_id": "esp32-p4-function-ev-board", "emac": true},
+  "esp_idf": {
+    "requires": ["esp_common"],
+    "priv_requires": ["esp_eth", "esp_netif", "esp_event"],
+    "defaults": "sdkconfig.defaults"
+  }
+}

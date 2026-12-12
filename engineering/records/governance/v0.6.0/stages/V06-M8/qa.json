@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "tools_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I \"/workspace/work/closure/qa-proof/station-qa.py\" \"/workspace/work/closure/R2/B55\" \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/station\" \"/workspace/work/closure/R2/B55/venv/bin/xplat\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/full-cli.py\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/cli-audit.py\"\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/repeat-strict.sh\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。仓外安装与新工程、工具发现、平台缺失或错版和恢复均有实测，20 个正式命令含帮助与实际调用。B 的 C3 计划 6 次被接受、9 个错误配置及字节变更被拒。再核验收件材料九芯片 27 项计划。串口采集软件检查包括伪终端与实体模式隔离。未执行真实烧录、调试或 HIL。",
+      "evidence": "engineering/records/v0.6.0/closure/station.json",
+      "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+    }
+  ]
+}

@@ -1,0 +1,1275 @@
+{
+  "schema": 1,
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "upper_bound": "internal software evidence",
+  "scope": "每个 id 对应迭代记录中的原始问题及修复，在 evidence 文件中按 id 核对。历史与当期分别统计，CR-01 在冻结后补录。C5 和 P4 保留原始内存分区与补算口径。 本次托管复验按 ci_revision 单列。原提交的托管严格回归失败保留，未改变以往实测身份。",
+  "origin_iteration_sha256": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
+  "evidence": [
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/historical-qa.json",
+      "sha256": "76bd71f137c22109df3e1491b13fc150ee4e82367a94f9262f6fe3ef6c70e0aa"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/historical-review.json",
+      "sha256": "942977e244e5e17429ae4773d54102291d6d0ccdc292b37d35d21b830ca02ace"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/technical-addendum.json",
+      "sha256": "6df31ec43f2743712a45d9280c16d4974c0defceafc3fb0205192fdadc2f20cb"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/reviewer-intermediate-index.json",
+      "sha256": "519e3ce20d7c91c294c3ad4135e2f58426cad120371e9f343769a462e4c62962"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/review-final.json",
+      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/qa-final.json",
+      "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/renode-independent.json",
+      "sha256": "7f4f1c47b6ad30e2f02e0ded3b04d1ab6582a92fdedaeab3edce3adf92a7f195"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/renode.json",
+      "sha256": "b70f338cf3a37f23476c208715bf9fa9a4aeafda6378fe419d88d7268ab8910a"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/remote-observation.json",
+      "sha256": "43a44462e442c8362ddf425f0429ffb448b95d33e9338db376a08286adf453ca"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/core-verification.json",
+      "sha256": "1c6be41b97dd99098577969f44c2284c858eed0a58db9a158a261b2c1b3505bf"
+    },
+    {
+      "location": "handoff",
+      "path": "checks/independent-review.zip",
+      "sha256": "a6884e4c638c62cea4dabb3d6f521eb5de96098070400797b2b698f1d3efc146",
+      "bytes": 590528
+    },
+    {
+      "location": "handoff",
+      "path": "checks/independent-qa.zip",
+      "sha256": "316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c",
+      "bytes": 3067887
+    },
+    {
+      "location": "handoff",
+      "path": "checks/technical-replay.zip",
+      "sha256": "a596afe720790ea34ce66ab6683dd30107849f69d005307c4cbb04d0c5192563",
+      "bytes": 35478
+    },
+    {
+      "location": "handoff",
+      "path": "records/ram-loads.json",
+      "sha256": "ddcf640feb983230420582f3f2b1052c4f9fe3361ed4ec1a0f7665d2e6b33fdd",
+      "bytes": 7013
+    },
+    {
+      "location": "handoff",
+      "path": "tools/ram_loads.py",
+      "sha256": "9dc98198895fe0ab08b00301f05c75497a8af44b659b0f750af1499e82bfc95d",
+      "bytes": 6656
+    },
+    {
+      "location": "handoff",
+      "path": "records/sdk-report.json",
+      "sha256": "06e2e6008823b9d851520f795ae09ac02e2c5170389fd97e8709e91d0f8f9ffa",
+      "bytes": 55327
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/verification.json",
+      "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/hosted.json",
+      "sha256": "24c6b4b43f91dc3deea1fd08957eb607e7488976775d20dea5c295ac2d3d64fe"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/comparison.json",
+      "sha256": "aa581c7b55fc6e1c816a8c385186579a6a825a061a5e83cef53f472b75b471c2"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/negative.json",
+      "sha256": "62bca373113caff057b6f631bf95a5a6b0c64a5c22b2c4f0b0185b5dd9cb25a2"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-hosted.json",
+      "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/qa-hosted.json",
+      "sha256": "380ce521bccaf288b141d80a8eb9d50bf0c4500232c833e4262e88fa09e173f0"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-d15.json",
+      "sha256": "ace0c3c2af83c530a33e54f71df26b6ed6857ccd25b02f13ab989dd833e3be62"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/d15-qa.json",
+      "sha256": "50ef5d19fb8c55fef751551bd5eeac8af8a37015a48d50817ae17747098b2286"
+    }
+  ],
+  "internal_unresolved": [],
+  "closed": [
+    {
+      "id": "CI-OFFLINE-MOUNT-CHECK",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "ENG-EXEC",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "ENG-ENTRY",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "ENG-PLUGIN",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "H1",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "H2",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "H3",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "H4",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "DEV-RESOURCE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "DEV-UART",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "NAT-1",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "SUP-01",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "SUP-03",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "SUP-06",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "DEV-POSIX",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "QA-TX-TEST",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "DOC-COVER",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "DOC-SDK",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-STALE-TEST",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-EMPTY-OBSERVATION",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-ARCHIVE-READ",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-MODEL-TOOLS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-DRIVER-DECISIONS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-IMPORT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-INPUTS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-ENGINE-CACHE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-MEMORY-WINDOWS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-8051-ABSOLUTE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-ACCOUNTING",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-FIXTURE-UART",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-FIXTURE-XDATA",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-IRQ-OWNERSHIP",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-BOOT-PREALLOCATION",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-INPUTS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-CACHE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json",
+        "technical-addendum.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-CONFIG",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-EXIT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-ROUTING",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NOTICE-CLOSURE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-FIXTURES",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-LOCK",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-PATH",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-RELEASE-ENTRY",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-PYC",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-DIRECT-ORIGIN",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-MATRIX-TESTED-IMAGE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-G474-CCM-ALIAS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-UNRESOLVED-BUDGET",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-GNU-LINKER-PHASE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-WEAK-DEPENDENCY",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-STAGE-REVISION",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-P3-QUALIFICATION",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-JOBS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-SBOM",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-SDCC-NOTICE-IDENTITY",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-DOC-CONSUMER",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-TEST-ATTEMPT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-TEST-OWNER",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-EXEC-OBSERVATION-SCOPE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-POSIX-OUTPUT-EOF",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-SDCC-LINK-INPUTS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-RELEASE-OBSERVATION",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-MODEL-VERSION-BOUNDS",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-COMPILER-CLOSURE",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-ESP-UART-MUX",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "historical-qa.json",
+        "historical-review.json"
+      ]
+    },
+    {
+      "id": "V06-KCONFIG",
+      "task": "V06-M7",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-FLASH",
+      "task": "V06-M7",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-ZEPHYR",
+      "task": "V06-M1",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-01",
+      "task": "V06-M4",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-02",
+      "task": "V06-M4",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-03",
+      "task": "V06-M4",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-04",
+      "task": "V06-M4",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-05",
+      "task": "V06-M7",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-06",
+      "task": "V06-M7",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-07",
+      "task": "V06-M7",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-08",
+      "task": "V06-M7",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-09",
+      "task": "V06-M8",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-10",
+      "task": "V06-M8",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-11",
+      "task": "V06-M8",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-IR-13",
+      "task": "V06-M2",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-RR-01",
+      "task": "V06-M4",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-RR-02",
+      "task": "V06-M4",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-RR-03",
+      "task": "V06-M7",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-OTA-RETRY",
+      "task": "V06-M7",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-C2-NANO",
+      "task": "V06-M3",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json",
+        "technical-addendum.json"
+      ]
+    },
+    {
+      "id": "V06-PARTIAL",
+      "task": "V06-M2",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "V06-RENODE",
+      "task": "V06-QA",
+      "severity": "P2",
+      "observed_state": "REPRODUCED",
+      "scope": "保持原超时，分配独立 CPU 运行。仅限实测的调度条件。",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json",
+        "renode-independent.json",
+        "renode.json"
+      ]
+    },
+    {
+      "id": "CR-01",
+      "task": "V06-M4",
+      "severity": "P2",
+      "observed_state": "FIXED",
+      "scope": "冻结提交的本地回归及独立复验",
+      "evidence": [
+        "reviewer-intermediate-index.json",
+        "review-final.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
+    {
+      "id": "SUP-02",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
+    {
+      "id": "V06-CI-GDB",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    }
+  ],
+  "external_blockers": [
+    {
+      "id": "SUP-04",
+      "task": "V06-Release",
+      "severity": "P1",
+      "observed_state": "BLOCKED",
+      "owner": "代码权利人",
+      "reason": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "impact": "NOASSERTION 无法证明普通用户可再分发产品。",
+      "resume_when": "提交可核验的权利范围与授权证据并通过分发门。",
+      "evidence": [
+        "../../governance/distribution-authorization.json"
+      ]
+    },
+    {
+      "id": "SUP-07",
+      "task": "V06-Release",
+      "severity": "P2",
+      "observed_state": "BLOCKED",
+      "owner": "供应链负责人及授权风险决策人",
+      "reason": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "impact": "ESP-IDF 5.4.2 约束下的 cryptography 44.0.3、ecdsa 0.19.2 和 urllib3 1.26.20 仍有待决公告。",
+      "resume_when": "取得兼容补丁并重新验证，或由有权人提供适用范围明确的风险处置和有效期。",
+      "evidence": [
+        "core-verification.json",
+        "qa-final.json"
+      ]
+    },
+    {
+      "id": "SUP-05",
+      "task": "V06-Release",
+      "severity": "P2",
+      "observed_state": "BLOCKED",
+      "owner": "仓库管理员",
+      "reason": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "impact": "main 保护及强制检查未开启，托管晋级缺少独立审批约束。",
+      "resume_when": "由管理员启用并读回实际规则、必需检查和独立审批，保存应用记录。",
+      "evidence": [
+        "remote-observation.json"
+      ]
+    }
+  ],
+  "risk_accepted": [],
+  "physical_runs": 0,
+  "public_release": "BLOCKED",
+  "production": "BLOCKED",
+  "ci_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "prior_handoff": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8"
+}

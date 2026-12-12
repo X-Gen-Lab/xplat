@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "qualification_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/repeat-strict.sh\"\npython3 -I run/verify-qa.py\npython3 -B engineering/documentation/build_docs.py --out \"$out\"\npython3 -B tests/independent/offline_docs.py --site \"/workspace/work/closure/R2/review-site\" --cli \"/workspace/work/closure/R2/B55/venv/bin/xplat\" --out \"$verify\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。独立 QA 的 40 组检查及 20 个 F15 范围均复核。两链八目标 75 份产物和 11 份通用资产一致，七份专项资产及两类 SBOM 复核通过。首轮外围采集退出 127 已另存，另一全新检出严格回归 521 项零跳过且退出 0。集成记录 721 条引用对应 313 个位置。复核 123 个技术闭环及三项外部阻塞。离线站点重建 375 文件逐字节一致，372 页、2654 引用、零外发。未签发发行、组织授权、最终外层归档或风险接受。",
+      "evidence": "engineering/records/v0.6.0/closure/qa.json",
+      "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+    }
+  ]
+}

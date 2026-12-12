@@ -1,0 +1,1526 @@
+{
+  "schema": 1,
+  "report": "历史 FIXED 事项逐项独立技术复验",
+  "actor": "reviewer",
+  "agent": "/root/reviewer",
+  "role": "review",
+  "reviewed_utc": "2026-12-12T06:56:19+00:00",
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "baseline": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+  "task": "V06-QA",
+  "risk_acceptance": false,
+  "stage_receipt": false,
+  "release_signoff": false,
+  "physical_runs": 0,
+  "hosted_jobs_observed": 0,
+  "scope": "冻结台账的历史 FIXED 共 71 项。逐项比对基线描述、严重度、证据路径和状态，按本轮 Git 对象核算证据摘要。CONFIRMED 限于观察中列明的技术条件。PARTIAL 仍缺直接环境或原生执行证据。未改变台账，未认可风险、托管结果或授权。",
+  "summary": {
+    "CONFIRMED": 66,
+    "PARTIAL": 5
+  },
+  "summary_by_severity": {
+    "P1": {
+      "CONFIRMED": 54,
+      "PARTIAL": 5
+    },
+    "P2": {
+      "CONFIRMED": 12
+    }
+  },
+  "previous_stage_index_sha256": "519e3ce20d7c91c294c3ad4135e2f58426cad120371e9f343769a462e4c62962",
+  "rows": [
+    {
+      "id": "CI-OFFLINE-MOUNT-CHECK",
+      "severity": "P2",
+      "trigger": "隔离容器实际只读，但挂载自检中 AND 列表的前置失败不能终止 Bash，且未逐项检查运行时与重定位目录。",
+      "ledger_evidence": "tests/qualification/test_native_bootstrap.py",
+      "tests": [
+        "each_offline_mount_failure_stops_the_worker"
+      ],
+      "observed": "逐项拒绝源、运行时和迁移挂载可写及输出不可写。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "workflow"
+      ],
+      "outside_scope": "未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    },
+    {
+      "id": "ENG-EXEC",
+      "severity": "P1",
+      "trigger": "应用真实退出 23，执行器如实返回失败，单镜像测试、产品测试和封包仍成功",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "tests": [
+        "executor_must_supply_a_successful_observation",
+        "host_signal_and_timeout_disqualify_superseded_observation",
+        "packaging_requires_latest_success_and_keeps_previous_release_verifiable"
+      ],
+      "observed": "本地退出 23、信号和超时拒绝资格，失败成员阻止重新封包。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "negative_product"
+      ]
+    },
+    {
+      "id": "ENG-ENTRY",
+      "severity": "P1",
+      "trigger": "空目录运行安装版 `xplat test` 得到内置 host-demo 的成功",
+      "ledger_evidence": "tests/integration/test_installed_engine.py",
+      "tests": [
+        "clean_install_executes_from_outside_checkout"
+      ],
+      "observed": "安装版在空目录执行四个命令均报缺少项目，未悄然运行默认示例。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "ENG-PLUGIN",
+      "severity": "P1",
+      "trigger": "升级已声明的插件依赖，锁不变，输出从 17 变为 23",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "tests": [
+        "plugin_dependencies_include_transitive_extras_and_file_changes",
+        "external_target_and_installed_plugin_without_core_changes"
+      ],
+      "observed": "覆盖传递依赖、额外功能组、包内容与锁失配。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "H1",
+      "severity": "P1",
+      "trigger": "GNU 在小端、8 位字节、64 位指针的实际编译模式接受相反声明",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "tests": [
+        "gnu_compiler_detects_incompatible_byte_order_and_representation"
+      ],
+      "observed": "以实际编译器拒绝相反字节序和表示声明。补充证据来自 GNU module contracts。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "H2",
+      "severity": "P1",
+      "trigger": "二号 SRAM 中 4,096 B 对象被计为 0；G474 CCM 中 96 B 也穿过零预算",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "tests": [
+        "second_physical_ram_bank_is_in_the_linked_budget",
+        "g474_sram2_and_ccm_primary_and_alias_charge_physical_banks"
+      ],
+      "observed": "第二 SRAM 及 CCM 物理记账和预算检查通过。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "H3",
+      "severity": "P1",
+      "trigger": "beta 的图上依赖为空，仍能调用兄弟组件 alpha 并实际返回 42",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "tests": [
+        "sibling_header_and_strong_symbol_need_a_declared_dependency"
+      ],
+      "observed": "兄弟模块头和符号均需显式依赖。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "H4",
+      "severity": "P1",
+      "trigger": "普通板级链接地址表、汇编嵌入数据能在同一锁下改变 ELF 和输出",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "tests": [
+        "board_table_and_embedded_blob_are_frozen_inputs"
+      ],
+      "observed": "实际板级表与嵌入数据变化进入冻结检查。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "DEV-RESOURCE",
+      "severity": "P1",
+      "trigger": "加入 AVR 执行器后产品仍获分配 PB5，simavr 测得 PORTB 从 0x22 变为 0x02",
+      "ledger_evidence": "tests/device/test_hardware_composition.py",
+      "tests": [
+        "runtime_owns_its_wired_resources_and_clock",
+        "fixture_owns_free_pin_and_cannot_reserve_product_pin"
+      ],
+      "observed": "产品与执行器不能重复请求受占引脚或时钟。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "DEV-UART",
+      "severity": "P1",
+      "trigger": "两套不同的 C 接口共用 device.uart@1，G474 的两个不同串口无法组合",
+      "ledger_evidence": "tests/device/test_hardware_composition.py",
+      "tests": [
+        "static_uart_alongside_executor_with_distinct_uart",
+        "different_well_formed_contract_and_incomplete_pinout"
+      ],
+      "observed": "双实例使用独立 UART，错误契约和不完整管脚配置被拒。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "guide"
+      ]
+    },
+    {
+      "id": "NAT-1",
+      "severity": "P1",
+      "trigger": "原生工具锁只看到转发器，实际 cc1 文件漂移仍通过",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "compiler_identity_follows_launchers_to_gnu_programs",
+        "cmake_launchers_lock_the_real_program"
+      ],
+      "observed": "核查转发后的真实编译器与 cc1 等程序。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "SUP-01",
+      "severity": "P1",
+      "trigger": "单独交付的 robot-lab ZIP 链接了 FreeRTOS，未附对应版权和许可通知",
+      "ledger_evidence": "tests/integration/test_product_notices.py",
+      "tests": [
+        "linked_runtime_requires_notices_only_for_selected_inputs",
+        "archive_identity_requires_reviewed_bytes_despite_local_name"
+      ],
+      "observed": "归档内 FreeRTOS 许可及署名与冻结 Git 文件逐字节一致。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ],
+      "outside_scope": "仅核对通知和技术约束，不授予分发许可。"
+    },
+    {
+      "id": "SUP-02",
+      "severity": "P1",
+      "trigger": "公开双构建的两条链复用同一对原生执行结果",
+      "ledger_evidence": ".github/workflows/reproducibility.yml",
+      "tests": [
+        "assets_require_correct_revision_scope_inventory_and_two_builds"
+      ],
+      "observed": "两份本地候选的 10 个资产及原生 14 + 8 个文件 SHA 相同，inode 不同。核对独立 capture 事件及 builder 名称隔离。",
+      "local_confirmation": "PARTIAL",
+      "can_independently_confirm_in_scope": false,
+      "additional_evidence": [
+        "extra",
+        "workflow",
+        "renode"
+      ],
+      "outside_scope": "未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    },
+    {
+      "id": "SUP-03",
+      "severity": "P1",
+      "trigger": "给采集器旧目录就能将旧产物登记为另一 Git 提交的执行结果",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "tests": [
+        "partial_native_receipt_can_be_retried_at_the_same_destination"
+      ],
+      "observed": "核对 capture_native 重新检出、执行、比较后才写回执。真实两目标改旧 source_revision 均拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra",
+        "workflow"
+      ],
+      "outside_scope": "未另起重型原生冷构建。复核独立生成目录及错误版本拒绝。"
+    },
+    {
+      "id": "SUP-06",
+      "severity": "P1",
+      "trigger": "原生 Python 锁只给包名／版本集合的聚合摘要，原 CI 随 Python 3.12 浮动，无法凭锁恢复安装输入",
+      "ledger_evidence": "tests/host/test_native_python_inputs.py",
+      "tests": [
+        "offline_archive_hash_and_missing_input_fail_before_caching"
+      ],
+      "observed": "包名、版本和逐包摘要可回溯。归档不匹配或缺失均拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ],
+      "outside_scope": "未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    },
+    {
+      "id": "DEV-POSIX",
+      "severity": "P2",
+      "trigger": "POSIX 执行器返回后丢失进程原 SIGPIPE 处理函数、标志和掩码",
+      "ledger_evidence": "platform/providers/runtime/posix/tests/test_linux_port.c",
+      "tests": [],
+      "observed": "运行原 Linux C 测试，执行器恢复 SIGPIPE 处理函数、掩码及标志，管道 88000 字节并达到 EOF。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "QA-TX-TEST",
+      "severity": "P2",
+      "trigger": "写端部分接受后，把错误改为 DONE 仍通过原测试，受测文件行覆盖 70/70",
+      "ledger_evidence": "platform/components/stream-transfer/tests/test_transfer.c",
+      "tests": [],
+      "observed": "原测试通过。临时源码副本只在写端接受一个字节后将 FAULT 改 DONE，write_fault_after_progress 断言失败。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "transfer",
+        "extra"
+      ]
+    },
+    {
+      "id": "DOC-COVER",
+      "severity": "P2",
+      "trigger": "发行说明把十个指定文件的计数描述为函数路径覆盖",
+      "ledger_evidence": "docs/v0.4/delivery.md",
+      "tests": [
+        "gate_checks_each_exact_fraction_and_rejects_missing_counters"
+      ],
+      "observed": "v0.4 文档按分支与可执行行描述。冻结候选独立核对 11 份分支、5 份行覆盖，逐文件门槛 90%。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ]
+    },
+    {
+      "id": "DOC-SDK",
+      "severity": "P2",
+      "trigger": "独立 C SDK 文档让用户运行归档不存在的脚本",
+      "ledger_evidence": "docs/guides/foundation-components.md",
+      "tests": [
+        "standalone_consumers",
+        "disabled_logging_emits_no_sink_or_argument_references"
+      ],
+      "observed": "在实际独立归档执行文档安装、CRC、链路演示与 make test。源码专属用例单独运行。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ]
+    },
+    {
+      "id": "REC-STALE-TEST",
+      "severity": "P1",
+      "trigger": "测试预检查早退仍让上一轮成功取得封包资格。",
+      "ledger_evidence": "tests/system/test_product_composition.py",
+      "tests": [
+        "schema_change_before_running_revokes_previous_qualification",
+        "default_product_output_revokes_proof_before_member_validation"
+      ],
+      "observed": "早退和成员校验失败均撤销旧测试资格。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-EMPTY-OBSERVATION",
+      "severity": "P1",
+      "trigger": "空样本、元数据或无成功状态被当作观测，执行器还能在执行后改变镜像。",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "tests": [
+        "executor_must_supply_a_successful_observation",
+        "executor_must_not_change_the_tested_payload"
+      ],
+      "observed": "拒绝空观测、错状态和执行后载荷变化。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-ARCHIVE-READ",
+      "severity": "P1",
+      "trigger": "脱机验包各阶段分别打开路径，认证与解析未使用同一字节。",
+      "ledger_evidence": "tests/system/test_product_composition.py",
+      "tests": [
+        "external_product_round_trip_and_atomic_failure"
+      ],
+      "observed": "路径读取期间替换 ZIP 的对照仍校验原字节，不混用第二个文件。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-MODEL-TOOLS",
+      "severity": "P1",
+      "trigger": "常规模拟器文件漂移不影响构建锁。",
+      "ledger_evidence": "host/src/xplat_engine/verification/executors/ucsim.py",
+      "tests": [
+        "qemu_lock_includes_the_selected_rom",
+        "model_and_wrong_expected_value"
+      ],
+      "observed": "同名 s51 测试文件替换后真实 tool_identity 哈希改变，另核 QEMU ROM 锁与 RV32 模型。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ]
+    },
+    {
+      "id": "REC-DRIVER-DECISIONS",
+      "severity": "P1",
+      "trigger": "可选头、普通包装器默认参数及实际编译/链接阶段编排均可绕开旧输入锁。",
+      "ledger_evidence": "engineering/records/v0.4.1/iteration.json",
+      "tests": [
+        "optional_header_decision_is_locked_without_an_include_dependency",
+        "stage_specific_driver_options_are_frozen",
+        "collect2_linker_selected_by_a_board_driver_is_locked"
+      ],
+      "observed": "可选头、阶段选项和真实 ld 决策均受约束。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-PLUGIN-IMPORT",
+      "severity": "P1",
+      "trigger": "环境解析的同名模块与旧缓存可以改变同锁插件行为。",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "tests": [
+        "external_target_and_installed_plugin_without_core_changes"
+      ],
+      "observed": "同名路径遮盖和同时间戳缓存对照通过。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-PLUGIN-INPUTS",
+      "severity": "P1",
+      "trigger": "外部插件进程、声明外文件和环境读取未被旧锁约束。",
+      "ledger_evidence": "host/src/xplat_engine/plugins/inputs.py",
+      "tests": [
+        "direct_board_command_and_external_calibration",
+        "unregistered_file_is_distinct_from_staged_output"
+      ],
+      "observed": "插件命令、校准文件及环境依赖检查通过。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-ENGINE-CACHE",
+      "severity": "P1",
+      "trigger": "引擎源码摘要与正常缓存载入的实际代码可以不符。",
+      "ledger_evidence": "host/src/xplat_engine/build/__init__.py",
+      "tests": [],
+      "observed": "在一次性引擎副本中保持时间戳和长度不变，旧缓存与源码不一致，engine_fingerprint 主动拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ]
+    },
+    {
+      "id": "REC-MEMORY-WINDOWS",
+      "severity": "P1",
+      "trigger": "Flash NOLOAD、对齐间隙和 SRAM 别名无法准确归属。",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "tests": [
+        "physical_aliases_padding_and_reserved_storage",
+        "g474_flash_budget_counts_linker_alignment_holes"
+      ],
+      "observed": "复核别名、NOLOAD、对齐填充与预留区归属。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-8051-ABSOLUTE",
+      "severity": "P1",
+      "trigger": "SDCC 的常规布局摘要漏掉绝对 CODE 与 XRAM 对象。",
+      "ledger_evidence": "tests/device/test_sdcc_backend.py",
+      "tests": [
+        "absolute_and_paged_storage_in_their_own_address_spaces"
+      ],
+      "observed": "SDCC 绝对地址与分页数据按独立空间计量。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-ACCOUNTING",
+      "severity": "P2",
+      "trigger": "原生镜像报告未公开各 ELF 已分配段及未解析银行。",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "native_report_identifies_sections_and_scope"
+      ],
+      "observed": "原生资源报告显示 ELF 分段、范围及不可确定的映射。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-FIXTURE-UART",
+      "severity": "P1",
+      "trigger": "无产品 UART 所有者的模型能送入输入并发空成功回执。",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "tests": [
+        "model_uart_needs_existing_endpoint_and_explicit_peer_access",
+        "requires_nonempty_output_and_uart_access"
+      ],
+      "observed": "模型串口依赖已有端点与对等权限，空观测失败。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-FIXTURE-XDATA",
+      "severity": "P1",
+      "trigger": "8051 夹具以整颗 XRAM 代替确定对象的权限。",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "tests": [
+        "xdata_input_cannot_double_as_observation",
+        "fixture_cannot_grant_itself_another_module_output_or_excess_bytes"
+      ],
+      "observed": "8051 输入与观测不能复用越界存储，访问限对象大小。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-IRQ-OWNERSHIP",
+      "severity": "P1",
+      "trigger": "原生网关 UART/引脚、AVR 与 G474 真实中断没有登记归属。",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "tests": [
+        "irqs_follow_handlers_and_weak_uart_fallback",
+        "native_boot_console_and_gateway_cannot_be_reallocated"
+      ],
+      "observed": "中断随实际处理函数和弱处理回退确定，控制台和网关资源不可重用。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-BOOT-PREALLOCATION",
+      "severity": "P2",
+      "trigger": "历史 G474 Boot 的模型预置值缺少固定的审计身份和授权。",
+      "ledger_evidence": "examples/hardware/g474-boot/renode-fixture.json",
+      "tests": [
+        "reset_registers_and_uart_access_are_limited_to_boot_probe",
+        "archived_products_and_signed_test_identities"
+      ],
+      "observed": "Boot 预置值、UART 和复位寄存器只允许特定探针，核对转存测试身份。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-INPUTS",
+      "severity": "P1",
+      "trigger": "原生 SDK 的 CMake 模块、Python 文件与部分模型输入缺少实际内容身份。",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "cmake_configuration_binds_the_modules_it_read",
+        "python_package_drift_with_the_same_version",
+        "qemu_lock_includes_the_selected_rom"
+      ],
+      "observed": "覆盖读取的 CMake 文件、同版本 Python 内容变化及实际 ROM 输入。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-CACHE",
+      "severity": "P1",
+      "trigger": "Zephyr 将工具探测写回 SDK，共用缓存且无法冷建只读 SDK。",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "python_package_drift_with_the_same_version"
+      ],
+      "observed": "两个独立 stage 的 HOME、Python 字节码与 Zephyr USER_CACHE_DIR 指向各自路径，实际安装和重定位产物相同。",
+      "local_confirmation": "PARTIAL",
+      "can_independently_confirm_in_scope": false,
+      "additional_evidence": [
+        "extra"
+      ],
+      "outside_scope": "未在本次会话以只读挂载完整重建 Zephyr。"
+    },
+    {
+      "id": "REC-NATIVE-CONFIG",
+      "severity": "P1",
+      "trigger": "实际生效 Kconfig 与显式声明不同，仍可发出有效构建锁。",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "requested_kconfig_must_take_effect"
+      ],
+      "observed": "请求值与生效配置不符时拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-EXIT",
+      "severity": "P1",
+      "trigger": "ESP 模型五例成功后进程以故障退出，旧试验仍返回成功。",
+      "ledger_evidence": "platform/providers/native/esp-idf/tests/qemu_probe.py",
+      "tests": [
+        "model_shutdown_failure_invalidates_observations"
+      ],
+      "observed": "已有业务输出后模型故障退出也不能通过。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-ROUTING",
+      "severity": "P2",
+      "trigger": "不同模型元组的旧收据可被早期组装步骤错误归类。",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "tests": [
+        "partial_native_receipt_can_be_retried_at_the_same_destination",
+        "execution_level_and_record_digest_are_bound_without_upgrading_to_hardware"
+      ],
+      "observed": "以真实 S3 及 Zephyr 回执各改板型、板修订、源码版本和执行层级，八组均拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ]
+    },
+    {
+      "id": "REC-NOTICE-CLOSURE",
+      "severity": "P1",
+      "trigger": "没有通知的任意外部产品可实际链接 FreeRTOS 并打包。",
+      "ledger_evidence": "tests/integration/test_product_notices.py",
+      "tests": [
+        "linked_runtime_requires_notices_only_for_selected_inputs",
+        "locked_notice_travels_with_the_product_and_verifies_offline"
+      ],
+      "observed": "实际选用运行库才需要通知，归档通知纳入锁与脱机核验。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-INTEGRATION-FIXTURES",
+      "severity": "P1",
+      "trigger": "中间候选的资源和资格测试共十项失败，原因是夹具复用输入与错误初始化。",
+      "ledger_evidence": "tests/device/test_hardware_composition.py",
+      "tests": [
+        "physical_identity_and_detect_changed_input",
+        "duplicate_provider_selectors_and_part_excluded_dma_source",
+        "external_board_imports_installed_part_and_strict_board_parent",
+        "soc_checks_signal_and_alternate_function_against_board_route",
+        "changed_qualification_and_backlog_rejected",
+        "completion_needs_independent_approval",
+        "no_historical_claim_without_identified_assets",
+        "real_board_modes_and_exact_candidate_required",
+        "signed_fixture_is_bound_to_actual_release_and_report"
+      ],
+      "observed": "独立提取 352a946 与 47ff075 源码，各运行相同的 29 项原测。修复前出现 9 次断言失败、1 个错误，含同一用例的两个子场景。修复后 29 项全通过，当前 4a 亦逐名确认这 29 项通过。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "fixtures"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-LOCK",
+      "severity": "P1",
+      "trigger": "中间候选的产品锁协议和文件名重名，正常产品配置失败。",
+      "ledger_evidence": "host/src/xplat_engine/product/__init__.py",
+      "tests": [
+        "external_product_round_trip_and_atomic_failure",
+        "current_test_binds_project_attempt_and_live_inputs"
+      ],
+      "observed": "真实产品配置、锁、封包和测试资格可独立使用。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "negative_product"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-PATH",
+      "severity": "P1",
+      "trigger": "插件为空子进程环境选中的系统命令与已登记的板级命令不同，旧检查仍放行。",
+      "ledger_evidence": "tests/host/test_plugin_inputs.py",
+      "tests": [
+        "command_uses_the_child_process_search_path"
+      ],
+      "observed": "子进程 PATH 实际命令与声明不符时拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-RELEASE-ENTRY",
+      "severity": "P1",
+      "trigger": "恢复版的独立 script 入口缺少包搜索路径，原发行语义复验未启动。",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "tests": [
+        "release_entry_is_callable_from_a_clean_interpreter",
+        "governance_public_entry_can_delegate_to_verify_without_recursion"
+      ],
+      "observed": "干净解释器中可启动发行入口并委托校验。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-PYC",
+      "severity": "P1",
+      "trigger": "SDK Python 进程读取旧缓存时可执行和已锁包文件不同的代码。",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "python_package_drift_with_the_same_version"
+      ],
+      "observed": "同长度同时间戳包内容变化和隔离 Python 缓存均有对照。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-DIRECT-ORIGIN",
+      "severity": "P2",
+      "trigger": "直接依赖的 wheel 哈希或 Git 修订由 pip 的 PEP 610 字段保存时会误拒有效安装。",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "tests": [
+        "direct_url_checks_archive_hash_revision_and_source_subdirectory"
+      ],
+      "observed": "PEP 610 归档哈希、Git 修订和子目录变化均受约束。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "severity": "P1",
+      "trigger": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
+      "ledger_evidence": ".github/workflows/rebuild-targets.yml",
+      "tests": [],
+      "observed": "检查 workflow 在容器校验前对当前 GITHUB_WORKSPACE 配置 safe.directory。",
+      "local_confirmation": "PARTIAL",
+      "can_independently_confirm_in_scope": false,
+      "additional_evidence": [
+        "workflow"
+      ],
+      "outside_scope": "未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    },
+    {
+      "id": "REC-MATRIX-TESTED-IMAGE",
+      "severity": "P1",
+      "trigger": "发行矩阵从测试前获取 manifest 摘要，测试后只添加回执摘要并核对部分成员",
+      "ledger_evidence": "tests/qualification/test_release_matrix.py",
+      "tests": [
+        "host_inventory_identifies_the_image_and_manifest_that_ran"
+      ],
+      "observed": "发行矩阵的 Host 清单对应已完成测试的实际执行代。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-G474-CCM-ALIAS",
+      "severity": "P1",
+      "trigger": "G474 CCM 缺少 0x20018000 静态别名，合法段被拒绝且不能归入同一物理银行",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "tests": [
+        "g474_sram2_and_ccm_primary_and_alias_charge_physical_banks"
+      ],
+      "observed": "CCM 主窗口与 0x20018000 别名统一归入物理银行。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-UNRESOLVED-BUDGET",
+      "severity": "P1",
+      "trigger": "无物理映射的裸机 ELF 与 ESP-IDF 应用二进制长度被用于通过物理预算",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "tests": [
+        "unmapped_elf_cannot_supply_a_freestanding_ram_budget",
+        "numeric_ram_budget_requires_a_matching_physical_bank",
+        "native_report_identifies_sections_and_scope"
+      ],
+      "observed": "无映射 ELF 和应用镜像字节不可替代 RAM 银行预算。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-GNU-LINKER-PHASE",
+      "severity": "P1",
+      "trigger": "GCC Driver 包装器在链接阶段选中的实际 ld 漂移未进入锁",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "tests": [
+        "collect2_linker_selected_by_a_board_driver_is_locked"
+      ],
+      "observed": "包装器在最终链接阶段选择的链接器进入锁。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-WEAK-DEPENDENCY",
+      "severity": "P1",
+      "trigger": "链接器接受强引用解析到缺失依赖边的兄弟组件弱定义",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "tests": [
+        "sibling_header_and_strong_symbol_need_a_declared_dependency",
+        "a_strong_definition_overrides_a_reachable_weak_default"
+      ],
+      "observed": "强引用不可跨未声明边调用弱定义，已声明默认与强定义优先级亦有对照。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-STAGE-REVISION",
+      "severity": "P1",
+      "trigger": "阶段回执在已审实现发生变化后仍能让工作包通过",
+      "ledger_evidence": "tests/qualification/test_governance.py",
+      "tests": [
+        "source_and_task_acceptance_cannot_drift",
+        "status_and_done_require_current_evidence_and_local_blocker_resolution"
+      ],
+      "observed": "已审源码或任务条件漂移后拒绝沿用阶段资格。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-P3-QUALIFICATION",
+      "severity": "P1",
+      "trigger": "恢复版本的开放 P3 未参与放行阻塞判定",
+      "ledger_evidence": "tests/qualification/test_governance.py",
+      "tests": [
+        "recovery_requires_p3_closure_or_recorded_risk_disposition"
+      ],
+      "observed": "P3 仅在关闭或有合规处置后才可放行。仅测试治理规则。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-HOSTED-JOBS",
+      "severity": "P1",
+      "trigger": "工作流整体成功时缺少必需同修订作业仍能通过晋级检查",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "tests": [
+        "successful_workflow_needs_actual_required_job_results",
+        "staging_requires_latest_successful_main_push_for_each_workflow"
+      ],
+      "observed": "模拟托管响应缺少要求的作业、错误修订或非主线事件会失败。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "outside_scope": "未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    },
+    {
+      "id": "REC-NATIVE-SBOM",
+      "severity": "P2",
+      "trigger": "发行 SPDX 未登记原生验证锁内的实际 Python 构建依赖",
+      "ledger_evidence": "tests/qualification/test_release_sbom.py",
+      "tests": [
+        "native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence"
+      ],
+      "observed": "在实际 SPDX 中逐个核对 S3 的 61 个和 Zephyr 的 41 个 Python 包，名称、版本、哈希及对应目标关系完整。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "extra"
+      ]
+    },
+    {
+      "id": "REC-SDCC-NOTICE-IDENTITY",
+      "severity": "P1",
+      "trigger": "已链接未知身份的 SDCC 运行库可以绕过适用通知检查",
+      "ledger_evidence": "tests/integration/test_product_notices.py",
+      "tests": [
+        "unknown_linked_sdcc_runtime_requires_reviewed_notice_identity",
+        "sdcc_unknown_linked_object_rejected_by_notices"
+      ],
+      "observed": "未知运行库或链接对象无法绕过适用通知条目。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-DOC-CONSUMER",
+      "severity": "P2",
+      "trigger": "开发指南和参考产品使用旧产品 ZIP 名，并对不匹配模型的仓外 G474 板修订调用 simulate",
+      "ledger_evidence": "docs/guides/developer.md",
+      "tests": [],
+      "observed": "以安装版和独立平台包运行开发指南外部板片段。G474 新修订完成 graph/configure/build，未调用不匹配模型。真实 Robot Lab 使用本版产品 ZIP 路径。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "guide",
+        "installed"
+      ]
+    },
+    {
+      "id": "REC-TEST-ATTEMPT",
+      "severity": "P1",
+      "trigger": "从历史恢复单份成功回执可重新获得资格，产品读取成员回执时也可能跨越测试尝试",
+      "ledger_evidence": "tests/system/test_product_composition.py",
+      "tests": [
+        "current_test_binds_project_attempt_and_live_inputs",
+        "member_attempt_must_belong_to_the_complete_product_test"
+      ],
+      "observed": "重放旧成功记录和跨尝试混用成员均遭拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-TEST-OWNER",
+      "severity": "P1",
+      "trigger": "工程清单内容相同的两个仓外消费者可误用彼此的当前测试资格",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "tests": [
+        "current_verification_checks_the_test_owners_live_sources",
+        "current_test_binds_project_attempt_and_live_inputs"
+      ],
+      "observed": "同内容仓外消费者的资格仍绑定项目路径和当前输入。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-EXEC-OBSERVATION-SCOPE",
+      "severity": "P1",
+      "trigger": "仅状态或摘要的模型报告被当作实际观察，报告执行层级可以与计划不符",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "tests": [
+        "executor_must_supply_a_successful_observation",
+        "execution_level_and_record_digest_are_bound_without_upgrading_to_hardware"
+      ],
+      "observed": "拒绝只有状态、元数据和层级不匹配的报告。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-POSIX-OUTPUT-EOF",
+      "severity": "P1",
+      "trigger": "流执行器在子进程继续输出或未关闭观察通道时可能只验收前缀",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "tests": [
+        "posix_capture_waits_for_end_of_observation",
+        "host_signal_and_timeout_disqualify_superseded_observation"
+      ],
+      "observed": "输出尾部、通道未关闭、信号及超时有显式失败路径。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-SDCC-LINK-INPUTS",
+      "severity": "P1",
+      "trigger": "SDCC 生成的链接计划可以新增未登记库或改变实际工具阶段",
+      "ledger_evidence": "tests/device/test_sdcc_backend.py",
+      "tests": [
+        "linker_must_only_search_the_staged_runtime_libraries",
+        "replay_relocation_and_last_good_image"
+      ],
+      "observed": "仅接受暂存运行库及预期工具阶段，重定位和失败保留上次良好产物。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-RELEASE-OBSERVATION",
+      "severity": "P1",
+      "trigger": "发行支持摘要接受只含模型元数据的当前回执",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "tests": [
+        "execution_level_and_record_digest_are_bound_without_upgrading_to_hardware"
+      ],
+      "observed": "仅有模型元数据的发行记录不合格。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-MODEL-VERSION-BOUNDS",
+      "severity": "P1",
+      "trigger": "模型版本子进程存在无超时或继承未锁定父环境的路径",
+      "ledger_evidence": "tests/device/test_rv32.py",
+      "tests": [
+        "model_and_wrong_expected_value",
+        "malformed_model_probe_exits_before_running_an_image"
+      ],
+      "observed": "模型版本命令使用受控环境，检查 Renode 和 uCsim 的 15 秒上限。未实等所有命令超时。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true,
+      "additional_evidence": [
+        "workflow"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-COMPILER-CLOSURE",
+      "severity": "P1",
+      "trigger": "原生编译命令可读取未参与锁定的宿主或工具链头文件",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "native_system_headers_are_portable_and_guarded",
+        "project_compiler_must_match_locked_tool"
+      ],
+      "observed": "工具链头与系统头内容和编译工具身份受约束。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-ESP-UART-MUX",
+      "severity": "P2",
+      "trigger": "ESP32-S3 GPIO17/18 UART1 复用声明与实际 SDK IOMUX 功能 2 不符",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "tests": [
+        "native_boot_console_and_gateway_cannot_be_reallocated"
+      ],
+      "observed": "实际旧 S3 UART1 GPIO17/18 声明均选择 IOMUX 2，控制台、引脚和 IRQ 有所有者。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+      "severity": "P1",
+      "trigger": "未声明的已安装 Python 依赖通过普通导入进入插件，已预载的模块不经过 finder",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "tests": [
+        "python_plugin_requires_its_imported_wheel_even_when_preloaded"
+      ],
+      "observed": "未声明第三方模块，无论是否预加载，普通导入均拒绝。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+      "severity": "P1",
+      "trigger": "原生链接实际选用的编译器运行库闭包包含未由锁识别的归档和启动对象",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "tests": [
+        "native_runtime_follows_the_driver_and_rejects_other_link_inputs",
+        "idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory"
+      ],
+      "observed": "校验真实编译器运行库、启动对象以及 nano 选项，未按目录整体放行。",
+      "local_confirmation": "CONFIRMED",
+      "can_independently_confirm_in_scope": true
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "severity": "P1",
+      "trigger": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
+      "ledger_evidence": ".github/workflows/native-adapters.yml",
+      "tests": [
+        "native_system_headers_are_portable_and_guarded",
+        "pinned_inputs_resolve_from_an_external_directory"
+      ],
+      "observed": "本地两组 Zephyr 原生生成代及重定位逐文件一致。核对固定 Ubuntu 镜像、快照和归档约束。",
+      "local_confirmation": "PARTIAL",
+      "can_independently_confirm_in_scope": false,
+      "additional_evidence": [
+        "extra",
+        "workflow"
+      ],
+      "outside_scope": "未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "severity": "P1",
+      "trigger": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
+      "ledger_evidence": ".github/workflows/native-adapters.yml",
+      "tests": [],
+      "observed": "静态核对 CPython 3.12.16 归档 SHA、ldconfig、离线 ld.so.cache 挂载和版本断言。",
+      "local_confirmation": "PARTIAL",
+      "can_independently_confirm_in_scope": false,
+      "additional_evidence": [
+        "workflow"
+      ],
+      "outside_scope": "本会话实际为 Python 3.12.14，无法由本地回归证明目标托管容器中的动态装载。未调用托管平台。仅核对本地工作流与可运行的技术判据，未确认此修订的实际托管作业、保护规则或审批。"
+    }
+  ],
+  "additional_evidence": {
+    "extra": "extra.json",
+    "runtime": "runtime.log",
+    "transfer": "transfer.log",
+    "guide": "guide-example.log",
+    "workflow": "workflow.json",
+    "fixtures": "fixture-full.json",
+    "negative_product": "stage/matrix-progress.json",
+    "installed": "stage/installed.json",
+    "renode": "renode-independent.json"
+  },
+  "additional_paths": "legacy/ 下查找无前缀文件。stage/ 与 renode-independent.json 相对归档根。",
+  "test_lookup": {
+    "a_strong_definition_overrides_a_reachable_weak_default": {
+      "case": "tests.device.test_gnu_module_contracts.ModuleContracts.test_a_strong_definition_overrides_a_reachable_weak_default",
+      "log": "new"
+    },
+    "absolute_and_paged_storage_in_their_own_address_spaces": {
+      "case": "tests.device.test_sdcc_backend.ConsumerTests.test_absolute_and_paged_storage_in_their_own_address_spaces",
+      "log": "new"
+    },
+    "archive_identity_requires_reviewed_bytes_despite_local_name": {
+      "case": "tests.integration.test_product_notices.ProductNoticesTests.test_archive_identity_requires_reviewed_bytes_despite_local_name",
+      "log": "new"
+    },
+    "archived_products_and_signed_test_identities": {
+      "case": "tests.device.test_g474_boot.BootArtifacts.test_archived_products_and_signed_test_identities",
+      "log": "new"
+    },
+    "assets_require_correct_revision_scope_inventory_and_two_builds": {
+      "case": "tests.qualification.test_governance.PromotionTests.test_assets_require_correct_revision_scope_inventory_and_two_builds",
+      "log": "new"
+    },
+    "board_table_and_embedded_blob_are_frozen_inputs": {
+      "case": "tests.device.test_gnu_module_contracts.ModuleContracts.test_board_table_and_embedded_blob_are_frozen_inputs",
+      "log": "new"
+    },
+    "changed_qualification_and_backlog_rejected": {
+      "case": "tests.qualification.test_qualification.QualificationTests.test_changed_qualification_and_backlog_rejected",
+      "log": "new"
+    },
+    "clean_install_executes_from_outside_checkout": {
+      "case": "tests.integration.test_installed_engine.InstalledEngineTests.test_clean_install_executes_from_outside_checkout",
+      "log": "new"
+    },
+    "cmake_configuration_binds_the_modules_it_read": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_cmake_configuration_binds_the_modules_it_read",
+      "log": "frozen_remainder"
+    },
+    "cmake_launchers_lock_the_real_program": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_cmake_launchers_lock_the_real_program",
+      "log": "frozen_remainder"
+    },
+    "collect2_linker_selected_by_a_board_driver_is_locked": {
+      "case": "tests.device.test_gnu_module_contracts.ModuleContracts.test_collect2_linker_selected_by_a_board_driver_is_locked",
+      "log": "new"
+    },
+    "command_uses_the_child_process_search_path": {
+      "case": "tests.host.test_plugin_inputs.PluginInputTests.test_command_uses_the_child_process_search_path",
+      "log": "new"
+    },
+    "compiler_identity_follows_launchers_to_gnu_programs": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_compiler_identity_follows_launchers_to_gnu_programs",
+      "log": "frozen_remainder"
+    },
+    "completion_needs_independent_approval": {
+      "case": "tests.qualification.test_qualification.QualificationTests.test_completion_needs_independent_approval",
+      "log": "new"
+    },
+    "current_test_binds_project_attempt_and_live_inputs": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_current_test_binds_project_attempt_and_live_inputs",
+      "log": "frozen_targeted"
+    },
+    "current_verification_checks_the_test_owners_live_sources": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_current_verification_checks_the_test_owners_live_sources",
+      "log": "new"
+    },
+    "default_product_output_revokes_proof_before_member_validation": {
+      "case": "tests.system.test_product_composition.ProductCompositionTests.test_default_product_output_revokes_proof_before_member_validation",
+      "log": "new"
+    },
+    "different_well_formed_contract_and_incomplete_pinout": {
+      "case": "tests.device.test_hardware_composition.DevicePlanTests.test_different_well_formed_contract_and_incomplete_pinout",
+      "log": "frozen_remainder"
+    },
+    "direct_board_command_and_external_calibration": {
+      "case": "tests.host.test_plugin_inputs.PluginInputTests.test_direct_board_command_and_external_calibration",
+      "log": "new"
+    },
+    "direct_url_checks_archive_hash_revision_and_source_subdirectory": {
+      "case": "tests.integration.test_registered_backend.RegisteredBackendTests.test_direct_url_checks_archive_hash_revision_and_source_subdirectory",
+      "log": "new"
+    },
+    "disabled_logging_emits_no_sink_or_argument_references": {
+      "case": "tests.device.test_foundation.FoundationInstallTest.test_disabled_logging_emits_no_sink_or_argument_references",
+      "log": "foundation"
+    },
+    "duplicate_provider_selectors_and_part_excluded_dma_source": {
+      "case": "tests.device.test_hardware_composition.DevicePlanTests.test_duplicate_provider_selectors_and_part_excluded_dma_source",
+      "log": "frozen_remainder"
+    },
+    "each_offline_mount_failure_stops_the_worker": {
+      "case": "tests.qualification.test_native_bootstrap.NativeBootstrapTests.test_each_offline_mount_failure_stops_the_worker",
+      "log": "new"
+    },
+    "execution_level_and_record_digest_are_bound_without_upgrading_to_hardware": {
+      "case": "tests.qualification.test_software_release.ReleaseTests.test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware",
+      "log": "new"
+    },
+    "executor_must_not_change_the_tested_payload": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_executor_must_not_change_the_tested_payload",
+      "log": "new"
+    },
+    "executor_must_supply_a_successful_observation": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_executor_must_supply_a_successful_observation",
+      "log": "new"
+    },
+    "external_board_imports_installed_part_and_strict_board_parent": {
+      "case": "tests.device.test_hardware_composition.DevicePlanTests.test_external_board_imports_installed_part_and_strict_board_parent",
+      "log": "frozen_remainder"
+    },
+    "external_product_round_trip_and_atomic_failure": {
+      "case": "tests.system.test_product_composition.ProductCompositionTests.test_external_product_round_trip_and_atomic_failure",
+      "log": "new"
+    },
+    "external_target_and_installed_plugin_without_core_changes": {
+      "case": "tests.integration.test_registered_backend.RegisteredBackendTests.test_external_target_and_installed_plugin_without_core_changes",
+      "log": "new"
+    },
+    "fixture_cannot_grant_itself_another_module_output_or_excess_bytes": {
+      "case": "tests.device.test_fixture_ownership.OwnershipTests.test_fixture_cannot_grant_itself_another_module_output_or_excess_bytes",
+      "log": "frozen_remainder"
+    },
+    "fixture_owns_free_pin_and_cannot_reserve_product_pin": {
+      "case": "tests.device.test_fixture_ownership.OwnershipTests.test_fixture_owns_free_pin_and_cannot_reserve_product_pin",
+      "log": "frozen_remainder"
+    },
+    "g474_flash_budget_counts_linker_alignment_holes": {
+      "case": "tests.integration.test_registered_backend.RegisteredBackendTests.test_g474_flash_budget_counts_linker_alignment_holes",
+      "log": "new"
+    },
+    "g474_sram2_and_ccm_primary_and_alias_charge_physical_banks": {
+      "case": "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks",
+      "log": "new"
+    },
+    "gate_checks_each_exact_fraction_and_rejects_missing_counters": {
+      "case": "tests.qualification.test_v03_coverage_cases.ReleaseCoverageTests.test_gate_checks_each_exact_fraction_and_rejects_missing_counters",
+      "log": "new"
+    },
+    "gnu_compiler_detects_incompatible_byte_order_and_representation": {
+      "case": "tests.device.test_gnu_module_contracts.ModuleContracts.test_gnu_compiler_detects_incompatible_byte_order_and_representation",
+      "log": "new"
+    },
+    "governance_public_entry_can_delegate_to_verify_without_recursion": {
+      "case": "tests.qualification.test_software_release.ReleaseTests.test_governance_public_entry_can_delegate_to_verify_without_recursion",
+      "log": "new"
+    },
+    "host_inventory_identifies_the_image_and_manifest_that_ran": {
+      "case": "tests.qualification.test_release_matrix.ReleaseMatrixTests.test_host_inventory_identifies_the_image_and_manifest_that_ran",
+      "log": "new"
+    },
+    "host_signal_and_timeout_disqualify_superseded_observation": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_host_signal_and_timeout_disqualify_superseded_observation",
+      "log": "new"
+    },
+    "idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory",
+      "log": "frozen_remainder"
+    },
+    "irqs_follow_handlers_and_weak_uart_fallback": {
+      "case": "tests.device.test_fixture_ownership.OwnershipTests.test_irqs_follow_handlers_and_weak_uart_fallback",
+      "log": "frozen_remainder"
+    },
+    "linked_runtime_requires_notices_only_for_selected_inputs": {
+      "case": "tests.integration.test_product_notices.ProductNoticesTests.test_linked_runtime_requires_notices_only_for_selected_inputs",
+      "log": "new"
+    },
+    "linker_must_only_search_the_staged_runtime_libraries": {
+      "case": "tests.device.test_sdcc_backend.ConsumerTests.test_linker_must_only_search_the_staged_runtime_libraries",
+      "log": "new"
+    },
+    "locked_notice_travels_with_the_product_and_verifies_offline": {
+      "case": "tests.system.test_product_composition.ProductCompositionTests.test_locked_notice_travels_with_the_product_and_verifies_offline",
+      "log": "new"
+    },
+    "malformed_model_probe_exits_before_running_an_image": {
+      "case": "tests.device.test_sdcc_backend.TargetLayoutTests.test_malformed_model_probe_exits_before_running_an_image",
+      "log": "new"
+    },
+    "member_attempt_must_belong_to_the_complete_product_test": {
+      "case": "tests.system.test_product_composition.ProductCompositionTests.test_member_attempt_must_belong_to_the_complete_product_test",
+      "log": "new"
+    },
+    "model_and_wrong_expected_value": {
+      "case": "tests.device.test_rv32.Rv32ModelTests.test_model_and_wrong_expected_value",
+      "log": "new"
+    },
+    "model_shutdown_failure_invalidates_observations": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_model_shutdown_failure_invalidates_observations",
+      "log": "frozen_remainder"
+    },
+    "model_uart_needs_existing_endpoint_and_explicit_peer_access": {
+      "case": "tests.device.test_fixture_ownership.OwnershipTests.test_model_uart_needs_existing_endpoint_and_explicit_peer_access",
+      "log": "frozen_remainder"
+    },
+    "native_boot_console_and_gateway_cannot_be_reallocated": {
+      "case": "tests.device.test_fixture_ownership.OwnershipTests.test_native_boot_console_and_gateway_cannot_be_reallocated",
+      "log": "frozen_remainder"
+    },
+    "native_report_identifies_sections_and_scope": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_native_report_identifies_sections_and_scope",
+      "log": "frozen_remainder"
+    },
+    "native_runtime_follows_the_driver_and_rejects_other_link_inputs": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_native_runtime_follows_the_driver_and_rejects_other_link_inputs",
+      "log": "frozen_remainder"
+    },
+    "native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence": {
+      "case": "tests.qualification.test_release_sbom.InventoryTests.test_native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence",
+      "log": "frozen_targeted"
+    },
+    "native_system_headers_are_portable_and_guarded": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_native_system_headers_are_portable_and_guarded",
+      "log": "frozen_remainder"
+    },
+    "no_historical_claim_without_identified_assets": {
+      "case": "tests.qualification.test_qualification.QualificationTests.test_no_historical_claim_without_identified_assets",
+      "log": "new"
+    },
+    "numeric_ram_budget_requires_a_matching_physical_bank": {
+      "case": "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_numeric_ram_budget_requires_a_matching_physical_bank",
+      "log": "new"
+    },
+    "offline_archive_hash_and_missing_input_fail_before_caching": {
+      "case": "tests.host.test_native_python_inputs.NativePythonInputsTests.test_offline_archive_hash_and_missing_input_fail_before_caching",
+      "log": "frozen_remainder"
+    },
+    "optional_header_decision_is_locked_without_an_include_dependency": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_optional_header_decision_is_locked_without_an_include_dependency",
+      "log": "new"
+    },
+    "packaging_requires_latest_success_and_keeps_previous_release_verifiable": {
+      "case": "tests.system.test_product_composition.ProductCompositionTests.test_packaging_requires_latest_success_and_keeps_previous_release_verifiable",
+      "log": "new"
+    },
+    "partial_native_receipt_can_be_retried_at_the_same_destination": {
+      "case": "tests.qualification.test_software_release.ReleaseTests.test_partial_native_receipt_can_be_retried_at_the_same_destination",
+      "log": "new"
+    },
+    "physical_aliases_padding_and_reserved_storage": {
+      "case": "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_physical_aliases_padding_and_reserved_storage",
+      "log": "new"
+    },
+    "physical_identity_and_detect_changed_input": {
+      "case": "tests.device.test_hardware_composition.DevicePlanTests.test_physical_identity_and_detect_changed_input",
+      "log": "frozen_remainder"
+    },
+    "pinned_inputs_resolve_from_an_external_directory": {
+      "case": "tests.qualification.test_native_bootstrap.NativeBootstrapTests.test_pinned_inputs_resolve_from_an_external_directory",
+      "log": "new"
+    },
+    "plugin_dependencies_include_transitive_extras_and_file_changes": {
+      "case": "tests.integration.test_registered_backend.RegisteredBackendTests.test_plugin_dependencies_include_transitive_extras_and_file_changes",
+      "log": "new"
+    },
+    "posix_capture_waits_for_end_of_observation": {
+      "case": "tests.device.test_sdk_extensions.StreamTransferTests.test_posix_capture_waits_for_end_of_observation",
+      "log": "new"
+    },
+    "project_compiler_must_match_locked_tool": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_project_compiler_must_match_locked_tool",
+      "log": "frozen_remainder"
+    },
+    "python_package_drift_with_the_same_version": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_python_package_drift_with_the_same_version",
+      "log": "frozen_remainder"
+    },
+    "python_plugin_requires_its_imported_wheel_even_when_preloaded": {
+      "case": "tests.integration.test_registered_backend.RegisteredBackendTests.test_python_plugin_requires_its_imported_wheel_even_when_preloaded",
+      "log": "new"
+    },
+    "qemu_lock_includes_the_selected_rom": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_qemu_lock_includes_the_selected_rom",
+      "log": "frozen_remainder"
+    },
+    "real_board_modes_and_exact_candidate_required": {
+      "case": "tests.qualification.test_qualification.QualificationTests.test_real_board_modes_and_exact_candidate_required",
+      "log": "new"
+    },
+    "recovery_requires_p3_closure_or_recorded_risk_disposition": {
+      "case": "tests.qualification.test_governance.PromotionTests.test_recovery_requires_p3_closure_or_recorded_risk_disposition",
+      "log": "new"
+    },
+    "release_entry_is_callable_from_a_clean_interpreter": {
+      "case": "tests.qualification.test_software_release.ReleaseTests.test_release_entry_is_callable_from_a_clean_interpreter",
+      "log": "new"
+    },
+    "replay_relocation_and_last_good_image": {
+      "case": "tests.device.test_sdcc_backend.ConsumerTests.test_replay_relocation_and_last_good_image",
+      "log": "new"
+    },
+    "requested_kconfig_must_take_effect": {
+      "case": "tests.device.test_native_backend.NativeBackendTests.test_requested_kconfig_must_take_effect",
+      "log": "frozen_remainder"
+    },
+    "requires_nonempty_output_and_uart_access": {
+      "case": "tests.device.test_esp_qemu.EspQemuTests.test_requires_nonempty_output_and_uart_access",
+      "log": "frozen_remainder"
+    },
+    "reset_registers_and_uart_access_are_limited_to_boot_probe": {
+      "case": "tests.device.test_g474_boot.ModelFixtureTests.test_reset_registers_and_uart_access_are_limited_to_boot_probe",
+      "log": "new"
+    },
+    "runtime_owns_its_wired_resources_and_clock": {
+      "case": "tests.device.test_hardware_composition.HardwareCLITests.test_runtime_owns_its_wired_resources_and_clock",
+      "log": "frozen_remainder"
+    },
+    "schema_change_before_running_revokes_previous_qualification": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_schema_change_before_running_revokes_previous_qualification",
+      "log": "new"
+    },
+    "sdcc_unknown_linked_object_rejected_by_notices": {
+      "case": "tests.qualification.test_release_sbom.InventoryTests.test_sdcc_unknown_linked_object_rejected_by_notices",
+      "log": "frozen_targeted"
+    },
+    "second_physical_ram_bank_is_in_the_linked_budget": {
+      "case": "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_second_physical_ram_bank_is_in_the_linked_budget",
+      "log": "new"
+    },
+    "sibling_header_and_strong_symbol_need_a_declared_dependency": {
+      "case": "tests.device.test_gnu_module_contracts.ModuleContracts.test_sibling_header_and_strong_symbol_need_a_declared_dependency",
+      "log": "new"
+    },
+    "signed_fixture_is_bound_to_actual_release_and_report": {
+      "case": "tests.qualification.test_qualification.QualificationTests.test_signed_fixture_is_bound_to_actual_release_and_report",
+      "log": "new"
+    },
+    "soc_checks_signal_and_alternate_function_against_board_route": {
+      "case": "tests.device.test_hardware_composition.DevicePlanTests.test_soc_checks_signal_and_alternate_function_against_board_route",
+      "log": "frozen_remainder"
+    },
+    "source_and_task_acceptance_cannot_drift": {
+      "case": "tests.qualification.test_governance.PromotionTests.test_source_and_task_acceptance_cannot_drift",
+      "log": "new"
+    },
+    "stage_specific_driver_options_are_frozen": {
+      "case": "tests.integration.test_composition_build.CompositionBuildTests.test_stage_specific_driver_options_are_frozen",
+      "log": "new"
+    },
+    "staging_requires_latest_successful_main_push_for_each_workflow": {
+      "case": "tests.qualification.test_software_release.ReleaseTests.test_staging_requires_latest_successful_main_push_for_each_workflow",
+      "log": "new"
+    },
+    "standalone_consumers": {
+      "case": "tests.device.test_foundation.FoundationInstallTest.test_standalone_consumers",
+      "log": "foundation"
+    },
+    "static_uart_alongside_executor_with_distinct_uart": {
+      "case": "tests.device.test_hardware_composition.HardwareCLITests.test_static_uart_alongside_executor_with_distinct_uart",
+      "log": "frozen_remainder"
+    },
+    "status_and_done_require_current_evidence_and_local_blocker_resolution": {
+      "case": "tests.qualification.test_governance.PromotionTests.test_status_and_done_require_current_evidence_and_local_blocker_resolution",
+      "log": "new"
+    },
+    "successful_workflow_needs_actual_required_job_results": {
+      "case": "tests.qualification.test_software_release.ReleaseTests.test_successful_workflow_needs_actual_required_job_results",
+      "log": "new"
+    },
+    "unknown_linked_sdcc_runtime_requires_reviewed_notice_identity": {
+      "case": "tests.integration.test_product_notices.ProductNoticesTests.test_unknown_linked_sdcc_runtime_requires_reviewed_notice_identity",
+      "log": "new"
+    },
+    "unmapped_elf_cannot_supply_a_freestanding_ram_budget": {
+      "case": "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_unmapped_elf_cannot_supply_a_freestanding_ram_budget",
+      "log": "new"
+    },
+    "unregistered_file_is_distinct_from_staged_output": {
+      "case": "tests.host.test_plugin_inputs.PluginInputTests.test_unregistered_file_is_distinct_from_staged_output",
+      "log": "new"
+    },
+    "xdata_input_cannot_double_as_observation": {
+      "case": "tests.device.test_fixture_ownership.OwnershipTests.test_xdata_input_cannot_double_as_observation",
+      "log": "frozen_remainder"
+    }
+  },
+  "test_logs": {
+    "frozen_targeted": "targeted-tests.log",
+    "frozen_remainder": "remainder-tests.log",
+    "new": "legacy/current.log",
+    "foundation": "legacy/foundation.log"
+  },
+  "counts": {
+    "frozen_prior_distinct_tests": 170,
+    "additional_nonduplicate_tests": 143,
+    "additional_foundation_tests": 2,
+    "total_distinct_in_referenced_suites": 315,
+    "skipped": 0,
+    "separate_renode_retest_not_counted": true,
+    "producer_ci_not_counted": true
+  },
+  "existing_blockers_outside_count": [
+    {
+      "id": "SUP-04",
+      "state": "BLOCKED",
+      "severity": "P1",
+      "reason": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+      "scope": "冻结台账记录，未重新访问托管服务或作出风险及授权决定。"
+    },
+    {
+      "id": "SUP-07",
+      "state": "BLOCKED",
+      "severity": "P2",
+      "reason": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+      "scope": "冻结台账记录，未重新访问托管服务或作出风险及授权决定。"
+    },
+    {
+      "id": "SUP-05",
+      "state": "BLOCKED",
+      "severity": "P2",
+      "reason": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+      "scope": "冻结台账记录，未重新访问托管服务或作出风险及授权决定。"
+    }
+  ],
+  "replay": {
+    "root": "冻结候选干净检出。复用先前索引的工具环境。设 t 为独立可写的 stage/legacy 脚本目录，q 为该修订的两批候选目录。历史样例需 Git 祖先对象。",
+    "commands": [
+      "PIP_NO_INDEX=1 python3 -m unittest -v $(cat \"$t/tests.txt\")",
+      "python3 -m unittest -v tests.device.test_foundation",
+      "make -C tests/device/runtime BUILD=\"$t/runtime\" test",
+      "make -C platform/components/stream-transfer BUILD=\"$t/transfer\" test",
+      "python3 -B \"$t/extra_controls.py\" \"$q\"",
+      "python3 \"$t/fixture_full.py\"",
+      "XPLAT_SOURCE=\"$PWD\" XPLAT_ROOT=\"$PWD/../cold-wheel-product/xplat-platform-0.6.0\" PATH=\"$PWD/../cold-wheel-product/env/bin:$PATH\" TMPDIR=\"$t\" env -u PYTHONPATH bash -e \"$t/guide-example.sh\""
+    ],
+    "source_suites": [
+      "python3 -m unittest -v tests.qualification.test_esp_delivery tests.qualification.test_release_sbom tests.host.test_idf_components tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.device.test_esp_services tests.system.test_esp_robot_gateway tests.integration.test_composition_build.CompositionBuildTests.test_current_test_binds_project_attempt_and_live_inputs tests.integration.test_composition_build.CompositionBuildTests.test_concurrent_package_and_failed_execution_preserve_complete_generation",
+      "python3 -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_qemu tests.device.test_esp_idf tests.device.test_idf_console tests.device.test_matrix tests.host.test_engine_ir tests.device.test_hardware_composition tests.device.test_esp_hardware tests.device.test_idf_instances tests.device.test_connectivity tests.host.test_native_python_inputs tests.device.test_fixture_ownership tests.qualification.test_architecture_contract tests.qualification.test_docs tests.device.test_esp_onboard"
+    ],
+    "archive": "historical-replay.zip",
+    "archive_sha256": "89c316b28fecce7cad4c95a4617a939aa70156c34cb46021eb2aa9555e30fded",
+    "members_sha256": {
+      "legacy/current.log": "ba7343375e30d936973c441e7f0a9c1a6dce9db2ac1780cf7e8fa9a93c92a090",
+      "legacy/extra.json": "7d899ca57df95ad39c36ae2ab3be5068d6716a6a2da59bdf3d2c7f3a8310135e",
+      "legacy/extra_controls.py": "8965d54d0ef64b5caf41a4e8f54b79d34fdc43269c5a7b5b2d8d8016bc90e5ff",
+      "legacy/fixture-full-352a946.log": "f277ad6d738fe49d76ad67c5d5ca5d9e5e2a8345e7ea4e583c3483c46e9467f4",
+      "legacy/fixture-full-47ff075.log": "48ef8881c8af522dbaf3852ca85cb542de2fbe4dd2a93a1d1bb4f99c7bbd5583",
+      "legacy/fixture-full.json": "d255149c14526acaea9c9de3971b9d219738ffee92b3e1c993878630b2853875",
+      "legacy/fixture_full.py": "5f7fc3cdc3446106ae659d4436392f216a1cfe1331da5ae6f89017819909757e",
+      "legacy/foundation.log": "fa87c12978095b3a59caca26e7f108042e97f2818d2be36292a198b5978626c0",
+      "legacy/guide-example.log": "4240cdb8a64b2521e5e1f3ffad096eeda62ca8be713660d85744a30f74e786a0",
+      "legacy/guide-example.sh": "427ab953261dd0cfc918048f3c0ca7b9b3abb95c9933b4b5a444dad539eaa4e2",
+      "legacy/legacy_index.py": "2949ffad45bd9dac8d820ef7882853557b25819971f3b3dd712830fe94e226ac",
+      "legacy/runtime.log": "4670f98bfda5b3cacc94d0d09cab60ed2e4b287484c3b6bce3f54ad23b504757",
+      "legacy/tests.txt": "ca641efce23024b1d15856aae3e603e52d2475b1acd84d46d0bbce9c8f6d9e6e",
+      "legacy/transfer.log": "c2060c7d68107e25e4e2500e9a6048f091ecc5a5642d34068b4b6f76cff77cab",
+      "legacy/workflow.json": "ddf98d51f95be4de0698fb99308bcde812ffbe29fbf6fa084318577a1c730f7f",
+      "remainder-tests.log": "3c6b8a7a82341a8880ce1646a6fc0f7e379123d38680e124ef4e1b4ae77623d0",
+      "renode-independent.json": "7f4f1c47b6ad30e2f02e0ded3b04d1ab6582a92fdedaeab3edce3adf92a7f195",
+      "stage/installed.json": "04eca425973dacf358da732bbbbaf4f3da4a8c6f7a2dd228da8bfe4a3767af13",
+      "stage/matrix-progress.json": "571533cc646daaf3b64bac71d5d20cb32899ebd1b66819829a5b802b17eb5b8c",
+      "targeted-tests.log": "83717ea71c7d700439fe366be50639da49db386092ace1c234d29a5370045304"
+    }
+  },
+  "source_sha256": {
+    ".github/workflows/native-adapters.yml": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+    ".github/workflows/rebuild-targets.yml": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9",
+    ".github/workflows/reproducibility.yml": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca",
+    "docs/guides/developer.md": "1fd8ef12249c730c7880b48545983b4a507df49bbf40b39623e45b648820aeaf",
+    "docs/guides/foundation-components.md": "ab5536fbe65ee6a42488a73730af10ed37f7e34950d5afd93d7b1fc67d4f39e6",
+    "docs/v0.4/delivery.md": "4e9ebc10246e6038b7edef4106b9a1a286d9d73dbf91c476aae09605282ce5ac",
+    "engineering/ci/ci/provision-native.sh": "a90aae50e2575a9e8c64e590a9b374aca19a429fab6fde3c333f3d34396b4048",
+    "engineering/ci/ci/replay-native.sh": "72b90b7d1b054eaab27d1dde5ab4a672244858255b24f9146419ecc946b8953d",
+    "engineering/ci/ci/run-native-offline.sh": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3",
+    "engineering/ci/ci/ubuntu-snapshot.sh": "9fcae2ead126a523e1fd627ca3e4732b874b2c76657a4c987bc98bf28763a0ea",
+    "engineering/governance/iteration.json": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
+    "engineering/records/v0.4.1/iteration.json": "9c212763b208257646ef355b3ae3f90e79a36db9079ba5d63ab855b438531b54",
+    "engineering/release/release_matrix.py": "d0ed5fea7abdbf5ddf2a2906ccd22dbde9dd26f9e652665bf0a19b6ce49c06fe",
+    "examples/hardware/g474-boot/renode-fixture.json": "2ce3df85d5056baa3b548b5b1147ad3d21e9be5e607ad2e151c084168330e4d8",
+    "host/src/xplat_engine/backends/native/environment.py": "6b745b6d8dc7e53d890f26aa849ee3239b7152928f8d15185789c4d13f4f1ac8",
+    "host/src/xplat_engine/backends/native/zephyr.py": "34d6235ec32e415f3b840e5bd2f183cd3a9ed2e0ab5f9e1d5e75f4c73e6c15a9",
+    "host/src/xplat_engine/build/__init__.py": "ccad890af7261970fd351937473ba8e12fc38c2829bcf9b7a0340ad9ae5bcc52",
+    "host/src/xplat_engine/build/frozen.py": "4969e305494a72d9bad6a99f1d181da5bc6a16280b7325db91800ea91dd10355",
+    "host/src/xplat_engine/plugins/inputs.py": "756ae6f32e2c981b3b05e9e07938d770b345d739c521a48287225994c3eb1352",
+    "host/src/xplat_engine/product/__init__.py": "3a193a125d24abd668066fcca324d7e5d87df2c61d1cc0b821c5ed2aafec868f",
+    "host/src/xplat_engine/verification/executors/renode_rv32.py": "d84083c7ddba8cb5f79b3d32ab0f57a7979ad335bd40827d8b85b99b6bc0e48f",
+    "host/src/xplat_engine/verification/executors/ucsim.py": "3ff0568a36a1ad67fa9c1ce85341c5e1f82e8405835513405666b38fe81ba72d",
+    "host/src/xplat_engine/verification/process.py": "d57f108e65a3ce51f955db499a1f253d48535de506022a4dca1a9c48830e2899",
+    "platform/components/stream-transfer/src/xp_transfer.c": "94751f0e402f6092a97f6c4ad3dd3800f268300aa328721fec9337246a36f915",
+    "platform/components/stream-transfer/tests/test_transfer.c": "bf7ab4a4cd59b49e224fd7189498b3bd1cc74b50a2254742b25e2fc8f6650391",
+    "platform/providers/native/esp-idf/tests/qemu_probe.py": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2",
+    "platform/providers/runtime/posix/tests/test_linux_port.c": "cc540559e7a3f3c16241e5d32bb321238b41272b93f4b693db1431a26668f963",
+    "tests/device/test_esp_qemu.py": "540509f58ca2fa9c066a77c752396d05f298fbfddf2084b1f670154b5c01636c",
+    "tests/device/test_fixture_ownership.py": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+    "tests/device/test_foundation.py": "7a78b9fb488981ef3419dfb644cb3a71d399e059c168e6225459259d6b5d6131",
+    "tests/device/test_g474_boot.py": "9abd1378e7c0a2bbd9a7947f7c7792837eed9e8e0b7d99f78dcf58a313d47df9",
+    "tests/device/test_gnu_module_contracts.py": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+    "tests/device/test_gnu_physical_memory.py": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+    "tests/device/test_hardware_composition.py": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+    "tests/device/test_native_backend.py": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+    "tests/device/test_rv32.py": "555bfa6e33e75413cb735b4e27ad7b1dc2f4662877384a602cdbda28c5d1539e",
+    "tests/device/test_sdcc_backend.py": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459",
+    "tests/device/test_sdk_extensions.py": "29e506afca6d000fc3ec9fb82d8371d042fe0318a1ad4ad32b250fd0e7a369d9",
+    "tests/host/test_native_python_inputs.py": "cd7178baf7b6522c948a5353c12f0ce5d0b51c6c6aa1ec72e0217252632e52bb",
+    "tests/host/test_plugin_inputs.py": "2ae327e1880b73837231fc82af9a2a84e2acb6775da0286e857a87b5a4f8c3a7",
+    "tests/integration/test_composition_build.py": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+    "tests/integration/test_installed_engine.py": "2e10aefdffea412b423bec0e9d6f5d29bded5c5e67b69151731458d6730c8f24",
+    "tests/integration/test_product_notices.py": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+    "tests/integration/test_registered_backend.py": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+    "tests/qualification/test_governance.py": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba",
+    "tests/qualification/test_native_bootstrap.py": "ca575e316672c095dbf02433e277334248c90fc247b391b80bb26598e7cd1671",
+    "tests/qualification/test_qualification.py": "c30f7dfff1d93cfb753b5ea9e87b32c87c886d56b4913de4fbf7846eaaa2e017",
+    "tests/qualification/test_release_matrix.py": "d0778c11f9cd631df00594f9b089ee6f4978bf64aca843717bfbae8b802f54c8",
+    "tests/qualification/test_release_sbom.py": "43c6bd66b8c5060ecaab0ee4a0679464b22b65c4f666a5d4975b1bd1f0ffc579",
+    "tests/qualification/test_software_release.py": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+    "tests/qualification/test_v03_coverage_cases.py": "24708f607cad501509d736b4ab2bc7da58bb760af05e83e7bf1474dcfaed71d5",
+    "tests/system/test_product_composition.py": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e"
+  }
+}

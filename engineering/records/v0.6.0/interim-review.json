@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "stage": "interim",
+  "role": "independent reviewer (/root/reviewer)",
+  "reviewed_utc": "2026-12-12T05:46:20.364377+00:00",
+  "checkout": {
+    "commit": "b23d5c551b894f023ef3c252ba5b3b58399947f2",
+    "tree": "979bc05bd22aa649e60104b6c3d6716d0cf32fcd",
+    "branch": "feat/v06-reviewer",
+    "clean": true,
+    "implementation_commits": 0
+  },
+  "independence": "Separate checkout and agent. No implementation, QA ownership, release approval, remote writes, device access or risk acceptance.",
+  "decision": "CHANGES_REQUIRED",
+  "release_signoff": false,
+  "limits": [
+    "Not a frozen-candidate or full-repository review. M5/M6 and evolving documentation are out of this interim scope.",
+    "No full cold install, SDK build, external publication, hardware interaction or complete transitive build was run by this reviewer.",
+    "Historical C3 artifacts are controls only and do not qualify the reviewed checkout."
+  ],
+  "historical_sample": {
+    "commit": "242bdb30c1110fcd36d268644d412a8d0d26edaf",
+    "tree": "21baf6cb70b406952d6d93ef3c0240b1347c15a4",
+    "generation": "image-7483b59b7fe1eb271d8897ac996aabc6f874b477d942a1c4cda8867f08e4169a",
+    "artifacts": {
+      "app.bin": "66772713b1c9eb625733f0151085ee84b742b6a5ca66a0e43c9a4ddd3553456c",
+      "app.elf": "b23980d81119a94c53a7e00fc3a8e999b4921383ceaeecd0dc69b9f60e4b3333",
+      "bootloader.bin": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+      "build-ir.json": "1d5aa62a616576b346f2175a8afd70bbd52aeca859d429a8cd828306fbc72bee",
+      "composition.json": "1d5aa62a616576b346f2175a8afd70bbd52aeca859d429a8cd828306fbc72bee",
+      "flash-plan.json": "3d0727b7fdca30d07a1886ae9d349dd9faec477d0971743c74538fcc0ce2e94f",
+      "flasher_args.json": "3dee799a982bc4a263951cc49541982432043814fcc58fed0f2c9addc73df24b",
+      "link.map": "e04f621366992967b9fa58daf78be0820f7c2177706f99bf1fb5d682d74b94d2",
+      "manifest.json": "6ddd4d3dc1bcd98320ab311ca50f7ad06332fbbd85f526301396a9c41379cc7f",
+      "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "platform.lock": "6837170567b5484ea392b746b9861a427f162169348ec8b0b3194718e5066176",
+      "resources.json": "6de6899e2876116c1e69500effc3617e9c46e6864f5ded6948441ce9243114b1",
+      "sdkconfig": "f74a3d64b30ca614762eeeeb5eed6a238ba3d0d9a0aab5c7ac107fadb756a3c1",
+      "test-result.json": "8fd6d68ac954a9af53ed0ce7694e58484c93b62a24ee1757c96443c700c78229"
+    }
+  },
+  "vendor_references": {
+    "s3-guide.html": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#ordering-information",
+    "s3-module.pdf": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+    "s3-pinned.inc": "https://raw.githubusercontent.com/espressif/esp-dev-kits/927ed7ee662606f8bcbc340998b3579629aa10d0/docs/en/esp32-s3-devkitc-1/ordering-info.inc",
+    "s3-pinned.rst": "https://raw.githubusercontent.com/espressif/esp-dev-kits/927ed7ee662606f8bcbc340998b3579629aa10d0/docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst"
+  },
+  "checks": [
+    {
+      "command": "python3 -m unittest -v tests.host.test_flash_layout tests.host.test_idf_station tests.host.test_idf_components tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_qemu tests.device.test_esp_idf tests.device.test_idf_console tests.device.test_matrix",
+      "context": "vendor venv on PATH, PYTHONPATH=host/src",
+      "rc": 0,
+      "passed": 46,
+      "skips": 0,
+      "log": "targeted-tests.log"
+    },
+    {
+      "command": "python3 xplat.py sdk list",
+      "context": "empty isolated XPLAT_SDK_HOME",
+      "rc": 0,
+      "log": "sdk-list.log"
+    },
+    {
+      "command": "python3 engineering/quality/check_architecture.py",
+      "context": "vendor venv lacked jsonschema. Retried with host Python and passed for 1017 files and 92 modules.",
+      "attempts": [
+        {
+          "rc": 1,
+          "log": "architecture.log"
+        },
+        {
+          "rc": 0,
+          "log": "architecture-host.log"
+        }
+      ]
+    },
+    {
+      "command": "python3 host/packaging/xplat_dist.py",
+      "rc": 0,
+      "log": "packaging.log"
+    },
+    {
+      "command": "python3 ../review-artifacts/b23d5c5/sdk_review.py ../managed-v2/current ../esp",
+      "context": "real 5.5.6 SDK metadata and C/C++ preprocessor probes for all nine registered Xtensa and RISC-V targets. No fresh install or firmware compile.",
+      "rc": 0,
+      "log": "sdk-sample.json"
+    }
+  ],
+  "reproduction": {
+    "cwd": "/workspace/work/reviewer",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "$PWD/host/src"
+    },
+    "commands": [
+      "python3 ../review-artifacts/b23d5c5/managed_review.py ../managed-app",
+      "python3 ../review-artifacts/b23d5c5/firmware_review.py ../managed-v2/current",
+      "python3 ../review-artifacts/b23d5c5/identity_review.py ../managed-v2/current ../esp",
+      "python3 ../review-artifacts/b23d5c5/sdk_review.py ../managed-v2/current ../esp",
+      "bash ../review-artifacts/b23d5c5/gdb_review.sh"
+    ],
+    "controls": "Use read-only original fixtures and a fresh copy of these scripts in a sibling temporary directory when repeating. The station calls deliberately omit --execute. The GDB fixture only opens a pipe to /usr/bin/false."
+  },
+  "findings": [
+    {
+      "id": "IR-01",
+      "priority": "P1",
+      "scope": "M4",
+      "method": "public-cli",
+      "locations": [
+        "host/src/xplat_engine/resolver/esp_idf.py:92-142",
+        "host/src/xplat_engine/build/idf.py:110-135"
+      ],
+      "observation": "The prepared project request idf_component.yml can drift from ==0.2.0 to ==0.3.0 without changing resolved IR. Resolution watches a second materialized copy under deps. Fresh resolution also imports managed.json version 9.9.9 over the unchanged native 0.2.0 lock and accepts changed bytes when the local file digest alone is refreshed, even though CHECKSUMS.json and component_hash still attest the previous bytes. A source-only change is correctly rejected. This checks fresh resolution, not a post-freeze change to an already signed lock.",
+      "artifacts": [
+        "managed.json",
+        "managed_review.py"
+      ],
+      "retest": "Bind the canonical product request, compare its solver lock, component version, source, target and dependency set, recompute vendor component identity, and require complete matching file checksums. Verify all contradictory fixtures fail while valid cold, offline resolution passes."
+    },
+    {
+      "id": "IR-02",
+      "priority": "P2",
+      "scope": "M4",
+      "method": "public-cli",
+      "locations": [
+        "host/src/xplat_engine/resolver/esp_idf.py:118-125"
+      ],
+      "observation": "Malformed managed metadata with an empty source object leaks an uncaught KeyError from resolve.",
+      "artifacts": [
+        "managed.json"
+      ],
+      "retest": "Reject wrong nested types and missing fields with a deterministic user-facing diagnostic."
+    },
+    {
+      "id": "IR-03",
+      "priority": "P1",
+      "scope": "M4",
+      "method": "controlled-graph",
+      "locations": [
+        "host/src/xplat_engine/resolver/esp_idf.py:126-132",
+        "host/src/xplat_engine/backends/inputs.py:13-56"
+      ],
+      "observation": "Managed header and source ownership is dropped by module checks. In an observed C3 graph extended with an unrelated application module without dependencies, compiler_inputs includes both qrcode.h and qrcodegen.h. check_symbol_dependencies allows a call from this module to a symbol defined by the managed component. No complete compile with this synthetic module was attempted.",
+      "artifacts": [
+        "identity_review.py",
+        "identity.json"
+      ],
+      "retest": "Model managed ownership, private and public edges for headers and symbols. Require both negative undeclared-edge checks and positive declared transitive edges."
+    },
+    {
+      "id": "IR-04",
+      "priority": "P1",
+      "scope": "M4",
+      "method": "source-review",
+      "locations": [
+        "host/src/xplat_engine/backends/native/environment.py:48",
+        "host/src/xplat_engine/backends/native/components.py:33-55,79-86",
+        "host/src/xplat_engine/build/idf.py:76-87",
+        "ESP-IDF 5.5.6 tools/cmake/component.cmake:234-260"
+      ],
+      "observation": "Preparing components records the union of native CMake and Component Manager requirements. Locked builds disable the manager and add component paths without regenerating manifest-only edges. Passing a single QR component cannot establish correct transitive replay. This is an unclosed design issue, not a demonstrated failure of an end-to-end transitive build.",
+      "artifacts": [],
+      "retest": "Exercise two real managed components where a transitive edge comes only from a manifest. Reproduce offline with the original public/private graph and verify the actual requirements and compiler inputs."
+    },
+    {
+      "id": "IR-05",
+      "priority": "P1",
+      "scope": "M7",
+      "method": "collector-fixture",
+      "locations": [
+        "host/src/xplat_engine/backends/native/firmware.py:13-60"
+      ],
+      "observation": "The image collector accepts a bootloader substituted as the application, a 32-byte truncated image, wrong BIN chip ID, a different app descriptor ELF digest and an inconsistent flash mode. The fixture uses historical C3 binary bytes and reconstructed IDF build metadata. Its overlapping/misaligned case is rejected. Independently, flash PLAN_ONLY rejects tampering after generation publication.",
+      "artifacts": [
+        "firmware_review.py",
+        "firmware.json"
+      ],
+      "retest": "Check image format, lengths, chip, role-specific descriptors, segment/checksum/hash, ELF binding and SDK flash settings before publication. Verify every mutation including malformed settings is rejected."
+    },
+    {
+      "id": "IR-06",
+      "priority": "P1",
+      "scope": "M7",
+      "method": "layer-fixture",
+      "locations": [
+        "host/src/xplat_engine/backends/native/configuration.py:55-70"
+      ],
+      "observation": "owners.setdefault retains a baseline owner even if the board repeats the same value. An explicit product override then changes a board constraint. Without the initial baseline, the same override is correctly rejected.",
+      "artifacts": [
+        "firmware_review.py",
+        "firmware.json"
+      ],
+      "retest": "Maintain all protected owners and test same-value repetitions for SDK, SoC and board followed by a conflicting override."
+    },
+    {
+      "id": "IR-07",
+      "priority": "P1",
+      "scope": "M7",
+      "method": "effective-config-fixture",
+      "locations": [
+        "host/src/xplat_engine/backends/native/configuration.py:123-132",
+        "platform/hardware/modules/esp32-s3-wroom-1-n8r8.json"
+      ],
+      "observation": "The real S3 project with a synthetic menu and effective config accepts Quad PSRAM mode with automatic density on a module whose vendor datasheet requires 8 MB Octal PSRAM. Only an explicit density is checked. No physical device was used.",
+      "artifacts": [
+        "identity_review.py",
+        "identity.json",
+        "s3-module.pdf"
+      ],
+      "retest": "Encode signal mode as module evidence and reject incompatible effective Kconfig, including automatic density. Preserve the ability to disable optional memory.",
+      "follow_up": "The hardware agent reports a subsequent fix at 07c6cc6fddc7fbd354651951628983303d285a67. It is outside the reviewed revision and awaits revalidation."
+    },
+    {
+      "id": "IR-08",
+      "priority": "P2",
+      "scope": "M7",
+      "method": "historical-measurement-and-source",
+      "locations": [
+        "host/src/xplat_engine/backends/native/firmware.py:82-98"
+      ],
+      "observation": "For the historical C3 sample the initialized_ram_copy_bytes value is 5560, equal to .dram0.data. The name filter excludes another 32 bytes in .rtc.force_slow carrying DATA, CONTENTS, ALLOC and LOAD. RAM-loaded code in .iram0.text is a separate 46670 bytes. These are not additional amounts to sum onto a physical bank budget. static_ram_bytes is absent in this report.",
+      "artifacts": [
+        "sdk-sample.json",
+        "sdk_review.py"
+      ],
+      "retest": "Distinguish initialized data from executable load bytes, classify RTC load sections, state unknown scope explicitly, and reconcile against real LOAD entries without double-counting aliases."
+    },
+    {
+      "id": "IR-09",
+      "priority": "P1",
+      "scope": "station",
+      "method": "public-cli-plan-only",
+      "locations": [
+        "host/src/xplat_engine/build/station.py:95-115,130-151"
+      ],
+      "observation": "Changing the actual flash helper file in a disposable host copy changes its digest but not the operation token. A real Python executable and the action payload are distinct inputs. The execution path also compares package records separately. No execution or physical IO was requested.",
+      "artifacts": [
+        "identity.json",
+        "identity_review.py"
+      ],
+      "retest": "Bind and revalidate execution helper, selected Python runtime and imports, selected tools, configured scripts and payload identities. Verify scope changes invalidate a previously emitted plan."
+    },
+    {
+      "id": "IR-10",
+      "priority": "P1",
+      "scope": "station",
+      "method": "local-debugger-control",
+      "locations": [
+        "host/src/xplat_engine/build/station.py:73-78,113-116,164-171"
+      ],
+      "observation": "Vendor interactive GDB reports a refused pipe connection to the local /usr/bin/false process and still exits 0. Relying solely on process exit can mark a failed connection completed. A separate -ex echo marker also runs after failure, whereas a single -x file stops before the marker. This is a local GDB control, not an actual debug operation.",
+      "artifacts": [
+        "gdb_review.sh",
+        "connect.gdb",
+        "gdb-summary.log",
+        "gdb-refusal.log",
+        "gdb-refusal-marker.log",
+        "gdb-refusal-script.log",
+        "gdb-refusal-batch.log"
+      ],
+      "retest": "Bind completion to a verified successful connection in the same command file and require nonzero, failed setup, EOF, timeout and cancellation to yield correct receipts."
+    },
+    {
+      "id": "IR-11",
+      "priority": "P2",
+      "scope": "station",
+      "method": "command-construction",
+      "locations": [
+        "host/src/xplat_engine/build/station.py:66-78"
+      ],
+      "observation": "Constructed builtin and FTDI choices include five board scripts absent from the supplied OpenOCD installation. No assumption is made about physical availability of other interfaces.",
+      "artifacts": [
+        "identity.json",
+        "identity_review.py"
+      ],
+      "retest": "Derive valid configuration choices from approved SDK files and reject unsupported target/interface combinations during planning."
+    },
+    {
+      "id": "IR-13",
+      "priority": "P2",
+      "scope": "catalog",
+      "method": "SDK-reconciliation",
+      "locations": [
+        "host/src/xplat_engine/model/native_sdk.py:15-23",
+        "ESP-IDF 5.5.6 tools/idf_py_actions/constants.py:43-53"
+      ],
+      "observation": "The release declares ten upstream targets while the registry advertises nine. esp32c61 is present upstream and absent from the reviewed registry. Absence from the registry is not a test failure by itself.",
+      "artifacts": [
+        "sdk-sample.json",
+        "sdk-list.log"
+      ],
+      "retest": "Record upstream availability and the exact XPlat status of C61 independently in the qualification matrix."
+    }
+  ],
+  "sha256": {
+    "architecture-host.log": "ed26910488d4fe492fe892966d8bf28bcff9760fab7e14b7dad71a9d8c24bc6f",
+    "architecture.log": "854b20bcb767db9cadce3c5e45a2c40f4d12710f20aba8be6691d06851d4dc75",
+    "connect.gdb": "01e45f964e9089cf0cb249a44455b91925a1f263124f87aa3d5da06654d0fb63",
+    "firmware.json": "8e8465a81a7b383e77d9c6152bc57fa80459c34947c0e911c5ba4c0227f5b1c8",
+    "firmware_review.py": "c4a91278010cf2e54485f85b050e3873cba77f8dcd09cd5f528f2a3a0f7a54bc",
+    "gdb-refusal-batch.log": "a306e0710279ce09f0398f1e42a158ccb79f959e894f7760ab2d8062bff8326a",
+    "gdb-refusal-marker.log": "d05137f2666a893597972589a12b6f7afafa12ccb4f7241e347c6f39de0407d8",
+    "gdb-refusal-script.log": "6b5c993876ff4ff4a597c583ebfeb5de4cd7315920f9a35975324e0fb2450615",
+    "gdb-refusal.log": "a08febb09dbd3b5d4a7ba8467657d6013e049eec4ce5abd4852f6869fb3022d8",
+    "gdb-summary.log": "bd22144e3039919fc143b9167c9a7e74a2c38e02c3135a7583724f5f1938aee1",
+    "gdb_review.sh": "15f8244fcd400687cb8a992e0971b84aab6af0904e1ba5e9349b901caf57feaf",
+    "identity.json": "5dfea52f67e178a862f5b3ab7b0aa6baac4fac96b29e69e9d7b39b5ff17c3a1d",
+    "identity_review.py": "0b8ae87471afb701952df49c3d8542706333f82e8f2ada61cd6ecafffbaac819",
+    "managed.json": "2884cd0064b4e50a6af1c3961f0cc7edc5e5e95150c7d2a20c8ccc0f55cab18d",
+    "managed_review.py": "cf020ea2d279d9c01698644df5a35990c8c71ba0844a3fd8883f5824a07985c3",
+    "packaging.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "s3-guide.html": "52d0ec244fcb74ad72e4b278db843ef97ee9f1dbd4ef6a332109b467cf587108",
+    "s3-index.html": "36b6e1581413bd2cf39f5f640d3fd4e8a47b3609e55e9406f966dd99d1c0cf70",
+    "s3-module.pdf": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "sdk-list.log": "99db6b107ea97bbb1c20457176b45fd1df697e450b6125dafea295aa64422872",
+    "sdk-sample.json": "64e10ca373754f821cd7015602d3bd56250bc93e16f4b47954cefd7849ef82af",
+    "sdk_review.py": "bc902f5cd4b6b835482d11cf6282f27c66f64639ab30b3db6dd40909059ecb39",
+    "targeted-tests.log": "7e1581a900c9e9d2d51b3e0391276c440e631cc90ef7af57094c0176467176e6",
+    "s3-pinned.inc": "998392e0e2d950c43a5861e474bca35bb92a725bd5c154c98695992df9413b51",
+    "s3-pinned.rst": "ee0b339051b013bdccbed9134335ee5d78e6564072d636c7127c3495936b116d"
+  },
+  "closed_observations": [
+    {
+      "id": "IR-12",
+      "priority": "P2",
+      "scope": "catalog",
+      "method": "official-documents",
+      "locations": [
+        "platform/hardware/boards/esp32-s3-devkitc-1/v1.1.json:4-6"
+      ],
+      "observation": "The current ordering table omitted this assembly. The hardware agent supplied the pinned official 927ed7ee662606f8bcbc340998b3579629aa10d0 guide. Independent retrieval confirms user_guide_v1.1.rst line 116 includes ordering-info.inc, whose lines 25-29 identify ESP32-S3-DevKitC-1-N8R8 with ESP32-S3-WROOM-1-N8R8 and 8 MB of each memory. This closes the SKU evidence gap. Effective Quad/Octal enforcement is a separate finding IR-07.",
+      "artifacts": [
+        "s3-guide.html",
+        "s3-module.pdf",
+        "s3-pinned.inc",
+        "s3-pinned.rst"
+      ],
+      "retest": "Cite the pinned historical ordering table for this revision.",
+      "status": "CLOSED_BY_EVIDENCE"
+    }
+  ]
+}

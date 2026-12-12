@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "service.connectivity",
+  "version": "1.0.0",
+  "sources": ["src/connection.c"],
+  "headers": ["include/xp_connection.h"],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

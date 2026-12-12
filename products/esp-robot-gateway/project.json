@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "name": "esp-robot-gateway",
+  "target": "esp32s3-idf55",
+  "profile": "advanced",
+  "application": "robot.esp",
+  "manifests": [
+    "idf/component.json",
+    "gateway/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/contracts/execution/component.json",
+    "@xplat/platform/contracts/time/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/components/foundation.codec/component.json",
+    "@xplat/platform/components/connectivity/component.json",
+    "@xplat/platform/providers/native/esp-idf/io/provider.json",
+    "@xplat/platform/providers/native/esp-idf/runtime/provider.json",
+    "@xplat/platform/providers/native/esp-idf/ota/provider.json",
+    "@xplat/platform/providers/service/esp-network/provider.json"
+  ],
+  "providers": {},
+  "hardware": {
+    "devices": {"downstream": {"route": "uart1", "params": {"baudrate": 115200}}},
+    "bindings": {"robot.esp": {"bus": "downstream"}}
+  },
+  "esp_idf": {"defaults": "sdkconfig.defaults", "partitions": "partitions.csv"},
+  "tests": {
+    "esp32-idf": {
+      "executor": "esp-qemu",
+      "fixture": {"scope": "model", "shared": {"uart.UART0": "observe", "uart.UART1": "uart-peer"}},
+      "expect": "Gateway ready",
+      "files": {
+        "probe": "@xplat/platform/providers/native/esp-idf/tests/qemu_probe.py",
+        "vectors": "@xplat/tests/vectors/link-v1.json"
+      }
+    },
+    "esp32s3-idf55": {
+      "executor": "esp-qemu",
+      "fixture": {"scope": "model", "shared": {"uart.UART0": "observe", "uart.UART1": "uart-peer"}},
+      "expect": "Gateway ready",
+      "files": {
+        "probe": "@xplat/platform/providers/native/esp-idf/tests/qemu_probe.py",
+        "vectors": "@xplat/tests/vectors/link-v1.json"
+      }
+    },
+    "esp32c3-idf": {
+      "executor": "esp-qemu",
+      "fixture": {"scope": "model", "shared": {"uart.UART0": "observe", "uart.UART1": "uart-peer"}},
+      "expect": "Gateway ready",
+      "files": {
+        "probe": "@xplat/platform/providers/native/esp-idf/tests/qemu_probe.py",
+        "vectors": "@xplat/tests/vectors/link-v1.json"
+      }
+    }
+  }
+}

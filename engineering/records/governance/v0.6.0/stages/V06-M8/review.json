@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "tools_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Host'\"'\"', '\"'\"'Documentation'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/station.json | sha256sum",
+      "observed": "复测安装版 wheel 的版本和元数据缺失、错配拒绝，核查仓外创建、开发命令、外置包及模型。核对 15 项工位契约和九款芯片各三种烧录、监视、调试计划，真实锁与计划关联。受控替身限契约测试，未连接设备，物理 HIL 仍阻塞。",
+      "evidence": "engineering/records/v0.6.0/closure/station.json",
+      "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+    }
+  ]
+}

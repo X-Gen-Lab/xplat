@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "component_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Component'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/component.json | sha256sum",
+      "observed": "逐项核对八个组件包、生成输入、两套仓外空目录 CMake 各六份输出与原始及归一 MAP，查验官方 hello_world 保留入口和 C3 链接符号。独立复测私有头隔离、注册表清单、真实触摸屏传递依赖及拒绝场景。离线解析依赖已核对缓存，移交元数据不含完整组件安装体。",
+      "evidence": "engineering/records/v0.6.0/closure/component.json",
+      "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+    }
+  ]
+}

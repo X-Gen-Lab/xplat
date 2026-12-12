@@ -14,6 +14,8 @@ flowchart LR
   Run --> Delivery["软件交付包与分级证据"]
 ```
 
+[原生 SDK 集成](../specifications/native-sdk.md)在构建后端内维护 IDF 和 Zephyr 的配置、工具及输入审计。组件导出从同一装配结果读取源文件。底层调度、驱动、启动与 Flash 回滚继续由 SDK 实现。[工程蓝图](../decisions/0012-native-sdk-integration.md)
+
 ### 六个子系统
 
 | 子系统与所有者 | 输入 → 输出 | 生命周期及扩展方式 | 可执行验收与失败行为 |

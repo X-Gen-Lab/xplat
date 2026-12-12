@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "review": "M0 独立基线审查",
+  "reviewer": "Codex independent reviewer /root/reviewer",
+  "identity_limit": "单独 Agent 和检出，同一宿主及 Git 环境，无人员或组织批准。",
+  "date_utc": "2026-12-12",
+  "repository": "X-Gen-Lab/xplat",
+  "revision": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+  "tree": "adeea56459acfcd9d7e8ab4f120b5f2f79f826d4",
+  "local_branch": "feat/v06-reviewer",
+  "clean": true,
+  "version": "0.5.0",
+  "git_tag": null,
+  "scope": "v0.5.0 源码、架构、公开入口与受控单元输入。未对 v0.6.0 资格或发行签收。",
+  "historical_only": {
+    "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+    "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+    "totals": {
+      "PASS": 14,
+      "BLOCKED": 10
+    },
+    "tests": {
+      "passed": 399,
+      "failed": 0,
+      "skipped": 0,
+      "current": 330,
+      "update_model": 7,
+      "historical": 62
+    }
+  },
+  "baseline_delta": "与 86f0634 树相异，25 个路径变化，包括工程记录、QEMU URL 和历史重放脚本。",
+  "host": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "gcc": "14.2.0"
+  },
+  "checks": [
+    {
+      "command": "git status -sb && git log -1 && git rev-parse HEAD^{tree} && git ls-remote https://github.com/X-Gen-Lab/xplat.git HEAD",
+      "observed": "冷检出匹配远端 HEAD，未修改跟踪文件，未发现 v0.5.0 标签。"
+    },
+    {
+      "command": "python3 engineering/governance/governance.py status && python3 engineering/governance/governance.py validate",
+      "observed": "结构校验通过，accepted 为空，历史 M0 到 M7 处于 REVIEW，M8 为 BLOCKED。",
+      "fixed_awaiting_acceptance": 71,
+      "blocked": [
+        {
+          "id": "SUP-04",
+          "severity": "P1",
+          "task": "M8",
+          "problem": "自有代码许可证为 NOASSERTION，普通下游没有可核验的产品再分发依据",
+          "evidence": "engineering/governance/distribution-authorization.json",
+          "state": "BLOCKED"
+        },
+        {
+          "id": "SUP-07",
+          "severity": "P2",
+          "task": "M8",
+          "problem": "ESP-IDF 5.4.2 的 cryptography、ecdsa、urllib3 仍有公告适用。已隔离模型构建，尚无风险决定",
+          "evidence": "engineering/ci/ci/run-native-offline.sh",
+          "state": "BLOCKED"
+        },
+        {
+          "id": "SUP-05",
+          "severity": "P2",
+          "task": "M8",
+          "problem": "main 有规则模板，托管读回 protected=false、强制检查关闭",
+          "evidence": "engineering/governance/main-ruleset.json",
+          "state": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "command": "python3 engineering/quality/check_architecture.py && python3 host/packaging/xplat_dist.py",
+      "observed": "Architecture checks passed for 866 tracked files and 71 Host modules (172 import edges). 分发清单核对通过，286 条。",
+      "files_sha256_list_digest": "658a25e96ed9a605e21eba7910dae857cf4111f0d272a0ce461a5614741cd547"
+    },
+    {
+      "command": "python3 xplat.py target list",
+      "observed": [
+        "at89s52\tat89s52-xram-ref\tcontract-v1\tbare-metal\tplatform-owned\tcomposition",
+        "avr\tatmega328p-16mhz-ref\tcontract-v1\tbare\tplatform-owned\tcomposition",
+        "ch32v203\tch32v203c8t6-flash-ref\tcpu-memory-v1\tbare\tplatform-owned\tcomposition",
+        "esp32s3-idf\tesp32-s3-devkitc-1\tcontract-v1\tnative-owned\tnative-owned\tcomposition",
+        "g474-bare\tnucleo-g474re\tcontract-v1\tbare\tplatform-owned\tcomposition",
+        "g474-freertos\tnucleo-g474re\tcontract-v1\tfreertos\tplatform-owned\tcomposition",
+        "host\tlinux-x86-64\tcontract-v1\tposix\tplatform-owned\tcomposition",
+        "zephyr-native\tnative-sim-64\tnative-v1\tnative-owned\tplatform-owned\tcomposition"
+      ]
+    },
+    {
+      "command": "python3 xplat.py resolve --project examples/native/esp32s3/project.json",
+      "observed": {
+        "format": "xplat-build-ir-v2",
+        "target": "esp32s3-idf",
+        "board": "esp32-s3-devkitc-1",
+        "revision": "contract-v1",
+        "domain": "native-owned",
+        "owner": "native-owned",
+        "application": "product.gateway",
+        "device_bindings": {
+          "instances": {},
+          "ports": {}
+        },
+        "sources": [
+          "platform/platform/components/adapters/link-v1/src/link_packet.c",
+          "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+          "project/gateway/src/gateway.c"
+        ],
+        "build": {
+          "backend": "native",
+          "config": {
+            "board": "esp32s3",
+            "framework": "esp-idf",
+            "requires": [
+              "esp_driver_uart",
+              "freertos",
+              "esp_common"
+            ],
+            "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0"
+          },
+          "files": {
+            "kconfig": "platform/platform/providers/native/esp-idf/sdkconfig.defaults"
+          }
+        },
+        "test": {
+          "executor": "esp32s3-qemu",
+          "files": {
+            "probe": "platform/platform/providers/native/esp-idf/tests/qemu_probe.py",
+            "vectors": "platform/tests/vectors/link-v1.json"
+          },
+          "fixture": {
+            "scope": "model",
+            "shared": {
+              "uart.UART0": "observe",
+              "uart.UART1": "uart-peer"
+            }
+          }
+        }
+      },
+      "ir_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea"
+    },
+    {
+      "command": "python3 xplat.py resolve --project examples/native/esp32s3/project.json --target esp32c3-idf",
+      "observed": "ERROR: project: unsupported target 'esp32c3-idf'"
+    },
+    {
+      "command": "PYTHONPATH=host/src python3 -m unittest -v tests.device.test_native_backend tests.device.test_fixture_ownership tests.device.test_hardware_composition.DevicePlanTests tests.host.test_engine_ir",
+      "observed": {
+        "run": 57,
+        "passed": 56,
+        "failed": 0,
+        "skipped": 1,
+        "reason": "test_cmake_launchers_lock_the_real_program 缺 CMake。",
+        "log_sha256": "8c23454ac484aab015dca2b07b72e7c55d3d422a0b7c8585034d5cee4eb8d3c9"
+      }
+    },
+    {
+      "command": "PYTHONPATH=host/src python3 ../review-artifacts/m0-checks.py",
+      "observed": {
+        "kconfig/positive": {
+          "accepted": true
+        },
+        "kconfig/changed": {
+          "accepted": false,
+          "reason": "native Kconfig CONFIG_BAUD: requested 115200, effective 9600"
+        },
+        "kconfig/unknown_disabled": {
+          "accepted": true
+        },
+        "kconfig/duplicate_conflicting": {
+          "accepted": true
+        },
+        "budget/unknown": {
+          "accepted": false,
+          "reason": "backend cannot measure required budget flash_bytes"
+        },
+        "flash/positive": {
+          "accepted": true
+        },
+        "flash/overlap": {
+          "accepted": true
+        },
+        "flash/oversize": {
+          "accepted": true
+        },
+        "native_build/generated": {
+          "accepted": true
+        }
+      },
+      "scope": "本地合成单元输入，仅测试适配器助手函数的接收和拒绝行为，没有运行原生 SDK 或烧录。",
+      "test_source_sha256": "227e0672dd0cfa3c6ccea97ff1aa8a7847ac37630201b7fd4a19b3bc6df6069e"
+    }
+  ],
+  "architecture": [
+    "Host 的唯一 Resolver 选择模块、供给者和硬件资源，输出 Build IR v2。build.run 暂存并校验，Lock v3 绑定工具、实际依赖和插件。插件由 xplat.backends、xplat.executors 的已安装入口发现。",
+    "Platform 的 composition、hardware、product 三份 schema 对应清单、静态资源和产品。Device 侧契约与 Provider 分离。Engineering 维护验证、封包、发行与资格。程序以 build.run 为节点事务，重测失败撤销当前资格。",
+    "Robot Lab 有 AVR、G474 FreeRTOS、AT89S52、G474 裸机四个成员。平台通过 host/packaging/files.txt 和 PEP 517 分发，新的独立组件包与产品需纳入清单和仓外复验。",
+    "原生检查保留 Git 修订与子模块、工具子程序、Python 依赖内容、系统头、编译命令、CMake 输入、链接 LOAD 和 Kconfig 摘要。S3 QEMU 绑定 ROM 与机器、UART0 观察及 UART1 对端。"
+  ],
+  "findings": [
+    {
+      "id": "M0-R01",
+      "task": "M1/M3/M4",
+      "evidence": "host/src/xplat_engine/backends/native.py:181-229,231-262,343-410",
+      "observed": "工具名前缀由 board 拼 Xtensa，项目源编译器仅检查 cc，默认关闭 Component Manager。IDF 项目只生成一个 main。源清单跳过项目根以外的 SDK 或生成单元，链接审计按目录接受 SDK 和暂存目录。",
+      "acceptance": "在接入 RISC-V、C++ 和第三方组件前锁定适用的真实工具与生成输入，验证实际组件关系、偏移和内容漂移拒绝。"
+    },
+    {
+      "id": "M0-R02",
+      "task": "M2/M5",
+      "evidence": "platform/hardware/socs/esp32s3.json, examples/native/esp32s3/gateway/src/gateway.c",
+      "observed": "S3 描述仅四个 GPIO，无 memory、timers、dma 数据。公开 IR 的设备绑定为空，业务硬编码 UART1 和 17/18。",
+      "acceptance": "板修订、可达资源及设备实例进入绑定，变更板或逻辑口后能真实构建并拒绝冲突。"
+    },
+    {
+      "id": "M0-R03",
+      "task": "M7",
+      "evidence": "host/src/xplat_engine/backends/native.py:306-329",
+      "observed": "同一片段 CONFIG_BAUD=115200 后再赋成 9600，生效 9600 即被接受。未知 CONFIG_XPLAT_NONEXISTENT=n 同样被当作禁用。",
+      "acceptance": "拒绝来源内冲突和 IDF 未知符号。保留已知符号因依赖关闭时可以省略的 Zephyr 语义。"
+    },
+    {
+      "id": "M0-R04",
+      "task": "M7/M8",
+      "evidence": "host/src/xplat_engine/backends/native.py:446-459,481-492",
+      "observed": "收集函数接受分区表偏移 0x8000 与应用 0x8001 重叠，或在 4 MiB 容量外重复放置应用。现行实现仅接受三个既定文件。应用 BIN 大小不满足强制物理预算，旧版能正确拒绝未知预算。",
+      "acceptance": "消费真实 IDF 输出、核对角色/区间/对齐/容量/分区归属及摘要，保留未能量化时拒绝强制预算。"
+    },
+    {
+      "id": "M0-R05",
+      "task": "M1/M2",
+      "evidence": "platform/targets/zephyr-native.json, host/src/xplat_engine/resolver/__init__.py:208",
+      "observed": "python3 xplat.py resolve --project examples/native/zephyr/project.json 得到 domain=native-owned 但 owner=platform-owned，target list 亦如此。",
+      "acceptance": "Zephyr 应明确 native-owned 的构建所有权，列出、解析和实建行为保持一致。"
+    }
+  ],
+  "upstream_refs": {
+    "nexus": "8b4f02e2148182da67cd1b037222ce8b9206484e",
+    "universal-boot-host": "410327c75a242110b90e45535d2ac90ad797e214",
+    "universal-boot-tools": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b",
+    "universal-boot": "b588e18903eca978e1d438ea93dd88b8b2bba709",
+    "xgen-link": "a4dbed56d1d3559f3f6c1e10382632be769bdf80",
+    "xplat": "c236e097775547b28e2a714ea5e181f91df1ecd7"
+  },
+  "upstream_observations": [
+    "platform/dependencies/upstream.lock.json 的 Nexus 0.2.1 和 Universal Boot Tools rc.5 与当前远端 HEAD 指向相同对象。Nexus 仅纳入 CRC 部分，Tools 验证 UFI1。设备 Universal Boot rc.2 与 Host rc.9 需独立核对，Host README 公开 uff-update、uff-fleet 和逻辑升级服务，不能推定 ESP-IDF OTA 已可直接接受这些消息。",
+    "XLink 远端 CMakeLists.txt 为 5.0.0。与锁定 4.0.0 比较，现用 Compact 五个文件的 Git blob 一致。根 LICENSE 查询 404。保留 NOASSERTION 与消费方缓存边界，link-v1 不等于 XLink。",
+    "GitHub issue #21 仍为 open，验收需要指定模组、板号、实板重启与回滚记录。原 S3 试验为独立示例，不能据此接受正式 Provider 或 HIL。"
+  ],
+  "xlink_compact_git_blobs": [
+    {
+      "path": "include/xlink/base/status.h",
+      "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f": "5868e5dbf1aecfe771f86a03ec5f8a067d4de3ef",
+      "a4dbed56d1d3559f3f6c1e10382632be769bdf80": "5868e5dbf1aecfe771f86a03ec5f8a067d4de3ef"
+    },
+    {
+      "path": "src/codec/compact/sample_internal.h",
+      "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f": "50433b87930206ea43c1bc2eba358dcc96942ed5",
+      "a4dbed56d1d3559f3f6c1e10382632be769bdf80": "50433b87930206ea43c1bc2eba358dcc96942ed5"
+    },
+    {
+      "path": "include/xlink/codec/compact.h",
+      "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f": "da83148a2d5af95b22775916480190ca9d077be8",
+      "a4dbed56d1d3559f3f6c1e10382632be769bdf80": "da83148a2d5af95b22775916480190ca9d077be8"
+    },
+    {
+      "path": "src/codec/bytes.h",
+      "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f": "4ec17be003c6c6bcc78ca7be959e0ae345163684",
+      "a4dbed56d1d3559f3f6c1e10382632be769bdf80": "4ec17be003c6c6bcc78ca7be959e0ae345163684"
+    },
+    {
+      "path": "src/codec/compact/sample.c",
+      "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f": "3618223ad42873f13af9cb7a3b0a49afe0696163",
+      "a4dbed56d1d3559f3f6c1e10382632be769bdf80": "3618223ad42873f13af9cb7a3b0a49afe0696163"
+    }
+  ],
+  "limits": "本次仅审查和定向测试，未跑八目标 SDK/模型全量构建、软件双重建、实物、托管 CI 或分发。历史技术记录绑定其各自对象，风险和授权维持原有状态。"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "esp-idf.io",
+  "version": "1.0.0",
+  "sources": ["src/io.c"],
+  "headers": ["include/xp_idf_io.h"],
+  "dependencies": ["contract.core"],
+  "requires": {},
+  "provides": {
+    "device.idf-uart": 1,
+    "device.idf-gpio": 1,
+    "device.idf-i2c": 1,
+    "device.idf-spi": 1,
+    "device.idf-pwm": 1
+  },
+  "device_bindings": {
+    "device.idf-uart@1": {
+      "header": "xp_idf_io.h",
+      "type": "xp_idf_uart",
+      "init": "xp_idf_uart_init",
+      "fields": ["selector", "pin.tx", "pin.rx", "param.baudrate"]
+    },
+    "device.idf-gpio@1": {
+      "header": "xp_idf_io.h",
+      "type": "xp_idf_gpio",
+      "init": "xp_idf_gpio_init",
+      "fields": ["pin.io", "param.output"]
+    },
+    "device.idf-i2c@1": {
+      "header": "xp_idf_io.h",
+      "type": "xp_idf_i2c",
+      "init": "xp_idf_i2c_init",
+      "fields": ["selector", "pin.sda", "pin.scl", "param.frequency_hz"]
+    },
+    "device.idf-spi@1": {
+      "header": "xp_idf_io.h",
+      "type": "xp_idf_spi",
+      "init": "xp_idf_spi_init",
+      "fields": ["selector", "pin.mosi", "pin.miso", "pin.sclk", "pin.cs", "param.frequency_hz"]
+    },
+    "device.idf-pwm@1": {
+      "header": "xp_idf_io.h",
+      "type": "xp_idf_pwm",
+      "init": "xp_idf_pwm_init",
+      "fields": ["selector", "pin.out", "param.frequency_hz"]
+    }
+  },
+  "uses": [],
+  "esp_idf": {
+    "requires": ["esp_common"],
+    "priv_requires": ["esp_driver_gpio", "esp_driver_uart", "esp_driver_i2c", "esp_driver_spi", "esp_driver_ledc", "freertos"]
+  }
+}

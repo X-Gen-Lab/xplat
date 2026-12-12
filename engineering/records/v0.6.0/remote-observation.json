@@ -1,0 +1,51 @@
+{
+  "applied_rules": [],
+  "checks": {
+    "checks": [],
+    "contexts": [],
+    "enforcement_level": "off"
+  },
+  "commit": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+  "default_branch": "main",
+  "defect": "SUP-05",
+  "evidence": "checks/repository-public.zip",
+  "evidence_sha256": "51ed90bd6d02ba8c172f7f7ec86ca6c681fc7db881304e3c9db0f284b95093ba",
+  "latest_release": {
+    "tag": "v0.4.0",
+    "url": "https://github.com/X-Gen-Lab/xplat/releases/tag/v0.4.0"
+  },
+  "observed_at_utc": "2026-12-12T06:43:49Z",
+  "protected": false,
+  "requests": [
+    {
+      "sha256": "1b67e3cfe77c70525014053f328c68faf8fb17ea752dc056515ca586f0c806c8",
+      "status": 200,
+      "url": "https://api.github.com/repos/X-Gen-Lab/xplat/branches/main"
+    },
+    {
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "status": 200,
+      "url": "https://api.github.com/repos/X-Gen-Lab/xplat/rules/branches/main"
+    },
+    {
+      "sha256": "39ebc9f6e31a739bfc3a38beab0afa01220a86861915eceb54e4b8ec60b5d9bb",
+      "status": 200,
+      "url": "https://api.github.com/repos/X-Gen-Lab/xplat/tags"
+    },
+    {
+      "sha256": "522da48b35b360cdf76550223770452fbdb3528435652b19398147fd47eac447",
+      "status": 200,
+      "url": "https://api.github.com/repos/X-Gen-Lab/xplat/releases/latest"
+    }
+  ],
+  "scope": "公开只读 API 在核验时返回的状态。未修改远端、规则、工作流、标签或发行渠道。",
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "status": "BLOCKED",
+  "tags": [
+    "v0.4.0",
+    "v0.3.0",
+    "v0.2.0-preview.1",
+    "sample-0.1"
+  ]
+}

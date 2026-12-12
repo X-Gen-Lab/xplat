@@ -11,6 +11,7 @@ from xplat_engine.model.manifest import unique_keys
 def stage_plan(plan, paths, roots, stage, epoch):
     compile_files = set(plan["sources"]) | set(plan["headers"])
     needed = compile_files | set(plan["build"]["files"].values()) | set(plan["test"].get("files", {}).values())
+    needed.update(plan.get("esp_idf", {}).get("files", []))
     archives = plan.get("archives")
     if archives:
         from xplat_engine.model.archive_inputs import archive_files, stage_archives

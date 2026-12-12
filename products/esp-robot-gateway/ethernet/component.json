@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.ethernet",
+  "version": "1.0.0",
+  "sources": ["observe.c"],
+  "headers": [],
+  "dependencies": [],
+  "requires": {},
+  "device_requires": {"uplink": {"contract": "device.idf-emac@1", "params": {}}},
+  "provides": {},
+  "uses": ["heap", "threads"],
+  "esp_idf": {"priv_requires": ["esp_netif", "esp_event", "freertos"]}
+}

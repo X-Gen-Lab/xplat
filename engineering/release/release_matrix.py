@@ -81,6 +81,8 @@ def validate_native_records(target, row, records, revision, source, *, legacy=Fa
     required = {*RECORDS, "app.elf", "link.map", "composition.json", "manifest.json"}
     if target == "esp32s3-idf":
         required.update(("app.bin", "partition-table.bin", "bootloader.bin", "flasher_args.json"))
+        if not legacy:
+            required.update(("flash-plan.json", "sdkconfig"))
     require(files.keys() == required, f"{target}: incomplete native image inventory")
     require(set(records) == set(RECORDS) and all(sha256(raw).hexdigest() == files[k] for k, raw in records.items()),
             f"{target}: native record digest mismatch")
@@ -99,7 +101,7 @@ def validate_native_records(target, row, records, revision, source, *, legacy=Fa
     if legacy:
         validate_report(report)
     else:
-        validate_report(report, require_status=True, plan=plan)
+        validate_report(report, require_status=True, plan=plan, tools=lock["tools"])
     require(report["level"] == "model" and report.get("exit_code") == 0
             and plan["test"]["executor"] == registered["test"]["executor"], f"{target}: missing successful native model run")
     if target == "zephyr-native":
@@ -207,7 +209,7 @@ def run(out, riscv=False, native=None, artifacts=None):
             files = image_inventory(current)
             validate_tested_inventory(target, files, firmware)
             report = json.loads((current / "test-result.json").read_bytes())
-            validate_report(report, require_status=True, plan=ir)
+            validate_report(report, require_status=True, plan=ir, tools=lock["tools"])
             require(report.get("level") == level, f"{target}: expected {level} execution, received {report}")
             payload = files.keys() - {"manifest.json", "test-result.json"}
             require({name: files[name] for name in payload} ==

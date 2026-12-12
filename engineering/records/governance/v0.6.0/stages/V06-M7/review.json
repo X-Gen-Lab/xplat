@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "firmware_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'OTA'\"'\"', '\"'\"'Build'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/gateway-ota.json | sha256sum",
+      "observed": "核对原始 ELF、BIN、烧录布局、分区、有效配置及加载量，单列 P4 SPM 并保留未知量。对两版 IDF 独立完成 12 次公钥核验及 8 份 2 MiB 介质和串口记录复算，复核恢复分支。另查网关直连双 CPU 的四组各 11 项维护重演。保留单 CPU 早退、SIGSEGV 和单线程超时，排除这些配置、随机签名逐字一致及真实断电资格。",
+      "evidence": "engineering/records/v0.6.0/closure/gateway-ota.json",
+      "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+    }
+  ]
+}

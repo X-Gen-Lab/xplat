@@ -1,0 +1,174 @@
+{
+  "active_scope": "同一 Linux 宿主，5 个可见逻辑 CPU，cgroup 总额度为 4 个 CPU。计时包含框架、调度和编译，不能换算物理时延。",
+  "cause": "首次交叉编译期间将模型、解压、Pandoc 和审查放到同一 CPU。Renode 在原 60 秒时限内未完成。另一组低优先级任务中的 GDB 进程也达到 15 秒时限。",
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "corrective_action": "严格回归及 GDB 重放采用以下策略。并行构建限定到 CPU 0–3。在所有参与者间使用同一把文件锁，将受时限约束的任务及子进程串行绑定到 CPU 4。重跑完整套件并由独立角色复验，未改变超时或失败断言。",
+  "gateway_model": {
+    "alternatives": "单宿主 CPU 默认启动以及另选单线程 TCG 的诊断都不具备此项验收依据。签名 OTA 样机与本产品为两套不同的应用和负载。",
+    "command_scope": "products/esp-robot-gateway/tests/acceptance.py --suite models",
+    "launcher": {
+      "bytes": 690,
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/closure/serial.sh",
+      "sha256": "10d7c2823ada2a9e6827254787873b76f7150085cf531c9134c1891156d3b586"
+    },
+    "observations": {
+      "bytes": 30837,
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/closure/gateway-ota.json",
+      "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+    },
+    "policy": "S3 网关跨启动更新按双核客体工作量分配两个宿主逻辑 CPU。保留同一文件锁和 90 秒观察条件。其他编译作业使用互不重叠的 CPU 集，合计不超过本机 4 CPU 总配额。无法预留相应模型资源时应换用符合条件的工位。",
+    "tested_cpus": [
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "gdb": {
+    "isolated": {
+      "log": {
+        "bytes": 5755,
+        "location": "handoff",
+        "path": "checks/scheduling/units-serial.log",
+        "sha256": "e77a6a2097828fb7e46e42013be60e140bdb9cfaa58de5a318090339e6547329"
+      },
+      "observed_failure": null,
+      "seconds": [
+        4.52
+      ],
+      "tests": [
+        31
+      ]
+    },
+    "limited": {
+      "log": {
+        "bytes": 5464,
+        "location": "handoff",
+        "path": "checks/scheduling/units.log",
+        "sha256": "e4f8957e29506b9957382848ffbf9396e1f9a59721df8f55b213be31ab170819"
+      },
+      "observed_failure": null,
+      "seconds": [
+        174.926
+      ],
+      "tests": [
+        31
+      ]
+    },
+    "shared": {
+      "log": {
+        "bytes": 7203,
+        "location": "handoff",
+        "path": "checks/scheduling/units-lowshare.log",
+        "sha256": "77c3b98adb9624f6d98c3bffa9cf882fb237facc5c6eb22a323b0357469a632b"
+      },
+      "observed_failure": "timed out after 15 seconds",
+      "seconds": [
+        370.507
+      ],
+      "tests": [
+        31
+      ]
+    },
+    "single": {
+      "log": {
+        "bytes": 286,
+        "location": "handoff",
+        "path": "checks/scheduling/gdb-local-retry.log",
+        "sha256": "0f0e642704cf1c3851167d1781b908d61be3f4f665abcccf48950a107a22b298"
+      },
+      "observed_failure": null,
+      "seconds": [
+        12.181
+      ],
+      "tests": [
+        1
+      ]
+    }
+  },
+  "limit": "仅对本工作负载的调度措施作出结论。不限并发度的宿主吞吐量与实时性能未获资格。",
+  "renode": {
+    "full": {
+      "log": {
+        "bytes": 113507,
+        "location": "handoff",
+        "path": "checks/scheduling/strict-isolated",
+        "sha256": "3b5923e6e07e5c74f54e0b7295f2355bb1bac8fd052116fc51911a269a6b832a"
+      },
+      "observed_failure": null,
+      "seconds": [
+        378.498,
+        0.001,
+        22.953
+      ],
+      "tests": [
+        452,
+        7,
+        62
+      ]
+    },
+    "id": "V06-RENODE",
+    "isolated": {
+      "log": {
+        "bytes": 1270,
+        "location": "handoff",
+        "path": "checks/scheduling/renode-replay",
+        "sha256": "385fa268601306bc3d9574ef6a158aa80e355111b91e4b009ba7916ad5d0ab2d"
+      },
+      "observed_failure": null,
+      "seconds": [
+        36.323,
+        35.672,
+        35.044
+      ],
+      "tests": [
+        1,
+        1,
+        1
+      ]
+    },
+    "reviewer": {
+      "log": {
+        "bytes": 374,
+        "location": "handoff",
+        "path": "checks/scheduling/models.log",
+        "sha256": "f843d1068e7e33ac601bf815d6bca68c600df3fa7272c6e59785dd645297d9e5"
+      },
+      "observed_failure": null,
+      "seconds": [
+        50.819
+      ],
+      "tests": [
+        2
+      ]
+    },
+    "reviewer_observation": {
+      "bytes": 875,
+      "location": "handoff",
+      "path": "checks/scheduling/models.json",
+      "sha256": "9d44d43155d4fcf0eb11f53849f2c3a23d15fcbe9125a8ec90db316aeea805fe"
+    },
+    "shared": {
+      "log": {
+        "bytes": 105258,
+        "location": "handoff",
+        "path": "checks/scheduling/strict-shared.log",
+        "sha256": "6b589ffdd031773ef22400c0d4b88ac4cf131fa6608fef9bcb15223afeeec8e6"
+      },
+      "observed_failure": "timed out after 60 seconds",
+      "seconds": [
+        1659.515
+      ],
+      "tests": [
+        452
+      ]
+    }
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

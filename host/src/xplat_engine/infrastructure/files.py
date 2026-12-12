@@ -8,6 +8,12 @@ from pathlib import Path
 import tempfile
 
 
+def shipped_root():
+    package = Path(__file__).resolve().parents[1]
+    bundled = package / "_platform"
+    return package.parents[2] if package.parent.name == "src" and not bundled.is_dir() else bundled
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)

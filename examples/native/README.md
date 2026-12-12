@@ -1,5 +1,7 @@
 # 通过原生 SDK 构建并执行产品
 
+[IDF 5.5.6 与仓外消费者](../../docs/guides/esp-idf.md) · [芯片矩阵](../../docs/releases/0.6.0.md) · [组件与计量](../../docs/specifications/native-sdk.md)
+
 | 工程 | 原生 SDK 与执行环境 | 本例实际观察 |
 | --- | --- | --- |
 | `zephyr` | Zephyr v4.2.0，`native_sim/native/64`，Linux x86-64 | 真实 Zephyr 内核运行 XPlat Link v1 解码器，校验载荷三个字节后打印 `XPlat native received abc` 并退出 |
@@ -9,7 +11,7 @@
 
 Zephyr 每次在私有构建目录重新探测工具能力。对于目标声明的 Kconfig 文件，Backend 将显式赋值与 SDK 生成的最终配置逐项比较。板级依赖把请求的值改为另一个值时，`configure` 会指出符号、请求值和生效值并终止。`simulate --locked` 核对执行器身份。ESP32-S3 的执行器核对 QEMU 程序和启动 ROM 摘要，记录每个 UART 用例的实际回显或静默时长，并检查模型进程正常结束。
 
-`resources.json` 提供 ELF 已分配段的地址、大小和加载标志。Zephyr 另记录宿主模拟器可执行文件大小，ESP32-S3 以 `application_bytes` 记录应用镜像长度。物理内存区映射由原生 SDK 管理。当前后端缺少完整物理区核算，因此拒绝物理 Flash 和静态 RAM 预算。实板中断延迟、DMA 电气行为、运行栈峰值和量产资格需要对应的实物测试。[计量规则](../../docs/specifications/system-invariants.md)
+`resources.json` 提供 ELF 已分配段的地址、大小和加载标志。Zephyr 另记录宿主模拟器可执行文件大小，ESP32-S3 以 `application_bytes` 记录应用镜像长度。物理内存区映射由原生 SDK 管理。ESP-IDF 后端依据烧录计划和 MAP 记录实际载荷与物理银行。物理映射不完整时，要求对应数字的预算将被拒绝。实板中断延迟、DMA 电气行为、运行栈峰值和量产资格需要对应的实物测试。[计量规则](../../docs/specifications/system-invariants.md)
 
 ## 从空目录复验
 

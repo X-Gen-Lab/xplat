@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\ngit diff --name-only ef6304ac5bd33199793e8b5b94880a14ab264c74 99778092396e996fac768c711ddcb06f06ebb654\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-baseline.py\"\npython3 -B engineering/quality/check_architecture.py --repo \"/workspace/work/closure/R2/B8/src\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。三份原始指令摘要相符。51 组逐段覆盖 1,575 行，50 组软件已验证，实体执行 R1064 单独排除。复核 62 份前期来源、两份前版反例身份与架构入口。冻结后只变动 4 份文档、2 份治理台账及 30 份证据。收录的串行脚本逐字节匹配。SUP-04、05、07 仍属外部前提。",
+      "evidence": "engineering/records/v0.6.0/closure/requirements-matrix.json",
+      "sha256": "4b802c14ebf2b3d742470ad6d74a2bc292d9cc91de06a5ce38e4a0b51329cdf5"
+    }
+  ]
+}

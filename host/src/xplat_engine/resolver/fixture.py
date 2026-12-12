@@ -6,7 +6,8 @@ def permissions(fixture, assignments, modules):
     shared = {}
     for resource, mode in sorted(fixture['shared'].items()):
         entry = assignments.get(resource, {})
-        require(entry and entry.get('owner') != fixture['id'] and fixture['id'] not in entry.get('owners', []),
+        require(entry and not entry.get('policy') and entry.get('owner') != fixture['id']
+                and fixture['id'] not in entry.get('owners', []),
                 f"{fixture['id']}: shared {resource} requires a product owner")
         shared[resource] = {'access': mode, **entry}
     buffers = {}

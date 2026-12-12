@@ -1,0 +1,537 @@
+{
+  "archive_comparison": {
+    "builds": 2,
+    "c_sdk": {
+      "archive_sha256": "9ad8cfdc7deb9e621fc1bf0a6fe138718281bfb8bba6487d88efe48bc88572be",
+      "executed": true,
+      "installed_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "link_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "suites": [
+        "sdk/test",
+        "components/stream-transfer/test",
+        "installed-static-library"
+      ]
+    },
+    "files_sha256": {
+      "xplat-platform-0.5.0.tar.gz": "57c753d4516b1e7ca32a69c999fc70c30ec234cd62b618606e93f487c7c6a62b",
+      "xplat-sdk-0.5.0.tar.gz": "9ad8cfdc7deb9e621fc1bf0a6fe138718281bfb8bba6487d88efe48bc88572be",
+      "xplat_engine-0.5.0-py3-none-any.whl": "1e2bbbc485bdead067ca8d086ead73dced58faf9be1a00f08d10c940d6dd74df",
+      "xplat_engine-0.5.0.tar.gz": "767b288f7c4e77f60e5453d2751034b939464abd747cae677fa0e178e82f3159"
+    },
+    "shared_tools": true,
+    "workspaces": [
+      "consumer-1",
+      "consumer-2"
+    ]
+  },
+  "commands": [
+    "source /workspace/work/qa-artifacts/environment",
+    "Q=$XPLAT_QA_ROOT",
+    "XPLAT_REQUIRE_ALL_TESTS=1 XPLAT_STYLE_BASE=v0.4.0 bash engineering/ci/check.sh",
+    "python3 engineering/release/release_matrix.py --with-ch32 --out \"$Q/matrix\" --artifacts \"$Q/images\"",
+    "source \"$Q/zsdk/environment\"",
+    "python3 xplat.py configure --project examples/native/zephyr/project.json --out-dir \"$Q/zephyr\"",
+    "python3 xplat.py simulate --project examples/native/zephyr/project.json --out-dir \"$Q/zephyr\" --locked",
+    "bash \"$Q/zephyr-replay.sh\"",
+    "bash \"$Q/build-consumer.sh\" \"$Q/consumer-1\"",
+    "bash \"$Q/consumer-repeat.sh\" \"$Q/consumer-1\" \"$Q/consumer-2\"",
+    "for suite in firmware zephyr; do for mode in native relocated; do bash \"$Q/installed.sh\" \"$Q/consumer-1\" \"$suite\" \"$mode\"; done; done",
+    "bash \"$Q/robot.sh\" \"$Q/consumer-1\"",
+    "bash \"$Q/upstream.sh\" \"$Q/upstream\"",
+    "bash \"$Q/robot-lab.sh\" \"$Q/consumer-2\"",
+    "python3 \"$Q/product-negative.py\" \"$Q/consumer-1\" field-robot",
+    "bash \"$Q/locked-native.sh\" zephyr \"$Q/zsdk/zephyr\" \"$Q/locked-zephyr\"",
+    "source \"$Q/locked-zephyr/environment\"",
+    "PIP_NO_INDEX=1 python3 engineering/release/release_matrix.py --capture-native zephyr-native --out \"$Q/pinned/zephyr-native\" --artifacts \"$Q/pinned/images\""
+  ],
+  "environment": {
+    "deb_files": {
+      "avr-libc_2.2.1-1_all.deb": "7a5574cd3dad522d72de1304c4e9c15b730b217a7d6a5182c2d7e296ba6b528f",
+      "binutils-arm-none-eabi_2.44-3+23+b1_amd64.deb": "c9c4944e54de852536b4f6a238a682c38a6243cdc2843dd1c4f587e046c0615b",
+      "binutils-avr_2.43.50.20250108-1_amd64.deb": "d1b81c9a828371037a22a6daa75d1c88ac22941df2f9d729b2305b57cc940854",
+      "binutils-riscv64-unknown-elf_2.44-3+7+b1_amd64.deb": "5e2d6b9fd803b475be267917ce543e79d3894026132aba91488736e6b17144a3",
+      "gcc-arm-none-eabi_14.2.rel1-1_amd64.deb": "99252fdda02ad134e8c3c344d3c843f7aa5c0d006e92a5b3d53daf4bd935b5d3",
+      "gcc-avr_14.2.0-2_amd64.deb": "e1c9985199b9329bcb3efd7a720e9f0b82b8705e80efc883945e0f4be6a915fd",
+      "gcc-riscv64-unknown-elf_14.2.0+19_amd64.deb": "c5637d336d9bb18dcba60c6cdee40a61a55eb45f7a5637bce00ecdc47b8295dc",
+      "libelf-dev_0.192-4_amd64.deb": "7a67f944281523d6e3c55c1797449bab223b08665cc6ad8b51293056b65d9bd6",
+      "libnewlib-dev_4.5.0.20241231-1_all.deb": "feb2ed49a464b0346e42c3506088a41025273bff5f8e6bc5777afeac3704b3c1",
+      "libsimavr-dev_1.6+dfsg-3+b3_amd64.deb": "db2086580367f0f8d1ceff9e592cb8c0a6ed00e42b1f19f2e6290cae3d84406f",
+      "libsimavr2_1.6+dfsg-3+b3_amd64.deb": "84b4c1e14ceb989b1ba494ea7ad077ac2964b2af65ad4abbd1a71714430e1411",
+      "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "sdcc-ucsim_4.5.0+dfsg-1_amd64.deb": "e4ded4e4943771fde3726238a65ffa2397f09e5de40b09c081e83464ac6aed4a",
+      "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+    },
+    "debian_signed_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+    "machine": "x86_64",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "python": "3.12.14",
+    "renode_archive_sha256": "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c",
+    "zephyr_python_freeze_sha256": "d13e8e04573ecd7275bfc4c848b06d4a9abf6ba0cb4a4e35bfeec29e7ebe1aed",
+    "zephyr_sdk": "https://github.com/zephyrproject-rtos/zephyr.git"
+  },
+  "files": {
+    "build-consumer.sh": "939d327a8c93b34662709ff623a2bbea5c3d4010dd2a31bec137a80cd3ac3cf1",
+    "consumer-1/native-firmware/observations.json": "5dfd116157679a9cad7544b9c6cb0ffd11d1d141ce1bc2d4e16456e01012f3cb",
+    "consumer-1/native-zephyr/observations.json": "98652b94117c82c955d7f3436c3df3c7e1d818be3072bdeffeab9f8beb4e26e7",
+    "consumer-1/relocated-firmware/observations.json": "373b62baa7ee2b9942f5dccde1aa8b1e413ee0c71b9819766a05ad25ac11476d",
+    "consumer-1/relocated-zephyr/observations.json": "f2bc0610494ec7637a23c71c347e7fd35e632107765c12a6d2d8e7a19d23598e",
+    "consumer-repeat.sh": "df37dbe144b8778cd923b1437fb5fb05e1f75980349371ba62544e0716fab21d",
+    "environment": "cfd5fb79e6aea393de9613ab2ceea38807b43285e60cfd046607b08bc1850714",
+    "installed.sh": "e678aa7238b903e310067036b78a3a16f07eb761cb2dacc3b2bb7e1b9d331371",
+    "locked-native.sh": "3ebcedaf8f1a2cce1158cd88b7bf51287b30f33ec92ac1e7ec0bc1c360d95f4b",
+    "locked-zephyr/SHA256SUMS": "4f5aff380303bb6eb6c71ccdb7ca3fd4540f62d9ab424015701a445a7fe9a7bb",
+    "logs/build-consumer-1.log": "4cb4abdc22b43bfc4d9963c953a53a25461e183503bc9fa780ff13882706d978",
+    "logs/deb.log": "f12d5f52db789a25a340e7327bc09809d0eeb8504740f5cf28b3d76a16a49563",
+    "logs/full-1.log": "31cce0602b9bf0614131024c0391f41ab60ea43b76e74149fcb46ece1a371a91",
+    "logs/locked-zephyr.log": "ef51b34daa2e11098d7ebaa4319af179f5cea40fec95a35a2bff5c64d93f073c",
+    "logs/matrix.log": "70b6a5aa84fa07846f8437b301c79587bb4f549e485e0f3a4002ead3a9d6af14",
+    "logs/native-installed-zephyr.log": "2a7a25f74defe7dfb1ccbcea3d8711aacf883e491d7906f68ff1fab4f48eb9ce",
+    "logs/native-installed.log": "4f9dde18232052c9ac863b36f3cde15e3f0187f1d345bce8594057f114a999e4",
+    "logs/pinned-zephyr.log": "259f6e5a9574a262f1c96e677b50ed53ffa892c3e8c72fe95692d269940bd2f9",
+    "logs/product-negative.log": "b0e1af7b4195cd5b52f0a4b30ee8635f9b2f41131ec18284d82e4b20f45b0c36",
+    "logs/release-init.log": "09ed21aca2c3c1855a1234eb5aa547e619e9fff3f0d426ce8325d07d40289058",
+    "logs/relocated-installed-zephyr.log": "ca7fee13435b9748bba7e2d463cea8bcf2ec7f593c8eb8ffc6d62fffe0b7925b",
+    "logs/relocated-installed.log": "f6c33d02069208707fddabf3814db984a05d84f3bfe261d20d5ea5b2687ee109",
+    "logs/repeat.log": "82ff915c7e290d7bffe76eb08d3517b71da93644534712e9c797662ab1f9e981",
+    "logs/robot-1.log": "ecec79a0b27f1978ca4e64ac943bcfbc06ccad2f9b3d1d85516a236d31b61b17",
+    "logs/robot-lab.log": "05d5ea749da4b41d6aab787b34e73856e50ae8a223f6de549da7e883e53bb2a0",
+    "logs/upstream.log": "ae55f5e89e4397f344a6e09d748d63237de663ffd91c00d79389b02aac25d22e",
+    "logs/z-negative.log": "a138fd074a7e0598492567a8fe78b4fcc4d5ecfd1bc38854645f8750aa921e27",
+    "logs/zephyr-cfg.log": "ec027057ff46333c098ecd588f166aa889e14e17c9c903f92eaaa6f4ea148fcb",
+    "logs/zephyr-init.log": "2c340b831a23951d8912d0dd5bba6778aba4c4c720c804f580b17aea67b55f0b",
+    "logs/zephyr-replay.log": "a66903ac6c504277985c6685d5de0d23579de9c259afd554966369bce5a61cbd",
+    "logs/zephyr-sim.log": "e84fdb1fa84d26f5a2b1a2c52db17973da77ca773a60671836ef4e9b5eee36f9",
+    "matrix/at89s52/test-result.json": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205",
+    "matrix/avr/test-result.json": "7c92a178622d7a232c7d042e530b791b4942ff57d1bcc03317216edf18553a2e",
+    "matrix/ch32v203/test-result.json": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+    "matrix/g474-bare/test-result.json": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+    "matrix/g474-freertos/test-result.json": "9eb4a94ea3c57769d61fd20f35eb9c98d47f6bf239fd50f4f24ff97c06eb85c1",
+    "matrix/host/test-result.json": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+    "matrix/zephyr-native/test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+    "package-fetch.py": "2a535cf79cc778a46533f405c2db2d030187460f33aa3a08104d3723d6c3536e",
+    "product-negative.py": "317a65278050b41df1899fba180bcb4a4149464f591bb7ffd187c88894fd8e2a",
+    "report.py": "c8087cc8e637ce07f1ab9bdcc177b4d3b212dac08b9a5b0b6ffd2f912cd8063d",
+    "robot-lab.sh": "0acefb6b1778d6f58331063f7008064dcea13f3a95fb0d61d8212659df3f1722",
+    "robot.sh": "c88a71b0179b0b946495ee3a16078a7fd7634770ae880f35a2a3dce05dea9ac4",
+    "seal.py": "2db838ce558d01a35e7fb489f15bdd20cd36eb01922f806ccef3fc3f68099545",
+    "upstream.sh": "353c11ff4bd01aa04dac0d2ca67524f1b683e8c32c0f2715f78e253dd9894260",
+    "zephyr-replay.sh": "9dbcddbf09f200b11a5562e9bfc6eaea559d67f72634740d66eed2f198651ab1",
+    "zsdk/requirements-freeze.txt": "d13e8e04573ecd7275bfc4c848b06d4a9abf6ba0cb4a4e35bfeec29e7ebe1aed"
+  },
+  "full-1": {
+    "failures": [],
+    "log_sha256": "31cce0602b9bf0614131024c0391f41ab60ea43b76e74149fcb46ece1a371a91",
+    "rc": 0,
+    "skips": 0,
+    "suites": [
+      330,
+      7,
+      62
+    ]
+  },
+  "limitations": [
+    "Debian packages are verified using the trixie archive index. This run does not claim the Ubuntu release snapshot or network namespace isolation.",
+    "Zephyr native_sim uses the host compiler. The ESP32-S3 baseline is evaluated separately.",
+    "No physical device or production signing or publication.",
+    "The generic native-environment.sh generated a Debian Python environment with pip 25.0.1 and idna 3.22. Separate pinned-zephyr restores the 41 versions from the Ubuntu lock on Debian, including pip 26.3 and idna 3.21."
+  ],
+  "locked-zephyr": {
+    "archives": 42,
+    "log_sha256": "ef51b34daa2e11098d7ebaa4319af179f5cea40fec95a35a2bff5c64d93f073c",
+    "rc": 0,
+    "requirements_lock_sha256": "1c74ecbd48d8322bdf2d95ccfc500386f32c95294fc8544dcd9e40284ee83f2b",
+    "sha256sums": "4f5aff380303bb6eb6c71ccdb7ca3fd4540f62d9ab424015701a445a7fe9a7bb"
+  },
+  "native-installed-zephyr": {
+    "log_sha256": "2a7a25f74defe7dfb1ccbcea3d8711aacf883e491d7906f68ff1fab4f48eb9ce",
+    "rc": 0
+  },
+  "observer": "Codex independent QA subagent /root/qa",
+  "physical_runs": 0,
+  "pinned-zephyr": {
+    "artifacts_sha256": {
+      "app.elf": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479",
+      "build-ir.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+      "composition.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+      "link.map": "3b2cb5c0a8de79c8a7ab2bdf7c438c773f64ed01714da58fc12e57fa53b466d4",
+      "manifest.json": "22dfe76ea8d01292d0455331c760174a6d473bd79ce4754f4784a6973779edce",
+      "platform.lock": "3e50e1058d1884ec001799d29609060c1a1004c998a3cdc42e328b4bdff32ee1",
+      "resources.json": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8",
+      "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+    },
+    "changes_from_generic_sdk": [
+      "manifest.json",
+      "platform.lock"
+    ],
+    "log_sha256": "259f6e5a9574a262f1c96e677b50ed53ffa892c3e8c72fe95692d269940bd2f9",
+    "observations": {
+      "exit_code": 0,
+      "level": "model",
+      "model": "zephyr-native-sim",
+      "observed": "XPlat native received abc"
+    },
+    "rc": 0
+  },
+  "product-negative": {
+    "log_sha256": "b0e1af7b4195cd5b52f0a4b30ee8635f9b2f41131ec18284d82e4b20f45b0c36",
+    "rc": 0,
+    "scenario": [
+      "package 1 ERROR: image member digest mismatch: app.bin",
+      "verify 0 ",
+      "package 0 ",
+      "PASS controller image substitution refused, archive preserved, recovered after byte restoration"
+    ]
+  },
+  "relocated-installed-zephyr": {
+    "log_sha256": "ca7fee13435b9748bba7e2d463cea8bcf2ec7f593c8eb8ffc6d62fffe0b7925b",
+    "rc": 0
+  },
+  "repeat": {
+    "log_sha256": "82ff915c7e290d7bffe76eb08d3517b71da93644534712e9c797662ab1f9e981",
+    "rc": 0
+  },
+  "robot-1": {
+    "images": [
+      "remote-app",
+      "controller-app",
+      "sensor-check",
+      "io-app"
+    ],
+    "log_sha256": "ecec79a0b27f1978ca4e64ac943bcfbc06ccad2f9b3d1d85516a236d31b61b17",
+    "negative": "ERROR: archive digest mismatch",
+    "package": "field-robot-0.3.1.zip",
+    "rc": 0,
+    "sha256": "0ac77a94412ef0e1ea5a33636bbaf988b4a306f8233839b954be404a1b0524d6"
+  },
+  "robot-lab": {
+    "images": [
+      "remote-app",
+      "controller-app",
+      "sensor-check",
+      "io-app"
+    ],
+    "log_sha256": "05d5ea749da4b41d6aab787b34e73856e50ae8a223f6de549da7e883e53bb2a0",
+    "negative": "ERROR: archive digest mismatch",
+    "package": "robot-lab-0.3.1.zip",
+    "rc": 0,
+    "sha256": "99133cf167567ec2ea3c1df1e51d8e6736ccec30f3e8c240372d84b1bb5c9f77"
+  },
+  "schema": 1,
+  "scope": "M0 regression on Debian 13 amd64, one machine, independent source and consumer directories. Not a release approval or v0.6.0 qualification.",
+  "source": {
+    "clean": true,
+    "commit": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+    "tree": "adeea56459acfcd9d7e8ab4f120b5f2f79f826d4",
+    "version": "0.5.0",
+    "worktree": "feat/v06-qa"
+  },
+  "stage": "M0",
+  "startup": {
+    "8051": [
+      {
+        "id": "standard",
+        "observations": {
+          "xp_test_status": 165,
+          "xp_vector_high": 41,
+          "xp_vector_low": 177
+        }
+      },
+      {
+        "id": "empty",
+        "observations": {
+          "xp_test_status": 165,
+          "xp_vector_high": 255,
+          "xp_vector_low": 255
+        }
+      },
+      {
+        "id": "binary",
+        "observations": {
+          "xp_test_status": 165,
+          "xp_vector_high": 14,
+          "xp_vector_low": 239
+        }
+      },
+      {
+        "id": "bad-check",
+        "observations": {
+          "xp_test_status": 90,
+          "xp_vector_high": 41,
+          "xp_vector_low": 177
+        }
+      },
+      {
+        "id": "length-exceeded",
+        "observations": {
+          "xp_test_status": 225
+        }
+      }
+    ],
+    "AVR": "PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered",
+    "G474-FreeRTOS": "PASS FreeRTOS IRQ/notification session, fragment timeout and recovery",
+    "G474-bare": "USART1/USART2 ['4d', '44'] BRR [278, 139]",
+    "Host": [
+      {
+        "case": "bad-empty-crc",
+        "echo": ""
+      },
+      {
+        "case": "empty",
+        "echo": "7e00e1f07e"
+      },
+      {
+        "case": "escaped",
+        "echo": "7e027d5d7d5e43a07e"
+      },
+      {
+        "case": "bad-abc-crc",
+        "echo": ""
+      },
+      {
+        "case": "abc",
+        "echo": "7e0361626382ca7e"
+      },
+      {
+        "case": "stale-prefix",
+        "echo": ""
+      },
+      {
+        "case": "after-timeout",
+        "echo": "7e0361626382ca7e"
+      }
+    ],
+    "RV32": {
+      "xplat_example_complete": 1,
+      "xplat_example_crc": 58291
+    },
+    "Zephyr": {
+      "exit_code": 0,
+      "level": "model",
+      "model": "zephyr-native-sim",
+      "observed": "XPlat native received abc"
+    }
+  },
+  "targets": {
+    "at89s52": {
+      "board": "at89s52-xram-ref",
+      "bytes": 2080,
+      "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+      "evidence": "images/at89s52/test-result.json",
+      "executor": "ucsim",
+      "firmware": "app.ihx",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+      "level": "model",
+      "lock_sha256": "a71adedb1d050700a18cd7a132545ebb76cf57647992eb4efa3ec5fe530c25da",
+      "manifest_sha256": "a7fe5e11fb98926d070a059272aa682a0121501c4a4718d812600cc589bb2781",
+      "observations_sha256": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205",
+      "profile": "nano",
+      "revision": "contract-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": null,
+      "sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732"
+    },
+    "avr": {
+      "board": "atmega328p-16mhz-ref",
+      "bytes": 6285,
+      "compiler": "avr-gcc (GCC) 14.2.0",
+      "evidence": "images/avr/test-result.json",
+      "executor": "link_avr",
+      "firmware": "app.hex",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "fcc42cc0abfcc2458581fa3c2e421e2342b5a19fa14e62f1dd2742464afa52ec",
+      "level": "model",
+      "lock_sha256": "c6a09b254c7aaaaaf0e5e2a05fede44bf63c5999c718ffc2c5f2466228e2a64d",
+      "manifest_sha256": "7b9c130bcf1b4c41dba797b4954cf9a6cfd8f6140e8389103e545bf0ddbd0732",
+      "observations_sha256": "7c92a178622d7a232c7d042e530b791b4942ff57d1bcc03317216edf18553a2e",
+      "profile": "tiny",
+      "revision": "contract-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": null,
+      "sha256": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c"
+    },
+    "ch32v203": {
+      "board": "ch32v203c8t6-flash-ref",
+      "bytes": 282,
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "evidence": "images/ch32v203/test-result.json",
+      "executor": "renode_rv32",
+      "firmware": "app.bin",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "36e5e0efccd7eb99c47cf949da3c648f6f67600bbd6d04b0aa401498125ae47c",
+      "level": "model",
+      "lock_sha256": "a19f342a09cd5aa982d16c7013bb6e4b91e917ceb4091479fbc9a0dd3b3197d7",
+      "manifest_sha256": "4fbe5b222d21e5cbe2bee46b8c7124314aa12f305a81e0bd15adc7f3f21b03ba",
+      "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+      "profile": "tiny",
+      "revision": "cpu-memory-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": null,
+      "sha256": "fe4f22a7be23a471ce62b228c04f612252accd711bc88aa71a274323f7e0e5ae"
+    },
+    "g474-bare": {
+      "board": "nucleo-g474re",
+      "bytes": 976,
+      "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "evidence": "images/g474-bare/test-result.json",
+      "executor": "dual-uart-renode",
+      "firmware": "app.bin",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+      "level": "model",
+      "lock_sha256": "d0da500d72c2028297eb96328865929d65e29686583f02ce43178b9bfe0e4656",
+      "manifest_sha256": "7fcfc58c212ed5791a358df9d9803e18942273469d86cea412f23fed196112b1",
+      "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+      "profile": "standard",
+      "revision": "contract-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": null,
+      "sha256": "f3454268384eee8e95e9fd6047ebfd839cceeab718515ad05c89d70e5dc50027"
+    },
+    "g474-freertos": {
+      "board": "nucleo-g474re",
+      "bytes": 4972,
+      "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "evidence": "images/g474-freertos/test-result.json",
+      "executor": "link_renode",
+      "firmware": "app.bin",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "8291b2301be88d2b1027588ebe969fb5a8b7955f7bf30612097bb7087ae3fc56",
+      "level": "model",
+      "lock_sha256": "97fc69dec69f797acd35996c934f56ae3658dad3ea8f12f63a49d5fabf90d85a",
+      "manifest_sha256": "ac85ebe5c9118ce521134ee21c352e0f40453b3bcd75ee6c127df0d6c36c4c40",
+      "observations_sha256": "9eb4a94ea3c57769d61fd20f35eb9c98d47f6bf239fd50f4f24ff97c06eb85c1",
+      "profile": "standard",
+      "revision": "contract-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": null,
+      "sha256": "b7d678eecea69e314b2687b5e423d781da1bea60a8c0cd1b7489e4fd153c86f5"
+    },
+    "host": {
+      "board": "linux-x86-64",
+      "bytes": 16808,
+      "compiler": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "evidence": "images/host/test-result.json",
+      "executor": "link_posix",
+      "firmware": "app.elf",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "68e9d96750dc59afc391d56bee2e0e4da00db01f8ea6c85ccfa55fe7c7c904f3",
+      "level": "host",
+      "lock_sha256": "e644afc504324d41b8070708cfbeecc9b0a74e01b6a97860e6ca1eba71d16fe5",
+      "manifest_sha256": "ffd37115a530a4cd696d95007d6033d91b12e2cc85ed3206ec718c700b04e657",
+      "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+      "profile": "host",
+      "revision": "contract-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": null,
+      "sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101"
+    },
+    "zephyr-native": {
+      "board": "native-sim-64",
+      "bytes": 385216,
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "evidence": "images/zephyr-native/test-result.json",
+      "executor": "zephyr-native",
+      "firmware": "app.elf",
+      "installed_wheel": {
+        "native": {
+          "all_files_equal": true,
+          "changes": []
+        },
+        "relocated": {
+          "all_files_equal": true,
+          "changes": []
+        }
+      },
+      "ir_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+      "level": "model",
+      "lock_sha256": "de2d30266cb4715650072381c59c56b06f18006b8b179f77b8f66d24b81c4a79",
+      "manifest_sha256": "7add4a70c1369b813f17e20bf77472f4770eedb0671a4b6f874f3c50a0a9d42d",
+      "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+      "profile": "standard",
+      "revision": "native-v1",
+      "scope": "configure, locked compile/link, actual execution, receipt and manifest comparison",
+      "sdk": {
+        "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "gitlinks": []
+      },
+      "sha256": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479"
+    }
+  },
+  "upstream": {
+    "app_ufi": "86f813dfa8d922df5e5e3259a49a72cac49b1a9145da63eab1202932f5600d00",
+    "consumer_elf": "c93f8a776a83cab2b4b7713fdb0dbe802d2fd2d423bbd1a55269000e2f9b3599",
+    "distribution_refusal": "ecosystem cache: xlink.compact: no redistribution grant registered (NOASSERTION)",
+    "log_sha256": "ae55f5e89e4397f344a6e09d748d63237de663ffd91c00d79389b02aac25d22e",
+    "rc": 0,
+    "recovery_ufi": "734936dbd516b8f9aeec91087cbe1c7f715462cc0f2a2671f4227ebcf0f9f111",
+    "source_lock_sha256": "7498b9a1492d19940f7f947e4c69959e9fd9d5e88ef5d3c717d13c0b7099bb62",
+    "symbols": [
+      "nx_crc_update",
+      "xlink_compact_encode",
+      "xplat_checksum_crc16_update",
+      "xplat_velocity_decode"
+    ]
+  },
+  "zephyr-replay": {
+    "external_header_refused": true,
+    "log_sha256": "a66903ac6c504277985c6685d5de0d23579de9c259afd554966369bce5a61cbd",
+    "published_after_refusal": false,
+    "rc": 0,
+    "receipt_sha256": "4b54b6ecdc8f39a3b6d2209d420ee46252c8a8d1cc2a246bf794e67585111b7a"
+  }
+}

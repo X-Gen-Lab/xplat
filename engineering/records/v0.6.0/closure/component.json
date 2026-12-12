@@ -1,0 +1,208 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "component_sdk": {
+    "bytes": 20846,
+    "location": "handoff",
+    "path": "native/xplat-idf-sdk-0.6.0.zip",
+    "sha256": "616170ea2265e7935f06f02ffb2e63460a66f73971bd3a75ce71c1bac618a40d"
+  },
+  "integration": {
+    "build": {
+      "bytes": 67279,
+      "location": "handoff",
+      "path": "checks/flagship/existing/build.log",
+      "sha256": "920a7cc0a9556e060d210c49de2a08368ea6d39f483cfbcc8e625df5c852a6c7"
+    },
+    "configure": {
+      "bytes": 7968,
+      "location": "handoff",
+      "path": "checks/flagship/existing/configure.log",
+      "sha256": "aeeaca2911dd42bc79f882bb435a34ed429b92d710f16362e636ecebc1513a66"
+    },
+    "elf": {
+      "bytes": 2925804,
+      "location": "handoff",
+      "path": "checks/flagship/existing/hello_world.elf",
+      "sha256": "c11da34421659269e92784b2f83302fc8cfce7ee5b179b68fc5bb30003ea6c6a"
+    },
+    "result": {
+      "bytes": 2483,
+      "location": "handoff",
+      "path": "checks/flagship/existing/result.json",
+      "sha256": "e9431634dc756ad8a094cfbedbf17f1ea8d8395119168b7d047752393616fb02"
+    },
+    "symbols": {
+      "app_main": "420052fe",
+      "xplat_link_encode": "420054f0"
+    }
+  },
+  "managed": {
+    "A": {
+      "managed-qr": {
+        "component_manifest": "d0a0db5e43d62094c1ef13fccd973414dd30564f0a53ba65e37295482dc23ba3",
+        "elf": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460",
+        "observations": [
+          {
+            "console": "XPLAT PASS enrollment QR width=25"
+          }
+        ],
+        "symbols": [
+          "esp_qrcode_generate",
+          "qrcodegen_encodeText"
+        ],
+        "test_log": {
+          "bytes": 74895,
+          "location": "handoff",
+          "path": "checks/flagship/A/managed/managed-qr/test.log",
+          "sha256": "12bed69c0ae0f644e6912f2f4ac997923d6bcd9b8fb81780af6d01a7eab739e5"
+        }
+      },
+      "managed-touch": {
+        "component_manifest": "8e2c0c318c0fafd01a88c8cd6192becb3164f0a5250fdb5080a29183a101d545",
+        "elf": "09a48b91be66a8aad04941899234cdf94b016bfa835f45ca2934abbc6e153574",
+        "observations": [
+          {
+            "console": "XPLAT PASS touch invalid IO rejected before transfer"
+          }
+        ],
+        "symbols": [
+          "esp_lcd_touch_new_i2c_ft5x06",
+          "esp_lcd_touch_register_interrupt_callback"
+        ],
+        "test_log": {
+          "bytes": 85095,
+          "location": "handoff",
+          "path": "checks/flagship/A/managed/managed-touch/test.log",
+          "sha256": "a722864752697a8c78ae36b65148f6221812791cf51bd130911a2c6a97c0c609"
+        }
+      }
+    },
+    "B": {
+      "managed-qr": {
+        "component_manifest": "d0a0db5e43d62094c1ef13fccd973414dd30564f0a53ba65e37295482dc23ba3",
+        "elf": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460",
+        "observations": [
+          {
+            "console": "XPLAT PASS enrollment QR width=25"
+          }
+        ],
+        "symbols": [
+          "esp_qrcode_generate",
+          "qrcodegen_encodeText"
+        ],
+        "test_log": {
+          "bytes": 74895,
+          "location": "handoff",
+          "path": "checks/flagship/B/managed/managed-qr/test.log",
+          "sha256": "f258fb004eb5053fb7bdcc1828803cc7b6df114346e07bc3f3818ecfbf95a7a1"
+        }
+      },
+      "managed-touch": {
+        "component_manifest": "8e2c0c318c0fafd01a88c8cd6192becb3164f0a5250fdb5080a29183a101d545",
+        "elf": "09a48b91be66a8aad04941899234cdf94b016bfa835f45ca2934abbc6e153574",
+        "observations": [
+          {
+            "console": "XPLAT PASS touch invalid IO rejected before transfer"
+          }
+        ],
+        "symbols": [
+          "esp_lcd_touch_new_i2c_ft5x06",
+          "esp_lcd_touch_register_interrupt_callback"
+        ],
+        "test_log": {
+          "bytes": 85095,
+          "location": "handoff",
+          "path": "checks/flagship/B/managed/managed-touch/test.log",
+          "sha256": "1a8292ccd7ca7b93577538e2ab55224f3fd96c922ba8c6c39585f40f1a162809"
+        }
+      }
+    }
+  },
+  "normalized_map": "33457ff20dc47cfb6fa574fcd262dc97daf2e9dd723d89dde64a5013fa295f81",
+  "raw_maps": {
+    "A": {
+      "bytes": 1794758,
+      "location": "handoff",
+      "path": "checks/flagship/A/component/xplat_consumer.map",
+      "sha256": "71c18bd93486c433ce4429f3e2d40cc04a973fd02e6035f7f4c4f809abfcfd64"
+    },
+    "B": {
+      "bytes": 1794758,
+      "location": "handoff",
+      "path": "checks/flagship/B/component/xplat_consumer.map",
+      "sha256": "71c18bd93486c433ce4429f3e2d40cc04a973fd02e6035f7f4c4f809abfcfd64"
+    }
+  },
+  "scope": [
+    "XPlat 受管工程、仓外空目录 CMake/IDF 工程和保留官方 hello_world 主入口的既有工程三条路径。后两者实际在 C3 链接 C 和 C++，不声称模型或硬件运行。",
+    "独立应用的两个构建目录分别保留原始 ELF、BIN、Bootloader、分区、配置头和 MAP。复算归一 MAP 时只替换工作目录及 SDK 父目录，不删除段、地址或符号。",
+    "managed-qr 与 managed-touch 在 C3 模型实际执行。仅支持本次锁定的注册库协议，触控用例验证错误 IO 被拒绝。未将真实触摸输入、任意 Git 源、路径覆盖和条件依赖纳入支持承诺。"
+  ],
+  "standalone": {
+    "A": {
+      "build": {
+        "bytes": 67128,
+        "location": "handoff",
+        "path": "checks/flagship/A/component/build.log",
+        "sha256": "c4a9220bdc45ed90f5b4df2f2bba61d6c9773ff8ddda825c28efee099e3857db"
+      },
+      "configure": {
+        "bytes": 7769,
+        "location": "handoff",
+        "path": "checks/flagship/A/component/configure.log",
+        "sha256": "924fa34154f7087b972f6d85d37680278185af21a1d47111d02ae118baceebf4"
+      },
+      "elf": {
+        "bytes": 2919860,
+        "location": "handoff",
+        "path": "checks/flagship/A/component/xplat_consumer.elf",
+        "sha256": "135a38b00b5982796418d5ce4e7a0a8243b565bc9ad2a62ef1c4eb18f333c505"
+      },
+      "result": {
+        "bytes": 47379,
+        "location": "handoff",
+        "path": "checks/flagship/A/component/result.json",
+        "sha256": "e7318bb8e840443fd349501f25e6acfc2ba3c3a40a0f9cb77129eb924d5eb0e9"
+      },
+      "symbols": {
+        "app_main": "420052c0",
+        "xplat_link_encode": "42005402",
+        "xplat_link_feed": "4200557a",
+        "xplat_link_init": "42005540"
+      }
+    },
+    "B": {
+      "build": {
+        "bytes": 67129,
+        "location": "handoff",
+        "path": "checks/flagship/B/component/build.log",
+        "sha256": "aeed9b39c570f2644f69a01f7d18ad6d11026be99d8285b0185a5a091bd2b3f7"
+      },
+      "configure": {
+        "bytes": 7769,
+        "location": "handoff",
+        "path": "checks/flagship/B/component/configure.log",
+        "sha256": "4a2db04b873b60feac131f434cb26d5406a08aeb2a593b989532be7b5b7b63cc"
+      },
+      "elf": {
+        "bytes": 2919860,
+        "location": "handoff",
+        "path": "checks/flagship/B/component/xplat_consumer.elf",
+        "sha256": "135a38b00b5982796418d5ce4e7a0a8243b565bc9ad2a62ef1c4eb18f333c505"
+      },
+      "result": {
+        "bytes": 47379,
+        "location": "handoff",
+        "path": "checks/flagship/B/component/result.json",
+        "sha256": "e7318bb8e840443fd349501f25e6acfc2ba3c3a40a0f9cb77129eb924d5eb0e9"
+      },
+      "symbols": {
+        "app_main": "420052c0",
+        "xplat_link_encode": "42005402",
+        "xplat_link_feed": "4200557a",
+        "xplat_link_init": "42005540"
+      }
+    }
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

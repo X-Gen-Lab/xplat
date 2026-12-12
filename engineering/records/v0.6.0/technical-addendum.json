@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "actor": "reviewer",
+  "agent": "/root/reviewer",
+  "role": "review",
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "risk_acceptance": false,
+  "stage_receipt": false,
+  "release_signoff": false,
+  "physical_runs": 0,
+  "anchors": {
+    "historical-review-index.json": "942977e244e5e17429ae4773d54102291d6d0ccdc292b37d35d21b830ca02ace",
+    "stage-review-index.json": "519e3ce20d7c91c294c3ad4135e2f58426cad120371e9f343769a462e4c62962",
+    "renode-independent.json": "7f4f1c47b6ad30e2f02e0ded3b04d1ab6582a92fdedaeab3edce3adf92a7f195"
+  },
+  "qa_crosscheck": {
+    "report_sha256": "76bd71f137c22109df3e1491b13fc150ee4e82367a94f9262f6fe3ef6c70e0aa",
+    "independent_of_qa": true,
+    "static_sources": 8,
+    "evidence_files": 35,
+    "ledger_evidence": 71,
+    "script_sha256": "bf565e5684258b61c23f7170bc283e6511ff345b4b286ae6139086b01e5339cc",
+    "observed": [
+      "configure zephyr-native OK:",
+      "[90/90] Running utility command",
+      "simulate zephyr-native OK:",
+      "Matrix failed: zephyr-native: reference differs from fresh native run"
+    ],
+    "control": {
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "zephyr_base_writable": false,
+      "uid": 1000,
+      "manifest_sha256": "56ef2fb57be882fb77b94220038f323d1e415d821198bcbac9fb6ec6f41296bf",
+      "stale_sha256": "625a1c2b48d62166edf246be931d0dc896ebbfdec64617f2fae846bcaf1e7d84",
+      "expected": "zephyr-native: reference differs from fresh native run",
+      "observed": true,
+      "receipt_emitted": false,
+      "exit": 1,
+      "log_sha256": "fe2378132e35ec9df617f0e1210880af850be406ac3da5b7ac5ddff9b68a19b9"
+    },
+    "cache_locations": [
+      "xplat-native-release-n8_4z15_/consumer/out/tmpdmkg2qae/zephyr-cache",
+      "xplat-native-release-n8_4z15_/consumer/out/tmpylc6sovb/zephyr-cache"
+    ]
+  },
+  "V06-C2-NANO": {
+    "technical_status": "PASS",
+    "scope": "冻结网关两轮 C2 原始代，验证构建、链接及运行库输入。没有声明 C2 模型或物理执行。",
+    "roots": [
+      "qa-esp-final",
+      "second-final"
+    ],
+    "artifact_equality_distinct_inodes": true,
+    "observations": {
+      "files": {
+        "app.bin": "3fa02bf55f4a5cb90ba75c417133914a057ff59d8f12abfc8f839c22364d79a0",
+        "app.elf": "a85ec9693fa96132354b89b69ba55c6b51559dc2ec4d092ad4f62c5621c09f23",
+        "bootloader.bin": "e411e98035cf15d604e20468bdf95225ee75d94792f3b9ac4a5466db2f58607c",
+        "build-ir.json": "27ad5f8022984fa26747457a70af1117433dbce4454414ef3768f18f9d61aecd",
+        "composition.json": "27ad5f8022984fa26747457a70af1117433dbce4454414ef3768f18f9d61aecd",
+        "flash-plan.json": "391879ff82e878cc80a1121fa32ec4fa7d23d19016f405e76396e89de2890e9e",
+        "flasher_args.json": "f374925adbea87f115af6b71f3eef364b8ce7b35e80ffb535567a3add45e5841",
+        "link.map": "e946753d02d3c3caef63e8c8c76c46863d4adc111247f7f80c704ca6a41b9489",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c",
+        "platform.lock": "d24f6d6b676db1f4f7f7cf35e4611b6c3c8490099ae0779a820353a365d1ddb3",
+        "resources.json": "69936f92a518f3c4ef8de82bfbc204b535cce769b3a2ed1857f9b5fda361a1c2",
+        "sdkconfig": "23a18c3940615017d214ff44ee13038125c35994066c89bbed10db2d70ff229d",
+        "manifest.json": "a8a8854acbfdbd1ca3e36d350956fc4a08a68ad749b5b14ca88decee3e450147"
+      },
+      "nano_inputs": {
+        "rv32imc_zicsr_zifencei/ilp32/no-rtti/libc_nano.a": "cf30416451fc70835a4775bb00a53a312386bdf598fa8b6a7b7176ac9eb97736",
+        "rv32imc_zicsr_zifencei/ilp32/no-rtti/libg_nano.a": "cf30416451fc70835a4775bb00a53a312386bdf598fa8b6a7b7176ac9eb97736",
+        "rv32imc_zicsr_zifencei/ilp32/no-rtti/libm_nano.a": "58f55f4f4ddbf23f35e85e0cb96b1628c64de2a0c54f13c4053e852e95beb071",
+        "rv32imc_zicsr_zifencei/ilp32/no-rtti/nano.specs": "b1ec6f1f380107757d4a292b4f56950b9536da2301512ad02cae15edd48e3f4c"
+      },
+      "specs": {
+        "specs/nano.specs": "8d0bed8afdee8b94b61efbe53dc4da8ab34bcbe78986652b7c311ea2528d04c8"
+      },
+      "nano_linker_loads": [
+        "libc_nano.a",
+        "libm_nano.a"
+      ],
+      "flash": {
+        "chip": "esp32c2",
+        "header": "022f",
+        "partitions": 5,
+        "roles": [
+          "bootloader",
+          "partition-table",
+          "otadata",
+          "app"
+        ],
+        "settings": {
+          "flash_freq": "60m",
+          "flash_mode": "dio",
+          "flash_size": "4MB"
+        },
+        "app_bytes": 824000,
+        "flash_bytes": 854560,
+        "ram_bytes": 89036,
+        "config_sha256": "23a18c3940615017d214ff44ee13038125c35994066c89bbed10db2d70ff229d",
+        "flash_plan_sha256": "391879ff82e878cc80a1121fa32ec4fa7d23d19016f405e76396e89de2890e9e"
+      },
+      "engine_files": 93
+    }
+  },
+  "component_review": {
+    "task": "V06-M4",
+    "technical_status": "PASS",
+    "scope": "补齐前次缺失的 QR 与真实 FT5x06 二级依赖仓外冻结构建、链接、配置、模型观测及当前测试资格。触摸仅验证无效 IO 的拒绝行为。",
+    "managed": {
+      "managed-qr": {
+        "selection": {
+          "espressif__qrcode": {
+            "requires": [],
+            "version": "0.2.0"
+          }
+        },
+        "attempt": "fdbdcbd579194f9388ccdb855213501f",
+        "ledger_sha256": "d0a0db5e43d62094c1ef13fccd973414dd30564f0a53ba65e37295482dc23ba3",
+        "link_map": "a3dffb090fb209fd43eac5eb1a2fdecac15ac3799c505753eb8488e3b4273e2f",
+        "elf": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460",
+        "symbols": {
+          "app_main": "420052fc",
+          "esp_qrcode_generate": "420053f8"
+        },
+        "observation": "XPLAT PASS enrollment QR width=25",
+        "cache_files": 19
+      },
+      "managed-touch": {
+        "selection": {
+          "espressif__esp_lcd_touch": {
+            "requires": [
+              "driver",
+              "esp_lcd"
+            ],
+            "version": "1.2.1"
+          },
+          "espressif__esp_lcd_touch_ft5x06": {
+            "requires": [
+              "esp_lcd",
+              "espressif__esp_lcd_touch"
+            ],
+            "version": "1.1.1"
+          }
+        },
+        "attempt": "04ab26e3ca9a405dad7c945ff4b6ac1e",
+        "ledger_sha256": "8e2c0c318c0fafd01a88c8cd6192becb3164f0a5250fdb5080a29183a101d545",
+        "link_map": "92af5fb49d2c73966cf5c393f7d6241a8e8e2c27b7eb6eb9d3028baf5454ac26",
+        "elf": "09a48b91be66a8aad04941899234cdf94b016bfa835f45ca2934abbc6e153574",
+        "symbols": {
+          "app_main": "4200540e",
+          "esp_lcd_touch_new_i2c_ft5x06": "42005bb8"
+        },
+        "observation": "XPLAT PASS touch invalid IO rejected before transfer",
+        "cache_files": 25
+      }
+    }
+  },
+  "REC-NATIVE-CACHE": {
+    "technical_status": "CONFIRMED",
+    "limit": "以普通 UID 对独立递归去写权限的 Zephyr SDK 执行。没有运行托管容器或验证任意宿主。",
+    "method": "在独立副本上检查普通文件和目录的权限、模式、大小与 mtime。独立以有效参考运行冷采集，QA 则用末尾多一个换行的陈旧清单，调用同一冻结入口。",
+    "reviewer": {
+      "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+      "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "uid": 1000,
+      "mode": "Private recursive a-w SDK copy, no shared input inodes at HEAD or CMakeLists.txt. Cold working directory, disabled compiler cache.",
+      "sdk_before": {
+        "number": 58552,
+        "identity": "0140e19a0d6d9de8255c4f5267fabe861bf9ead9fb3e880ab2d4356b8899194c"
+      },
+      "sdk_after": {
+        "number": 58552,
+        "identity": "0140e19a0d6d9de8255c4f5267fabe861bf9ead9fb3e880ab2d4356b8899194c"
+      },
+      "command": "python3 engineering/release/release_matrix.py --capture-native zephyr-native --current <source-verified-generation> --out proof --artifacts artifacts",
+      "exit": 0,
+      "cache_targets": [
+        "xplat-native-release-ciatt7g6/consumer/out/tmplsey5rh2/zephyr-cache",
+        "xplat-native-release-ciatt7g6/consumer/out/tmp_a4fupo1/zephyr-cache"
+      ],
+      "observed": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "zephyr-native-sim",
+        "observed": "XPlat native received abc"
+      },
+      "captured_proof": {
+        "receipt.json": "b8c0639c6d2b8a769d1e448d05c5130b0d24637960f476e5f90ee1d68767098b",
+        "platform.lock": "ba38e6dbe7ab1c78d1c8f44a5e9ee53f3594a47653b2288864d21263ed313e52",
+        "resources.json": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5"
+      },
+      "raw_bytes": {
+        "link.map": "3b2cb5c0a8de79c8a7ab2bdf7c438c773f64ed01714da58fc12e57fa53b466d4",
+        "platform.lock": "ba38e6dbe7ab1c78d1c8f44a5e9ee53f3594a47653b2288864d21263ed313e52",
+        "app.elf": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479",
+        "composition.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+        "manifest.json": "56ef2fb57be882fb77b94220038f323d1e415d821198bcbac9fb6ec6f41296bf",
+        "resources.json": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5"
+      },
+      "run_log_sha256": "1c318da1af5a047359397048d19c44306cf1a226995e959bc3ccbf3025bab98b",
+      "compiler_steps": 90,
+      "warning": "Dtc not found"
+    }
+  },
+  "historical_technical_status": {
+    "local_confirmed": 67,
+    "hosted_not_run": [
+      "REC-CI-NATIVE-PYTHON-LOADER",
+      "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "REC-RUNNER-CHECKOUT",
+      "SUP-02"
+    ],
+    "scope": "此前历史 71 项索引只增补 REC-NATIVE-CACHE 的本地技术确认。托管执行与授权仍无结论。"
+  },
+  "reviewed_utc": "2026-12-12T07:01:32+00:00",
+  "commands": [
+    "source ../qa-artifacts/environment",
+    "source ../qa-artifacts/locked-zephyr/environment",
+    "python3 -B ../handoff-4a91357/tools/affinity.py compile -- python3 -B \"$t/zephyr_readonly.py\" ../qa-artifacts/candidate/4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "source ../esp/environment",
+    "source ../qa-artifacts/environment",
+    "python3 -B \"$s/family_managed.py\" ..",
+    "python3 -B \"$t/closures.py\" .."
+  ],
+  "limits": "本记录不判定全九目标混合编译矩阵与正式补充包。归档为观察脚本与日志，复跑还需先前复验文件和候选原始生成目录。",
+  "archive": {
+    "name": "technical-replay.zip",
+    "sha256": "a596afe720790ea34ce66ab6683dd30107849f69d005307c4cbb04d0c5192563"
+  }
+}

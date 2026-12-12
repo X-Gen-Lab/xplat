@@ -8,7 +8,7 @@ def execute_test(executor, plan, ir_bytes, image, platform_root, env, tool_ident
     before = inventory(image)
     result = executor.execute(plan, image, platform_root, env)
     require(encoded(plan) == ir_bytes, "executor changed the frozen build IR")
-    validate_report(result, plan=plan, require_status=True)
+    validate_report(result, plan=plan, tools={"executor": tool_identity}, require_status=True)
     if executor.tool_identity is not None:
         require(executor.tool_identity(plan, env) == tool_identity,
                 "executor tools changed during the test")

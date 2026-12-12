@@ -1,0 +1,10 @@
+{
+  "schema": 2,
+  "name": "enrollment-code",
+  "target": "esp32c3-idf",
+  "profile": "standard",
+  "application": "enrollment.code",
+  "manifests": ["component.json"],
+  "esp_idf": {"manifest": "idf_component.yml", "managed_lock": "deps/managed.json"},
+  "providers": {}
+}

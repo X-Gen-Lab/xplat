@@ -1,0 +1,168 @@
+{
+  "baseline": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+  "baseline_gaps_only": true,
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "coverage_gaps": [
+    "既有两链原生固件组装共用第一侧编译输出，Family 记录未受同一交付门约束。",
+    "公开 CI 仅覆盖旧八目标重建，缺少独立 5.5.6 流水线。",
+    "历史证据不覆盖本轮改动。按 closure-plan.json 冷构建并复验后才可更新软件资格。"
+  ],
+  "dispositions": [
+    {
+      "action": "A 与 B 独立检出、编译和保留日志，两套归档反向从本侧产物组装。",
+      "evidence": [
+        "rebuild.json",
+        "targets.json"
+      ],
+      "index": 1,
+      "status": "VERIFIED"
+    },
+    {
+      "action": "在冻结源码加入 engineering/ci/flagship.py 专项执行和成对验证入口。两组九芯片在隔离环境运行。外部固定工作流只负责原有八目标。",
+      "evidence": [
+        "rebuild.json",
+        "hosted.json"
+      ],
+      "index": 2,
+      "status": "VERIFIED"
+    },
+    {
+      "action": "对冻结程序重新回归、独立复验全部内部修复并作完整交付。",
+      "evidence": [
+        "defects.json",
+        "reviewer.json",
+        "qa.json",
+        "regression.json"
+      ],
+      "index": 3,
+      "status": "VERIFIED"
+    }
+  ],
+  "dispositions_by_id": "defects.json",
+  "external_only": [
+    "SUP-04",
+    "SUP-05",
+    "SUP-07"
+  ],
+  "external_status": "BLOCKED",
+  "reproduction": [
+    {
+      "id": "F14-R01",
+      "reproduction": "重算外部摘要后分别提交空载荷、缺资源、旧格式、IR 分歧及无效资源。"
+    },
+    {
+      "id": "F14-R02",
+      "reproduction": "C3 编译外部库和应用，相对路径引用私有头，核对 Ninja 实际输入。"
+    },
+    {
+      "id": "F14-R03",
+      "reproduction": "双 Host 进程控制最后一个成员等待，改第一份输入，与单节点锁定检查对照。"
+    },
+    {
+      "id": "F15-ZIP",
+      "reproduction": "仓外安装后 init、test、package，将副本截成 128 字节再 verify。"
+    },
+    {
+      "id": "F03-SELECT",
+      "reproduction": "外部 UART 项目显式选择 bench.uart，实际被 esp-idf.io 约束拒绝。"
+    },
+    {
+      "id": "F04-EDGES",
+      "reproduction": "Touch 离线锁更改传递版本或 registry 后重算元数据，解析未拒绝。"
+    },
+    {
+      "id": "F02-RAM",
+      "reproduction": "复核旧 Gateway 实际镜像，C5 HP SRAM 134566 未汇总，P4 .spm.text 18 与 .spm.data 56 字节未计加载。"
+    },
+    {
+      "id": "F14-R04",
+      "reproduction": "向 S3 归档置换 C3、AVR、G474 回执及控制台、向量和 ROM"
+    },
+    {
+      "id": "F14-R05",
+      "reproduction": "共用 P4 目录、六项目录及硬链接"
+    },
+    {
+      "id": "F14-R06",
+      "reproduction": "同时修改两个 SPI 头或 Flash 计划，偏移应用或 bank 计数"
+    },
+    {
+      "id": "F14-R07",
+      "reproduction": "删除 ELF 或更名 MAP 符号并保留归一摘要"
+    },
+    {
+      "id": "F10-DOCTOR",
+      "reproduction": "模板工程不显式选目标，错误拒绝 C++"
+    },
+    {
+      "id": "F10-ROOT",
+      "reproduction": "失败重试、恢复目录后要求当前资格及异版平台"
+    },
+    {
+      "id": "F10-GUIDE",
+      "reproduction": "执行开发指南第七节并直接编译共用契约"
+    },
+    {
+      "id": "F01-SDK",
+      "reproduction": "注册表替换为数组、修改辅助工具路径"
+    },
+    {
+      "id": "F01-RETRY",
+      "reproduction": "中断恢复后向原目的地重试"
+    },
+    {
+      "id": "F04-VENDOR",
+      "reproduction": "QR 的 qrcodegen.h 相对引用及组件自身正常引用"
+    },
+    {
+      "id": "F03-CLOCK",
+      "reproduction": "官方资料、SDK 头文件、板卡与模组不匹配覆盖"
+    },
+    {
+      "id": "F05-TASK",
+      "reproduction": "强制抢占及双核回收"
+    },
+    {
+      "id": "F07-CLEAN",
+      "reproduction": "原生擦除故障和退出重试"
+    },
+    {
+      "id": "F05-IO",
+      "reproduction": "UART 参数拒绝和 SPI 超时恢复"
+    },
+    {
+      "id": "F05-P4",
+      "reproduction": "失败后清理重试与隔离"
+    },
+    {
+      "id": "F07-MARKER",
+      "reproduction": "混杂标记和嵌套签名控制"
+    },
+    {
+      "id": "F06-IP",
+      "integration": {
+        "merged_fix": "bf4f842ef0146b796e0ab25049fdccc39a0fb57f",
+        "patch_id": "4c199fe02b3714b8ba8860831a2bcc9d4fdcc28d",
+        "topic_commit": "5f253519f5f321b01407f2dfa4c0195bc76f3e34"
+      },
+      "reproduction": "断开 MQTT 后 UDP 仍应运行"
+    },
+    {
+      "id": "F06-OWNER",
+      "reproduction": "交叉编译并验证失败处理与注册顺序"
+    },
+    {
+      "id": "F06-NVS",
+      "reproduction": "S3 模型预置同名字符串，按 blob 读取时误走首次初始化，后续需先核对实际键类型。"
+    },
+    {
+      "id": "F10-METADATA",
+      "reproduction": "安装 Wheel 后移走 _platform，设置 XPLAT_ROOT 到 VERSION 为 999.0.0 的独立包。target list 与 init 均误返 0。原始 QA 记录 SHA-256 9f67fad9ae18836a9e700328dd6a2b84c93b2a927b91192b315b9a95fd4e8785。"
+    },
+    {
+      "id": "F12-SHARED",
+      "reproduction": "保持 ELF、BIN 等原六项不动，替换资源报告、锁文件或移除其余项目。重合映像必须核对完整文件集合和所有摘要。"
+    }
+  ],
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

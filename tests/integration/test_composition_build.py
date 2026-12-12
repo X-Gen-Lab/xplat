@@ -426,6 +426,17 @@ class CompositionBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest"):
             inspect_bundle(self.out / "current")
 
+    def test_cli_rejects_truncated_composition_zip_without_traceback(self):
+        self.invoke("test")
+        self.invoke("package", locked=True)
+        package = self.out / "current/app-test.zip"
+        package.write_bytes(package.read_bytes()[:-20])
+        result = subprocess.run([sys.executable, ROOT / "xplat.py", "verify", "--out-dir", self.out],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ERROR: invalid composition ZIP", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_backend_must_supply_an_image_payload(self):
         from xplat_engine.backends import gnu
         def metadata_only(plan, stage, prepared, tools, env):

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "name": "esp-p4-capture",
+  "target": "esp32p4-idf",
+  "profile": "standard",
+  "application": "diagnostic.capture",
+  "manifests": [
+    "app/component.json",
+    "@xplat/platform/providers/native/esp-idf/p4-av/provider.json"
+  ],
+  "providers": {},
+  "hardware": {
+    "devices": {
+      "microphone": {"route": "audio", "params": {"sample_rate": 16000}},
+      "removable": {"route": "sdcard", "params": {}}
+    },
+    "bindings": {"diagnostic.capture": {"audio": "microphone", "sd": "removable"}}
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "source_revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "actor": "reviewer",
+  "role": "review",
+  "agent": "/root/reviewer",
+  "review_scope": "F14 independent frozen software review",
+  "status": "PASS",
+  "completed_utc": "2026-12-12T10:57:14+00:00",
+  "clean_checkout": true,
+  "source_files": 1193,
+  "role_boundary": "技术复验通过，限于表中已执行或重核的范围。治理状态由工程负责人登记。最终资格由实际阶段收据、QA 和交付核查分别决定。",
+  "domains": {
+    "Architecture": {
+      "result": "PASS",
+      "observed": "逐个比对 1,193 个 Git 文件和归档字节，复算源码分组与规模。架构检查覆盖 93 个 Host 模块和 266 条导入边。核查分层、正式路径与原始需求的 50 个追溯组。",
+      "evidence": [
+        "checkout-snapshot.json",
+        "blobs.log",
+        "surface.json",
+        "architecture.log",
+        "requirements.json"
+      ],
+      "boundary": "结论覆盖当前边界与实现。模块规模和长函数仍需随变更审查。"
+    },
+    "Host": {
+      "result": "PASS",
+      "observed": "复测真实安装 wheel 的版本匹配、缺失或错误元数据拒绝，外置数据包、错误根目录、doctor、失败清理和重试。27 条工位计划关联实际锁与工具。",
+      "evidence": [
+        "cli.json",
+        "wheel.json",
+        "controls.json",
+        "plans.json",
+        "history.json",
+        "targeted.json"
+      ],
+      "boundary": "无版本裸引擎属于开发使用场景。F10-METADATA 对带发行元数据的实际 wheel 核验。未执行烧录、调试或串口操作。"
+    },
+    "Hardware": {
+      "result": "PASS",
+      "observed": "用 IDF 880a203ae603d08a94d06aa01e0d6761958e5e9e 验证九个目录，交叉检查 104 个可移交成员、55 个原始路由链接、资源冲突与 UART 实际链接配置。",
+      "evidence": [
+        "catalog.log",
+        "portable.json",
+        "catalog-check.json",
+        "hardware.json"
+      ],
+      "boundary": "目录、编译和模型证据。ESP32-C61 未获资格，未测实际引脚、电气、时序、射频或 PSRAM 总线。"
+    },
+    "SDK": {
+      "result": "PASS",
+      "observed": "独立读取 181 个离线输入及 Zephyr Git 归档，检查 ESP-IDF 5.4.2、5.5.6 和 Zephyr 4.2.0 的安装、重复登记拒绝、位置失效和恢复。逐项比较两链 40 份消费者工具记录、四个重探测摘要和交接件内 22 份锁。",
+      "evidence": [
+        "sdk-cold.json",
+        "sdk-inputs.json",
+        "supply-handoff.json",
+        "profiles.json"
+      ],
+      "boundary": "5.5.6 共用一次冷恢复，QA 另做登记。其余两套由 QA 冷恢复。复核原物，未再安装第三套环境。包索引关闭，未主张网络命名空间完全隔离。SUP-07 保持待决。"
+    },
+    "Component": {
+      "result": "PASS",
+      "observed": "核验八个独立组件的包、两套外部 CMake 各六个原始输出及归一化 MAP。对照官方 hello_world 集成的源与实际链接符号。复测 C3 私有头隔离、注册表依赖、触摸屏传递边和清单，检查两个真实消费模型。",
+      "evidence": [
+        "consumer-outputs.json",
+        "consumer.json",
+        "handoff-sample.json",
+        "catalog-check.json",
+        "transitive.json",
+        "private-configure.json",
+        "vendor-private.json",
+        "managed_review.json",
+        "managed_extra.json",
+        "manifest_shapes.json"
+      ],
+      "boundary": "历史和临时副本用于检验拒绝条件。两条链的真实构建另行验证。注册表恢复 ZIP 只含追溯元数据，离线消费依赖已核验的缓存。"
+    },
+    "Runtime": {
+      "result": "PASS",
+      "observed": "核验 C3 单核与 S3 双核生命周期模型，两侧均复用 32 轮，起止可用堆不变。S3 最低可用堆分别 374960 与 374976 字节，两轮栈最低余量均为 3248 字节。独立运行主机并发及错误语义测试。",
+      "evidence": [
+        "consumer-outputs.json",
+        "runtime.log",
+        "device-pack.json",
+        "targeted.json",
+        "history.json"
+      ],
+      "boundary": "保留原始运行读数差异。模型观测不授予物理硬实时、长时老化或整机容量资格。"
+    },
+    "Device": {
+      "result": "PASS",
+      "observed": "核验设备契约、S3 与 P4 的真实 ELF、配置、锁和符号。独立重跑 77 个 ASan 与 UBSan 受控用例，检查恢复与隔离，核对 121 个专项 ZIP 成员和 28 个另置的工程输入。",
+      "evidence": [
+        "devices.json",
+        "device-pack.json",
+        "instrument/result.json",
+        "instrument/observations.log",
+        "targeted.json"
+      ],
+      "boundary": "诊断工具在独立目录重新编译，二进制有差异，执行日志吻合。设备契约配合编译和故障注入，未进行实物收发。"
+    },
+    "Network": {
+      "result": "PASS",
+      "observed": "复核 S3 离线两次各六轮生命周期的堆恢复及 OpenETH 的不可信证书拒绝、断开和三轮 UDP、MQTT QoS 1。核查配网、P4 Ethernet、C5/C6/H2 Thread 共五个服务目标。两套产品受测模型各 13 个 NVS 场景。",
+      "evidence": [
+        "ecosystem.json",
+        "network.json",
+        "network-qa.json",
+        "targeted.json"
+      ],
+      "boundary": "OpenETH 为本机回环的软件模型，记录多播过滤器能力限制。配网验证缺失工位记录时拒绝，其他目标为构建、符号和契约证据。未测真实 Wi-Fi、蓝牙、Thread 或 Ethernet 电气。"
+    },
+    "OTA": {
+      "result": "PASS",
+      "observed": "对照两套 IDF 独立执行 12 次公钥核验，读取 8 份原始 UART 并重算 8 个 2 MiB 媒体摘要。另核对同镜像维护的产品、QA 两轮以及两个计时重放，四组各 11 个场景，逐项核对选择 CRC、启动状态和闪存摘要。",
+      "evidence": [
+        "device.json",
+        "device-pack.json",
+        "maintenance.json",
+        "network.json",
+        "network-qa.json",
+        "ota-diag1.json",
+        "ota-single1.json",
+        "ota-diag2.json",
+        "ota-diag3.json",
+        "first-product-models.json",
+        "first-product-ota.log"
+      ],
+      "boundary": "网关维护限定直连原始 QEMU 的双逻辑 CPU 工位。单 CPU 原始早退、另一次 SIGSEGV 和单线程 TCG 超时均不授予通过。签名升级是独立模型。没有生产密钥、真实断电或物理安全启动结论。"
+    },
+    "Build": {
+      "result": "PASS",
+      "observed": "核验网关 10 行和系列 9 行的 38 个独立操作、14 个执行尝试、514 个独立物理文件，257 对输出逐字节相等。按 ELF 段逐项核对 BIN、加载量和源码输入。独立检查原八目标两套 43 个文件和 Robot Lab。",
+      "evidence": [
+        "matrix.json",
+        "matrix.log",
+        "gates.json",
+        "firmware_spi.json",
+        "old-eight.json",
+        "consumer-outputs.json"
+      ],
+      "boundary": "同机独立工作区共享固定工具输入。P4 SPM 单列计入装载，C2 未报告的保留 RAM 仍为未知。载入量不代表运行峰值。"
+    },
+    "Verification": {
+      "result": "PASS",
+      "observed": "实际执行 299 个不同测试方法，零失败、零跳过，包含 183 个不同历史关联用例。核对严格 521 项回归原始日志和同一修订 GitHub 三个工作流的 9 项作业、5 个 ZIP。重新检测模型错配和执行证据代际。",
+      "evidence": [
+        "strict.json",
+        "ci-current.json",
+        "ci-pilot.json",
+        "profiles.json",
+        "model-current.json",
+        "models.json",
+        "history.log",
+        "models.log",
+        "install-case.log",
+        "targeted.log",
+        "defects.json"
+      ],
+      "boundary": "方法计数与严格回归重叠。首轮 Renode 超时和网关单 CPU 问题保留。云端与本地各自成对一致。跨环境 Zephyr 主机工具差异影响二进制、MAP 与资源读数。"
+    },
+    "Product": {
+      "result": "PASS",
+      "observed": "独立复核 A、B 产品的六成员输入和 118 份原物，12 次尝试互异。末成员返回 23 后两侧均拒绝发布且旧包完整。两个共享成员核验整份文件清单，52 种漂移被拒。联合演示涵盖两次启动、五个应答、四种拒绝和超时位图。",
+      "evidence": [
+        "product-AB.json",
+        "shared-current.json",
+        "shared-B55.json",
+        "transaction.json",
+        "package.json",
+        "ecosystem.json",
+        "network.json"
+      ],
+      "boundary": "模型间通过 Host 路由。XLink 使用锁定的 4.0.0，抽取的五个文件与 5.0.0 样本相同。UFF 限于文件模型。未授予物理部署或第三方发布权限。"
+    },
+    "Delivery": {
+      "result": "PASS",
+      "observed": "使用独立收到的摘要核验正式双组包，重建 386 份文件的两种摘要、5 个 SPDX 包校验值与关系。逐字节比较交接区的两组共 18 份资产和 154 份构建证明，另核对旧八目标清单及供应材料。",
+      "evidence": [
+        "paired-review.json",
+        "esp-delivery-verify.log",
+        "handoff-sample.json",
+        "profiles.json",
+        "old-eight.json",
+        "supply-handoff.json"
+      ],
+      "boundary": "核验对象是已列交付资产。包含本报告的最终交接根、证明提交和阶段收据需在封存后单独验收。"
+    },
+    "Documentation": {
+      "result": "PASS",
+      "observed": "独立重建 344 个站点文件，核对 341 个页面的 2499 个本地链接。实际演练仓外 G474、资源冲突反例、外置 CRC 及安装版命令。",
+      "evidence": [
+        "catalog-check.json",
+        "guide-result.json",
+        "cli.json",
+        "local-docs.log"
+      ],
+      "boundary": "已验证文档生成和选定可执行路径。未将物理步骤计作软件运行。"
+    }
+  },
+  "defects": {
+    "path": "ef6304a/defects.json",
+    "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496",
+    "historical": {
+      "total": 98,
+      "P1": 77,
+      "P2": 21,
+      "technical_pass": 95
+    },
+    "new": {
+      "total": 28,
+      "P1": 15,
+      "P2": 13,
+      "technical_pass": 28
+    },
+    "counts": {
+      "PASS": 123,
+      "EXTERNAL_DECISION_PENDING": 3
+    },
+    "pending_external": {
+      "SUP-04": "自有代码许可及发布权利",
+      "SUP-05": "受保护分支策略和强制检查",
+      "SUP-07": "IDF 两个版本的宿主依赖风险处置"
+    },
+    "ledger_sha256": "520ad44f280e9c8fb5724dc1a975a9141c609dff2ac9570e3ec08aa9e581f012",
+    "methods": {
+      "PASS": 299
+    },
+    "historical_methods": 183,
+    "historical_associations": 383
+  },
+  "trace": {
+    "path": "ef6304a/requirements.json",
+    "sha256": "d3e10fe4ac1e85238e34a1716670a2c77e0f601fbfb8be4cadf83dbf00de947a",
+    "requirement_ranges": 48,
+    "trace_groups": 50,
+    "files": 135,
+    "original_items": 30,
+    "current_items": 27,
+    "original_lines": 1482
+  },
+  "regression": {
+    "tests": 521,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      [
+        452,
+        378.498
+      ],
+      [
+        7,
+        0.001
+      ],
+      [
+        62,
+        22.953
+      ]
+    ],
+    "distinct_names": 521,
+    "core_names_sha256": "1fd6e66cddad418800c10b3932f31a2805cf9219bcfb7e00324a6ad0fa4a36df",
+    "same_initial_452_cases": true
+  },
+  "historical_failures_retained": [
+    {
+      "tests": 452,
+      "failed": 1,
+      "case": "tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records",
+      "reason": "Renode process timed out after 60 seconds"
+    },
+    {
+      "source": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+      "digest": "394e71b51a74533428c315a592e34553d1f4ebee99f60eb80c6a0ba8a15df2a5",
+      "gateway": "b91f313235b3af6631e4cb730f0ff080ade1bc2f797c4c5ee81948b5bb5f0b00",
+      "log": "c0bec3dee85f83680f1c0880719c019b3fbb2b9a391d085b2a2e096ea6579910",
+      "elapsed": 43.17,
+      "command_exit": 1,
+      "boot": 5,
+      "case": "truncated",
+      "child_returncode": null,
+      "observation": "The QEMU child had exited before the 90 second deadline. The original script records no child return code for this failure. No unique cause inferred."
+    },
+    {
+      "result": "QEMU_EXIT_SIGSEGV",
+      "input": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+      "review": "0a8747a59f40d8bf54bab8089d2827b7f4186cc6eae97d17e4a1a45d12367113",
+      "observed": 9,
+      "last_ordinal": 9,
+      "last_exit": -11,
+      "cpu": [
+        3
+      ],
+      "max_seconds": 89.53738617000272
+    },
+    {
+      "result": "QEMU_SINGLE_TIMEOUT",
+      "input": "49364563a10cdcc425bfcc20f1277d2c35f83d20795296ca4089dfe72514d31b",
+      "review": "cce28b7fa16bd80f99f0e9d1db29a62df352301a08830c93afdffccce3b734dd",
+      "observed": 6,
+      "last_ordinal": 6,
+      "last_exit": -9,
+      "cpu": [
+        3
+      ],
+      "max_seconds": 90.10438051200254
+    }
+  ],
+  "station_scope": "网关同镜像 OTA 在两组正式双 CPU 工位和两次 11 轮独立计时中通过。计时重放单次启动最长 5.937 秒以内，原始时限 90 秒。首轮宿主进程无退出码，后续在单 CPU 下确有 QEMU 进程 SIGSEGV。无唯一底层诱因结论。单 CPU 工位不合格。",
+  "hosted": {
+    "source_revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+    "runs": [
+      48959764499,
+      48959764497,
+      48959764914
+    ],
+    "provider_jobs": 9,
+    "native_archives": 5,
+    "release_write": false
+  },
+  "manifest_pins": {
+    "native": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54",
+    "product": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361",
+    "general": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9"
+  },
+  "evidence": {
+    "bundle": "independent-review.zip",
+    "sha256": "c4662b58e9a41fbfe7ca73b6b658a3be3ed5736ea0222fe2322f1686461d5f15",
+    "bytes": 527512,
+    "members": 164,
+    "inventory_sha256": "8d96b4632e6340c848350ea69dc295be55803d1a0de35557537ad7eee9086448",
+    "check": "python3 -IB verify_review.py",
+    "base": "ef6304a/",
+    "records": {
+      "checkout-snapshot.json": "ecbe5f125fba75513fa433c23388b1c130e802137d21767ad6fed0d4d05b07a0",
+      "blobs.log": "15cdc91e223620d338a8565f7e25bb109cddca976a613e07da88f5cf0bc688d9",
+      "surface.json": "4bc822cbbbd9e2f56f7943a6ac02ed8bd2f4b5aa4ecba8bf06c977ea546690cf",
+      "architecture.log": "8f33e9c4269d35e7a547fedf48bc8647e4df6e50e5bdc88c56ee7d371ab684f5",
+      "requirements.json": "d3e10fe4ac1e85238e34a1716670a2c77e0f601fbfb8be4cadf83dbf00de947a",
+      "cli.json": "90b4ef1c26f435d6bbd88f2cd8fb6ac789cd9ec9c6f27ce3caaf33514c3c02bc",
+      "wheel.json": "f4cc64f25908dbe6d0be923ce5aa217b1b749e76d54b155da8ccd5026b996b22",
+      "controls.json": "84a355d87b522814be959b57e638a3a003d2713200f41041290fb983f8469fcb",
+      "plans.json": "5d4ef5d080387b22fedec3b4b88ae4c32522417d04f9c28b51a601c5dfc23ff7",
+      "history.json": "67e630539854584025790ffeca5917ad9115c2689b0c357865b59e6d753773dc",
+      "targeted.json": "e2c98c86711d08f2bc2ceae72966757b46d70124fbbb2d5147639b3d4e07a94a",
+      "catalog.log": "62b32ceddc5d24d1f98537f9b72edeefbcc2e2eec8f2df8b4615c1fc314a0b73",
+      "portable.json": "58d5ccb9e27a6575cadfda4792ceb457944791c20c982c4b0f68aa7abbd95bf1",
+      "catalog-check.json": "1fff7bb963aba85aad709de84f071865d5132fc462bdd803f526e14905a15020",
+      "hardware.json": "8b66b9493d6e4f7fc0c21db05e3d849aad9df68d073119bd9b364cb523363215",
+      "sdk-cold.json": "7ca6b5ee6445e236c9052d6f9beab195254440475d67de3dc61aacd460a8e790",
+      "sdk-inputs.json": "cefbe5c12dc774758f354df2d7807ff7f64f304c8a23f71dab08983bcd410118",
+      "supply-handoff.json": "4fa41b6e3b3a6ff0b37cd6b78aa582a0c780e7086139e76cdda7f38af658b241",
+      "profiles.json": "bee109530793686928b9ed58d101702af9ed09013a43da29a4776e6faada08f7",
+      "consumer-outputs.json": "39bc1b01c0b630d89708c427bec117b9d712b9b79c86234dcbb8768b4639ca9b",
+      "consumer.json": "aec42f2bb709add949476503d631e0b4cb429a8a9fb2489e95d36115f2165c2e",
+      "handoff-sample.json": "e0a4fda809fc3029c74dc844e079607f517adfa6c93b1d07fd09deae38365171",
+      "transitive.json": "aaacc317e6200deb4209c2642f314fe1a25d0ebd376e0a944d7a8f29cf95d494",
+      "private-configure.json": "46174c3e1c8af7fce3a2de47c8cdd728692b778b248909b2544e772fc872e3a3",
+      "vendor-private.json": "a8016178324b32cd19531d2a9a6d8e7fe13ca119d4da371e2851af715614c038",
+      "managed_review.json": "1cdd1c70e09b5b9371b43ec50d0a65d876a08523dc475aa22cea63448f29bcc8",
+      "managed_extra.json": "2db491fe5f1f05c61380f1a112e678fbf2bd4186aca7d892998557917f38af47",
+      "manifest_shapes.json": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1",
+      "runtime.log": "27da82bc2e40e6605564931010bbff993c840d49a5ec3f5193ed623e44c07ee5",
+      "device-pack.json": "a67647121d763b72a21c5561f19267ff081f5c34014d05be1b7a61dc46aa5275",
+      "devices.json": "3bce05e25f0042447d0895479f97b5426d3a1b641c0f73a771f14af8ce59019b",
+      "instrument/result.json": "739190efd8ab4f5a34f2fcf95b117f446f52e698d80034c9cb3d0f52ae652a9c",
+      "instrument/observations.log": "81d6f03936329eeb1c6aafaac19e5e67d1632da2aa909ca929e5647f7b9676cc",
+      "ecosystem.json": "562ee967abb26fe2884abe56a32ce561de1e5b6c2c38333d0ca62cd4bc7da49d",
+      "network.json": "dbb0e2d8e5f969ff455c637461be7206ac549063e267ce8ad855dcb473a2a19e",
+      "network-qa.json": "059eda050664c18615cb6e351f62aefe885b9ef6d077981bb7aa30e673ad7192",
+      "device.json": "864ebd060ebb54b952c80dd867a9b383d81a031c8d904dd5829ab121c0576cfc",
+      "maintenance.json": "dd95ccb748166f97ea22d1b1bfa88cf9c81b38facebc10342716cc8009f80cfe",
+      "ota-diag1.json": "0a8747a59f40d8bf54bab8089d2827b7f4186cc6eae97d17e4a1a45d12367113",
+      "ota-single1.json": "cce28b7fa16bd80f99f0e9d1db29a62df352301a08830c93afdffccce3b734dd",
+      "ota-diag2.json": "0de2c925e3682daa0c33c3bb4cd7283f79cb552872ee045b0b65c3715b3b6379",
+      "ota-diag3.json": "f70042b1f2cd69d95898770d107c63aa7b7f3796c61ac49aee533f324280d677",
+      "first-product-models.json": "394e71b51a74533428c315a592e34553d1f4ebee99f60eb80c6a0ba8a15df2a5",
+      "first-product-ota.log": "c0bec3dee85f83680f1c0880719c019b3fbb2b9a391d085b2a2e096ea6579910",
+      "matrix.json": "e6f6e964cf4dc1bad824b9c16868fd66b49bdc3f76bd94557fe29fba8a553bdd",
+      "matrix.log": "ee1b4c52991eb4d5b21238f7c914dbe29d8b79e13fd9282f64e6d37a8b87eca3",
+      "gates.json": "cf4e805fb10332c677dc351b33604dbd6d7bf53f77d02725cf4613199a2981e1",
+      "firmware_spi.json": "b68398497b6e3343d78c0060cd873c2ac7863b31394dfc6d210c30ec0506b855",
+      "old-eight.json": "43fd4f0d2c6c0a72477820c6c8f64171ef98a47c2d5166bf72ab192b6b4c6aa4",
+      "strict.json": "42aa67d4b27607bceb3fecd7945e61884714bd90fa66011c84d60cf1c8cfb332",
+      "ci-current.json": "6fbd9c000a292bba0229d0d9715e4d1c0c07563bc683f59e8cc9da01b0d1c34b",
+      "ci-pilot.json": "13b915251e96bab6d98d623a511ccaa1cfecd6e6d3933309559f5368ee212b16",
+      "model-current.json": "1226c2638b545a643b2abf0f5d4d52c1aa9ed403802fddb6be04ee696c121cc7",
+      "models.json": "9d44d43155d4fcf0eb11f53849f2c3a23d15fcbe9125a8ec90db316aeea805fe",
+      "history.log": "c821229c8e056d84aa7b8682edce4eb15e769c1047d5f3c9a6a9ebd89bab28d6",
+      "models.log": "f843d1068e7e33ac601bf815d6bca68c600df3fa7272c6e59785dd645297d9e5",
+      "install-case.log": "c247cba15dab0567c0c7de8e5727808baba8fa7d54bf14e871e9f96dd491c54e",
+      "targeted.log": "86ecb7e1d5537bc360b9661154d34e0a2dd9860e242ce289e3bb809baf0cf4d3",
+      "defects.json": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496",
+      "product-AB.json": "77bbfbc0115620d7aaec70586c12fd8a548d5ba8afcbdfb5c857dae91569a327",
+      "shared-current.json": "c1e10de8d6fa7afc07b614eb62493193ee129892da6227dfee7f860b09795823",
+      "shared-B55.json": "dfd40cd7657d8a1fdc19f70e23d3b0d9e800d809de23514f77fa53973cac2f40",
+      "transaction.json": "45b76d3efe2edf15df17b6695204fd243466c467d5c34eda5833c03eec3afa52",
+      "package.json": "be7353acc2857f8d2b0748ac33ca81d9a69819910272b101c348cbb308261393",
+      "paired-review.json": "9e127ebf4e2e259ee5bd4b127c6f6d74f5b255e5041dd5b4c3b86d0370ae9f64",
+      "esp-delivery-verify.log": "5c2c634530f13e456e355059e51c22e2488ace7f6dcb0407bf1ef36b7e7a6f08",
+      "guide-result.json": "2ce51f9508379f55694c22222f8d28dc28e85d63616b0bc8dba9343ee705afcc",
+      "local-docs.log": "89bc1f017efe4298a73047a62c26334cf784f58609957d63d3d89d1d74e63150",
+      "identity.log": "2c27ff7ea683b6ee66b527fd69c4ad8c0c2666e3c660c264450374bb8b245211"
+    }
+  },
+  "untested": [
+    "真实板卡、HIL、电气、射频及物理断电",
+    "量产工位、生产凭据、生产签名和现场升级",
+    "功能安全、合规认证与现场长期运行",
+    "外部组织治理决定和发布许可"
+  ],
+  "technical_only": true,
+  "physical_operations": 0,
+  "risk_accepted": false,
+  "release_authorized": false,
+  "stage_receipts_issued": false
+}

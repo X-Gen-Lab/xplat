@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "lcd.touch",
+  "version": "0.6.0",
+  "sources": [
+    "touch.c"
+  ],
+  "headers": [],
+  "dependencies": [],
+  "provides": {},
+  "requires": {},
+  "uses": [],
+  "esp_idf": {
+    "priv_requires": [
+      "espressif__esp_lcd_touch_ft5x06"
+    ]
+  }
+}

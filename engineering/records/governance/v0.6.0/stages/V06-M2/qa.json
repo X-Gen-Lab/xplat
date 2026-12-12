@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "hardware_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/cli-audit.py\"\npython3 -IB stage.py .",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。将九款芯片目录编译对照固定 IDF 的 SoC、引脚、资源与中断头文件。独立外部 G474 板和 CRC Provider 执行成功，UART 占用、锁变化和错误 CRC 行为被拒。重放接收方 F3 硬件归档静态路由及预留冲突检查，未宣称实板行为。",
+      "evidence": "engineering/records/v0.6.0/closure/hardware.json",
+      "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+    }
+  ]
+}

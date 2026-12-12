@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "build_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/B55.sh\" init\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/read-pair.py\" gateway \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/gateway-pair.json\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/read-pair.py\" family \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/family-pair.json\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/shared-inventory.py\" e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。九芯片 Gateway 与 C/C++ family 两套矩阵均在独立 B 侧实建，并逐一核对 A/B 的编译、链接、尝试标识与 257 份文件。两组各 ESP32、S3、C3 执行业务模型，另六款仅为构建级，Gateway 另含 Linux。共享 S3 与 Linux 共 23 项相符，50 个变异被拒。",
+      "evidence": "engineering/records/v0.6.0/closure/targets.json",
+      "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+    }
+  ]
+}

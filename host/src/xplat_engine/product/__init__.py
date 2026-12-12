@@ -21,8 +21,9 @@ from xplat_engine.infrastructure.files import (
     require as _require,
     sha as _digest,
 )
-from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT
+from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT, verify_input_digests
 from xplat_engine.product.manifest import _manifest_path, declared_product_id, load_product
+from xplat_engine.verification.images import inspect_members
 from xplat_engine.verification.receipts import validate_report
 from xplat_engine.verification.notices import validate_image_notices
 
@@ -59,7 +60,28 @@ def _configuration(row, directory):
     return {"id": row["id"], "ir_sha256": _digest(ir), "lock_sha256": _digest((directory / "platform.lock").read_bytes())}
 
 
-def _configure(path, root, out, product_hash, canonical, rows, notices):
+def _verify_inputs(path, root, store, product, rows, lock):
+    """Revisit every member together immediately before committing product state."""
+    for row, expected in zip(rows, lock["images"], strict=True):
+        directory = store / row["id"]
+        _require(_configuration(row, directory) == expected, f"{row['id']}: image lock mismatch")
+        owner = _manifest_path(row["project"], path, root)
+        plan = json.loads((directory / "build-ir.json").read_bytes())
+        _require(plan["project_file"] == "project/" + owner.name, f"{row['id']}: project changed")
+        verify_input_digests(plan["inputs"], {"project": owner.parent, "platform": root})
+    for name, ref in product.get("notices", {}).items():
+        data = _manifest_path(ref, path, root).read_bytes()
+        _require(_digest(data) == lock["notices"][name], f"product notice changed: {name}")
+    _require(_digest(path.read_bytes()) == lock["product_sha256"], "product descriptor changed during operation")
+
+
+def _lock_members(stack, rows, store):
+    from xplat_engine.build.artifacts import output_lock
+    for row in rows:
+        stack.enter_context(output_lock(store / row["id"], shared=True))
+
+
+def _configure(path, root, out, product_hash, product, rows, notices):
     store = out / "configurations"
     store.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as work:
@@ -71,16 +93,17 @@ def _configure(path, root, out, product_hash, canonical, rows, notices):
             _run(row, path, root, image_dir, "configure", locked=False)
             images.append(_configuration(row, image_dir))
         lock = {"format": PRODUCT_LOCK, "product_sha256": product_hash,
-                "descriptor_sha256": _digest(canonical), "images": images}
+                "descriptor_sha256": _digest(canonical_json(product)), "images": images}
         if notices:
             lock["notices"] = notices
         raw = canonical_json(lock)
         dest = store / _digest(raw)
-        if dest.exists():
-            _require(images == [_configuration(row, dest / row["id"]) for row in rows], "damaged product configuration")
-        else:
+        if not dest.exists():
             stage.rename(dest)
-        _atomic(out / "product.lock", raw)
+        with ExitStack() as held:
+            _lock_members(held, rows, dest)
+            _verify_inputs(path, root, dest, product, rows, lock)
+            _atomic(out / "product.lock", raw)
 
 
 def _image_identity(files):
@@ -134,14 +157,16 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                 image_lock = json.loads(archive.read(f"images/{key}/platform.lock"))
                 _require(image_lock.get("plan_sha256") == config["ir_sha256"], f"{key}: lock is not bound to this IR")
                 version = plan.get("format"), image_lock.get("format")
-                if not issuing and version == HISTORICAL_IMAGE_FORMATS:
+                historical = not issuing and version == HISTORICAL_IMAGE_FORMATS
+                if historical:
                     validate_report(observation.get("report"), require_status=current, historical=True)
                 else:
                     _require(current and lock["format"] == PRODUCT_LOCK and version == (IR_FORMAT, LOCK_FORMAT),
                              f"{key}: unsupported image and product evidence formats")
                     _require(isinstance(plan.get("inputs"), dict) and image_lock.get("inputs") == plan["inputs"],
                              f"{key}: inconsistent frozen inputs")
-                    validate_report(observation.get("report"), require_status=True, plan=plan)
+                    inspect_members(lambda name: archive.read(f"images/{key}/{name}"), inventory_files=files)
+                    validate_report(observation.get("report"), require_status=True, plan=plan, tools=image_lock["tools"])
                 _require(observation["inputs"] == _image_identity(files) and
                          observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 if issuing or lock["format"] == PRODUCT_LOCK:
@@ -152,7 +177,8 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                     _require(name == Path(name).name and name not in {".", ".."}, f"unexpected file name: {name}")
                     entry = "images/" + key + "/" + name
                     expected.add(entry)
-                    _require(_digest(archive.read(entry)) == sha, f"{entry}: digest mismatch")
+                    if historical:
+                        _require(_digest(archive.read(entry)) == sha, f"{entry}: digest mismatch")
                 if current:
                     report_bytes = archive.read(f"images/{key}/test-result.json")
                     manifest = json.loads(archive.read(f"images/{key}/manifest.json"))
@@ -277,7 +303,7 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
         notice_hashes = {name: _digest(data) for name, data in notices.items()}
         if not locked:
             previous = lock_file.read_bytes() if lock_file.is_file() else None
-            _configure(path, root, out, _digest(spec), canonical, rows, notice_hashes)
+            _configure(path, root, out, _digest(spec), product, rows, notice_hashes)
         _require(lock_file.is_file(), "product lock missing; configure the product first")
         raw = lock_file.read_bytes()
         if not locked and command != "test" and previous != raw:
@@ -289,6 +315,11 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
         store = out / "configurations" / _digest(raw)
         _require(config["images"] == [_configuration(row, store / row["id"]) for row in rows], "image lock mismatch")
         if command == "configure":
+            if locked:
+                for row in rows:
+                    _run(row, path, root, store / row["id"], "configure")
+                _lock_members(images_locked, rows, store)
+                _verify_inputs(path, root, store, product, rows, config)
             return lock_file
         qualification = read_test_proof(proof, path) if command == "package" else None
         images, observations, snapshots, members = {}, {}, {}, {}
@@ -317,8 +348,10 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                         for filename in sorted(files):
                             _zip_file(bundle, f"images/{key}/{filename}", (snapshots[key] / filename).read_bytes())
                 verify_snapshot(draft, raw, canonical, rows, receipt, read_notice=read_notice, issuing=True)
+                _verify_inputs(path, root, store, product, rows, config)
                 _atomic(receipt_file, receipt)
                 return _publish_package(out, name, draft, receipt)
+        _verify_inputs(path, root, store, product, rows, config)
         _atomic(receipt_file, receipt)
         if command == "test":
             complete_test(proof, attempt, {"receipt": record, "members": members})

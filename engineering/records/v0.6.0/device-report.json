@@ -1,0 +1,1008 @@
+{
+  "schema": 1,
+  "scope": "设备、Runtime 与工程签名 OTA 的专项软件证据。未接入物理设备、生产身份或外部发布通道。",
+  "integration_snapshot": {
+    "commit": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+  },
+  "source_archive": {
+    "rc-source.log": {
+      "sha256": "d4865e2cf5be8e99f335e995d0da8a229d0dd707311ac6f63dca913c7cd55368",
+      "bytes": 122
+    },
+    "check-archive.py": {
+      "sha256": "e2a205556f82c07f112a78f210fa49d8209920120b453a9bd1a41ea2089fa147",
+      "bytes": 804
+    }
+  },
+  "specialist_branch": {
+    "commit": "7f1882e394c896e1363a1e926f31e202f67a9ab6",
+    "tree": "a9e36da22b2aa3e24b9b049ff3fe43410c5547f4"
+  },
+  "commits": [
+    "187aa26ee4edd5d595bc6ec5eb79756142c8d502",
+    "f51604af2762cc8e658743e8514fa6a59fae730c",
+    "ceab08fb01bc92de9150b6169043922ff05c41aa",
+    "15fe2e9a58cd7fd36b712ae08905516e45ffe4cb",
+    "af17d26a914c2eba84f478f85ad136d0b4dffc5b",
+    "7f1882e394c896e1363a1e926f31e202f67a9ab6"
+  ],
+  "source_paths_equal_between_snapshots": [
+    "examples/native/esp-runtime",
+    "examples/native/esp-devices",
+    "examples/native/esp-p4-capture",
+    "examples/native/esp32s3-ota",
+    "tests/device/test_idf_instances.py",
+    "platform/providers/native/esp-idf/runtime",
+    "platform/providers/native/esp-idf/io",
+    "platform/providers/native/esp-idf/peripherals",
+    "platform/providers/native/esp-idf/p4-av",
+    "platform/providers/native/esp-idf/ota"
+  ],
+  "local_evidence_base": "/workspace/work/device/build/device-check",
+  "requirements": [
+    "使用 integration_snapshot 指定提交的干净归档，按列出的 source_paths_equal_between_snapshots 核对专项分支和冻结树输入一致。",
+    "XPlat 运行时、工位与探针使用 ESP-IDF v5.5.6 880a203ae603d08a94d06aa01e0d6761958e5e9e。签名 OTA 分别使用该版和 v5.4.2 f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0。每次独立启用对应版本的 Python 环境、工具链和 SDK。",
+    "使用 Espressif QEMU 9.2.2 esp_develop_9.2.2_20260417、匹配的 ROM、OpenSSL 和空输出目录。从归档根目录执行。签名复测每轮使用临时工程 RSA 密钥。模型耗时受主机负载影响。",
+    "构建不操作实板。隔离工位、授权范围及测试输入见各示例 README。"
+  ],
+  "checks": {
+    "resolution": {
+      "level": "host",
+      "result": "pass",
+      "tests": 6,
+      "command": "python3 -m unittest -v tests.device.test_idf_instances",
+      "logs": {
+        "candidate-tests.log": {
+          "sha256": "bd3c50c2d8915b1922d3342a35463edfa53dbf78575ffb1d185e8f8479b330a9",
+          "bytes": 994
+        }
+      }
+    },
+    "partition_abi": {
+      "level": "host",
+      "result": "pass",
+      "command": "python engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --verify-idf examples/native/esp32s3-ota/partitions.csv",
+      "geometry": [
+        {
+          "profile": "s3-idf-ota-v1",
+          "board": "esp32-s3-devkitc-1",
+          "revision": "update-contract-v1",
+          "app_start": 65536,
+          "slot_bytes": 983040,
+          "erase_bytes": 4096
+        }
+      ],
+      "logs": {
+        "candidate-ota-layout.log": {
+          "sha256": "9d34189210e66fb4451522d5b5545851e8c316c33dd0f4638e9f0434ba3da42c",
+          "bytes": 191
+        }
+      }
+    },
+    "runtime_esp32c3": {
+      "level": "model",
+      "result": "pass",
+      "target": "esp32c3-idf",
+      "commands": [
+        "python xplat.py test --project examples/native/esp-runtime/project.json --target esp32c3-idf --out-dir \"$OUT\"",
+        "python xplat.py verify --project examples/native/esp-runtime/project.json --target esp32c3-idf --out-dir \"$OUT\" --require-test"
+      ],
+      "model_report": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS runtime cores=1 min_free_stack_bytes=3776 min_heap=313320"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "artifacts": {
+        "app.bin": "26746fdb133cf5c1a9a769168c78e6a4c7c7be2b071b1e561f6dccb89f18783e",
+        "app.elf": "36d0fbc5a9296d535a46f4ff475020a838af375f8d62a9562910f2b260438021",
+        "bootloader.bin": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+        "build-ir.json": "8039e7321578210ae9a453329f2d89f306b1e0ae0a9cf34fda6ed9b6e790b2cc",
+        "composition.json": "8039e7321578210ae9a453329f2d89f306b1e0ae0a9cf34fda6ed9b6e790b2cc",
+        "flash-plan.json": "429e1ba58e844b2be8315426539ce32ba696a9cdb2e5ab50c4cc05f61b785cf4",
+        "flasher_args.json": "3dee799a982bc4a263951cc49541982432043814fcc58fed0f2c9addc73df24b",
+        "link.map": "a6fbd5e1aab237141196a3c4fa3a551c707882ac5a0d6a09475e4018f2952abc",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "824f9962de48e919d0847ccc96712665108d81d429f729655ff81aeb8c9e9a2d",
+        "resources.json": "71ae113ca52f7d68bb99c7c29f35e0ade349174201c323b7a5c1a45e19420fb6",
+        "sdkconfig": "76540b9bfee20f7ec441394dd0e5ee256c6e35f308e0e0fb85d3d7f250c7cfee",
+        "test-result.json": "5352837cce2e9acedc061fb1b7aeec3a4146bb6337dc7fde47c8232a34eb95f5"
+      },
+      "resources": {
+        "application_bytes": 147040,
+        "flash_capacity_bytes": 4194304,
+        "flash_bytes": 170672,
+        "internal_ram_bytes": 64464,
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "initialized_ram_copy_bytes": 5612,
+        "ram_code_copy_bytes": 50692,
+        "main_task_stack_bytes": 3584,
+        "stack_peak_bytes": null,
+        "heap_peak_bytes": null,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "linked_bank_usage_bytes": {
+          "DRAM": 64464,
+          "Flash Code": 64406,
+          "Flash Data": 26212,
+          "RTC SLOW": 56
+        }
+      },
+      "logs": {
+        "final-esp32c3-idf-test.log": {
+          "sha256": "78fbc0a1cd7f77479bd5c745ee8b87083378db80e550c9f3ad3771f54414a873",
+          "bytes": 76838
+        },
+        "final-esp32c3-idf-verify.log": {
+          "sha256": "2bf62abd4689c313f8b0d1df0422ae6b0af1345e1a662cc32b18f5690b2a5bdf",
+          "bytes": 1247
+        },
+        "final-esp32c3-idf/current/manifest.json": {
+          "sha256": "5ab15c2419f083232aae9edd6d35d4f47efe53307ef44bafb4fc5b1a05a75cfd",
+          "bytes": 1212
+        },
+        "final-esp32c3-idf/current/test-result.json": {
+          "sha256": "5352837cce2e9acedc061fb1b7aeec3a4146bb6337dc7fde47c8232a34eb95f5",
+          "bytes": 529
+        },
+        "final-esp32c3-idf-symbols.json": {
+          "sha256": "d4ab9da1e519453c8ebc371be1cdf347d2f50ed9107f7de47b0c10af95201f73",
+          "bytes": 379
+        },
+        "symbols.py": {
+          "sha256": "c1c6491c2abb614d6f82160014b9dcd6ea8d3488a6013f2df3ed32ba3cc54a87",
+          "bytes": 2293
+        }
+      },
+      "disposable_copy_checks": {
+        "result": "pass",
+        "rejected": [
+          "relocated test authority",
+          "changed app.bin",
+          "changed flash-plan.json",
+          "changed test-result.json",
+          "changed sdkconfig",
+          "changed platform.lock"
+        ],
+        "logs": {
+          "final-esp32c3-idf-negative.log": {
+            "sha256": "bb91388a70163e2d00b7106799415413e92e0219326ca9651ddc1de806ec8ec6",
+            "bytes": 528
+          },
+          "final-negative.py": {
+            "sha256": "b6dcf76d61a30764d1a385e38e84aa08c472cf966423ee8c3919c93f2f067293",
+            "bytes": 2028
+          }
+        }
+      },
+      "linked_functions": {
+        "name": "final-esp32c3-idf",
+        "elf_sha256": "36d0fbc5a9296d535a46f4ff475020a838af375f8d62a9562910f2b260438021",
+        "symbols": [
+          "app_main",
+          "rt_execute",
+          "xp_idf_task_start",
+          "xp_idf_task_cancel",
+          "xp_idf_task_join",
+          "xp_idf_task_notify_from_isr",
+          "esp_timer_start_once"
+        ],
+        "tool_version": "GNU nm (crosstool-NG esp-14.2.0_20260121) 2.43.1"
+      }
+    },
+    "runtime_esp32s3": {
+      "level": "model",
+      "result": "pass",
+      "target": "esp32s3-idf55",
+      "commands": [
+        "python xplat.py test --project examples/native/esp-runtime/project.json --target esp32s3-idf55 --out-dir \"$OUT\"",
+        "python xplat.py verify --project examples/native/esp-runtime/project.json --target esp32s3-idf55 --out-dir \"$OUT\" --require-test"
+      ],
+      "model_report": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS runtime cores=2 min_free_stack_bytes=3264 min_heap=374992"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "artifacts": {
+        "app.bin": "0fc7e7848b50d50c66a09766a087407a4e33cc9da1c5308f3e9e8593e8c39f60",
+        "app.elf": "3a437e277497716ac8af823241a870c0392803851500ad248f1f8eaea12d1d41",
+        "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+        "build-ir.json": "1b7e8da3888cbe4f3bf9d8e5b6ef6e676bb9fd647962ca30b879baf2e0553a4a",
+        "composition.json": "1b7e8da3888cbe4f3bf9d8e5b6ef6e676bb9fd647962ca30b879baf2e0553a4a",
+        "flash-plan.json": "4a28a9dd5e0cb3fb584b5b28bc087d2e0d34f9931ab574282f57a04e6870769f",
+        "flasher_args.json": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe",
+        "link.map": "b08d4ee73165412802c72a47363bf44a22c422d40489c69176c444fa9e1fb367",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "de1811f1da6812d99115a4cf5cbfeea6439204f9cc8b21d805deb4ca2e09d38f",
+        "resources.json": "cd9eb1d2c2f1e6b5af4b7d46d4c7401b98db3473cf0259c6a111bec941b275a1",
+        "sdkconfig": "9de3eceefc429c6c9ba6a728dd3411d8a6d25a72eb97c462ce5bc4b8e1f98697",
+        "test-result.json": "b68e1dd406d93a97f0618ea25cb12561851b3615b655e3cccca39b07834947ee"
+      },
+      "resources": {
+        "application_bytes": 169744,
+        "flash_capacity_bytes": 8388608,
+        "flash_bytes": 193232,
+        "internal_ram_bytes": 78163,
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "initialized_ram_copy_bytes": 11536,
+        "ram_code_copy_bytes": 59979,
+        "main_task_stack_bytes": 3584,
+        "stack_peak_bytes": null,
+        "heap_peak_bytes": null,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "linked_bank_usage_bytes": {
+          "DIRAM": 61779,
+          "Flash Code": 66482,
+          "Flash Data": 31624,
+          "IRAM": 16384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        }
+      },
+      "logs": {
+        "rc-esp32s3-idf55-test.log": {
+          "sha256": "5486550ab540447eee6a18a87a84c45b65a8733c9934353fc6d2e74946e950f9",
+          "bytes": 80607
+        },
+        "rc-esp32s3-idf55-verify.log": {
+          "sha256": "6ff3fbccaaba383f1ea53f19748569a22d82dd386c956e9bd6206e1e50f41b7f",
+          "bytes": 1249
+        },
+        "rc-esp32s3-idf55/current/manifest.json": {
+          "sha256": "f5da6502eed17e22d3debd3c54b1093df6615a62947776894de57457c7ac5cc9",
+          "bytes": 1212
+        },
+        "rc-esp32s3-idf55/current/test-result.json": {
+          "sha256": "b68e1dd406d93a97f0618ea25cb12561851b3615b655e3cccca39b07834947ee",
+          "bytes": 529
+        },
+        "rc-esp32s3-idf55-symbols.json": {
+          "sha256": "9273fa6937d510a47a314340ad683d01bbaada0de060a104e2d145fc8f56d6be",
+          "bytes": 378
+        },
+        "symbols.py": {
+          "sha256": "c1c6491c2abb614d6f82160014b9dcd6ea8d3488a6013f2df3ed32ba3cc54a87",
+          "bytes": 2293
+        }
+      },
+      "disposable_copy_checks": {
+        "result": "pass",
+        "rejected": [
+          "relocated test authority",
+          "changed app.bin",
+          "changed flash-plan.json",
+          "changed test-result.json",
+          "changed sdkconfig",
+          "changed platform.lock"
+        ],
+        "logs": {
+          "rc-esp32s3-idf55-negative.log": {
+            "sha256": "02788a0b4c84aca871d07445f646e14e5d74d2ded32331b975af3b468eabc3f0",
+            "bytes": 532
+          },
+          "verify-negative.py": {
+            "sha256": "a291790b5292dc1e6c5a18e17ba063123d16ba869d66bb88999cd70803a75195",
+            "bytes": 2025
+          }
+        }
+      },
+      "linked_functions": {
+        "name": "rc-esp32s3-idf55",
+        "elf_sha256": "3a437e277497716ac8af823241a870c0392803851500ad248f1f8eaea12d1d41",
+        "symbols": [
+          "app_main",
+          "rt_execute",
+          "xp_idf_task_start",
+          "xp_idf_task_cancel",
+          "xp_idf_task_join",
+          "xp_idf_task_notify_from_isr",
+          "esp_timer_start_once"
+        ],
+        "tool_version": "GNU nm (crosstool-NG esp-14.2.0_20260121) 2.43.1"
+      }
+    },
+    "signed_ota_54": {
+      "level": "model",
+      "result": "pass",
+      "idf": "ESP-IDF v5.4.2",
+      "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "commands": [
+        "python examples/native/esp32s3-ota/build.py \"$OUT\"",
+        "python examples/native/esp32s3-ota/check.py \"$OUT\" --qemu qemu-system-xtensa --records \"$OUT/records\""
+      ],
+      "images": {
+        "reject": {
+          "size": 266240,
+          "sha256": "a2a976fd03a85bb8a500003efca6034adf80bc36451128a24ae965303bcfd07a",
+          "payload_sha256": "e2347d272eb03a2bd64cb8a1af1ac3cfaee66a82bf8490c23bd3764cc0d0db6f"
+        },
+        "ready": {
+          "size": 528384,
+          "sha256": "bf4c03ed9aeb6586f3687274e20d4433ac000f6b185711151c9d14d1b441013a",
+          "payload_sha256": "ab4e820f1e7bb43477f157797539715b27f6f1c4f73379665c54c16f8a51ea19"
+        },
+        "base": {
+          "size": 790528,
+          "sha256": "ea3fc0f1514b4892369a4b123fcdae08367c0f5824c70dd7ce9636361f7af9da",
+          "payload_sha256": "8cf122665cb10baf3a7b74e8825edf946809fc08f24929d8c5e76a29b93e38dc"
+        }
+      },
+      "engineering_spki_sha256": "d6ebc9780a30b627ea8b898648ef96d4e66db088911c1608b5169d37dc75e48b",
+      "proof": {
+        "scope": "esp32s3-qemu-signed-ota",
+        "qemu": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "accel": "tcg,thread=single",
+        "check_sha256": "c02a5f298c2f42cce3faa5f894ac5d2935c4575f22ffef85b3b6f0e63299be64",
+        "manifest_sha256": "91569b1b35c20b2c8248ca8ee844f39b40a4dde16c5d67708a6b0baedd3d76fb",
+        "uart0_sha256": {
+          "update-uart0.log": "ee4a21a1aa6ad9d0834a6f245cb914233db3d862dd3a91dbddb24f94b4120ca5",
+          "cold-uart0.log": "156ec398db536f5e822756e6959ffe4ff2de179096683d64015fb845d9e1e039",
+          "trial-uart0.log": "659c35305bccafb48a7da5625168573cb56fec1ac55d0726f784916bdb3e62a5",
+          "recovery-uart0.log": "ad7f615c4ca5157ef72c91ac52c7686d0c9018d308e501979c27eb3437363a2c"
+        }
+      },
+      "observed_remaining_main_stack_bytes": [
+        8468,
+        8324
+      ],
+      "checks": [
+        "cancelled transfer",
+        "truncated transfer",
+        "invalid first write",
+        "wrong digest",
+        "unsigned image refused",
+        "successful trial confirmation",
+        "health failure and explicit rollback",
+        "fresh process cold retention",
+        "interrupted trial persisted PENDING_VERIFY then ABORTED on reboot",
+        "both slot bytes, ota data CRC and tail guard"
+      ],
+      "logs": {
+        "ota54final-build.log": {
+          "sha256": "2ecb514be064861bda0b6a5ba580bf90ffaec2e696cdc3a5b3dc201db7798338",
+          "bytes": 97046
+        },
+        "ota54final-check.log": {
+          "sha256": "196ed7c7a4ccbc85b4790c85140baa00363a4dd6e3f5b5a8758276442d5c88f5",
+          "bytes": 1474
+        },
+        "ota54final/manifest.json": {
+          "sha256": "91569b1b35c20b2c8248ca8ee844f39b40a4dde16c5d67708a6b0baedd3d76fb",
+          "bytes": 2818
+        },
+        "ota54final/records/evidence.json": {
+          "sha256": "961bbc22caf4480c3f13ae4db1efb2e5fc356f4fe71b5a61fcc5c730941fc589",
+          "bytes": 709
+        },
+        "ota54final/build/sdkconfig": {
+          "sha256": "e13dacfbd53fa95bb09e0158deb669139e480d5bead224537a62fae898308c03",
+          "bytes": 43479
+        },
+        "ota54final-symbols.json": {
+          "sha256": "f52a924e54a6feea61d78583af00ed4e3e20e83eff3788777613c5e30d7df736",
+          "bytes": 419
+        },
+        "symbols.py": {
+          "sha256": "c1c6491c2abb614d6f82160014b9dcd6ea8d3488a6013f2df3ed32ba3cc54a87",
+          "bytes": 2293
+        }
+      },
+      "additional_artifact_mutations": {
+        "result": "pass",
+        "count": 11,
+        "method": "Mutated disposable copies of real SDK output and required check.make_flash to reject before boot. The unchanged source directory must still produce exactly the same flash bytes.",
+        "logs": {
+          "ota54final-negative.log": {
+            "sha256": "e089f0bd5d5b0c8ba73772ba18f7f09ff4a9d56d3d27f9bc2a0d3cb8f5a6fb23",
+            "bytes": 1081
+          },
+          "negative-signed.py": {
+            "sha256": "e265bd444d8b08410e657b65132880bda3766958851d1c669af7f1c0433ca454",
+            "bytes": 2476
+          }
+        }
+      },
+      "additional_pss_controls": {
+        "result": "pass",
+        "method": "Re-signed a copy of the unsigned reject test payload twice with the same new disposable test identity. Each signature verifies. The signature sectors differ and verification under the original engineering identity fails.",
+        "logs": {
+          "ota54final-pss.log": {
+            "sha256": "25768ad811aa9cd343f1baf802addaad4c0cd580726d45277d55a1b88ade8609",
+            "bytes": 513
+          },
+          "check-pss.py": {
+            "sha256": "b4299f7e5c33a76a88aadaec5bca68c6059323e23be0ef4873ec0437dcb5c1c7",
+            "bytes": 2163
+          }
+        }
+      },
+      "linked_functions": {
+        "name": "ota54final",
+        "elf_sha256": "83b3ba5aa26b2c4869ffb0ba6e136b4791bd3aec7032e0069dd89d1c22b74f41",
+        "symbols": [
+          "app_main",
+          "xp_idf_ota_prepare",
+          "xp_idf_ota_write",
+          "xp_idf_ota_verify",
+          "xp_idf_ota_cancel",
+          "xp_idf_ota_activate",
+          "esp_ota_begin",
+          "esp_ota_write",
+          "esp_ota_set_boot_partition"
+        ],
+        "tool_version": "GNU nm (crosstool-NG esp-14.2.0_20241119) 2.43.1"
+      }
+    },
+    "signed_ota_55": {
+      "level": "model",
+      "result": "pass",
+      "idf": "ESP-IDF v5.5.6",
+      "sdk_commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "commands": [
+        "python examples/native/esp32s3-ota/build.py \"$OUT\"",
+        "python examples/native/esp32s3-ota/check.py \"$OUT\" --qemu qemu-system-xtensa --records \"$OUT/records\""
+      ],
+      "images": {
+        "reject": {
+          "size": 266240,
+          "sha256": "b4f2b0599bf5bd14a6ff78f80fffcb80c40ad0c13d91095b8d4aa56e7dcf8d0d",
+          "payload_sha256": "69ed24710499b1847eab65ba99c13f83299de476f39d1b6cbe0b1640e14e9684"
+        },
+        "ready": {
+          "size": 528384,
+          "sha256": "64b3d1bdcaae39ff38c306c05579534ce3868608d0d2f6e16a85f23b0b24b740",
+          "payload_sha256": "adc883af0d05964992e450e1b7cfa46e17197bfc1d58ae69b230dbea02cea9ad"
+        },
+        "base": {
+          "size": 790528,
+          "sha256": "bef453fc2261ba6a470243044495406cca0f2a4df6b6f63c0b3e5864a1347ab8",
+          "payload_sha256": "44b22602fe0506c13ef85947233cd765644b1a36bc953034f969daa90ad314e8"
+        }
+      },
+      "engineering_spki_sha256": "71f2fbe96d156fea5f6185f67e647bafb2d0a13a3d89896138cf58deb7f7ef33",
+      "proof": {
+        "scope": "esp32s3-qemu-signed-ota",
+        "qemu": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "accel": "tcg,thread=single",
+        "check_sha256": "c02a5f298c2f42cce3faa5f894ac5d2935c4575f22ffef85b3b6f0e63299be64",
+        "manifest_sha256": "40a98fce94e24391bda19d2ee665eb4a074f814f92655db8f81eb0c13c73c214",
+        "uart0_sha256": {
+          "update-uart0.log": "bb65fb97597e67590b428c82427905740f908fbfe553b1d36031f3448f2e68c2",
+          "cold-uart0.log": "f6d1a13299011819e4ee40fcc6cd4bce0d6306658fbc23bed0b2438252e0fff9",
+          "trial-uart0.log": "d39fab34603bd3ddfb3da0b6d91049a77f47e2a19c4b9678ece8fb0e9f5be6b6",
+          "recovery-uart0.log": "b5cf3e3cb0af854fc9ab75a8affdbed51a3f7d481b7440a9012477649c47c557"
+        }
+      },
+      "observed_remaining_main_stack_bytes": [
+        8560,
+        8416
+      ],
+      "checks": [
+        "cancelled transfer",
+        "truncated transfer",
+        "invalid first write",
+        "wrong digest",
+        "unsigned image refused",
+        "successful trial confirmation",
+        "health failure and explicit rollback",
+        "fresh process cold retention",
+        "interrupted trial persisted PENDING_VERIFY then ABORTED on reboot",
+        "both slot bytes, ota data CRC and tail guard"
+      ],
+      "logs": {
+        "ota55final-build.log": {
+          "sha256": "87467e0bccaa0b080f25588250e44bcf02355d1e8d9b5957bb03218625e11d03",
+          "bytes": 100514
+        },
+        "ota55final-check.log": {
+          "sha256": "69a4428a32bfbb77abe61a224aef1fa0100ce9991b6d64a61190400543838600",
+          "bytes": 1474
+        },
+        "ota55final/manifest.json": {
+          "sha256": "40a98fce94e24391bda19d2ee665eb4a074f814f92655db8f81eb0c13c73c214",
+          "bytes": 2818
+        },
+        "ota55final/records/evidence.json": {
+          "sha256": "a2afd45593f131cb192ccfebc01e4bbb49002203048b7dfb7acaa224c32a4fa7",
+          "bytes": 709
+        },
+        "ota55final/build/sdkconfig": {
+          "sha256": "0803def83fe36d1dfbe2c667359e8ce92eb6f5d0be755e1ec5acdc8d9a2eb092",
+          "bytes": 45502
+        },
+        "ota55final-symbols.json": {
+          "sha256": "7496e3e495d147a1fed84f742d4c8f988c254cbc3ddc9ec1b136cb4f2ad50e48",
+          "bytes": 419
+        },
+        "symbols.py": {
+          "sha256": "c1c6491c2abb614d6f82160014b9dcd6ea8d3488a6013f2df3ed32ba3cc54a87",
+          "bytes": 2293
+        }
+      },
+      "additional_artifact_mutations": {
+        "result": "pass",
+        "count": 11,
+        "method": "Mutated disposable copies of real SDK output and required check.make_flash to reject before boot. The unchanged source directory must still produce exactly the same flash bytes.",
+        "logs": {
+          "ota55final-negative.log": {
+            "sha256": "e089f0bd5d5b0c8ba73772ba18f7f09ff4a9d56d3d27f9bc2a0d3cb8f5a6fb23",
+            "bytes": 1081
+          },
+          "negative-signed.py": {
+            "sha256": "e265bd444d8b08410e657b65132880bda3766958851d1c669af7f1c0433ca454",
+            "bytes": 2476
+          }
+        }
+      },
+      "additional_pss_controls": {
+        "result": "pass",
+        "method": "Re-signed a copy of the unsigned reject test payload twice with the same new disposable test identity. Each signature verifies. The signature sectors differ and verification under the original engineering identity fails.",
+        "logs": {
+          "ota55final-pss.log": {
+            "sha256": "3c9a6bcf4c1ac81a065c02621fc3040df6bb27a3c1108fa2e855112e3f8c3c4e",
+            "bytes": 513
+          },
+          "check-pss.py": {
+            "sha256": "b4299f7e5c33a76a88aadaec5bca68c6059323e23be0ef4873ec0437dcb5c1c7",
+            "bytes": 2163
+          }
+        }
+      },
+      "linked_functions": {
+        "name": "ota55final",
+        "elf_sha256": "1bfa6c27aafec56f0c2788fc1159668808eb64e6ef682ddb4740cd2138dbe3e1",
+        "symbols": [
+          "app_main",
+          "xp_idf_ota_prepare",
+          "xp_idf_ota_write",
+          "xp_idf_ota_verify",
+          "xp_idf_ota_cancel",
+          "xp_idf_ota_activate",
+          "esp_ota_begin",
+          "esp_ota_write",
+          "esp_ota_set_boot_partition"
+        ],
+        "tool_version": "GNU nm (crosstool-NG esp-14.2.0_20260121) 2.43.1"
+      }
+    },
+    "esp-devices": {
+      "level": "build-and-verify",
+      "result": "pass",
+      "target": "esp32s3-idf55",
+      "commands": [
+        "python xplat.py build --project examples/native/esp-devices/project.json --out-dir \"$OUT\"",
+        "python xplat.py verify --project examples/native/esp-devices/project.json --out-dir \"$OUT\""
+      ],
+      "application_bytes": 345952,
+      "resources": {
+        "application_bytes": 345952,
+        "flash_capacity_bytes": 8388608,
+        "flash_bytes": 369440,
+        "internal_ram_bytes": 99819,
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "initialized_ram_copy_bytes": 13204,
+        "ram_code_copy_bytes": 82455,
+        "main_task_stack_bytes": 3584,
+        "stack_peak_bytes": null,
+        "heap_peak_bytes": null,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "linked_bank_usage_bytes": {
+          "DIRAM": 83435,
+          "Flash Code": 179946,
+          "Flash Data": 70232,
+          "IRAM": 16384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        }
+      },
+      "artifacts": {
+        "app.bin": "847c2c2e8c26eac76f7b3ef8663aba672e3f3843934b12722361fa1e26fc892d",
+        "app.elf": "18a97c40e213f762895dcc9143d20793cc9f06dc055d77baeee39649af2fe69d",
+        "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+        "build-ir.json": "684e433d56d4291cda8fae1b7f5de403a1238c6a11e30203740db7d2d87b5cb2",
+        "composition.json": "684e433d56d4291cda8fae1b7f5de403a1238c6a11e30203740db7d2d87b5cb2",
+        "flash-plan.json": "446281975094a9fe96178a47da95fa2e9751f05d09caaf3be8c3d22bef83567f",
+        "flasher_args.json": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe",
+        "link.map": "26dd0bba7db1beea294573c55293b8d647d25b3a873626e5cc9f3cbc564c5120",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "db07adce6d5fcedd5d84c9c07bd76c4bc935bfc4f0a4ce838edc7d50c2d6bf44",
+        "resources.json": "39bef79e3ebc0249152b76026b15af09b37a13f0c2bc73475301e212dad76f6f",
+        "sdkconfig": "c1ea371f0ab37f5d3441bc494e66f0fa7843009bf71054cbc4b978e440c19c59"
+      },
+      "logs": {
+        "esp-devices-final-build.log": {
+          "sha256": "3afc7d63114b90a60d8899cb8fb0ed43afbdbc545194463b3cb0857b3b1a8b4b",
+          "bytes": 92656
+        },
+        "esp-devices-final-resolve.json": {
+          "sha256": "684e433d56d4291cda8fae1b7f5de403a1238c6a11e30203740db7d2d87b5cb2",
+          "bytes": 44839
+        },
+        "esp-devices-final-verify.log": {
+          "sha256": "584fd4cb4b67445d49dab3ef83fe72dad3357bc061c4b3f4fd9dae2497020f4d",
+          "bytes": 1158
+        },
+        "esp-devices-final/current/manifest.json": {
+          "sha256": "e4b19fb433a7ba6681531da6e493453559942223c43ac11a3ff8f88654b9008b",
+          "bytes": 1120
+        },
+        "esp-devices-final-symbols.json": {
+          "sha256": "0222596eafe9145846dd5a539255ff0386279dcf74e6b9de0b80a6429db60336",
+          "bytes": 750
+        },
+        "symbols.py": {
+          "sha256": "c1c6491c2abb614d6f82160014b9dcd6ea8d3488a6013f2df3ed32ba3cc54a87",
+          "bytes": 2293
+        }
+      },
+      "linked_functions": {
+        "name": "esp-devices-final",
+        "elf_sha256": "18a97c40e213f762895dcc9143d20793cc9f06dc055d77baeee39649af2fe69d",
+        "symbols": [
+          "app_main",
+          "xp_devices_init",
+          "xp_idf_io_release_all",
+          "xp_idf_instrument",
+          "uart_tx_chars",
+          "uart_read_bytes",
+          "gpio_set_level",
+          "gpio_get_level",
+          "i2c_master_transmit_receive",
+          "spi_device_queue_trans",
+          "ledc_set_duty_and_update",
+          "adc_oneshot_read",
+          "gptimer_start",
+          "mcpwm_capture_timer_start",
+          "pcnt_unit_get_count",
+          "rmt_transmit",
+          "twai_new_node_onchip",
+          "esp_task_wdt_add_user",
+          "esp_pm_lock_acquire",
+          "esp_partition_get_sha256",
+          "esp_reset_reason"
+        ],
+        "tool_version": "GNU nm (crosstool-NG esp-14.2.0_20260121) 2.43.1"
+      }
+    },
+    "esp-p4-capture": {
+      "level": "build-and-verify",
+      "result": "pass",
+      "target": "esp32p4-idf",
+      "commands": [
+        "python xplat.py build --project examples/native/esp-p4-capture/project.json --out-dir \"$OUT\"",
+        "python xplat.py verify --project examples/native/esp-p4-capture/project.json --out-dir \"$OUT\""
+      ],
+      "application_bytes": 377184,
+      "resources": {
+        "application_bytes": 377184,
+        "flash_capacity_bytes": 16777216,
+        "flash_bytes": 402784,
+        "internal_ram_bytes": 99674,
+        "psram_bytes": 33554432,
+        "psram_enabled": true,
+        "initialized_ram_copy_bytes": 11060,
+        "ram_code_copy_bytes": 82166,
+        "main_task_stack_bytes": 12288,
+        "stack_peak_bytes": null,
+        "heap_peak_bytes": null,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "linked_bank_usage_bytes": {
+          "DIRAM": 99674,
+          "Flash": 283714,
+          "HP core RAM": 122,
+          "LP RAM": 24
+        }
+      },
+      "artifacts": {
+        "app.bin": "6ee373cfc54b4addb774f268736c6feec0ae3070a05e9c9b9b1c88a6f2bd4cc9",
+        "app.elf": "e03b875a9642c3b0af2be56d776369b73db59b172e9bd6878fe3112131d71d30",
+        "bootloader.bin": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b",
+        "build-ir.json": "a1324e4685d17086ee9c409379dcd00e683995d7c75da15b7472e782b9db96c5",
+        "composition.json": "a1324e4685d17086ee9c409379dcd00e683995d7c75da15b7472e782b9db96c5",
+        "flash-plan.json": "5307312d7c94261224a1c8ecf4573f8496bbbb2d375843dc39acc3d0a3863642",
+        "flasher_args.json": "8cf90903c6dc4a0696df58b5454119b73c4d3de483a3e69a094b6070a3aa0eaf",
+        "link.map": "3b0826dbca439f21774bad2c943f5d366a3750bf3d5b0d09ccfa9850d12dbe37",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "d935d54f22a560fa2a9ae628d898764a69d63b190115811c6c4319d857c2dee7",
+        "resources.json": "0bde4db138f771feeb9e870f3a73f8b8c55b245ffc95a623da9c877811e9f6ff",
+        "sdkconfig": "708ea79eead7e8d6032978e21d425ddb5da426321e04b93c2109244ccd0c6051"
+      },
+      "logs": {
+        "esp-p4-capture-final-build.log": {
+          "sha256": "f8a5d939d9c897ae59ef569393d25c64c4cc3ef48f1c6ed273f7d46c5ffbfbcd",
+          "bytes": 104869
+        },
+        "esp-p4-capture-final-resolve.json": {
+          "sha256": "a1324e4685d17086ee9c409379dcd00e683995d7c75da15b7472e782b9db96c5",
+          "bytes": 43035
+        },
+        "esp-p4-capture-final-verify.log": {
+          "sha256": "72ced78f69922964f9316e73c297b3c590eacc5e60e7647b4287da10f1f3865a",
+          "bytes": 1156
+        },
+        "esp-p4-capture-final/current/manifest.json": {
+          "sha256": "21319728839689b9641cd11686aea9e1124fe2d283429a70a502cb0a02de9e30",
+          "bytes": 1120
+        },
+        "esp-p4-capture-final-symbols.json": {
+          "sha256": "92250eb97da4bbae251ed78414972ede25454a206f92f9023eb145b109d78658",
+          "bytes": 494
+        },
+        "symbols.py": {
+          "sha256": "c1c6491c2abb614d6f82160014b9dcd6ea8d3488a6013f2df3ed32ba3cc54a87",
+          "bytes": 2293
+        }
+      },
+      "linked_functions": {
+        "name": "esp-p4-capture-final",
+        "elf_sha256": "e03b875a9642c3b0af2be56d776369b73db59b172e9bd6878fe3112131d71d30",
+        "symbols": [
+          "app_main",
+          "xp_devices_init",
+          "xp_idf_p4_capture",
+          "xp_idf_p4_forward_frame",
+          "i2s_channel_read",
+          "sdmmc_host_init_slot",
+          "usb_host_install",
+          "esp_isp_new_processor",
+          "esp_cam_new_csi_ctlr",
+          "esp_lcd_new_panel_dpi",
+          "dw_gdma_new_channel"
+        ],
+        "tool_version": "GNU nm (crosstool-NG esp-14.2.0_20260121) 2.43.1"
+      }
+    }
+  },
+  "lessons": [
+    "先写入签名有效但授权摘要错误的候选，再试写短一扇区的无签名镜像，复现旧签名残留。Provider 改为擦除整个非活动槽，文件长度独立校验。",
+    "双核 OTA 模型曾遇 QEMU 异常退出和另一次 480 秒超时。将更新专用测试固件限制在 CPU0、模拟器限制为单线程 TCG，另以双核 Runtime 验证 SMP。",
+    "在临时构建中替换 SoC 目录触发锁摘要失配，后续使用隔离的冻结快照。"
+  ],
+  "tool_sha256": {
+    "esp/qemu-xtensa/bin/qemu-system-xtensa": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+    "esp/qemu-xtensa/share/qemu/esp32s3_rev0_rom.bin": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+    "esp/qemu-riscv32/bin/qemu-system-riscv32": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+    "esp/qemu-riscv32/share/qemu/esp32c3-rom.bin": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99"
+  },
+  "limits": [
+    "SDK 尝试生成可选的 GDB 符号初始化脚本时警告 ESP_ROM_ELF_DIR 未定义。bin 构建与运行独立完成，没有调试符号加载结论。",
+    "S3 双总线和 P4 采集工位仍需 HIL。没有电气信号、传感器响应、真实链路数据完整性、音质、面板显像、功耗和射频验收结论。",
+    "P4 工装须提供已配置音频端点、含不同像素的 640×480 RGB565 双线 CSI 图源及已初始化的 DSI 接收端。本参考工程不配置特定摄像模组 SCCB 或面板控制器。",
+    "错误首字节实测了 esp_ota_write 的失败返回。Flash 控制器故障与真实断电仍需独立验证。",
+    "仅使用工程 RSA-3072/PSS。未进行硬件 Secure Boot 信任根、Flash Encryption、eFuse、产线签名、不可逆计数器或其他不可逆操作。",
+    "模型时序不能推导实板性能。任务栈、堆的最低余量只适用于当前镜像和已执行路径。"
+  ],
+  "stage_only": {
+    "earlier_c3_cli": {
+      "build_test": {
+        "commit": "35f6d027992c59ae4a943c3d5aa31095a620cc05",
+        "tree": "96d43eb1aa8fd80ba9f664d6220657c6efc65f3d"
+      },
+      "verified_again": {
+        "commit": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+        "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+      },
+      "result": "pass",
+      "logs": {
+        "rc-esp32c3-idf-test.log": {
+          "sha256": "2fe9b6d469ff587d20a80ab4596f8592f957ca9c0c2ce960b0932012b4674bcc",
+          "bytes": 76763
+        },
+        "rc-esp32c3-idf-verify.log": {
+          "sha256": "53f3b4aefff011ed17fd9bfedf4ee79032e49b7f379e4963dfcea3b5a3700e97",
+          "bytes": 1247
+        },
+        "rc-esp32c3-idf/current/test-result.json": {
+          "sha256": "5352837cce2e9acedc061fb1b7aeec3a4146bb6337dc7fde47c8232a34eb95f5",
+          "bytes": 529
+        },
+        "rc-esp32c3-idf-negative.log": {
+          "sha256": "bb91388a70163e2d00b7106799415413e92e0219326ca9651ddc1de806ec8ec6",
+          "bytes": 528
+        },
+        "rc-esp32c3-idf-symbols.json": {
+          "sha256": "bdabd4dcbd23accb0eaff286298589e77d2a3446b470bb845265ada7187120bd",
+          "bytes": 376
+        },
+        "candidate-esp32c3-idf-verify.log": {
+          "sha256": "53f3b4aefff011ed17fd9bfedf4ee79032e49b7f379e4963dfcea3b5a3700e97",
+          "bytes": 1247
+        }
+      },
+      "binary_comparison_to_final": {
+        "scope": "两个归档的嵌入式源文件完全一致，在两个独立输出目录中构建，仅比较下列未签名工件。签名 OTA 另按本轮身份验收。",
+        "files": {
+          "app.bin": {
+            "earlier": "26746fdb133cf5c1a9a769168c78e6a4c7c7be2b071b1e561f6dccb89f18783e",
+            "final": "26746fdb133cf5c1a9a769168c78e6a4c7c7be2b071b1e561f6dccb89f18783e",
+            "same": true
+          },
+          "app.elf": {
+            "earlier": "36d0fbc5a9296d535a46f4ff475020a838af375f8d62a9562910f2b260438021",
+            "final": "36d0fbc5a9296d535a46f4ff475020a838af375f8d62a9562910f2b260438021",
+            "same": true
+          },
+          "bootloader.bin": {
+            "earlier": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+            "final": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+            "same": true
+          },
+          "partition-table.bin": {
+            "earlier": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "final": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "same": true
+          }
+        }
+      }
+    },
+    "earlier_station_builds": {
+      "result": "pass",
+      "scope": "冻结前的 S3 和 P4 增量构建记录，仅作阶段证据。",
+      "logs": {
+        "device-s3.log": {
+          "sha256": "eddabdaaa95705760bc8de712788235d81ef1aac793353628e54e618bba10f1f",
+          "bytes": 92456
+        },
+        "capture-p4.log": {
+          "sha256": "6f227620d4bd8fa9f793cc26f4b799e5f49977c62bc547758f3e0f69877f3593",
+          "bytes": 104639
+        },
+        "p4-syntax.log": {
+          "sha256": "194adde57b1f3123d597c7c203ec6d6d80221b4b5d7501d0c95f648e04adc0f1",
+          "bytes": 341
+        }
+      }
+    },
+    "earlier_runtime": {
+      "result": "pass",
+      "scope": "S3 外部原生 CMake 及 C3 早期 CLI 镜像，用 7d42ad2 探针复测。",
+      "logs": {
+        "s3-build.log": {
+          "sha256": "af2ff6a2521e0af1cce8407e155a42accbe09c84dd642b7ad89f68612a14a860",
+          "bytes": 99161
+        },
+        "runtime-c3.log": {
+          "sha256": "515d04e3226ca7e03291f4084e9fd03035ccb56d43a598c3bf85da1c05802117",
+          "bytes": 76663
+        },
+        "esp32c3-final-replay.log": {
+          "sha256": "4dc618d8c51ff73fcbba83ddc7b0e71ad1c53a2523f9ebf67090104dc2b80ef2",
+          "bytes": 143
+        },
+        "esp32c3-final-replay.json": {
+          "sha256": "791772becc53eff6c9aa26e5642adfc74038dc9c09fbe0a0cdd1744541dc7e00",
+          "bytes": 86
+        },
+        "esp32s3-final-replay.log": {
+          "sha256": "082bdb41ea7418f2ab6d10bc4045def6f58b6622ec2bd29909ebf193ad7e09ba",
+          "bytes": 142
+        },
+        "esp32s3-final-replay.json": {
+          "sha256": "3416b6b0749e6fbc0b5fc00afa542d5a5806fbb7b7a0e27535fac69c27274982",
+          "bytes": 86
+        }
+      }
+    },
+    "earlier_ota_55": {
+      "result": "pass",
+      "scope": "非活动槽整槽擦除后通过早期版本的模型与清单检查。",
+      "logs": {
+        "ota55b.log": {
+          "sha256": "b5c95e870dd04293acbdef5645eaa1998f3549040940496872a23dae443f0350",
+          "bytes": 99924
+        }
+      }
+    }
+  },
+  "failure_history": [
+    {
+      "status": "observed before fix",
+      "scope": "较短的无签名镜像继承了旧签名扇区，原生验证返回 ESP_OK。ceab08f 改为整槽擦除并复测。",
+      "logs": {
+        "check55.log": {
+          "sha256": "9208147af73d3b0d224958be8ca7794660d9608e152e08563444ee84de3004e5",
+          "bytes": 5467
+        },
+        "ota55.log": {
+          "sha256": "9d48f0597b76fd8dcb629e1a7e274acd2547dbb6849ebdc14ea3f765a6679782",
+          "bytes": 98394
+        }
+      }
+    },
+    {
+      "status": "not accepted",
+      "scope": "ESP-IDF v5.4.2 与 Espressif QEMU 9.0.0 组合未达到稳定状态，本次没有接受该模拟器的运行证据。",
+      "logs": {
+        "ota54.log": {
+          "sha256": "762e0d0f49bb1c0a6502b76f46fd9dd4746a81aaf5e550bf4ece4f596c6c0732",
+          "bytes": 102009
+        }
+      }
+    },
+    {
+      "status": "not accepted",
+      "scope": "v5.4.2 双核固件配 QEMU 9.2.2，两次缺少稳定标记，一次模拟器以 -11 退出，一次单线程 TCG 超过 480 秒。最后的 OTA 模型 CPU0 单核运行，4096 字节分块传输，无 SMP Flash IPC 结论。",
+      "logs": {
+        "ota54b.log": {
+          "sha256": "17c39d764bbb84206b3f2db5b634eeecc1b2027a0d2a8a542cd390d59e03b8ed",
+          "bytes": 102166
+        },
+        "ota54c-check.log": {
+          "sha256": "ec39abcd05517824e41b47f1417272cdf064635244530a785ddb519fe1797e32",
+          "bytes": 3886
+        },
+        "ota54d-check.log": {
+          "sha256": "a5b22b6762e005e12417eb252459afc8d49307ca0a4121b0998a73f5da23ef02",
+          "bytes": 3696
+        },
+        "ota54e-check.log": {
+          "sha256": "7f34e50a7581b5da5aada96bcbe5591edb25ce6911fe3b1f1749accfee78cc91",
+          "bytes": 6679
+        }
+      }
+    },
+    {
+      "status": "expected rejection",
+      "scope": "编译中替换临时快照内的 SoC 目录后，锁输入摘要不一致，工具拒绝发布。已在独立归档重建。",
+      "logs": {
+        "device-s3-final.log": {
+          "sha256": "e5f1b2ee5e2856ea334077ffc40d3530f9a7afc71fdab462e11bf27477839adb",
+          "bytes": 92595
+        }
+      }
+    },
+    {
+      "status": "invocation corrected",
+      "scope": "手工调用探针时首次误选默认的 Xtensa 模型运行 C3，重新指定 qemu-system-riscv32。正式 CLI 自动选择 RISC-V。",
+      "logs": {
+        "esp32c3-replay.log": {
+          "sha256": "a770bee41156a47693a82c87d82dabf5f5e59413bd110a27f004c412a87870db",
+          "bytes": 814
+        },
+        "esp32c3-replay-final.log": {
+          "sha256": "dd55c0d5fb57c26207ca24806d5b43944e4ca3c83120398fde1be7950350fe49",
+          "bytes": 143
+        }
+      }
+    },
+    {
+      "status": "expected rejection",
+      "scope": "拷贝产物目录不转移测试授权。普通 verify 可验证未改变的文件并返回 test_current=false，带 --require-test 的检查会拒绝。",
+      "logs": {
+        "rc-esp32c3-idf-negative.log": {
+          "sha256": "bb91388a70163e2d00b7106799415413e92e0219326ca9651ddc1de806ec8ec6",
+          "bytes": 528
+        },
+        "rc-esp32s3-idf55-negative.log": {
+          "sha256": "02788a0b4c84aca871d07445f646e14e5d74d2ded32331b975af3b468eabc3f0",
+          "bytes": 532
+        }
+      }
+    }
+  ],
+  "complete_for_planned_software_checks": true
+}

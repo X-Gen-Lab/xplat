@@ -1,0 +1,2747 @@
+{
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "rows": {
+    "family/esp32-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "0f74517adc6b42bb0f5456540fccdce7085408e445a9e2564b7babffa1db5899",
+        "app.elf": "bb6079dbf048eb201c7135c14d58088055ac22d1b03a3f231166c676011b549d"
+      },
+      "board": "esp32-devkitc",
+      "board_revision": "v4",
+      "build": "PASS",
+      "configuration": "42f2429197f6636b2f8834520e42316f90adc693e3015580331131e1047be24e",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32-idf/test-result.json",
+      "evidence_set": "family",
+      "evidence_sha256": "e3e4b7b74ced54405ed9fc193fc6d59060eb2b080e65c7b57823382bbdc2ac1f",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "9f752b6151518b2de2048271cafd6a1efecc4dc8578bd1fb4faed4b343ebcb57",
+      "lock_sha256": "bf29c8619e34ea346710be2a2864871cacd3eb542cafa0e52f5f15a7f4dd3d13",
+      "metrics": {
+        "application_bytes": 137152,
+        "bank_usage_bytes": {
+          "DRAM": 11908,
+          "Flash Code": 47914,
+          "Flash Data": 27572,
+          "IRAM": 51751,
+          "RTC SLOW": 56
+        },
+        "flash_bytes": 166160,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 25936,
+            "offset": 4096,
+            "role": "bootloader",
+            "sha256": "ce2a0b82bad7f227c909654af28fb9c461d49b85e82c72b7263152994f6908a0"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 137152,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "0f74517adc6b42bb0f5456540fccdce7085408e445a9e2564b7babffa1db5899"
+          }
+        ],
+        "initialized_ram_copy_bytes": 9796,
+        "internal_ram_bytes": 63659,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 51751,
+        "ram_load_bytes": 61547,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_slow_reserved": 24
+        },
+        "size_tool_image_bytes": 137033,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-wroom-32e-n4",
+      "observation": {
+        "app_rom_sha256": "6d3240e7cdb1ec9c1d683515e0a8578e9fb8ece3e7736cb9a996512c656e8442",
+        "exit_code": 0,
+        "model": "esp32",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS frame=9 payload=2"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "9115bbcd03da9f54d3baca5ad94d588a43da54ed332347137ba3dc9010df258b"
+      },
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32-idf/",
+      "part": "esp32-d0wd-v3",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "88be58e99848eb03e6c38753c7af20252a0334c93b1250090e2c6e54655b3514",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32-idf",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32c2-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "7a4cfba483f79524ce2ab2a39cc637e7e6199270ec7d15ff7e35c6ad86d331ec",
+        "app.elf": "eeddde99c8d421ab494f6a84b3fabeb5a9292e723b0e3cb7b89855d569932536"
+      },
+      "board": "esp8684-devkitm-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "0cd5e46b67f371938f8e80bd6edac3f3179b82e200099260dd5300b800032491",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32c2-idf/manifest.json",
+      "evidence_set": "family",
+      "evidence_sha256": "abb83640b996c544dede57918b3a5da5055d53f634e2e51641ffb57d11025979",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "f272364ffbf444e297632ecad48b47052469ac150059c7bc57e7f6e3affc2277",
+      "lock_sha256": "0d7627317c0a883e4943fe15c3ae35cf21d9b8be58c07fa85984ee9f7b00e80b",
+      "metrics": {
+        "application_bytes": 101552,
+        "bank_usage_bytes": {
+          "DIRAM": 48632,
+          "Flash Code": 35208,
+          "Flash Data": 21408
+        },
+        "flash_bytes": 123776,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 19152,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "df4c7d4b9972fd1a322e15fe7e4042007080934da2b40320e616a91b93c93ab7"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 101552,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "7a4cfba483f79524ce2ab2a39cc637e7e6199270ec7d15ff7e35c6ad86d331ec"
+          }
+        ],
+        "initialized_ram_copy_bytes": 4636,
+        "internal_ram_bytes": 48632,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 40196,
+        "ram_load_bytes": 44832,
+        "rtc_sections": {},
+        "size_tool_image_bytes": 101288,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp8684-mini-1-h4x",
+      "observation": {},
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32c2-idf/",
+      "part": "esp8684h4x",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "d4fb607628d9dfd3b4b25b6d641081353692dc7deb1a1aa5fe739a757614c9e0",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c2-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32c3-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "e4ef300ba837ae64339a55e4235996bbfc267024f583e8862c42cccf67a71ad9",
+        "app.elf": "1174c4b470d65dace3bf459b2d758d6a018ad4a4aad00521dc5acf85fb6525fb"
+      },
+      "board": "esp32-c3-devkitm-1",
+      "board_revision": "v1",
+      "build": "PASS",
+      "configuration": "f74a3d64b30ca614762eeeeb5eed6a238ba3d0d9a0aab5c7ac107fadb756a3c1",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32c3-idf/test-result.json",
+      "evidence_set": "family",
+      "evidence_sha256": "5ae703f2737852d6398cf267c756f7d21c0823f45e6878f429b02caf0a78a775",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "02caf6c0e20131dd12b308f913e69b73691e53f8b2cdf06ad1e9e86c209cca3a",
+      "lock_sha256": "1c360c58c6477b02ce12ac913f68132a921b64c119ead0e2861bb3bf3107d204",
+      "metrics": {
+        "application_bytes": 139104,
+        "bank_usage_bytes": {
+          "DRAM": 55902,
+          "Flash Code": 61516,
+          "Flash Data": 25204,
+          "RTC SLOW": 56
+        },
+        "flash_bytes": 162736,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20560,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 139104,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "e4ef300ba837ae64339a55e4235996bbfc267024f583e8862c42cccf67a71ad9"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5592,
+        "internal_ram_bytes": 55902,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 46670,
+        "ram_load_bytes": 52262,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 138810,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c3-mini-1-n4",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS frame=9 payload=2"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99"
+      },
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32c3-idf/",
+      "part": "esp32-c3fh4",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "b96f701ea3734368a69ace81daccc7bdb959ba317ed2c01a7c3549d07c6a3dd6",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c3-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32c5-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "12cd712f41abf8e9cfa0e0c7e00d21492b9b77985705198895ec1354d220e126",
+        "app.elf": "b4cd29d0ff59b74db6c0ffbcac729b0b7a3d3796b470591296ff41657b1a0e85"
+      },
+      "board": "esp32-c5-devkitc-1",
+      "board_revision": "v1.2",
+      "build": "PASS",
+      "configuration": "300d4d11884eaa3bb3974fb1f5e3ebc037781442b57682210e216d858a8b6c0b",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32c5-idf/manifest.json",
+      "evidence_set": "family",
+      "evidence_sha256": "de9dd0c2d2c7c19a382cf55dceb70f40835713233034d8739ec944152a8d133e",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "46285e97ffc01c41963a546c16ae22d47e7230e071dcb373fba8bfa1be882d03",
+      "lock_sha256": "fe6e5d5899115e79d44b6a3df50ea672b0590e827ebf2b731f686488fa7a491f",
+      "metrics": {
+        "application_bytes": 148544,
+        "bank_usage_bytes": {
+          "Flash": 94304,
+          "HP SRAM": 58018,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 173312,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21696,
+            "offset": 8192,
+            "role": "bootloader",
+            "sha256": "05f925fc6ca44cfd18a0204f809ae864885a8952465d7cd4c9c42f9dbacf27b7"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 148544,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "12cd712f41abf8e9cfa0e0c7e00d21492b9b77985705198895ec1354d220e126"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5996,
+        "internal_ram_bytes": null,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 48134,
+        "ram_load_bytes": 54130,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 148242,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c5-wroom-1-n8r8",
+      "observation": {},
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32c5-idf/",
+      "part": "esp32-c5hr8",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "f76513bb9f89b6f8cfd0fca78012d3d6730c8d5e572d5d16b1d1f8ad3f225cdc",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c5-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32c6-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "27f51b8333dde66afb01f443d2951c22adf1d026d04f27f82139c5b5cc6b475a",
+        "app.elf": "cf7affe35a9571953c498fba00b651f65b48a378d38c5436637febe0f6d50917"
+      },
+      "board": "esp32-c6-devkitc-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "bfb776b1563c11892f9e0af45acaf74ae333688fc71e66975f6338b9ba2cd1d2",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32c6-idf/manifest.json",
+      "evidence_set": "family",
+      "evidence_sha256": "7d57ae3c014657eeaef84c1063002a00bce23610fe9b8eb7673d382c0d755b3e",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "f2e293fbb09e510b2a6d6964896505f84a164613d65197b4217045a75ad536a2",
+      "lock_sha256": "c4f9fb7c1a8fa2042ee6003290d4aa1f52a5e77a81076f314c36f351af6a79d3",
+      "metrics": {
+        "application_bytes": 121600,
+        "bank_usage_bytes": {
+          "DIRAM": 51166,
+          "Flash Code": 74102,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 146432,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21760,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "a21f9b7e6158a0d9eb73fb1aae18f57d38e96274a519669ebb09203364efc0e1"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 121600,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "27f51b8333dde66afb01f443d2951c22adf1d026d04f27f82139c5b5cc6b475a"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5156,
+        "internal_ram_bytes": 51166,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 42226,
+        "ram_load_bytes": 47382,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 121300,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c6-wroom-1-n8",
+      "observation": {},
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32c6-idf/",
+      "part": "esp32-c6",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "3beaf41dfa201d84aa3fe09b2b3a5049f1d01db7b2b0552167ab8fde0b45c6d6",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c6-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32h2-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "316c48bd82bdbcf8de9866b5d717ff4f98fb20e5ea619b410213432bf5f03d68",
+        "app.elf": "bfc59104e9b993bf280e696014a3dfbd824d101d9ebeec267309d86015a4e0e7"
+      },
+      "board": "esp32-h2-devkitm-1",
+      "board_revision": "v1.3",
+      "build": "PASS",
+      "configuration": "6e5a750f9e5a7b68184877a81cff845abf021f50929a903449336f7487aac654",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32h2-idf/manifest.json",
+      "evidence_set": "family",
+      "evidence_sha256": "461a049b5f3c93188ac24a86cd4aa0bb244227711f3a031742ac0ffa0e93bcf4",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "afc3d9c56a4b737124511e5a2797d2eaf78a427a00905107a3b35d24e77441bb",
+      "lock_sha256": "673e508e19f0034551d641ab8d6ea44dd72a52d7a7bb292c5d80b027e7262264",
+      "metrics": {
+        "application_bytes": 145360,
+        "bank_usage_bytes": {
+          "DIRAM": 51192,
+          "Flash Code": 98206,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 169888,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21456,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "93864992321c8d209d0759f3bf4943f91f152925c0da7c27cea766bddbed8047"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 145360,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "316c48bd82bdbcf8de9866b5d717ff4f98fb20e5ea619b410213432bf5f03d68"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5220,
+        "internal_ram_bytes": 51192,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 41820,
+        "ram_load_bytes": 47040,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 145062,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-h2-mini-1-h4s",
+      "observation": {},
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32h2-idf/",
+      "part": "esp32-h2fh4s",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "b026323b3a0b96d342570e91e4c2e43aa82f3a6cb3a22eb4421cd5916c4eeef1",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32h2-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32p4-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "c88be48a6067f701d3a7b0729c57c8750da2cc9b78d4b060f6f07c7d01601000",
+        "app.elf": "ff1c17e3e5d86a891505ce6db49d7c84b1fc5c763f74998dda9df3cd5a10aa80"
+      },
+      "board": "esp32-p4-function-ev-board",
+      "board_revision": "v1.4",
+      "build": "PASS",
+      "configuration": "9a6f8973d53d2d04b52d98e210e87a09ec99b1f76cb8c4dd9e7dbfc4dd7b55f6",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32p4-idf/manifest.json",
+      "evidence_set": "family",
+      "evidence_sha256": "5f3c318ae5f8986af28bcd9218ef262426bc4feb64dd3400b3f3cbe4f71b4e41",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "fb36f17c07b1dea44bd0f6a7de7d3b8faf169e4f015953410c8856aa9e079eaf",
+      "lock_sha256": "662ac77a4098d17b2512c0084d5235cb04532fc4862b6740d8c513573686ed98",
+      "metrics": {
+        "application_bytes": 169920,
+        "bank_usage_bytes": {
+          "DIRAM": 72208,
+          "Flash": 103354,
+          "HP core RAM": 84,
+          "LP RAM": 24
+        },
+        "flash_bytes": 195520,
+        "flash_capacity_bytes": 16777216,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 22528,
+            "offset": 8192,
+            "role": "bootloader",
+            "sha256": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 169920,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "c88be48a6067f701d3a7b0729c57c8750da2cc9b78d4b060f6f07c7d01601000"
+          }
+        ],
+        "initialized_ram_copy_bytes": 6644,
+        "internal_ram_bytes": 72208,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 33554432,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 59724,
+        "ram_load_bytes": 66368,
+        "rtc_sections": {
+          ".rtc.text": 104,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 169606,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": null,
+      "observation": {},
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32p4-idf/",
+      "part": "esp32-p4-rev1",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "6ec997fafa69e5c1785036b090cd53b33f7d772547b3960c00fd24e24d48e17b",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32p4-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32s2-idf": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "c688cb8af7992021e99dd16d9406de122a780ea1c857d97ef1f274d2e596cfdb",
+        "app.elf": "55f55ba1f31df435f16952e2af4bdf45760ef1b284f62a6edc8b89d08c662b8a"
+      },
+      "board": "esp32-s2-saola-1",
+      "board_revision": "v1.2",
+      "build": "PASS",
+      "configuration": "3cb41884021d3cd98ba24a8ab26ada1f424ff863bbe29844d0f1fb2c668e57d1",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32s2-idf/manifest.json",
+      "evidence_set": "family",
+      "evidence_sha256": "37c00ae920746a3f80b7e9b8b75f724f999e001811bd86af05b55cbda2cb4964",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "a3cb85f2b21a96f7cbaad0a26014af327a84aa55f1caac64db0e11616b334fa0",
+      "lock_sha256": "a9ab06b8f092bdca3ae3494b5f4e51021c6d951ab28d754480ec6edb388c47b6",
+      "metrics": {
+        "application_bytes": 133888,
+        "bank_usage_bytes": {
+          "DIRAM": 57148,
+          "Flash Code": 51962,
+          "Flash Data": 26640,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        },
+        "flash_bytes": 158432,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21472,
+            "offset": 4096,
+            "role": "bootloader",
+            "sha256": "2a2cc5bb356e8df095ce40093f7d462982131cfe7fa8998e0ba547fe019dd61a"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 133888,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "c688cb8af7992021e99dd16d9406de122a780ea1c857d97ef1f274d2e596cfdb"
+          }
+        ],
+        "initialized_ram_copy_bytes": 7776,
+        "internal_ram_bytes": 57148,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 2097152,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 47396,
+        "ram_load_bytes": 55172,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 133774,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-s2-wrover",
+      "observation": {},
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32s2-idf/",
+      "part": "esp32-s2",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "ea7dd927060f0f212a8b0eb8c8f987949d562340b0cda4acb67dc14bfefbed10",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32s2-idf",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32s2-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "family/esp32s3-idf55": {
+      "application": "demo.idf.frame",
+      "artifact": {
+        "app.bin": "a7b5812642771f254019201fd626786810423526ee2167e7c23ab5f6d02d0dbe",
+        "app.elf": "95892df74e7d6935b6784998617fd51ad72052a80e81fbe024a4985b3316c3fd"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "1ca6a3ae77acace514a8ec98480245b5f397dcbeb567b01bb9efdf17bc9ec822",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-family-0.6.0.zip!/esp32s3-idf55/test-result.json",
+      "evidence_set": "family",
+      "evidence_sha256": "e823f897b8d2d6a42d04416ce174303b479a8ad0a59f274f532746e24f2cf825",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "ce3d41def84e2932982ae6783e436a212b0c42871b205ecaa8c2a0fa6cb1d0ad",
+      "lock_sha256": "183697ac8b1e973091dfceffe9e6bba300807b7aa25f198cbb03d5316db0a051",
+      "metrics": {
+        "application_bytes": 163552,
+        "bank_usage_bytes": {
+          "DIRAM": 54291,
+          "Flash Code": 64034,
+          "Flash Data": 30848,
+          "IRAM": 16384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        },
+        "flash_bytes": 187040,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20416,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 163552,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "a7b5812642771f254019201fd626786810423526ee2167e7c23ab5f6d02d0dbe"
+          }
+        ],
+        "initialized_ram_copy_bytes": 11488,
+        "internal_ram_bytes": 70675,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 57059,
+        "ram_load_bytes": 68547,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 163429,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-s3-wroom-1-n8r8",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS frame=9 payload=2"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913"
+      },
+      "output": "extra/xplat-esp-family-0.6.0.zip!/esp32s3-idf55/",
+      "part": "esp32-s3r8",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "84dc05546b81919c89fd49265e105c04f577d42619a8bb2b8e9a905108ad9654",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32s3-idf55",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32s3-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "3d6d3bd746745ced52a896147d945dd865a4b848c7e08382e81ae67d8a2e5f06",
+        "app.elf": "235c82d1f2c8c6440cbcf75811819fbc3ccb1ff85499183e02909c5cae3d6708"
+      },
+      "board": "esp32-devkitc",
+      "board_revision": "v4",
+      "build": "PASS",
+      "configuration": "0a8ed9a03b2cf051428e62ed5f55453271cfa43393c1c6edff0a32d04f93eaa4",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32-idf/test-result.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "b3682c9719ab317cd521fa7641b98697ccf061cfea0b44dc3905d02f3019b1e2",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "42bbc5f2f9a2f5eac3619857deec0acb1acadb73fba2d5931612475620e2cf2c",
+      "lock_sha256": "279de7c75797ea8bbac7b03e0b060cdc1062754aa2987e6af8956f4ec96f02f9",
+      "metrics": {
+        "application_bytes": 898176,
+        "bank_usage_bytes": {
+          "DRAM": 36204,
+          "Flash Code": 599276,
+          "Flash Data": 188164,
+          "IRAM": 93799,
+          "RTC SLOW": 56
+        },
+        "flash_bytes": 935456,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 26016,
+            "offset": 4096,
+            "role": "bootloader",
+            "sha256": "d8a0ddfa263756de622be508cd0e84a48a10a6633c3037050236d199cf7d64c6"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 898176,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "3d6d3bd746745ced52a896147d945dd865a4b848c7e08382e81ae67d8a2e5f06"
+          }
+        ],
+        "initialized_ram_copy_bytes": 16820,
+        "internal_ram_bytes": 130003,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 93799,
+        "ram_load_bytes": 110619,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_slow_reserved": 24
+        },
+        "size_tool_image_bytes": 898059,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-wroom-32e-n4",
+      "observation": {
+        "app_rom_sha256": "6d3240e7cdb1ec9c1d683515e0a8578e9fb8ece3e7736cb9a996512c656e8442",
+        "exit_code": 0,
+        "model": "esp32",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "9115bbcd03da9f54d3baca5ad94d588a43da54ed332347137ba3dc9010df258b",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32-idf/",
+      "part": "esp32-d0wd-v3",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "b62702cc939d82673686d8691e6da4c7087f5264f19b0df42daf1a3e0f270539",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32-idf",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32c2-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "3fa02bf55f4a5cb90ba75c417133914a057ff59d8f12abfc8f839c22364d79a0",
+        "app.elf": "a85ec9693fa96132354b89b69ba55c6b51559dc2ec4d092ad4f62c5621c09f23"
+      },
+      "board": "esp8684-devkitm-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "23a18c3940615017d214ff44ee13038125c35994066c89bbed10db2d70ff229d",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32c2-idf/manifest.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "a8a8854acbfdbd1ca3e36d350956fc4a08a68ad749b5b14ca88decee3e450147",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "27ad5f8022984fa26747457a70af1117433dbce4454414ef3768f18f9d61aecd",
+      "lock_sha256": "d24f6d6b676db1f4f7f7cf35e4611b6c3c8490099ae0779a820353a365d1ddb3",
+      "metrics": {
+        "application_bytes": 824000,
+        "bank_usage_bytes": {
+          "DIRAM": 89036,
+          "Flash Code": 564108,
+          "Flash Data": 189640
+        },
+        "flash_bytes": 854560,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 19296,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "e411e98035cf15d604e20468bdf95225ee75d94792f3b9ac4a5466db2f58607c"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 824000,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "3fa02bf55f4a5cb90ba75c417133914a057ff59d8f12abfc8f839c22364d79a0"
+          }
+        ],
+        "initialized_ram_copy_bytes": 10176,
+        "internal_ram_bytes": 89036,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 59972,
+        "ram_load_bytes": 70148,
+        "rtc_sections": {},
+        "size_tool_image_bytes": 823696,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp8684-mini-1-h4x",
+      "observation": {},
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32c2-idf/",
+      "part": "esp8684h4x",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "69936f92a518f3c4ef8de82bfbc204b535cce769b3a2ed1857f9b5fda361a1c2",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c2-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32c3-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "fc13a9a86eabe834a661fd7820d6105e24d1197a89b02fb2808e5b3e88476b0a",
+        "app.elf": "5a434cab0cb78e38a4c3fdd5251704b60b197fcf62b5cecaf596a3919e20a351"
+      },
+      "board": "esp32-c3-devkitm-1",
+      "board_revision": "v1",
+      "build": "PASS",
+      "configuration": "75c43b747fb840eb5f6504fd905d38fe5fad8eded4192193c9a807437d073ff0",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32c3-idf/test-result.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "b040fee75f77efaee17fa5f370f6186119fe8c33426d075a802513ab1b85ad8c",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "cc5ef033d6448fa50c319687a220a6e13e1c2389acc5aa3ad75a9fe96005cb23",
+      "lock_sha256": "973426312301f9ec1adb8bb3ae3b733f18944ef3af247ab417eda8c8ce533bc8",
+      "metrics": {
+        "application_bytes": 952592,
+        "bank_usage_bytes": {
+          "DRAM": 112196,
+          "Flash Code": 665914,
+          "Flash Data": 193856,
+          "RTC SLOW": 56
+        },
+        "flash_bytes": 984544,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20688,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "b937b8516791928e94b588238789174cf2cd7de8348a7821d2d1b1d3855591d5"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 952592,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "fc13a9a86eabe834a661fd7820d6105e24d1197a89b02fb2808e5b3e88476b0a"
+          }
+        ],
+        "initialized_ram_copy_bytes": 12540,
+        "internal_ram_bytes": 112196,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 80160,
+        "ram_load_bytes": 92700,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 952226,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c3-mini-1-n4",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32c3-idf/",
+      "part": "esp32-c3fh4",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "f95c6fe04ba72677699e783d8877e8994ebfa4f32075c9c0b6ba45c2b6b407ef",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c3-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32c5-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "b20ba6c4851b00a564204626d2d568de1eecbd1e940eb6ca28f877e92e014f9a",
+        "app.elf": "f22c574190699fc7eb2202f135b5de1cab9855c020e13337f8a67e8798c22e8c"
+      },
+      "board": "esp32-c5-devkitc-1",
+      "board_revision": "v1.2",
+      "build": "PASS",
+      "configuration": "1e4ae7d99747bb3bad9957373840c0bed9cfe001418e932430e9ee6831c91b64",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32c5-idf/manifest.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "ea99e99198b1f416d21ef8aa066d01afc31cb2d3621662c0fc677e6db6ae0242",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "d3b0646de8ea81942cec239b4ac2d8faf1db6b544264ea6481576c778a58d96f",
+      "lock_sha256": "6de8b3160bb9f836cc01951213dd978a7d4cd297c71e616e97fe07ee80fbf0fc",
+      "metrics": {
+        "application_bytes": 1045264,
+        "bank_usage_bytes": {
+          "Flash": 936392,
+          "HP SRAM": 134566,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 1078368,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21840,
+            "offset": 8192,
+            "role": "bootloader",
+            "sha256": "99fe539d95ee2eae05f64ea8c67440ef443c48be9a2128f95a88ebfa36a080ac"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 1045264,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "b20ba6c4851b00a564204626d2d568de1eecbd1e940eb6ca28f877e92e014f9a"
+          }
+        ],
+        "initialized_ram_copy_bytes": 15768,
+        "internal_ram_bytes": null,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 92990,
+        "ram_load_bytes": 108758,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 1044898,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c5-wroom-1-n8r8",
+      "observation": {},
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32c5-idf/",
+      "part": "esp32-c5hr8",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "43602464ac71d3604ef3ec70b1c073ec0e2e1c7ae6f6bb86700ca239563f9c2a",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c5-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32c6-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "381365098c240b1c701f192646d804f0675224b25fc7075e70c3925170e7620f",
+        "app.elf": "7e06c2f57ee119281e40b49d080ab9dfab9a3c0ab60f86f04bc21dac90339d25"
+      },
+      "board": "esp32-c6-devkitc-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "f268deef017453caedd4cd7f514fa5e143f6a42dd509625c0916ade5631d6b95",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32c6-idf/manifest.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "29fd693b2c95187f22c0ef0648b55893eb2d772ba420e76febb1a4e653f6c13f",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "e0f207447c72a0911ace76594cfd22a425205c558f477b860f5ce6f328336b8d",
+      "lock_sha256": "9015f21c6057cfbbc093f3d6efbd12991a9b5956370a8febbdbe84a98330594f",
+      "metrics": {
+        "application_bytes": 1006416,
+        "bank_usage_bytes": {
+          "DIRAM": 145682,
+          "Flash Code": 884576,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 1039584,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21904,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "ac0049035c41d58f3e52a3b379eb887b41dec6084a27899a2de327698f5b83f2"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 1006416,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "381365098c240b1c701f192646d804f0675224b25fc7075e70c3925170e7620f"
+          }
+        ],
+        "initialized_ram_copy_bytes": 13828,
+        "internal_ram_bytes": 145682,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 107918,
+        "ram_load_bytes": 121746,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 1006078,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c6-wroom-1-n8",
+      "observation": {},
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32c6-idf/",
+      "part": "esp32-c6",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "b90009b23322a53ecec41b8f78401f24934bc4341d1f17693ec1a7845ebaa242",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c6-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32h2-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "b50840bb5fd65c25af3e33d689db52be26bd0c3ff30469b5a3bfd0da65c6f6f5",
+        "app.elf": "956a5d122123042939c08556343322862c224e5129faf4461930b83459799cb3"
+      },
+      "board": "esp32-h2-devkitm-1",
+      "board_revision": "v1.3",
+      "build": "PASS",
+      "configuration": "eaba1db0a2530b79a9c0a5d4970cdf7f3107b6d10f5dd2787903ef85f1809133",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32h2-idf/manifest.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "0ad4203b714a7085ae985558f3a0d667fb83fd0e6a3fa94687616a00e2f32f40",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "45ed2fff0dba5a2fb115aff4c8713c33619ff1ce8249041b38eaf01afbe6ebe7",
+      "lock_sha256": "023e8245f269f4ea95383b7a2e5659bcfb1ece787cbdec6a87ecef8cafe785b8",
+      "metrics": {
+        "application_bytes": 594272,
+        "bank_usage_bytes": {
+          "DIRAM": 62600,
+          "Flash Code": 540720,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 627136,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21600,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "0d95ea83c10b34be82b3d3c0aaefc5638111fac751f2eb357414cea261bb097b"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 594272,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "b50840bb5fd65c25af3e33d689db52be26bd0c3ff30469b5a3bfd0da65c6f6f5"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5944,
+        "internal_ram_bytes": 62600,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 47504,
+        "ram_load_bytes": 53448,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 593936,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-h2-mini-1-h4s",
+      "observation": {},
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32h2-idf/",
+      "part": "esp32-h2fh4s",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "c01988f6982c25ffa4d622934866c6ac7f17aafca444c92e389dab0921f79f7d",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32h2-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32p4-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "7d6ad1717becad0206fab356194632dbc92c0ee02f6a3748fabec5aeab2e053a",
+        "app.elf": "33a27276f9a6855039b24242c00dd6d0db5c31f135d113adbdb3c82fe958c84c"
+      },
+      "board": "esp32-p4-function-ev-board",
+      "board_revision": "v1.4",
+      "build": "PASS",
+      "configuration": "5d0004b8f43b7f698b5504a57f71041c9ebf09be61d01ef06dd8fa1bb770230f",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32p4-idf/manifest.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "06994ddfa9027687c6d0ea360b63a3aad327baf189806b49b65cd356ea82ffad",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "57aecae82842fcac5079ab0909a6533d9864d12b41ac70db1baf145623bbd818",
+      "lock_sha256": "322a1d482c83f4c5056ff6a3f64e567a1fefd97519eb61c881cc0d1ee89855e6",
+      "metrics": {
+        "application_bytes": 632832,
+        "bank_usage_bytes": {
+          "DIRAM": 83432,
+          "Flash": 560160,
+          "HP core RAM": 74,
+          "LP RAM": 24
+        },
+        "flash_bytes": 666768,
+        "flash_capacity_bytes": 16777216,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 22672,
+            "offset": 8192,
+            "role": "bootloader",
+            "sha256": "59715a112a277ab6e6042d132565e4d9a22d8dcee42ffbb4a8c753b4282d9a98"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 632832,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "7d6ad1717becad0206fab356194632dbc92c0ee02f6a3748fabec5aeab2e053a"
+          }
+        ],
+        "initialized_ram_copy_bytes": 8240,
+        "internal_ram_bytes": 83432,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 33554432,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 64256,
+        "ram_load_bytes": 72496,
+        "rtc_sections": {
+          ".rtc.text": 104,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 632482,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": null,
+      "observation": {},
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32p4-idf/",
+      "part": "esp32-p4-rev1",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "5e8abe91dae91e54b60e6540573c10f84d0f13fa01697929d4fe57a79476a9fd",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32p4-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32s2-idf": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "ed3cf102a37701beea070e78a9c969ff14de0679013f1258b232914a4dc44254",
+        "app.elf": "3b14834c4f981621ee40f450d8bbf4e3d50cea1bd991c178a5fd492f5cd199b0"
+      },
+      "board": "esp32-s2-saola-1",
+      "board_revision": "v1.2",
+      "build": "PASS",
+      "configuration": "fe1ea119c135e52f3e8aa2621256bc02dc096726155ab155badbf9f04799c3b4",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32s2-idf/manifest.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "2371e9bb831414f4d55f75cd033b3ac17d24c1f9a436bbb46da5d44db87f5d42",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "5a82974f27ce6bb9a199ebb46e845ce87ed2090fd718916f10b971e1d0caf6a1",
+      "lock_sha256": "058da6af5cbd9791123b6fbe9b577db30082cc8bd1b2293d8d8c35721b919236",
+      "metrics": {
+        "application_bytes": 868992,
+        "bank_usage_bytes": {
+          "DIRAM": 122072,
+          "Flash Code": 576962,
+          "Flash Data": 189384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        },
+        "flash_bytes": 901808,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21552,
+            "offset": 4096,
+            "role": "bootloader",
+            "sha256": "0f3f8ef1d1d6a7bf6c8350e40686fd9f0dc3bb36f1ed1b49c05bce61fd806b0f"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 868992,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "ed3cf102a37701beea070e78a9c969ff14de0679013f1258b232914a4dc44254"
+          }
+        ],
+        "initialized_ram_copy_bytes": 15240,
+        "internal_ram_bytes": 122072,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 2097152,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 87296,
+        "ram_load_bytes": 102536,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 868882,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-s2-wrover",
+      "observation": {},
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32s2-idf/",
+      "part": "esp32-s2",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "ed32cf244d1b8bfc51a0a32f1e584bf12900604c9cfa3664aeb78bbb189dad1a",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32s2-idf",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32s2-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/esp32s3-idf55": {
+      "application": "robot.esp",
+      "artifact": {
+        "app.bin": "20fb66d097ab160a482b6bf9ea082c2b302f6647833c8f23f01169b731ee1a36",
+        "app.elf": "08ba8e11e9698d1fe2511ef8b647a87bd024a51c94ad1dfe5ec02ce866d7fd41"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "db94ba8cfef6dc362f3d4170e6c2886d0a8c97f1d4dbcdc08cbf95d89b48ca69",
+      "configuration_basis": "sdkconfig",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/esp32s3-idf55/test-result.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "df43f2d865d6288aa7e7369639866336449d272c3271d13949711c95d2c3eb8c",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "b13d76da776ef45d5b209b4bb9483c2c687524644c2d2bdafb3a0eeb709177fd",
+      "lock_sha256": "464abdc3b15e49d42b68c5f9a29eb3811799f503ac136d70b54e35755aab521f",
+      "metrics": {
+        "application_bytes": 900576,
+        "bank_usage_bytes": {
+          "DIRAM": 108799,
+          "Flash Code": 601072,
+          "Flash Data": 192128,
+          "IRAM": 16384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        },
+        "flash_bytes": 932336,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20496,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "b01f7ac83e125aa1e7e0ef9b73d78d17ad88d51c06c1dbfb41750e4d6d58bdc1"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 900576,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "20fb66d097ab160a482b6bf9ea082c2b302f6647833c8f23f01169b731ee1a36"
+          }
+        ],
+        "initialized_ram_copy_bytes": 19576,
+        "internal_ram_bytes": 125183,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 87679,
+        "ram_load_bytes": 107255,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 900455,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-s3-wroom-1-n8r8",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/esp32s3-idf55/",
+      "part": "esp32-s3r8",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-uart": "esp-idf.io",
+        "execution.work": "runtime.esp-idf",
+        "service.idf-network": "esp-idf.network",
+        "update.idf-ota": "esp-idf.ota"
+      },
+      "resources_sha256": "d47c6b684be0cfa9a0129ca433a36761c5af2fbd271d0d09c9ee440a63654cb6",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32s3-idf55",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32s3-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "gateway/host": {
+      "application": "robot.linux",
+      "artifact": {
+        "app.elf": "0ab9d3b7c6e2f76561fd617475836ef5c82ebee024144253aa10f6dee4e6150c"
+      },
+      "board": "linux-x86-64",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "98846ae0d725720fec504befd007419ddaa21d912dd63fa05c3fe20890451533",
+      "configuration_basis": "Build IR",
+      "evidence": "native/xplat-esp-firmware-0.6.0.zip!/host/test-result.json",
+      "evidence_set": "gateway",
+      "evidence_sha256": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737",
+      "execution": "host",
+      "execution_status": "PASS",
+      "ir_sha256": "98846ae0d725720fec504befd007419ddaa21d912dd63fa05c3fe20890451533",
+      "lock_sha256": "96f48565c42d4bd43602012e86186421edfa23b6eb1e41c4262bc5308ec32b83",
+      "metrics": {
+        "bank_usage_bytes": {},
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": null,
+      "observation": {
+        "exit_code": 0,
+        "observed": {
+          "kind": "process-exit"
+        }
+      },
+      "output": "native/xplat-esp-firmware-0.6.0.zip!/host/",
+      "part": null,
+      "physical_runs": 0,
+      "profile": "host",
+      "providers": {},
+      "resources_sha256": "9010ca1c7f33243960f421afc06bcc40b95761e291b8a3c4b4123a35581ac063",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "Linux process",
+      "sdk": "Linux Host",
+      "target": "host",
+      "toolchain": {
+        "cc": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+        "compiler_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "cxx_sha256": null,
+        "prefix": null
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "managed-qr/esp32c3-idf": {
+      "application": "enrollment.code",
+      "artifact": {
+        "app.bin": "7ce9eced8f30423d711e91e1e939b52072b9c3992abdb6cdf47fc0537e11e381",
+        "app.elf": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460"
+      },
+      "board": "esp32-c3-devkitm-1",
+      "board_revision": "v1",
+      "build": "PASS",
+      "configuration": "f74a3d64b30ca614762eeeeb5eed6a238ba3d0d9a0aab5c7ac107fadb756a3c1",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-managed-checks-0.6.0.zip!/managed-qr/test-result.json",
+      "evidence_set": "managed-qr",
+      "evidence_sha256": "8fd6d68ac954a9af53ed0ce7694e58484c93b62a24ee1757c96443c700c78229",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "1f498c89f4a84c3dc98a6b702de769d0189eff89f20b07cfdddbb56cdf9ddba2",
+      "lock_sha256": "83cab3035b9a93df0028e81334719e708d802ab0aff0a803d7101775b1de48fb",
+      "metrics": {
+        "application_bytes": 149296,
+        "bank_usage_bytes": {
+          "DRAM": 55902,
+          "Flash Code": 69042,
+          "Flash Data": 27876,
+          "RTC SLOW": 56
+        },
+        "flash_bytes": 172928,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20560,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 149296,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "7ce9eced8f30423d711e91e1e939b52072b9c3992abdb6cdf47fc0537e11e381"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5592,
+        "internal_ram_bytes": 55902,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 46670,
+        "ram_load_bytes": 52262,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 149008,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c3-mini-1-n4",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS enrollment QR width=25"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99"
+      },
+      "output": "extra/xplat-managed-checks-0.6.0.zip!/managed-qr/",
+      "part": "esp32-c3fh4",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "9cd34d54b233daae579bb1c1cacc311eca9c45fb5ca4729c3f969e858cd8060d",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c3-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "managed-touch/esp32c3-idf": {
+      "application": "lcd.touch",
+      "artifact": {
+        "app.bin": "622c40eb7459b2efca15d9721f5e17cd8eed0fa29feab2d1bbcfe3ca8242b42c",
+        "app.elf": "09a48b91be66a8aad04941899234cdf94b016bfa835f45ca2934abbc6e153574"
+      },
+      "board": "esp32-c3-devkitm-1",
+      "board_revision": "v1",
+      "build": "PASS",
+      "configuration": "c528ba3fac52cec44f0befaba8883e519c218e3957b7d5e4b9891bcd96ca46d6",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-managed-checks-0.6.0.zip!/managed-touch/test-result.json",
+      "evidence_set": "managed-touch",
+      "evidence_sha256": "72f89fcded85caf276ecaee5e1f563e9e6aaff08ca715edc9c48824c931a2881",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "74ca2c459ff002396727e80bac121db3fae91f494e576e57324d33ac8821bfc2",
+      "lock_sha256": "98631535411eeb00ffbcbd7fec0f0f75ca3e4ac16234d0514adb20040872c904",
+      "metrics": {
+        "application_bytes": 149248,
+        "bank_usage_bytes": {
+          "DRAM": 56404,
+          "Flash Code": 68574,
+          "Flash Data": 27796,
+          "RTC SLOW": 56
+        },
+        "flash_bytes": 172880,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20560,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 149248,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "622c40eb7459b2efca15d9721f5e17cd8eed0fa29feab2d1bbcfe3ca8242b42c"
+          }
+        ],
+        "initialized_ram_copy_bytes": 5632,
+        "internal_ram_bytes": 56404,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 47132,
+        "ram_load_bytes": 52764,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 148954,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-c3-mini-1-n4",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS touch invalid IO rejected before transfer"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99"
+      },
+      "output": "extra/xplat-managed-checks-0.6.0.zip!/managed-touch/",
+      "part": "esp32-c3fh4",
+      "physical_runs": 0,
+      "profile": "standard",
+      "providers": {},
+      "resources_sha256": "141b3cc96c2940a0e323c5725da51b0b8efe43d9bae3de16debaff341f957dc1",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32c3-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/at89s52": {
+      "application": "example.rom.check",
+      "artifact": {
+        "app.ihx": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732"
+      },
+      "board": "at89s52-xram-ref",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+      "configuration_basis": "Build IR",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/at89s52/test-result.json",
+      "evidence_sha256": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "ucsim",
+      "lock_sha256": "e877b36eaaa843e5069b86ffa12bea28a118bc29debb68ed9b11d95e151596f1",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/at89s52/",
+      "physical_runs": 0,
+      "profile": "nano",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "bare-metal",
+      "sdk": "project toolchain, no native SDK",
+      "target": "at89s52",
+      "toolchain": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/avr": {
+      "application": "product.link",
+      "artifact": {
+        "app.elf": "0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+        "app.hex": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c"
+      },
+      "board": "atmega328p-16mhz-ref",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "fcc42cc0abfcc2458581fa3c2e421e2342b5a19fa14e62f1dd2742464afa52ec",
+      "configuration_basis": "Build IR",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/avr/test-result.json",
+      "evidence_sha256": "7c92a178622d7a232c7d042e530b791b4942ff57d1bcc03317216edf18553a2e",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "simavr-atmega328p",
+      "lock_sha256": "989d1d4c42c7f91c4838718ca97380a35ee25de673b54d49da9c01fc26572712",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/avr/",
+      "physical_runs": 0,
+      "profile": "tiny",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "bare",
+      "sdk": "project toolchain, no native SDK",
+      "target": "avr",
+      "toolchain": "avr-gcc (GCC) 14.2.0",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/ch32v203": {
+      "application": "example.telemetry",
+      "artifact": {
+        "app.bin": "fe4f22a7be23a471ce62b228c04f612252accd711bc88aa71a274323f7e0e5ae",
+        "app.elf": "6adb8243e65e2ad8fff0e11b068f5cd3d0aa60282cdf12a33b4898eb9fc4ccc1"
+      },
+      "board": "ch32v203c8t6-flash-ref",
+      "board_revision": "cpu-memory-v1",
+      "build": "PASS",
+      "configuration": "36e5e0efccd7eb99c47cf949da3c648f6f67600bbd6d04b0aa401498125ae47c",
+      "configuration_basis": "Build IR",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/ch32v203/test-result.json",
+      "evidence_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "Renode v1.17.1",
+      "lock_sha256": "3670bdc1d511d9214e3c1250bf5a9b356d2fdae1d871c782141a82c047b303e6",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/ch32v203/",
+      "physical_runs": 0,
+      "profile": "tiny",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "RV32IMAC CPU and memory",
+      "sdk": "project toolchain, no native SDK",
+      "target": "ch32v203",
+      "toolchain": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/esp32s3-idf": {
+      "application": "product.gateway",
+      "artifact": {
+        "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+      "configuration_basis": "native effective configuration",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/esp32s3-idf/test-result.json",
+      "evidence_sha256": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "esp32s3",
+      "lock_sha256": "27fe320b993cc9ab1210c894a656cb24b44932972a0e0b1d210833c42e008327",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/esp32s3-idf/",
+      "physical_runs": 0,
+      "profile": "standard",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+        "framework": "esp-idf"
+      },
+      "target": "esp32s3-idf",
+      "toolchain": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/g474-bare": {
+      "application": "product.diagnostics",
+      "artifact": {
+        "app.bin": "f3454268384eee8e95e9fd6047ebfd839cceeab718515ad05c89d70e5dc50027",
+        "app.elf": "b0ba618f95fc063abc095b29da8e7bf8c9271239f8614ab480aafd34a9cbe480"
+      },
+      "board": "nucleo-g474re",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+      "configuration_basis": "Build IR",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/g474-bare/test-result.json",
+      "evidence_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "renode-nucleo-g474re",
+      "lock_sha256": "964a02947b8cf9ec6c6d1e72819519517d4afae205140ad0488c7172e6307d67",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/g474-bare/",
+      "physical_runs": 0,
+      "profile": "standard",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "bare",
+      "sdk": "project toolchain, no native SDK",
+      "target": "g474-bare",
+      "toolchain": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/g474-freertos": {
+      "application": "product.link",
+      "artifact": {
+        "app.bin": "b7d678eecea69e314b2687b5e423d781da1bea60a8c0cd1b7489e4fd153c86f5",
+        "app.elf": "f8896f20f042216f09bdb0123b85b97068a638d45745bf4b26a5992abbc784a2"
+      },
+      "board": "nucleo-g474re",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "8291b2301be88d2b1027588ebe969fb5a8b7955f7bf30612097bb7087ae3fc56",
+      "configuration_basis": "Build IR",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/g474-freertos/test-result.json",
+      "evidence_sha256": "9eb4a94ea3c57769d61fd20f35eb9c98d47f6bf239fd50f4f24ff97c06eb85c1",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "renode-nucleo-g474re",
+      "lock_sha256": "8876719935e258b2fd72363ab65461d4980eb08998f193fa4125f3985b4cbeb6",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/g474-freertos/",
+      "physical_runs": 0,
+      "profile": "standard",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "freertos",
+      "sdk": "project toolchain, no native SDK",
+      "target": "g474-freertos",
+      "toolchain": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/host": {
+      "application": "product.link",
+      "artifact": {
+        "app.elf": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101"
+      },
+      "board": "linux-x86-64",
+      "board_revision": "contract-v1",
+      "build": "PASS",
+      "configuration": "68e9d96750dc59afc391d56bee2e0e4da00db01f8ea6c85ccfa55fe7c7c904f3",
+      "configuration_basis": "Build IR",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/host/test-result.json",
+      "evidence_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+      "execution": "host",
+      "execution_status": "PASS",
+      "executor": "linux-posix",
+      "lock_sha256": "5eb9d34ce4da9472ec831cc0a1bb39f8c006a65e5397188040cb12c43d0caee7",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/host/",
+      "physical_runs": 0,
+      "profile": "host",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "posix",
+      "sdk": "project toolchain, no native SDK",
+      "target": "host",
+      "toolchain": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "original/zephyr-native": {
+      "application": "product.zephyr",
+      "artifact": {
+        "app.elf": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479"
+      },
+      "board": "native-sim-64",
+      "board_revision": "native-v1",
+      "build": "PASS",
+      "configuration": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+      "configuration_basis": "native effective configuration",
+      "evidence": "release/xplat-v0.6.0-verification.zip!/matrix/zephyr-native/test-result.json",
+      "evidence_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+      "execution": "model",
+      "execution_status": "PASS",
+      "executor": "zephyr-native-sim",
+      "lock_sha256": "ba38e6dbe7ab1c78d1c8f44a5e9ee53f3594a47653b2288864d21263ed313e52",
+      "output": "extra/xplat-original-firmware-0.6.0.zip!/zephyr-native/",
+      "physical_runs": 0,
+      "profile": "standard",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "native-owned",
+      "sdk": {
+        "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "framework": "zephyr"
+      },
+      "target": "zephyr-native",
+      "toolchain": "gcc (Debian 14.2.0-19) 14.2.0",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "service-ethernet/esp32p4-idf": {
+      "application": "robot.ethernet",
+      "artifact": {
+        "app.bin": "fe0dcae80049efdd7e40b560df096444b991e01b810a3334864c315b66740f6b",
+        "app.elf": "ce5d3aea2024ec20995567cdb3feaaf60cf90d1720029e607dd5cb93aa419fa8"
+      },
+      "board": "esp32-p4-function-ev-board",
+      "board_revision": "v1.4",
+      "build": "PASS",
+      "configuration": "7dedff4e7fabcc2f4dc3be35d46821380518dd0410c5ed6afe93a82ae4ae1fc7",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-services-0.6.0.zip!/ethernet/manifest.json",
+      "evidence_set": "ethernet",
+      "evidence_sha256": "6dcca9267c90dfdc56566473705d032e89da0bb98eaf442883bb2795407bde25",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "c1e616dbb57cf94b51882c2cd19aa192a2f70912dfe6c5b348c8864827730ab2",
+      "lock_sha256": "27f468500558b3cd14d12fb1a2198512f7bc39866b42cc0ee200f956bac537fc",
+      "metrics": {
+        "application_bytes": 394976,
+        "bank_usage_bytes": {
+          "DIRAM": 83354,
+          "Flash": 319972,
+          "HP core RAM": 152,
+          "LP RAM": 24
+        },
+        "flash_bytes": 420576,
+        "flash_capacity_bytes": 16777216,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 22528,
+            "offset": 8192,
+            "role": "bootloader",
+            "sha256": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 394976,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "fe0dcae80049efdd7e40b560df096444b991e01b810a3334864c315b66740f6b"
+          }
+        ],
+        "initialized_ram_copy_bytes": 8236,
+        "internal_ram_bytes": 83354,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 33554432,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 66502,
+        "ram_load_bytes": 74738,
+        "rtc_sections": {
+          ".rtc.text": 104,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 394614,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": null,
+      "observation": {},
+      "output": "extra/xplat-esp-services-0.6.0.zip!/ethernet/",
+      "part": "esp32-p4-rev1",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "device.idf-emac": "esp-idf.emac"
+      },
+      "resources_sha256": "b5b399a022a7b53d4d87f3bc0b9153f0d041b11cfdf29a4264cfb5e32018a6d7",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32p4-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "service-network/esp32s3-idf55": {
+      "application": "check.network",
+      "artifact": {
+        "app.bin": "e70298ac1e469eb6315b585e7e3e120a8826639dfb35b09a71d98aaa81a5ca62",
+        "app.elf": "5a4d1e4280b5431cbe2adba984ce0c09657545594875d3b397323faeed867c70"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "ea423fb407a4d6bfa9e137e3c42d1316c63d1c5b4b04bd8a73b4a93fc5218a0c",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-services-0.6.0.zip!/network/test-result.json",
+      "evidence_set": "network",
+      "evidence_sha256": "95217c6566d19b4169fbb4361290acf35c31fe7dd8c4046f54d97572a133dc8a",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "0540af947529b64789ac56b5e647862e6d93d9e27310372160da69a63fea553a",
+      "lock_sha256": "17564a0a052c7147249d8f56375e28d09635671dd35547ea0c22e07075c5b74f",
+      "metrics": {
+        "application_bytes": 872064,
+        "bank_usage_bytes": {
+          "DIRAM": 104019,
+          "Flash Code": 582436,
+          "Flash Data": 186492,
+          "IRAM": 16384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        },
+        "flash_bytes": 895552,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20416,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+          },
+          {
+            "bytes": 872064,
+            "offset": 65536,
+            "role": "app",
+            "sha256": "e70298ac1e469eb6315b585e7e3e120a8826639dfb35b09a71d98aaa81a5ca62"
+          }
+        ],
+        "initialized_ram_copy_bytes": 19508,
+        "internal_ram_bytes": 120403,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 83519,
+        "ram_load_bytes": 103027,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 871955,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-s3-wroom-1-n8r8",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Network lifecycle PASS"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913"
+      },
+      "output": "extra/xplat-esp-services-0.6.0.zip!/network/",
+      "part": "esp32-s3r8",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {
+        "service.idf-network": "esp-idf.network"
+      },
+      "resources_sha256": "0e76d65b43bb2d7fd998aec0ee5ac086ea7ae44478d8a4f409996eff8e25924e",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32s3-idf55",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32s3-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "service-provision/esp32s3-idf55": {
+      "application": "robot.provision",
+      "artifact": {
+        "app.bin": "695975d8bc881a05b623d025ac65f9314151c0d42901b4a519b089f2a6b35111",
+        "app.elf": "6b3d08400cb48e2b75cf287b6ec5a7bebf7382842bd1ac7f80d5400f98eb37ba"
+      },
+      "board": "esp32-s3-devkitc-1",
+      "board_revision": "v1.1",
+      "build": "PASS",
+      "configuration": "cc9f3c3cb4b8d6b6367a41a04414789b064d811fa2beec1071aac25750ee812f",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-services-0.6.0.zip!/provision/test-result.json",
+      "evidence_set": "provision",
+      "evidence_sha256": "75b8e5f36b2b95e58d0a3d8e7bcc5067feece3ff4f0743ea97aede44331e81cb",
+      "execution": "model",
+      "execution_status": "PASS",
+      "ir_sha256": "2a9ad580bebc313e561f1bce06e57b044f8a7126618d7da7cba28c1695bedd59",
+      "lock_sha256": "1f4c6167f9b4c9e5be67f23d74f2ba6b29bd726f6b97731e9a0a095bb0aec283",
+      "metrics": {
+        "application_bytes": 1009504,
+        "bank_usage_bytes": {
+          "DIRAM": 128403,
+          "Flash Code": 722368,
+          "Flash Data": 159824,
+          "IRAM": 16384,
+          "RTC FAST": 24,
+          "RTC SLOW": 32
+        },
+        "flash_bytes": 1041184,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 20416,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 1009504,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "695975d8bc881a05b623d025ac65f9314151c0d42901b4a519b089f2a6b35111"
+          }
+        ],
+        "initialized_ram_copy_bytes": 20576,
+        "internal_ram_bytes": 144787,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 106627,
+        "ram_load_bytes": 127203,
+        "rtc_sections": {
+          ".rtc.force_slow": 32,
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 1009395,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-s3-wroom-1-n8r8",
+      "observation": {
+        "exit_code": 0,
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Enrollment refused missing station record"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913"
+      },
+      "output": "extra/xplat-esp-services-0.6.0.zip!/provision/",
+      "part": "esp32-s3r8",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {},
+      "resources_sha256": "54daf427de157eb3f85cfe849d136171d69a08f161274ff7c146784e3053a613",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32s3-idf55",
+      "toolchain": {
+        "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "cxx_sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+        "prefix": "xtensa-esp32s3-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "service-thread/esp32h2-idf": {
+      "application": "robot.thread",
+      "artifact": {
+        "app.bin": "b027a2061cd74a651a9df7c82422f5f842f80d24ea38c64e21657992953bc6f6",
+        "app.elf": "5555ae1edc05c460b3b2e0bcdae560ab7215a63f831d023830d7224d93987baa"
+      },
+      "board": "esp32-h2-devkitm-1",
+      "board_revision": "v1.3",
+      "build": "PASS",
+      "configuration": "5484b8788aeecb72d6cf4c7e1650f4325b12f20f548f6a077f77a58d2a43df9c",
+      "configuration_basis": "sdkconfig",
+      "evidence": "extra/xplat-esp-services-0.6.0.zip!/thread/manifest.json",
+      "evidence_set": "thread",
+      "evidence_sha256": "35ad9ea52b5f9115b5b50c04f460afa196d511eed3c9284e85e3fc550ac4086b",
+      "execution": "build",
+      "execution_status": "BLOCKED",
+      "ir_sha256": "ed973b309d1262a126f8b2a7f0482d20de64fa484750fc4dffc1aa4f0c3c3dfd",
+      "lock_sha256": "21490888e032ee738763bb4542d61894f3cc8584f2900434e5cd3383caa27710",
+      "metrics": {
+        "application_bytes": 687120,
+        "bank_usage_bytes": {
+          "DIRAM": 94050,
+          "Flash Code": 625668,
+          "LP SRAM": 24
+        },
+        "flash_bytes": 719840,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "images": [
+          {
+            "bytes": 21456,
+            "offset": 0,
+            "role": "bootloader",
+            "sha256": "93864992321c8d209d0759f3bf4943f91f152925c0da7c27cea766bddbed8047"
+          },
+          {
+            "bytes": 3072,
+            "offset": 32768,
+            "role": "partition-table",
+            "sha256": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c"
+          },
+          {
+            "bytes": 8192,
+            "offset": 102400,
+            "role": "otadata",
+            "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          },
+          {
+            "bytes": 687120,
+            "offset": 131072,
+            "role": "app",
+            "sha256": "b027a2061cd74a651a9df7c82422f5f842f80d24ea38c64e21657992953bc6f6"
+          }
+        ],
+        "initialized_ram_copy_bytes": 8640,
+        "internal_ram_bytes": 94050,
+        "main_task_stack_bytes": 6144,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 52706,
+        "ram_load_bytes": 61346,
+        "rtc_sections": {
+          ".rtc_reserved": 24
+        },
+        "size_tool_image_bytes": 686774,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "module": "esp32-h2-mini-1-h4s",
+      "observation": {},
+      "output": "extra/xplat-esp-services-0.6.0.zip!/thread/",
+      "part": "esp32-h2fh4s",
+      "physical_runs": 0,
+      "profile": "advanced",
+      "providers": {},
+      "resources_sha256": "fc30afa2b7a85b2d9d6439e142a2fed20ffd52b1ebd7b443ebc58cdcf3a5af6a",
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "scope": "真实固件构建和工件审计。无对应受审模型和授权实板，运行受阻。",
+      "sdk": {
+        "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "name": "ESP-IDF",
+        "version": "5.5.6"
+      },
+      "target": "esp32h2-idf",
+      "toolchain": {
+        "cc": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+        "compiler_sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+        "cxx_sha256": "13976d952160abd3f9a711b0d92733bc182753766cf905c94f2c36c5f40d6554",
+        "prefix": "riscv32-esp-elf-"
+      },
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    }
+  },
+  "scope": "每行只证明指定应用、板卡修订、配置和测试等级。路径以内部交接包根目录为起点。带 !/ 的路径指向归档成员。托管组件示例仅保留工件摘要与回执。",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+}

@@ -1,0 +1,422 @@
+{
+  "authority": "engineering/governance/iteration.json",
+  "baseline_evidence_only": "da2df82 对应的阶段回执保留在原提交。新范围须重建、独立复验并重新签收。",
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "input": {
+    "branch": "feat/v06-integration",
+    "ci": {
+      "issues": [],
+      "repository": "X-Gen-Lab/xplat",
+      "runs": [
+        {
+          "event": "push",
+          "results": [
+            {
+              "conclusion": "success",
+              "id": 48948689791,
+              "name": "XPlat offline documentation",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 48948689785,
+              "name": "XPlat host and product checks",
+              "status": "completed"
+            }
+          ],
+          "sha": "4a913579b24ca08a1663abb23e5df4807a7373dd"
+        },
+        {
+          "event": "workflow_dispatch",
+          "results": [
+            {
+              "conclusion": "failure",
+              "id": 48948701523,
+              "name": "Independent firmware rebuild",
+              "status": "completed"
+            }
+          ],
+          "sha": "4a913579b24ca08a1663abb23e5df4807a7373dd"
+        },
+        {
+          "event": "pull_request",
+          "results": [],
+          "sha": "4a913579b24ca08a1663abb23e5df4807a7373dd"
+        },
+        {
+          "event": "push",
+          "results": [
+            {
+              "conclusion": "success",
+              "id": 48948689446,
+              "name": "XPlat offline documentation",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 48948689467,
+              "name": "XPlat host and product checks",
+              "status": "completed"
+            }
+          ],
+          "sha": "fc3668c76d79129deacf6ce9d80987643ebdab3a"
+        },
+        {
+          "event": "workflow_dispatch",
+          "results": [
+            {
+              "conclusion": "success",
+              "id": 48948703667,
+              "name": "Independent firmware rebuild",
+              "status": "completed"
+            }
+          ],
+          "sha": "fc3668c76d79129deacf6ce9d80987643ebdab3a"
+        },
+        {
+          "event": "pull_request",
+          "results": [],
+          "sha": "fc3668c76d79129deacf6ce9d80987643ebdab3a"
+        },
+        {
+          "event": "push",
+          "results": [],
+          "sha": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126"
+        },
+        {
+          "event": "workflow_dispatch",
+          "results": [],
+          "sha": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126"
+        },
+        {
+          "event": "pull_request",
+          "results": [],
+          "sha": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126"
+        },
+        {
+          "event": "push",
+          "results": [
+            {
+              "conclusion": "success",
+              "id": 48932193859,
+              "name": "XPlat host and product checks",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 48932193836,
+              "name": "External component consumption",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 48932193808,
+              "name": "Independent firmware rebuild",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 48932193787,
+              "name": "XPlat offline documentation",
+              "status": "completed"
+            }
+          ],
+          "sha": "c236e097775547b28e2a714ea5e181f91df1ecd7"
+        },
+        {
+          "event": "workflow_dispatch",
+          "results": [],
+          "sha": "c236e097775547b28e2a714ea5e181f91df1ecd7"
+        },
+        {
+          "event": "pull_request",
+          "results": [],
+          "sha": "c236e097775547b28e2a714ea5e181f91df1ecd7"
+        }
+      ],
+      "utc": "2026-12-12 08:38:10 UTC"
+    },
+    "deep_verification": [
+      "Verified 1517 software archive members including the eight-target receipts.",
+      "Verified 24 ELF/BIN pairs plus two resource reports for managed examples.",
+      "Verified 293 example members and nine unapproved bench plans.",
+      "Verified 541 files, 1094 source files, 261 native members, 10 targets.",
+      "4a913579b24ca08a1663abb23e5df4807a7373dd 21b79cc33d267e19197c03dd0291777a32a28175",
+      "Verified 221 cross-references.",
+      "OK. 679 files, 323 evidence references, 18 criteria, 30 deliverables and 11 technical stages.",
+      "Distribution, HIL, production and release remain BLOCKED."
+    ],
+    "head": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+    "initial_delivery": "b35a9f104bcca12957723b17216ce469c89e027194e6bc1f6a05074f37d8f9ee",
+    "local_commits_above_ci": [
+      "da2df82d1af0fc002cc8933ee0169ecbc6c7d126 docs(governance): bind independent M0 through QA receipts to the combined handoff",
+      "1a86d9a861460b5d1f2ff9b4dc5453a9f3e9c606 fix(ci): integrate the pinned debugger and bind both hosted runs to their actual revisions",
+      "d506572ff1ca8946d0b9bb949a150ff0e1be90f8 docs(governance): record scoped M0 through M9 receipts from both independent evaluators",
+      "7ddad841c44dff59e3c38ee892c18da1b1d73833 docs(qualification): reconcile independent results and retain the hosted and authorization blockers",
+      "0b72e28f2480276dc4afb7bf9ab27990146f703d docs(evidence): bind application builds, memory measurements and handoff checks to frozen sources",
+      "1340c6f7d1fdb2898616238a70b2189bbd9ad235 docs(qa): correlate historical retests, CPU scheduling and unresolved hosted gates",
+      "e0765d0137e72595aa2e235b3471aacd8010056a docs(verification): preserve strict regression, original target rebuilds and independent gateway checks"
+    ],
+    "local_commits_above_main": 114,
+    "remote": {
+      "refs/heads/ci/v06-4a91357": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "refs/heads/ci/v06-fc3668c": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "refs/heads/main": "c236e097775547b28e2a714ea5e181f91df1ecd7"
+    },
+    "spec_sha256": {
+      "architecture": "e48db72fa6c63a86eefed58b2561ddb497e0ebf2da54904165471d90db95185b",
+      "closure": "1614ed1f10f5181cc18847cee08e350b348c1b4cd496856a313f14e05a0cdcc8",
+      "implementation": "e947a438f85a5d105a7a87df8699f98904e5c954a3187f4fbc7674b2163c67dc"
+    },
+    "tree": "3f57adc255fe9a81c483d5ffbc0e25724117d788",
+    "worktrees": 26,
+    "worktrees_dirty": []
+  },
+  "schema": 1,
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "work_packages": [
+    {
+      "evidence": [
+        "architecture-surface.json",
+        "architecture.json",
+        "reviewer.json",
+        "qa.json"
+      ],
+      "gate": "原始指令、代码及消费者与复验结果逐项映射",
+      "id": "F0",
+      "owner": "architect",
+      "scope": "基线、追踪与差异",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "supply.json",
+        "regression.json",
+        "component.json",
+        "qa.json"
+      ],
+      "gate": "多版本、路径漂移、损坏和恢复",
+      "id": "F1",
+      "owner": "sdk",
+      "scope": "原生 SDK 探测和离线恢复",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "targets.json",
+        "product.json",
+        "rebuild.json"
+      ],
+      "gate": "两个独立消费者的镜像、内存、链接与适用模型",
+      "id": "F2",
+      "owner": "architect",
+      "scope": "九芯片与兼容目标",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "hardware.json",
+        "station.json"
+      ],
+      "gate": "资源冲突、外部板和 Provider 替换",
+      "id": "F3",
+      "owner": "hardware",
+      "scope": "硬件目录与资源",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "component.json",
+        "supply.json",
+        "reviewer.json",
+        "qa.json"
+      ],
+      "gate": "原生依赖图、私有边界、仓外 CMake",
+      "id": "F4",
+      "owner": "sdk",
+      "scope": "组件",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "device.json",
+        "hardware.json",
+        "regression.json"
+      ],
+      "gate": "并发、生命周期、驱动故障与恢复",
+      "id": "F5",
+      "owner": "device",
+      "scope": "运行时与设备",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "gateway.json",
+        "product.json",
+        "gateway-ota.json"
+      ],
+      "gate": "可执行网络链路和失败恢复",
+      "id": "F6",
+      "owner": "product",
+      "scope": "网络与服务",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "targets.json",
+        "device.json",
+        "rebuild.json",
+        "gateway-ota.json"
+      ],
+      "gate": "两版 SDK 的实际模型",
+      "id": "F7",
+      "owner": "device",
+      "scope": "分区、签名更新与回滚",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "ecosystem.json",
+        "gateway.json",
+        "legacy.json"
+      ],
+      "gate": "真实上游消费者与许可证边界",
+      "id": "F8",
+      "owner": "product",
+      "scope": "生态协同",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "product.json",
+        "gateway.json",
+        "targets.json",
+        "qa.json"
+      ],
+      "gate": "跨进程业务、故障、更新、归档与恢复",
+      "id": "F9",
+      "owner": "product",
+      "scope": "旗舰产品",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "qa.json",
+        "station.json",
+        "documentation.json"
+      ],
+      "gate": "仓外从零使用、失败诊断及恢复",
+      "id": "F10",
+      "owner": "qa",
+      "scope": "开发者操作",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "scheduling.json",
+        "regression.json",
+        "legacy.json",
+        "hosted.json",
+        "rebuild.json"
+      ],
+      "gate": "旧八目标与独立 5.5.6 流水线",
+      "id": "F11",
+      "owner": "architect",
+      "scope": "回归与流水线",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "rebuild.json",
+        "targets.json",
+        "hosted.json"
+      ],
+      "gate": "独立两链、双侧资产装配、重算摘要和证据",
+      "id": "F12",
+      "owner": "architect + qa",
+      "scope": "冷构建",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "supply.json",
+        "hosted.json"
+      ],
+      "gate": "实装约束、可达性和未接受风险分列",
+      "id": "F13",
+      "owner": "sdk",
+      "scope": "供应链",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "reviewer.json",
+        "independent-retests.json"
+      ],
+      "gate": "对冻结修订、反例及交付物审查",
+      "id": "F14",
+      "owner": "reviewer",
+      "scope": "独立终审",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "qa.json",
+        "legacy.json",
+        "gateway.json"
+      ],
+      "gate": "独立环境和记录，复验交付物及错误恢复",
+      "id": "F15",
+      "owner": "qa",
+      "scope": "独立终验",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "defects.json",
+        "independent-retests.json"
+      ],
+      "gate": "实际复验依据逐条关联至唯一缺陷台账",
+      "id": "F16",
+      "owner": "architect",
+      "scope": "缺陷闭环",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "architecture.json",
+        "architecture-surface.json",
+        "regression.json"
+      ],
+      "gate": "职责、消重、资源、门禁与离线文档",
+      "id": "F17",
+      "owner": "architect",
+      "scope": "质量与结构",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "source-inventory.json",
+        "documentation.json",
+        "rebuild.json"
+      ],
+      "gate": "原生与通用资产、证据和文档可独立复核",
+      "id": "F18",
+      "owner": "architect",
+      "scope": "完整移交",
+      "status": "VERIFIED"
+    },
+    {
+      "evidence": [
+        "qualification.json",
+        "reviewer.json",
+        "qa.json"
+      ],
+      "gate": "逐项核对软件、物理、量产、公开发行边界",
+      "id": "F19",
+      "owner": "reviewer + qa",
+      "scope": "资格",
+      "status": "VERIFIED"
+    }
+  ]
+}

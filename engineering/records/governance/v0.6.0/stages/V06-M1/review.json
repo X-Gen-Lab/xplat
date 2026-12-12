@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "sdk_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'SDK'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/supply.json | sha256sum",
+      "observed": "独立复算 181 项离线输入及 Zephyr 归档。查验 IDF 5.4.2、5.5.6 和 Zephyr 4.2.0 恢复、重复登记及位置漂移拒绝，交叉核对 40 份消费者工具记录、四组重新探测及 22 份实建锁。5.5.6 冷恢复共用、另有 QA 登记。未证明网络命名空间隔离，SUP-07 待决。",
+      "evidence": "engineering/records/v0.6.0/closure/supply.json",
+      "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+    }
+  ]
+}

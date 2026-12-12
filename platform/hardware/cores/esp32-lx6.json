@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "esp32-lx6",
+  "architecture": "../architectures/xtensa-lx6.json",
+  "capabilities": {"cores": 2, "fpu": true, "call_abi": "windowed"}
+}

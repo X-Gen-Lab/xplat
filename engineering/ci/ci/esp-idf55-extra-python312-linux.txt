@@ -1,0 +1,4 @@
+# Extra ESP-IDF 5.5.6 inputs over esp-idf-python312-ubuntu24.txt, CPython 3.12 on Linux x86-64.
+esp-idf-diag==0.2.0 --hash=sha256:0a23b8ebf263231e9323fc6098c01ec4a51d6dd4ce8af7a1f766e78a91284642 # https://files.pythonhosted.org/packages/57/c1/646665675d568796978b967700ddab69c6d444a852cfb6ce1aab5be64af2/esp_idf_diag-0.2.0-py3-none-any.whl
+tree-sitter-c==0.24.2 --hash=sha256:5041ef67eb68ce6bc8bb0b1f8ef3a5585ce523dae0c7eec109ab0627dd75aede # https://files.pythonhosted.org/packages/e9/8c/0dfb88d726f8821d1c4c36042f092be974a800afd734307a595b8604190c/tree_sitter_c-0.24.2-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+tree-sitter==0.27.0 --hash=sha256:646e716cc256497e76a86b7651e2aa32c01c15b8e2ff703fa19d2fb952f0a368 # https://files.pythonhosted.org/packages/8c/6a/e33514c6388759743f592dd99b898dfd3d531d56efe4ddf64b9be1905f04/tree_sitter-0.27.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl

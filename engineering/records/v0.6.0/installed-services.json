@@ -1,0 +1,776 @@
+{
+  "source": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "images": {
+    "provision": {
+      "linked": [
+        "4201b0fc T ble_gatts_start",
+        "3c0d8ee0 D protocomm_security2",
+        "4200ba84 T wifi_prov_mgr_start_provisioning"
+      ],
+      "model": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Enrollment refused missing station record"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "image": {
+        "target": "esp32s3-idf55",
+        "board": "esp32-s3-devkitc-1",
+        "revision": "v1.1",
+        "module": "esp32-s3-wroom-1-n8r8",
+        "configuration": "cc9f3c3cb4b8d6b6367a41a04414789b064d811fa2beec1071aac25750ee812f",
+        "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "compiler": {
+          "runtime": {
+            "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+            "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+            "libdl.so.2": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872",
+            "libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+            "libpthread.so.0": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500",
+            "librt.so.1": "7b7b84d1aedda0e0b2bdfc68844362782132180b8f02be1300e21e77572e514b"
+          },
+          "sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+          "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0"
+        },
+        "toolchain": {
+          "definition_sha256": "25323260dee4df19e35d9aed84bacdd71bb46df9165c286d060dceaa6368ac02",
+          "license": "GPL-3.0-with-GCC-exception",
+          "machine": "xtensa-esp-elf",
+          "manifest_sha256": "799bf92db9d1f1d584ed8afe8d98ca4bda49dad3796fdd0516b4c8d62e818a09",
+          "prefix": "xtensa-esp32s3-elf-",
+          "version": "esp-14.2.0_20260121"
+        },
+        "level": "model",
+        "files": {
+          "app.bin": "695975d8bc881a05b623d025ac65f9314151c0d42901b4a519b089f2a6b35111",
+          "app.elf": "6b3d08400cb48e2b75cf287b6ec5a7bebf7382842bd1ac7f80d5400f98eb37ba",
+          "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+          "build-ir.json": "2a9ad580bebc313e561f1bce06e57b044f8a7126618d7da7cba28c1695bedd59",
+          "composition.json": "2a9ad580bebc313e561f1bce06e57b044f8a7126618d7da7cba28c1695bedd59",
+          "flash-plan.json": "33b7d0caa533090ca9a8d42d7452c525b9d930aa049361033b3566fb4b6715f5",
+          "flasher_args.json": "0321209e5411af442f33491f955931ecadb7e1d4adcdc91f01eb31cc90c76540",
+          "link.map": "ccc1ab6dff5e70c34c179add1636308cc108cecc04e6feeb8b18a1f85e935d55",
+          "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "partition-table.bin": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c",
+          "platform.lock": "1f4c6167f9b4c9e5be67f23d74f2ba6b29bd726f6b97731e9a0a095bb0aec283",
+          "resources.json": "54daf427de157eb3f85cfe849d136171d69a08f161274ff7c146784e3053a613",
+          "sdkconfig": "cc9f3c3cb4b8d6b6367a41a04414789b064d811fa2beec1071aac25750ee812f",
+          "test-result.json": "75b8e5f36b2b95e58d0a3d8e7bcc5067feece3ff4f0743ea97aede44331e81cb",
+          "manifest.json": "935c42b162d2ecaab28e061175896d79069072fde15442d4874140cc18a6ba6a"
+        },
+        "usage": {
+          "application_bytes": 1009504,
+          "banks": {
+            "DIRAM": {
+              "free": 213357,
+              "name": "DIRAM",
+              "parts": {
+                ".bss": {
+                  "size": 17616
+                },
+                ".data": {
+                  "size": 20544
+                },
+                ".text": {
+                  "size": 90243
+                }
+              },
+              "total": 341760,
+              "used": 128403
+            },
+            "Flash Code": {
+              "free": 0,
+              "name": "Flash Code",
+              "parts": {
+                ".text": {
+                  "size": 722368
+                }
+              },
+              "total": 0,
+              "used": 722368
+            },
+            "Flash Data": {
+              "free": 0,
+              "name": "Flash Data",
+              "parts": {
+                ".appdesc": {
+                  "size": 256
+                },
+                ".rodata": {
+                  "size": 159568
+                }
+              },
+              "total": 0,
+              "used": 159824
+            },
+            "IRAM": {
+              "free": 0,
+              "name": "IRAM",
+              "parts": {
+                ".text": {
+                  "size": 15356
+                },
+                ".vectors": {
+                  "size": 1028
+                }
+              },
+              "total": 16384,
+              "used": 16384
+            },
+            "RTC FAST": {
+              "free": 8168,
+              "name": "RTC FAST",
+              "parts": {
+                ".rtc_reserved": {
+                  "size": 24
+                }
+              },
+              "total": 8192,
+              "used": 24
+            },
+            "RTC SLOW": {
+              "free": 8160,
+              "name": "RTC SLOW",
+              "parts": {
+                ".force_slow": {
+                  "size": 32
+                }
+              },
+              "total": 8192,
+              "used": 32
+            }
+          },
+          "flash_bytes": 1041184,
+          "flash_capacity_bytes": 8388608,
+          "heap_peak_bytes": null,
+          "heap_reservation_bytes": null,
+          "initialized_ram_copy_bytes": 20576,
+          "internal_ram_bytes": 144787,
+          "main_task_stack_bytes": 8192,
+          "partition_reserved_bytes": 4009984,
+          "partitions": [
+            {
+              "bytes": 65536,
+              "flags": 0,
+              "name": "nvs",
+              "offset": 36864,
+              "subtype": 2,
+              "type": 1
+            },
+            {
+              "bytes": 8192,
+              "flags": 0,
+              "name": "otadata",
+              "offset": 102400,
+              "subtype": 0,
+              "type": 1
+            },
+            {
+              "bytes": 4096,
+              "flags": 0,
+              "name": "phy_init",
+              "offset": 110592,
+              "subtype": 1,
+              "type": 1
+            },
+            {
+              "bytes": 1966080,
+              "flags": 0,
+              "name": "ota_0",
+              "offset": 131072,
+              "subtype": 16,
+              "type": 0
+            },
+            {
+              "bytes": 1966080,
+              "flags": 0,
+              "name": "ota_1",
+              "offset": 2097152,
+              "subtype": 17,
+              "type": 0
+            }
+          ],
+          "physical_bank_accounting": "esp-idf-size (merged aliases)",
+          "psram_bytes": 8388608,
+          "psram_enabled": false,
+          "ram_code_copy_bytes": 106627,
+          "ram_load_bytes": 127203,
+          "ram_load_segments": {
+            ".dram0.data": 20544,
+            ".iram0.text": 105599,
+            ".iram0.vectors": 1028,
+            ".rtc.force_slow": 32
+          },
+          "rtc_sections": {
+            ".rtc.force_slow": 32,
+            ".rtc_reserved": 24
+          },
+          "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+          "size_tool_image_bytes": 1009395,
+          "stack_peak_bytes": null,
+          "stack_reservation_bytes": null
+        }
+      },
+      "project": "provision.json",
+      "scope": "QEMU console observation only"
+    },
+    "ethernet": {
+      "linked": [
+        "400103b0 T esp_eth_mac_new_esp32",
+        "40012894 T esp_eth_phy_new_ip101",
+        "4000d342 T esp_eth_start",
+        "4000caae T xp_idf_emac_init"
+      ],
+      "model": null,
+      "image": {
+        "target": "esp32p4-idf",
+        "board": "esp32-p4-function-ev-board",
+        "revision": "v1.4",
+        "module": null,
+        "configuration": "7dedff4e7fabcc2f4dc3be35d46821380518dd0410c5ed6afe93a82ae4ae1fc7",
+        "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "compiler": {
+          "runtime": {
+            "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+            "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+            "libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          },
+          "sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+          "version": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0"
+        },
+        "toolchain": {
+          "definition_sha256": "4663bf2f8ef1f650d3d1e641d029e0336753d9aea8e6ef5643048b8095d2fb49",
+          "license": "GPL-3.0-with-GCC-exception",
+          "machine": "riscv32-esp-elf",
+          "manifest_sha256": "799bf92db9d1f1d584ed8afe8d98ca4bda49dad3796fdd0516b4c8d62e818a09",
+          "prefix": "riscv32-esp-elf-",
+          "version": "esp-14.2.0_20260121"
+        },
+        "level": "build",
+        "files": {
+          "app.bin": "fe0dcae80049efdd7e40b560df096444b991e01b810a3334864c315b66740f6b",
+          "app.elf": "ce5d3aea2024ec20995567cdb3feaaf60cf90d1720029e607dd5cb93aa419fa8",
+          "bootloader.bin": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b",
+          "build-ir.json": "c1e616dbb57cf94b51882c2cd19aa192a2f70912dfe6c5b348c8864827730ab2",
+          "composition.json": "c1e616dbb57cf94b51882c2cd19aa192a2f70912dfe6c5b348c8864827730ab2",
+          "flash-plan.json": "d3759880f508bd38b925492290ee33d9441fcf5f1b1a60ac1e9554002c8b06aa",
+          "flasher_args.json": "8cf90903c6dc4a0696df58b5454119b73c4d3de483a3e69a094b6070a3aa0eaf",
+          "link.map": "2b5861cf134badbd04b050b601a3fc88821f370eecbffc9096e643fba1679f02",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "27f468500558b3cd14d12fb1a2198512f7bc39866b42cc0ee200f956bac537fc",
+          "resources.json": "b5b399a022a7b53d4d87f3bc0b9153f0d041b11cfdf29a4264cfb5e32018a6d7",
+          "sdkconfig": "7dedff4e7fabcc2f4dc3be35d46821380518dd0410c5ed6afe93a82ae4ae1fc7",
+          "manifest.json": "6dcca9267c90dfdc56566473705d032e89da0bb98eaf442883bb2795407bde25"
+        },
+        "usage": {
+          "application_bytes": 394976,
+          "banks": {
+            "DIRAM": {
+              "free": 493110,
+              "name": "DIRAM",
+              "parts": {
+                ".bss": {
+                  "size": 8616
+                },
+                ".data": {
+                  "size": 8236
+                },
+                ".text": {
+                  "size": 66502
+                }
+              },
+              "total": 576464,
+              "used": 83354
+            },
+            "Flash": {
+              "free": 0,
+              "name": "Flash",
+              "parts": {
+                ".appdesc": {
+                  "size": 256
+                },
+                ".init_array": {
+                  "size": 248
+                },
+                ".rodata": {
+                  "size": 70424
+                },
+                ".text": {
+                  "size": 249044
+                }
+              },
+              "total": 0,
+              "used": 319972
+            },
+            "HP core RAM": {
+              "free": 8040,
+              "name": "HP core RAM",
+              "parts": {
+                ".data": {
+                  "size": 60
+                },
+                ".text": {
+                  "size": 92
+                }
+              },
+              "total": 8192,
+              "used": 152
+            },
+            "LP RAM": {
+              "free": 32744,
+              "name": "LP RAM",
+              "parts": {
+                ".rtc_reserved": {
+                  "size": 24
+                }
+              },
+              "total": 32768,
+              "used": 24
+            }
+          },
+          "flash_bytes": 420576,
+          "flash_capacity_bytes": 16777216,
+          "heap_peak_bytes": null,
+          "heap_reservation_bytes": null,
+          "initialized_ram_copy_bytes": 8236,
+          "internal_ram_bytes": 83354,
+          "main_task_stack_bytes": 3584,
+          "partition_reserved_bytes": 1077248,
+          "partitions": [
+            {
+              "bytes": 24576,
+              "flags": 0,
+              "name": "nvs",
+              "offset": 36864,
+              "subtype": 2,
+              "type": 1
+            },
+            {
+              "bytes": 4096,
+              "flags": 0,
+              "name": "phy_init",
+              "offset": 61440,
+              "subtype": 1,
+              "type": 1
+            },
+            {
+              "bytes": 1048576,
+              "flags": 0,
+              "name": "factory",
+              "offset": 65536,
+              "subtype": 0,
+              "type": 0
+            }
+          ],
+          "physical_bank_accounting": "esp-idf-size (merged aliases)",
+          "psram_bytes": 33554432,
+          "psram_enabled": false,
+          "ram_code_copy_bytes": 66502,
+          "ram_load_bytes": 74738,
+          "ram_load_segments": {
+            ".dram0.data": 8236,
+            ".iram0.text": 66502
+          },
+          "rtc_sections": {
+            ".rtc.text": 104,
+            ".rtc_reserved": 24
+          },
+          "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+          "size_tool_image_bytes": 394614,
+          "stack_peak_bytes": null,
+          "stack_reservation_bytes": null
+        }
+      },
+      "project": "ethernet.json",
+      "scope": "Build and symbol table"
+    },
+    "network": {
+      "linked": [
+        "4200adf8 T xp_idf_network_datagram",
+        "4200ad94 T xp_idf_network_publish",
+        "4200aac4 T xp_idf_network_start",
+        "4200ac9c T xp_idf_network_step",
+        "4200aa04 T xp_idf_network_stop"
+      ],
+      "model": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Network lifecycle PASS"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "image": {
+        "target": "esp32s3-idf55",
+        "board": "esp32-s3-devkitc-1",
+        "revision": "v1.1",
+        "module": "esp32-s3-wroom-1-n8r8",
+        "configuration": "ea423fb407a4d6bfa9e137e3c42d1316c63d1c5b4b04bd8a73b4a93fc5218a0c",
+        "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "compiler": {
+          "runtime": {
+            "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+            "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+            "libdl.so.2": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872",
+            "libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+            "libpthread.so.0": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500",
+            "librt.so.1": "7b7b84d1aedda0e0b2bdfc68844362782132180b8f02be1300e21e77572e514b"
+          },
+          "sha256": "004e294577ab054218508eaba90f92f9c2d504217ba6b78ecbd1d81f58f6ae73",
+          "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0"
+        },
+        "toolchain": {
+          "definition_sha256": "25323260dee4df19e35d9aed84bacdd71bb46df9165c286d060dceaa6368ac02",
+          "license": "GPL-3.0-with-GCC-exception",
+          "machine": "xtensa-esp-elf",
+          "manifest_sha256": "799bf92db9d1f1d584ed8afe8d98ca4bda49dad3796fdd0516b4c8d62e818a09",
+          "prefix": "xtensa-esp32s3-elf-",
+          "version": "esp-14.2.0_20260121"
+        },
+        "level": "model",
+        "files": {
+          "app.bin": "e70298ac1e469eb6315b585e7e3e120a8826639dfb35b09a71d98aaa81a5ca62",
+          "app.elf": "5a4d1e4280b5431cbe2adba984ce0c09657545594875d3b397323faeed867c70",
+          "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+          "build-ir.json": "0540af947529b64789ac56b5e647862e6d93d9e27310372160da69a63fea553a",
+          "composition.json": "0540af947529b64789ac56b5e647862e6d93d9e27310372160da69a63fea553a",
+          "flash-plan.json": "a73435eec364e5a9cf748ee0e0213c2b96f8fe10cd6a720ece81c1a49eb9899c",
+          "flasher_args.json": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe",
+          "link.map": "069bc4aa150a4c2abfffc4d3ddc6a923ae60c597f8838bc23d4aebaec6da909c",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "17564a0a052c7147249d8f56375e28d09635671dd35547ea0c22e07075c5b74f",
+          "resources.json": "0e76d65b43bb2d7fd998aec0ee5ac086ea7ae44478d8a4f409996eff8e25924e",
+          "sdkconfig": "ea423fb407a4d6bfa9e137e3c42d1316c63d1c5b4b04bd8a73b4a93fc5218a0c",
+          "test-result.json": "95217c6566d19b4169fbb4361290acf35c31fe7dd8c4046f54d97572a133dc8a",
+          "manifest.json": "0b3a4807ae2372bef5ab8521c7da982f4c16ea718ba1a8426d08f8d165c72770"
+        },
+        "usage": {
+          "application_bytes": 872064,
+          "banks": {
+            "DIRAM": {
+              "free": 237741,
+              "name": "DIRAM",
+              "parts": {
+                ".bss": {
+                  "size": 17408
+                },
+                ".data": {
+                  "size": 19476
+                },
+                ".text": {
+                  "size": 67135
+                }
+              },
+              "total": 341760,
+              "used": 104019
+            },
+            "Flash Code": {
+              "free": 0,
+              "name": "Flash Code",
+              "parts": {
+                ".text": {
+                  "size": 582436
+                }
+              },
+              "total": 0,
+              "used": 582436
+            },
+            "Flash Data": {
+              "free": 0,
+              "name": "Flash Data",
+              "parts": {
+                ".appdesc": {
+                  "size": 256
+                },
+                ".rodata": {
+                  "size": 186236
+                }
+              },
+              "total": 0,
+              "used": 186492
+            },
+            "IRAM": {
+              "free": 0,
+              "name": "IRAM",
+              "parts": {
+                ".text": {
+                  "size": 15356
+                },
+                ".vectors": {
+                  "size": 1028
+                }
+              },
+              "total": 16384,
+              "used": 16384
+            },
+            "RTC FAST": {
+              "free": 8168,
+              "name": "RTC FAST",
+              "parts": {
+                ".rtc_reserved": {
+                  "size": 24
+                }
+              },
+              "total": 8192,
+              "used": 24
+            },
+            "RTC SLOW": {
+              "free": 8160,
+              "name": "RTC SLOW",
+              "parts": {
+                ".force_slow": {
+                  "size": 32
+                }
+              },
+              "total": 8192,
+              "used": 32
+            }
+          },
+          "flash_bytes": 895552,
+          "flash_capacity_bytes": 8388608,
+          "heap_peak_bytes": null,
+          "heap_reservation_bytes": null,
+          "initialized_ram_copy_bytes": 19508,
+          "internal_ram_bytes": 120403,
+          "main_task_stack_bytes": 8192,
+          "partition_reserved_bytes": 1077248,
+          "partitions": [
+            {
+              "bytes": 24576,
+              "flags": 0,
+              "name": "nvs",
+              "offset": 36864,
+              "subtype": 2,
+              "type": 1
+            },
+            {
+              "bytes": 4096,
+              "flags": 0,
+              "name": "phy_init",
+              "offset": 61440,
+              "subtype": 1,
+              "type": 1
+            },
+            {
+              "bytes": 1048576,
+              "flags": 0,
+              "name": "factory",
+              "offset": 65536,
+              "subtype": 0,
+              "type": 0
+            }
+          ],
+          "physical_bank_accounting": "esp-idf-size (merged aliases)",
+          "psram_bytes": 8388608,
+          "psram_enabled": false,
+          "ram_code_copy_bytes": 83519,
+          "ram_load_bytes": 103027,
+          "ram_load_segments": {
+            ".dram0.data": 19476,
+            ".iram0.text": 82491,
+            ".iram0.vectors": 1028,
+            ".rtc.force_slow": 32
+          },
+          "rtc_sections": {
+            ".rtc.force_slow": 32,
+            ".rtc_reserved": 24
+          },
+          "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+          "size_tool_image_bytes": 871955,
+          "stack_peak_bytes": null,
+          "stack_reservation_bytes": null
+        }
+      },
+      "project": "tests/network.json",
+      "scope": "QEMU console observation only"
+    },
+    "thread": {
+      "linked": [
+        "42013458 T esp_openthread_auto_start",
+        "4201390e T esp_openthread_start",
+        "4201650e T otDatasetParseTlvs",
+        "420166f4 T otThreadSetEnabled"
+      ],
+      "model": null,
+      "image": {
+        "target": "esp32h2-idf",
+        "board": "esp32-h2-devkitm-1",
+        "revision": "v1.3",
+        "module": "esp32-h2-mini-1-h4s",
+        "configuration": "5484b8788aeecb72d6cf4c7e1650f4325b12f20f548f6a077f77a58d2a43df9c",
+        "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "compiler": {
+          "runtime": {
+            "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+            "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+            "libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          },
+          "sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+          "version": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0"
+        },
+        "toolchain": {
+          "definition_sha256": "4663bf2f8ef1f650d3d1e641d029e0336753d9aea8e6ef5643048b8095d2fb49",
+          "license": "GPL-3.0-with-GCC-exception",
+          "machine": "riscv32-esp-elf",
+          "manifest_sha256": "799bf92db9d1f1d584ed8afe8d98ca4bda49dad3796fdd0516b4c8d62e818a09",
+          "prefix": "riscv32-esp-elf-",
+          "version": "esp-14.2.0_20260121"
+        },
+        "level": "build",
+        "files": {
+          "app.bin": "b027a2061cd74a651a9df7c82422f5f842f80d24ea38c64e21657992953bc6f6",
+          "app.elf": "5555ae1edc05c460b3b2e0bcdae560ab7215a63f831d023830d7224d93987baa",
+          "bootloader.bin": "93864992321c8d209d0759f3bf4943f91f152925c0da7c27cea766bddbed8047",
+          "build-ir.json": "ed973b309d1262a126f8b2a7f0482d20de64fa484750fc4dffc1aa4f0c3c3dfd",
+          "composition.json": "ed973b309d1262a126f8b2a7f0482d20de64fa484750fc4dffc1aa4f0c3c3dfd",
+          "flash-plan.json": "24526977c08204de03941cc8a8f1277fd42c0d32ade463c8a80e26500c64254f",
+          "flasher_args.json": "b9715abe37f3f14ecb5bf41026644b068c6e8ee6f8aa7837cceb1401bf061b35",
+          "link.map": "b045ac0293408d93f27bcebaddc455922187dc708ebc6da15923cb2cb6e13c04",
+          "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "partition-table.bin": "ad8323e3afd64387f9d0bdaf745a99b2ab51439f6dfafe23fb57a3e831de890c",
+          "platform.lock": "21490888e032ee738763bb4542d61894f3cc8584f2900434e5cd3383caa27710",
+          "resources.json": "fc30afa2b7a85b2d9d6439e142a2fed20ffd52b1ebd7b443ebc58cdcf3a5af6a",
+          "sdkconfig": "5484b8788aeecb72d6cf4c7e1650f4325b12f20f548f6a077f77a58d2a43df9c",
+          "manifest.json": "35ad9ea52b5f9115b5b50c04f460afa196d511eed3c9284e85e3fc550ac4086b"
+        },
+        "usage": {
+          "application_bytes": 687120,
+          "banks": {
+            "DIRAM": {
+              "free": 163950,
+              "name": "DIRAM",
+              "parts": {
+                ".bss": {
+                  "size": 32704
+                },
+                ".data": {
+                  "size": 8640
+                },
+                ".text": {
+                  "size": 52706
+                }
+              },
+              "total": 258000,
+              "used": 94050
+            },
+            "Flash Code": {
+              "free": 0,
+              "name": "Flash Code",
+              "parts": {
+                ".appdesc": {
+                  "size": 256
+                },
+                ".init_array": {
+                  "size": 240
+                },
+                ".rodata": {
+                  "size": 99760
+                },
+                ".text": {
+                  "size": 525412
+                }
+              },
+              "total": 0,
+              "used": 625668
+            },
+            "LP SRAM": {
+              "free": 4072,
+              "name": "LP SRAM",
+              "parts": {
+                ".rtc_reserved": {
+                  "size": 24
+                }
+              },
+              "total": 4096,
+              "used": 24
+            }
+          },
+          "flash_bytes": 719840,
+          "flash_capacity_bytes": 4194304,
+          "heap_peak_bytes": null,
+          "heap_reservation_bytes": null,
+          "initialized_ram_copy_bytes": 8640,
+          "internal_ram_bytes": 94050,
+          "main_task_stack_bytes": 6144,
+          "partition_reserved_bytes": 4009984,
+          "partitions": [
+            {
+              "bytes": 65536,
+              "flags": 0,
+              "name": "nvs",
+              "offset": 36864,
+              "subtype": 2,
+              "type": 1
+            },
+            {
+              "bytes": 8192,
+              "flags": 0,
+              "name": "otadata",
+              "offset": 102400,
+              "subtype": 0,
+              "type": 1
+            },
+            {
+              "bytes": 4096,
+              "flags": 0,
+              "name": "phy_init",
+              "offset": 110592,
+              "subtype": 1,
+              "type": 1
+            },
+            {
+              "bytes": 1966080,
+              "flags": 0,
+              "name": "ota_0",
+              "offset": 131072,
+              "subtype": 16,
+              "type": 0
+            },
+            {
+              "bytes": 1966080,
+              "flags": 0,
+              "name": "ota_1",
+              "offset": 2097152,
+              "subtype": 17,
+              "type": 0
+            }
+          ],
+          "physical_bank_accounting": "esp-idf-size (merged aliases)",
+          "psram_bytes": 0,
+          "psram_enabled": false,
+          "ram_code_copy_bytes": 52706,
+          "ram_load_bytes": 61346,
+          "ram_load_segments": {
+            ".dram0.data": 8640,
+            ".iram0.text": 52706
+          },
+          "rtc_sections": {
+            ".rtc_reserved": 24
+          },
+          "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+          "size_tool_image_bytes": 686774,
+          "stack_peak_bytes": null,
+          "stack_reservation_bytes": null
+        }
+      },
+      "project": "thread.json",
+      "scope": "Build and symbol table"
+    }
+  },
+  "failures": {}
+}

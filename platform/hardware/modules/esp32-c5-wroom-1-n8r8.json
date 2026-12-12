@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "module",
+  "id": "esp32-c5-wroom-1-n8r8",
+  "part": "../parts/esp32-c5hr8.json",
+  "clocks": {"xtal": 48000000},
+  "storage": {"flash_bytes": 8388608, "psram_bytes": 8388608, "psram_mode": "quad"},
+  "antenna": "pcb",
+  "pins": [
+    "gpio.GPIO0",
+    "gpio.GPIO1",
+    "gpio.GPIO2",
+    "gpio.GPIO3",
+    "gpio.GPIO4",
+    "gpio.GPIO5",
+    "gpio.GPIO6",
+    "gpio.GPIO7",
+    "gpio.GPIO8",
+    "gpio.GPIO9",
+    "gpio.GPIO10",
+    "gpio.GPIO11",
+    "gpio.GPIO12",
+    "gpio.GPIO13",
+    "gpio.GPIO14",
+    "gpio.GPIO15",
+    "gpio.GPIO23",
+    "gpio.GPIO24",
+    "gpio.GPIO25",
+    "gpio.GPIO26",
+    "gpio.GPIO27",
+    "gpio.GPIO28"
+  ],
+  "reserved": {
+    "flash": ["gpio.GPIO16", "gpio.GPIO17", "gpio.GPIO18", "gpio.GPIO20", "gpio.GPIO21", "gpio.GPIO22"],
+    "psram": ["gpio.GPIO15"]
+  }
+}

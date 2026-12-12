@@ -1,0 +1,253 @@
+{
+  "agreement": [
+    "A、B 从各自固件生成两套通用资产和两套专项资产，均逐文件比对字节、摘要和文件身份。专项证据归档保留双方原始尝试并按稳定顺序写入。成对输入复验和归档排序不会将 A 的固件用于 B。",
+    "在相同工具配置下比较 SDK、实际有效 Kconfig、Build IR、Lock、ELF、BIN、MAP、资源报告及适用执行。独立 IDF CMake 仓外工程保留两份未处理的 MAP，从实测工程目录和 SDK 位置得到规范值。其余五份独立工程输出直接比较。",
+    "运行时的堆和栈属于本次采样。分别检查单核和双核、重用次数和回收条件，并保留每次未修改的记录。签名 OTA 单列测试身份、签名、载荷及 Flash 各阶段状态。宿主夹具、计时、临时安装位置和临时签名不作为两份无签名交付目录的比较输入。",
+    "托管原生 SDK 与通用重建范围、两个工具环境的差异另见 hosted.json。"
+  ],
+  "attempts": {
+    "bytes": 5486,
+    "location": "handoff",
+    "path": "checks/flagship/comparison.json",
+    "sha256": "07e0dba1870911834ed9166b00fa467649c1c8b71af7b5a0b329281846add8bb"
+  },
+  "command": {
+    "bytes": 9831,
+    "location": "candidate",
+    "path": "engineering/ci/flagship.py",
+    "sha256": "cae0ec6d45ae4db2a1a7ca2d4449bc617dca3b7b7c5b2a9fc0c27cd040dcf7c8"
+  },
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "manifests": {
+    "general": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9",
+    "native": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54"
+  },
+  "matrices": {
+    "family": {
+      "builds_each": 9,
+      "bytes_each": 46308652,
+      "checkouts": [
+        {
+          "bytes": 3384,
+          "location": "handoff",
+          "path": "checks/flagship/A/family/builds.json",
+          "sha256": "79037536b092a3a76a3e1a55256b5c6b3cfd5d4e65f3b97124b3e5a265808b63"
+        },
+        {
+          "bytes": 3389,
+          "location": "handoff",
+          "path": "checks/flagship/B/family/builds.json",
+          "sha256": "b39f5ad6f1079b033dc1d7dd040cfffddf89ef58ac436f9dee70bafd38792d60"
+        }
+      ],
+      "files": 120,
+      "matrix_sha256": "e69b2a194184bd20f42ba9f28ed44e932fb21abb6f0b8b1eabcb181676d5e380",
+      "model_and_host_attempts": 6,
+      "model_targets": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf"
+      ],
+      "models_each": 3,
+      "operations": 18
+    },
+    "gateway": {
+      "builds_each": 10,
+      "bytes_each": 152262806,
+      "checkouts": [
+        {
+          "bytes": 3748,
+          "location": "handoff",
+          "path": "checks/flagship/A/gateway/builds.json",
+          "sha256": "e48b7bcd94b65cbd708eb9d9f3bece5a9b533140292b6f7ace597a3e554e43ad"
+        },
+        {
+          "bytes": 3748,
+          "location": "handoff",
+          "path": "checks/flagship/B/gateway/builds.json",
+          "sha256": "12c89f356adae1081e475011cd0ea0f86bed0a8c38da8d239c955359d7df1092"
+        }
+      ],
+      "files": 137,
+      "matrix_sha256": "6473c04aedcc741eb8ab518c814aa0dc55937215539db0dc6c00385ba4d99028",
+      "model_and_host_attempts": 8,
+      "model_targets": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf"
+      ],
+      "models_each": 3,
+      "operations": 20
+    }
+  },
+  "outputs": {
+    "general": [
+      {
+        "bytes": 902,
+        "location": "handoff",
+        "path": "general/SHA256SUMS",
+        "sha256": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9"
+      },
+      {
+        "bytes": 1300,
+        "location": "handoff",
+        "path": "general/qualification.json",
+        "sha256": "f0bfb7066b1da80c4b97106ba815999376effc3d94ec7415f430e965f9e596d6"
+      },
+      {
+        "bytes": 3031,
+        "location": "handoff",
+        "path": "general/release-notes.md",
+        "sha256": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5"
+      },
+      {
+        "bytes": 627227,
+        "location": "handoff",
+        "path": "general/robot-lab-0.3.1.zip",
+        "sha256": "b7f7c6bda7eb01c51fb9ac5229cdadb910d9a34231a0e5e39eb311e01a107827"
+      },
+      {
+        "bytes": 9267,
+        "location": "handoff",
+        "path": "general/support-matrix.json",
+        "sha256": "2bb99c6c0501f79941c238ec066bb0003a6f0e8eb17897222e7445c78d48ecfd"
+      },
+      {
+        "bytes": 2845682,
+        "location": "handoff",
+        "path": "general/xplat-platform-0.6.0.tar.gz",
+        "sha256": "b2aaad40087bc102aa6e8c4e6400863e87e5549118f58d469fd4f95e90361988"
+      },
+      {
+        "bytes": 22628,
+        "location": "handoff",
+        "path": "general/xplat-sdk-0.6.0.tar.gz",
+        "sha256": "55235ade3a81869b325a8833a23a08de76f3085be713846a083006c0915b7c88"
+      },
+      {
+        "bytes": 168320,
+        "location": "handoff",
+        "path": "general/xplat-v0.6.0-verification.zip",
+        "sha256": "25bb5fa89b0e00337e08fd5bdb661faead8adf58a3716af9af6dfb3069eea6bb"
+      },
+      {
+        "bytes": 1386694,
+        "location": "handoff",
+        "path": "general/xplat-v0.6.0.spdx.json",
+        "sha256": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95"
+      },
+      {
+        "bytes": 3206084,
+        "location": "handoff",
+        "path": "general/xplat_engine-0.6.0-py3-none-any.whl",
+        "sha256": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb"
+      },
+      {
+        "bytes": 2995063,
+        "location": "handoff",
+        "path": "general/xplat_engine-0.6.0.tar.gz",
+        "sha256": "2dc96b1ee9f788cf3f9e75f9a19004db5c5e0471e48d9facbc1bf0816a13361e"
+      }
+    ],
+    "native": [
+      {
+        "bytes": 568,
+        "location": "handoff",
+        "path": "native/SHA256SUMS",
+        "sha256": "6ad310e63c321e6615020b2b3d0d236c41f0506c883bf47162c3b0b6a1dfae54"
+      },
+      {
+        "bytes": 19358847,
+        "location": "handoff",
+        "path": "native/esp-robot-gateway-0.6.0.zip",
+        "sha256": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361"
+      },
+      {
+        "bytes": 58119,
+        "location": "handoff",
+        "path": "native/xplat-esp-evidence-0.6.0.zip",
+        "sha256": "95388f83da982fa64c3dfb569657650d474a3640be86a6c4c1277180c4342e32"
+      },
+      {
+        "bytes": 52717506,
+        "location": "handoff",
+        "path": "native/xplat-esp-firmware-0.6.0.zip",
+        "sha256": "2a1d60c42f2a8ccc15b9fc0fb87e2cd37af1ece1d7b3b67f01db3d1b44834e6b"
+      },
+      {
+        "bytes": 20846,
+        "location": "handoff",
+        "path": "native/xplat-idf-sdk-0.6.0.zip",
+        "sha256": "616170ea2265e7935f06f02ffb2e63460a66f73971bd3a75ce71c1bac618a40d"
+      },
+      {
+        "bytes": 20550,
+        "location": "handoff",
+        "path": "native/xplat-managed-recovery-0.6.0.zip",
+        "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c"
+      },
+      {
+        "bytes": 372040,
+        "location": "handoff",
+        "path": "native/xplat-native-0.6.0.spdx.json",
+        "sha256": "3a17ebbff095031dd90a5b85f9716937ee607550fbfc8938cd966d58170c2f81"
+      }
+    ]
+  },
+  "physical_runs": 0,
+  "raw_comparison": {
+    "bytes": 8289,
+    "location": "handoff",
+    "path": "checks/legacy/comparison8.json",
+    "sha256": "dafa59dfbd9c57139419106be43cf36c6ac4fcffb942f8e7123b5ae4c718b407"
+  },
+  "scope": "Linux x86-64，同一宿主两套独立检出和输出。各自安装本轮从 sdist 生成的 Wheel，使用相同的锁定 SDK、编译器及只读依赖输入。没有共享已编译的目标固件。",
+  "seconds": {
+    "A": {
+      "component": 111.413,
+      "family": 955.263,
+      "gateway": 2452.879,
+      "joint": 21.375,
+      "managed": 377.284,
+      "product": 577.624,
+      "runtime": 225.711,
+      "setup": 15.338
+    },
+    "B": {
+      "component": 196.885,
+      "family": 1164.045,
+      "gateway": 2640.022,
+      "joint": 21.162,
+      "managed": 416.926,
+      "product": 537.011,
+      "runtime": 197.695,
+      "setup": 8.579
+    }
+  },
+  "spdx": {
+    "general": {
+      "files": 1565,
+      "packages": 168,
+      "record": {
+        "bytes": 1386694,
+        "location": "handoff",
+        "path": "general/xplat-v0.6.0.spdx.json",
+        "sha256": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95"
+      },
+      "relations": 1862
+    },
+    "native": {
+      "files": 386,
+      "packages": 76,
+      "record": {
+        "bytes": 372040,
+        "location": "handoff",
+        "path": "native/xplat-native-0.6.0.spdx.json",
+        "sha256": "3a17ebbff095031dd90a5b85f9716937ee607550fbfc8938cd966d58170c2f81"
+      },
+      "relations": 532
+    }
+  },
+  "timing": "按每个构建步骤实测墙钟时间，包含共享宿主排队及 I/O。两链交错执行，产品与矩阵有重叠，不将各项相加作为总耗时。",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

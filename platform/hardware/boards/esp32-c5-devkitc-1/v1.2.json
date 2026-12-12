@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "esp32-c5-devkitc-1",
+  "revision": "v1.2",
+  "module": "../../modules/esp32-c5-wroom-1-n8r8.json",
+  "clocks": {"apb": 40000000},
+  "connectors": {
+    "j1": {
+      "3": "gpio.GPIO2",
+      "4": "gpio.GPIO3",
+      "5": "gpio.GPIO0",
+      "6": "gpio.GPIO1",
+      "7": "gpio.GPIO6",
+      "8": "gpio.GPIO7",
+      "9": "gpio.GPIO8",
+      "10": "gpio.GPIO9",
+      "11": "gpio.GPIO10",
+      "12": "gpio.GPIO26",
+      "13": "gpio.GPIO25"
+    },
+    "j3": {
+      "2": "gpio.GPIO11",
+      "3": "gpio.GPIO12",
+      "4": "gpio.GPIO24",
+      "5": "gpio.GPIO23",
+      "6": "gpio.GPIO15",
+      "7": "gpio.GPIO27",
+      "8": "gpio.GPIO4",
+      "9": "gpio.GPIO5",
+      "11": "gpio.GPIO28",
+      "13": "gpio.GPIO14",
+      "14": "gpio.GPIO13"
+    }
+  },
+  "reserved": {
+    "jtag": ["gpio.GPIO2", "gpio.GPIO3", "gpio.GPIO4", "gpio.GPIO5"],
+    "usb": ["gpio.GPIO13", "gpio.GPIO14"],
+    "rgb": ["gpio.GPIO27"]
+  },
+  "console": "console",
+  "routes": {
+    "console": {"instance": "uart.UART0", "pins": {"tx": "gpio.GPIO11", "rx": "gpio.GPIO12"}, "function": 0},
+    "uart1": {"instance": "uart.UART1", "pins": {"tx": "gpio.GPIO23", "rx": "gpio.GPIO24"}, "function": 1},
+    "gpio1": {"instance": "gpio.GPIO0", "pins": {"io": "gpio.GPIO0"}, "function": 1},
+    "gpio2": {"instance": "gpio.GPIO1", "pins": {"io": "gpio.GPIO1"}, "function": 1},
+    "i2c0": {"instance": "i2c.I2C0", "pins": {"sda": "gpio.GPIO8", "scl": "gpio.GPIO9"}, "function": 1},
+    "spi2": {
+      "instance": "spi.SPI2",
+      "pins": {"mosi": "gpio.GPIO0", "miso": "gpio.GPIO1", "sclk": "gpio.GPIO6", "cs": "gpio.GPIO10"},
+      "function": 1
+    },
+    "pwm0": {"instance": "pwm.LEDC0", "pins": {"out": "gpio.GPIO6"}, "function": 1}
+  }
+}

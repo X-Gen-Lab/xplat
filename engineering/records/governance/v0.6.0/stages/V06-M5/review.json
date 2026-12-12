@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "device_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Runtime'\"'\"', '\"'\"'Device'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/device.json | sha256sum",
+      "observed": "独立复测主机并发、超时、ISR 边界及错误语义，重跑 77 条 ASan/UBSan 受控故障，核对多实例、隔离与驱动恢复。核验 S3、P4 链接符号和能力限制，C3 与 S3 模型各复用 32 轮后堆恢复，保留 S3 两次最低堆的 16 字节差异。未实测外设信号及硬实时。",
+      "evidence": "engineering/records/v0.6.0/closure/device.json",
+      "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+    }
+  ]
+}

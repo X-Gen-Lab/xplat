@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "component_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I -B \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-consumers.py\" component\npython3 -I -B \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-consumers.py\" managed\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/standalone.sh\" esp32 esp32s3\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/full-cli.py\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。正式组件 ZIP 的 36 成员经独立核验。C3 两端裸 CMake 结果相符，额外在独立空目录导入 ESP32 和 S3，复核四个符号、BIN 芯片 ID 和内嵌 ELF 摘要。QR 与触摸组件缓存逐文件恢复并在 C3 模型消费。严格回归覆盖公共与私有边界及真实依赖，缺 PyYAML 或 IDF Python 组件时依诊断恢复。",
+      "evidence": "engineering/records/v0.6.0/closure/component.json",
+      "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+    }
+  ]
+}

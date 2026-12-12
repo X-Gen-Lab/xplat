@@ -4,10 +4,6 @@
   "id": "xtensa-lx7",
   "c_byte_bits": 8,
   "endianness": "little",
-  "address_spaces": [
-    "unified"
-  ],
-  "capabilities": {
-    "atomic_64": false
-  }
+  "address_spaces": ["unified"],
+  "capabilities": {"atomic_64": false, "isa": "xtensa-lx7"}
 }

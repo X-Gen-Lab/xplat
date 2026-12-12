@@ -1,0 +1,228 @@
+{
+  "boundary": [
+    "三项锁定消费共 13 个源文件。XLink Compact 的锁固定为 4.0.0，所用五个文件与采样的 5.0.0 相同。没有更换锁，未扩大公开接口或许可。XLink 的许可保持 NOASSERTION。",
+    "Nexus CRC 和 Compact 编解码均有 Linux 消费者实际调用。Universal Boot Tools 产生并核对应用和恢复镜像。Universal Boot Host 分别触发确认和回滚，回滚返回 1 符合该负例的契约。两次底层操作结束后均回到 IDLE。",
+    "UFF 为原生文件模型，ESP 设备侧使用单独的 IDF OTA Provider 和 QEMU 持久介质。本轮未进行实体远程更新。"
+  ],
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "compact": {
+    "elf_sha256": "03c45643ec01e4337f208272d2736a5b2496300917dfb65dcde4d79abe750c82",
+    "sample": {
+      "boot": 17,
+      "flags": 0,
+      "node": 2,
+      "sequence": 16909060,
+      "value": 65336
+    },
+    "symbols": [
+      "nx_crc_update",
+      "xlink_compact_decode",
+      "xplat_checksum_crc16_update",
+      "xplat_velocity_decode"
+    ]
+  },
+  "components": {
+    "nexus.algorithms.crc": {
+      "component_version": "0.3.0",
+      "file_sha256": {
+        "LICENSE": "b7152bd37691794b676615577f8c2b292288fa0691159c1e04f129e07f322913",
+        "include/nexus/algorithms/crc.h": "a41de86208c4624c09340dbc4dfffd9c72b3a1a99eb28346464d7486db70dc5a",
+        "include/nexus/core/status.h": "2aed38f391159a2bfb32f475c81967e3eec01beedde97b33a276ee0dd85d32fd",
+        "src/crc.c": "ec98fdc4ca344406d6bb6e00f81c59387ac7b212cd97a30fc20e085a9d90f430"
+      },
+      "inspected": "8b4f02e2148182da67cd1b037222ce8b9206484e",
+      "inspected_version": "0.2.1",
+      "license": "MIT",
+      "repository": "X-Gen-Lab/nexus",
+      "revision": "8b4f02e2148182da67cd1b037222ce8b9206484e",
+      "upstream_version": "0.2.1"
+    },
+    "universalboot.image": {
+      "component_version": "0.3.0",
+      "file_sha256": {
+        "LICENSE": "520bdc4e06a0f283521b77dc34811baed052ae31f717a3bb62e742d3c93336e6",
+        "VERSION": "716bf12bab16380fee453f79b476edef39c14ebb81334085d08eb88549c8489f",
+        "pyproject.toml": "5d01bc12b9dd6bfa678dd9e2fa7d292cf3eeab7bd97a1a9fa5abb791d4bbe59e",
+        "uff_image.py": "06664c0ecde24d1c218263b395afef0643fa90113afc265c51c8eb088d605563"
+      },
+      "inspected": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b",
+      "inspected_version": "1.0.0-rc.5",
+      "license": "MIT",
+      "repository": "X-Gen-Lab/universal-boot-tools",
+      "revision": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b",
+      "upstream_version": "1.0.0-rc.5"
+    },
+    "xlink.compact": {
+      "component_version": "0.3.0",
+      "file_sha256": {
+        "include/xlink/base/status.h": "f30da1dca46fed539376f703575df834b32f099fa66983d8bc729f3b1ae18b76",
+        "include/xlink/codec/compact.h": "0e9a005663e5726e337210154e866727c78bf5c42f7d6047e4161842ef6bd10b",
+        "src/codec/bytes.h": "2a3f659e50db83a56989a69ab9f135e81cd21dd0d9714b15208a299cefe97b81",
+        "src/codec/compact/sample.c": "915255e0a431531d5e4e419e42f705216602c9190144678283c5e6b581afa217",
+        "src/codec/compact/sample_internal.h": "cc8fc45ca8ba7b5e295514829c7dd7aebf054c447bf14b05c4fd397c7f86035e"
+      },
+      "inspected": "a4dbed56d1d3559f3f6c1e10382632be769bdf80",
+      "inspected_version": "5.0.0",
+      "license": "NOASSERTION",
+      "repository": "X-Gen-Lab/xgen-link",
+      "revision": "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f",
+      "upstream_version": "4.0.0"
+    }
+  },
+  "execution": {
+    "bytes": 1927,
+    "location": "handoff",
+    "path": "checks/systems/gateway/host/acceptance.json",
+    "sha256": "549aea4645e21dc91dea621e92f5c7bc18095f8a38efa23b4000e7bee25b4085"
+  },
+  "independent_check": {
+    "bytes": 21537,
+    "location": "handoff",
+    "path": "checks/systems/gateway/host/review.json",
+    "sha256": "562ee967abb26fe2884abe56a32ce561de1e5b6c2c38333d0ca62cd4bc7da49d"
+  },
+  "restored_consumer": {
+    "consumer_elf": "c93f8a776a83cab2b4b7713fdb0dbe802d2fd2d423bbd1a55269000e2f9b3599",
+    "execution": "Linux x86-64",
+    "receipts": {
+      "app": {
+        "authenticated": true,
+        "format": "xplat-universal-boot-receipt-v1",
+        "image_sha256": "86f813dfa8d922df5e5e3259a49a72cac49b1a9145da63eab1202932f5600d00",
+        "manifest": {
+          "component_id": 1,
+          "envelope_size": 512,
+          "hardware_max": 1,
+          "hardware_min": 1,
+          "key_id": 1,
+          "kind": 1,
+          "link_address": 134283776,
+          "manifest_digest": "6d69d8fd48db91ac4a25977335bd4c646dc71f1ebc4d668a6fda4f09f4967126",
+          "minimum_boot": "1.0.0-rc.1",
+          "payload_digest": "f8de7280a66977adfe686874f10b4b5c03c61f221a2ba09dcb98abeff36e863d",
+          "payload_size": 22272,
+          "product_id": 1140,
+          "security_counter": 6,
+          "vendor_id": 1481657428,
+          "version": "1.1.0"
+        },
+        "public_key_sha256": "6040eb6bb8f8861f831a0dc5bcfaf26f08e746f620118554c82bcc02ae724b22",
+        "tools_commit": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b"
+      },
+      "recovery": {
+        "authenticated": true,
+        "format": "xplat-universal-boot-receipt-v1",
+        "image_sha256": "734936dbd516b8f9aeec91087cbe1c7f715462cc0f2a2671f4227ebcf0f9f111",
+        "manifest": {
+          "component_id": 1,
+          "envelope_size": 512,
+          "hardware_max": 1,
+          "hardware_min": 1,
+          "key_id": 1,
+          "kind": 1,
+          "link_address": 134283776,
+          "manifest_digest": "48113d1e00e46f31436c6b0547d04c4f7dfd330bcc2a37abe87a74fd82c38c77",
+          "minimum_boot": "1.0.0-rc.1",
+          "payload_digest": "651758599e58e2333be2796827db4716b7c90d8a55fd7f88e355c5be1ec4eb57",
+          "payload_size": 22280,
+          "product_id": 1140,
+          "security_counter": 7,
+          "vendor_id": 1481657428,
+          "version": "1.1.1"
+        },
+        "public_key_sha256": "6040eb6bb8f8861f831a0dc5bcfaf26f08e746f620118554c82bcc02ae724b22",
+        "tools_commit": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b"
+      }
+    },
+    "schema": 1,
+    "symbols": [
+      "nx_crc_update",
+      "xlink_compact_encode",
+      "xplat_checksum_crc16_update",
+      "xplat_velocity_decode"
+    ]
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "uff": {
+    "archive_sha256": "9faa4d4b1573d5ac97df17284b4057a1b3d3773e13fc8bad4fbd90b402d22ef5",
+    "capabilities": {
+      "max_attempts": 3,
+      "max_chunk": 1024,
+      "max_image": 65536,
+      "preserves_active_during_download": true,
+      "resume": true,
+      "rollback": true,
+      "strategy": "SWAP"
+    },
+    "events": [
+      {
+        "input": "peer",
+        "installed": {
+          "manifest_digest": "8eca693bb2e9e4877c405bb4afc3ad66e30303db0571f4c5d807e96ae2a5e955",
+          "payload_digest": "6b114735c58b817efa1a7e69b0c06f45af0a845d3b4ae32e1decc8e21fda8b2a",
+          "security_counter": 1,
+          "version": "1.0.1"
+        },
+        "returncode": 0,
+        "sha256": "6b114735c58b817efa1a7e69b0c06f45af0a845d3b4ae32e1decc8e21fda8b2a",
+        "state": {
+          "attempts": 1,
+          "committed": 17296,
+          "confirmed_manifest_digest": "8eca693bb2e9e4877c405bb4afc3ad66e30303db0571f4c5d807e96ae2a5e955",
+          "confirmed_slot": "PRIMARY",
+          "download_slot": "SECONDARY",
+          "install_offset": 65536,
+          "last_result": "CONFIRMED",
+          "manifest_digest": "8eca693bb2e9e4877c405bb4afc3ad66e30303db0571f4c5d807e96ae2a5e955",
+          "phase": "IDLE",
+          "received": 17296,
+          "security_floor": 1,
+          "total": 17296,
+          "transaction": 11
+        }
+      },
+      {
+        "input": "gateway",
+        "installed": {
+          "manifest_digest": "8eca693bb2e9e4877c405bb4afc3ad66e30303db0571f4c5d807e96ae2a5e955",
+          "payload_digest": "6b114735c58b817efa1a7e69b0c06f45af0a845d3b4ae32e1decc8e21fda8b2a",
+          "security_counter": 1,
+          "version": "1.0.1"
+        },
+        "returncode": 1,
+        "sha256": "d6fce37b2d18a6258dcd25896e876b95280a626b8d603a3d7a52ef080a314f2b",
+        "state": {
+          "attempts": 1,
+          "committed": 23008,
+          "confirmed_manifest_digest": "8eca693bb2e9e4877c405bb4afc3ad66e30303db0571f4c5d807e96ae2a5e955",
+          "confirmed_slot": "PRIMARY",
+          "download_slot": "SECONDARY",
+          "install_offset": 65536,
+          "last_result": "ROLLED_BACK",
+          "manifest_digest": "ff52b31f3ab4f7f09976d10188975f953660ee451a202b10f24bcff73b4419ed",
+          "phase": "IDLE",
+          "received": 23008,
+          "security_floor": 1,
+          "total": 23008,
+          "transaction": 12
+        }
+      }
+    ],
+    "host": "1.0.0-rc.9",
+    "native_sha256": "20bfb7a4787aac64f308dbd2baa38221db86f29e28b35e4278e3ba123ad03f2b",
+    "scope": "UFF native file model only",
+    "tools": "1.0.0-rc.5"
+  },
+  "upstream": {
+    "bytes": 2853,
+    "location": "handoff",
+    "path": "checks/systems/gateway/host/upstream.json",
+    "sha256": "601ccff004998dd8c6e565f236ba8dae4e4f44646acbf6db23b7e83597c9c99d"
+  },
+  "upstream_lock": {
+    "bytes": 3805,
+    "location": "candidate",
+    "path": "platform/dependencies/upstream.lock.json",
+    "sha256": "7498b9a1492d19940f7f947e4c69959e9fd9d5e88ef5d3c717d13c0b7099bb62"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "开发者观察。原始日志保存在候选证据集中。",
+  "cases": [
+    {
+      "id": "OTA-RETRY",
+      "trigger": "先写完整镜像并故意给出错误摘要，再写入截断镜像",
+      "issue": "局部擦除会保留上一轮签名扇区",
+      "change": "esp_ota_begin 使用 OTA_SIZE_UNKNOWN 擦除整个候选槽位",
+      "source": "platform/providers/native/esp-idf/ota/src/ota.c",
+      "tests": "examples/native/esp32s3-ota/check.py"
+    },
+    {
+      "id": "C2-NANO",
+      "trigger": "在 c9352b1 上使用 IDF 5.5.6 为 esp32c2-idf 构建 esp-family",
+      "issue": "生成 0x18cb0 应用后，未登记的 libc_nano.a 被链接审计拒绝",
+      "change": "08963b6 按 multilib 核对 nano.specs 及对应运行库，独立重建通过"
+    },
+    {
+      "id": "PARTIAL",
+      "trigger": "b23d5c5 中旧的部分硬件清单与纯架构 ABI 细化用例",
+      "issue": "错误要求完整 SoC 或 SDK 所有者",
+      "change": "dffd5cf、566d53b 保持完整装配约束，71 项定向回归通过"
+    },
+    {
+      "id": "RENODE",
+      "trigger": "全量并发交叉编译时执行 tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records",
+      "issue": "负载下超过模型时限",
+      "change": "保留所有断言和超时门槛，隔离执行验证"
+    }
+  ]
+}

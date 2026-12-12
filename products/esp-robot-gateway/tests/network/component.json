@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "check.network",
+  "version": "1.0.0",
+  "sources": ["lifecycle.c"],
+  "headers": [],
+  "dependencies": [],
+  "requires": {"service.idf-network": 1},
+  "provides": {},
+  "uses": ["threads", "heap"],
+  "esp_idf": {
+    "priv_requires": ["esp_event", "esp_netif", "esp_system", "nvs_flash", "freertos"],
+    "defaults": "sdkconfig.defaults"
+  }
+}

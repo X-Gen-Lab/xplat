@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "module",
+  "id": "esp32-c3-mini-1-n4",
+  "part": "../parts/esp32-c3fh4.json",
+  "clocks": {"xtal": 40000000},
+  "storage": {"flash_bytes": 4194304, "psram_bytes": 0},
+  "antenna": "pcb",
+  "pins": [
+    "gpio.GPIO0",
+    "gpio.GPIO1",
+    "gpio.GPIO2",
+    "gpio.GPIO3",
+    "gpio.GPIO4",
+    "gpio.GPIO5",
+    "gpio.GPIO6",
+    "gpio.GPIO7",
+    "gpio.GPIO8",
+    "gpio.GPIO9",
+    "gpio.GPIO10",
+    "gpio.GPIO18",
+    "gpio.GPIO19",
+    "gpio.GPIO20",
+    "gpio.GPIO21"
+  ],
+  "reserved": {
+    "flash": ["gpio.GPIO12", "gpio.GPIO13", "gpio.GPIO14", "gpio.GPIO15", "gpio.GPIO16", "gpio.GPIO17"]
+  }
+}

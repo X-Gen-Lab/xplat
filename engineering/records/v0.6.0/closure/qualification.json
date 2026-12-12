@@ -1,0 +1,415 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "formal_scope": "工程治理的 HIL 和生产晋级门保持 BLOCKED。此表表达本轮独立的软件评估范围，未授予硬件资格或项目发行授权。",
+  "levels": [
+    {
+      "evidence": [
+        {
+          "bytes": 887,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture.json",
+          "sha256": "4264e5c5248023756cfcfdd066a72193bfd6fbe3de9f6a403fd71cf8d99afc95"
+        },
+        {
+          "bytes": 6902,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture-surface.json",
+          "sha256": "4abff864eb48fa16fcf3d7a99f39d0f6d0712604368326acb7ffee0a9a69006f"
+        },
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        }
+      ],
+      "name": "Architecture",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 143262,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/source-inventory.json",
+          "sha256": "afb013b6e2094d103fc5fb15814f8c51ff2b104a875913d4b9d3d196a7e15151"
+        },
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        }
+      ],
+      "name": "Source",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        }
+      ],
+      "name": "Build",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 1215,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/regression.json",
+          "sha256": "3a18bd26aff34480f2d88e7da63274c0b6e041d49b8ea76139ee4caab5fab036"
+        },
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        }
+      ],
+      "name": "Contract",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        }
+      ],
+      "name": "Applicable Model Execution",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 13149,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/supply.json",
+          "sha256": "69b339a234d7461c2e9c4ea37f66cbf11b0b8a6e1ee24445515a5254366a78d6"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        },
+        {
+          "bytes": 129742,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/targets.json",
+          "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+        }
+      ],
+      "name": "Native SDK Integration",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        },
+        {
+          "bytes": 17468,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/station.json",
+          "sha256": "313ea3964781dcb8c5e286f06276f35c970a9d7e6b1e4e36440ca9b1808975fe"
+        }
+      ],
+      "name": "Hardware Catalog Software Validation",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        }
+      ],
+      "name": "Component Ecosystem",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 7581,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/component.json",
+          "sha256": "7339e3226f199de5cca9d51af5a87078e717503b219f6485f05a33ca62b00fb4"
+        }
+      ],
+      "name": "Runtime Software Validation",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 35699,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hardware.json",
+          "sha256": "e8dc1342eb11925ad359abe9ac9b0d920d8ae8c01b3d886467e23df2ca6b0ae1"
+        }
+      ],
+      "name": "Device Software Validation",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "name": "Network Software Validation",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 26423,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/device.json",
+          "sha256": "08b4d3520642cb15c9de4e27bb66b0703441306f4b928b830122fe6293bb60b5"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "name": "OTA Software Validation",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 12965,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/product.json",
+          "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+        },
+        {
+          "bytes": 32411,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/gateway.json",
+          "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+        },
+        {
+          "bytes": 6793,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/legacy.json",
+          "sha256": "a1c258aa1f3036347915f211047a1a5a88659485cc235c72f21710ec43f037e2"
+        }
+      ],
+      "name": "Product Software Integration",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 17709,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/hosted.json",
+          "sha256": "fcc99020a41dae8dede9139c5d27b271e359e29d10df3a411a6791d4c12b5ebc"
+        }
+      ],
+      "name": "Reproducibility",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 8944,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/rebuild.json",
+          "sha256": "5c0826549917e9d6272ea2aaea47670c1cc8c59d9cff64c453d2b37a034a0664"
+        },
+        {
+          "bytes": 143262,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/source-inventory.json",
+          "sha256": "afb013b6e2094d103fc5fb15814f8c51ff2b104a875913d4b9d3d196a7e15151"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "name": "Distribution Integrity",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 1122,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/documentation.json",
+          "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
+        },
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "name": "Documentation",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 21211,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/reviewer.json",
+          "sha256": "901ffee00a5011ea3c24e6a9afe474569b3c385ef532c3c8310448eb9c137a6f"
+        },
+        {
+          "bytes": 154271,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/independent-retests.json",
+          "sha256": "d24830754d2388166feb62a6baec7d792a28c41148ba40963401efb3c7ff2496"
+        }
+      ],
+      "name": "Independent Reviewer",
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 102426,
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/qa.json",
+          "sha256": "3119a93117a5e74f0d8eb8cd8e9795830ecf0c30f1692d8abf1c8472110f26e2"
+        }
+      ],
+      "name": "Independent QA",
+      "status": "PASS"
+    },
+    {
+      "basis": "项目负责人最新范围决定，第 1、23 节。无实板执行和物理资格。",
+      "name": "Physical HIL",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "basis": "项目负责人最新范围决定，第 1、23 节。无实板执行和物理资格。",
+      "name": "Physical Peripheral Behavior",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "basis": "项目负责人最新范围决定，第 1、23 节。无实板执行和物理资格。",
+      "name": "RF Qualification",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "basis": "项目负责人最新范围决定，第 1、23 节。无实板执行和物理资格。",
+      "name": "Physical Power-loss Recovery",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "basis": "项目负责人最新范围决定，第 1、23 节。无实板执行和物理资格。",
+      "name": "Production",
+      "status": "OUT_OF_SCOPE"
+    },
+    {
+      "basis": "项目负责人最新范围决定，第 1、23 节。无实板执行和物理资格。",
+      "name": "Functional Safety Certification",
+      "status": "OUT_OF_SCOPE"
+    },
+    {
+      "basis": "自有代码再分发许可未提供，SUP-04。",
+      "name": "Distribution Authorization",
+      "status": "BLOCKED"
+    },
+    {
+      "basis": "组织尚未完成依赖风险处置，亦无项目负责人最终签收。",
+      "name": "Project Approval",
+      "status": "BLOCKED"
+    },
+    {
+      "basis": "正式晋级资格、仓库规则、发行决定未就绪，SUP-04、05、07 保留。",
+      "name": "Public Release Qualification",
+      "status": "BLOCKED"
+    }
+  ],
+  "physical_runs": 0,
+  "risks_accepted": 0,
+  "software_scope": "v0.6.0 controlled internal software",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

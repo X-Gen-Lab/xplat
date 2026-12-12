@@ -55,6 +55,7 @@ def read_command(command, argv, root):
         parser.add_argument("--require-test", action="store_true", help="require a successful current test of a single image")
         parser.set_defaults(command=command, locked=True)
     args = parser.parse_args(argv)
+    root = root or platform_root()
     try:
         if command == "verify" and args.product:
             if args.project or args.target or args.require_test or not args.archive:
@@ -112,12 +113,16 @@ def _revoke_project_test(path, out):
 
 def project_action(args, root):
     if args.product:
-        if any(getattr(args, field, None) for field in ("project", "target", "profile")):
+        try:
+            if any(getattr(args, field, None) for field in ("project", "target", "profile")):
+                raise ProjectError("--product accepts no single-target or project overrides")
+            root = root or platform_root()
+        except (OSError, ValueError):
             if args.command == "test":
                 from xplat_engine.verification.attempts import revoke_test_outputs
                 from xplat_engine.product import PRODUCT_LOCK_FILE, PRODUCT_PROOF
                 revoke_test_outputs(args.product.resolve(), args.out_dir, PRODUCT_PROOF, PRODUCT_LOCK_FILE)
-            raise ProjectError("--product accepts no single-target or project overrides")
+            raise
         return product_action(args, root)
     path = None
     try:
@@ -125,6 +130,7 @@ def project_action(args, root):
         if path is None:
             raise ProjectError("no project manifest; run from the project directory or select one with --project")
         project = read_object(path)
+        root = root or platform_root()
         if type(project.get("schema")) is int and project["schema"] == 1:
             raise ProjectError("schema 1 projects require the original XPlat v0.4 checkout or installation")
     except (OSError, ValueError):
@@ -138,7 +144,13 @@ def project_action(args, root):
     return run(request, path, root)
 
 
-def dispatch(argv, root):
+def dispatch(argv, root=None):
+    if argv and argv[0] in ("flash", "monitor", "debug"):
+        from xplat_engine.cli import station
+        return station.main(argv[0], argv[1:])
+    if argv[:1] == ["idf"]:
+        from xplat_engine.cli import idf
+        return idf.main(argv[1:], root)
     engineering = ("resolve", "graph", "inspect", "hardware", "component", "verify")
     if argv and argv[0] in engineering:
         return read_command(argv[0], argv[1:], root)
@@ -146,19 +158,32 @@ def dispatch(argv, root):
     if argv and argv[0] in workspace_commands:
         from xplat_engine.cli import workspace
         return workspace.main(argv)
+    if argv[:1] == ["sdk"]:
+        from xplat_engine.cli import native_sdk
+        return native_sdk.main(argv[1:])
     if argv[:1] == ["registry"]:
         from xplat_engine.cli import registry
         return registry.main(argv[1:])
     parser = argparse.ArgumentParser(prog="xplat", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    for operation in ("flash", "monitor", "debug"):
+        commands.add_parser(operation, help=f"plan or run an ESP-IDF {operation} operation")
+    commands.add_parser("idf", help="export or prepare ESP-IDF components")
+    descriptions = {"resolve": "resolve a project into a frozen build plan", "graph": "show component dependencies",
+                    "inspect": "inspect a built image or its memory use", "hardware": "list hardware descriptions",
+                    "component": "list available components", "verify": "verify a built image or product archive",
+                    "configure": "resolve and record the platform lock", "build": "compile and link a project",
+                    "test": "build and run the declared executor", "simulate": "execute a supported software model",
+                    "package": "package a verified project or product"}
     for name in engineering:
-        commands.add_parser(name)
+        commands.add_parser(name, help=descriptions[name])
     for name in workspace_commands:
         commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
                                         "target": "list build targets", "board": "list supported boards"}[name])
+    commands.add_parser("sdk", help="install or verify pinned SDK runtimes")
     commands.add_parser("registry", help="manage the offline component registry")
     for command in ("configure", "build", "test", "simulate", "package"):
-        host = commands.add_parser(command)
+        host = commands.add_parser(command, help=descriptions[command])
         host.add_argument("--project", type=Path)
         if command != "simulate":
             host.add_argument("--product", type=Path)
@@ -176,7 +201,7 @@ def dispatch(argv, root):
 
 def main(argv=None):
     try:
-        return dispatch(sys.argv[1:] if argv is None else argv, platform_root())
+        return dispatch(sys.argv[1:] if argv is None else argv)
     except ExecutionInterrupted as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 128 + error.signum

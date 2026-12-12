@@ -1,0 +1,452 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "observations": {
+    "942020c": {
+      "dispatch": {
+        "archive_count": 5,
+        "hosted_jobs": 7,
+        "matched_outputs": {
+          "inventory_sha256": "e89d981811b8f1af4d9d9ff26d8d4cf6552a575c8f92bb3002a25dadf4a47320",
+          "sha256sums_sha256": "fcdf7f3f112ac17e637904917546eb9b3ad1fe0eb1d88b520c687ae091f13714"
+        },
+        "native": {
+          "esp32s3-idf": {
+            "artifacts": 14,
+            "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+            "config": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+            "elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+            "lock": "15aef38b3b01ebde57575582372e2fbd4f4da73809c4ace4fd09b2182c0ffe06",
+            "model": "esp32s3",
+            "python": "Python 3.12.16",
+            "sdk": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0"
+          },
+          "zephyr-native": {
+            "artifacts": 8,
+            "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "config": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+            "elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "lock": "be4c463ad9b9e13571ad63482187cd98f38c8de0a4f499b90f60b1c34afe9c85",
+            "model": "zephyr-native-sim",
+            "python": "Python 3.12.16",
+            "sdk": "413b789deb391d3a37d06b463288a5fe765ee57e"
+          }
+        },
+        "run_id": 48956599998,
+        "scope": "Evidence for the requested commit only. No release or procurement authority.",
+        "source": "https://github.com/X-Gen-Lab/xplat/actions/runs/48956599998",
+        "source_revision": "942020c4b716bdeb059284fc576e4e3a7263f2c8"
+      },
+      "distinct_dispatch_runner_ids": [
+        1000032093,
+        1000032095,
+        1000032101,
+        1000032103,
+        1000032107,
+        1000032126,
+        1000032239
+      ],
+      "local_sums": "29c4d10e7b7ca3b6586b109134439ff389f1d1ed395a1421a84ded068ef8c6eb",
+      "profile_comparison": {
+        "esp32s3-idf": {
+          "different": {
+            "manifest.json": {
+              "hosted": "302985a5c8c3a985dcefb4d306378206f3a6f70722f0e9aec55e81f2bd2b4df3",
+              "local": "e834e3d031da6700c1c800b8c1fd775c1ffec6bd5e5969637ea9863f35baef5b"
+            },
+            "platform.lock": {
+              "hosted": "15aef38b3b01ebde57575582372e2fbd4f4da73809c4ace4fd09b2182c0ffe06",
+              "local": "43f109a7732258605620bfd296d624772888feba41a56944988e0082fc06e8c0"
+            }
+          },
+          "lock_fields": [
+            "tools"
+          ],
+          "same": [
+            "app.bin",
+            "app.elf",
+            "bootloader.bin",
+            "build-ir.json",
+            "composition.json",
+            "flash-plan.json",
+            "flasher_args.json",
+            "link.map",
+            "partition-table.bin",
+            "resources.json",
+            "sdkconfig",
+            "test-result.json"
+          ],
+          "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+          "tools_differ": [
+            "cc",
+            "cmake",
+            "compiler_runtime",
+            "cxx",
+            "git",
+            "ld",
+            "ninja",
+            "python"
+          ],
+          "versions": {
+            "hosted": {
+              "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+              "git": "git version 2.43.0",
+              "ld": "GNU ld (crosstool-NG esp-14.2.0_20241119) 2.43.1",
+              "python": "Python 3.12.16"
+            },
+            "local": {
+              "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+              "git": "git version 2.56.1",
+              "ld": "GNU ld (crosstool-NG esp-14.2.0_20241119) 2.43.1",
+              "python": "Python 3.12.14"
+            }
+          }
+        },
+        "zephyr-native": {
+          "different": {
+            "app.elf": {
+              "hosted": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+              "local": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479"
+            },
+            "link.map": {
+              "hosted": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+              "local": "3b2cb5c0a8de79c8a7ab2bdf7c438c773f64ed01714da58fc12e57fa53b466d4"
+            },
+            "manifest.json": {
+              "hosted": "494e520c8f0e01e8c1c1830ee6eabd1ce136f1ee5ce0853da641ae58753fba6c",
+              "local": "bfabbf7afedf98061b474540c29d16d9ee72e9f4aa21c4d64f23725249dec677"
+            },
+            "platform.lock": {
+              "hosted": "be4c463ad9b9e13571ad63482187cd98f38c8de0a4f499b90f60b1c34afe9c85",
+              "local": "80dd820cbd03c5aafce495c86cac00e91782d1ae3f6b577924d9d0dbb85b5d0c"
+            },
+            "resources.json": {
+              "hosted": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+              "local": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8"
+            }
+          },
+          "lock_fields": [
+            "tools"
+          ],
+          "same": [
+            "build-ir.json",
+            "composition.json",
+            "test-result.json"
+          ],
+          "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+          "tools_differ": [
+            "cc",
+            "cmake",
+            "compiler_include_dirs",
+            "compiler_programs",
+            "compiler_runtime",
+            "compiler_runtime_files",
+            "cxx",
+            "git",
+            "ld",
+            "make",
+            "ninja",
+            "python"
+          ],
+          "versions": {
+            "hosted": {
+              "cc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+              "git": "git version 2.43.0",
+              "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+              "python": "Python 3.12.16"
+            },
+            "local": {
+              "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+              "git": "git version 2.56.1",
+              "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+              "python": "Python 3.12.14"
+            }
+          }
+        }
+      },
+      "push": [
+        {
+          "job": 150575969524,
+          "name": "XPlat offline documentation",
+          "run": 48956602748,
+          "status": "success",
+          "url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48956602748"
+        },
+        {
+          "job": 150575969621,
+          "name": "XPlat host and product checks",
+          "run": 48956602692,
+          "status": "success",
+          "url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48956602692"
+        }
+      ],
+      "references": [
+        {
+          "bytes": 16796,
+          "location": "handoff",
+          "path": "checks/hosted/942020c/jobs.json",
+          "sha256": "df8961e3ee7df87246bf56d5bb69e2455f9b989bcab17666dbd610d64a9b9eda"
+        },
+        {
+          "bytes": 1527,
+          "location": "handoff",
+          "path": "checks/hosted/942020c/artifacts.json",
+          "sha256": "972a51076effe08382bbf5205ce6942d224a081d8f203092e3a82e3181957085"
+        },
+        {
+          "bytes": 453,
+          "location": "handoff",
+          "path": "checks/hosted/942020c/run.json",
+          "sha256": "2a1125da613aba1b31320298ededc9e03172133d26e57352c449110c9c457731"
+        }
+      ],
+      "role": "superseded",
+      "sha": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+      "verification": {
+        "bytes": 1517,
+        "location": "handoff",
+        "path": "checks/hosted/942020c/verification.json",
+        "sha256": "80f66a5c1864ec33137da4cdd522d2064d7f02568e2fff0a66e8ad0f77e0d65b"
+      }
+    },
+    "ef6304a": {
+      "dispatch": {
+        "archive_count": 5,
+        "hosted_jobs": 7,
+        "matched_outputs": {
+          "inventory_sha256": "4ffe69a8f0c441810391d319c6a68aceaf56c5b0367d0b8b3d7f520c76a8971c",
+          "sha256sums_sha256": "a2b569586321b70e3af2a1067bfe252df4b01663e894f9efd7f498e775b7538a"
+        },
+        "native": {
+          "esp32s3-idf": {
+            "artifacts": 14,
+            "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+            "config": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+            "elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+            "lock": "4fa2f7bbba5a325bf5b705570d07030ca065ddaf151056ee36e23ea06cf67380",
+            "model": "esp32s3",
+            "python": "Python 3.12.16",
+            "sdk": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0"
+          },
+          "zephyr-native": {
+            "artifacts": 8,
+            "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "config": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+            "elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "lock": "3acde7db0787a87cdd86763423b11bea3b5cabde7583e8804e311ee7f718e436",
+            "model": "zephyr-native-sim",
+            "python": "Python 3.12.16",
+            "sdk": "413b789deb391d3a37d06b463288a5fe765ee57e"
+          }
+        },
+        "run_id": 48959764914,
+        "scope": "Evidence for the requested commit only. No release or procurement authority.",
+        "source": "https://github.com/X-Gen-Lab/xplat/actions/runs/48959764914",
+        "source_revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74"
+      },
+      "distinct_dispatch_runner_ids": [
+        1000032227,
+        1000032228,
+        1000032242,
+        1000032246,
+        1000032258,
+        1000032265,
+        1000032281
+      ],
+      "local_sums": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9",
+      "profile_comparison": {
+        "esp32s3-idf": {
+          "different": {
+            "manifest.json": {
+              "hosted": "f1859182bf00af7147a5d264f1d4c63a914d09fcf57f6635ee0b21847571d2d0",
+              "local": "3922ec8537a0874236d7c72004f6d7ecf1c72393361fca5a932ad3a82cd3f171"
+            },
+            "platform.lock": {
+              "hosted": "4fa2f7bbba5a325bf5b705570d07030ca065ddaf151056ee36e23ea06cf67380",
+              "local": "244a6ea49934c3e15a4c7b5ae24e69dfba70cc7a2d916c23e5c96945555cc2f6"
+            }
+          },
+          "lock_fields": [
+            "tools"
+          ],
+          "same": [
+            "app.bin",
+            "app.elf",
+            "bootloader.bin",
+            "build-ir.json",
+            "composition.json",
+            "flash-plan.json",
+            "flasher_args.json",
+            "link.map",
+            "partition-table.bin",
+            "resources.json",
+            "sdkconfig",
+            "test-result.json"
+          ],
+          "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+          "tools_differ": [
+            "cc",
+            "cmake",
+            "compiler_runtime",
+            "cxx",
+            "git",
+            "ld",
+            "ninja",
+            "python"
+          ],
+          "versions": {
+            "hosted": {
+              "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+              "git": "git version 2.43.0",
+              "ld": "GNU ld (crosstool-NG esp-14.2.0_20241119) 2.43.1",
+              "python": "Python 3.12.16"
+            },
+            "local": {
+              "cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+              "git": "git version 2.56.1",
+              "ld": "GNU ld (crosstool-NG esp-14.2.0_20241119) 2.43.1",
+              "python": "Python 3.12.14"
+            }
+          }
+        },
+        "zephyr-native": {
+          "different": {
+            "app.elf": {
+              "hosted": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+              "local": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479"
+            },
+            "link.map": {
+              "hosted": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+              "local": "3b2cb5c0a8de79c8a7ab2bdf7c438c773f64ed01714da58fc12e57fa53b466d4"
+            },
+            "manifest.json": {
+              "hosted": "e2ee61c6f5cdd555c4c519d69da8302bb567ec588104e1b69775d8126956752d",
+              "local": "0cc77b4a64bbc85beae72f1fce63c261ec26ea3394468c37b2fb69488c1dec56"
+            },
+            "platform.lock": {
+              "hosted": "3acde7db0787a87cdd86763423b11bea3b5cabde7583e8804e311ee7f718e436",
+              "local": "2f39003a50868da2f6b0998adb0eaec8ad5d0f86b1c14a0ca5ef1e81df58df22"
+            },
+            "resources.json": {
+              "hosted": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+              "local": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8"
+            }
+          },
+          "lock_fields": [
+            "tools"
+          ],
+          "same": [
+            "build-ir.json",
+            "composition.json",
+            "test-result.json"
+          ],
+          "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+          "tools_differ": [
+            "cc",
+            "cmake",
+            "compiler_include_dirs",
+            "compiler_programs",
+            "compiler_runtime",
+            "compiler_runtime_files",
+            "cxx",
+            "git",
+            "ld",
+            "make",
+            "ninja",
+            "python"
+          ],
+          "versions": {
+            "hosted": {
+              "cc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+              "git": "git version 2.43.0",
+              "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+              "python": "Python 3.12.16"
+            },
+            "local": {
+              "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+              "git": "git version 2.56.1",
+              "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+              "python": "Python 3.12.14"
+            }
+          }
+        }
+      },
+      "push": [
+        {
+          "job": 150586017589,
+          "name": "XPlat offline documentation",
+          "run": 48959764497,
+          "status": "success",
+          "url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48959764497"
+        },
+        {
+          "job": 150586017405,
+          "name": "XPlat host and product checks",
+          "run": 48959764499,
+          "status": "success",
+          "url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48959764499"
+        }
+      ],
+      "references": [
+        {
+          "bytes": 16796,
+          "location": "handoff",
+          "path": "checks/hosted/ef6304a/jobs.json",
+          "sha256": "fa68a7caf8524008890db3a1243152bb8172369d93192b3437aa4859922e62f6"
+        },
+        {
+          "bytes": 1527,
+          "location": "handoff",
+          "path": "checks/hosted/ef6304a/artifacts.json",
+          "sha256": "29a7442ef13cf6175e1e39bc0947eace016a2aa3481e45e2b529b07da7dce77d"
+        },
+        {
+          "bytes": 453,
+          "location": "handoff",
+          "path": "checks/hosted/ef6304a/run.json",
+          "sha256": "489a37e0691f9a7e9dbfd43c78e838d2a8cc76a4ae49c5f93b8ff75839c71c2e"
+        }
+      ],
+      "role": "frozen",
+      "sha": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+      "verification": {
+        "bytes": 1517,
+        "location": "handoff",
+        "path": "checks/hosted/ef6304a/verification.json",
+        "sha256": "b058eed135dc83e53dd7caaf1e794add9751ff6c608af9dc84ea7a3a1385d6c9"
+      }
+    }
+  },
+  "remote": {
+    "applied_rules": [],
+    "branch": "main",
+    "checks": {
+      "checks": [],
+      "contexts": [],
+      "enforcement_level": "off"
+    },
+    "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+    "latest_release": "v0.4.0",
+    "main": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+    "observed_at": "2026-12-12T09:55:42.736113+00:00",
+    "pilot": "942020c4b716bdeb059284fc576e4e3a7263f2c8",
+    "protected": false,
+    "release_url": "https://github.com/X-Gen-Lab/xplat/releases/tag/v0.4.0",
+    "repository": "X-Gen-Lab/xplat",
+    "sources": [
+      "https://api.github.com/repos/X-Gen-Lab/xplat/branches/main",
+      "https://api.github.com/repos/X-Gen-Lab/xplat/rules/branches/main",
+      "https://api.github.com/repos/X-Gen-Lab/xplat/branches/ci/v06-942020c",
+      "https://api.github.com/repos/X-Gen-Lab/xplat/branches/ci/v06-ef6304a",
+      "https://api.github.com/repos/X-Gen-Lab/xplat/releases/latest"
+    ],
+    "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+    "verification_branch": "ci/v06-ef6304a"
+  },
+  "scope": [
+    "每个提交只归入自己的 7 个双重建作业及 2 个 push 检查。第一侧执行完整严格回归和仓外消费，第二侧另作独立编译和封装。CI 比对两个 Ubuntu 构建的归档和清单摘要，保留四个原生模型证据 ZIP 及一份比较 ZIP。未上传的完整 Ubuntu 安装包没有作为本地交付文件。",
+    "本地交付来自两次隔离的 Debian 构建。分别在各输入组合内判定复现。跨宿主按上传的字节记录对照 SDK 与工具、ELF、MAP 和回执，保留全部差异。",
+    "本地与 Ubuntu 的 ESP32-S3 5.4.2 ELF、BIN 和 MAP 一致，工具运行库、Git 与 Python 造成 Lock 和清单不同。Zephyr native_sim 使用各自宿主 GCC、链接器及运行库，ELF、MAP 和资源值随之改变。两者各自的 Build IR 与模型结果相符。",
+    "托管工作流覆盖原有八目标。ESP-IDF 5.5.6 专项在同一 Linux 宿主的两套独立源码目录进行。没有将 Runner 数量解释为已知物理宿主数量。"
+  ],
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

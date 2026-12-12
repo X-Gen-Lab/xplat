@@ -23,6 +23,45 @@ class WorkspaceTests(unittest.TestCase):
         return subprocess.run([sys.executable, CLI, *args], cwd=folder, env=env,
                               capture_output=True, text=True)
 
+    def test_platform_failure_preserves_help_and_revokes_test_eligibility(self):
+        with tempfile.TemporaryDirectory() as parent:
+            env = dict(os.environ, XPLAT_ROOT=str(Path(parent) / "absent"))
+            for argv in ([], ["sdk"], ["doctor"], ["test"], ["resolve"], ["idf", "prepare"], ["verify"]):
+                result = self.invoke(parent, *argv, "--help", env=env)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("usage:", result.stdout)
+            self.assertEqual(self.invoke(parent, "sdk", "list", env=env).returncode, 0)
+            self.assertEqual(self.invoke(parent, "init").returncode, 0)
+            self.assertEqual(self.invoke(parent, "test").returncode, 0)
+            failed = self.invoke(parent, "test", "--locked", env=env)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("unset XPLAT_ROOT", failed.stderr)
+            self.assertNotEqual(self.invoke(parent, "verify", "--require-test").returncode, 0)
+            self.assertEqual(self.invoke(parent, "test", "--locked").returncode, 0)
+            self.assertEqual(self.invoke(parent, "verify", "--require-test").returncode, 0)
+            bundle = Path(env["XPLAT_ROOT"])
+            bundle.mkdir()
+            (bundle / "platform").symlink_to(ROOT / "platform", target_is_directory=True)
+            (bundle / "VERSION").write_text("999.0.0\n")
+            self.assertIn("VERSION", self.invoke(parent, "verify", "--require-test", env=env).stderr)
+
+    def test_doctor_uses_resolved_target_and_keeps_explicit_override(self):
+        with tempfile.TemporaryDirectory() as parent:
+            project = Path(parent) / "esp"
+            result = self.invoke(parent, "init", project, "--template", "esp-idf")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            env = dict(os.environ, IDF_PATH=str(project / "missing-sdk"), XPLAT_SDK_HOME=str(project / "empty"))
+            explicit = self.invoke(project, "doctor", "--target", "esp32c3-idf", env=env)
+            self.assertNotEqual(explicit.returncode, 0)
+            self.assertIn("esp-idf", explicit.stderr)
+            for cwd, args in ((project, []), (parent, ["--project", project / "project.json"])):
+                result = self.invoke(cwd, "doctor", *args, env=env)
+                self.assertEqual(result.returncode, explicit.returncode)
+                self.assertEqual(result.stderr, explicit.stderr)
+            override = self.invoke(project, "doctor", "--target", "host", env=env)
+            self.assertIn("expected .c", override.stderr)
+            self.assertIn("TARGET host ", self.invoke(parent, "doctor", env=env).stdout)
+
     def test_init_to_locked_external_build(self):
         with tempfile.TemporaryDirectory() as parent:
             folder = Path(parent) / "demo"

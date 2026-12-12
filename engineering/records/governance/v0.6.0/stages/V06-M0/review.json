@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Architecture'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/architecture.json | sha256sum",
+      "observed": "以 ef6304a 的 1,193 项源清单为准，逐项核对 9977809 新增或改动的 36 个路径，仅涉及文档、记录和治理台账。核对历史 M0 原件及差异、基线失败、正式入口和 93 模块的 266 条导入边。原指令 1,575 行映射到 51 组，50 组有软件实证，实体验证单列。三项外部阻塞保留。",
+      "evidence": "engineering/records/v0.6.0/closure/architecture.json",
+      "sha256": "4264e5c5248023756cfcfdd066a72193bfd6fbe3de9f6a403fd71cf8d99afc95"
+    }
+  ]
+}

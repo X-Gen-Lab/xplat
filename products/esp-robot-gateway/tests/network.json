@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "name": "network-lifecycle",
+  "target": "esp32s3-idf55",
+  "profile": "advanced",
+  "application": "check.network",
+  "manifests": [
+    "network/component.json",
+    "@xplat/platform/components/connectivity/component.json",
+    "@xplat/platform/providers/service/esp-network/provider.json"
+  ],
+  "providers": {},
+  "tests": {
+    "esp32s3-idf55": {
+      "executor": "esp-qemu",
+      "fixture": {"scope": "model", "shared": {"uart.UART0": "observe"}},
+      "expect": "Network lifecycle PASS",
+      "files": {"probe": "@xplat/platform/providers/native/esp-idf/tests/qemu_probe.py"}
+    }
+  }
+}

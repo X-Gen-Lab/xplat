@@ -16,7 +16,7 @@ MODULE_FIELDS = {"schema", "kind", "id", "version", "sources", "headers", "depen
 def validate_module(data, key):
     """Check the shared component and provider declaration fields."""
     schema(data, MODULE_FIELDS, 2, key,
-           {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims", "fixture_inputs"})
+           {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims", "fixture_inputs", "esp_idf"})
     name = data["id"]
     identifier(name, key)
     where = f"{key} ({name})"

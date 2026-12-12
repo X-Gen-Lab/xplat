@@ -42,7 +42,7 @@ def _read_profile(inputs, profile):
     return data
 
 
-def _file_inputs(modules, inputs):
+def _file_inputs(modules, inputs, *, native=False):
     files = {"sources": [], "headers": []}
     origins = {"sources": {}, "headers": {}}
     search = set()
@@ -61,7 +61,8 @@ def _file_inputs(modules, inputs):
         for field, suffix in (("sources", ".c"), ("headers", ".h")):
             for reference in sorted(data.get(field, [])):
                 _, key, path = inputs.reference(reference, module.origin, module.path.parent, owner)
-                if path.suffix != suffix:
+                allowed = ((".c", ".cpp", ".cc", ".cxx") if field == "sources" else (".h", ".hpp", ".hh"))
+                if path.suffix not in (allowed if native else (suffix,)):
                     raise ProjectError(f"{owner}: expected {suffix} in {field}, got {reference!r}")
                 owners_files[field].append(key)
                 if field == "headers":
@@ -111,7 +112,11 @@ def effective_abi(declared, hardware, owner):
         abi.update({k: arch[k] for k in ("c_byte_bits", "endianness", "address_spaces") if k in arch})
         abi.update(arch.get("capabilities", {}))
         abi.update(hardware["core"].get("capabilities", {}))
-        for layer in ("architecture", "core", "soc", "part", "board"):
+        for key, value in hardware.get("soc", {}).get("capabilities", {}).items():
+            if key in abi or key.endswith("_id"):
+                raise ProjectError(f"{owner}: SoC capability {key} shadows an ABI fact")
+            abi[key] = value
+        for layer in ("architecture", "core", "soc", "part", "module", "board"):
             if "id" in hardware.get(layer, {}):
                 abi[layer + "_id"] = hardware[layer]["id"]
     for key, value in declared.items():
@@ -132,7 +137,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     inputs = Inputs(path.parent.resolve(), Path(platform_root).resolve())
     project_doc = declaration(inputs, path.name, "project", inputs.roots["project"], "project")
     project = project_doc.data
-    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget"})
+    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf"})
     if not isinstance(project["name"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", project["name"]):
         raise ProjectError(f"{project_doc.key}: invalid project name")
     registry = TargetCatalog(inputs, project)
@@ -160,7 +165,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
-    files, search, by_manifest = _file_inputs([*modules, desc], inputs)
+    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] == "native")
     packages = {m.data["id"]: {"kind": m.data["kind"], "version": m.data["version"],
                                "manifest": m.key, **by_manifest[m.key]} for m in modules}
     support = {}
@@ -175,7 +180,8 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     if hardware is not None:
         from xplat_engine.resolver.devices import resolve_hardware
         product_hardware = resolve_hardware(project.get("hardware", {}), target_spec,
-                                            {m.data["id"]: m.data for m in modules}, inputs, model=hardware, fixture=fixture)
+                                            {m.data["id"]: m.data for m in modules}, inputs, model=hardware,
+                                            fixture=fixture, providers=bindings)
     elif fixture or target_spec.get("hardware_claims") or any(
             m.data.get("device_requires") or m.data.get("hardware_claims") for m in modules):
         raise ProjectError(f"{project_doc.key}: device requirements and resource claims need a hardware package")
@@ -213,4 +219,6 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "modules": order, "module_graph": graph, "packages": packages, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}
+    from xplat_engine.resolver.esp_idf import resolve_idf
+    resolve_idf(plan, project_doc, modules, inputs)
     return plan, inputs.paths

@@ -1,6 +1,13 @@
 """Verify compiler input and object-symbol access against frozen module edges."""
 
 
+from xplat_engine.model.idf import component_name
+
+
+def _packages(plan):
+    return {**plan.get("packages", {}), **plan.get("esp_idf", {}).get("managed", {})}
+
+
 def module_closures(plan):
     closures = {}
     for name in plan.get("modules", ()):
@@ -9,30 +16,69 @@ def module_closures(plan):
             for dependency in plan["module_graph"][name]:
                 visible.update(closures[dependency])
             closures[name] = visible
+    spec = plan.get("esp_idf", {})
+    managed = spec.get("managed", {})
+    if managed:
+        for name in managed:
+            closures[name] = {name}
+        for owner, reachable in closures.items():
+            key = "main" if owner == plan["application"] else component_name(owner)
+            part = managed[owner] if owner in managed else spec["components"][key]
+            # Only direct consumers see private edges. Public dependencies can
+            # re-export managed headers through any number of component layers.
+            pending = list(part["priv_requires"]) + list(part["requires"])
+            for module in reachable - {owner}:
+                if module not in managed:
+                    pending.extend(spec["components"][component_name(module)]["requires"])
+            while pending:
+                edge = pending.pop()
+                if edge in managed and edge not in reachable:
+                    reachable.add(edge)
+                    pending.extend(managed[edge]["requires"])
     return closures
 
-def compiler_inputs(plan, stage):
+def compiler_inputs(plan, stage, *, managed_exports=None):
     """Map each translation unit to the staged files its module may consume."""
-    packages = plan.get("packages", {})
+    packages = _packages(plan)
     headers = {stage / key for key in plan["headers"]}
     module_headers = {name: {stage / key for key in package["headers"]} for name, package in packages.items()}
     # Board, source-archive and generated headers are target inputs. Component and
     # Provider headers are available only through their frozen dependency edges.
     target_headers = headers.difference(*module_headers.values())
+    spec = plan.get("esp_idf", {})
+    published = {}
+    for name, owned in module_headers.items():
+        key = "main" if name == plan.get("application") else component_name(name)
+        part = spec.get("components", {}).get(key, {})
+        private = tuple(stage / path for path in part.get("priv_include_dirs", ()))
+        # Even a relative include can cross the component boundary. Exclude every
+        # nested private header from direct and transitive consumers.
+        exposed = {header for header in owned if not any(root in header.parents for root in private)}
+        if managed_exports is not None and name in spec.get("managed", {}):
+            exposed = {header for header in exposed if any(root in header.parents for root in managed_exports[name])}
+        published[name] = exposed
+    closures = module_closures(plan)
+
+    def allowed(name):
+        shared = (published[other] for other in closures[name] if other != name)
+        return target_headers.union(module_headers[name], *shared)
+
     result = {}
-    for name, reachable in module_closures(plan).items():
-        visible = target_headers.union(*(module_headers[other] for other in reachable))
+    for name in closures:
+        visible = allowed(name)
         for key in packages[name]["sources"]:
             result[key] = visible | {stage / key}
     for key in plan["sources"]:
         if key not in result:
-            result[key] = headers | {stage / key}
+            # On IDF generated bindings and board translation units belong to main.
+            visible = allowed(plan["application"]) if spec else headers
+            result[key] = visible | {stage / key}
     return result
 
 def check_symbol_dependencies(plan, symbols):
     """Require strong references to resolve within the declared module closure."""
     accessible = module_closures(plan)
-    owners = {key: name for name, pkg in plan.get("packages", {}).items() for key in pkg["sources"]}
+    owners = {key: name for name, pkg in _packages(plan).items() for key in pkg["sources"]}
     definitions = {}
     required = []
     for source, symbol, kind in symbols:

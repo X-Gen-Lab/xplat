@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "product_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Product'\"'\"', '\"'\"'Build'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/product.json | sha256sum",
+      "observed": "独立比对六成员同源网关两套封包的 118 份原物及 12 个独立尝试。最后成员退出 23 时均拒绝发布且旧包完好，52 项共享成员漂移均被拒。查验节点两次启动、五个应答、四种拒绝、超时位图，以及 Robot Lab 原八目标各侧 43 份输出。范围限软件与模型。",
+      "evidence": "engineering/records/v0.6.0/closure/product.json",
+      "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+    }
+  ]
+}

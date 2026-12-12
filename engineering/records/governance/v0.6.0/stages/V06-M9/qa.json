@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "product_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" product\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" models\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" host\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/shared-inventory.py\" e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。六成员网关从两端冷构建独立生成，产品 ZIP 摘要相同，每端 13 步中 5 个预期拒绝。验证共享镜像、联合运行和重启、错误摘要、成员失败后的封包阻止与旧有效包保留。仓外重验 Gateway 及 Robot Lab，两个原包和恢复件均可用，各四个负例被拒。仅覆盖软件集成。",
+      "evidence": "engineering/records/v0.6.0/closure/product.json",
+      "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+    }
+  ]
+}

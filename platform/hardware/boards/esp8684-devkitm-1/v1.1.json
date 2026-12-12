@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "esp8684-devkitm-1",
+  "revision": "v1.1",
+  "module": "../../modules/esp8684-mini-1-h4x.json",
+  "clocks": {"apb": 40000000},
+  "connectors": {
+    "j1": {
+      "4": "gpio.GPIO2",
+      "5": "gpio.GPIO3",
+      "9": "gpio.GPIO0",
+      "10": "gpio.GPIO1",
+      "11": "gpio.GPIO10"
+    },
+    "j3": {
+      "2": "gpio.GPIO20",
+      "3": "gpio.GPIO19",
+      "5": "gpio.GPIO9",
+      "6": "gpio.GPIO8",
+      "8": "gpio.GPIO7",
+      "9": "gpio.GPIO6",
+      "10": "gpio.GPIO5",
+      "11": "gpio.GPIO4",
+      "13": "gpio.GPIO18"
+    }
+  },
+  "reserved": {
+    "jtag": ["gpio.GPIO4", "gpio.GPIO5", "gpio.GPIO6", "gpio.GPIO7"],
+    "rgb": ["gpio.GPIO0", "gpio.GPIO1", "gpio.GPIO8"]
+  },
+  "console": "console",
+  "routes": {
+    "console": {"instance": "uart.UART0", "pins": {"tx": "gpio.GPIO20", "rx": "gpio.GPIO19"}, "function": 0},
+    "uart1": {"instance": "uart.UART1", "pins": {"tx": "gpio.GPIO10", "rx": "gpio.GPIO18"}, "function": 1},
+    "gpio1": {"instance": "gpio.GPIO2", "pins": {"io": "gpio.GPIO2"}, "function": 1},
+    "gpio2": {"instance": "gpio.GPIO3", "pins": {"io": "gpio.GPIO3"}, "function": 1},
+    "i2c0": {"instance": "i2c.I2C0", "pins": {"sda": "gpio.GPIO2", "scl": "gpio.GPIO3"}, "function": 1},
+    "spi2": {
+      "instance": "spi.SPI2",
+      "pins": {"mosi": "gpio.GPIO3", "miso": "gpio.GPIO2", "sclk": "gpio.GPIO10", "cs": "gpio.GPIO18"},
+      "function": 1
+    },
+    "pwm0": {"instance": "pwm.LEDC0", "pins": {"out": "gpio.GPIO10"}, "function": 1}
+  }
+}

@@ -1,0 +1,3382 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "preview": false,
+  "rows": [
+    {
+      "application": "robot.linux",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "1536d3809cc44b79b22d1cf9d9454415",
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "elapsed_ns": 2039868052,
+          "log_sha256": "81288890d17107d02717aaa69d1c0ee410697920c12a95e9daa04c821c31654a",
+          "manifest": "03b1890df6b9ff873558d781cbb53a994ae27342d143e22a77baf8b585458474",
+          "operation": "be575b2db9ab4b80bc1ca9d05141ea26"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "3bdb116ae147432a8faf992b481e9c96",
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "elapsed_ns": 2217867861,
+          "log_sha256": "52fb1b3c1f47a423541b7e754c1498353baa94b4e44fe12c105a8500a56a14c0",
+          "manifest": "03b1890df6b9ff873558d781cbb53a994ae27342d143e22a77baf8b585458474",
+          "operation": "61a5bf7e2bde4eafb64ef729dc5b188d"
+        }
+      },
+      "board": "linux-x86-64",
+      "execution": "host",
+      "files": {
+        "app.elf": "d6fce37b2d18a6258dcd25896e876b95280a626b8d603a3d7a52ef080a314f2b",
+        "build-ir.json": "8f78a76d36a07cebbc8e7964abbfa3a9d193ca49e130bc55c3fff0036c3d1c3a",
+        "composition.json": "8f78a76d36a07cebbc8e7964abbfa3a9d193ca49e130bc55c3fff0036c3d1c3a",
+        "link.map": "755d1a23763eaf98ddebe6d598ff9a9a7508b79d94fd2cdb1ee18f2d8b90d74c",
+        "manifest.json": "03b1890df6b9ff873558d781cbb53a994ae27342d143e22a77baf8b585458474",
+        "platform.lock": "96ed6e8050c882d580de75f28844f79278837ceef3855c15f12cd3c65f10efd2",
+        "resources.json": "43104c2ef12381fc3c868900ece39538e24990aef81e19969f5d043ca6ba1552",
+        "test-result.json": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737"
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "contract-v1",
+      "target": "host"
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "33ade10fec154969904d008006cf5b1c",
+          "c_units": 776,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 301028623317,
+          "log_sha256": "b7ec6f19810a889d5edd1f53cdb48e7b8ec04f79abed6cfd92519cb522b46de7",
+          "manifest": "2866598fbf11404cb0fdf935fea01137e90e595679bcfafeca63b5379dc63eec",
+          "operation": "3b9088e6db394efe95b3db8b50e4b459"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "2876649c396840a892ee4347ae57fffb",
+          "c_units": 776,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 344293599165,
+          "log_sha256": "f1acbd4c06a09d758032dea8172342d05162513773a7e1779919901434d87850",
+          "manifest": "2866598fbf11404cb0fdf935fea01137e90e595679bcfafeca63b5379dc63eec",
+          "operation": "6a226d46359248bf99eb645ddba0ac5a"
+        }
+      },
+      "board": "esp32-devkitc",
+      "chip_id": 0,
+      "commands_sha256": "8ea244e2b303d79e0e5b46b71fbf0b941a31ffb57eee906ae2b2bb5706e9b8ba",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "model",
+      "files": {
+        "app.bin": "2494bfdc9c257422225fa4fb613a9ef7c0dc68e9dfd14ff5caceb28d55bcab28",
+        "app.elf": "2705f5d60279ab067281254b92d5099ec82de9e6740befe57e903206ca5ff2e6",
+        "bootloader.bin": "d8a0ddfa263756de622be508cd0e84a48a10a6633c3037050236d199cf7d64c6",
+        "build-ir.json": "97cb70effb01784ff9272f1d7fabcec2171f27e222f07986228a5b8d45ee50cb",
+        "composition.json": "97cb70effb01784ff9272f1d7fabcec2171f27e222f07986228a5b8d45ee50cb",
+        "flash-plan.json": "25b150664f8ee0f7341bd4a53d823c66ef17cecd2e93279c06205e0fc35b5c37",
+        "flasher_args.json": "a028af98e6d3f358406e8d61cdbffa396de1674dbfde53acb7e52e0de28549a6",
+        "link.map": "9233df4a58810b59543df485706f2d5840aa48358ad2c670914e6d2abd8abbdf",
+        "manifest.json": "2866598fbf11404cb0fdf935fea01137e90e595679bcfafeca63b5379dc63eec",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "2568d0abf2497b12e88078e1cb09f16bee7f309d80f6cff1b834912647b287c0",
+        "resources.json": "149e5b6ee388980fa7ab975328d59354575b00f97a4d957b7588c4e4621ba8b7",
+        "sdkconfig": "0a8ed9a03b2cf051428e62ed5f55453271cfa43393c1c6edff0a32d04f93eaa4",
+        "test-result.json": "0b26e4c230487284b9f7ca80100eabca82e7848dbeab6eb76472f462bf527ec2"
+      },
+      "hardware": {
+        "architecture": "xtensa-lx6",
+        "board": "esp32-devkitc",
+        "core": "esp32-lx6",
+        "module": "esp32-wroom-32e-n4",
+        "part": "esp32-d0wd-v3",
+        "soc": "esp32"
+      },
+      "machine": "xtensa-esp-elf",
+      "model": {
+        "app_rom_sha256": "6d3240e7cdb1ec9c1d683515e0a8578e9fb8ece3e7736cb9a996512c656e8442",
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "9115bbcd03da9f54d3baca5ad94d588a43da54ed332347137ba3dc9010df258b",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+        "vector_source": "{\n  \"schema\": 1,\n  \"vectors\": [\n    {\"id\": \"bad-empty-crc\", \"wire\": \"7e 00 e1 f1 7e\", \"payload\": null},\n    {\"id\": \"empty\", \"wire\": \"7e 00 e1 f0 7e\", \"payload\": \"\"},\n    {\"id\": \"escaped\", \"wire\": \"7e 02 7d 5d 7d 5e 43 a0 7e\", \"payload\": \"7d 7e\"},\n    {\"id\": \"bad-abc-crc\", \"wire\": \"7e 03 61 62 63 82 cb 7e\", \"payload\": null},\n    {\"id\": \"abc\", \"wire\": \"7e 03 61 62 63 82 ca 7e\", \"payload\": \"61 62 63\"}\n  ]\n}\n"
+      },
+      "payload": {
+        "app_sha256": "2494bfdc9c257422225fa4fb613a9ef7c0dc68e9dfd14ff5caceb28d55bcab28",
+        "application_bytes": 905280,
+        "elf_sha256": "2705f5d60279ab067281254b92d5099ec82de9e6740befe57e903206ca5ff2e6",
+        "flash_payload_bytes": 794544,
+        "initialized_ram_copy_bytes": 16820,
+        "internal_ram_bytes": 130075,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 93799,
+        "ram_load_bytes": 110619,
+        "ram_load_segments": {
+          ".dram0.data": 16788,
+          ".iram0.text": 92771,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 905163,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 130131,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v4",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32-idf",
+      "usage": {
+        "application_bytes": 905280,
+        "banks": {
+          "DRAM": {
+            "free": 144460,
+            "name": "DRAM",
+            "parts": {
+              ".bss": {
+                "size": 19488
+              },
+              ".data": {
+                "size": 16788
+              }
+            },
+            "total": 180736,
+            "used": 36276
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 605044
+              }
+            },
+            "total": 0,
+            "used": 605044
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".rodata": {
+                "size": 189244
+              }
+            },
+            "total": 0,
+            "used": 189500
+          },
+          "IRAM": {
+            "free": 37273,
+            "name": "IRAM",
+            "parts": {
+              ".text": {
+                "size": 92771
+              },
+              ".vectors": {
+                "size": 1028
+              }
+            },
+            "total": 131072,
+            "used": 93799
+          },
+          "RTC SLOW": {
+            "free": 8136,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              },
+              ".rtc_slow_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 56
+          }
+        },
+        "flash_bytes": 942560,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 16820,
+        "internal_ram_bytes": 130075,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 93799,
+        "ram_load_bytes": 110619,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 905163,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 130131
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "7c4841b3873646c1b7838e202f6e7f82",
+          "c_units": 823,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 344144919524,
+          "log_sha256": "826d4370c9d758bb9c47c781c9395d1982066bc49e112703ba66988e8d3fa49d",
+          "manifest": "eaafb9f3240ed43acc408bb8ba91ed547eaf96b1fe510a9e91be65035aa5581e",
+          "operation": "de51f3ad256142d09cb78930a70dfd4c"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "7bbe9d4d1c924333aac7c9f011bd5322",
+          "c_units": 823,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 343796200991,
+          "log_sha256": "7f0103993451f3be35f300980b6b6b994e55feda856e4d43c62145894b9915fc",
+          "manifest": "eaafb9f3240ed43acc408bb8ba91ed547eaf96b1fe510a9e91be65035aa5581e",
+          "operation": "e90161160d9e4aea8c29f65266456602"
+        }
+      },
+      "board": "esp32-s3-devkitc-1",
+      "chip_id": 9,
+      "commands_sha256": "fced3675da8c2bbab65c6d478ae34e830e5f41c361cc62040c39c3dddd55bf7f",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "model",
+      "files": {
+        "app.bin": "b91f313235b3af6631e4cb730f0ff080ade1bc2f797c4c5ee81948b5bb5f0b00",
+        "app.elf": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+        "bootloader.bin": "b01f7ac83e125aa1e7e0ef9b73d78d17ad88d51c06c1dbfb41750e4d6d58bdc1",
+        "build-ir.json": "4b86447749060d2d6777400480723faaeee6a1fa53aeb5639634b0400541b35c",
+        "composition.json": "4b86447749060d2d6777400480723faaeee6a1fa53aeb5639634b0400541b35c",
+        "flash-plan.json": "27f70a7486abc262f2a436128c937b3c8813c4bd34177766431afb44f5565ab9",
+        "flasher_args.json": "0321209e5411af442f33491f955931ecadb7e1d4adcdc91f01eb31cc90c76540",
+        "link.map": "4f22b36ff3a18ca4ad18ce03c2fe32db7623331889318aceca8efe693f14c6ea",
+        "manifest.json": "eaafb9f3240ed43acc408bb8ba91ed547eaf96b1fe510a9e91be65035aa5581e",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "49f514149ed6ad4d10a4c2347fa7f81bc77ec33906acf699e7a3df07681e262f",
+        "resources.json": "dfc65d338660265cea2f1a1a2ac35aeb182f20057da6a758e6a361eb525e7f3c",
+        "sdkconfig": "db94ba8cfef6dc362f3d4170e6c2886d0a8c97f1d4dbcdc08cbf95d89b48ca69",
+        "test-result.json": "a2b03d71c4d7909fead5bebab790430be4b3c029e27f7e5542f3d5a33919ac98"
+      },
+      "hardware": {
+        "architecture": "xtensa-lx7",
+        "board": "esp32-s3-devkitc-1",
+        "core": "esp32s3-lx7",
+        "module": "esp32-s3-wroom-1-n8r8",
+        "part": "esp32-s3r8",
+        "soc": "esp32s3"
+      },
+      "machine": "xtensa-esp-elf",
+      "model": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+        "vector_source": "{\n  \"schema\": 1,\n  \"vectors\": [\n    {\"id\": \"bad-empty-crc\", \"wire\": \"7e 00 e1 f1 7e\", \"payload\": null},\n    {\"id\": \"empty\", \"wire\": \"7e 00 e1 f0 7e\", \"payload\": \"\"},\n    {\"id\": \"escaped\", \"wire\": \"7e 02 7d 5d 7d 5e 43 a0 7e\", \"payload\": \"7d 7e\"},\n    {\"id\": \"bad-abc-crc\", \"wire\": \"7e 03 61 62 63 82 cb 7e\", \"payload\": null},\n    {\"id\": \"abc\", \"wire\": \"7e 03 61 62 63 82 ca 7e\", \"payload\": \"61 62 63\"}\n  ]\n}\n"
+      },
+      "payload": {
+        "app_sha256": "b91f313235b3af6631e4cb730f0ff080ade1bc2f797c4c5ee81948b5bb5f0b00",
+        "application_bytes": 907680,
+        "elf_sha256": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+        "flash_payload_bytes": 800308,
+        "initialized_ram_copy_bytes": 19576,
+        "internal_ram_bytes": 125255,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 87679,
+        "ram_load_bytes": 107255,
+        "ram_load_segments": {
+          ".dram0.data": 19544,
+          ".iram0.text": 86651,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 907563,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 125311,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32s3-idf55",
+      "usage": {
+        "application_bytes": 907680,
+        "banks": {
+          "DIRAM": {
+            "free": 232889,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 18032
+              },
+              ".data": {
+                "size": 19544
+              },
+              ".text": {
+                "size": 71295
+              }
+            },
+            "total": 341760,
+            "used": 108871
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 606828
+              }
+            },
+            "total": 0,
+            "used": 606828
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".rodata": {
+                "size": 193224
+              }
+            },
+            "total": 0,
+            "used": 193480
+          },
+          "IRAM": {
+            "free": 0,
+            "name": "IRAM",
+            "parts": {
+              ".text": {
+                "size": 15356
+              },
+              ".vectors": {
+                "size": 1028
+              }
+            },
+            "total": 16384,
+            "used": 16384
+          },
+          "RTC FAST": {
+            "free": 8168,
+            "name": "RTC FAST",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 24
+          },
+          "RTC SLOW": {
+            "free": 8160,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              }
+            },
+            "total": 8192,
+            "used": 32
+          }
+        },
+        "flash_bytes": 939440,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 19576,
+        "internal_ram_bytes": 125255,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 87679,
+        "ram_load_bytes": 107255,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 907563,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 125311
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "378c561986884c5daeab0e4af5a2d470",
+          "c_units": 791,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 292216671613,
+          "log_sha256": "e0c5387f48ce581e97fe7ed4b872895506ac2661437591b740719bb2cc322b36",
+          "manifest": "e7dce35f9e2b32887ad45864989a17e37e43f88a5d7201caec346845d194ef9f",
+          "operation": "764564beb5254c34a3920ce1fb17b730"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "fc4a146c146e4a309963659a73055bac",
+          "c_units": 791,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 297605903930,
+          "log_sha256": "9086430a44d23f7f0ba2bf7e3916dfc03f0bd19d0a9459a137aa40a9dff37408",
+          "manifest": "e7dce35f9e2b32887ad45864989a17e37e43f88a5d7201caec346845d194ef9f",
+          "operation": "35bbf24e4bc14217b3c9cc8016949d9d"
+        }
+      },
+      "board": "esp32-c3-devkitm-1",
+      "chip_id": 5,
+      "commands_sha256": "2e15b7f95c18ca557a2947b93187f892a2f7c230570d25861fa05e60fdcc6b1c",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "model",
+      "files": {
+        "app.bin": "f4825c4e4e1c9ea5021cde55f8d9b13ae01d3af031e793c2cc9264d51a9bb23d",
+        "app.elf": "29af3e86bc4ae2ba31613d1caad4dd09daeb729bf636e9e0649c57e12bcf9821",
+        "bootloader.bin": "b937b8516791928e94b588238789174cf2cd7de8348a7821d2d1b1d3855591d5",
+        "build-ir.json": "f9f31c3e9865d8e3073c1a31bb699b030dd384d2c65d8601d099337380a75349",
+        "composition.json": "f9f31c3e9865d8e3073c1a31bb699b030dd384d2c65d8601d099337380a75349",
+        "flash-plan.json": "d354e03c6a0fdf415c9cb77a4071efd426ad663d4d12b2ec3315c731ce1ff1d2",
+        "flasher_args.json": "195f76a69ba741ffbe58cc51b58c25031aef6ee28af9cecaefbeab07d318abea",
+        "link.map": "f7e1815e6694032dc6942bf259638a3a14fa85870a2a37556097e94df27dfa7a",
+        "manifest.json": "e7dce35f9e2b32887ad45864989a17e37e43f88a5d7201caec346845d194ef9f",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "8ec203280f49aacfd26b1cbf70fde5ab3d22720d674b90e7bdc4ed91a039887c",
+        "resources.json": "2a68d61e8c2278f6a0a4c96afebb530a527eb0ae31eb8b0684955920a327e6b9",
+        "sdkconfig": "75c43b747fb840eb5f6504fd905d38fe5fad8eded4192193c9a807437d073ff0",
+        "test-result.json": "90ab7dae4ef323ee7804c2f40d6b02c1d0c948e5ae1bd06e53811b7093eede19"
+      },
+      "hardware": {
+        "architecture": "rv32imc",
+        "board": "esp32-c3-devkitm-1",
+        "core": "esp32c3-riscv",
+        "module": "esp32-c3-mini-1-n4",
+        "part": "esp32-c3fh4",
+        "soc": "esp32c3"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+        "vector_source": "{\n  \"schema\": 1,\n  \"vectors\": [\n    {\"id\": \"bad-empty-crc\", \"wire\": \"7e 00 e1 f1 7e\", \"payload\": null},\n    {\"id\": \"empty\", \"wire\": \"7e 00 e1 f0 7e\", \"payload\": \"\"},\n    {\"id\": \"escaped\", \"wire\": \"7e 02 7d 5d 7d 5e 43 a0 7e\", \"payload\": \"7d 7e\"},\n    {\"id\": \"bad-abc-crc\", \"wire\": \"7e 03 61 62 63 82 cb 7e\", \"payload\": null},\n    {\"id\": \"abc\", \"wire\": \"7e 03 61 62 63 82 ca 7e\", \"payload\": \"61 62 63\"}\n  ]\n}\n"
+      },
+      "payload": {
+        "app_sha256": "f4825c4e4e1c9ea5021cde55f8d9b13ae01d3af031e793c2cc9264d51a9bb23d",
+        "application_bytes": 960640,
+        "elf_sha256": "29af3e86bc4ae2ba31613d1caad4dd09daeb729bf636e9e0649c57e12bcf9821",
+        "flash_payload_bytes": 867832,
+        "initialized_ram_copy_bytes": 12540,
+        "internal_ram_bytes": 112268,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 80160,
+        "ram_load_bytes": 92700,
+        "ram_load_segments": {
+          ".dram0.data": 12508,
+          ".iram0.text": 80160,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 960532,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 112324,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32c3-idf",
+      "usage": {
+        "application_bytes": 960640,
+        "banks": {
+          "DRAM": {
+            "free": 209028,
+            "name": "DRAM",
+            "parts": {
+              ".bss": {
+                "size": 19600
+              },
+              ".data": {
+                "size": 12508
+              },
+              ".text": {
+                "size": 80160
+              }
+            },
+            "total": 321296,
+            "used": 112268
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 672576
+              }
+            },
+            "total": 0,
+            "used": 672576
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 244
+              },
+              ".rodata": {
+                "size": 194756
+              }
+            },
+            "total": 0,
+            "used": 195256
+          },
+          "RTC SLOW": {
+            "free": 8136,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              },
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 56
+          }
+        },
+        "flash_bytes": 992592,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 12540,
+        "internal_ram_bytes": 112268,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 80160,
+        "ram_load_bytes": 92700,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 960288,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 112324
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 838,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 294356249559,
+          "log_sha256": "98fd10d30aa22a107f6e66be4400444a71e1b3018e815e8268a9e3da6fc16fda",
+          "manifest": "d4d3e9206038a73421a25e10ca63669bb95049591dfda109a01d4e198ab7873e",
+          "operation": "3be5017e1a7e411aabd9c3c70d925ca4"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 838,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 286709566313,
+          "log_sha256": "8c065dfc3b9489e920e9ca2d0df14bc6c8a456819e4c1851c47e5aadb3936617",
+          "manifest": "d4d3e9206038a73421a25e10ca63669bb95049591dfda109a01d4e198ab7873e",
+          "operation": "51db600c67d6491c89d92f76a69f9ef4"
+        }
+      },
+      "board": "esp32-c6-devkitc-1",
+      "chip_id": 13,
+      "commands_sha256": "305e8d943cdd48cef7210e8a6faf5d58c92d8fac858d1da30bb2ddc5a7ac83b1",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "85d81a47d7195eb7113e12c9bf7a35d8f2fd3201972d0025707ba969589ff444",
+        "app.elf": "64d7fdcc1e4abfe1f9b639aafc135434afd2bef262bfb600569d879d092c1158",
+        "bootloader.bin": "ac0049035c41d58f3e52a3b379eb887b41dec6084a27899a2de327698f5b83f2",
+        "build-ir.json": "6c5443bc3165c59e5e0c611a7a7b94c9bd05b4202a9c12c6773b6a532a3cfc92",
+        "composition.json": "6c5443bc3165c59e5e0c611a7a7b94c9bd05b4202a9c12c6773b6a532a3cfc92",
+        "flash-plan.json": "1b3fe37bb599f08bf4ae2a254c767f54e56832fd419740406bd4bd30874d0516",
+        "flasher_args.json": "0321209e5411af442f33491f955931ecadb7e1d4adcdc91f01eb31cc90c76540",
+        "link.map": "caec186ce8aee18000176ed2364fce635e7969f733a57534c46ebcc9fa4a35cd",
+        "manifest.json": "d4d3e9206038a73421a25e10ca63669bb95049591dfda109a01d4e198ab7873e",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "286275dd1c185b4264fab56ec6c01da4c4ea53d32d9b51a4742d51e58286bc71",
+        "resources.json": "e645a0d27c2e38db8d82893eb30adc2499096ca511755393824ed6bbe982a03d",
+        "sdkconfig": "f268deef017453caedd4cd7f514fa5e143f6a42dd509625c0916ade5631d6b95"
+      },
+      "hardware": {
+        "architecture": "rv32imac",
+        "board": "esp32-c6-devkitc-1",
+        "core": "esp32c6-riscv",
+        "module": "esp32-c6-wroom-1-n8",
+        "part": "esp32-c6",
+        "soc": "esp32c6"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "85d81a47d7195eb7113e12c9bf7a35d8f2fd3201972d0025707ba969589ff444",
+        "application_bytes": 1014448,
+        "elf_sha256": "64d7fdcc1e4abfe1f9b639aafc135434afd2bef262bfb600569d879d092c1158",
+        "flash_payload_bytes": 892606,
+        "initialized_ram_copy_bytes": 13828,
+        "internal_ram_bytes": 145754,
+        "mapped_segments": 4,
+        "ram_code_copy_bytes": 107918,
+        "ram_load_bytes": 121746,
+        "ram_load_segments": {
+          ".dram0.data": 13828,
+          ".iram0.text": 107918
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 1014352,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 145778,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32c6-idf",
+      "usage": {
+        "application_bytes": 1014448,
+        "banks": {
+          "DIRAM": {
+            "free": 306358,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 24008
+              },
+              ".data": {
+                "size": 13828
+              },
+              ".text": {
+                "size": 107918
+              }
+            },
+            "total": 452112,
+            "used": 145754
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 244
+              },
+              ".rodata": {
+                "size": 209388
+              },
+              ".text": {
+                "size": 682718
+              }
+            },
+            "total": 0,
+            "used": 892606
+          },
+          "LP SRAM": {
+            "free": 16360,
+            "name": "LP SRAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 16384,
+            "used": 24
+          }
+        },
+        "flash_bytes": 1047616,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 13828,
+        "internal_ram_bytes": 145754,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 107918,
+        "ram_load_bytes": 121746,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 1014108,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 145778
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 799,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 223609744123,
+          "log_sha256": "ae7c4883894953ed7510b1c01ce5b4820be619febafbb99628f57482617cbf79",
+          "manifest": "bd0862ee11f2985283d15be83d114145f965a88f59901659fcc32f834ee38681",
+          "operation": "d07da03052e445e0b476a6037511982b"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 799,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 261335438679,
+          "log_sha256": "a7c306080c8568267266a2223ba22fbd7c88723b46a61e747f2407b496416a47",
+          "manifest": "bd0862ee11f2985283d15be83d114145f965a88f59901659fcc32f834ee38681",
+          "operation": "4e118b48caee434393fca15340e8378a"
+        }
+      },
+      "board": "esp32-s2-saola-1",
+      "chip_id": 2,
+      "commands_sha256": "9a513dfe03bc06cf2fd140bf668cb66dabbb0f9eb8a678c69e5e26cde98e76c1",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "16d5a82983e579223282298a5fb2414d3ac3c91146b0fbc55a692ea504452aff",
+        "app.elf": "e36926e780947da9f6f527b45e08234d6945d7c01a5dd6dc78c4b346822ead08",
+        "bootloader.bin": "0f3f8ef1d1d6a7bf6c8350e40686fd9f0dc3bb36f1ed1b49c05bce61fd806b0f",
+        "build-ir.json": "9c3f81c1c990efe3fa3259780932b97ff6ad7b2d8efcbe13cd39cdbedac731ea",
+        "composition.json": "9c3f81c1c990efe3fa3259780932b97ff6ad7b2d8efcbe13cd39cdbedac731ea",
+        "flash-plan.json": "06699c7bcb14e4eb2a4a989560175cd2b89f9b417c5f54ede0ff2ec4e4dc966c",
+        "flasher_args.json": "993b00d857c7bc1685eabe732e3d5472b5ce3b404f6f3946bd0ae9b2f3fd225c",
+        "link.map": "a35f8c09835754fb06d1a9dea0a411edcca78db38900373bb1629d2db6473702",
+        "manifest.json": "bd0862ee11f2985283d15be83d114145f965a88f59901659fcc32f834ee38681",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "7fa60bea7b59a256f5c70a5f8694a2f2c535d0fffe1e0aad5e0d73afe8403071",
+        "resources.json": "486b51e4ff4b7ef2ba5b07e0488ae2b0097f6ad5a7f31674c7133a4a5aff41c4",
+        "sdkconfig": "fe1ea119c135e52f3e8aa2621256bc02dc096726155ab155badbf9f04799c3b4"
+      },
+      "hardware": {
+        "architecture": "xtensa-lx7",
+        "board": "esp32-s2-saola-1",
+        "core": "esp32s2-lx7",
+        "module": "esp32-s2-wrover",
+        "part": "esp32-s2",
+        "soc": "esp32s2"
+      },
+      "machine": "xtensa-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "16d5a82983e579223282298a5fb2414d3ac3c91146b0fbc55a692ea504452aff",
+        "application_bytes": 876016,
+        "elf_sha256": "e36926e780947da9f6f527b45e08234d6945d7c01a5dd6dc78c4b346822ead08",
+        "flash_payload_bytes": 773362,
+        "initialized_ram_copy_bytes": 15240,
+        "internal_ram_bytes": 122144,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 87296,
+        "ram_load_bytes": 102536,
+        "ram_load_segments": {
+          ".dram0.data": 15208,
+          ".iram0.text": 86268,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 875898,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 122200,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.2",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32s2-idf",
+      "usage": {
+        "application_bytes": 876016,
+        "banks": {
+          "DIRAM": {
+            "free": 49888,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 19640
+              },
+              ".data": {
+                "size": 15208
+              },
+              ".text": {
+                "size": 86268
+              },
+              ".vectors": {
+                "size": 1028
+              }
+            },
+            "total": 172032,
+            "used": 122144
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 582634
+              }
+            },
+            "total": 0,
+            "used": 582634
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".rodata": {
+                "size": 190472
+              }
+            },
+            "total": 0,
+            "used": 190728
+          },
+          "RTC FAST": {
+            "free": 8168,
+            "name": "RTC FAST",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 24
+          },
+          "RTC SLOW": {
+            "free": 8160,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              }
+            },
+            "total": 8192,
+            "used": 32
+          }
+        },
+        "flash_bytes": 908832,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 15240,
+        "internal_ram_bytes": 122144,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 2097152,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 87296,
+        "ram_load_bytes": 102536,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 875898,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 122200
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 745,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 242278201303,
+          "log_sha256": "ecde71a3b0e9710dcca04f6de7c668c7b6f51e3696971c28bc7ee2ae57f73006",
+          "manifest": "61126dd4070f2c1cfa6bdd226297e97d52e5ca5370a32a81131e37691f96f722",
+          "operation": "5d5e670d4c1f42f8a81d2ac18f6ef7a9"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 745,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 276801633856,
+          "log_sha256": "226cd1ad5ea49754c4e98d0544bf85033a1b96a970ac864b0cad5805675bdba5",
+          "manifest": "61126dd4070f2c1cfa6bdd226297e97d52e5ca5370a32a81131e37691f96f722",
+          "operation": "87f014c12a364aeca1f79b1e18095cd2"
+        }
+      },
+      "board": "esp8684-devkitm-1",
+      "chip_id": 12,
+      "commands_sha256": "08a0e56183eee95d8dfd5d343882157be6b97e27df46da9b67c65d46f4ccb3be",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "2bf6e0d87553552650af796062146aa559528256a3a277ae33fa96e8582251ed",
+        "app.elf": "7fa740e1521849f4f046bde83d2442b8141be5cc2a0bb82f44d7a97d723ddb21",
+        "bootloader.bin": "e411e98035cf15d604e20468bdf95225ee75d94792f3b9ac4a5466db2f58607c",
+        "build-ir.json": "2855789d1ebd8f7237cc4cb5fbfdbe63bcb65db8567561263d4673eb15e031a4",
+        "composition.json": "2855789d1ebd8f7237cc4cb5fbfdbe63bcb65db8567561263d4673eb15e031a4",
+        "flash-plan.json": "9e3b529d602f8fb7df2299cde6594160273117b5ae9850e706308f012620489a",
+        "flasher_args.json": "f374925adbea87f115af6b71f3eef364b8ce7b35e80ffb535567a3add45e5841",
+        "link.map": "35f94c109889e7d7dcc6083b28696604037a345b2feaab5f234d7239764d84a6",
+        "manifest.json": "61126dd4070f2c1cfa6bdd226297e97d52e5ca5370a32a81131e37691f96f722",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "0cf3505e85b6d9299757416d006f6c0916e00b0b61e0213d211ef8de1c04b943",
+        "resources.json": "d30d4f3e75b4b86964c4d222aff233970faf436d95713791b6f664fc8916b049",
+        "sdkconfig": "23a18c3940615017d214ff44ee13038125c35994066c89bbed10db2d70ff229d"
+      },
+      "hardware": {
+        "architecture": "rv32imc",
+        "board": "esp8684-devkitm-1",
+        "core": "esp32c2-riscv",
+        "module": "esp8684-mini-1-h4x",
+        "part": "esp8684h4x",
+        "soc": "esp32c2"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "2bf6e0d87553552650af796062146aa559528256a3a277ae33fa96e8582251ed",
+        "application_bytes": 832032,
+        "elf_sha256": "7fa740e1521849f4f046bde83d2442b8141be5cc2a0bb82f44d7a97d723ddb21",
+        "flash_payload_bytes": 761778,
+        "initialized_ram_copy_bytes": 10176,
+        "internal_ram_bytes": 89100,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 59972,
+        "ram_load_bytes": 70148,
+        "ram_load_segments": {
+          ".dram0.data": 10176,
+          ".iram0.text": 59972
+        },
+        "retention_ram_bytes": null,
+        "section_payload_bytes": 831926,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 89100,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32c2-idf",
+      "usage": {
+        "application_bytes": 832032,
+        "banks": {
+          "DIRAM": {
+            "free": 102244,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 18952
+              },
+              ".data": {
+                "size": 10176
+              },
+              ".text": {
+                "size": 59972
+              }
+            },
+            "total": 191344,
+            "used": 89100
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 570738
+              }
+            },
+            "total": 0,
+            "used": 570738
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 200
+              },
+              ".rodata": {
+                "size": 190584
+              }
+            },
+            "total": 0,
+            "used": 191040
+          }
+        },
+        "flash_bytes": 862592,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 10176,
+        "internal_ram_bytes": 89100,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 59972,
+        "ram_load_bytes": 70148,
+        "retention_ram_bytes": null,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 831726,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 89100
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 746,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 239200881473,
+          "log_sha256": "eacaee5e0af56eeb2b7da02c7a2fc1f36cc305c04eca212a4398ccc57c34c381",
+          "manifest": "3f0e3c6e59ae87aead759c385079bbcac70f7b9f75bd6fbba0e969dd066f2ada",
+          "operation": "a9c73b1854bf4282b88f1fd210883e85"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 746,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 287904991646,
+          "log_sha256": "93235194d8247502f432589efa7977cc07b1b0e244bf4a3452a5c74b8dfdfd41",
+          "manifest": "3f0e3c6e59ae87aead759c385079bbcac70f7b9f75bd6fbba0e969dd066f2ada",
+          "operation": "c30a3f48e7f84c67a527b666b18686a7"
+        }
+      },
+      "board": "esp32-h2-devkitm-1",
+      "chip_id": 16,
+      "commands_sha256": "e1d883bbb554226776fd645e46f462497e21d93f6e2e30bcdb607b85669dca8e",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "5bd765cfb73b5ede4bcad6cdaf26f08e1b5b0c8aad32993e4422e9a27b2e9d8e",
+        "app.elf": "7d17d77151de11aff03274419587787e4780ac751593faedaf2eb5b247f40b0f",
+        "bootloader.bin": "0d95ea83c10b34be82b3d3c0aaefc5638111fac751f2eb357414cea261bb097b",
+        "build-ir.json": "6ecc498e08aff06d64a4e0182241937047bd34f5bf59e17ed055b678aad3834b",
+        "composition.json": "6ecc498e08aff06d64a4e0182241937047bd34f5bf59e17ed055b678aad3834b",
+        "flash-plan.json": "c614e1ad5420155a01a28d320715c72458319bf0872da576bb14e81de39a7607",
+        "flasher_args.json": "b9715abe37f3f14ecb5bf41026644b068c6e8ee6f8aa7837cceb1401bf061b35",
+        "link.map": "030513df5d32bc917a5d7f1890d9bed93283232b712645c21c4611b11f1a7864",
+        "manifest.json": "3f0e3c6e59ae87aead759c385079bbcac70f7b9f75bd6fbba0e969dd066f2ada",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "46c5d49fc3cf24821eea54ed0ce163acb86c2eba7f250b91799c054d6584462c",
+        "resources.json": "c3ff20e269bf302546dc7e75e6140003191715fd63da1ab76b712a7454d2dcc9",
+        "sdkconfig": "eaba1db0a2530b79a9c0a5d4970cdf7f3107b6d10f5dd2787903ef85f1809133"
+      },
+      "hardware": {
+        "architecture": "rv32imac",
+        "board": "esp32-h2-devkitm-1",
+        "core": "esp32h2-riscv",
+        "module": "esp32-h2-mini-1-h4s",
+        "part": "esp32-h2fh4s",
+        "soc": "esp32h2"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "5bd765cfb73b5ede4bcad6cdaf26f08e1b5b0c8aad32993e4422e9a27b2e9d8e",
+        "application_bytes": 602384,
+        "elf_sha256": "7d17d77151de11aff03274419587787e4780ac751593faedaf2eb5b247f40b0f",
+        "flash_payload_bytes": 548834,
+        "initialized_ram_copy_bytes": 5944,
+        "internal_ram_bytes": 62672,
+        "mapped_segments": 4,
+        "ram_code_copy_bytes": 47504,
+        "ram_load_bytes": 53448,
+        "ram_load_segments": {
+          ".dram0.data": 5944,
+          ".iram0.text": 47504
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 602282,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 62696,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.3",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32h2-idf",
+      "usage": {
+        "application_bytes": 602384,
+        "banks": {
+          "DIRAM": {
+            "free": 195328,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 9224
+              },
+              ".data": {
+                "size": 5944
+              },
+              ".text": {
+                "size": 47504
+              }
+            },
+            "total": 258000,
+            "used": 62672
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 232
+              },
+              ".rodata": {
+                "size": 165968
+              },
+              ".text": {
+                "size": 382378
+              }
+            },
+            "total": 0,
+            "used": 548834
+          },
+          "LP SRAM": {
+            "free": 4072,
+            "name": "LP SRAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 4096,
+            "used": 24
+          }
+        },
+        "flash_bytes": 635248,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 5944,
+        "internal_ram_bytes": 62672,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 47504,
+        "ram_load_bytes": 53448,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 602050,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 62696
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 850,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 283980965054,
+          "log_sha256": "0e030acb8cc99aec3a77eb3d23e77d9c2694ac30bf052abc81730038a1ddfdc7",
+          "manifest": "6e69bb04440d1d861207d9e11ea6be57858ba4ad86e3dea9bbd3874a626345f6",
+          "operation": "8d4521860625427b94ac026f6d14f073"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 850,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 292791195910,
+          "log_sha256": "fd703a8411b234f6db20f35a687b0043b288395339b59093ad5823a462f2bc38",
+          "manifest": "6e69bb04440d1d861207d9e11ea6be57858ba4ad86e3dea9bbd3874a626345f6",
+          "operation": "f30604d868ea40adbea5b905bc45bd6f"
+        }
+      },
+      "board": "esp32-c5-devkitc-1",
+      "chip_id": 23,
+      "commands_sha256": "26e66e631b83b1003d7b579c5921df8e966fba0957dc44c3631ae750abea8134",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "43eac07bc8a68a1e1dac114f7e748ca6b8a930744cc1058c8268c48889e40665",
+        "app.elf": "896fc401749b0f19c4af1bbacb86c9b66001131610919b4759ca2c7b4b92647b",
+        "bootloader.bin": "99fe539d95ee2eae05f64ea8c67440ef443c48be9a2128f95a88ebfa36a080ac",
+        "build-ir.json": "93e9c94f71fa4f76fb92da929af843bb4468a208750caae8c5cd9786210efcd4",
+        "composition.json": "93e9c94f71fa4f76fb92da929af843bb4468a208750caae8c5cd9786210efcd4",
+        "flash-plan.json": "a4a6517c40fd3c4e0815656f41e1e9cc8767d048f23d97285ccc56ce7b44c739",
+        "flasher_args.json": "f0737004d3591eba92861ef5f68685abbeb6dd42919cefb8196d4c584056bd55",
+        "link.map": "b6e34a8c233caf40884f2a84918e078039195e6790fa18bf9d25ff85c9540ef7",
+        "manifest.json": "6e69bb04440d1d861207d9e11ea6be57858ba4ad86e3dea9bbd3874a626345f6",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "45d37b6e2588488c678af5aa35fd1be32028403dd360a59275e21e6ae8531286",
+        "resources.json": "53bf790c5b72daa5d460126dfa5d90bc606ce39db9af3a53c8b3e84e33b81502",
+        "sdkconfig": "1e4ae7d99747bb3bad9957373840c0bed9cfe001418e932430e9ee6831c91b64"
+      },
+      "hardware": {
+        "architecture": "rv32imac",
+        "board": "esp32-c5-devkitc-1",
+        "core": "esp32c5-riscv",
+        "module": "esp32-c5-wroom-1-n8r8",
+        "part": "esp32-c5hr8",
+        "soc": "esp32c5"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "43eac07bc8a68a1e1dac114f7e748ca6b8a930744cc1058c8268c48889e40665",
+        "application_bytes": 1053280,
+        "elf_sha256": "896fc401749b0f19c4af1bbacb86c9b66001131610919b4759ca2c7b4b92647b",
+        "flash_payload_bytes": 944416,
+        "initialized_ram_copy_bytes": 15768,
+        "internal_ram_bytes": 134638,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 92990,
+        "ram_load_bytes": 108758,
+        "ram_load_segments": {
+          ".dram0.data": 15768,
+          ".iram0.text": 92990
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 1053174,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 134662,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.2",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32c5-idf",
+      "usage": {
+        "application_bytes": 1053280,
+        "banks": {
+          "Flash": {
+            "free": 0,
+            "name": "Flash",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 252
+              },
+              ".rodata": {
+                "size": 211196
+              },
+              ".text": {
+                "size": 732712
+              }
+            },
+            "total": 0,
+            "used": 944416
+          },
+          "HP SRAM": {
+            "free": 186290,
+            "name": "HP SRAM",
+            "parts": {
+              ".bss": {
+                "size": 25880
+              },
+              ".data": {
+                "size": 15768
+              },
+              ".text": {
+                "size": 92990
+              }
+            },
+            "total": 320928,
+            "used": 134638
+          },
+          "LP SRAM": {
+            "free": 16360,
+            "name": "LP SRAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 16384,
+            "used": 24
+          }
+        },
+        "flash_bytes": 1086384,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 15768,
+        "internal_ram_bytes": 134638,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 92990,
+        "ram_load_bytes": 108758,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 1052922,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 134662
+      }
+    },
+    {
+      "application": "robot.esp",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 797,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 17,
+          "elapsed_ns": 228296575567,
+          "log_sha256": "ae154fe98677e781ea6b39adcd698e548d9fbe4f34e1d6208241e23b3e42fe04",
+          "manifest": "75a233ea9c87ffde21b96c40ebc3396dceb9fb69016fc51d93951482184de4ff",
+          "operation": "ef5f826f0d06478798b23795f457c594"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 797,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 17,
+          "elapsed_ns": 243253756560,
+          "log_sha256": "1924d3c9901a6faa12577bef3193d596b2792ffc29497fac0fbda057541419c1",
+          "manifest": "75a233ea9c87ffde21b96c40ebc3396dceb9fb69016fc51d93951482184de4ff",
+          "operation": "5b486789de2a48d8945f39af2064e911"
+        }
+      },
+      "board": "esp32-p4-function-ev-board",
+      "chip_id": 18,
+      "commands_sha256": "1f18e5ac950bd85feff38f6bf15be5f9e77e6850cf0c0de3d159a8c7497d0a70",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "f066236ecef6f36094d5408de7458ff1f7a4988d59de4ceaf4a52cca6600200d",
+        "app.elf": "f7bf50718316134872109b50e1c65ec796e810bfcfb3e2071c901c08ed066223",
+        "bootloader.bin": "59715a112a277ab6e6042d132565e4d9a22d8dcee42ffbb4a8c753b4282d9a98",
+        "build-ir.json": "b172f81379e541119d41c889f6e5cd43b962e528726198c5473bedb89652fee2",
+        "composition.json": "b172f81379e541119d41c889f6e5cd43b962e528726198c5473bedb89652fee2",
+        "flash-plan.json": "b9b59235878893612ae352196502a36bdfc41f10a2433a5ebfc4650e9be9e0ab",
+        "flasher_args.json": "73d63fc7cb383e9fd0ee7ff764c1b146c4c3de8d9d67ca33e403fae85cdaf745",
+        "link.map": "4a84956678d212efa3b9a8864226b03cd0331339e9a8fec34db517dfd77ea8e7",
+        "manifest.json": "75a233ea9c87ffde21b96c40ebc3396dceb9fb69016fc51d93951482184de4ff",
+        "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+        "platform.lock": "ebd0e3f01bb1a400879b2cd2a80e267c3c4e415ece15ea8c78765bae2bd35f68",
+        "resources.json": "fa7b800b38a1b8b447601397a71916502c10ddc55a3e25df4f2d9e1b530306c4",
+        "sdkconfig": "5d0004b8f43b7f698b5504a57f71041c9ebf09be61d01ef06dd8fa1bb770230f"
+      },
+      "hardware": {
+        "architecture": "rv32imafc",
+        "board": "esp32-p4-function-ev-board",
+        "core": "esp32p4-riscv",
+        "module": null,
+        "part": "esp32-p4-rev1",
+        "soc": "esp32p4"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "f066236ecef6f36094d5408de7458ff1f7a4988d59de4ceaf4a52cca6600200d",
+        "application_bytes": 640976,
+        "elf_sha256": "f7bf50718316134872109b50e1c65ec796e810bfcfb3e2071c901c08ed066223",
+        "flash_payload_bytes": 568304,
+        "initialized_ram_copy_bytes": 8296,
+        "internal_ram_bytes": 83578,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 64274,
+        "ram_load_bytes": 72570,
+        "ram_load_segments": {
+          ".dram0.data": 8240,
+          ".iram0.text": 64256,
+          ".spm.data": 56,
+          ".spm.text": 18
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 640874,
+        "spm_payload_bytes": 74,
+        "static_ram_bytes": 83602,
+        "verified_sections": 8
+      },
+      "physical_runs": 0,
+      "project": "gateway",
+      "revision": "v1.4",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "generated/xp_devices.c",
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "platform/platform/components/connectivity/src/connection.c",
+        "platform/platform/providers/native/esp-idf/io/src/io.c",
+        "platform/platform/providers/native/esp-idf/ota/src/ota.c",
+        "platform/platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/platform/providers/service/esp-network/src/network.c",
+        "project/gateway/gateway.c",
+        "project/idf/main.c",
+        "project/idf/update.c"
+      ],
+      "target": "esp32p4-idf",
+      "usage": {
+        "application_bytes": 640976,
+        "banks": {
+          "DIRAM": {
+            "free": 492960,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 11008
+              },
+              ".data": {
+                "size": 8240
+              },
+              ".text": {
+                "size": 64256
+              }
+            },
+            "total": 576464,
+            "used": 83504
+          },
+          "Flash": {
+            "free": 0,
+            "name": "Flash",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 248
+              },
+              ".rodata": {
+                "size": 171496
+              },
+              ".text": {
+                "size": 396304
+              }
+            },
+            "total": 0,
+            "used": 568304
+          },
+          "HP core RAM": {
+            "free": 8118,
+            "name": "HP core RAM",
+            "parts": {
+              ".data": {
+                "size": 56
+              },
+              ".text": {
+                "size": 18
+              }
+            },
+            "total": 8192,
+            "used": 74
+          },
+          "LP RAM": {
+            "free": 32744,
+            "name": "LP RAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 32768,
+            "used": 24
+          }
+        },
+        "flash_bytes": 674912,
+        "flash_capacity_bytes": 16777216,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 8296,
+        "internal_ram_bytes": 83578,
+        "main_task_stack_bytes": 8192,
+        "partition_reserved_bytes": 4009984,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 33554432,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 64274,
+        "ram_load_bytes": 72570,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 640626,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 83602
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "f2540c6f69be472aa467f0aaaa233dcf",
+          "c_units": 523,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 97209397829,
+          "log_sha256": "ad26c314115675fdf5b9225f0d9c178c267a2f3601462b266aee451c4bc9bd2e",
+          "manifest": "2c77b37341fa6c89c0de5eb3111de2235cb5f5f238729e514c68203ee052ce6b",
+          "operation": "b5f07ebfc4aa42d088f644eb3dac0f99"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "71be3b89bad743509e170c0586ac8412",
+          "c_units": 523,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 116271395278,
+          "log_sha256": "afde2a49e3db05cb3f25ffaad562b9cebc4416a7849095c92b792ba5b654a4d2",
+          "manifest": "2c77b37341fa6c89c0de5eb3111de2235cb5f5f238729e514c68203ee052ce6b",
+          "operation": "6ce9dff69ace470aab72ef1bf40d68d3"
+        }
+      },
+      "board": "esp32-devkitc",
+      "chip_id": 0,
+      "commands_sha256": "83efd400e187226c7f1d88ac39961532cf86833f982c576b5eef816646019602",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "model",
+      "files": {
+        "app.bin": "0f74517adc6b42bb0f5456540fccdce7085408e445a9e2564b7babffa1db5899",
+        "app.elf": "bb6079dbf048eb201c7135c14d58088055ac22d1b03a3f231166c676011b549d",
+        "bootloader.bin": "ce2a0b82bad7f227c909654af28fb9c461d49b85e82c72b7263152994f6908a0",
+        "build-ir.json": "aa71b11fb2715d378dfab36dc9bf9d910c27f1796403c4f01cfc149f055819b8",
+        "composition.json": "aa71b11fb2715d378dfab36dc9bf9d910c27f1796403c4f01cfc149f055819b8",
+        "flash-plan.json": "8a387603dc8b46ddfe463796815947fe9ee43bae16e8dea26263abd65e2f66ec",
+        "flasher_args.json": "e457af466228d14347afa2ca5bfcfb5fd4051ea897fe0d8f9b8e6526e7dee7c6",
+        "link.map": "9700c911f8c32d51706b42466fc2fad11b46f983ea4c79fe8427231e55de2c15",
+        "manifest.json": "2c77b37341fa6c89c0de5eb3111de2235cb5f5f238729e514c68203ee052ce6b",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "e6b6caed3172dd91bab1ced30523b16131f8c51a7fe5ecaf884fc9f22da8d621",
+        "resources.json": "e468157497ff73f56bc8f89fface03cafd9a5808be238282b608efc8cdf90a6e",
+        "sdkconfig": "42f2429197f6636b2f8834520e42316f90adc693e3015580331131e1047be24e",
+        "test-result.json": "e3e4b7b74ced54405ed9fc193fc6d59060eb2b080e65c7b57823382bbdc2ac1f"
+      },
+      "hardware": {
+        "architecture": "xtensa-lx6",
+        "board": "esp32-devkitc",
+        "core": "esp32-lx6",
+        "module": "esp32-wroom-32e-n4",
+        "part": "esp32-d0wd-v3",
+        "soc": "esp32"
+      },
+      "machine": "xtensa-esp-elf",
+      "model": {
+        "app_rom_sha256": "6d3240e7cdb1ec9c1d683515e0a8578e9fb8ece3e7736cb9a996512c656e8442",
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS frame=9 payload=2"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "9115bbcd03da9f54d3baca5ad94d588a43da54ed332347137ba3dc9010df258b",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "payload": {
+        "app_sha256": "0f74517adc6b42bb0f5456540fccdce7085408e445a9e2564b7babffa1db5899",
+        "application_bytes": 137152,
+        "elf_sha256": "bb6079dbf048eb201c7135c14d58088055ac22d1b03a3f231166c676011b549d",
+        "flash_payload_bytes": 75486,
+        "initialized_ram_copy_bytes": 9796,
+        "internal_ram_bytes": 63659,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 51751,
+        "ram_load_bytes": 61547,
+        "ram_load_segments": {
+          ".dram0.data": 9764,
+          ".iram0.text": 50723,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 137033,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 63715,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v4",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32-idf",
+      "usage": {
+        "application_bytes": 137152,
+        "banks": {
+          "DRAM": {
+            "free": 168828,
+            "name": "DRAM",
+            "parts": {
+              ".bss": {
+                "size": 2144
+              },
+              ".data": {
+                "size": 9764
+              }
+            },
+            "total": 180736,
+            "used": 11908
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 47914
+              }
+            },
+            "total": 0,
+            "used": 47914
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".rodata": {
+                "size": 27316
+              }
+            },
+            "total": 0,
+            "used": 27572
+          },
+          "IRAM": {
+            "free": 79321,
+            "name": "IRAM",
+            "parts": {
+              ".text": {
+                "size": 50723
+              },
+              ".vectors": {
+                "size": 1028
+              }
+            },
+            "total": 131072,
+            "used": 51751
+          },
+          "RTC SLOW": {
+            "free": 8136,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              },
+              ".rtc_slow_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 56
+          }
+        },
+        "flash_bytes": 166160,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 9796,
+        "internal_ram_bytes": 63659,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 51751,
+        "ram_load_bytes": 61547,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 137033,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 63715
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "9bd5d27fcc394ab1802b1714995b1891",
+          "c_units": 566,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 90506442339,
+          "log_sha256": "1914639345cf90682f9a1db7fd95f434d788760a46c1dc94cf2efb9e3cc3c912",
+          "manifest": "c632bab7f51e5738c514b9e8c31ea7e74aaa82be03d36ef56705319abcc58e90",
+          "operation": "8162decdc15b46e39f0f157b121d21ba"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "4d34c596c393477dae75297a4c7b3553",
+          "c_units": 566,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 118719030125,
+          "log_sha256": "187eda19e83ec10b6fc17310acef89ef26a7801d341265040a89063309a6bb32",
+          "manifest": "c632bab7f51e5738c514b9e8c31ea7e74aaa82be03d36ef56705319abcc58e90",
+          "operation": "2bdbd00f1d324e8fab90c9380fdb1d49"
+        }
+      },
+      "board": "esp32-s3-devkitc-1",
+      "chip_id": 9,
+      "commands_sha256": "00f7f54606c16fa6e05f2dc01c6d0c1f907f3182c66d945e1925541c5f7dff8b",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "model",
+      "files": {
+        "app.bin": "a7b5812642771f254019201fd626786810423526ee2167e7c23ab5f6d02d0dbe",
+        "app.elf": "95892df74e7d6935b6784998617fd51ad72052a80e81fbe024a4985b3316c3fd",
+        "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+        "build-ir.json": "582a246bc45941aa5adad8a2d9580e2c209a8e7a195dd12e8f6ea082f8b10512",
+        "composition.json": "582a246bc45941aa5adad8a2d9580e2c209a8e7a195dd12e8f6ea082f8b10512",
+        "flash-plan.json": "b5a10f6ee49fe898c3854ccf3620bf9eaedcd1e1acb8fb489abcab8db6917396",
+        "flasher_args.json": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe",
+        "link.map": "b6e6bb3ea126755f42f1745ecd64a0f9a477263feb514edc850771e9e33f9cce",
+        "manifest.json": "c632bab7f51e5738c514b9e8c31ea7e74aaa82be03d36ef56705319abcc58e90",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "b24a516377ff824c6d2335da72559d380b7ed93a9d267b3f3c93535adb3bca5d",
+        "resources.json": "2cc5efeeadea553496eaa2c4ed417ff9089c1ed86574aaa025a2245a8c053abd",
+        "sdkconfig": "1ca6a3ae77acace514a8ec98480245b5f397dcbeb567b01bb9efdf17bc9ec822",
+        "test-result.json": "e823f897b8d2d6a42d04416ce174303b479a8ad0a59f274f532746e24f2cf825"
+      },
+      "hardware": {
+        "architecture": "xtensa-lx7",
+        "board": "esp32-s3-devkitc-1",
+        "core": "esp32s3-lx7",
+        "module": "esp32-s3-wroom-1-n8r8",
+        "part": "esp32-s3r8",
+        "soc": "esp32s3"
+      },
+      "machine": "xtensa-esp-elf",
+      "model": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS frame=9 payload=2"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "payload": {
+        "app_sha256": "a7b5812642771f254019201fd626786810423526ee2167e7c23ab5f6d02d0dbe",
+        "application_bytes": 163552,
+        "elf_sha256": "95892df74e7d6935b6784998617fd51ad72052a80e81fbe024a4985b3316c3fd",
+        "flash_payload_bytes": 94882,
+        "initialized_ram_copy_bytes": 11488,
+        "internal_ram_bytes": 70675,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 57059,
+        "ram_load_bytes": 68547,
+        "ram_load_segments": {
+          ".dram0.data": 11456,
+          ".iram0.text": 56031,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 163429,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 70731,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32s3-idf55",
+      "usage": {
+        "application_bytes": 163552,
+        "banks": {
+          "DIRAM": {
+            "free": 287469,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 2160
+              },
+              ".data": {
+                "size": 11456
+              },
+              ".text": {
+                "size": 40675
+              }
+            },
+            "total": 341760,
+            "used": 54291
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 64034
+              }
+            },
+            "total": 0,
+            "used": 64034
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".rodata": {
+                "size": 30592
+              }
+            },
+            "total": 0,
+            "used": 30848
+          },
+          "IRAM": {
+            "free": 0,
+            "name": "IRAM",
+            "parts": {
+              ".text": {
+                "size": 15356
+              },
+              ".vectors": {
+                "size": 1028
+              }
+            },
+            "total": 16384,
+            "used": 16384
+          },
+          "RTC FAST": {
+            "free": 8168,
+            "name": "RTC FAST",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 24
+          },
+          "RTC SLOW": {
+            "free": 8160,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              }
+            },
+            "total": 8192,
+            "used": 32
+          }
+        },
+        "flash_bytes": 187040,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 11488,
+        "internal_ram_bytes": 70675,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 57059,
+        "ram_load_bytes": 68547,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 163429,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 70731
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "test",
+          "attempt": "3661e781a76f4cef99913a56394df4cf",
+          "c_units": 534,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 99056583251,
+          "log_sha256": "040d0894f878344ee231aa458eaccf300f4cbde573700425c386f064022d0351",
+          "manifest": "37046e7036661aff0c53e68fa0ff180665d3e93e089a0e0f9de69ea3ab486900",
+          "operation": "fd0a3e2edd5a4c6cabda7a6d1263ffb6"
+        },
+        "B55": {
+          "action": "test",
+          "attempt": "1d4fc4e113004deeaf9225fc4223b15e",
+          "c_units": 534,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 133756363669,
+          "log_sha256": "aaf74d83ff83a99c6975e4b301e1dc1bfbdcf4fd8b487239a7070370e46a2987",
+          "manifest": "37046e7036661aff0c53e68fa0ff180665d3e93e089a0e0f9de69ea3ab486900",
+          "operation": "d851985e16004baebb7347ea889413e9"
+        }
+      },
+      "board": "esp32-c3-devkitm-1",
+      "chip_id": 5,
+      "commands_sha256": "bd0edfaaf5924160f59ca74678d8d1daa4b6accb582d871a8ac475dfc0b4e383",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "model",
+      "files": {
+        "app.bin": "e4ef300ba837ae64339a55e4235996bbfc267024f583e8862c42cccf67a71ad9",
+        "app.elf": "1174c4b470d65dace3bf459b2d758d6a018ad4a4aad00521dc5acf85fb6525fb",
+        "bootloader.bin": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+        "build-ir.json": "4f92d4d7939d9abab5c0d359e532d5506e05e1aac9833fc449579a9b77830750",
+        "composition.json": "4f92d4d7939d9abab5c0d359e532d5506e05e1aac9833fc449579a9b77830750",
+        "flash-plan.json": "165e6a4e4e0ba69bbd32d81f9097aa043d63d3a0effddc1b6b73c3f20f72fd30",
+        "flasher_args.json": "3dee799a982bc4a263951cc49541982432043814fcc58fed0f2c9addc73df24b",
+        "link.map": "54d7983c7068db321bcd2b8f3c30b673c78fbb0b3fd1ff3b5c20e726f7a06bda",
+        "manifest.json": "37046e7036661aff0c53e68fa0ff180665d3e93e089a0e0f9de69ea3ab486900",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "390a8a2874c781c96fc7a4e96fa6d031cd9f897f8fff092308a6a0c37c4e8b8a",
+        "resources.json": "f7ab3f4f20ff149770e3a43803f93d1b6480e056508ae37e79e6bb9e18b774c0",
+        "sdkconfig": "f74a3d64b30ca614762eeeeb5eed6a238ba3d0d9a0aab5c7ac107fadb756a3c1",
+        "test-result.json": "5ae703f2737852d6398cf267c756f7d21c0823f45e6878f429b02caf0a78a775"
+      },
+      "hardware": {
+        "architecture": "rv32imc",
+        "board": "esp32-c3-devkitm-1",
+        "core": "esp32c3-riscv",
+        "module": "esp32-c3-mini-1-n4",
+        "part": "esp32-c3fh4",
+        "soc": "esp32c3"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32c3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS frame=9 payload=2"
+          }
+        ],
+        "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+        "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "payload": {
+        "app_sha256": "e4ef300ba837ae64339a55e4235996bbfc267024f583e8862c42cccf67a71ad9",
+        "application_bytes": 139104,
+        "elf_sha256": "1174c4b470d65dace3bf459b2d758d6a018ad4a4aad00521dc5acf85fb6525fb",
+        "flash_payload_bytes": 86720,
+        "initialized_ram_copy_bytes": 5592,
+        "internal_ram_bytes": 55902,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 46670,
+        "ram_load_bytes": 52262,
+        "ram_load_segments": {
+          ".dram0.data": 5560,
+          ".iram0.text": 46670,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 138982,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 55958,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32c3-idf",
+      "usage": {
+        "application_bytes": 139104,
+        "banks": {
+          "DRAM": {
+            "free": 265394,
+            "name": "DRAM",
+            "parts": {
+              ".bss": {
+                "size": 3672
+              },
+              ".data": {
+                "size": 5560
+              },
+              ".text": {
+                "size": 46670
+              }
+            },
+            "total": 321296,
+            "used": 55902
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 61516
+              }
+            },
+            "total": 0,
+            "used": 61516
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 172
+              },
+              ".rodata": {
+                "size": 24776
+              }
+            },
+            "total": 0,
+            "used": 25204
+          },
+          "RTC SLOW": {
+            "free": 8136,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              },
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 56
+          }
+        },
+        "flash_bytes": 162736,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 5592,
+        "internal_ram_bytes": 55902,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 46670,
+        "ram_load_bytes": 52262,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 138810,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 55958
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 581,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 122791367145,
+          "log_sha256": "bc88376cb8bac41b98a5f4fd133e336750d2c43fb99c1bc7ef60b90bc76d8842",
+          "manifest": "9084dbac59b0d198c92d494eec2337dbc12294b4abea8281334af7afcd1922de",
+          "operation": "cb3814063a6a448a97f8f54dc6cb199c"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 581,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 128835078261,
+          "log_sha256": "74ceb15d43e470255de10b0a17b335780d30b0540234d35580ea364ec111bc6b",
+          "manifest": "9084dbac59b0d198c92d494eec2337dbc12294b4abea8281334af7afcd1922de",
+          "operation": "05e443ba49b74a6ca28127aa20838ac3"
+        }
+      },
+      "board": "esp32-c6-devkitc-1",
+      "chip_id": 13,
+      "commands_sha256": "6669770ea2b9e6710da47d7e32b81643a113d23e1eb0c56d5f79ff97d9c380ef",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "27f51b8333dde66afb01f443d2951c22adf1d026d04f27f82139c5b5cc6b475a",
+        "app.elf": "cf7affe35a9571953c498fba00b651f65b48a378d38c5436637febe0f6d50917",
+        "bootloader.bin": "a21f9b7e6158a0d9eb73fb1aae18f57d38e96274a519669ebb09203364efc0e1",
+        "build-ir.json": "d8ad6704aa71daebc37903fa6d6246c4265e8bce3cbbbd26fe6e4f7a03dfdc4b",
+        "composition.json": "d8ad6704aa71daebc37903fa6d6246c4265e8bce3cbbbd26fe6e4f7a03dfdc4b",
+        "flash-plan.json": "6b2091970fd4951bc08239807b75a578919810155a3d8fb206da2a818fbd49db",
+        "flasher_args.json": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe",
+        "link.map": "62456893c5a919a710a966983f1061a32c1acb13e0d9284defe8c3954a0b9bd1",
+        "manifest.json": "9084dbac59b0d198c92d494eec2337dbc12294b4abea8281334af7afcd1922de",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "aa56f03968dfba13652b628013a235ff42ff4e9aed15b85d7e10031a1cebddc3",
+        "resources.json": "ff5cb88db25966df519f76d768413727fc6c900d645573410c10811d636c5f21",
+        "sdkconfig": "bfb776b1563c11892f9e0af45acaf74ae333688fc71e66975f6338b9ba2cd1d2"
+      },
+      "hardware": {
+        "architecture": "rv32imac",
+        "board": "esp32-c6-devkitc-1",
+        "core": "esp32c6-riscv",
+        "module": "esp32-c6-wroom-1-n8",
+        "part": "esp32-c6",
+        "soc": "esp32c6"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "27f51b8333dde66afb01f443d2951c22adf1d026d04f27f82139c5b5cc6b475a",
+        "application_bytes": 121600,
+        "elf_sha256": "cf7affe35a9571953c498fba00b651f65b48a378d38c5436637febe0f6d50917",
+        "flash_payload_bytes": 74102,
+        "initialized_ram_copy_bytes": 5156,
+        "internal_ram_bytes": 51166,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 42226,
+        "ram_load_bytes": 47382,
+        "ram_load_segments": {
+          ".dram0.data": 5156,
+          ".iram0.text": 42226
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 121484,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 51190,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32c6-idf",
+      "usage": {
+        "application_bytes": 121600,
+        "banks": {
+          "DIRAM": {
+            "free": 400946,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 3784
+              },
+              ".data": {
+                "size": 5156
+              },
+              ".text": {
+                "size": 42226
+              }
+            },
+            "total": 452112,
+            "used": 51166
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 184
+              },
+              ".rodata": {
+                "size": 23924
+              },
+              ".text": {
+                "size": 49738
+              }
+            },
+            "total": 0,
+            "used": 74102
+          },
+          "LP SRAM": {
+            "free": 16360,
+            "name": "LP SRAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 16384,
+            "used": 24
+          }
+        },
+        "flash_bytes": 146432,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 5156,
+        "internal_ram_bytes": 51166,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 42226,
+        "ram_load_bytes": 47382,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 121300,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 51190
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 546,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 89308880180,
+          "log_sha256": "1d015fa542a2647c527651567bf454d74ad6690a971e7b92232f1de4934ec2a2",
+          "manifest": "485ab5d63903aca55cf8bc62b3d941042f0f747cb1d686f21da0e7290be8a3d8",
+          "operation": "657ac8e7895943be8897c0f20b06a8b2"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 546,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 121880658393,
+          "log_sha256": "69050066f9a9821149d1736cc963c3ceb4ed9d7b7bebfee3e72a218332636159",
+          "manifest": "485ab5d63903aca55cf8bc62b3d941042f0f747cb1d686f21da0e7290be8a3d8",
+          "operation": "cd7729968cef47ab9e5ed99b0eae0041"
+        }
+      },
+      "board": "esp32-s2-saola-1",
+      "chip_id": 2,
+      "commands_sha256": "a8ff899c01c43b48a968b853242725c2fabed30db07e637adf355482b671634c",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "xtensa-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "c688cb8af7992021e99dd16d9406de122a780ea1c857d97ef1f274d2e596cfdb",
+        "app.elf": "55f55ba1f31df435f16952e2af4bdf45760ef1b284f62a6edc8b89d08c662b8a",
+        "bootloader.bin": "2a2cc5bb356e8df095ce40093f7d462982131cfe7fa8998e0ba547fe019dd61a",
+        "build-ir.json": "8c62af8b1c28b45412a6cdd9b34c7e59061c23a84cd55e19d17c7683ee345368",
+        "composition.json": "8c62af8b1c28b45412a6cdd9b34c7e59061c23a84cd55e19d17c7683ee345368",
+        "flash-plan.json": "2c4cee995098bc8df43b3361618acc86b663ed5e665866cab48a80a91edee141",
+        "flasher_args.json": "77471322995fe53359d9c0f86e44c1d3cfa0d5f41560f448046fa2125fa41250",
+        "link.map": "f552648bec8060b578a51865f2982b31fba244a077b18dcfaf2e1182767f4feb",
+        "manifest.json": "485ab5d63903aca55cf8bc62b3d941042f0f747cb1d686f21da0e7290be8a3d8",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "5242cbd56dfc68199dab603eb4a80038fa01ac62fb425def48dd02bff6cf59b7",
+        "resources.json": "5d3385c31fbc7467f3104c816648a1f900816a398e94c625933cad74ef2fd0c4",
+        "sdkconfig": "3cb41884021d3cd98ba24a8ab26ada1f424ff863bbe29844d0f1fb2c668e57d1"
+      },
+      "hardware": {
+        "architecture": "xtensa-lx7",
+        "board": "esp32-s2-saola-1",
+        "core": "esp32s2-lx7",
+        "module": "esp32-s2-wrover",
+        "part": "esp32-s2",
+        "soc": "esp32s2"
+      },
+      "machine": "xtensa-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "c688cb8af7992021e99dd16d9406de122a780ea1c857d97ef1f274d2e596cfdb",
+        "application_bytes": 133888,
+        "elf_sha256": "55f55ba1f31df435f16952e2af4bdf45760ef1b284f62a6edc8b89d08c662b8a",
+        "flash_payload_bytes": 78602,
+        "initialized_ram_copy_bytes": 7776,
+        "internal_ram_bytes": 57148,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 47396,
+        "ram_load_bytes": 55172,
+        "ram_load_segments": {
+          ".dram0.data": 7744,
+          ".iram0.text": 46368,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 133774,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 57204,
+        "verified_sections": 7
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.2",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32s2-idf",
+      "usage": {
+        "application_bytes": 133888,
+        "banks": {
+          "DIRAM": {
+            "free": 114884,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 2008
+              },
+              ".data": {
+                "size": 7744
+              },
+              ".text": {
+                "size": 46368
+              },
+              ".vectors": {
+                "size": 1028
+              }
+            },
+            "total": 172032,
+            "used": 57148
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 51962
+              }
+            },
+            "total": 0,
+            "used": 51962
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".rodata": {
+                "size": 26384
+              }
+            },
+            "total": 0,
+            "used": 26640
+          },
+          "RTC FAST": {
+            "free": 8168,
+            "name": "RTC FAST",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 8192,
+            "used": 24
+          },
+          "RTC SLOW": {
+            "free": 8160,
+            "name": "RTC SLOW",
+            "parts": {
+              ".force_slow": {
+                "size": 32
+              }
+            },
+            "total": 8192,
+            "used": 32
+          }
+        },
+        "flash_bytes": 158432,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 7776,
+        "internal_ram_bytes": 57148,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 2097152,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 47396,
+        "ram_load_bytes": 55172,
+        "retention_ram_bytes": 56,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 133774,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 57204
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 493,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 91207425643,
+          "log_sha256": "177b3bc3c4542c85ddf2c0a5e958ba4f98f35e896d8ab05a9179defb3097d078",
+          "manifest": "376b94ded295348936e38c4924dda25739e7b6a6a77dbe95bfd6b5246200518e",
+          "operation": "933ef0f71a3444d0be85d84e9b2add18"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 493,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 153378196937,
+          "log_sha256": "8def10aa7cadab0411368d77bbde73256a36ecc076d450ddcdcbbccb27e04492",
+          "manifest": "376b94ded295348936e38c4924dda25739e7b6a6a77dbe95bfd6b5246200518e",
+          "operation": "4b62ef64f151400db2286407e79c2600"
+        }
+      },
+      "board": "esp8684-devkitm-1",
+      "chip_id": 12,
+      "commands_sha256": "d182cf0f9888a529045f46dbea98d6621748c478ce8234c0bf4fcddaeae2b4aa",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "7a4cfba483f79524ce2ab2a39cc637e7e6199270ec7d15ff7e35c6ad86d331ec",
+        "app.elf": "eeddde99c8d421ab494f6a84b3fabeb5a9292e723b0e3cb7b89855d569932536",
+        "bootloader.bin": "df4c7d4b9972fd1a322e15fe7e4042007080934da2b40320e616a91b93c93ab7",
+        "build-ir.json": "c6725a51e1cbe91cefee94a38fcd86cb76e2d3d873e0ed9848e8f1d87380e3b0",
+        "composition.json": "c6725a51e1cbe91cefee94a38fcd86cb76e2d3d873e0ed9848e8f1d87380e3b0",
+        "flash-plan.json": "c520ea0041de7eacd0228d6b616e1576225b5404b05cea082be4807a3939251d",
+        "flasher_args.json": "d47bb95b5fb41fa60cf715f4823153f1091d5101a21abce052c7174f48aa2c2f",
+        "link.map": "fafeaad4cd8a97c5d88fbb1de3e68857bf9ce1f2d25c32a5001ffb96b8070b65",
+        "manifest.json": "376b94ded295348936e38c4924dda25739e7b6a6a77dbe95bfd6b5246200518e",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "07656cc51b1afb7ea2943b2b80544a645c25272a24cc3e09543e912335850ff6",
+        "resources.json": "1ac87e4d3bb8f14c6018dbfe7cd3208b2b2e924bb6ec153902b7c2fc02865ea6",
+        "sdkconfig": "0cd5e46b67f371938f8e80bd6edac3f3179b82e200099260dd5300b800032491"
+      },
+      "hardware": {
+        "architecture": "rv32imc",
+        "board": "esp8684-devkitm-1",
+        "core": "esp32c2-riscv",
+        "module": "esp8684-mini-1-h4x",
+        "part": "esp8684h4x",
+        "soc": "esp32c2"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "7a4cfba483f79524ce2ab2a39cc637e7e6199270ec7d15ff7e35c6ad86d331ec",
+        "application_bytes": 101552,
+        "elf_sha256": "eeddde99c8d421ab494f6a84b3fabeb5a9292e723b0e3cb7b89855d569932536",
+        "flash_payload_bytes": 56616,
+        "initialized_ram_copy_bytes": 4636,
+        "internal_ram_bytes": 48632,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 40196,
+        "ram_load_bytes": 44832,
+        "ram_load_segments": {
+          ".dram0.data": 4636,
+          ".iram0.text": 40196
+        },
+        "retention_ram_bytes": null,
+        "section_payload_bytes": 101448,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 48632,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.1",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32c2-idf",
+      "usage": {
+        "application_bytes": 101552,
+        "banks": {
+          "DIRAM": {
+            "free": 142712,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 3800
+              },
+              ".data": {
+                "size": 4636
+              },
+              ".text": {
+                "size": 40196
+              }
+            },
+            "total": 191344,
+            "used": 48632
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".text": {
+                "size": 35208
+              }
+            },
+            "total": 0,
+            "used": 35208
+          },
+          "Flash Data": {
+            "free": 0,
+            "name": "Flash Data",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 160
+              },
+              ".rodata": {
+                "size": 20992
+              }
+            },
+            "total": 0,
+            "used": 21408
+          }
+        },
+        "flash_bytes": 123776,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 4636,
+        "internal_ram_bytes": 48632,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 40196,
+        "ram_load_bytes": 44832,
+        "retention_ram_bytes": null,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 101288,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 48632
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 583,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 116947882372,
+          "log_sha256": "adf47bf11c8d2bfd0139697699ebaedbc5833eadba499a9ff3bb24ba9e1f6422",
+          "manifest": "28845e67c445d6095e066b0eb3961cf7677e8d3c69e000f7b6962518ed6133d4",
+          "operation": "feef511e4c0a4fd5a6a801e602899cac"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 583,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 129243695114,
+          "log_sha256": "9d1ecb329344c43668ac05f0070c2d3733dffbbaef906d1c5ac2d0d3d1f419fa",
+          "manifest": "28845e67c445d6095e066b0eb3961cf7677e8d3c69e000f7b6962518ed6133d4",
+          "operation": "32a857d907754a4997a862081e3a31df"
+        }
+      },
+      "board": "esp32-h2-devkitm-1",
+      "chip_id": 16,
+      "commands_sha256": "6b23a826a4981c0653a321625478787890745d7712510c09948c5be9099079c6",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "316c48bd82bdbcf8de9866b5d717ff4f98fb20e5ea619b410213432bf5f03d68",
+        "app.elf": "bfc59104e9b993bf280e696014a3dfbd824d101d9ebeec267309d86015a4e0e7",
+        "bootloader.bin": "93864992321c8d209d0759f3bf4943f91f152925c0da7c27cea766bddbed8047",
+        "build-ir.json": "170df0a168cbace3f3685269966f04abbaecea6dde12d2b06f34c3262515840c",
+        "composition.json": "170df0a168cbace3f3685269966f04abbaecea6dde12d2b06f34c3262515840c",
+        "flash-plan.json": "f37cfe9ae4877f098df8e787a06b90ebb3d8440375a934277aa93004961f9139",
+        "flasher_args.json": "496f4a5e582ba342a5613dbf791ae5a40c7cf41de116adbf505e567319fa025c",
+        "link.map": "8ebeaaf9c4bbf1dbcd754a065a13a3949062f848e4d09af217bc871ac3456aaf",
+        "manifest.json": "28845e67c445d6095e066b0eb3961cf7677e8d3c69e000f7b6962518ed6133d4",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "34774cac434da42d2dad97312d81c3ca0d57d3ab489808e2e6b8920aa69f6b30",
+        "resources.json": "898b75620774e8f0f91c5c9859ea3d02ee0f9a00293db32c84e83906e23dbf54",
+        "sdkconfig": "6e5a750f9e5a7b68184877a81cff845abf021f50929a903449336f7487aac654"
+      },
+      "hardware": {
+        "architecture": "rv32imac",
+        "board": "esp32-h2-devkitm-1",
+        "core": "esp32h2-riscv",
+        "module": "esp32-h2-mini-1-h4s",
+        "part": "esp32-h2fh4s",
+        "soc": "esp32h2"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "316c48bd82bdbcf8de9866b5d717ff4f98fb20e5ea619b410213432bf5f03d68",
+        "application_bytes": 145360,
+        "elf_sha256": "bfc59104e9b993bf280e696014a3dfbd824d101d9ebeec267309d86015a4e0e7",
+        "flash_payload_bytes": 98206,
+        "initialized_ram_copy_bytes": 5220,
+        "internal_ram_bytes": 51192,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 41820,
+        "ram_load_bytes": 47040,
+        "ram_load_segments": {
+          ".dram0.data": 5220,
+          ".iram0.text": 41820
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 145246,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 51216,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.3",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32h2-idf",
+      "usage": {
+        "application_bytes": 145360,
+        "banks": {
+          "DIRAM": {
+            "free": 206808,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 4152
+              },
+              ".data": {
+                "size": 5220
+              },
+              ".text": {
+                "size": 41820
+              }
+            },
+            "total": 258000,
+            "used": 51192
+          },
+          "Flash Code": {
+            "free": 0,
+            "name": "Flash Code",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 184
+              },
+              ".rodata": {
+                "size": 27344
+              },
+              ".text": {
+                "size": 70422
+              }
+            },
+            "total": 0,
+            "used": 98206
+          },
+          "LP SRAM": {
+            "free": 4072,
+            "name": "LP SRAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 4096,
+            "used": 24
+          }
+        },
+        "flash_bytes": 169888,
+        "flash_capacity_bytes": 4194304,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 5220,
+        "internal_ram_bytes": 51192,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 0,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 41820,
+        "ram_load_bytes": 47040,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 145062,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 51216
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 593,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 117711042203,
+          "log_sha256": "2d1063222826b7dc67c5afab5238896ed86c839b47babf6712b190e656d23a24",
+          "manifest": "867f26330606c2771298d1747fd5a2134e167cb1df4ac4653e635e014e1ff0d1",
+          "operation": "f5196f98def546af829e055514ae70dc"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 593,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 113938270497,
+          "log_sha256": "ed9fcdb2cdc3bad497aaa6a136bba0fc36f31de1ef777d6979ee60d3dd4aa27e",
+          "manifest": "867f26330606c2771298d1747fd5a2134e167cb1df4ac4653e635e014e1ff0d1",
+          "operation": "31592af690ca43db9db05d57c432f962"
+        }
+      },
+      "board": "esp32-c5-devkitc-1",
+      "chip_id": 23,
+      "commands_sha256": "a2a1c1461fdcc8cf3495a251f31e17978c952b68cd1c631802d9e27b1d7bc893",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "12cd712f41abf8e9cfa0e0c7e00d21492b9b77985705198895ec1354d220e126",
+        "app.elf": "b4cd29d0ff59b74db6c0ffbcac729b0b7a3d3796b470591296ff41657b1a0e85",
+        "bootloader.bin": "05f925fc6ca44cfd18a0204f809ae864885a8952465d7cd4c9c42f9dbacf27b7",
+        "build-ir.json": "670c5807755705ff1e28380528174ba3b6d809bd5e543efa5e805f5d08a27d4f",
+        "composition.json": "670c5807755705ff1e28380528174ba3b6d809bd5e543efa5e805f5d08a27d4f",
+        "flash-plan.json": "76efbf4afb47f66c7eca49951aa0bda67fed5ba9216b2ab56fd213ac37150aed",
+        "flasher_args.json": "9736b7bfb1990db592387344c5034f9a8143dd7d8967f002532352e1047924ee",
+        "link.map": "2c954d15630a6cac50b84b0aa0241ee43e7f570938339691140fb95c3a45ba6e",
+        "manifest.json": "867f26330606c2771298d1747fd5a2134e167cb1df4ac4653e635e014e1ff0d1",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "fae268a4ede86c73b6725f3da0fe8b5be96b9bd3a9f432276021702a3e1c723e",
+        "resources.json": "b7e3fbcf3fbd40dd662148b459339d11645c5bfe16d4448d8a1d29977c370e80",
+        "sdkconfig": "300d4d11884eaa3bb3974fb1f5e3ebc037781442b57682210e216d858a8b6c0b"
+      },
+      "hardware": {
+        "architecture": "rv32imac",
+        "board": "esp32-c5-devkitc-1",
+        "core": "esp32c5-riscv",
+        "module": "esp32-c5-wroom-1-n8r8",
+        "part": "esp32-c5hr8",
+        "soc": "esp32c5"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "12cd712f41abf8e9cfa0e0c7e00d21492b9b77985705198895ec1354d220e126",
+        "application_bytes": 148544,
+        "elf_sha256": "b4cd29d0ff59b74db6c0ffbcac729b0b7a3d3796b470591296ff41657b1a0e85",
+        "flash_payload_bytes": 94304,
+        "initialized_ram_copy_bytes": 5996,
+        "internal_ram_bytes": 58018,
+        "mapped_segments": 5,
+        "ram_code_copy_bytes": 48134,
+        "ram_load_bytes": 54130,
+        "ram_load_segments": {
+          ".dram0.data": 5996,
+          ".iram0.text": 48134
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 148434,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 58042,
+        "verified_sections": 6
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.2",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32c5-idf",
+      "usage": {
+        "application_bytes": 148544,
+        "banks": {
+          "Flash": {
+            "free": 0,
+            "name": "Flash",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 192
+              },
+              ".rodata": {
+                "size": 27300
+              },
+              ".text": {
+                "size": 66556
+              }
+            },
+            "total": 0,
+            "used": 94304
+          },
+          "HP SRAM": {
+            "free": 262910,
+            "name": "HP SRAM",
+            "parts": {
+              ".bss": {
+                "size": 3888
+              },
+              ".data": {
+                "size": 5996
+              },
+              ".text": {
+                "size": 48134
+              }
+            },
+            "total": 320928,
+            "used": 58018
+          },
+          "LP SRAM": {
+            "free": 16360,
+            "name": "LP SRAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 16384,
+            "used": 24
+          }
+        },
+        "flash_bytes": 173312,
+        "flash_capacity_bytes": 8388608,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 5996,
+        "internal_ram_bytes": 58018,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 8388608,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 48134,
+        "ram_load_bytes": 54130,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 148242,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 58042
+      }
+    },
+    {
+      "application": "demo.idf.frame",
+      "attempts": {
+        "A55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 639,
+          "checkout": "1da56572782ceb9d50c7662881a7209c1673dd38e8c172e85acd93c00181afde",
+          "cxx_units": 4,
+          "elapsed_ns": 129578337445,
+          "log_sha256": "530cbf60647db4329f317913ec3d9e3894344d8577cb2e86d40b1f28ad8665bb",
+          "manifest": "9d7c7ceee64faad66d11d8041bd5fc51a7992bb875052de52cf0b21c0a02a566",
+          "operation": "b175ac58e9284190b8cd120599d90fdc"
+        },
+        "B55": {
+          "action": "build",
+          "attempt": null,
+          "c_units": 639,
+          "checkout": "90622aab67076e7a08d5f00a09e854a4f07c4f241fe00399428a6690ac12dbd3",
+          "cxx_units": 4,
+          "elapsed_ns": 146990428727,
+          "log_sha256": "fbd1b7d11468ba8aa2eaf46e77ace8c3ff2819492d26f3f8927f554dac06e1db",
+          "manifest": "9d7c7ceee64faad66d11d8041bd5fc51a7992bb875052de52cf0b21c0a02a566",
+          "operation": "558b8e3d0a374bad9002f4a4002f69b2"
+        }
+      },
+      "board": "esp32-p4-function-ev-board",
+      "chip_id": 18,
+      "commands_sha256": "c5baa5b664946e3afffed4b676fdb674aa5206f86d9b45c427d349d0aa23fbef",
+      "compiler": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "cxx": "riscv32-esp-elf-g++ (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "execution": "build",
+      "files": {
+        "app.bin": "c88be48a6067f701d3a7b0729c57c8750da2cc9b78d4b060f6f07c7d01601000",
+        "app.elf": "ff1c17e3e5d86a891505ce6db49d7c84b1fc5c763f74998dda9df3cd5a10aa80",
+        "bootloader.bin": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b",
+        "build-ir.json": "fb8d05f64ddb5b8bb7f2d6d2e746b5e08c452939f86d15c41e99839c9d3db8f8",
+        "composition.json": "fb8d05f64ddb5b8bb7f2d6d2e746b5e08c452939f86d15c41e99839c9d3db8f8",
+        "flash-plan.json": "e35018c24b0eff072ef15ba2a96fd1e68171a1071f1ec431fc7d4804e8a42514",
+        "flasher_args.json": "8cf90903c6dc4a0696df58b5454119b73c4d3de483a3e69a094b6070a3aa0eaf",
+        "link.map": "2c93d9120ab0c00e1a328e61925d30f2b9359579ddab9b461e553a2430fb2a3b",
+        "manifest.json": "9d7c7ceee64faad66d11d8041bd5fc51a7992bb875052de52cf0b21c0a02a566",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "ba49ac4427aadaa1a631cce78da48447083d99ea0b813d0a0cdac5e4a1962308",
+        "resources.json": "8ba3ac308b328c807c08049e1f0697b62b3aeddb29cc30f3708d5b6d0adc76e7",
+        "sdkconfig": "9a6f8973d53d2d04b52d98e210e87a09ec99b1f76cb8c4dd9e7dbfc4dd7b55f6"
+      },
+      "hardware": {
+        "architecture": "rv32imafc",
+        "board": "esp32-p4-function-ev-board",
+        "core": "esp32p4-riscv",
+        "module": null,
+        "part": "esp32-p4-rev1",
+        "soc": "esp32p4"
+      },
+      "machine": "riscv32-esp-elf",
+      "model": null,
+      "payload": {
+        "app_sha256": "c88be48a6067f701d3a7b0729c57c8750da2cc9b78d4b060f6f07c7d01601000",
+        "application_bytes": 169920,
+        "elf_sha256": "ff1c17e3e5d86a891505ce6db49d7c84b1fc5c763f74998dda9df3cd5a10aa80",
+        "flash_payload_bytes": 103354,
+        "initialized_ram_copy_bytes": 6700,
+        "internal_ram_bytes": 72292,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 59752,
+        "ram_load_bytes": 66452,
+        "ram_load_segments": {
+          ".dram0.data": 6644,
+          ".iram0.text": 59724,
+          ".spm.data": 56,
+          ".spm.text": 28
+        },
+        "retention_ram_bytes": 24,
+        "section_payload_bytes": 169806,
+        "spm_payload_bytes": 84,
+        "static_ram_bytes": 72316,
+        "verified_sections": 8
+      },
+      "physical_runs": 0,
+      "project": "family",
+      "revision": "v1.4",
+      "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "sdk_version": "v5.5.6",
+      "source_units": [
+        "platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "platform/platform/components/adapters/link-v1/src/xplat_link.c",
+        "project/main/frame.cpp"
+      ],
+      "target": "esp32p4-idf",
+      "usage": {
+        "application_bytes": 169920,
+        "banks": {
+          "DIRAM": {
+            "free": 504256,
+            "name": "DIRAM",
+            "parts": {
+              ".bss": {
+                "size": 5840
+              },
+              ".data": {
+                "size": 6644
+              },
+              ".text": {
+                "size": 59724
+              }
+            },
+            "total": 576464,
+            "used": 72208
+          },
+          "Flash": {
+            "free": 0,
+            "name": "Flash",
+            "parts": {
+              ".appdesc": {
+                "size": 256
+              },
+              ".init_array": {
+                "size": 200
+              },
+              ".rodata": {
+                "size": 30132
+              },
+              ".text": {
+                "size": 72766
+              }
+            },
+            "total": 0,
+            "used": 103354
+          },
+          "HP core RAM": {
+            "free": 8108,
+            "name": "HP core RAM",
+            "parts": {
+              ".data": {
+                "size": 56
+              },
+              ".text": {
+                "size": 28
+              }
+            },
+            "total": 8192,
+            "used": 84
+          },
+          "LP RAM": {
+            "free": 32744,
+            "name": "LP RAM",
+            "parts": {
+              ".rtc_reserved": {
+                "size": 24
+              }
+            },
+            "total": 32768,
+            "used": 24
+          }
+        },
+        "flash_bytes": 195520,
+        "flash_capacity_bytes": 16777216,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "initialized_ram_copy_bytes": 6700,
+        "internal_ram_bytes": 72292,
+        "main_task_stack_bytes": 3584,
+        "partition_reserved_bytes": 1077248,
+        "physical_bank_accounting": "esp-idf-size (merged aliases)",
+        "psram_bytes": 33554432,
+        "psram_enabled": false,
+        "ram_code_copy_bytes": 59752,
+        "ram_load_bytes": 66452,
+        "retention_ram_bytes": 24,
+        "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+        "size_tool_image_bytes": 169606,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 72316
+      }
+    }
+  ],
+  "scope": "Each project has its own nine SDK images and its applicable models. Host is a distinct consumer. No physical runs.",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

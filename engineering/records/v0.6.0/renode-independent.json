@@ -1,0 +1,226 @@
+{
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "agent": "/root/reviewer",
+  "actor": "reviewer",
+  "role": "review",
+  "issue": "V06-RENODE",
+  "risk_acceptance": false,
+  "stage_receipt": false,
+  "authorization": false,
+  "physical_runs": 0,
+  "timeout_seconds": 60,
+  "shared_source": {
+    "tests/device/test_sdk_extensions.py": "29e506afca6d000fc3ec9fb82d8371d042fe0318a1ad4ad32b250fd0e7a369d9",
+    "host/src/xplat_engine/verification/executors/stream_vectors.py": "1fadb7a4ee4ccfd3d593f099595c84e82b0d58dfd339c40137b78651ebee5760",
+    "engineering/release/release_coverage.py": "71ac24ca4a88971667ea425850ebb0243d7c414dcba183314fa2ac5709c7ccd2"
+  },
+  "qa_events": {
+    "first-capture-zephyr-native-20261212T060632323825642.log": [
+      "2026-12-12T06:06:32Z",
+      "2026-12-12T06:09:26Z",
+      "0",
+      "cc35b16ef6d08f8434f51f9a18c3e9779eacb062b3ba7c06d89b4c8e5d1de94a"
+    ],
+    "first-capture-esp32s3-idf-20261212T060926924382244.log": [
+      "2026-12-12T06:09:26Z",
+      "2026-12-12T06:12:57Z",
+      "0",
+      "454fc278a841938da756e1ec35695c18dd558ef80797396b842ca9d604b22e02"
+    ],
+    "first-assemble-20261212T061257952014361.log": [
+      "2026-12-12T06:12:57Z",
+      "2026-12-12T06:20:21Z",
+      "1",
+      "91bdcf0e137660864a4ab343b73d2e167948da876b42b74aae15b67ec039ba96"
+    ],
+    "second-capture-zephyr-native-20261212T062029839081994.log": [
+      "2026-12-12T06:20:29Z",
+      "2026-12-12T06:25:10Z",
+      "0",
+      "57ce856a6a201496d14fe5a95ae64fd63cf6a50115e77a19e998f23bef6ef2b9"
+    ],
+    "first-assemble-20261212T062114273443323.log": [
+      "2026-12-12T06:21:14Z",
+      "2026-12-12T06:26:09Z",
+      "0",
+      "44183bad31ffd747c7d4808a9fd5b295362cef925cdfcd310a385615b81dfe8c"
+    ],
+    "second-capture-esp32s3-idf-20261212T062510440436316.log": [
+      "2026-12-12T06:25:10Z",
+      "2026-12-12T06:30:47Z",
+      "0",
+      "a45f1ca873ff92d6452a11a593f56019295b4985dd6f40d6a6c4c83e7c8bb070"
+    ],
+    "second-assemble-20261212T063057974319788.log": [
+      "2026-12-12T06:30:57Z",
+      "2026-12-12T06:35:41Z",
+      "0",
+      "5e2aa797c04833dac8ce8aef24dce76d9c0c990af94f378a94ad7cc99a50e3db"
+    ]
+  },
+  "qa_assembly": [
+    {
+      "file": "first-assemble-20261212T061257952014361.log",
+      "sha256": "91bdcf0e137660864a4ab343b73d2e167948da876b42b74aae15b67ec039ba96",
+      "start": "2026-12-12T06:12:57Z",
+      "end": "2026-12-12T06:20:21Z",
+      "exit": 1,
+      "test_ordinal": 10,
+      "duration_15_cases": 129.957
+    },
+    {
+      "file": "first-assemble-20261212T062114273443323.log",
+      "sha256": "44183bad31ffd747c7d4808a9fd5b295362cef925cdfcd310a385615b81dfe8c",
+      "start": "2026-12-12T06:21:14Z",
+      "end": "2026-12-12T06:26:09Z",
+      "exit": 0,
+      "test_ordinal": 10,
+      "duration_15_cases": 47.252
+    },
+    {
+      "file": "second-assemble-20261212T063057974319788.log",
+      "sha256": "5e2aa797c04833dac8ce8aef24dce76d9c0c990af94f378a94ad7cc99a50e3db",
+      "start": "2026-12-12T06:30:57Z",
+      "end": "2026-12-12T06:35:41Z",
+      "exit": 0,
+      "test_ordinal": 10,
+      "duration_15_cases": 34.83
+    }
+  ],
+  "native_captures": {
+    "first/esp32s3-idf": "a80cb10de1d994901d71f4613a9db35f4ed020da27849d635bd9a95157089842",
+    "second/esp32s3-idf": "a80cb10de1d994901d71f4613a9db35f4ed020da27849d635bd9a95157089842",
+    "first/zephyr-native": "b8c0639c6d2b8a769d1e448d05c5130b0d24637960f476e5f90ee1d68767098b",
+    "second/zephyr-native": "b8c0639c6d2b8a769d1e448d05c5130b0d24637960f476e5f90ee1d68767098b"
+  },
+  "qa_affinity_records": {
+    "assembly.sh": "5f37a5a7d9df49629d913cbb1631b1e4c1b11a5eb44f744867fd19752a03e51e",
+    "affinity.py": "d16907482abfc5b2888dfdcd0f2309252b27df83ddf572a4e55b5432f980aa08",
+    "affinity-historical.py": "6cad11c6249b070261f760564a379471a6c616cda959527849ecba14413ce8cf"
+  },
+  "independent_replay": {
+    "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "entry_mask": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "command": [
+      "python3",
+      "-B",
+      "affinity.py",
+      "model",
+      "--",
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records"
+    ],
+    "tool_sha256": "a6a78bb446c51dc5e89e3ab0149a9a72d547f6c373de8533c8c984bb75ad3eb3",
+    "begin": "2026-12-12T06:48:11.017429+00:00",
+    "ticks_per_second": 100,
+    "end": "2026-12-12T06:48:21.375499+00:00",
+    "exit": 0,
+    "root_pid": 800484,
+    "log_sha256": "d55a9be4542aeccc0cc2b50089faca2538985280bab68d18e23c49cce9349973",
+    "assignment": {
+      "active": [
+        3,
+        4
+      ],
+      "allowed": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "compile": [
+        0,
+        1,
+        2
+      ],
+      "cpu_max": "400000 100000",
+      "job": "model",
+      "model": [
+        3,
+        4
+      ]
+    },
+    "masked_working_overlap_samples": 88,
+    "concurrent_compiler_processes": 53,
+    "unconstrained_external_compilers": [
+      "430347"
+    ],
+    "result": "PASS"
+  },
+  "samples_sha256": "afdc6d296936a8033b32c5bb2cde0416d0565f74864e273279e05f75b9499d9f",
+  "renode_pids": [
+    "801140"
+  ],
+  "other_compilers_outside_assigned_cpus": [
+    "430347"
+  ],
+  "concurrent_compilers_within_mask_cpu_ticks": {
+    "800537": 5,
+    "801039": 6,
+    "801118": 5,
+    "801172": 8,
+    "801208": 8,
+    "801266": 8,
+    "801279": 7,
+    "801286": 6,
+    "801288": 7,
+    "801299": 9,
+    "801330": 9,
+    "801343": 7,
+    "801346": 6,
+    "801360": 7,
+    "801361": 31,
+    "801369": 7,
+    "801386": 7,
+    "801391": 56,
+    "801394": 12,
+    "801407": 12,
+    "801410": 18,
+    "801442": 43,
+    "801462": 20,
+    "801469": 32,
+    "801478": 42,
+    "801482": 15,
+    "801488": 37,
+    "801489": 32,
+    "801506": 5,
+    "801508": 11,
+    "801512": 17,
+    "801527": 13,
+    "801528": 8,
+    "801544": 7,
+    "801567": 3,
+    "801579": 7
+  },
+  "limits": [
+    "A/B 为三个同修订专项组装记录，第一轮复测没有新抓取原生回执。后两次 15 项套件耗时为全组时间。",
+    "QA 日志显示其他作业亲和性在整轮结束前约 7 秒和 31 秒恢复，未观测所有历史进程的实时分配。",
+    "独立运行按采样确认编译同时占用 CPU 时间。亲和性不等于独占，未证明唯一因果或任意负载下的稳定性。"
+  ],
+  "technical_status": "PASS_ISOLATED_SCHEDULING_ONLY",
+  "upstream_ledger_state": "REPRODUCED",
+  "producer_zip_sha256": "60eecbd618808fc78420683c7342b2257e9c7897510dd31a69991b7ad3c5a0ab",
+  "developer_three_replays": [
+    53.09,
+    33.797,
+    27.644
+  ],
+  "concurrent_active_compilers": 36,
+  "extra_compiler_state": "唯一掩码例外 PID 430347 在全部观察中均为 0 ticks，另取 ps 观测为 Z 状态。",
+  "outlier_ps_sha256": "7f8d39fc70552b7f1e4ea89ca01269aeaa17c618dc6d002e341c376ef2b61555",
+  "method": "由未预先限制的 Linux 会话运行提供的分配脚本和原用例。每 0.4 秒读取进程名、CPU 掩码及累计 CPU 时间，仅统计 Renode 存活期间有真实 CPU 时间增量的并行编译器。",
+  "time_observation": "本次独立命令 10.102 秒。三次开发者命令与 QA 两次恢复后的 15 项用例均成功。没有修改 60 秒 Renode 子进程时限。",
+  "run_replay": "python3 -B review_affinity.py <handoff>/tools/affinity.py",
+  "record_replay": "python3 review_ab.py <qa-candidate-directory> <handoff>"
+}

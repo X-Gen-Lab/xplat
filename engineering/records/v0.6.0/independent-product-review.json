@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "role": "review",
+  "agent": "/root/reviewer",
+  "actor": "reviewer",
+  "report": "Independent product and standalone component SDK verification",
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "reviewed_utc": "2026-12-12T06:23:03.741464+00:00",
+  "implementation_commits": 0,
+  "risk_acceptance": false,
+  "release_signoff": false,
+  "physical_runs": 0,
+  "scope": "已归档的六成员产品及其原始正向测试代、负向产品事务、独立 SDK 消费与已完成的三条矩阵。完整十目标矩阵与补充交付另列。",
+  "product": "PASS",
+  "standalone_component_consumer": "PASS",
+  "registry_cache_identity": "PASS",
+  "observed_gateway_pairs": "PASS",
+  "complete_cold_build_and_supplement": "BLOCKED",
+  "release": "BLOCKED",
+  "product_archive_sha256": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+  "product_lock_sha256": "17e9e0f418e2b391188dc54355afc6722367e8b67a3653dcbbe646f1ab518094",
+  "product_build_sha256": "6f842c0d07ba5537239bc106e79857db1ccf7ac4adc81aa3384086f2ead02661",
+  "descriptor_sha256": "9cc53f84a44d5cdb77a6cd47f6afbc215a621b232e674c192acb2dc833bb55e1",
+  "negative_lock_sha256": "09818aa5b77b10c07610ff92b1734adae8c33f3025217738b4940c67b1e654dd",
+  "product_members": {
+    "controller-app": {
+      "target": "g474-freertos",
+      "level": "model",
+      "files": 9,
+      "inputs": 45,
+      "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+      "lock_sha256": "8876719935e258b2fd72363ab65461d4980eb08998f193fa4125f3985b4cbeb6",
+      "attempt": "2ed50a4e79b94703bd1239d1f51f5d07",
+      "generation": "image-1797d4235f116a47753b8b975ab3676dff19f583a03d20d53c6bb0858eb2fa57"
+    },
+    "gateway-app": {
+      "target": "esp32s3-idf55",
+      "level": "model",
+      "files": 15,
+      "inputs": 53,
+      "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+      "lock_sha256": "464abdc3b15e49d42b68c5f9a29eb3811799f503ac136d70b54e35755aab521f",
+      "attempt": "819f1d16fc22431ba9e37863a20a1fa0",
+      "generation": "image-33f0377219d6e0d6b2cca1965002fd5121e69b44d2543d8586b195fd1afba398"
+    },
+    "io-app": {
+      "target": "g474-bare",
+      "level": "model",
+      "files": 9,
+      "inputs": 18,
+      "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+      "lock_sha256": "964a02947b8cf9ec6c6d1e72819519517d4afae205140ad0488c7172e6307d67",
+      "attempt": "d4f85c0f629b476ab3ca550360cd419b",
+      "generation": "image-635a1d342316fe286324ca2bf5d29a47ab3a5a08cc4b2bd6997b786afae81dd4"
+    },
+    "linux-observer": {
+      "target": "host",
+      "level": "host",
+      "files": 8,
+      "inputs": 30,
+      "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+      "lock_sha256": "96f48565c42d4bd43602012e86186421edfa23b6eb1e41c4262bc5308ec32b83",
+      "attempt": "bd7b4c8ec52c4b358f3717b111c98304",
+      "generation": "image-edc5643e586c07d80534c1c2cbbf4fc32e4b6bbf2851b2f8fa1e50e609f353bf"
+    },
+    "remote-app": {
+      "target": "avr",
+      "level": "model",
+      "files": 9,
+      "inputs": 39,
+      "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+      "lock_sha256": "989d1d4c42c7f91c4838718ca97380a35ee25de673b54d49da9c01fc26572712",
+      "attempt": "760cb4d5db3d40d3953a2160bd2c4555",
+      "generation": "image-6e03d8fd25c2c18316d5d02c267ceaa1ce5c3164983389d844a65b14eabe393f"
+    },
+    "sensor-check": {
+      "target": "at89s52",
+      "level": "model",
+      "files": 9,
+      "inputs": 14,
+      "engine_sha256": "6425eec377a65232dcb8ff842e86cbe3299596c4d741c3f15d3b6e70d95bc27e",
+      "lock_sha256": "e877b36eaaa843e5069b86ffa12bea28a118bc29debb68ed9b11d95e151596f1",
+      "attempt": "efd70467fc0a4bcb9071493c036a34e6",
+      "generation": "image-568dd404261441bfd3667f0bc72fc5e0457e253e6af5496375893b85341a0b5b"
+    }
+  },
+  "checks": [
+    "逐字节比对 verified/product.lock 与 ZIP 内锁、product-build.json 与 inventory.json。核对正式产品声明、依赖次序、通知、完整 93 份 Host 源码指纹、重算 IR、输入摘要、原始六个测试代及相应资源预算。五个模型成员与一个 Linux 进程成员分别核验。",
+    "同一归属脚本核验历史 f20c44b，六个成员均精确匹配旧引擎并被本轮拒绝。用合法历史摘要执行 detached verify 仍会成功，因此只能以归档契约解释该命令结果。",
+    "重核十三份生产端日志、失败锁和现存的六个正向生成目录。五个不变成员在负向批次中取得新执行标识，只有 Linux 观察者的输入和锁改变。其程序退出 23 后没有成功回执，后续封包遭拒，原始 ZIP 逐字节保留。现场 out/product.lock 属于故障对照，不具有本次产品的成功资格。",
+    "在两个独立目录核对 Linux、ESP32 和 S3 三条完整记录及原始生成代，执行标识独立。产品 S3 的 15 个文件和 Linux 的 8 个文件均与两轮矩阵一致。两套 ESP32 和 S3 固件检查覆盖 Kconfig 层、容量、分区、OTA 初始化、引导程序和应用 SPI 头、校验和、ELF 描述与资源。",
+    "SDK 的 36 个文件与独立重新导出、原生消费工程均相同。另行用临时目录配置 C3 CMake。核对生产端已编译的三份应用编译单元、ELF、MAP、三份闪存载荷、ESP-IDF 身份和模型 ROM，独立新启 C3 QEMU 取得完整串口文本。语义覆盖 Link 编解码，未把八个导出组件全部记为执行通过。",
+    "两份真实缓存的三项注册中心包逐项核对，含服务端内容摘要、实际文件、许可、原生锁以及观察到的 CMake 依赖和翻译单元。15 个恢复文件的元数据摘要均与独立源码阶段一致。",
+    "测试性 SPDX 只覆盖实际产品、SDK 和临时恢复样本，实算 121 文件、74 包和 197 条关系，独立重算文件摘要与包校验值。不能据此授予正式补充交付资格。"
+  ],
+  "matrix_samples": [
+    {
+      "attempts": {
+        "esp32-idf": "c5fbece03a7e4dbd849469314a5eb29f",
+        "esp32s3-idf55": "10294da2beb84763b36f8248980a044c",
+        "host": "00d00b01e0954d8091df022cca8419f7"
+      },
+      "checked_product_rows": [
+        "gateway-app",
+        "linux-observer"
+      ],
+      "missing": [
+        "esp32c2-idf",
+        "esp32c3-idf",
+        "esp32c5-idf",
+        "esp32c6-idf",
+        "esp32h2-idf",
+        "esp32p4-idf",
+        "esp32s2-idf"
+      ],
+      "present": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "host"
+      ],
+      "snapshot_sha256": "a4a49228e2c075b630c9e8e355efbd4c82a285fea1caf8f58643f47b9fcbeee4"
+    },
+    {
+      "attempts": {
+        "esp32-idf": "0cb75de72ee84de5be97ebaac0f0bd5a",
+        "esp32s3-idf55": "11477e54af3c4c3b9a6ed23366909c25",
+        "host": "5e91017135f14068a12ea75856f7a5d6"
+      },
+      "checked_product_rows": [
+        "gateway-app",
+        "linux-observer"
+      ],
+      "missing": [
+        "esp32c2-idf",
+        "esp32c3-idf",
+        "esp32c5-idf",
+        "esp32c6-idf",
+        "esp32h2-idf",
+        "esp32p4-idf",
+        "esp32s2-idf"
+      ],
+      "present": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "host"
+      ],
+      "snapshot_sha256": "a4a49228e2c075b630c9e8e355efbd4c82a285fea1caf8f58643f47b9fcbeee4"
+    }
+  ],
+  "standalone": {
+    "components": [
+      "contract.core",
+      "contract.execution",
+      "contract.io",
+      "contract.time",
+      "foundation.codec",
+      "foundation.crc16",
+      "link.codec",
+      "service.connectivity"
+    ],
+    "flash": {
+      "flash_freq": "80m",
+      "flash_mode": "dio",
+      "flash_size": "2MB"
+    },
+    "ids": {
+      "compile_commands_sha256": "fa9a3be9c705460dc3b9a73f175155df5265f89af5ad309596254742ed87ee1b",
+      "config_sha256": "4c03ba611ab5210ce81a8a977f8bd4027229d7d6152b5643bbfc2f9486252135",
+      "elf_sha256": "135a38b00b5982796418d5ce4e7a0a8243b565bc9ad2a62ef1c4eb18f333c505",
+      "idf_commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "map_sha256": "71c18bd93486c433ce4429f3e2d40cc04a973fd02e6035f7f4c4f809abfcfd64",
+      "nm_sha256": "2f6924208d26fa10dd48b8614ec5b41948926a7fd551759aeff403caada88c91",
+      "probe_sha256": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2",
+      "qemu_sha256": "834699a726720f5273b79bb1e8b3f735f6e0540f17fdf466dfd20055605f2b4d",
+      "qemu_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+      "rom_sha256": "0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99",
+      "sdk_sha256": "bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2"
+    },
+    "images": [
+      {
+        "bytes": 20560,
+        "file": "bootloader/bootloader.bin",
+        "offset": 0,
+        "role": "bootloader",
+        "sha256": "ea6558cbe25fd94d4d0ebccdd4eae96518f45e2981d1404d283737bc69fa251d"
+      },
+      {
+        "bytes": 3072,
+        "file": "partition_table/partition-table.bin",
+        "offset": 32768,
+        "role": "partition-table",
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      },
+      {
+        "bytes": 139104,
+        "file": "xplat_consumer.bin",
+        "offset": 65536,
+        "role": "app",
+        "sha256": "7c5f49df04c850128787c3df216c520edf4654dbc3a499039ee90687028d1a49"
+      }
+    ],
+    "observed": [
+      {
+        "console": "XPLAT PASS frame=9 payload=2"
+      }
+    ],
+    "outcome": "PASS",
+    "partitions": [
+      {
+        "bytes": 24576,
+        "flags": 0,
+        "name": "nvs",
+        "offset": 36864,
+        "subtype": 2,
+        "type": 1
+      },
+      {
+        "bytes": 4096,
+        "flags": 0,
+        "name": "phy_init",
+        "offset": 61440,
+        "subtype": 1,
+        "type": 1
+      },
+      {
+        "bytes": 1048576,
+        "flags": 0,
+        "name": "factory",
+        "offset": 65536,
+        "subtype": 0,
+        "type": 0
+      }
+    ],
+    "physical_runs": 0,
+    "reviewer": "/root/reviewer",
+    "scope": "Independent readback of the supplied CMake consumer build and a fresh QEMU C3 observation. Link codec path only.",
+    "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+    "symbols": {
+      "app_main": "420052c0",
+      "xplat_link_encode": "42005402",
+      "xplat_link_feed": "4200557a",
+      "xplat_link_init": "42005540"
+    },
+    "units": [
+      "components/xp_link_codec/tree/platform/platform/components/adapters/link-v1/src/link_packet.c",
+      "components/xp_link_codec/tree/platform/platform/components/adapters/link-v1/src/xplat_link.c",
+      "main/frame.cpp"
+    ]
+  },
+  "managed_caches": {
+    "managed-qr": {
+      "components": {
+        "espressif__qrcode": {
+          "cmake_sha256": "bef5499f834549e3c2eac9cd7417c4f4d704d35810f8dfb8ef75e4ab13f7760d",
+          "files": 16,
+          "identity": "31e70991ce22f28d73a4386417fc9c0993f61e1aab1832474fd9e3db8da9dcbd",
+          "licenses": [
+            "LICENSE"
+          ],
+          "version": "0.2.0"
+        }
+      },
+      "lock_sha256": "6cb90b286798e49f70021d50691b19a9a8cf19ecb366c0de8f5e8f31a89d0b03",
+      "metadata_sha256": "d0a0db5e43d62094c1ef13fccd973414dd30564f0a53ba65e37295482dc23ba3"
+    },
+    "managed-touch": {
+      "components": {
+        "espressif__esp_lcd_touch": {
+          "cmake_sha256": "8225b56a99e64e8b5dc0e497fa69b340dd559e7ded38a8520c18445d6b387d08",
+          "files": 9,
+          "identity": "3f85a7d95af876f1a6ecca8eb90a81614890d0f03a038390804e5a77e2caf862",
+          "licenses": [
+            "license.txt"
+          ],
+          "version": "1.2.1"
+        },
+        "espressif__esp_lcd_touch_ft5x06": {
+          "cmake_sha256": "8ecaa38053249d56c8801d3099ceb8321328a11edf57f23022a5847d8120d2c5",
+          "files": 13,
+          "identity": "d49f3dec3ae89617c31d96ac6f31bbc3212a0f049354eabd55c9457e454c56ae",
+          "licenses": [
+            "license.txt"
+          ],
+          "version": "1.1.1"
+        }
+      },
+      "lock_sha256": "05a86ef7bfcb87d3caa5b60e44bbd4fb2ef51208f136df347994917e246f7839",
+      "metadata_sha256": "8e2c0c318c0fafd01a88c8cd6192becb3164f0a5250fdb5080a29183a101d545"
+    }
+  },
+  "negative_transaction": {
+    "affected_source_sha256": "129e225a40451b1e2a0f5d4b30d52145a14a07e016fec3be8649493fb759e835",
+    "changed_members": [
+      "linux-observer"
+    ],
+    "current_product_qualified": false,
+    "failed_test_qualification": "no successful current test; run test again",
+    "healthy_package_preserved": true,
+    "member": "linux-observer",
+    "prior_tests_reused": false,
+    "producer_report_sha256": "bbc3a4cf93b89d46d1a876678e869f120d237de5c35faf16e645be5029bdeee0",
+    "restored_source_sha256": "dcd993ee313e71cbfadfbe3b65e2068985b792cae474a646657e6895a259655c",
+    "status": "PASS",
+    "unaffected_attempts": {
+      "controller-app": "4842541fc2a64ee38b60b61df422ca8d",
+      "gateway-app": "1f0e58c096994680900772327867cd36",
+      "io-app": "0afb776d8c1b43ceaabaa9260d89c71a",
+      "remote-app": "ce4e1c803b2647e29149e056644728e6",
+      "sensor-check": "45a35eb7bcd0467496d6a00c0f8b46dc"
+    }
+  },
+  "limits": [
+    "同一 Linux 主机，共用预备工具和原始编译结果。Reviewer 未重编固件，仅独立核对源码与产物，并使用实际消费程序另行执行 QEMU。",
+    "单独 CMake 配置中缺少 ESP_ROM_ELF_DIR，出现 GDB 初始化警告。未接触任何物理设备。",
+    "早先的 242bdb3 C3 负对照原始硬件清单没有本轮要求的 USB 串口引脚声明，被新配置检查拒绝。未并入本轮候选证据。",
+    "正在构建的其余七行、完整 SPDX 与正式补充归档均须按实际身份再次验收。"
+  ],
+  "replay": {
+    "cwd": "/workspace/work/reviewer-4a91357",
+    "environment": [
+      "source ../esp/environment",
+      "source ../qa-artifacts/environment",
+      "export PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1",
+      "d=\"<isolated writable copy of review scripts>\"",
+      "export TMPDIR=\"$d\""
+    ],
+    "commands": [
+      {
+        "command": "python3 \"$d/product_source_check.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --archive ../robot-six/esp-robot-gateway-0.6.0.zip --sha256 ac4db6b05e230a9de445e472c3264de32f6c8be4f72c25d2d595af42a009186e --control-revision f20c44be74792fb693747d2dd019da0b2148f856",
+        "expected_exit": 1,
+        "observed": "REJECTED"
+      },
+      {
+        "command": "python3 \"$d/product_source_check.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --archive ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip --sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+        "expected_exit": 2,
+        "observed": "SOURCE_ONLY"
+      },
+      {
+        "command": "python3 \"$d/product_completion.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811 --product ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip --first ../qa-esp-final --second ../second-final --qr ../managed-proof/deps --touch ../lcd-app/deps2 --sdk ../v06-final-idf/xplat-idf-sdk-0.6.0.zip",
+        "expected_exit": 0,
+        "observed": "PASS for raw six-member generation, partial failure and available gateway matrix pairs"
+      },
+      {
+        "command": "python3 \"$d/export_configure.py\" ../esp ../v06-final-idf/xplat-idf-sdk-0.6.0.zip",
+        "expected_exit": 0,
+        "observed": "CMake configured the exact ZIP in a separate temporary directory"
+      },
+      {
+        "command": "python3 \"$d/check_native_consumer.py\" ../v06-final-idf/xplat-idf-sdk-0.6.0.zip bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2 4a913579b24ca08a1663abb23e5df4807a7373dd",
+        "expected_exit": 0,
+        "observed": "XPLAT PASS frame=9 payload=2"
+      },
+      {
+        "command": "python3 \"$d/spdx_sample_check.py\" ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip ../v06-final-idf/xplat-idf-sdk-0.6.0.zip ../managed-proof/deps ../lcd-app/deps2",
+        "expected_exit": 0,
+        "observed": "Format control only. No delivery assets generated."
+      }
+    ],
+    "note": "复制同目录脚本和 delivery-checks.json 至新临时目录。增量复验读取运行时已有矩阵行，不要求故意还原旧快照。"
+  },
+  "artifacts_sha256": {
+    "frozen-source-review.json": "2a39e5af50b661948251a35afb2f1613c38f3bf7606297183f941ebc35c182ee",
+    "delivery-checks.json": "fbdf7deb294da27b06df31b665abb765dc5bd5daae3f4ab6c3fd722bc1640028",
+    "product_source_check.py": "6f98f806789e6e778a382cc034dd0f0a30d749d90576dadbc7e477b3827087ed",
+    "historical-rejected.json": "110608ebad7098d7df63ceda7948093d33ff6ae63e1cfeb17f73f61a33033966",
+    "product-frozen-source-only.json": "95c41187bbfb308590768ec4cfaf5f2fbb92058de4494ac1ecbd5189e48a2f40",
+    "product-validation.log": "e31ffa8072f8d24d220ba8a5aeea997d9857f3e13de9a1318f119f633d1d09d8",
+    "independent_delivery.py": "84e09d438a98e1c85dd1d4675a77966851ff565398b2b92d137d2290d1d94bdb",
+    "interim_product.py": "65457dc4802c8a637e5efbc3bad1f9dca0e678e001e582e4bca447f74e80ab1a",
+    "product_completion.py": "8c198f4829b8daaac253b2b4b77485b8e8b07ada0d830c80e6a28b19f51b85be",
+    "product-completion.json": "2785131a1b651d4c2f8b7c0b88f87f3821cf2788c60085572109ea892320c206",
+    "product-check-1.json": "63cd446f64a152485b972620644156da2e65bb5d1ad0c36ccae4343000f737e0",
+    "product-check-2.json": "9fe5315bf325806daa1e350a47d36b4f5fb03647ec740167ec60e1ef73c487f2",
+    "check_native_consumer.py": "cb3709f58ef6f6a0f7678a0745b666a69817d15d94f5715152c619b425cdf306",
+    "actual-sdk-consumer.json": "fe3110fdf381b3ad697e5a385b77da4f362e64b3281b9dc7c2f75e438a3d1799",
+    "actual-sdk-consumer.err": "54557a2fe73c170ce10cd01cb27ce9d42f6d150fb251e72003db0007de9fa0b2",
+    "export_configure.py": "e6fae537bf39125bbfd03f353c489c83b64640544b87a7ba844bfccdca7ae320",
+    "delivered-export-configure.json": "25ba0c22241453f53967fa6e708bffe8f967b86358d3c1983bec5ae37d6795d5",
+    "delivered-sdk-cmake.log": "96e78310b1742ad4421ecc44c5dbfd82ffbdd65742037ba79f6af3bfde7912b3",
+    "spdx_sample_check.py": "d8d9ccffbed3e75df014408d34fc6b905f1e427a8217c3732bec5e77b19dd51b",
+    "spdx-sample.json": "3038db3f32465b374e72f424b553a48810637f94eeb3cefe45c7e52ad5864df9",
+    "product-report.py": "3b63306a0c0dbe07c5f997d8427965c71a1a71d0eb3b435ebe329cc13e3f5789"
+  }
+}

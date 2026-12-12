@@ -1,0 +1,168 @@
+{
+  "checks": {
+    "challenges": "eeceddafa0c491e89359452def722a6b32cfa342b2bdfd4697763ff915926187",
+    "outcome": {
+      "device_actions": 0,
+      "modified_deliverables": 0,
+      "refused": {
+        "SPM bank omitted": "SPM bank total",
+        "SPM byte drift": "ELF/BIN content .spm.text",
+        "changed SDK source": "different SDK member components/xp_link_codec/tree/platform/platform/components/adapters/link-v1/src/link_packet.c",
+        "configuration substitution": "configuration mismatch",
+        "gateway source drift": "different source products/esp-robot-gateway/gateway/gateway.c",
+        "host engine drift": "different Host engine",
+        "model substituted for physical data": "unknown plan or capture schema",
+        "refused physical-port-attempt failed": "need a completed physical observation",
+        "refused synthetic-pty passed": "need a completed physical observation",
+        "registry request drift": "different registry request",
+        "source product descriptor drift": "different product",
+        "substituted product app": "gateway-app differs from repeated cold images",
+        "unknown C5 total set to zero": "unknown HP SRAM total",
+        "upgrade build to model": "level mismatch",
+        "wrong external hash": "untrusted SHA256SUMS"
+      },
+      "source": {
+        "commit": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+        "project": "gateway",
+        "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+      }
+    },
+    "tool": "62c61fabb4bd2cbede9c6ed96972c13531cd2a80a73d8df108bb77ddb2b65f48"
+  },
+  "packages": {
+    "extra": {
+      "files": {
+        "SHA256SUMS": {
+          "bytes": 576,
+          "sha256": "2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d"
+        },
+        "robot-host-system-0.6.0.zip": {
+          "bytes": 263521,
+          "sha256": "6f43fb8cf49801fd24edf73448445ccd020dcf9ab26cf9c24a5e366f7fa691a7"
+        },
+        "xplat-esp-family-0.6.0.zip": {
+          "bytes": 11544925,
+          "sha256": "df8abcffe34808dcb9f5fe3df3853a39f9567530c885c28f5c275cb167e7ef63"
+        },
+        "xplat-esp-services-0.6.0.zip": {
+          "bytes": 31781127,
+          "sha256": "e0c72584edbc70ad6c71c42b4185725c7249d47dfcf3da01c968530e0b2310cf"
+        },
+        "xplat-examples-0.6.0.spdx.json": {
+          "bytes": 329210,
+          "sha256": "d420454dcbd90cf8e51324ba7d38c646981381de7d4bf357cab2b994f77ed2ac"
+        },
+        "xplat-managed-checks-0.6.0.zip": {
+          "bytes": 110143,
+          "sha256": "1f7141c6537756aa6b79f899446c0862daf0a358aac9b1e5c56d2fd493a71591"
+        },
+        "xplat-original-firmware-0.6.0.zip": {
+          "bytes": 1789337,
+          "sha256": "117734516d1eabebe95614b9477675c3b8239788e1d8fc93dd679d365fcd927f"
+        }
+      },
+      "inventory": "xplat-examples-0.6.0.spdx.json",
+      "members": 293,
+      "packages": 81,
+      "relationships": 573
+    },
+    "native": {
+      "files": {
+        "SHA256SUMS": {
+          "bytes": 568,
+          "sha256": "deb55ba1a5ea139567216dfa70a442fdcc87d3b7a5df3323c9ed85f31173b0ef"
+        },
+        "esp-robot-gateway-0.6.0.zip": {
+          "bytes": 19289075,
+          "sha256": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811"
+        },
+        "xplat-esp-evidence-0.6.0.zip": {
+          "bytes": 11556,
+          "sha256": "a053aa30b5deb514d1337f7429442a7f6fe3d167a1beaaa165df28a80cc2b3a6"
+        },
+        "xplat-esp-firmware-0.6.0.zip": {
+          "bytes": 40916936,
+          "sha256": "b03e8a97aad21af1911ab37a22c1c639f9e7574d9f9679bc3f329a2e96a81fa6"
+        },
+        "xplat-idf-sdk-0.6.0.zip": {
+          "bytes": 22619,
+          "sha256": "bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2"
+        },
+        "xplat-managed-recovery-0.6.0.zip": {
+          "bytes": 20550,
+          "sha256": "3491c819a1d89db957a525b952d310a527c92285f1cbe6920b2af4ac74aa627c"
+        },
+        "xplat-native-0.6.0.spdx.json": {
+          "bytes": 276248,
+          "sha256": "5d6d4c9888b7b11cb99ff102aca88ff801316fb680d2d1c1bf5b1aad83a82a41"
+        }
+      },
+      "inventory": "xplat-native-0.6.0.spdx.json",
+      "members": 261,
+      "packages": 77,
+      "relationships": 409
+    },
+    "release": {
+      "files": {
+        "SHA256SUMS": {
+          "bytes": 902,
+          "sha256": "e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1"
+        },
+        "qualification.json": {
+          "bytes": 1300,
+          "sha256": "0fae142043747ef270ce015b9428c6d4dba589ee979318cc23f3ff863f2b5543"
+        },
+        "release-notes.md": {
+          "bytes": 2927,
+          "sha256": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c"
+        },
+        "robot-lab-0.3.1.zip": {
+          "bytes": 627227,
+          "sha256": "5061028d91c3a5ea4004fd59095ffb844dd40c0ace2b3c2b9c0bc17b4184b8ee"
+        },
+        "support-matrix.json": {
+          "bytes": 9197,
+          "sha256": "db667f214b8055da7e3fd6a80339aea09a2a7661a92ce8175cf5948e23cc72fa"
+        },
+        "xplat-platform-0.6.0.tar.gz": {
+          "bytes": 2813235,
+          "sha256": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117"
+        },
+        "xplat-sdk-0.6.0.tar.gz": {
+          "bytes": 22626,
+          "sha256": "ebd2164f4642b2858eb1e35e33ddb2166d87e6849e87a44ca4e9ef54878f34d7"
+        },
+        "xplat-v0.6.0-verification.zip": {
+          "bytes": 168317,
+          "sha256": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d"
+        },
+        "xplat-v0.6.0.spdx.json": {
+          "bytes": 1349341,
+          "sha256": "d0a99021db1d2524ab61486e70df05fa09089fb41b4604ac4df7f27d90e0c828"
+        },
+        "xplat_engine-0.6.0-py3-none-any.whl": {
+          "bytes": 3154775,
+          "sha256": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4"
+        },
+        "xplat_engine-0.6.0.tar.gz": {
+          "bytes": 2956372,
+          "sha256": "082d1d40843e39f0bd7935902516111da34259dc5aa155287aa4ba0da3f173fb"
+        }
+      },
+      "inventory": "xplat-v0.6.0.spdx.json",
+      "members": 1517,
+      "packages": 168,
+      "relationships": 1814
+    }
+  },
+  "repeat": {
+    "matrix": "18ff0c717e5ae89b8cddbb6008839f7cee9c2ff220c07be5450cf72d5079c35a",
+    "native": 7,
+    "release": 11,
+    "same_physical_host": true,
+    "shared": "26e987d67f18382cb71e58aa95a6d11dd3b7d99ba687087dfd85696b4ab0a6da"
+  },
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "scope": "Internal distributions checked from unpacked archives and receipts. Non-repeated service and example builds excluded from byte-equivalence.",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+}

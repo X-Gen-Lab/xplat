@@ -125,6 +125,64 @@ class ProductCompositionTests(unittest.TestCase):
             self.act("configure")
         self.assertEqual(before, archive.read_bytes())
 
+    def test_detached_verification_rejects_incomplete_producer_output_even_with_matching_hashes(self):
+        from xplat_engine.model.build import GENERATED_METADATA
+
+        self.spec["images"] = self.spec["images"][1:]
+        self.write()
+        self.act("test")
+        archive = self.act("package", locked=True)
+        with zipfile.ZipFile(archive) as bundle:
+            original = {name: bundle.read(name) for name in bundle.namelist()}
+
+        def digest(data):
+            return hashlib.sha256(data).hexdigest()
+
+        prefix = "images/sensor/"
+        for case, error in (("payload", "no payload"), ("resources", "incomplete"),
+                            ("manifest", "unrecognized"), ("composition", "IR digest"),
+                            ("measurement", "expected an object"), ("budget", "exceeds budget")):
+            with self.subTest(case=case):
+                members = original.copy()
+                inventory = json.loads(members["inventory.json"])
+                manifest = json.loads(members[prefix + "manifest.json"])
+                if case == "payload":
+                    for name in manifest["files"].keys() - GENERATED_METADATA:
+                        del members[prefix + name]
+                elif case == "resources":
+                    del members[prefix + "resources.json"]
+                elif case == "manifest":
+                    manifest["format"] = "unrecognized"
+                elif case == "composition":
+                    members[prefix + "composition.json"] = b"{}"
+                elif case == "measurement":
+                    members[prefix + "resources.json"] = b"[]"
+                else:
+                    plan = json.loads(members[prefix + "build-ir.json"])
+                    plan["budget"] = {"flash_bytes": 1}
+                    ir = product.canonical_json(plan)
+                    members[prefix + "build-ir.json"] = members[prefix + "composition.json"] = ir
+                    lock = json.loads(members[prefix + "platform.lock"])
+                    lock["plan_sha256"] = digest(ir)
+                    members[prefix + "platform.lock"] = product.canonical_json(lock)
+                    members[prefix + "resources.json"] = b'{"flash_bytes":2}'
+                    top = json.loads(members["product.lock"])
+                    top["images"][0].update(ir_sha256=digest(ir), lock_sha256=digest(members[prefix + "platform.lock"]))
+                    members["product.lock"] = product.canonical_json(top)
+                    inventory["lock_sha256"] = digest(members["product.lock"])
+                manifest["files"] = {k: digest(members[prefix + k]) for k in manifest["files"] if prefix + k in members}
+                members[prefix + "manifest.json"] = product.canonical_json(manifest)
+                files = {**manifest["files"], "manifest.json": digest(members[prefix + "manifest.json"])}
+                inventory["images"]["sensor"] = files
+                inventory["verification"]["sensor"]["inputs"] = product._image_identity(files)
+                members["inventory.json"] = product.canonical_json(inventory)
+                sample = self.root / f"{case}.zip"
+                with zipfile.ZipFile(sample, "w") as revised:
+                    for name, data in members.items():
+                        revised.writestr(name, data)
+                with self.assertRaisesRegex(ValueError, error):
+                    self.act("verify", archive=sample, expected_sha256=digest(sample.read_bytes()))
+
     def test_packaging_requires_latest_success_and_keeps_previous_release_verifiable(self):
         project = self.root / "consumer"
         shutil.copytree(ROOT / "examples/composition", project)
@@ -163,6 +221,56 @@ class ProductCompositionTests(unittest.TestCase):
             cli = subprocess.run([sys.executable, "-m", "xplat_engine", "verify", "--product", str(self.product),
                                   "--archive", str(archive), *options], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(cli.returncode, 0, cli.stderr)
+
+    def test_all_frozen_inputs_are_rechecked_before_publishing_product_state(self):
+        sensor = self.root / "sensor"
+        shutil.copytree(ROOT / "examples/composition", sensor)
+        self.spec["images"][1]["project"] = "sensor/project.json"
+        self.spec["notices"] = {"notice.txt": "notice.txt"}
+        notice = self.root / "notice.txt"
+        notice.write_text("Product notice\n")
+        self.write()
+        self.act("test")
+        archive = self.act("package", locked=True)
+        original = archive.read_bytes()
+        lock = self.out / "product.lock"
+        saved_lock = lock.read_bytes()
+        source = sensor / "app/main.c"
+        run_member = product._run
+
+        def change_during(command, file, error):
+            saved = file.read_bytes()
+
+            def run_then_edit(row, *args, **kwargs):
+                result = run_member(row, *args, **kwargs)
+                if row["id"] == "console":
+                    file.write_bytes(saved + b"\n")
+                return result
+
+            try:
+                with patch.object(product, "_run", run_then_edit), self.assertRaisesRegex(ValueError, error):
+                    self.act(command, locked=command != "configure")
+                self.assertEqual(lock.read_bytes(), saved_lock)
+                self.assertEqual(archive.read_bytes(), original)
+                if command == "test":
+                    self.assertFalse((self.out / product.PRODUCT_PROOF).exists())
+                    with self.assertRaisesRegex(ValueError, "lock input digest changed"):
+                        self.act("configure", locked=True)
+            finally:
+                file.write_bytes(saved)
+
+        self.spec["version"] = "1.0.1"
+        self.write()
+        change_during("configure", self.product, "descriptor changed")
+        self.spec["version"] = "1.0.0"
+        self.write()
+        change_during("package", notice, "notice changed")
+        change_during("test", source, "lock input digest changed")
+        with self.assertRaisesRegex(ValueError, "no successful current test"):
+            self.act("package", locked=True)
+        self.act("configure", locked=True)
+        self.act("test", locked=True)
+        self.assertEqual(self.act("package", locked=True).read_bytes(), original)
 
     def test_member_attempt_must_belong_to_the_complete_product_test(self):
         self.write()

@@ -1,0 +1,431 @@
+{
+  "commit": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "examples": {
+    "managed-qr": {
+      "build": {
+        "board": "esp32-c3-devkitm-1",
+        "compiler": {
+          "runtime": {
+            "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+            "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+            "libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          },
+          "sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+          "version": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0"
+        },
+        "configuration": "f74a3d64b30ca614762eeeeb5eed6a238ba3d0d9a0aab5c7ac107fadb756a3c1",
+        "files": {
+          "app.bin": "7ce9eced8f30423d711e91e1e939b52072b9c3992abdb6cdf47fc0537e11e381",
+          "app.elf": "6b39853ba7e022ff1350511c5cbb52d49865d19f9aa8c4282aa7de9cefe3c460",
+          "bootloader.bin": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+          "build-ir.json": "1f498c89f4a84c3dc98a6b702de769d0189eff89f20b07cfdddbb56cdf9ddba2",
+          "composition.json": "1f498c89f4a84c3dc98a6b702de769d0189eff89f20b07cfdddbb56cdf9ddba2",
+          "flash-plan.json": "0a73e0b37536187f61e347c626e1cdc408506e87f4a22fde2ab8ce213e228e4c",
+          "flasher_args.json": "3dee799a982bc4a263951cc49541982432043814fcc58fed0f2c9addc73df24b",
+          "link.map": "a3dffb090fb209fd43eac5eb1a2fdecac15ac3799c505753eb8488e3b4273e2f",
+          "manifest.json": "c558a49d73f1289a6f7ac90ef1fbb8ace64a012e414e819f2fe451772212ac8e",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "83cab3035b9a93df0028e81334719e708d802ab0aff0a803d7101775b1de48fb",
+          "resources.json": "9cd34d54b233daae579bb1c1cacc311eca9c45fb5ca4729c3f969e858cd8060d",
+          "sdkconfig": "f74a3d64b30ca614762eeeeb5eed6a238ba3d0d9a0aab5c7ac107fadb756a3c1",
+          "test-result.json": "8fd6d68ac954a9af53ed0ce7694e58484c93b62a24ee1757c96443c700c78229"
+        },
+        "level": "model",
+        "module": "esp32-c3-mini-1-n4",
+        "revision": "v1",
+        "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "target": "esp32c3-idf",
+        "toolchain": {
+          "definition_sha256": "4663bf2f8ef1f650d3d1e641d029e0336753d9aea8e6ef5643048b8095d2fb49",
+          "license": "GPL-3.0-with-GCC-exception",
+          "machine": "riscv32-esp-elf",
+          "manifest_sha256": "799bf92db9d1f1d584ed8afe8d98ca4bda49dad3796fdd0516b4c8d62e818a09",
+          "prefix": "riscv32-esp-elf-",
+          "version": "esp-14.2.0_20260121"
+        },
+        "usage": {
+          "application_bytes": 149296,
+          "banks": {
+            "DRAM": {
+              "free": 265394,
+              "name": "DRAM",
+              "parts": {
+                ".bss": {
+                  "size": 3672
+                },
+                ".data": {
+                  "size": 5560
+                },
+                ".text": {
+                  "size": 46670
+                }
+              },
+              "total": 321296,
+              "used": 55902
+            },
+            "Flash Code": {
+              "free": 0,
+              "name": "Flash Code",
+              "parts": {
+                ".text": {
+                  "size": 69042
+                }
+              },
+              "total": 0,
+              "used": 69042
+            },
+            "Flash Data": {
+              "free": 0,
+              "name": "Flash Data",
+              "parts": {
+                ".appdesc": {
+                  "size": 256
+                },
+                ".init_array": {
+                  "size": 172
+                },
+                ".rodata": {
+                  "size": 27448
+                }
+              },
+              "total": 0,
+              "used": 27876
+            },
+            "RTC SLOW": {
+              "free": 8136,
+              "name": "RTC SLOW",
+              "parts": {
+                ".force_slow": {
+                  "size": 32
+                },
+                ".rtc_reserved": {
+                  "size": 24
+                }
+              },
+              "total": 8192,
+              "used": 56
+            }
+          },
+          "flash_bytes": 172928,
+          "flash_capacity_bytes": 4194304,
+          "heap_peak_bytes": null,
+          "heap_reservation_bytes": null,
+          "initialized_ram_copy_bytes": 5592,
+          "internal_ram_bytes": 55902,
+          "main_task_stack_bytes": 3584,
+          "partition_reserved_bytes": 1077248,
+          "partitions": [
+            {
+              "bytes": 24576,
+              "flags": 0,
+              "name": "nvs",
+              "offset": 36864,
+              "subtype": 2,
+              "type": 1
+            },
+            {
+              "bytes": 4096,
+              "flags": 0,
+              "name": "phy_init",
+              "offset": 61440,
+              "subtype": 1,
+              "type": 1
+            },
+            {
+              "bytes": 1048576,
+              "flags": 0,
+              "name": "factory",
+              "offset": 65536,
+              "subtype": 0,
+              "type": 0
+            }
+          ],
+          "physical_bank_accounting": "esp-idf-size (merged aliases)",
+          "psram_bytes": 0,
+          "psram_enabled": false,
+          "ram_code_copy_bytes": 46670,
+          "ram_load_bytes": 52262,
+          "ram_load_segments": {
+            ".dram0.data": 5560,
+            ".iram0.text": 46670,
+            ".rtc.force_slow": 32
+          },
+          "rtc_sections": {
+            ".rtc.force_slow": 32,
+            ".rtc_reserved": 24
+          },
+          "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+          "size_tool_image_bytes": 149008,
+          "stack_peak_bytes": null,
+          "stack_reservation_bytes": null
+        }
+      },
+      "ir_sha256": "1f498c89f4a84c3dc98a6b702de769d0189eff89f20b07cfdddbb56cdf9ddba2",
+      "model_sha256": "8fd6d68ac954a9af53ed0ce7694e58484c93b62a24ee1757c96443c700c78229",
+      "observations": [
+        {
+          "console": "XPLAT PASS enrollment QR width=25"
+        }
+      ],
+      "registry": {
+        "espressif__qrcode": {
+          "component_hash": "31e70991ce22f28d73a4386417fc9c0993f61e1aab1832474fd9e3db8da9dcbd",
+          "headers": [
+            "project/deps/espressif__qrcode/include/qrcode.h",
+            "project/deps/espressif__qrcode/qrcodegen.h"
+          ],
+          "licenses": [
+            "project/deps/espressif__qrcode/LICENSE"
+          ],
+          "priv_requires": [],
+          "requires": [],
+          "root": "project/deps/espressif__qrcode",
+          "source": {
+            "registry_url": "https://components.espressif.com/",
+            "type": "service"
+          },
+          "sources": [
+            "project/deps/espressif__qrcode/esp_qrcode_main.c",
+            "project/deps/espressif__qrcode/esp_qrcode_wrapper.c",
+            "project/deps/espressif__qrcode/qrcodegen.c"
+          ],
+          "vendor_edges": {
+            "priv_requires": [],
+            "requires": []
+          },
+          "version": "0.2.0"
+        }
+      },
+      "test_attempt": "fdbdcbd579194f9388ccdb855213501f"
+    },
+    "managed-touch": {
+      "build": {
+        "board": "esp32-c3-devkitm-1",
+        "compiler": {
+          "runtime": {
+            "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+            "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+            "libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          },
+          "sha256": "789918490cee5a48112cae580f3279c08a26d37fbf738b8655b4b7dbe11f9957",
+          "version": "riscv32-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0"
+        },
+        "configuration": "c528ba3fac52cec44f0befaba8883e519c218e3957b7d5e4b9891bcd96ca46d6",
+        "files": {
+          "app.bin": "622c40eb7459b2efca15d9721f5e17cd8eed0fa29feab2d1bbcfe3ca8242b42c",
+          "app.elf": "09a48b91be66a8aad04941899234cdf94b016bfa835f45ca2934abbc6e153574",
+          "bootloader.bin": "b2b0fbe04489476b3c56c96f2ce57dbcc882c0fe3c7fb02bb422493ff18b6e21",
+          "build-ir.json": "74ca2c459ff002396727e80bac121db3fae91f494e576e57324d33ac8821bfc2",
+          "composition.json": "74ca2c459ff002396727e80bac121db3fae91f494e576e57324d33ac8821bfc2",
+          "flash-plan.json": "8f325f48f1b264c25f8e488a94efa13204313cbae277700590f3add6b149ddc7",
+          "flasher_args.json": "3dee799a982bc4a263951cc49541982432043814fcc58fed0f2c9addc73df24b",
+          "link.map": "92af5fb49d2c73966cf5c393f7d6241a8e8e2c27b7eb6eb9d3028baf5454ac26",
+          "manifest.json": "2534c9d7f2fa3a32e424920ad29a47b8a6bff5896bef716058308496bc1ecb14",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "98631535411eeb00ffbcbd7fec0f0f75ca3e4ac16234d0514adb20040872c904",
+          "resources.json": "141b3cc96c2940a0e323c5725da51b0b8efe43d9bae3de16debaff341f957dc1",
+          "sdkconfig": "c528ba3fac52cec44f0befaba8883e519c218e3957b7d5e4b9891bcd96ca46d6",
+          "test-result.json": "72f89fcded85caf276ecaee5e1f563e9e6aaff08ca715edc9c48824c931a2881"
+        },
+        "level": "model",
+        "module": "esp32-c3-mini-1-n4",
+        "revision": "v1",
+        "sdk": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+        "target": "esp32c3-idf",
+        "toolchain": {
+          "definition_sha256": "4663bf2f8ef1f650d3d1e641d029e0336753d9aea8e6ef5643048b8095d2fb49",
+          "license": "GPL-3.0-with-GCC-exception",
+          "machine": "riscv32-esp-elf",
+          "manifest_sha256": "799bf92db9d1f1d584ed8afe8d98ca4bda49dad3796fdd0516b4c8d62e818a09",
+          "prefix": "riscv32-esp-elf-",
+          "version": "esp-14.2.0_20260121"
+        },
+        "usage": {
+          "application_bytes": 149248,
+          "banks": {
+            "DRAM": {
+              "free": 264892,
+              "name": "DRAM",
+              "parts": {
+                ".bss": {
+                  "size": 3672
+                },
+                ".data": {
+                  "size": 5600
+                },
+                ".text": {
+                  "size": 47132
+                }
+              },
+              "total": 321296,
+              "used": 56404
+            },
+            "Flash Code": {
+              "free": 0,
+              "name": "Flash Code",
+              "parts": {
+                ".text": {
+                  "size": 68574
+                }
+              },
+              "total": 0,
+              "used": 68574
+            },
+            "Flash Data": {
+              "free": 0,
+              "name": "Flash Data",
+              "parts": {
+                ".appdesc": {
+                  "size": 256
+                },
+                ".init_array": {
+                  "size": 180
+                },
+                ".rodata": {
+                  "size": 27360
+                }
+              },
+              "total": 0,
+              "used": 27796
+            },
+            "RTC SLOW": {
+              "free": 8136,
+              "name": "RTC SLOW",
+              "parts": {
+                ".force_slow": {
+                  "size": 32
+                },
+                ".rtc_reserved": {
+                  "size": 24
+                }
+              },
+              "total": 8192,
+              "used": 56
+            }
+          },
+          "flash_bytes": 172880,
+          "flash_capacity_bytes": 4194304,
+          "heap_peak_bytes": null,
+          "heap_reservation_bytes": null,
+          "initialized_ram_copy_bytes": 5632,
+          "internal_ram_bytes": 56404,
+          "main_task_stack_bytes": 3584,
+          "partition_reserved_bytes": 1077248,
+          "partitions": [
+            {
+              "bytes": 24576,
+              "flags": 0,
+              "name": "nvs",
+              "offset": 36864,
+              "subtype": 2,
+              "type": 1
+            },
+            {
+              "bytes": 4096,
+              "flags": 0,
+              "name": "phy_init",
+              "offset": 61440,
+              "subtype": 1,
+              "type": 1
+            },
+            {
+              "bytes": 1048576,
+              "flags": 0,
+              "name": "factory",
+              "offset": 65536,
+              "subtype": 0,
+              "type": 0
+            }
+          ],
+          "physical_bank_accounting": "esp-idf-size (merged aliases)",
+          "psram_bytes": 0,
+          "psram_enabled": false,
+          "ram_code_copy_bytes": 47132,
+          "ram_load_bytes": 52764,
+          "ram_load_segments": {
+            ".dram0.data": 5600,
+            ".iram0.text": 47132,
+            ".rtc.force_slow": 32
+          },
+          "rtc_sections": {
+            ".rtc.force_slow": 32,
+            ".rtc_reserved": 24
+          },
+          "scope": "ESP-IDF flash plan, partition table, ELF and esp-idf-size MAP analysis",
+          "size_tool_image_bytes": 148954,
+          "stack_peak_bytes": null,
+          "stack_reservation_bytes": null
+        }
+      },
+      "ir_sha256": "74ca2c459ff002396727e80bac121db3fae91f494e576e57324d33ac8821bfc2",
+      "model_sha256": "72f89fcded85caf276ecaee5e1f563e9e6aaff08ca715edc9c48824c931a2881",
+      "observations": [
+        {
+          "console": "XPLAT PASS touch invalid IO rejected before transfer"
+        }
+      ],
+      "registry": {
+        "espressif__esp_lcd_touch": {
+          "component_hash": "3f85a7d95af876f1a6ecca8eb90a81614890d0f03a038390804e5a77e2caf862",
+          "headers": [
+            "project/deps/espressif__esp_lcd_touch/include/esp_lcd_touch.h"
+          ],
+          "licenses": [
+            "project/deps/espressif__esp_lcd_touch/license.txt"
+          ],
+          "priv_requires": [],
+          "requires": [
+            "driver",
+            "esp_lcd"
+          ],
+          "root": "project/deps/espressif__esp_lcd_touch",
+          "source": {
+            "registry_url": "https://components.espressif.com",
+            "type": "service"
+          },
+          "sources": [
+            "project/deps/espressif__esp_lcd_touch/esp_lcd_touch.c"
+          ],
+          "vendor_edges": {
+            "priv_requires": [],
+            "requires": []
+          },
+          "version": "1.2.1"
+        },
+        "espressif__esp_lcd_touch_ft5x06": {
+          "component_hash": "d49f3dec3ae89617c31d96ac6f31bbc3212a0f049354eabd55c9457e454c56ae",
+          "headers": [
+            "project/deps/espressif__esp_lcd_touch_ft5x06/include/esp_lcd_touch_ft5x06.h"
+          ],
+          "licenses": [
+            "project/deps/espressif__esp_lcd_touch_ft5x06/license.txt"
+          ],
+          "priv_requires": [],
+          "requires": [
+            "esp_lcd",
+            "espressif__esp_lcd_touch"
+          ],
+          "root": "project/deps/espressif__esp_lcd_touch_ft5x06",
+          "source": {
+            "registry_url": "https://components.espressif.com/",
+            "type": "service"
+          },
+          "sources": [
+            "project/deps/espressif__esp_lcd_touch_ft5x06/esp_lcd_touch_ft5x06.c"
+          ],
+          "vendor_edges": {
+            "priv_requires": [],
+            "requires": [
+              "espressif__esp_lcd_touch"
+            ]
+          },
+          "version": "1.1.1"
+        }
+      },
+      "test_attempt": "04ab26e3ca9a405dad7c945ff4b6ac1e"
+    }
+  },
+  "qualification": "ESP32-C3 model",
+  "scope": "Receipt and configuration only. Recovery locks and notices are distributed separately. No vendor source or firmware is supplied for these two component demonstrations.",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+}

@@ -1,0 +1,1094 @@
+{
+  "schema": 1,
+  "kind": "independent-historical-technical-recheck",
+  "version": "0.6.0",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "actor": "Codex /root/qa · independent QA agent",
+  "ledger_sha256": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
+  "scope": "冻结候选当前源码与发行输入。原表 FIXED 用于选择复核对象，没有采用旧版签收，不更改状态，不代签。对映射已迁移或原条目未指向具体断言的项目，列出本次实际执行位置。",
+  "execution": [
+    "taskset -c 3,4 bash history.sh",
+    "python3 -m unittest -v tests.qualification.test_qualification tests.integration.test_link_composition tests.device.test_sdk_extensions.StreamTransferTests.test_posix_capture_waits_for_end_of_observation",
+    "python3 -B history-examples.py",
+    "python3 -B history-transfer.py",
+    "python3 -B history-zephyr.py"
+  ],
+  "host": "Debian 13 Linux x86-64, CPython 3.12.14. Same machine, different consumer roots.",
+  "total": 71,
+  "by_severity": {
+    "P2": 12,
+    "P1": 59
+  },
+  "statuses": {
+    "LOCAL_CONFIRMED": 67,
+    "HOSTED_NOT_RUN": 4
+  },
+  "public_api_recheck": {
+    "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+    "observed_at_utc": "2026-12-12T06:43:49Z",
+    "protected": false,
+    "checks": {
+      "checks": [],
+      "contexts": [],
+      "enforcement_level": "off"
+    },
+    "applied_rules": [],
+    "tags": [
+      "v0.4.0",
+      "v0.3.0",
+      "v0.2.0-preview.1",
+      "sample-0.1"
+    ],
+    "status": "BLOCKED",
+    "evidence_sha256": "51ed90bd6d02ba8c172f7f7ec86ca6c681fc7db881304e3c9db0f284b95093ba",
+    "api_record_sha256": "43a44462e442c8362ddf425f0429ffb448b95d33e9338db376a08286adf453ca",
+    "remote_main": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+    "api_documents_checked": 4,
+    "hosted_ci_run_confirmed": false,
+    "scope": "对团队提供的只读 API 原始响应逐个复算摘要并重读字段。未从本机发起这些请求。远端主线指向旧提交，缺同候选托管回执。未将这些响应视为运行日志或权限证明。"
+  },
+  "hosted_jobs_executed": false,
+  "hosted_not_run": [
+    "SUP-02",
+    "REC-RUNNER-CHECKOUT",
+    "REC-HOSTED-NATIVE-INPUT-DRIFT",
+    "REC-CI-NATIVE-PYTHON-LOADER"
+  ],
+  "physical_runs": 0,
+  "limits": "LOCAL_CONFIRMED 限于表列测试、反例或文件检查。托管 runner、真实 HIL 与官方授权均未完成。单元测试中的状态与审批样例只验证拒绝逻辑。未接受风险，未作整版签收。",
+  "additional_python_executions": 147,
+  "case_counts": {
+    "historical/python-basics-20261212T064029774847530.log": 56,
+    "historical/python-host-20261212T064029774847530.log": 36,
+    "historical/python-integration-20261212T064029774847530.log": 41,
+    "historical/qualification-integration.log": 12,
+    "historical/20261212T064510Z/sdk-independent.log": 2,
+    "criteria-tests.log": 74
+  },
+  "static_files_sha256": {
+    ".github/workflows/reproducibility.yml": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca",
+    ".github/workflows/rebuild-targets.yml": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9",
+    ".github/workflows/native-adapters.yml": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+    "engineering/ci/ci/provision-native.sh": "a90aae50e2575a9e8c64e590a9b374aca19a429fab6fde3c333f3d34396b4048",
+    "engineering/ci/ci/run-native-offline.sh": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3",
+    "docs/v0.4/delivery.md": "4e9ebc10246e6038b7edef4106b9a1a286d9d73dbf91c476aae09605282ce5ac",
+    "host/src/xplat_engine/backends/native/zephyr.py": "34d6235ec32e415f3b840e5bd2f183cd3a9ed2e0ab5f9e1d5e75f4c73e6c15a9",
+    "host/src/xplat_engine/verification/executors/renode_rv32.py": "d84083c7ddba8cb5f79b3d32ab0f57a7979ad335bd40827d8b85b99b6bc0e48f"
+  },
+  "evidence_sha256": {
+    "criteria-tests.log": "fe2aa7fb08273ae856d27a0a214669b505de86afb12059bd98c0d1e34f9f5e64",
+    "first-assemble-20261212T062114273443323.log": "44183bad31ffd747c7d4808a9fd5b295362cef925cdfcd310a385615b81dfe8c",
+    "first/assets/xplat-v0.6.0-verification.zip": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+    "historical-ledger.py": "c4731141d09828823fe4702f45cd01e54ba6317e83600f34dfbfd818fe1351d9",
+    "historical/20261212T064510Z/cache-control.log": "4d76c9cc17116992bd2430eaed038795f33f058b734ead463cf83621f4bc6e55",
+    "historical/20261212T064510Z/cache-init.log": "e8e92a61b8b8203c533140b9a32f1b805d87f9a01c41005c896aa1a4e12b69b2",
+    "historical/20261212T064510Z/cache-refreshed.log": "4d76c9cc17116992bd2430eaed038795f33f058b734ead463cf83621f4bc6e55",
+    "historical/20261212T064510Z/cache-stale.log": "f108755c352277669a900c3d02a346e52c4eac8103b6f189d1253d033aec8893",
+    "historical/20261212T064510Z/checks.json": "f5c94b5bdc8e21e4044ee5238b20080688c610f0682ecfd94eb3af3d2f7cacba",
+    "historical/20261212T064510Z/g474-docs.log": "5ee57bbcbc7189778a8b59289800847079b4e81d29bbcde0011c6259e3c0a388",
+    "historical/20261212T064510Z/model-change.log": "a14e0f1b2bbe1b1e66e327d7bdda81658a49fb04fc5cd9983e9ed026c3381d3c",
+    "historical/20261212T064510Z/model-configure.log": "4745a4716bf91d703f74cf26dd72ec79d58f99484e68088581ef2182792dc82e",
+    "historical/20261212T064510Z/robot-detached.log": "1b98652278523330943bd405ccfed84a5e67b8b5cba76e848170702def9ab443",
+    "historical/20261212T064510Z/sdk-docs.log": "026690b5126998fceec697d8cd2250b1b6f9b769bf969e483ba5fff27c438fbd",
+    "historical/20261212T064510Z/sdk-independent.log": "1684f74c3787a953e6205879e27b9c2621cb0751165491d98b7e1c6b9e79b11d",
+    "historical/20261212T064510Z/venv.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical/20261212T064510Z/wheel.log": "b6d43123491ab05f74d691a9be7926ea8d485ad431f450b391557e56a15a3b0b",
+    "historical/20261212T064643Z/zephyr.json": "938a12d9165bb409532a0d989b6b08430a3fba13766783dbdfc3a06d6392d12d",
+    "historical/20261212T064643Z/zephyr.log": "fe2378132e35ec9df617f0e1210880af850be406ac3da5b7ac5ddff9b68a19b9",
+    "historical/events.tsv": "87613e92d29dc476939c65bba647342f8998935687aa2ca8fb4e66637a66982a",
+    "historical/posix-20261212T064029774847530.log": "0ac4b451a3434bebc69160baa0d8ecebe3c64a73e8acc47a42d62dbf83c7318b",
+    "historical/python-basics-20261212T064029774847530.log": "8a8da93611df4882c51ecd8c17ba9d8ce2c7b72583f568276a78c7a888681d3c",
+    "historical/python-host-20261212T064029774847530.log": "e8a9840957c0626ba5d3c8f7a62595ca150c6fa2532456da861deeb47d16d327",
+    "historical/python-integration-20261212T064029774847530.log": "96ef3f94aadf334fdbd94bdc3a6f9638ca63fcb9e1f5f138fd6df99d518d4cea",
+    "historical/qualification-integration.log": "8e24d851b8c388a04a82a59ebdc7b345e3c9a96625b78610f02ffa266035ff93",
+    "historical/transfer-20261212T064029774847530.log": "577414f908037c8e415de7056114318f057aca30db0aae85dfffa34dee716e76",
+    "historical/transfer-mutation.json": "e6f736bb47d093c297d8598813c2d25a9f50e84868b2665990cbc95851183850",
+    "historical/transfer-mutation.log": "e50b3c2e9b36b0018ce1308d603b071d1e1f563a0db9c9c3252eea048816c480",
+    "history-examples.py": "17aa5f1636be515f506eefe8138e28cfaefd8636ec207d214522467f615c3202",
+    "history-transfer.py": "3e5aa37c5c7124099197c62f68bd3231d7231b760ce3990e1ce69bfbf178a2f8",
+    "history-zephyr.py": "bf565e5684258b61c23f7170bc283e6511ff345b4b286ae6139086b01e5339cc",
+    "history.sh": "ea659a410fdb3fe16d99d43fbfc801573031fd345856d14aa66d092ea1baef09",
+    "remote-binding.json": "48954355bbc4ad32c0a1f257e1bdac2e6078d59f7aa4e538d92299e585058c78",
+    "remote-binding.py": "8c8afe77cf5c67851f86b37c68b44af984419e9ea8ed5150ccfd0e36f87d8840",
+    "reproducibility.json": "1ee05b315489438b81b0bbc747644267362aa0dbe69998e94e9241e5b934e6f8"
+  },
+  "items": [
+    {
+      "id": "CI-OFFLINE-MOUNT-CHECK",
+      "severity": "P2",
+      "ledger_evidence": "tests/qualification/test_native_bootstrap.py",
+      "evidence_sha256": "ca575e316672c095dbf02433e277334248c90fc247b391b80bb26598e7cd1671",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_native_bootstrap.py:test_each_offline_mount_failure_stops_the_worker"
+      ],
+      "note": "执行仓库逐挂载失败断言。容器只读现场属托管作业范围。",
+      "logs_or_reports": [
+        "criteria-tests.log"
+      ]
+    },
+    {
+      "id": "ENG-EXEC",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "evidence_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_composition_build.py:test_executor_must_supply_a_successful_observation",
+        "tests/integration/test_composition_build.py:test_host_signal_and_timeout_disqualify_superseded_observation"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "ENG-ENTRY",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_installed_engine.py",
+      "evidence_sha256": "2e10aefdffea412b423bec0e9d6f5d29bded5c5e67b69151731458d6730c8f24",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_installed_engine.py:test_clean_install_executes_from_outside_checkout"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "ENG-PLUGIN",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "evidence_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_registered_backend.py:test_plugin_dependencies_include_transitive_extras_and_file_changes",
+        "tests/integration/test_registered_backend.py:test_external_target_and_installed_plugin_without_core_changes"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "H1",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "evidence_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_module_contracts.py:test_gnu_compiler_detects_incompatible_byte_order_and_representation"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "H2",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "evidence_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_physical_memory.py:test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks",
+        "tests/device/test_gnu_physical_memory.py:test_second_physical_ram_bank_is_in_the_linked_budget"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "H3",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "evidence_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_module_contracts.py:test_sibling_header_and_strong_symbol_need_a_declared_dependency"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "H4",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "evidence_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_module_contracts.py:test_board_table_and_embedded_blob_are_frozen_inputs"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "DEV-RESOURCE",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_hardware_composition.py",
+      "evidence_sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_hardware_composition.py:test_reserved_gpio_and_peripheral_claims",
+        "tests/device/test_hardware_composition.py:test_runtime_owns_its_wired_resources_and_clock"
+      ],
+      "logs_or_reports": [
+        "first-assemble-20261212T062114273443323.log"
+      ]
+    },
+    {
+      "id": "DEV-UART",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_hardware_composition.py",
+      "evidence_sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_hardware_composition.py:test_missing_instance_provider_and_wrong_contract",
+        "tests/device/test_hardware_composition.py:test_static_uart_alongside_executor_with_distinct_uart"
+      ],
+      "logs_or_reports": [
+        "first-assemble-20261212T062114273443323.log"
+      ]
+    },
+    {
+      "id": "NAT-1",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_compiler_identity_follows_launchers_to_gnu_programs",
+        "tests/device/test_native_backend.py:test_project_compiler_must_match_locked_tool",
+        "tests/device/test_native_backend.py:test_cmake_launchers_lock_the_real_program"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "SUP-01",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_product_notices.py",
+      "evidence_sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_product_notices.py:test_archive_identity_requires_reviewed_bytes_despite_local_name",
+        "tests/integration/test_product_notices.py:test_linked_runtime_requires_notices_only_for_selected_inputs"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "SUP-02",
+      "severity": "P1",
+      "ledger_evidence": ".github/workflows/reproducibility.yml",
+      "evidence_sha256": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca",
+      "status": "HOSTED_NOT_RUN",
+      "tests": [],
+      "local_technical_check": "工作流将两次调用的 builder 名称分别传到原生作业与下载筛选。核查了两次独立 clone 的真实采集和汇总摘要。",
+      "required_hosted_evidence": "同提交、不同 GitHub runner 各自运行并取得各自的 SDK 回执及比对结果。",
+      "hosted_execution": "NOT_RUN",
+      "hosted_authorization": "无同修订的托管运行授权或回执，未推送、未触发工作流。",
+      "logs_or_reports": [
+        "remote-binding.json",
+        "reproducibility.json"
+      ]
+    },
+    {
+      "id": "SUP-03",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "evidence_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "正式 capture 在只读 SDK 上重新构建并运行，从与新结果不同的旧清单拒绝出具回执。",
+      "logs_or_reports": [
+        "historical/20261212T064643Z/zephyr.log"
+      ]
+    },
+    {
+      "id": "SUP-06",
+      "severity": "P1",
+      "ledger_evidence": "tests/host/test_native_python_inputs.py",
+      "evidence_sha256": "cd7178baf7b6522c948a5353c12f0ce5d0b51c6c6aa1ec72e0217252632e52bb",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/host/test_native_python_inputs.py:test_offline_archive_hash_and_missing_input_fail_before_caching"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "DEV-POSIX",
+      "severity": "P2",
+      "ledger_evidence": "platform/providers/runtime/posix/tests/test_linux_port.c",
+      "evidence_sha256": "cc540559e7a3f3c16241e5d32bb321238b41272b93f4b693db1431a26668f963",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "执行 runtime 的 linux-port-test、契约和非阻塞管道 88,000 字节回放。",
+      "logs_or_reports": [
+        "historical/posix-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "QA-TX-TEST",
+      "severity": "P2",
+      "ledger_evidence": "platform/components/stream-transfer/tests/test_transfer.c",
+      "evidence_sha256": "bf7ab4a4cd59b49e224fd7189498b3bd1cc74b50a2254742b25e2fc8f6650391",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "原始 C 契约正常退出。仅在临时副本把写端已部分接受时的 FAULT 改为 DONE，原测试在 write_fault_after_partial 的断言处中止。",
+      "logs_or_reports": [
+        "historical/transfer-20261212T064029774847530.log",
+        "historical/transfer-mutation.json"
+      ]
+    },
+    {
+      "id": "DOC-COVER",
+      "severity": "P2",
+      "ledger_evidence": "docs/v0.4/delivery.md",
+      "evidence_sha256": "4e9ebc10246e6038b7edef4106b9a1a286d9d73dbf91c476aae09605282ce5ac",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "历史 v0.4 页面列举 5 个 Python 模块的分支与 5 个 C 源的可执行行。当前覆盖在 4a 发行包另行核计 11 个 Python 模块和 5 个 C 源。",
+      "logs_or_reports": [
+        "first/assets/xplat-v0.6.0-verification.zip"
+      ]
+    },
+    {
+      "id": "DOC-SDK",
+      "severity": "P2",
+      "ledger_evidence": "docs/guides/foundation-components.md",
+      "evidence_sha256": "ab5536fbe65ee6a42488a73730af10ed37f7e34950d5afd93d7b1fc67d4f39e6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "从本版 C SDK 归档执行安装、CRC、link 示例和 make test，路径换为私有临时目录。另在检出目录按文档运行独立基础组件测试。",
+      "logs_or_reports": [
+        "historical/20261212T064510Z/sdk-docs.log",
+        "historical/20261212T064510Z/sdk-independent.log"
+      ]
+    },
+    {
+      "id": "REC-STALE-TEST",
+      "severity": "P1",
+      "ledger_evidence": "tests/system/test_product_composition.py",
+      "evidence_sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/system/test_product_composition.py:test_packaging_requires_latest_success_and_keeps_previous_release_verifiable",
+        "tests/system/test_product_composition.py:test_default_product_output_revokes_proof_before_member_validation"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-EMPTY-OBSERVATION",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "evidence_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_composition_build.py:test_executor_must_supply_a_successful_observation",
+        "tests/integration/test_composition_build.py:test_executor_must_not_change_the_tested_payload"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-ARCHIVE-READ",
+      "severity": "P1",
+      "ledger_evidence": "tests/system/test_product_composition.py",
+      "evidence_sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/system/test_product_composition.py:test_external_product_round_trip_and_atomic_failure"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-MODEL-TOOLS",
+      "severity": "P1",
+      "ledger_evidence": "host/src/xplat_engine/verification/executors/ucsim.py",
+      "evidence_sha256": "3ff0568a36a1ad67fa9c1ce85341c5e1f82e8405835513405666b38fe81ba72d",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "独立 wheel 以真实 uCsim 配置 8051。仅改变临时复制的模型文件字节，锁定构建在工具摘要比较处停止。",
+      "logs_or_reports": [
+        "historical/20261212T064510Z/model-change.log",
+        "historical/20261212T064510Z/model-configure.log"
+      ]
+    },
+    {
+      "id": "REC-DRIVER-DECISIONS",
+      "severity": "P1",
+      "ledger_evidence": "engineering/records/v0.4.1/iteration.json",
+      "evidence_sha256": "9c212763b208257646ef355b3ae3f90e79a36db9079ba5d63ab855b438531b54",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_composition_build.py:test_optional_header_decision_is_locked_without_an_include_dependency",
+        "tests/integration/test_composition_build.py:test_stage_specific_driver_options_are_frozen"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-IMPORT",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "evidence_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_registered_backend.py:test_external_target_and_installed_plugin_without_core_changes"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-INPUTS",
+      "severity": "P1",
+      "ledger_evidence": "host/src/xplat_engine/plugins/inputs.py",
+      "evidence_sha256": "756ae6f32e2c981b3b05e9e07938d770b345d739c521a48287225994c3eb1352",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/host/test_plugin_inputs.py:test_direct_board_command_and_external_calibration",
+        "tests/host/test_plugin_inputs.py:test_command_uses_the_child_process_search_path",
+        "tests/host/test_plugin_inputs.py:test_unregistered_file_is_distinct_from_staged_output"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-ENGINE-CACHE",
+      "severity": "P1",
+      "ledger_evidence": "host/src/xplat_engine/build/__init__.py",
+      "evidence_sha256": "ccad890af7261970fd351937473ba8e12fc38c2829bcf9b7a0340ad9ae5bcc52",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "临时安装的正式 wheel 首次配置成功。模拟旧版同尺寸、同时间戳的字节码缓存，配置明确拒绝。重建缓存后恢复。",
+      "logs_or_reports": [
+        "historical/20261212T064510Z/cache-control.log",
+        "historical/20261212T064510Z/cache-refreshed.log",
+        "historical/20261212T064510Z/cache-stale.log"
+      ]
+    },
+    {
+      "id": "REC-MEMORY-WINDOWS",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "evidence_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_physical_memory.py:test_second_physical_ram_bank_is_in_the_linked_budget",
+        "tests/device/test_gnu_physical_memory.py:test_physical_aliases_padding_and_reserved_storage",
+        "tests/device/test_gnu_physical_memory.py:test_alias_metadata_requires_an_equal_primary_bank"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-8051-ABSOLUTE",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_sdcc_backend.py",
+      "evidence_sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_sdcc_backend.py:test_absolute_and_paged_storage_in_their_own_address_spaces"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-ACCOUNTING",
+      "severity": "P2",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_native_report_identifies_sections_and_scope"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-FIXTURE-UART",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "evidence_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_fixture_ownership.py:test_model_uart_needs_existing_endpoint_and_explicit_peer_access"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-FIXTURE-XDATA",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "evidence_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_fixture_ownership.py:test_fixture_cannot_grant_itself_another_module_output_or_excess_bytes",
+        "tests/device/test_fixture_ownership.py:test_xdata_input_cannot_double_as_observation"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-IRQ-OWNERSHIP",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "evidence_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_fixture_ownership.py:test_irqs_follow_handlers_and_weak_uart_fallback",
+        "tests/device/test_fixture_ownership.py:test_native_boot_console_and_gateway_cannot_be_reallocated"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-BOOT-PREALLOCATION",
+      "severity": "P2",
+      "ledger_evidence": "examples/hardware/g474-boot/renode-fixture.json",
+      "evidence_sha256": "2ce3df85d5056baa3b548b5b1147ad3d21e9be5e607ad2e151c084168330e4d8",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_g474_boot.py:test_reset_registers_and_uart_access_are_limited_to_boot_probe"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-INPUTS",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_python_package_drift_with_the_same_version",
+        "tests/device/test_native_backend.py:test_cmake_configuration_binds_the_modules_it_read",
+        "tests/device/test_native_backend.py:test_qemu_lock_includes_the_selected_rom",
+        "tests/device/test_native_backend.py:test_sdk_identity_rejects_wrong_commit_and_dirty_files"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-CACHE",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "只读、私有的 Zephyr 源码树可从冷目录运行正式采集，完成后如期拒绝陈旧参考。无托管容器现场。",
+      "logs_or_reports": [
+        "historical/20261212T064643Z/zephyr.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-CONFIG",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_requested_kconfig_must_take_effect",
+        "tests/device/test_native_backend.py:test_postflight_rechecks_native_configuration_and_tools"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-EXIT",
+      "severity": "P1",
+      "ledger_evidence": "platform/providers/native/esp-idf/tests/qemu_probe.py",
+      "evidence_sha256": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_model_shutdown_failure_invalidates_observations"
+      ],
+      "note": "复验 QEMU 进程在有效观测后异常退出时拒绝成功。",
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-ROUTING",
+      "severity": "P2",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "evidence_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_software_release.py:test_partial_native_receipt_can_be_retried_at_the_same_destination"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NOTICE-CLOSURE",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_product_notices.py",
+      "evidence_sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_product_notices.py:test_archive_identity_requires_reviewed_bytes_despite_local_name",
+        "tests/integration/test_product_notices.py:test_linked_runtime_requires_notices_only_for_selected_inputs"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-FIXTURES",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_hardware_composition.py",
+      "evidence_sha256": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_hardware_composition.py:test_external_board_imports_installed_part_and_strict_board_parent",
+        "tests/device/test_hardware_composition.py:test_resource_clock_trigger_timer_dma_rejections_name_owners",
+        "tests/device/test_hardware_composition.py:test_runtime_owns_its_wired_resources_and_clock",
+        "tests/device/test_hardware_composition.py:test_static_uart_alongside_executor_with_distinct_uart",
+        "tests/device/test_hardware_composition.py:test_external_product_resolves_new_instances_and_reports_negative"
+      ],
+      "note": "本版装配期间运行完整硬件组合模块。另运行资格模块、链路和 POSIX 观察测试。",
+      "logs_or_reports": [
+        "first-assemble-20261212T062114273443323.log",
+        "historical/qualification-integration.log"
+      ]
+    },
+    {
+      "id": "REC-INTEGRATION-LOCK",
+      "severity": "P1",
+      "ledger_evidence": "host/src/xplat_engine/product/__init__.py",
+      "evidence_sha256": "3a193a125d24abd668066fcca324d7e5d87df2c61d1cc0b821c5ed2aafec868f",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/system/test_product_composition.py:test_external_product_round_trip_and_atomic_failure",
+        "tests/system/test_product_composition.py:test_packaging_requires_latest_success_and_keeps_previous_release_verifiable"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-PATH",
+      "severity": "P1",
+      "ledger_evidence": "tests/host/test_plugin_inputs.py",
+      "evidence_sha256": "2ae327e1880b73837231fc82af9a2a84e2acb6775da0286e857a87b5a4f8c3a7",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/host/test_plugin_inputs.py:test_command_uses_the_child_process_search_path"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-RELEASE-ENTRY",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "evidence_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_software_release.py:test_release_entry_is_callable_from_a_clean_interpreter"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-PYC",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_python_package_drift_with_the_same_version"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-DIRECT-ORIGIN",
+      "severity": "P2",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "evidence_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_registered_backend.py:test_direct_url_checks_archive_hash_revision_and_source_subdirectory"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "severity": "P1",
+      "ledger_evidence": ".github/workflows/rebuild-targets.yml",
+      "evidence_sha256": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9",
+      "status": "HOSTED_NOT_RUN",
+      "tests": [],
+      "local_technical_check": "静态检查 checkout 与 safe.directory、rev-parse 及 GITHUB_SHA 校验的先后关系。两个本机 clone 均验证了 HEAD。",
+      "required_hosted_evidence": "托管容器实际使用宿主归属 checkout，核对 UID、Git 配置与提交的成功作业日志。",
+      "hosted_execution": "NOT_RUN",
+      "hosted_authorization": "无同修订的托管运行授权或回执，未推送、未触发工作流。",
+      "logs_or_reports": [
+        "remote-binding.json",
+        "reproducibility.json"
+      ]
+    },
+    {
+      "id": "REC-MATRIX-TESTED-IMAGE",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_release_matrix.py",
+      "evidence_sha256": "d0778c11f9cd631df00594f9b089ee6f4978bf64aca843717bfbae8b802f54c8",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_release_matrix.py:test_host_inventory_identifies_the_image_and_manifest_that_ran"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-G474-CCM-ALIAS",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "evidence_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_physical_memory.py:test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-UNRESOLVED-BUDGET",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_physical_memory.py",
+      "evidence_sha256": "3c17e2f25f1351f5a922e6b65d8dd64d6a701afb94bf94bba19684d2f4ec9f42",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_physical_memory.py:test_unmapped_elf_cannot_supply_a_freestanding_ram_budget",
+        "tests/device/test_gnu_physical_memory.py:test_numeric_ram_budget_requires_a_matching_physical_bank"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-GNU-LINKER-PHASE",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "evidence_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_module_contracts.py:test_collect2_linker_selected_by_a_board_driver_is_locked"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-WEAK-DEPENDENCY",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_gnu_module_contracts.py",
+      "evidence_sha256": "6db0681c9ae729faa7255bee3b1c1722830e5401d211649e829c45f9b610cd6b",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_gnu_module_contracts.py:test_sibling_header_and_strong_symbol_need_a_declared_dependency",
+        "tests/device/test_gnu_module_contracts.py:test_optional_hooks_and_target_startup_are_outside_component_edges",
+        "tests/device/test_gnu_module_contracts.py:test_a_strong_definition_overrides_a_reachable_weak_default"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-STAGE-REVISION",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_governance.py",
+      "evidence_sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_governance.py:test_source_and_task_acceptance_cannot_drift",
+        "tests/qualification/test_governance.py:test_status_and_done_require_current_evidence_and_local_blocker_resolution"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-P3-QUALIFICATION",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_governance.py",
+      "evidence_sha256": "ea1db3fee43b457821d0dd165f17089a85391f8fba8ffd4522a809dcf875b9ba",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_governance.py:test_recovery_requires_p3_closure_or_recorded_risk_disposition"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-JOBS",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "evidence_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_software_release.py:test_staging_requires_latest_successful_main_push_for_each_workflow",
+        "tests/qualification/test_software_release.py:test_successful_workflow_needs_actual_required_job_results"
+      ],
+      "note": "本地复验晋级器拒绝缺作业或旧流水线，未取得实际托管 CI 状态。",
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-SBOM",
+      "severity": "P2",
+      "ledger_evidence": "tests/qualification/test_release_sbom.py",
+      "evidence_sha256": "43c6bd66b8c5060ecaab0ee4a0679464b22b65c4f666a5d4975b1bd1f0ffc579",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_release_sbom.py:test_native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-SDCC-NOTICE-IDENTITY",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_product_notices.py",
+      "evidence_sha256": "c39db57b83be9f6e572d2aca599703fb3f1f1c54e0f72e8e1f6597cd8974ee97",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_product_notices.py:test_unknown_linked_sdcc_runtime_requires_reviewed_notice_identity"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-DOC-CONSUMER",
+      "severity": "P2",
+      "ledger_evidence": "docs/guides/developer.md",
+      "evidence_sha256": "1fd8ef12249c730c7880b48545983b4a507df49bbf40b39623e45b648820aeaf",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [],
+      "note": "按文档执行仓外 G474 修订的 graph/configure/build，未调用该修订的 simulate。用真实 Robot Lab ZIP 路径及可信摘要在新目录独立 verify。",
+      "logs_or_reports": [
+        "historical/20261212T064510Z/g474-docs.log",
+        "historical/20261212T064510Z/robot-detached.log"
+      ]
+    },
+    {
+      "id": "REC-TEST-ATTEMPT",
+      "severity": "P1",
+      "ledger_evidence": "tests/system/test_product_composition.py",
+      "evidence_sha256": "4603df4f17809023a19c457fee32d28c60e3c2d0ecc0499c99b59e24d0f7d55e",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/system/test_product_composition.py:test_packaging_requires_latest_success_and_keeps_previous_release_verifiable",
+        "tests/system/test_product_composition.py:test_member_attempt_must_belong_to_the_complete_product_test",
+        "tests/system/test_product_composition.py:test_concurrent_packaging_after_interrupted_product_test"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-TEST-OWNER",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "evidence_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_composition_build.py:test_current_test_binds_project_attempt_and_live_inputs",
+        "tests/integration/test_composition_build.py:test_current_verification_checks_the_test_owners_live_sources"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-EXEC-OBSERVATION-SCOPE",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "evidence_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_composition_build.py:test_executor_must_supply_a_successful_observation"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-POSIX-OUTPUT-EOF",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_composition_build.py",
+      "evidence_sha256": "ab5de701fb8611634f92dcc8dcc099ca624cf5bb0dd4966a983afd5acbb45ad6",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_sdk_extensions.py:test_posix_capture_waits_for_end_of_observation"
+      ],
+      "logs_or_reports": [
+        "historical/qualification-integration.log"
+      ]
+    },
+    {
+      "id": "REC-SDCC-LINK-INPUTS",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_sdcc_backend.py",
+      "evidence_sha256": "1b2694d2395cc7a0c9477c35d6bfc33c80accfcf4333bc9563772dc77b6a3459",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_sdcc_backend.py:test_linker_must_only_search_the_staged_runtime_libraries",
+        "tests/device/test_sdcc_backend.py:test_replay_relocation_and_last_good_image"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-RELEASE-OBSERVATION",
+      "severity": "P1",
+      "ledger_evidence": "tests/qualification/test_software_release.py",
+      "evidence_sha256": "35087e30f4c157aba87f587db047f93d3cd5f7fa1cc9215fe88a92b065a125d1",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/qualification/test_software_release.py:test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware"
+      ],
+      "logs_or_reports": [
+        "historical/python-host-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-MODEL-VERSION-BOUNDS",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_rv32.py",
+      "evidence_sha256": "555bfa6e33e75413cb735b4e27ad7b1dc2f4662877384a602cdbda28c5d1539e",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_rv32.py:test_model_and_wrong_expected_value"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-COMPILER-CLOSURE",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_native_system_headers_are_portable_and_guarded",
+        "tests/device/test_native_backend.py:test_nested_include_aliases_remain_visible_and_cycles_are_rejected"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-ESP-UART-MUX",
+      "severity": "P2",
+      "ledger_evidence": "tests/device/test_fixture_ownership.py",
+      "evidence_sha256": "542d867a7a3123354be1c142366cdee270bfba7132f03ff91749db5cc8ee7d29",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_fixture_ownership.py:test_native_boot_console_and_gateway_cannot_be_reallocated"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-PLUGIN-UNDECLARED-IMPORT",
+      "severity": "P1",
+      "ledger_evidence": "tests/integration/test_registered_backend.py",
+      "evidence_sha256": "1f2eea6a56a05c0bdfa20ddea57c36d19b78b805b81b028c5613692942819048",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/integration/test_registered_backend.py:test_python_plugin_requires_its_imported_wheel_even_when_preloaded"
+      ],
+      "logs_or_reports": [
+        "historical/python-integration-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-NATIVE-RUNTIME-ARCHIVES",
+      "severity": "P1",
+      "ledger_evidence": "tests/device/test_native_backend.py",
+      "evidence_sha256": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+      "status": "LOCAL_CONFIRMED",
+      "tests": [
+        "tests/device/test_native_backend.py:test_native_runtime_follows_the_driver_and_rejects_other_link_inputs",
+        "tests/device/test_native_backend.py:test_idf_nano_runtime_is_resolved_per_driver_without_allowing_its_directory"
+      ],
+      "logs_or_reports": [
+        "historical/python-basics-20261212T064029774847530.log"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "severity": "P1",
+      "ledger_evidence": ".github/workflows/native-adapters.yml",
+      "evidence_sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+      "status": "HOSTED_NOT_RUN",
+      "tests": [],
+      "local_technical_check": "工作流固定 Ubuntu 镜像摘要与快照脚本。本机两套 SDK 目录和两次 Zephyr 冷建得到相同文件。",
+      "required_hosted_evidence": "同修订两台托管 runner 构建，包括头目录、工具、SDK、回执和资产独立比对。",
+      "hosted_execution": "NOT_RUN",
+      "hosted_authorization": "无同修订的托管运行授权或回执，未推送、未触发工作流。",
+      "logs_or_reports": [
+        "remote-binding.json",
+        "reproducibility.json"
+      ]
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "severity": "P1",
+      "ledger_evidence": ".github/workflows/native-adapters.yml",
+      "evidence_sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+      "status": "HOSTED_NOT_RUN",
+      "tests": [],
+      "local_technical_check": "脚本固定 CPython 3.12.16、写入动态库配置、执行 ldconfig、保存并只读恢复缓存。本机运行 CPython 3.12.14。",
+      "required_hosted_evidence": "托管容器内实际载入 3.12.16 和 libpython，隔离、重定位并通过主机和 SDK 任务。",
+      "hosted_execution": "NOT_RUN",
+      "hosted_authorization": "无同修订的托管运行授权或回执，未推送、未触发工作流。",
+      "logs_or_reports": [
+        "remote-binding.json",
+        "reproducibility.json"
+      ]
+    }
+  ]
+}

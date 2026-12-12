@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "service_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-network-pair.py\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" services\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/gateway-records.py\" models\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/owner-check.py\"",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。S3 双端网络各自 14 份文件相符，两次冷启动各六轮 MQTT，堆起止 321400 字节。OpenETH 回环实测 TLS 错根拒绝、断线及恢复，业务消息相符，临时端口和证书产生不同测试镜像。复核 NVS 的 13 项观测、67 个受控资源用例及专项五组真实服务构建与验证。P4 Ethernet、C5/C6/H2 Thread 只评价构建。",
+      "evidence": "engineering/records/v0.6.0/closure/gateway.json",
+      "sha256": "7b0ad67a30b7f67b7fd8c52929706533cb615eb47d97ed2eda94c0dff1c7c9c2"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "build_review",
+      "command": "python3 -B engineering/governance/governance.py validate >/dev/null && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/reviewer.json | python3 -IB -c 'import json,sys;d=json.load(sys.stdin);assert d['\"'\"'source_revision'\"'\"']=='\"'\"'ef6304ac5bd33199793e8b5b94880a14ab264c74'\"'\"' and all(d['\"'\"'domains'\"'\"'][k]['\"'\"'result'\"'\"']=='\"'\"'PASS'\"'\"' for k in ['\"'\"'Build'\"'\"'])' && git show 99778092396e996fac768c711ddcb06f06ebb654:engineering/records/v0.6.0/closure/targets.json | sha256sum",
+      "observed": "逐项核验网关 10 行和系列 9 行的两套构建。九款 ESP 目标有 C/C++ 编译链接及共享应用单元证据。38 个操作和 14 个执行尝试独立，514 个实物文件形成 257 对相等输出。业务运行证据限 Linux 及实际支持的 ESP32、C3、S3 模型，其他芯片限编译链接。",
+      "evidence": "engineering/records/v0.6.0/closure/targets.json",
+      "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+    }
+  ]
+}

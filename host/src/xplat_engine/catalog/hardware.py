@@ -1,6 +1,7 @@
 """Read and validate versioned board packages through the resolver's input tracker."""
 import re
 
+from xplat_engine.catalog.pinmux import check_matrix, check_route, check_signals, package_constraints
 from xplat_engine.model.hardware import definition, fields, integer, name, obj, require, scalar, tokens
 
 
@@ -84,7 +85,8 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         route["requests"] = active
     for timer, spec in obj(soc["timers"], where).items():
         require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
-        fields(spec, ("channels", "clock", "parameters", "prescalers"), ("complementary",), where + " " + timer)
+        fields(spec, ("channels", "clock", "parameters"), ("prescalers", "divider_owner", "complementary"),
+               where + " " + timer)
         channels = tokens(spec["channels"], where + " " + timer)
         require(all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid channels or clock for {timer}")
@@ -93,24 +95,45 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         params = obj(spec["parameters"], where)
         require(all(scalar(v) for v in params.values()), f"{where}: invalid timer parameter")
         integer(params.get("width_bits"), 1, 32, where + " timer width_bits")
+        if "divider_owner" in spec:
+            require(spec["divider_owner"] == "sdk" and not channels and "prescalers" not in spec
+                    and soc.get("sdk_pools"), f"{where} {timer}: SDK divider needs a whole SDK-managed timer")
+            continue
+        require("prescalers" in spec, f"{where} {timer}: missing prescalers")
         presc = spec["prescalers"]
         if isinstance(presc, list):
             require(presc and all(type(n) is int and 1 <= n <= 65536 for n in presc)
                     and presc == sorted(set(presc)), f"{where}: invalid prescalers for {timer}")
         else:
             integer(presc, 1, 65536, where + " prescalers")
+    check_matrix(soc, die_pins, where)
+    pools = obj(soc.get("sdk_pools", {}), where + " SDK resources")
+    for pool, capacity in pools.items():
+        require(re.fullmatch(r"(dma|timer|irq|rmt|pcnt)\.[A-Za-z0-9_]+", pool)
+                and pool not in timer_ids | soc["dma"].keys() | interrupts.keys() | die_peripherals,
+                f"{where}: invalid or overlapping SDK resource pool {pool}")
+        integer(capacity, 1, 65535, f"{where} {pool} capacity")
+    # Fixed blocks with no signal route or static binding are claim-only resources.
+    for block in tokens(soc.get("controllers", []), where + " controllers"):
+        require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", block)
+                and block.partition(".")[0] not in ("gpio", "clock", "timer", "dma", "irq", "trigger")
+                and block not in die_peripherals | pools.keys(), f"{where}: invalid or overlapping controller {block}")
     selectors = {}
     for peripheral, spec in obj(soc["peripherals"], where).items():
         require(re.fullmatch(r"[a-z][a-z0-9]*\.[A-Za-z0-9_]+", peripheral) and
                 peripheral.partition(".")[0] not in ("gpio", "clock", "timer", "dma", "irq", "trigger"),
                 f"{where}: invalid or reserved peripheral resource {peripheral}")
-        fields(spec, ("contract", "selector", "clock", "parameters", "pinmux"), ("provider", "baud_divider"), where + " " + peripheral)
+        fields(spec, ("contract", "selector", "clock", "parameters", "pinmux"), ("provider", "baud_divider", "matrix", "claims"),
+               where + " " + peripheral)
         require(isinstance(spec["contract"], str) and re.fullmatch(r"[a-z][a-z0-9_.-]*@[1-9][0-9]*", spec["contract"])
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid contract or clock for {peripheral}")
         integer(spec["selector"], 0, 65535, where + " " + peripheral)
         if "provider" in spec:
             name(spec["provider"], where)
-            key = (spec["provider"], spec["contract"], spec["selector"])
+        if "provider" in spec or "gpio_matrix" in soc:
+            # Matrix device providers are selected per contract by the product.
+            namespace = "matrix" if "gpio_matrix" in soc else spec["provider"]
+            key = (namespace, spec["contract"], spec["selector"])
             previous = selectors.get(key)
             require(previous is None, f"{where}: {key[0]} selector {key[2]} aliases {previous} and {peripheral}")
             selectors[key] = peripheral
@@ -120,6 +143,10 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
                 require(pin in die_pins and isinstance(functions, list) and functions and
                         all(type(f) is int and 0 <= f <= 65535 for f in functions) and
                         len(functions) == len(set(functions)), f"{where}: invalid pinmux {peripheral}.{signal} {pin}")
+        check_signals(soc, peripheral, spec, where)
+        for resource in tokens(spec.get("claims", []), where + " " + peripheral):
+            require(resource in interrupts or resource in timer_ids,
+                    f"{where}: {peripheral} cannot claim unknown IRQ or timer {resource}")
         if "baud_divider" in spec:
             limits = spec["baud_divider"]
             fields(limits, ("min", "max", "tolerance_ppm"), (), where)
@@ -136,16 +163,7 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
                                 and s.split(".")[1] in soc["timers"] for s in sources), f"{where}: invalid trigger source")
     for key, route in obj(board["routes"], where).items():
         name(key, where)
-        fields(route, ("instance", "pins", "function"), (), where + " route " + key)
-        require(isinstance(route["instance"], str) and route["instance"] in soc["peripherals"], f"{where}: unknown peripheral in {key}")
-        pins = obj(route["pins"], where + " route " + key)
-        require(pins and all(isinstance(p, str) and p in soc["pins"] for p in pins.values())
-                and len(set(pins.values())) == len(pins), f"{where}: invalid or repeated pins in {key}")
-        function = integer(route["function"], 0, 65535, where + " route " + key)
-        mux = soc["peripherals"][route["instance"]]["pinmux"]
-        for signal, pin in pins.items():
-            require(function in mux.get(signal, {}).get(pin, []),
-                    f"{where} route {key}: {route['instance']}.{signal} cannot use {pin} AF{function}")
+        check_route(soc, key, route, where)
 
 
 def apply_extensions(references, inputs, board, soc):
@@ -163,6 +181,9 @@ def apply_extensions(references, inputs, board, soc):
         require(any(extra.get(table) for table in ("pins", "peripherals", "routes")),
                 f"{key}: no additional resources")
         provenance[owner] = key
+        if "gpio_matrix" in soc:
+            require(not extra.get("pins") and not extra.get("peripherals"),
+                    f"{key}: board extension cannot add silicon resources to a GPIO matrix")
         for table, base in (("pins", soc), ("peripherals", soc), ("routes", board)):
             known = obj(base[table], f"{base['id']} {table}")
             for resource, fact in obj(extra.get(table, {}), f"{key} {table}").items():
@@ -174,7 +195,7 @@ def apply_extensions(references, inputs, board, soc):
 
 
 def load_hardware(product_hw, target, inputs):
-    """Follow board → SoC → core → architecture, recording each original document."""
+    """Follow board → optional module/part → SoC → core → architecture, recording each original document."""
     fields(product_hw, (), ("board", "devices", "bindings", "claims", "extensions"), "project hardware")
     name(target.get("board"), "hardware target board")
     name(target.get("revision"), "hardware target board revision")
@@ -184,6 +205,10 @@ def load_hardware(product_hw, target, inputs):
     require(isinstance(ref, str) and ref, "hardware.board must be a manifest path")
     origin = "project"
     folder = inputs.roots[origin]
+    if "hardware" in target and "board" in product_hw:
+        _, expected, _ = inputs.reference(target["hardware"], origin, folder, "target hardware")
+        _, actual, _ = inputs.reference(ref, origin, folder, "project hardware.board")
+        require(actual == expected, f"project board {actual} conflicts with target board {expected}")
 
     def read(kind, filename, required, optional=()):
         nonlocal folder, origin
@@ -194,21 +219,41 @@ def load_hardware(product_hw, target, inputs):
         folder = file.parent
         return doc
 
-    board = read("board", ref, ("revision", "clocks", "routes"), ("soc", "part", "memory"))
+    board = read("board", ref, ("revision", "clocks", "routes"), ("soc", "part", "module", "memory", "storage",
+                                                                  "connectors", "reserved", "console", "onboard"))
     where = f"{board['id']}@{board['revision']}"
     require((board["id"], board["revision"]) == (target["board"], target.get("revision")),
             f"board package {where} differs from target {target['board']}@{target.get('revision')}")
-    require(("part" in board) != ("soc" in board), f"{where}: board must reference one part or SoC")
+    require(len(board.keys() & {"module", "part", "soc"}) == 1,
+            f"{where}: board must reference one part or SoC or module")
+    module = None
+    if "module" in board:
+        module = read("module", board["module"], ("part", "pins", "storage", "antenna"), ("reserved", "clocks"))
+        # Inherit only clocks physically supplied by the module. Explicit
+        # board values remain valid assertions and all clocks face SoC limits.
+        clocks = obj(board["clocks"], where + " board clocks")
+        for clock, hz in obj(module.get("clocks", {}), where + " module clocks").items():
+            integer(hz, 1, 2**32 - 1, f"{where} module clock {clock}")
+            actual = clocks.setdefault(clock, hz)
+            require(actual == hz, f"{where}: {clock}={actual!r} differs from {module['id']} clock {hz} Hz")
     part = None
-    if "part" in board:
-        part = read("part", board["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
+    if module or "part" in board:
+        part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
         require(isinstance(part["package"], str) and part["package"], f"{where}: missing part package")
     soc = read("soc", (part or board)["soc"],
-               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts",))
+               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools", "capabilities", "controllers"))
     core = read("core", soc["core"], ("architecture", "capabilities"))
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))
     model = {"board": board, "soc": soc, "core": core, "architecture": arch}
+    if module:
+        model["module"] = module
+    if target.get("config", {}).get("framework") == "esp-idf":
+        require("gpio_matrix" not in soc or "console" in board, f"{where}: missing ESP-IDF console route")
+        require(target["config"].get("board") == soc["id"],
+                f"{where}: SDK target {target['config'].get('board')} differs from SoC {soc['id']}")
+    for key in tokens(board.get("onboard", []), where + " onboard"):
+        require(key in obj(board["routes"], where), f"{where}: missing onboard route {key}")
     if "extensions" in product_hw:
         model["extensions"] = apply_extensions(product_hw["extensions"], inputs, board, soc)
     die_pins = set(obj(soc["pins"], where + " pins"))
@@ -224,10 +269,11 @@ def load_hardware(product_hw, target, inputs):
     integer(arch["c_byte_bits"], 8, 64, where + " c_byte_bits")
     require(arch["endianness"] in ("little", "big", "compiler-defined") and tokens(arch["address_spaces"], where),
             f"{where}: invalid architecture")
-    for caps in (arch["capabilities"], model["core"]["capabilities"]):
+    for caps in (arch["capabilities"], core["capabilities"], soc.get("capabilities", {})):
         require(all(scalar(v) for v in obj(caps, where + " capabilities").values()),
-                f"{where}: invalid architecture or core capability")
+                f"{where}: invalid architecture, core or SoC capability")
     model["memory"] = memory_map(soc, board, arch, where, part)
     model["clocks"] = board["clocks"]
     check_soc(soc, board, where, die_pins, die_peripherals)
+    package_constraints(model, where)
     return model

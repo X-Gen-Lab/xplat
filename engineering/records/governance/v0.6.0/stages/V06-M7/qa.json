@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "99778092396e996fac768c711ddcb06f06ebb654",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "firmware_qa",
+      "command": "python3 -B engineering/governance/governance.py validate\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/ota.sh\" ota55\nbash \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/ota.sh\" ota54\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/check-observed.py\"\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/proof-device.py\" ota54\npython3 -I \"/workspace/work/closure/qa-proof/ef6304ac5bd33199793e8b5b94880a14ab264c74/run/proof-device.py\" ota55",
+      "observed": "本次在独立检出复核 9977809 的集成证据，实测程序为 ef6304a。复核镜像分区、配置、RAM 装载和烧录布局。两版 IDF 签名 OTA 各四轮真实 UART 与 2 MiB 介质摘要重算一致，各 18 个变异被拒。Gateway 默认 QEMU 保持原时限，双逻辑 CPU 下 11 次启动逐行核对。保留单核异常和单线程 TCG 超时限制，独立临时签名身份不作字节相同承诺。未测物理断电。",
+      "evidence": "engineering/records/v0.6.0/closure/gateway-ota.json",
+      "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+    }
+  ]
+}
