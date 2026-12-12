@@ -1,0 +1,6 @@
+{
+  "schema": 2, "kind": "component", "id": "robot.bridge", "version": "0.7.0",
+  "sources": ["bridge.c"], "headers": ["bridge.h"],
+  "dependencies": ["robot.drive", "link.codec"],
+  "requires": {}, "provides": {}, "uses": []
+}

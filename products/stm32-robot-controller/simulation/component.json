@@ -9,7 +9,7 @@
   "headers": [],
   "dependencies": [
     "robot.drive",
-    "robot.gateway",
+    "robot.bridge",
     "link.codec"
   ],
   "requires": {},
