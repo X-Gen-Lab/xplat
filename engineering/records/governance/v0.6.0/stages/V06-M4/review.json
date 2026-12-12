@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "component_review",
+      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 \"$s/managed_review.py\" ../managed-proof\npython3 \"$d/manifest_shapes.py\" ../managed-proof\npython3 \"$d/transitive.py\" ../lcd-app ../managed-proof ../esp\npython3 -B \"$s/family_managed.py\" .. --complete > \"$t/family-complete.json\"",
+      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[4]。复核独立八组件 36 文件 SDK 的两个全新消费者，六份关键生成文件相同，模型复跑 frame=9 payload=2。实测 ManifestManager 六种写法，CR-01 不再误拒。校验源码、请求、锁、可见性和 CMake 依赖漂移的拒绝路径。仓外 QR 0.2.0 与 FT5x06 1.1.1 到 LCD Touch 1.2.1 的传递依赖、链接与模型记录均匹配。冷构建由专项团队执行，触控模型仅验证拒绝无效 IO。",
+      "evidence": "engineering/records/v0.6.0/review-final.json",
+      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+    }
+  ]
+}

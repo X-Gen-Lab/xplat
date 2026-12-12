@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "tools_review",
+      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\npython3 \"$s/installed_review.py\" ../qa-artifacts/candidate/4a913579b24ca08a1663abb23e5df4807a7373dd/first e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1\npython3 \"$s/identity_current.py\" ../managed-v2/current ../esp\npython3 \"$d/frontdoor_review.py\" ../managed-v2/current ../esp 4a91357\npython3 -B \"$t/support.py\" .. > \"$t/support.json\"",
+      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[8]。核对 wheel、sdist 与 Git 内容，隔离安装后在仓外创建 C3、S3、P4 工程。Host 完成配置、锁定测试、查询和验包。模型执行另查。独立复验助手与调试配置漂移拒绝、缺失脚本和真实 GDB 连接失败，9 项 station 测试通过。核对 27 份计划和 9 份阻塞工位模板，CLI 限 PLAN_ONLY。未连接串口、调试器或 HIL。",
+      "evidence": "engineering/records/v0.6.0/review-final.json",
+      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+    }
+  ]
+}

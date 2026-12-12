@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "build_review",
+      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\nfor m in qa-esp-final second-final; do python3 products/esp-robot-gateway/tests/shared.py --complete ../$m/*/current > \"$t/shared-$m.json\" || exit 1; done\npython3 -B \"$s/family_managed.py\" .. --complete > \"$t/family-complete.json\"\npython3 -B \"$t/extra_check.py\" .. 2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d > \"$t/extra.json\"",
+      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[3]。核对两轮九款 ESP 加 Linux 网关各 137 份独立文件、真实 ELF、链接图和每目标 7 个共享定义。安装版九款混合样例均链接 frame.cpp 与两个 C 单元。ESP32、S3、C3 模型均观测 frame=9 payload=2，网关另有 Linux 主机执行。两轮来自同一宿主的不同构建目录。S2、C2、C5、C6、H2、P4 限构建，无实物执行。",
+      "evidence": "engineering/records/v0.6.0/review-final.json",
+      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+    }
+  ]
+}

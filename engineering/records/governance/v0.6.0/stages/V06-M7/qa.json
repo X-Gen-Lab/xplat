@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "firmware_qa",
+      "command": "bash independent-runs.sh ota\npython3 -B matrix-audit.py\ndocs-consumer/venv/bin/python -B -I delivery-audit.py\npython3 -B check-offline.py independent-qa.zip 316e2232ed83a38fb3a91e4a94b98d96bb98328e20ae4994682b13d30d42185c\ngit -C stage-checkout diff --name-only 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833",
+      "observed": "仅签收本阶段本地软件技术条件。实测源 4a91357，交接提交 7ddad84 中的原始 QA 报告和本阶段 6 项记录已核验。核算九款网关的配置、分区、镜像和 ELF，C3 六项变异均遭拒。双版本 OTA 各独立重放四次，确认、回滚、中断转 ABORTED 及冷启动保留符合预期。C5 HP/LP SRAM 为 134566/24 B，汇总仍为 null。P4 通用段 72496 B，另核 SPM 18 + 56 B 和 2 B 填充。两者均无整体静态 RAM 预算资格。未做实板断电或生产签发。",
+      "evidence": "engineering/records/v0.6.0/qa-final.json",
+      "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+    }
+  ]
+}

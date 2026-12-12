@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_review",
+      "command": "git diff --check 4a913579b24ca08a1663abb23e5df4807a7373dd 7ddad841c44dff59e3c38ee892c18da1b1d73833\npython3 -B engineering/governance/governance.py validate --revision 7ddad841c44dff59e3c38ee892c18da1b1d73833\ngit show 7ddad841c44dff59e3c38ee892c18da1b1d73833:engineering/records/v0.6.0/review-final.json | sha256sum\nsource ../esp/environment\nsource ../qa-artifacts/environment\nexport PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1\nd=../review-artifacts/4a91357\ns=\"$d/stage\"\nt=\"$s/final\"\ngit diff --stat 86f0634 c236e09\ngit diff --stat c236e09 HEAD\ngit diff --name-only 35f6d02 HEAD\npython3 -B engineering/quality/check_architecture.py",
+      "observed": "独立 Reviewer 在冻结检出 4a91357 复验，另核对 7ddad84 的 review-final.json 中 observations[0]。比对历史候选与 v0.5.0 基线的 25 个差异路径，核对 M0 的 8 项检查和 9 份正负输入、18 项验收及 30 项交付。独立重跑架构检查，核对 1094 个跟踪文件、93 个 Host 模块和 256 条导入。交接提交相对冻结源只变更文档、工程记录和治理台账共 34 文件，四类索引中 221 处引用指向 99 份来源，内容摘要相符。旧版资格限历史对照。ADR 保持提议，D15 和公开分发仍阻塞。",
+      "evidence": "engineering/records/v0.6.0/review-final.json",
+      "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
+    }
+  ]
+}
