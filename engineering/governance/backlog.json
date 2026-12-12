@@ -54,6 +54,11 @@
       "id": "V06",
       "title": "v0.6.0 Native SDK & Espressif Ecosystem",
       "description": "九类 SoC 的原生构建、设备与服务、工具和可重放产品交付。按适用目标逐项验收。"
+    },
+    {
+      "id": "V07",
+      "title": "v0.7.0 STM32 Ecosystem & Universal MCU Integration",
+      "description": "六款器件、三种所有权、异构产品和独立软件资格。"
     }
   ],
   "tasks": [
@@ -1533,6 +1538,249 @@
       ],
       "role": "release-manager-unassigned",
       "state": "BLOCKED"
+    },
+    {
+      "id": "V07-M0",
+      "title": "v0.7 基线与职责审计",
+      "milestone": "V07",
+      "area": "architecture",
+      "depends_on": [],
+      "acceptance": [
+        "读取 main 与历史证据，独立重跑全检，确认实现缺口与迁移契约"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "architecture",
+      "state": "TESTING"
+    },
+    {
+      "id": "V07-M1",
+      "title": "v0.7 通用版本化 SDK 注册",
+      "milestone": "V07",
+      "area": "sdk",
+      "depends_on": [
+        "V07-M0"
+      ],
+      "acceptance": [
+        "校验组件来源与版本，离线恢复、损坏拒绝及修复，复验 ESP-IDF 与 Zephyr"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "sdk",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M2",
+      "title": "v0.7 三个工程所有权模式",
+      "milestone": "V07",
+      "area": "cube",
+      "depends_on": [
+        "V07-M1",
+        "V07-M3"
+      ],
+      "acceptance": [
+        "实编官方 CMSIS、HAL 和 LL，外部 Cube CMake 与 Zephyr 各有独立消费证据"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "cube",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M3",
+      "title": "v0.7 物理事实与资源所有权",
+      "milestone": "V07",
+      "area": "hardware",
+      "depends_on": [
+        "V07-M0"
+      ],
+      "acceptance": [
+        "校验导入来源与差异，拒绝 GPIO、DMA、IRQ、时钟、定时器、触发和域冲突"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "hardware",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M4",
+      "title": "v0.7 Cortex-M 启动及分区计量",
+      "milestone": "V07",
+      "area": "memory",
+      "depends_on": [
+        "V07-M2"
+      ],
+      "acceptance": [
+        "验证偏移向量、C++ 构造、物理别名、栈堆、缓存及 DMA 可达性，拒绝越界和镜像重叠"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "memory",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M5",
+      "title": "v0.7 按执行域选择调度和时基",
+      "milestone": "V07",
+      "area": "runtime",
+      "depends_on": [
+        "V07-M4"
+      ],
+      "acceptance": [
+        "多核型 FreeRTOS 实测，验证静态分配、任务失败、调度与时基独占，保留裸机和协作执行"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "runtime",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M6",
+      "title": "v0.7 基础外设生命周期",
+      "milestone": "V07",
+      "area": "device",
+      "depends_on": [
+        "V07-M2",
+        "V07-M3"
+      ],
+      "acceptance": [
+        "验证 GPIO、EXTI、UART、SPI、I2C、定时器、RTC、看门狗、单调时钟和失败恢复"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "device",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M7",
+      "title": "v0.7 高级外设与实时控制",
+      "milestone": "V07",
+      "area": "control",
+      "depends_on": [
+        "V07-M5",
+        "V07-M6"
+      ],
+      "acceptance": [
+        "实编定时采样与 PWM 控制，验证故障禁能、双电机、CAN、DMA、Flash 和电源管理"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "control",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M8",
+      "title": "v0.7 六系列固件与仓外扩展",
+      "milestone": "V07",
+      "area": "family",
+      "depends_on": [
+        "V07-M4",
+        "V07-M5",
+        "V07-M6"
+      ],
+      "acceptance": [
+        "G071RB、F103RB、F407VG、G474RE、H743ZI、U575ZI 真实 GNU C/C++ 构建、检查 ELF/MAP/BIN/HEX，按模型取证"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "family",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M9",
+      "title": "v0.7 开发工具和镜像交付",
+      "milestone": "V07",
+      "area": "tools",
+      "depends_on": [
+        "V07-M4"
+      ],
+      "acceptance": [
+        "验证锁、增量缓存、旧工件、调试及探针计划，拒绝目标错配和陈旧输入"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "tools",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M10",
+      "title": "v0.7 异构机器人和分层 CI",
+      "milestone": "V07",
+      "area": "product",
+      "depends_on": [
+        "V07-M7",
+        "V07-M8",
+        "V07-M9"
+      ],
+      "acceptance": [
+        "实建 Linux、S3、H743、G071 与双 G474，验证通信、断线重连、故障隔离、升级和整包，计量变更影响与全矩阵"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "product",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-M11",
+      "title": "v0.7 全局独立源码审查与缺陷闭环",
+      "milestone": "V07",
+      "area": "review",
+      "depends_on": [
+        "V07-M10"
+      ],
+      "acceptance": [
+        "审查全部架构、行为和声明，逐项复现和独立复验，关闭 P0/P1、处置 P2"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "review",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-QA",
+      "title": "v0.7 独立软件资格与两次冷重建",
+      "milestone": "V07",
+      "area": "qualification",
+      "depends_on": [
+        "V07-M11"
+      ],
+      "acceptance": [
+        "干净安装、仓外消费、分离平台包、离线恢复、全矩阵及双侧工件逐字节核验"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "qualification",
+      "state": "TODO"
+    },
+    {
+      "id": "V07-RC",
+      "title": "v0.7 冻结可验证软件候选",
+      "milestone": "V07",
+      "area": "candidate",
+      "depends_on": [
+        "V07-QA"
+      ],
+      "acceptance": [
+        "同修订审查与 QA 通过，清点源码、wheel、平台资料、文档、参考产品、SBOM、许可、摘要与发行说明"
+      ],
+      "evidence": [
+        "docs/decisions/0014-source-sdk.md"
+      ],
+      "role": "candidate",
+      "state": "TODO"
     }
   ]
 }
