@@ -128,6 +128,7 @@ host/src/xplat_engine/build/artifacts.py
 host/src/xplat_engine/build/frozen.py
 host/src/xplat_engine/build/idf.py
 host/src/xplat_engine/build/station.py
+host/src/xplat_engine/build/stm32_probe.py
 host/src/xplat_engine/catalog/__init__.py
 host/src/xplat_engine/catalog/hardware.py
 host/src/xplat_engine/catalog/inventory.py
@@ -266,6 +267,8 @@ platform/contracts/device/output/component.json
 platform/contracts/device/output/xp_output.h
 platform/contracts/device/rt_gpio.h
 platform/contracts/device/rt_uart.h
+platform/contracts/device/serial/component.json
+platform/contracts/device/serial/xp_serial.h
 platform/contracts/device/uart/component.json
 platform/contracts/device/uart/xp_uart_binding.h
 platform/contracts/execution/component.json
@@ -386,6 +389,7 @@ platform/hardware/socs/stm32g071.json
 platform/hardware/socs/stm32g474.json
 platform/hardware/socs/stm32h743.json
 platform/hardware/socs/stm32u575.json
+platform/hardware/stm32-probes.json
 platform/hardware/update-layouts.json
 platform/profiles/advanced.json
 platform/profiles/host.json
@@ -407,6 +411,8 @@ platform/providers/bsp/stm32g474/model/nucleo-g474re.repl
 platform/providers/bsp/stm32g474/src/startup.c
 platform/providers/device/cube-output/provider.json
 platform/providers/device/cube-output/src/output.c
+platform/providers/device/cube-serial/provider.json
+platform/providers/device/cube-serial/src/serial.c
 platform/providers/device/g4-motor/include/motor_loop.h
 platform/providers/device/g4-motor/provider.json
 platform/providers/device/g4-motor/src/loop.c
