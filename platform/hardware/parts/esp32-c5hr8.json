@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "part",
-  "id": "esp32-c5hr2",
+  "id": "esp32-c5hr8",
   "package": "QFN48",
   "soc": "../socs/esp32c5.json",
   "pins": [
