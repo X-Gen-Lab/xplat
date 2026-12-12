@@ -11,7 +11,9 @@ def memory_map(soc, board, arch, where, part=None):
         for key, region in obj(table, where + " memory").items():
             name(key, where)
             fields(region, ("space", "origin", "size"), ("usage", "alias_of", "dma", "cacheable", "executable", "erase",
-                                                             "security"), where + " memory " + key)
+                                                             "security", "power_domain"), where + " memory " + key)
+            if "power_domain" in region:
+                name(region["power_domain"], where + " power domain")
             for attribute in ("cacheable", "executable"):
                 require(type(region.get(attribute, False)) is bool, f"{where}: invalid {attribute} on {key}")
             for controller in tokens(region.get("dma", []), where + " DMA controllers"):

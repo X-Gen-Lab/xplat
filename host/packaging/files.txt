@@ -105,6 +105,7 @@ examples/stm32/periodic.c
 examples/stm32/periodic.json
 examples/stm32/project.json
 examples/stm32/rtos-project.json
+examples/stm32/split-ram.json
 examples/stream-transfer/app/component.json
 examples/stream-transfer/app/main.c
 examples/stream-transfer/project.json

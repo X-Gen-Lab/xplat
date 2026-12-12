@@ -143,6 +143,7 @@
         },
         "dma": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
         "cacheable": {"type": "boolean"},
+        "power_domain": {"$ref": "#/$defs/id"},
         "executable": {"type": "boolean"},
         "security": {"enum": ["shared", "secure", "nonsecure"]},
         "erase": {

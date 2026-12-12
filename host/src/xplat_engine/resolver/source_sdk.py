@@ -68,6 +68,11 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     if core.get("fpu"):
         abi.extend(["-mfpu=" + core["fpu_type"], "-mfloat-abi=hard"])
     layout = partition_layout(project.get("layout", {}), data["image"], hardware, spec["ram"])
+    dma_bank = hardware["memory"][layout["dma_bank"]]
+    for name, route in hardware["soc"]["dma"].items():
+        if name in hw["resource_assignments"]:
+            require(route.get("controller") in dma_bank.get("dma", ()),
+                    f"{name}: {route.get('controller')} cannot access the linked DMA bank {layout['dma_bank']}")
     generated = hw["generated"]
     layout_key = "generated/linker.ld"
     if "linker" not in support:
@@ -101,6 +106,8 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     files["headers"].sort()
     search.add("generated")
     flags = ["-ffreestanding", "-DXPLAT_CUBE", "-D" + device, "-DUSE_HAL_DRIVER"]
+    if any(hardware["memory"][layout[key]].get("power_domain") == "d2" for key in ("ram", "dma_bank")):
+        flags.append("-DDATA_IN_D2_SRAM")
     if selected["ll"]:
         flags.append("-DUSE_FULL_LL_DRIVER")
     if data["domain"] == "freertos":

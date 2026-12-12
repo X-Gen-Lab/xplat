@@ -63,8 +63,10 @@ def scenarios(name, source):
     domain = TARGETS[name]["domain"]
     project = {"freertos": "rtos-project.json", "bare": "project.json"}[domain]
     yield name, project
-    if name == read(source / "offset.json")["target"]:
-        yield "offset", "offset.json"
+    for case in ("offset", "split-ram"):
+        project = case + ".json"
+        if name == read(source / project)["target"]:
+            yield case, project
 
 
 def main():
