@@ -89,6 +89,28 @@ class EspConsumerTests(unittest.TestCase):
             self.solve("esp32h2-idf")
         self.assertTrue(self.solve("esp32c6-idf")["abi"]["lp_core"])
 
+    def test_module_crystal_survives_sdk_auto_detection(self):
+        expected_mhz = {"esp32c2-idf": 26, "esp32h2-idf": 32, "esp32c5-idf": 48}
+        for target, *_ in ASSEMBLIES:
+            with self.subTest(target=target):
+                hw = self.solve(target)["hardware"]
+                xtal = expected_mhz.get(target, 40) * 1000000
+                self.assertEqual(hw["clocks"]["xtal"], xtal)
+                if "module" in hw:
+                    self.assertEqual(hw["module"]["clocks"]["xtal"], xtal)
+        board = json.loads((ROOT / "platform/hardware/boards/esp32-c5-devkitc-1/v1.2.json").read_bytes())
+        board["module"] = "@xplat/platform/hardware/modules/esp32-c5-wroom-1-n8r8.json"
+        self.project["hardware"]["board"] = "board.json"
+        for frequency in (40000000, None):
+            with self.subTest(xtal=frequency):
+                if frequency:
+                    board["clocks"]["xtal"] = frequency
+                else:
+                    del board["clocks"]["xtal"]
+                self.save("board.json", board)
+                with self.assertRaisesRegex(ValueError, "esp32-c5-devkitc-1@v1.2.*xtal.*esp32-c5-wroom.*48000000"):
+                    self.solve("esp32c5-idf")
+
     def test_external_c6_is_not_a_native_radio_or_a_source_of_free_pads(self):
         plan = self.solve("esp32p4-idf")
         for key in ("wifi", "ble", "ieee802154"):

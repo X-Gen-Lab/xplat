@@ -78,6 +78,20 @@ class ConsoleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "without PSRAM"):
             self.check(SPIRAM="y", SPIRAM_MODE_QUAD="y")
 
+    def test_fixed_crystal_matches_the_board_and_auto_detection_is_explicit(self):
+        self.check(XTAL_FREQ=40)
+        with self.assertRaisesRegex(ValueError, "XTAL_FREQ.*40000000"):
+            self.check(XTAL_FREQ=26)
+        self.plan = self.load("esp32c5-idf")
+        self.check(XTAL_FREQ=0, XTAL_FREQ_AUTO="y")
+        with self.assertRaisesRegex(ValueError, "XTAL_FREQ.*48000000"):
+            self.check(XTAL_FREQ=0)
+
+    def test_non_integral_flash_mib_must_not_round_down(self):
+        self.plan["hardware"]["storage"]["flash_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "flash size"):
+            self.check()
+
     def test_legacy_s3_protects_uart0_and_usb(self):
         self.plan = self.load('esp32s3-idf')
         self.check()

@@ -18,7 +18,7 @@
 
 - S3 的 [v1.1 指南引用][s3inc]和 [2026-10-14 订购表第 25–29 行][s3sku]一起证明 N8R8 装配。乐鑫于 2026-10-31 [更新表格][s3later]，当前销售选项已经变化。老工程的 `esp32s3-idf` 仍使用 5.4.2 和 `contract-v1` 的受限引脚集，不推断其存储容量。
 - C3 选 v0.4 的 N4，原板已停产，模组列为 NRND。N4X 使用不同芯片修订。S2 选已停产的 WROVER v1.0。S2 指南 J3 表重复编号，依据[同版引脚图][s2pins]取 J3.15、16、17 对应 GPIO34、33、26。GPIO26 连接 PSRAM。
-- C2 的 H4X 装配采用 26 MHz 晶振和 v2.0 芯片。C5 的 [N8R8 订购项][c5sku]采用 HR8，适用 v1.2 指南 PW-2025-04-0446 起的插针定义。H2 的 v1.3 电路适用于 PW-2024-02-0362 起的板卡，选 4 MiB 集成 Flash。
+- C2 的 H4X 装配采用 26 MHz 晶振和 v2.0 芯片。C5 的 [N8R8 订购项][c5sku]采用 HR8 和 48 MHz 晶振，适用 v1.2 指南 PW-2025-04-0446 起的插针定义。H2 的 v1.3 电路适用于 PW-2024-02-0362 起的板卡，选 4 MiB 集成 Flash。
 - P4 指南确认 16 MiB Flash，PSRAM 只注明最高 32 MiB。本包**假定选用 32 MiB 的 pre-v3 装配**，SDK 选择 `ESP32P4_SELECTS_REV_LESS_V3` 并设最低修订 1.0。PCB 版本不能证明硅修订或 PSRAM 实装容量。使用前按芯片标记及物料清单确认，其他容量另建板包。P4X v3.x 需要单独的芯片与工具参数。
 - 表中都是参考配置。公开资料、静态解析和编译均无法证明手中实物的焊接状态、射频、存储训练、总线速率、外接晶振或外设功能。物理验收须另有对应设备的授权与记录。
 
@@ -34,7 +34,7 @@ PYTHONPATH=host/src python3 -m unittest tests.device.test_esp_hardware tests.dev
 
 核对器读取 [SUPPORTED_TARGETS][targets]，检查 SDK 提交及相关已跟踪文件，再用真实头文件编译静态断言。范围涵盖核心数量、FPU、外设能力、GPIO 有效掩码和输出掩码、USB 差分对、UART/SPI 固定功能、中断源、计时器和 DMA 容量，以及 P4 RMII 与 SDMMC 的固定引脚。引脚排针与模组容量另据上表人工核对。
 
-[目标编译选项][march]把 ESP32、S2、S3 交给 Xtensa 工具链。C2/C3 使用 RV32IMC，C5/C6/H2 使用 RV32IMAC，P4 使用 RV32IMAFC。RISC-V 前两组使用 ilp32，P4 使用 ilp32f 和 pre-v3 的 xesppie 扩展。实际编译器、扩展和版本以 SDK 与执行记录为准。板级 APB 取常规运行频率，动态电源管理期间的瞬时频率由 SDK 控制。
+[目标编译选项][march]把 ESP32、S2、S3 交给 Xtensa 工具链。C2/C3 使用 RV32IMC，C5/C6/H2 使用 RV32IMAC，P4 使用 RV32IMAFC。RISC-V 前两组使用 ilp32，P4 使用 ilp32f 和 pre-v3 的 xesppie 扩展。实际编译器、扩展和版本以 SDK 与执行记录为准。板级晶振 `clocks.xtal` 须与模组一致，另对照 SDK 的 `CONFIG_XTAL_FREQ` 校验。C5 使用自动探测，启用 `CONFIG_XTAL_FREQ_AUTO` 时的 0 代表上电判定，软件无法证明实物频率。板级 APB 取常规运行频率，动态电源管理期间的瞬时频率由 SDK 控制。
 
 `abi.cores` 只计算应用处理器。ESP32、S3 和 P4 为双核，其他六款为单核。低功耗辅助处理器按 SDK 的 `soc_caps.h` 单独声明，组件可以通过 `abi` 限定所需能力。
 

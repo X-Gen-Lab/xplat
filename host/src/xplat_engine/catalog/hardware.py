@@ -221,7 +221,7 @@ def load_hardware(product_hw, target, inputs):
             f"{where}: board must reference one part or SoC or module")
     module = None
     if "module" in board:
-        module = read("module", board["module"], ("part", "pins", "storage", "antenna"), ("reserved",))
+        module = read("module", board["module"], ("part", "pins", "storage", "antenna"), ("reserved", "clocks"))
     part = None
     if module or "part" in board:
         part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))

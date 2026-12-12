@@ -126,9 +126,17 @@ def check_idf_config(plan, stage, menu):
         actual = selected.get(key, "n")
         require(actual == value, f"native Kconfig {key}: requested {value!r}, effective {actual!r}")
     check_idf_console(plan.get("hardware", {}), selected)
-    storage = plan.get("hardware", {}).get("storage", {})
+    hardware = plan.get("hardware", {})
+    xtal = hardware.get("clocks", {}).get("xtal")
+    if xtal is not None and "CONFIG_XTAL_FREQ" in selected:
+        mhz = selected["CONFIG_XTAL_FREQ"]
+        auto = mhz == 0 and selected.get("CONFIG_XTAL_FREQ_AUTO") == "y"
+        require(auto or type(mhz) is int and mhz * 1000000 == xtal,
+                f"CONFIG_XTAL_FREQ={mhz!r} differs from board crystal {xtal} Hz")
+    storage = hardware.get("storage", {})
     if "flash_bytes" in storage:
-        require(selected.get("CONFIG_ESPTOOLPY_FLASHSIZE") == f'"{storage["flash_bytes"] // 1048576}MB"',
+        mib, remainder = divmod(storage["flash_bytes"], 1048576)
+        require(not remainder and selected.get("CONFIG_ESPTOOLPY_FLASHSIZE") == f'"{mib}MB"',
                 "Kconfig flash size differs from board storage")
         if selected.get("CONFIG_SPIRAM") == "y":
             require(storage.get("psram_bytes", 0) > 0, "Kconfig requests PSRAM on a board without PSRAM")

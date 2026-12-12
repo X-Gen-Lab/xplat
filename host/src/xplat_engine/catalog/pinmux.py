@@ -103,6 +103,10 @@ def package_constraints(model, where):
     if module:
         require("storage" not in board, f"{where}: module already declares storage")
         require(isinstance(module["antenna"], str) and module["antenna"], f"{where}: invalid antenna")
+        for clock, hz in obj(module.get("clocks", {}), where + " module clocks").items():
+            integer(hz, 1, 2**32 - 1, f"{where} module clock {clock}")
+            actual = board["clocks"].get(clock)
+            require(actual == hz, f"{where}: {clock}={actual!r} differs from {module['id']} clock {hz} Hz")
         _reserved_pins(module, available, restrictions, where)
         visible = _pins(module["pins"], available, where + " " + module["id"])
         require(visible and "connectors" in board, f"{where}: missing module pins or board connectors")

@@ -21,7 +21,7 @@
     "wifi_5ghz": true
   },
   "memory": {},
-  "clocks": {"apb": {"max_hz": 40000000}, "xtal": {"max_hz": 40000000}},
+  "clocks": {"apb": {"max_hz": 40000000}, "xtal": {"max_hz": 48000000}},
   "pins": {
     "gpio.GPIO0": 0,
     "gpio.GPIO1": 1,

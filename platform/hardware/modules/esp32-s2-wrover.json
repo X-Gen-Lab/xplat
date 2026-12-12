@@ -3,6 +3,7 @@
   "kind": "module",
   "id": "esp32-s2-wrover",
   "part": "../parts/esp32-s2.json",
+  "clocks": {"xtal": 40000000},
   "storage": {"flash_bytes": 4194304, "psram_bytes": 2097152, "psram_mode": "quad"},
   "antenna": "pcb",
   "pins": [
