@@ -256,6 +256,8 @@ platform/contracts/core/component.json
 platform/contracts/core/rt_memory.h
 platform/contracts/core/rt_status.h
 platform/contracts/device/component.json
+platform/contracts/device/motor/component.json
+platform/contracts/device/motor/xp_motor.h
 platform/contracts/device/output/component.json
 platform/contracts/device/output/xp_output.h
 platform/contracts/device/rt_gpio.h
@@ -401,6 +403,10 @@ platform/providers/bsp/stm32g474/model/nucleo-g474re.repl
 platform/providers/bsp/stm32g474/src/startup.c
 platform/providers/device/cube-output/provider.json
 platform/providers/device/cube-output/src/output.c
+platform/providers/device/g4-motor/include/motor_loop.h
+platform/providers/device/g4-motor/provider.json
+platform/providers/device/g4-motor/src/loop.c
+platform/providers/device/g4-motor/src/motor.c
 platform/providers/device/stm32g4-uart/provider.json
 platform/providers/device/stm32g4-uart/src/uart.c
 platform/providers/native/esp-idf/io/include/xp_idf_io.h

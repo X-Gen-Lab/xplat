@@ -165,7 +165,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
-    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] in {"native", "gnu"})
+    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] == "native" or "source_sdk" in target_spec)
     packages = {m.data["id"]: {"kind": m.data["kind"], "version": m.data["version"],
                                "manifest": m.key, **by_manifest[m.key]} for m in modules}
     support = {}

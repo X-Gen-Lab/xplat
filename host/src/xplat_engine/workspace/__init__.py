@@ -44,7 +44,7 @@ def show_catalog(kind, project=None):
 
 COMPOSITION_TEMPLATES = {
     "host": "getting-started", "component": "composition", "link": "communication",
-    "esp-idf": "native/esp-family",
+    "esp-idf": "native/esp-family", "stm32": "stm32",
 }
 
 
