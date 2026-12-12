@@ -362,16 +362,16 @@
       "task": "V06-QA",
       "problem": "公开双构建的两条链复用同一对原生执行结果",
       "evidence": ".github/workflows/reproducibility.yml",
-      "state": "BLOCKED",
+      "state": "CLOSED",
       "previous_task": "M8",
       "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "公开重建的执行独立性缺少本提交的托管证据。",
-      "resume_when": "受信托管任务独立生成两组原生回执，核对尝试身份、输入及工件摘要。",
       "verification": {
         "path": "engineering/records/v0.6.0/verification-status.json",
         "id": "SUP-02"
-      }
+      },
+      "retest_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "hosted_run": 48948703667,
+      "retest": "逐个验证两条隔离链的原生运行 ID、runner、上传名称、工件 ID 与 SHA-256，再核对各自重建作业准确下载本链的两件工件。两链的作业与原生工件编号均互异。只针对复用同一执行结果的历史触发条件。4a 第一链下载后未完成整包组装。"
     },
     {
       "id": "SUP-03",
@@ -859,16 +859,16 @@
       "task": "V06-QA",
       "problem": "托管容器校验提交前未在其使用的 Git 配置中登记宿主持有的 checkout，实际步骤退出 128。",
       "evidence": ".github/workflows/rebuild-targets.yml",
-      "state": "BLOCKED",
+      "state": "CLOSED",
       "previous_task": "M7",
       "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "宿主检出和容器属主差异可阻断提交验证。",
-      "resume_when": "在真实受控 runner 完成 checkout、容器检出校验和提交绑定，保留作业记录。",
       "verification": {
         "path": "engineering/records/v0.6.0/verification-status.json",
         "id": "REC-RUNNER-CHECKOUT"
-      }
+      },
+      "retest_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "hosted_run": 48948703667,
+      "retest": "两修订的四个重建作业均先设定检出目录，再检查 Git HEAD 与 GITHUB_SHA，Identify the checked-out revision 成功。compare 日志分别记录了相同修订的两个实际输出。"
     },
     {
       "id": "REC-MATRIX-TESTED-IMAGE",
@@ -1292,7 +1292,7 @@
       "task": "V06-QA",
       "problem": "托管 Zephyr 原生作业使用同名但未冻结的宿主环境，实际编译头目录摘要不同导致双重建拒绝",
       "evidence": ".github/workflows/native-adapters.yml",
-      "state": "BLOCKED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02",
@@ -1302,13 +1302,13 @@
       "fix_candidate": "a35407d94f03addb21fac26ba3a9ee5ccd0beeb8",
       "previous_task": "M7",
       "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "同名主机的工具和头文件差异可能导致独立重建失败。",
-      "resume_when": "在相同托管输入约束下完成两轮 Zephyr 构建，验证头文件和归档摘要。",
       "verification": {
         "path": "engineering/records/v0.6.0/verification-status.json",
         "id": "REC-HOSTED-NATIVE-INPUT-DRIFT"
-      }
+      },
+      "retest_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "hosted_run": 48948703667,
+      "retest": "同修订双链 Zephyr 原生证据逐字节一致，7 个有序头目录指纹、工具链及归档记录相同。独立复核 Git 输入、锁、构建 IR 与 ELF 摘要。结论限固定的 Ubuntu 环境，不把本地 Debian 的原始目录当作托管同环境。"
     },
     {
       "id": "REC-CI-NATIVE-PYTHON-LOADER",
@@ -1316,7 +1316,7 @@
       "task": "V06-QA",
       "problem": "固定容器将 CPython 工具缓存挂载到不同路径，清理子进程环境后无法加载固定版 libpython",
       "evidence": ".github/workflows/native-adapters.yml",
-      "state": "BLOCKED",
+      "state": "CLOSED",
       "invariants": [
         "INV-01",
         "INV-02",
@@ -1326,13 +1326,13 @@
       "fix_candidate": "8c86a6dceb9908a7825d1b227eb37839c9938a3a",
       "previous_task": "M7",
       "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "挂载路径和动态库查找差异可阻止原生 Python 启动。",
-      "resume_when": "以受控路径在真实工作流冷启动 Python，完成两套原生 SDK 作业并验证产物。",
       "verification": {
         "path": "engineering/records/v0.6.0/verification-status.json",
         "id": "REC-CI-NATIVE-PYTHON-LOADER"
-      }
+      },
+      "retest_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "hosted_run": 48948703667,
+      "retest": "八次作业均在各自非特权离线阶段完成实际仿真和重定位，工具锁均为 CPython 3.12.16。核对固定装载路径、缓存挂载、模型退出及目标观测。未额外取得运行时动态加载跟踪。"
     },
     {
       "id": "V06-KCONFIG",
@@ -1674,6 +1674,23 @@
       "verification": {
         "path": "engineering/records/v0.6.0/verification-status.json",
         "id": "CR-01"
+      }
+    },
+    {
+      "id": "V06-CI-GDB",
+      "severity": "P1",
+      "task": "V06-QA",
+      "state": "CLOSED",
+      "owner": "architect",
+      "problem": "rebuild-first 的固定快照缺少 GDB，工作站失败路径用例跳过，托管零跳过检查拒绝通过。",
+      "observed_at": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "failed_run": 48948701523,
+      "fix": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "hosted_run": 48948703667,
+      "evidence": "engineering/records/v0.6.0/ci/verification.json",
+      "verification": {
+        "path": "engineering/records/v0.6.0/verification-status.json",
+        "id": "V06-CI-GDB"
       }
     }
   ],

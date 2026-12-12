@@ -1,0 +1,632 @@
+{
+  "schema": 1,
+  "replay": {
+    "commands": [
+      "XPLAT_REQUIRE_ALL_TESTS=1 PYTHONPATH=\"$PWD/host/src\" python3 -B engineering/quality/test_discovery.py -s tests -t . -p test_idf_station.py -v",
+      "PATH=\"/workspace/work/esp/riscv32-esp-elf-gdb/bin:$PATH\" XPLAT_REQUIRE_ALL_TESTS=1 PYTHONPATH=\"$PWD/host/src\" python3 -B engineering/quality/test_discovery.py -s tests -t . -p test_idf_station.py -v",
+      "python3 -B engineering/governance/governance.py validate --revision fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "python3 -B engineering/quality/style.py --base v0.4.0",
+      "python3 -B ../d15/reviewer/check_snapshot.py > ../d15/reviewer/snapshot.json",
+      "python3 -B ../d15/reviewer/d15_review.py"
+    ],
+    "prerequisites": "在独立副本以 4a91357 干净工作树为当前目录。首行需要没有两种 GDB 的 PATH，预期退出 1。第二行在 4a 与 fc3668c 各跑一次，第三行在 fc3668c 运行。第 4 行需 clang-format 14.0.6。脚本依赖同目录保留的本地重放日志、上级指定 5 份 ZIP 与 logs、独立 QA 证据目录和 handoff-4a91357 的原始归档。包校验器仅在缺少索引时取公开 Ubuntu 元数据。"
+  },
+  "actor": "reviewer",
+  "agent": "/root/reviewer",
+  "role": "review",
+  "observed_utc": "2026-12-12T07:31:57+00:00",
+  "scope": "仅 D15 只读补充复验。同一宿主，未访问实物、未写入仓库、未触发托管工作流。",
+  "hosted_jobs_run_by_reviewer": 0,
+  "physical_runs": 0,
+  "release_signoff": false,
+  "risk_acceptance": false,
+  "stage_receipt": false,
+  "historical_source": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+  "frozen_source": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "ledger_revision": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+  "versions": {
+    "c236e097775547b28e2a714ea5e181f91df1ecd7": "0.5.0",
+    "4a913579b24ca08a1663abb23e5df4807a7373dd": "0.6.0"
+  },
+  "trees": {
+    "c236e097775547b28e2a714ea5e181f91df1ecd7": "adeea56459acfcd9d7e8ab4f120b5f2f79f826d4",
+    "4a913579b24ca08a1663abb23e5df4807a7373dd": "21b79cc33d267e19197c03dd0291777a32a28175",
+    "7ddad841c44dff59e3c38ee892c18da1b1d73833": "b8af227c316e1cc5405e2557608ba835692b7551",
+    "fc3668c76d79129deacf6ce9d80987643ebdab3a": "ded34e02ef92e1692999a4495bbc4171267c06fc"
+  },
+  "status_by_revision": {
+    "c236e097775547b28e2a714ea5e181f91df1ecd7": {
+      "SUP-02": "FIXED",
+      "REC-RUNNER-CHECKOUT": "FIXED",
+      "REC-HOSTED-NATIVE-INPUT-DRIFT": "FIXED",
+      "REC-CI-NATIVE-PYTHON-LOADER": "FIXED"
+    },
+    "4a913579b24ca08a1663abb23e5df4807a7373dd": {
+      "SUP-02": "FIXED",
+      "REC-RUNNER-CHECKOUT": "FIXED",
+      "REC-HOSTED-NATIVE-INPUT-DRIFT": "FIXED",
+      "REC-CI-NATIVE-PYTHON-LOADER": "FIXED"
+    },
+    "7ddad841c44dff59e3c38ee892c18da1b1d73833": {
+      "SUP-02": "BLOCKED",
+      "REC-RUNNER-CHECKOUT": "BLOCKED",
+      "REC-HOSTED-NATIVE-INPUT-DRIFT": "BLOCKED",
+      "REC-CI-NATIVE-PYTHON-LOADER": "BLOCKED"
+    },
+    "fc3668c76d79129deacf6ce9d80987643ebdab3a": {
+      "SUP-02": "FIXED",
+      "REC-RUNNER-CHECKOUT": "FIXED",
+      "REC-HOSTED-NATIVE-INPUT-DRIFT": "FIXED",
+      "REC-CI-NATIVE-PYTHON-LOADER": "FIXED"
+    }
+  },
+  "artifact_sha256": {
+    "builders-baseline.zip": "b2e302d6a44a4775ab87570e47479cff25fa078cba2ac9a51d2cbec159ea2874",
+    "native-first-esp32s3-idf.zip": "adebc8046d663c2025ec9baefe4a9df32f5ee7a6fbda7f26083cade27e7ae9f9",
+    "native-first-zephyr-native.zip": "c2f2a80b713bd38bcddd58863506cc5bd3e988a2444df0ae59be3338dfcc6dd4",
+    "native-second-esp32s3-idf.zip": "e15bdb4b93fda2f55afd3e3f2968bc16d067bac1740505fc3d9a52aafeba0625",
+    "native-second-zephyr-native.zip": "6081068c1093ce576180c6b1f25908558f90752f43c6cf3adb69d69dce7cedef"
+  },
+  "builder_receipt": {
+    "format": "xplat-independent-rebuild-v1",
+    "repository": "X-Gen-Lab/xplat",
+    "source_revision": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+    "workflow_run_id": "48932193808",
+    "builders": {
+      "first": {
+        "sha256sums_sha256": "8b3da904efa3b9be8a982a3819bdf8f70e049e47b7b146bb35b0b2ebdc010099",
+        "inventory_sha256": "bfca05c5fff273b2b51fd190dbd79e544f3419ea4a2e39e205d5e2c64ee5d716"
+      },
+      "second": {
+        "sha256sums_sha256": "8b3da904efa3b9be8a982a3819bdf8f70e049e47b7b146bb35b0b2ebdc010099",
+        "inventory_sha256": "bfca05c5fff273b2b51fd190dbd79e544f3419ea4a2e39e205d5e2c64ee5d716"
+      }
+    }
+  },
+  "consumers": [
+    "1e2bbbc485bdead067ca8d086ead73dced58faf9be1a00f08d10c940d6dd74df  xplat_engine-0.5.0-py3-none-any.whl",
+    "57c753d4516b1e7ca32a69c999fc70c30ec234cd62b618606e93f487c7c6a62b  xplat-platform-0.5.0.tar.gz"
+  ],
+  "files_by_artifact": {
+    "builders-baseline.zip": {
+      "builders.json": "1268d046266fff2c74ec668b8f24efbc51c4fc8700d8c0c6e51770fe0e7de278"
+    },
+    "native-first-esp32s3-idf.zip": {
+      "build-ir.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+      "platform.lock": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+      "consumers.sha256": "1ff204769b3f5e4f17745d759d2c3a6626aea6694c11052a75bed931f6c46d26",
+      "receipt.json": "c4f34c953b82bfe37d5266b5b47339867f8c918aab40ae912f999a0332349ffe",
+      "resources.json": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+      "test-result.json": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+    },
+    "native-first-zephyr-native.zip": {
+      "build-ir.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+      "consumers.sha256": "1ff204769b3f5e4f17745d759d2c3a6626aea6694c11052a75bed931f6c46d26",
+      "platform.lock": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+      "receipt.json": "0ee363459ba884a91a9336a4ed42bfb088134a01a8dea66e5f095a9f255086e6",
+      "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+      "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+    },
+    "native-second-esp32s3-idf.zip": {
+      "platform.lock": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+      "resources.json": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+      "receipt.json": "c4f34c953b82bfe37d5266b5b47339867f8c918aab40ae912f999a0332349ffe",
+      "build-ir.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+      "test-result.json": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+    },
+    "native-second-zephyr-native.zip": {
+      "platform.lock": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+      "receipt.json": "0ee363459ba884a91a9336a4ed42bfb088134a01a8dea66e5f095a9f255086e6",
+      "build-ir.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+      "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+      "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+    }
+  },
+  "provenance": "按主架构提供的五份 ZIP 读取。builders.json 标明源、仓库、运行号。四份 native 文件内部只绑定源，按所给名称映射到运行。未独立取得服务器端 ID、签名或日志。原始固件仅有历史摘要，未根据旧 ZIP 虚构二进制复验。",
+  "workflows_identical_at_B_and_F": {
+    ".github/workflows/reproducibility.yml": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca",
+    ".github/workflows/native-adapters.yml": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+    ".github/workflows/rebuild-targets.yml": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9",
+    "engineering/ci/ci/native-environment.sh": "8fddcf6310f497f29740d03e113f190afc1b0245ac3e66992ec8f9d422936e1f",
+    "engineering/ci/ci/provision-native.sh": "a90aae50e2575a9e8c64e590a9b374aca19a429fab6fde3c333f3d34396b4048",
+    "engineering/ci/ci/run-native-offline.sh": "0cc2de9962f1b854bec6b5561f46394658dd7b13737bbd6c3d092a3cef5537d3",
+    "engineering/ci/ci/replay-native.sh": "72b90b7d1b054eaab27d1dde5ab4a672244858255b24f9146419ecc946b8953d",
+    "engineering/ci/ci/ubuntu-snapshot.sh": "9fcae2ead126a523e1fd627ca3e4732b874b2c76657a4c987bc98bf28763a0ea",
+    "engineering/ci/check.sh": "b3511c2418860167091e39447e7a65e5101baccbc4b7493917fb7e814e964e62",
+    "engineering/quality/test_discovery.py": "2e1f3fe79d30c09725d7962382d0de65975f2fc6f5dad3750e509a0e9f94c703"
+  },
+  "workflow_lines": {
+    ".github/workflows/reproducibility.yml": {
+      "builder: first": 13,
+      "builder: second": 18,
+      "needs: [first, second]": 21,
+      "\"$FIRST_STATUS\" == success": 39,
+      "$REVISION_FIRST\" == \"$GITHUB_SHA": 40,
+      "$FIRST\" == \"$SECOND": 41,
+      "$SUMS_FIRST\" == \"$SUMS_SECOND": 42,
+      "builders.json": 47
+    },
+    ".github/workflows/native-adapters.yml": {
+      "inputs.builder": 38,
+      "HEAD)\" == \"$GITHUB_SHA\"": 45,
+      "name: native-": 53
+    },
+    ".github/workflows/rebuild-targets.yml": {
+      "needs: native": 30,
+      "safe.directory \"$GITHUB_WORKSPACE\"": 62,
+      "revision=$(git rev-parse HEAD)": 63,
+      "\"$revision\" == \"$GITHUB_SHA\"": 64,
+      "pattern: native-": 110,
+      "XPLAT_REQUIRE_ALL_TESTS=1": 117,
+      "--native-evidence": 139,
+      "consumers.sha256": 136
+    },
+    "engineering/ci/ci/provision-native.sh": {
+      "image=ubuntu@": 8,
+      "python-3.12.16": 20,
+      "ldconfig": 25,
+      "sys.version_info": 27
+    },
+    "engineering/ci/ci/run-native-offline.sh": {
+      "--network none": 16,
+      "etc/ld.so.cache": 22
+    },
+    "engineering/ci/ci/replay-native.sh": {
+      "--verify-installed": 10,
+      "simulate --locked": 16,
+      "--capture-native": 22,
+      "consumers.sha256": 64
+    },
+    "engineering/ci/ci/ubuntu-snapshot.sh": {
+      "packages+=": 15,
+      "--no-install-recommends": 47
+    },
+    "engineering/quality/test_discovery.py": {
+      "XPLAT_REQUIRE_ALL_TESTS": 74
+    }
+  },
+  "source_validators": {
+    "c236e097775547b28e2a714ea5e181f91df1ecd7": {
+      "first/esp32s3-idf": {
+        "status": "PASS",
+        "wrong_revision_denial": "esp32s3-idf: incorrect native target, source revision or execution level",
+        "manifest_entries": 12
+      },
+      "second/esp32s3-idf": {
+        "status": "PASS",
+        "wrong_revision_denial": "esp32s3-idf: incorrect native target, source revision or execution level",
+        "manifest_entries": 12
+      },
+      "first/zephyr-native": {
+        "status": "PASS",
+        "wrong_revision_denial": "zephyr-native: incorrect native target, source revision or execution level",
+        "manifest_entries": 8
+      },
+      "second/zephyr-native": {
+        "status": "PASS",
+        "wrong_revision_denial": "zephyr-native: incorrect native target, source revision or execution level",
+        "manifest_entries": 8
+      }
+    },
+    "4a913579b24ca08a1663abb23e5df4807a7373dd": {
+      "first/esp32s3-idf": {
+        "status": "PASS",
+        "wrong_revision_denial": "esp32s3-idf: incorrect native target, source revision or execution level",
+        "manifest_entries": 14
+      },
+      "second/esp32s3-idf": {
+        "status": "PASS",
+        "wrong_revision_denial": "esp32s3-idf: incorrect native target, source revision or execution level",
+        "manifest_entries": 14
+      },
+      "first/zephyr-native": {
+        "status": "PASS",
+        "wrong_revision_denial": "zephyr-native: incorrect native target, source revision or execution level",
+        "manifest_entries": 8
+      },
+      "second/zephyr-native": {
+        "status": "PASS",
+        "wrong_revision_denial": "zephyr-native: incorrect native target, source revision or execution level",
+        "manifest_entries": 8
+      }
+    }
+  },
+  "target_comparison": {
+    "esp32s3-idf": {
+      "historical": {
+        "engine_files": 71,
+        "inputs": 24,
+        "tools_python": "Python 3.12.16",
+        "tools_cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+        "included_roots": [
+          "e99cf0fa85a6ee95fe48a3fca89d6e0a779ca4322542d717435d002ad77d3e94",
+          "261bb112ff105b88959df1cc5602dd9c84f8f0bd980af309201b7c49030e8084",
+          "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5",
+          "097f9e6645052c50ab4f7fb656e7e56ce53ee33e46df0ddd656a3cc5baa11469",
+          "35f970a71f8e981aa0ddf039ef54831dd706c137fa757a2567f69d9fb950cb38",
+          "38073ac9e8bb57b38ee2f1fe51b05d45361094418a2e731809beb602a7c52f3a",
+          "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5"
+        ],
+        "configuration": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+        "python_packages_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+        "sdk": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0"
+      },
+      "local_frozen": {
+        "engine_files": 93,
+        "inputs": 24,
+        "tools_python": "Python 3.12.14",
+        "tools_cc": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+        "included_roots": [
+          "e99cf0fa85a6ee95fe48a3fca89d6e0a779ca4322542d717435d002ad77d3e94",
+          "261bb112ff105b88959df1cc5602dd9c84f8f0bd980af309201b7c49030e8084",
+          "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5",
+          "097f9e6645052c50ab4f7fb656e7e56ce53ee33e46df0ddd656a3cc5baa11469",
+          "35f970a71f8e981aa0ddf039ef54831dd706c137fa757a2567f69d9fb950cb38",
+          "38073ac9e8bb57b38ee2f1fe51b05d45361094418a2e731809beb602a7c52f3a",
+          "b436bde32bbba3bcdd57033b049ac3ced6d79605b248da14b6baf97b82bd04e5"
+        ],
+        "configuration": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+        "python_packages_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+        "sdk": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0"
+      },
+      "matched_inventory_hashes": [
+        "app.bin",
+        "app.elf",
+        "bootloader.bin",
+        "flasher_args.json",
+        "partition-table.bin"
+      ],
+      "changed_or_new_hashes": [
+        "build-ir.json",
+        "composition.json",
+        "flash-plan.json",
+        "link.map",
+        "manifest.json",
+        "platform.lock",
+        "resources.json",
+        "sdkconfig",
+        "test-result.json"
+      ],
+      "changed_git_inputs": [
+        "platform/platform/hardware/architectures/xtensa-lx7.json",
+        "platform/platform/hardware/boards/esp32-s3-devkitc-1/contract-v1.json",
+        "platform/platform/hardware/cores/esp32s3-lx7.json",
+        "platform/platform/hardware/socs/esp32s3.json",
+        "platform/platform/providers/native/esp-idf/tests/qemu_probe.py",
+        "platform/platform/targets/esp32s3-idf.json"
+      ],
+      "changed_header_root_positions_zero_based": [],
+      "changed_tools": [
+        "cc",
+        "cmake",
+        "compiler_runtime",
+        "compiler_runtime_files",
+        "constraints_sha256",
+        "cxx",
+        "executor",
+        "git",
+        "ld",
+        "ninja",
+        "python",
+        "sdk_toolchain"
+      ],
+      "historical_engine_4a_equal": false,
+      "lane_bytes_equal_on_each_revision": true,
+      "old_digests": {
+        "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "build-ir.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+        "composition.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+        "flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+        "link.map": "a05c283704627e2aaaeaf8f93c4cab43e8c7208dcbddb441a4d78ff8319fd9b1",
+        "manifest.json": "893b04bb417ebb1c31f51b53764495d244304be05e0acdb9f2397edaad4e7b6e",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+        "resources.json": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+        "test-result.json": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+      },
+      "new_digests": {
+        "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+        "composition.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+        "flash-plan.json": "770205454fccc8126c1d29e98143ca46b9aa0389b043c2bdf009f8bbacd33c17",
+        "flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+        "link.map": "b594ccb82e4ef3d9421265fd195201c9edac1a05235aa77bb151693305e21c47",
+        "manifest.json": "085f3f2cb8fd6455bb8c1e85b803a7d86a026e761ad977035141f2f9512d6e29",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "27fe320b993cc9ab1210c894a656cb24b44932972a0e0b1d210833c42e008327",
+        "resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+        "sdkconfig": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+        "test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2"
+      }
+    },
+    "zephyr-native": {
+      "historical": {
+        "engine_files": 71,
+        "inputs": 17,
+        "tools_python": "Python 3.12.16",
+        "tools_cc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "included_roots": [
+          "e533ddcec7e3cb56ed252add52f59c0eb679218b27804db35c0c30a15b8d2c71",
+          "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "ac6ba1370a40f2b457726f2233d12fc822d89ec16125972051a176771b10a360",
+          "8032a9ab4902a709464d685de64851bb5a0343007adc146e3021824900ba1229",
+          "ad943e971181edd1179a842cba7a2320effb267d40a44458d138be51d42cdde6",
+          "945513fe05775159e12c2e8121154681b92cdef2470619b9e3ad931c61a20038",
+          "f30f53c87c150d3a1f359b6504fb1f591767a26eb40ac0906f6e3306647e0ff3"
+        ],
+        "configuration": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+        "python_packages_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+        "sdk": "413b789deb391d3a37d06b463288a5fe765ee57e"
+      },
+      "local_frozen": {
+        "engine_files": 93,
+        "inputs": 17,
+        "tools_python": "Python 3.12.14",
+        "tools_cc": "gcc (Debian 14.2.0-19) 14.2.0",
+        "included_roots": [
+          "854fd2314d20aa7daba94cd21a23c54e7a5dc7a357a374a862f77a521c0af016",
+          "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "85bfbbd1323f20566d33016e25e91b19fbbcd367dac59a61137d1252d3cbe5d2",
+          "01da828ad7e7d36120888475b3194c8fd967a11ed94b1cfa9d4efab58791e0de",
+          "888de8724a4af87249ee7e60405ae78323b7b770583f5d395f77f454c5054a5b",
+          "185595163e71293f21ba75ca97c700a505cf3047ff0e4313e28a1070316e5f88",
+          "38073ac9e8bb57b38ee2f1fe51b05d45361094418a2e731809beb602a7c52f3a"
+        ],
+        "configuration": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+        "python_packages_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+        "sdk": "413b789deb391d3a37d06b463288a5fe765ee57e"
+      },
+      "matched_inventory_hashes": [
+        "test-result.json"
+      ],
+      "changed_or_new_hashes": [
+        "app.elf",
+        "build-ir.json",
+        "composition.json",
+        "link.map",
+        "manifest.json",
+        "platform.lock",
+        "resources.json"
+      ],
+      "changed_git_inputs": [
+        "platform/platform/targets/zephyr-native.json"
+      ],
+      "changed_header_root_positions_zero_based": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "changed_tools": [
+        "cc",
+        "cmake",
+        "compiler_include_dirs",
+        "compiler_programs",
+        "compiler_runtime",
+        "compiler_runtime_files",
+        "cxx",
+        "git",
+        "ld",
+        "make",
+        "ninja",
+        "python"
+      ],
+      "historical_engine_4a_equal": false,
+      "lane_bytes_equal_on_each_revision": true,
+      "old_digests": {
+        "app.elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+        "build-ir.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+        "composition.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+        "link.map": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+        "manifest.json": "43abf9ea1373bbce75c465e065c10f4ca72c73fb610891a920bd0699fa65d9bc",
+        "platform.lock": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+        "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+      },
+      "new_digests": {
+        "app.elf": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479",
+        "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+        "composition.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+        "link.map": "3b2cb5c0a8de79c8a7ab2bdf7c438c773f64ed01714da58fc12e57fa53b466d4",
+        "manifest.json": "56ef2fb57be882fb77b94220038f323d1e415d821198bcbac9fb6ec6f41296bf",
+        "platform.lock": "ba38e6dbe7ab1c78d1c8f44a5e9ee53f3594a47653b2288864d21263ed313e52",
+        "resources.json": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+      }
+    }
+  },
+  "issue_review": [
+    {
+      "id": "SUP-02",
+      "historical": "两个独立工作流调用、输入分组、按 builder 选择工件及 compare 输出共同支持历史两链分离。两个目标的 5 个核心文件在 first 与 second 逐字节相同，两个 first 多出的 consumers.sha256 相同。",
+      "limits": "ZIP 本身不含独立作业 ID 和执行尝试 ID。缺少七项历史输出、外部组合清单及原整包 SHA256SUMS，不能仅从这些材料独立重算汇总 inventory。"
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "historical": "任务先登记 GITHUB_WORKSPACE 的 safe.directory，再比对 HEAD 和 GITHUB_SHA。两链 compare 在两个 revision 均相同且等于运行提交后才能生成 builders.json。",
+      "limits": "这是根据历史工作流和最终产物作出的成功路径判断。五份 ZIP 不含 runner 状态、Git 配置或容器原始日志。"
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "historical": "两份历史 Zephyr 记录各复核 71 份引擎文件与 17 份输入，7 项有序头目录指纹完全相同，编译器、归档记录与 ELF 摘要相同。",
+      "limits": "4a 本地为 Debian GCC 14.2.0，旧托管为 Ubuntu GCC 13.3.0。配置一致，7 项有序头目录中 6 项不同，ELF 也不同。二者不能互作同修订重建依据。"
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "historical": "核对固定 CPython 3.12.16、ldconfig 与只读 ld.so.cache 挂载。四份锁均记录 Python 3.12.16，两个原生目标均有成功模型观测。",
+      "limits": "成功记录支持该历史加载路径可用，不构成加载器跟踪日志。4a 本地为 Python 3.12.14。两套依赖包集合摘要与各自历史相同，解释器不同。"
+    }
+  ],
+  "historical_conclusion": "历史 0.5.0 四项修复均有对应证据，强度按各项限制说明。拒绝把 c236e09 的重建资格用于 4a 或补丁。旧 S3 的 app.bin、app.elf、bootloader、分区表摘要与本地 4a 相同。锁、IR、MAP 及测试记录不同，4a 另要求 sdkconfig 与 flash-plan.json。历史工作流每条链仅覆盖两个原生目标，未覆盖九款 5.5.6 矩阵。",
+  "patch": {
+    "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+    "tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+    "parent": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "path": "engineering/ci/ci/ubuntu-snapshot.sh",
+    "old_sha256": "9fcae2ead126a523e1fd627ca3e4732b874b2c76657a4c987bc98bf28763a0ea",
+    "new_sha256": "a36b1b4ba0c70ca71810b03907837a8558df2708956a483b6b6089296280f990",
+    "unchanged_gate_sha256": {
+      "tests/host/test_idf_station.py": "fa276846cf29446c13d71cf916b738ec35d30603a924803858d33b8ad3e9e4bc",
+      "engineering/quality/test_discovery.py": "2e1f3fe79d30c09725d7962382d0de65975f2fc6f5dad3750e509a0e9f94c703",
+      "engineering/ci/check.sh": "b3511c2418860167091e39447e7a65e5101baccbc4b7493917fb7e814e964e62",
+      ".github/workflows/rebuild-targets.yml": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9"
+    },
+    "defect": "冻结版新增的真实 GDB 连接失败用例在两种 GDB 均缺失时跳过。首轮工作流和测试发现器要求零跳过。旧基线不存在这项测试。",
+    "condition_line": 183,
+    "image": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+    "logs": {
+      "before-packages.tsv": "01d9b3b0e8c043c1ef744ce354ed96e0c02e03d5f3e97ddfabfad95bd51ec1b9",
+      "after-packages.tsv": "12767e22be4c8fba1f654637022d6a1cc0d89028c8850e3ca0a4b7492343f646",
+      "before-gate.log": "46ca6a3df4cdb23cbd7d95912277510878c1e6b34a1ec426ce4b9186d9b0d0e7",
+      "after-gate.log": "a08c716c32881492d0ab31f1441cb6e869ca2c4502d3104ebb89673c1516e5bd",
+      "patched-gate.log": "f1ca6e4db4ba777bb7da92efdd06f0ab37e83f268119fb99439553517e2bc148",
+      "before-gate.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "added-uris.txt": "a445177e89fad15252f8836f35f63f6b2676f5323d7c4f4d89561fd5f32bb36a",
+      "docker-pull.log": "a253ab8bd881c9ee472577a40f10f27c0833262dd3fe96ae945d7dc1caa9f5d0",
+      "fix-validation.json": "33d47b4e2ff8d74c5bffd03ef3e5e20a5843054aaa56a8a9141e774cbb0676fd"
+    },
+    "apt_evidence_sha256": "35ef3ba89acf5a3787ab14876141f6e6850d171236b297db21fee79c58614f22",
+    "apt_case": "独立使用 Ubuntu 2018 归档签名公钥固定指纹校验 3 份 InRelease 和 9 份 amd64 索引，按冻结脚本无推荐安装参数在空状态模拟求解。并未在 Reviewer 环境安装任何依赖。",
+    "apt_simulation": {
+      "rebuild-first": {
+        "resolved": 264,
+        "gdb": null,
+        "gdb_multiarch": null
+      },
+      "rebuild-second": {
+        "resolved": 190,
+        "gdb": null,
+        "gdb_multiarch": null
+      },
+      "first-plus-gdb": {
+        "resolved": 276,
+        "gdb": "15.1-1ubuntu1~24.04.1",
+        "gdb_multiarch": null
+      }
+    },
+    "package_diff": {
+      "before": 312,
+      "after": 322,
+      "changed_or_removed": 0,
+      "added_and_matched_signed_metadata": {
+        "ucf": {
+          "version": "3.0043+nmu1",
+          "bytes": 56522,
+          "sha256": "397e541af11db776ed7facf1674ee37b56e7de51348c9f077d7a283912c4b458"
+        },
+        "libdebuginfod-common": {
+          "version": "0.190-1.1ubuntu0.2",
+          "bytes": 14798,
+          "sha256": "76ad09cbbf43b8d99455f61317025292aac814cd04fe1bf492773423ea504454"
+        },
+        "libdw1t64": {
+          "version": "0.190-1.1ubuntu0.2",
+          "bytes": 261432,
+          "sha256": "c800c13afd056e8338c0cc56f8b74fd48174d75758fb7c1bb97046b4fd9f3cdb"
+        },
+        "libbabeltrace1": {
+          "version": "1.5.11-3build3",
+          "bytes": 163626,
+          "sha256": "30f0b9fbe68115d7b50d478458e4d830695bce579529b52c7827720da9c0c2df"
+        },
+        "libdebuginfod1t64": {
+          "version": "0.190-1.1ubuntu0.2",
+          "bytes": 17066,
+          "sha256": "8425f730ac53f15b75885a81ad8c9cee75585bcac18c5b5bc955315a87ca3fd4"
+        },
+        "libipt2": {
+          "version": "2.0.6-1build1",
+          "bytes": 45716,
+          "sha256": "c14702719d594c1ca099e2cd9ff0e9bbd0215c9bb6bebb4a0d7651f984600995"
+        },
+        "libpython3.12t64": {
+          "version": "3.12.3-1ubuntu0.17",
+          "bytes": 2348034,
+          "sha256": "0d29f4763eb95b8a4283a4aca3ef1d9658629c618be1778def41bdc31be12b46"
+        },
+        "libsource-highlight-common": {
+          "version": "3.1.9-4.3build1",
+          "bytes": 64154,
+          "sha256": "3f331e390caadcff33f42f56acad1a8c7e8a1f282eb31316f489c38f6c2460a5"
+        },
+        "libsource-highlight4t64": {
+          "version": "3.1.9-4.3build1",
+          "bytes": 257514,
+          "sha256": "e0ef35d9b76669f22c2ad4ab3b9141ac46d3662823c5bbea248c21db53879470"
+        },
+        "gdb": {
+          "version": "15.1-1ubuntu1~24.04.1",
+          "bytes": 4082912,
+          "sha256": "7069c23ce3bc350646498e6607749c568f5c403b0db2204310a94baff3d85745"
+        }
+      },
+      "empty_state_extra_but_preinstalled": [
+        "libxxhash0",
+        "sensible-utils"
+      ]
+    },
+    "observations": {
+      "container_before": {
+        "tests": 9,
+        "passed": 8,
+        "gdb_test": "skipped 'requires GDB'",
+        "sha256": "46ca6a3df4cdb23cbd7d95912277510878c1e6b34a1ec426ce4b9186d9b0d0e7",
+        "file": "before-gate.log"
+      },
+      "container_after": {
+        "tests": 9,
+        "passed": 9,
+        "gdb_test": "ok",
+        "sha256": "a08c716c32881492d0ab31f1441cb6e869ca2c4502d3104ebb89673c1516e5bd",
+        "file": "after-gate.log"
+      },
+      "container_patched": {
+        "tests": 9,
+        "passed": 9,
+        "gdb_test": "ok",
+        "sha256": "f1ca6e4db4ba777bb7da92efdd06f0ab37e83f268119fb99439553517e2bc148",
+        "file": "patched-gate.log"
+      },
+      "independent_before": {
+        "tests": 9,
+        "passed": 8,
+        "gdb_test": "skipped 'requires GDB'",
+        "sha256": "02de3fa69558edafa0899c2d79eb8067c2218c4324a4ca7118a38e3d2040ca1c",
+        "file": "without-gdb.log"
+      },
+      "independent_only_path": {
+        "tests": 9,
+        "passed": 9,
+        "gdb_test": "ok",
+        "sha256": "6320fbb93c122e0e168b6e1b845b392542d9b79a8beed6c56b8bec0d614060dc",
+        "file": "only-path-gdb.log"
+      },
+      "independent_patched": {
+        "tests": 9,
+        "passed": 9,
+        "gdb_test": "ok",
+        "sha256": "033b076a25dec0c6fcec2a7ce022d86b5d46896cc2d604a8905e77c6c97d83c2",
+        "file": "patch-only-path-gdb.log"
+      }
+    },
+    "local_reviewer": "在干净 4a 检出复现严格判据 9 项跳过 1 项且退出 1。仅给 PATH 前置本地 riscv32-esp-elf-gdb 所在目录，原检出和 fc3668c 检出均为 9 项通过，退出 0。另核对 fc3668c 的 governance validate 输出，未获得阶段签收。",
+    "container": "容器和包清单由主架构提供，Reviewer 核对 Git 对象、固定镜像、清单和 10 项新增包元数据及原始日志。原 4a 不带 GDB 被拒，安装 GDB 15.1 后相同提交与补丁提交均通过相同 9 项。未自行启动 Docker 或 Actions。",
+    "verdict": "PASS_LOCAL_TOOL_PROVISIONING_FIX_ONLY",
+    "limits": "仅确认 fc3668c 对第一个重建环境 GDB 依赖遗漏的修复。未运行整轮 CI，不能改变冻结提交 4a91357 或其各资产摘要。补丁是新提交，既有资格、归档、阶段回执与托管判据不能转移。"
+  },
+  "definition_of_done": "BLOCKED",
+  "d15": "BLOCKED",
+  "unresolved": [
+    "SUP-02",
+    "REC-RUNNER-CHECKOUT",
+    "REC-HOSTED-NATIVE-INPUT-DRIFT",
+    "REC-CI-NATIVE-PYTHON-LOADER"
+  ],
+  "required": "由受信托管作业在拟晋级的同一修订重新运行两链，保留作业身份、每链实际运行、依赖、验证和最终资产摘要。新补丁还需新修订自身的资格与归档复验。未对其他阶段作决定。"
+}

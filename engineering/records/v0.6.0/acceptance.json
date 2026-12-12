@@ -3,7 +3,7 @@
   "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
   "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
   "branch": "feat/v06-integration",
-  "scope": "仅限可在本地完成的内部工程工作。D15 的内部复验与外部托管记录分开统计。D18 要求矩阵真实可追溯，允许保留外部阻塞。",
+  "scope": "内部工程组合验收。原程序与本地实测使用 revision 和 tree，CI 补丁及通过的托管双重建使用 ci_revision 和 ci_tree。原版托管失败记录保留。正式晋级及其他外部资格另审。",
   "criteria": [
     {
       "id": "D01",
@@ -25,7 +25,7 @@
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/verification-status.json",
-          "sha256": "5a6ef8325b8ae230d1a4ae13e0b0308348a7d9f05cc706d7f6460dd9fc41b4a6"
+          "sha256": "30d1f43ba7a12f467d7216e7e14b98c78b980d90090e45844291244afc1f5b72"
         },
         {
           "location": "repository",
@@ -432,12 +432,12 @@
       "tasks": [
         "V06-QA"
       ],
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": [
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/verification-status.json",
-          "sha256": "5a6ef8325b8ae230d1a4ae13e0b0308348a7d9f05cc706d7f6460dd9fc41b4a6"
+          "sha256": "30d1f43ba7a12f467d7216e7e14b98c78b980d90090e45844291244afc1f5b72"
         },
         {
           "location": "repository",
@@ -452,17 +452,29 @@
         {
           "location": "repository",
           "path": "engineering/governance/iteration.json",
-          "sha256": "4f5a680bb3e7544342feb7b2846c7ba7f606e2b35c05f48294d2c8fe1a71d5b6"
+          "sha256": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/review-hosted.json",
+          "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/qa-hosted.json",
+          "sha256": "380ce521bccaf288b141d80a8eb9d50bf0c4500232c833e4262e88fa09e173f0"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ],
       "local_result": "PASS",
-      "pending": [
-        "SUP-02",
-        "REC-RUNNER-CHECKOUT",
-        "REC-HOSTED-NATIVE-INPUT-DRIFT",
-        "REC-CI-NATIVE-PYTHON-LOADER"
-      ],
-      "basis": "本地可复验部分已完成。四个 P1 修复依赖真实托管作业复验，Reviewer 未确认整版 DoD。"
+      "pending": [],
+      "basis": "四项历史 P1 和另发现的 GDB 缺口已经完成实际托管复验。独立技术意见以两份提交和工件分别绑定为前提。",
+      "hosted_original": "FAIL",
+      "hosted_ci_fix": "PASS"
     },
     {
       "id": "D16",
@@ -495,6 +507,11 @@
           "path": "checks/three-matrices.zip",
           "sha256": "cffe76ec920a5c1848ae46951e53de571d25e065260dd2267bd30cf7d6f96edf",
           "bytes": 368769
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -529,6 +546,11 @@
           "path": "records/archive-checks.json",
           "sha256": "27c857e399eb881b74206c09334d84826476cc4c4c8481dd1b4c6784396c2d30",
           "bytes": 6691
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -544,7 +566,7 @@
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/qualification.json",
-          "sha256": "55bb40a7dd5c355d8492c2657707ff59d4062b8898c4f6868df8cfa3d0efc8a0"
+          "sha256": "48921c639b3891c608ecc680d692dc4353a2846bc66606b8ebc29b4696767965"
         },
         {
           "location": "repository",
@@ -555,29 +577,20 @@
           "location": "repository",
           "path": "engineering/records/v0.6.0/qa-final.json",
           "sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ],
       "basis": "此项核查矩阵是否真实、完整及可追溯。矩阵保留四个阻塞维度。"
     }
   ],
-  "definition_of_done": "BLOCKED",
-  "independent_qualification": "BLOCKED",
+  "definition_of_done": "PASS",
+  "independent_qualification": "PASS_COMBINED_INTERNAL_SCOPE",
   "risk_accepted": false,
   "external_blockers": [
-    {
-      "id": "SUP-02",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "公开重建的执行独立性缺少本提交的托管证据。",
-      "resume_when": "受信托管任务独立生成两组原生回执，核对尝试身份、输入及工件摘要。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
-    },
     {
       "id": "SUP-04",
       "task": "V06-Release",
@@ -617,51 +630,13 @@
       "evidence": [
         "remote-observation.json"
       ]
-    },
-    {
-      "id": "REC-RUNNER-CHECKOUT",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "宿主检出和容器属主差异可阻断提交验证。",
-      "resume_when": "在真实受控 runner 完成 checkout、容器检出校验和提交绑定，保留作业记录。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
-    },
-    {
-      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "同名主机的工具和头文件差异可能导致独立重建失败。",
-      "resume_when": "在相同托管输入约束下完成两轮 Zephyr 构建，验证头文件和归档摘要。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
-    },
-    {
-      "id": "REC-CI-NATIVE-PYTHON-LOADER",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "挂载路径和动态库查找差异可阻止原生 Python 启动。",
-      "resume_when": "以受控路径在真实工作流冷启动 Python，完成两套原生 SDK 作业并验证产物。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
     }
   ],
   "public_release": "BLOCKED",
   "physical_hil": "BLOCKED",
-  "production": "BLOCKED"
+  "production": "BLOCKED",
+  "ci_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "prior_handoff": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8",
+  "formal_promotion": "BLOCKED"
 }

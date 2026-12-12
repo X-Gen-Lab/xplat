@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "version": "0.6.0",
+  "program_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "program_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "program_hosted": "FAIL",
+  "ci_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "ci_hosted": "PASS",
+  "internal_scope": "PASS",
+  "scope": "D15 仅对分别交付的原程序与单项 CI 修复组合通过。4a91357 原工作流因缺少 GDB 失败，保留该结果。托管双重建仅验证 fc3668c，未将其转用为原版、交接分支或发行资格。",
+  "defect_ids": [
+    "REC-CI-NATIVE-PYTHON-LOADER",
+    "REC-HOSTED-NATIVE-INPUT-DRIFT",
+    "REC-RUNNER-CHECKOUT",
+    "SUP-02",
+    "V06-CI-GDB"
+  ],
+  "strict_counts": [
+    404,
+    7,
+    62
+  ],
+  "skips": 0,
+  "identity": {
+    "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+    "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+  },
+  "qualifications": {
+    "distribution": "BLOCKED",
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED",
+    "release": "BLOCKED"
+  },
+  "risk_acceptance": false,
+  "remote_scope": "两个获准的公开验证分支及各一次手动重建。主线未变。",
+  "physical_runs": 0,
+  "local_conditions": "同宿主独立容器，各 SDK 的两轮本地验证共用预置运行环境。宿主拥有工作目录，容器创建 Git 数据。初次模拟递归更改 Git 属主导致历史克隆拒绝，保留错误及修正后结果。docker cp 未读到挂载目录，改从相同运行容器导出并核对。未在本地模拟托管两台机器。",
+  "records": [
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/hosted.json",
+      "sha256": "24c6b4b43f91dc3deea1fd08957eb607e7488976775d20dea5c295ac2d3d64fe"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/comparison.json",
+      "sha256": "aa581c7b55fc6e1c816a8c385186579a6a825a061a5e83cef53f472b75b471c2"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/negative.json",
+      "sha256": "62bca373113caff057b6f631bf95a5a6b0c64a5c22b2c4f0b0185b5dd9cb25a2"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-hosted.json",
+      "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/qa-hosted.json",
+      "sha256": "380ce521bccaf288b141d80a8eb9d50bf0c4500232c833e4262e88fa09e173f0"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-d15.json",
+      "sha256": "ace0c3c2af83c530a33e54f71df26b6ed6857ccd25b02f13ab989dd833e3be62"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/d15-qa.json",
+      "sha256": "50ef5d19fb8c55fef751551bd5eeac8af8a37015a48d50817ae17747098b2286"
+    }
+  ],
+  "independent_bundles": [
+    {
+      "location": "supplement",
+      "path": "ci/reviewer/live/independent-hosted-review.zip",
+      "sha256": "8a2da42999e5d5e08a5e583c63cfb88528a33a6961d0ab1d92cb3ddd949c7a8e",
+      "bytes": 214199
+    },
+    {
+      "location": "supplement",
+      "path": "ci/qa/live/qa-hosted.zip",
+      "sha256": "a275c900355c57ad736ac716cf79b74073cf0ddcc6eba5d6d0c78af6c056303b",
+      "bytes": 106639
+    },
+    {
+      "location": "supplement",
+      "path": "ci/reviewer/independent-d15.zip",
+      "sha256": "39dc3c1ec6a9f0a44d1b39787a496be4af3c888818183bc60f28eec62dfbcc04",
+      "bytes": 48835
+    },
+    {
+      "location": "supplement",
+      "path": "ci/qa/d15-qa.zip",
+      "sha256": "d4f10eefd0f7dcb3dd658f9f080e45feb80346a720c81c432b249438827eeeeb",
+      "bytes": 77893
+    }
+  ],
+  "supplement_files": [
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/artifacts.json",
+      "sha256": "07544715e3db20aa433a0ee5ebf7d15d7c00601ecc0e9cb85c49e44a4b8a298f",
+      "bytes": 1230
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/finished.json",
+      "sha256": "586e8660140e4cb33957e2a6c4930fac999ece66604f0187736e29ade9b993b4",
+      "bytes": 129
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/jobs.json",
+      "sha256": "b15e2a49aa0769e5c8393901c53f54d6085c52c5f8c526f1ac4372d501af721f",
+      "bytes": 16796
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/native-first-esp32s3-idf.zip",
+      "sha256": "0a8f473a3f0cdf2772d9294c0c72bc6c6bcd2c5c239721110c56da211e0d520c",
+      "bytes": 21596
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/native-first-zephyr-native.zip",
+      "sha256": "be06f39bbbb4fbdd4c6dcacbfec2f39998ef2f091ec832fe1699af9839f5c0c5",
+      "bytes": 15324
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/native-second-esp32s3-idf.zip",
+      "sha256": "8fe4b0984810717d8cbbb2296543f6a43b6779828cee6de5dadd9df0fee673c0",
+      "bytes": 21325
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/native-second-zephyr-native.zip",
+      "sha256": "4785f412c498a47dff0a7ac770d50da420c80f34b1331f521170dd8a697c35b4",
+      "bytes": 15053
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/push/48948689785/finished.json",
+      "sha256": "537fa97d256d10ebb91b0b0a2d617375afa7d8402d426bcaeddfbde3dc0b843e",
+      "bytes": 129
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/push/48948689785/jobs.json",
+      "sha256": "3baa2c056f01315310724487936c54484a8dc5f863a88b7899e481d6dcade205",
+      "bytes": 1684
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/push/48948689785/run.json",
+      "sha256": "fe46b93a3c2253398193d34536a7acc391bab818026cd7db67179a8149c513fa",
+      "bytes": 428
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/push/48948689791/finished.json",
+      "sha256": "899ff7cba17bb8d7b7e2668790e889e0bfbf315e115a38899f29db2e3489c852",
+      "bytes": 129
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/push/48948689791/jobs.json",
+      "sha256": "1afe81c548025794ec1486c700a928cdca192c0d2cf1a4a8a7c7a601d7630e69",
+      "bytes": 1691
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/push/48948689791/run.json",
+      "sha256": "21f50ef84d737e1189848d10fe0b306b510e55dc3c78ed87d791d089d7f69f6b",
+      "bytes": 428
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/run.json",
+      "sha256": "71563e4e532ec77953ea043d4e27984165e152c5ccbbe96d2786de66ff02e95a",
+      "bytes": 453
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/second-digests.json",
+      "sha256": "b81407d9d23883d0d2f36c8a0f10db685945b80ab54cc409868badb958dea9c4",
+      "bytes": 847
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357/selected-job-logs.json",
+      "sha256": "07497bdd9c38ad097892c35c204ff0bfe12df1369c6cc51b0718312a01c5322e",
+      "bytes": 18307
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/4a91357-dispatch.txt",
+      "sha256": "3b25c5b4279c257876008159eea88287f637ae7564541c2c14ea12068efa72f0",
+      "bytes": 21
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/dispatch.tsv",
+      "sha256": "3d1e2d04c5fc6a8a63bba15c761b3723f1069777afccdc8bfa29b42f79eb6de8",
+      "bytes": 814
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/artifacts.json",
+      "sha256": "efee00458e73d708f2d1b1c1edd7702717017f963b5bffddacf47105247073d8",
+      "bytes": 1527
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/finished.json",
+      "sha256": "38d4676813d0fca268026f14a42ab1d3d61ba0a0cfed50afe9723429f085021a",
+      "bytes": 129
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/jobs.json",
+      "sha256": "4163b8823ea04dde2d1db2d3bb6a769505a800214d3ff087b04711fa9f9223b8",
+      "bytes": 16796
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/native-first-esp32s3-idf.zip",
+      "sha256": "365bf15451972f94b2a33951a90022bfe885fd17453594c551e863640ecc2ec9",
+      "bytes": 21594
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/native-first-zephyr-native.zip",
+      "sha256": "d44401813dcd1155702a3f45349217fad3e46388a7a9f95907f8258ddea86393",
+      "bytes": 15322
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/native-second-esp32s3-idf.zip",
+      "sha256": "e35b07aeeb73f5d44cec990fbfdb25273b868b843f05b3e596366478af48d1ea",
+      "bytes": 21325
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/native-second-zephyr-native.zip",
+      "sha256": "51d1ec0df4693021244fe6d913b58f978b12ca61190db0c0d91505241065378c",
+      "bytes": 15053
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/push/48948689446/finished.json",
+      "sha256": "3000928c9ca8278c9cfd39190aff1ea60b477fe43a0e10f72338386f942497f2",
+      "bytes": 129
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/push/48948689446/jobs.json",
+      "sha256": "7ffc92301d8b0b29976fe262d70d2e98699b01d5538fd1cdf62cd155b9a78799",
+      "bytes": 1691
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/push/48948689446/run.json",
+      "sha256": "4610b8adeb9923ba5a7e9afd715ad1c7cf9a174976c456ddbac6b8685d4c4487",
+      "bytes": 428
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/push/48948689467/finished.json",
+      "sha256": "89fb1ab798f3b88fe88711ffb9d23098d7c0b23dada0afb3bbdf6615f5538106",
+      "bytes": 129
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/push/48948689467/jobs.json",
+      "sha256": "e8d9fea565cc581fe566d095904a604426dad16b15245ccfab467c770ef4e671",
+      "bytes": 1684
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/push/48948689467/run.json",
+      "sha256": "df61a358ef89bef74bd9f1d12f3506535e8ad3da17bb76513dbc266c2d86db7f",
+      "bytes": 428
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/run.json",
+      "sha256": "4a8c7b76f557be86eaaae2a81ad0443c18044a94be30d775218329c43a2faad3",
+      "bytes": 453
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/selected-job-logs.json",
+      "sha256": "7b20ba68b5e236493cc010ecacb2cffe00cde116bc3482bb22fa205809f73b39",
+      "bytes": 21734
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c/xplat-independent-rebuild.zip",
+      "sha256": "e7bf60285e6a00be003cdb0ce6f4d378f71acbeade1b189880b0c63b4e920ed9",
+      "bytes": 429
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/fc3668c-dispatch.txt",
+      "sha256": "1ea7c2f69bdca716ba109362efdd0dfec9019fa15c2a3add10821db32e02d4fe",
+      "bytes": 21
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/push.txt",
+      "sha256": "d368ceef7cc1931ad5ba4f1553975d020c9bd46c73de505579990a0a72b4d486",
+      "bytes": 211
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/refs-after.txt",
+      "sha256": "f520cfe86bfe6c4943deb5ca0209488dd1c01cf84aea286c984704afadc8e681",
+      "bytes": 191
+    },
+    {
+      "location": "supplement",
+      "path": "ci/live/refs.txt",
+      "sha256": "f520cfe86bfe6c4943deb5ca0209488dd1c01cf84aea286c984704afadc8e681",
+      "bytes": 191
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/before-gate.log",
+      "sha256": "46ca6a3df4cdb23cbd7d95912277510878c1e6b34a1ec426ce4b9186d9b0d0e7",
+      "bytes": 1882
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/after-gate.log",
+      "sha256": "a08c716c32881492d0ab31f1441cb6e869ca2c4502d3104ebb89673c1516e5bd",
+      "bytes": 1830
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/patched-gate.log",
+      "sha256": "f1ca6e4db4ba777bb7da92efdd06f0ab37e83f268119fb99439553517e2bc148",
+      "bytes": 1830
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/strict-ubuntu.log",
+      "sha256": "c2a6fe04b6399631f0fa3be93ca55dd16914cbc8d74bad74cc74191f5fd2c3f5",
+      "bytes": 104230
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/pairs.json",
+      "sha256": "865d536cf045fac6fb9c5a1ea27e0441b757ff50319de28bbefc1e9369f29d4c",
+      "bytes": 8232
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/workflow-first-start.log",
+      "sha256": "285a45e46f380ba0e4a665b101926a1665e1f065165af20c872719c399343208",
+      "bytes": 266506
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/workflow-second-start.log",
+      "sha256": "a7d0304404b63e6d822d58f80dfe4f92f7da92f1add37e78d638746923b5acd8",
+      "bytes": 115558
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/ownership-repro.log",
+      "sha256": "66dc49112f29cb0d9836b747c787f745b86c89a4fb10e365711766c6aa3cb747",
+      "bytes": 498
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/foreign-dotgit.log",
+      "sha256": "9c4ce2ad0448243e77a05b5e94137cbdce24337868e383d15a2cf1f022afa214",
+      "bytes": 259207
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/workflow-first-package.log",
+      "sha256": "5ee10f15318c021494103a3dddb40c5e9366337369ab5876ca631189d345ddd6",
+      "bytes": 103124
+    },
+    {
+      "location": "supplement",
+      "path": "ci/logs/workflow-second-package.log",
+      "sha256": "18a0b9e2b2308d3a812b1b2ac7369924dc9a805c530d7bb85f2dbc18983ca4fa",
+      "bytes": 84220
+    },
+    {
+      "location": "supplement",
+      "path": "ci/original/logs/workflow-second-package.log",
+      "sha256": "d585af115d85b041acf9b1cb4b6b9f39a55cd9dc14981f23c972ef50194afa1e",
+      "bytes": 84220
+    },
+    {
+      "location": "supplement",
+      "path": "ci/workflow-first/assets/SHA256SUMS",
+      "sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+      "bytes": 902
+    },
+    {
+      "location": "supplement",
+      "path": "ci/workflow-second/assets/SHA256SUMS",
+      "sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+      "bytes": 902
+    },
+    {
+      "location": "supplement",
+      "path": "ci/original/workflow-second/assets/SHA256SUMS",
+      "sha256": "2e23b9e90a51e086cdedf8615d8999ca61b196b0fc900e04f0b7344a70003a41",
+      "bytes": 902
+    }
+  ]
+}

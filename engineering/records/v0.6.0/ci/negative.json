@@ -1,0 +1,20 @@
+{
+  "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "run_id": 48948703667,
+  "verified_rejections": {
+    "actual failed original": "unsuccessful run",
+    "reuse original": "expected commit differs from workflow head",
+    "change workflow number": "wrong workflow or repository",
+    "reuse historical": "expected commit differs from workflow head",
+    "partial job list": "ambiguous or partial run",
+    "different head": "job not bound to run",
+    "different attempt": "job not bound to run",
+    "reused runner": "unverified job separation",
+    "wrong workflow": "wrong workflow or repository",
+    "missing artifact": "ambiguous or partial run",
+    "different artifact source": "archive not bound to run",
+    "different artifact digest": "downloaded archive drift",
+    "replace ESP receipt": "downloaded archive drift"
+  },
+  "count": 13
+}

@@ -3,7 +3,7 @@
   "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
   "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
   "branch": "feat/v06-integration",
-  "scope": "内部交接。candidate 表示源码归档内的冻结 Git 路径，repository 表示交接分支路径，handoff 表示交接目录路径。外层 SHA256SUMS 另含本清单、Git bundle 和最终报告。",
+  "scope": "原程序和 CI 修复均随整包交接。candidate 为原程序源码快照，repository 为最终集成分支，handoff 为解压 program 下原交接 ZIP 后的路径，supplement 从整包根目录起算。Git bundle、最终修订信息、报告和补充材料由整包 SHA256SUMS 核对。",
   "items": [
     {
       "id": "1",
@@ -21,6 +21,11 @@
           "path": "records/checkout-files.json",
           "sha256": "0da8da4a2d9af1d0f49e7d77f37e7640ef14fddd7709bd879b62d2596910b4dd",
           "bytes": 130887
+        },
+        {
+          "location": "repository",
+          "path": "engineering/ci/ci/ubuntu-snapshot.sh",
+          "sha256": "a36b1b4ba0c70ca71810b03907837a8558df2708956a483b6b6089296280f990"
         }
       ]
     },
@@ -427,6 +432,11 @@
           "path": "checks/zephyr-config-capture.log",
           "sha256": "020c67da7681c176cad0588f185a0e020a64d96292123d51ffa5546a86cbc081",
           "bytes": 13752
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -457,6 +467,11 @@
           "path": "tools/challenge.py",
           "sha256": "eeceddafa0c491e89359452def722a6b32cfa342b2bdfd4697763ff915926187",
           "bytes": 5212
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/negative.json",
+          "sha256": "62bca373113caff057b6f631bf95a5a6b0c64a5c22b2c4f0b0185b5dd9cb25a2"
         }
       ]
     },
@@ -507,6 +522,11 @@
           "path": "extra/xplat-examples-0.6.0.spdx.json",
           "sha256": "d420454dcbd90cf8e51324ba7d38c646981381de7d4bf357cab2b994f77ed2ac",
           "bytes": 329210
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/comparison.json",
+          "sha256": "aa581c7b55fc6e1c816a8c385186579a6a825a061a5e83cef53f472b75b471c2"
         }
       ]
     },
@@ -532,6 +552,18 @@
           "path": "extra/SHA256SUMS",
           "sha256": "2e35d3022fee6e1b9fc1fb1fcb381f03f885091193e2f602bc0b8c681ca41f3d",
           "bytes": 576
+        },
+        {
+          "location": "supplement",
+          "path": "ci/workflow-first/assets/SHA256SUMS",
+          "sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+          "bytes": 902
+        },
+        {
+          "location": "supplement",
+          "path": "ci/workflow-second/assets/SHA256SUMS",
+          "sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+          "bytes": 902
         }
       ]
     },
@@ -567,7 +599,7 @@
         {
           "location": "repository",
           "path": "docs/releases/0.6.0-delivery.md",
-          "sha256": "510985ff7fb12aeb0d44464be2f2fe0e177a8aaa913beb316f96d1f69b357ed3"
+          "sha256": "08cf4962d7a3f6009078d0baa6102e8ebd79911bc31a73bc4429ec35481d8048"
         },
         {
           "location": "candidate",
@@ -596,6 +628,17 @@
           "location": "repository",
           "path": "engineering/records/v0.6.0/frozen-source-review.json",
           "sha256": "2a39e5af50b661948251a35afb2f1613c38f3bf7606297183f941ebc35c182ee"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/review-hosted.json",
+          "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+        },
+        {
+          "location": "supplement",
+          "path": "ci/reviewer/live/independent-hosted-review.zip",
+          "sha256": "8a2da42999e5d5e08a5e583c63cfb88528a33a6961d0ab1d92cb3ddd949c7a8e",
+          "bytes": 214199
         }
       ]
     },
@@ -620,6 +663,17 @@
           "path": "records/qa-reproducibility.json",
           "sha256": "1ee05b315489438b81b0bbc747644267362aa0dbe69998e94e9241e5b934e6f8",
           "bytes": 11068
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/qa-hosted.json",
+          "sha256": "380ce521bccaf288b141d80a8eb9d50bf0c4500232c833e4262e88fa09e173f0"
+        },
+        {
+          "location": "supplement",
+          "path": "ci/qa/live/qa-hosted.zip",
+          "sha256": "a275c900355c57ad736ac716cf79b74073cf0ddcc6eba5d6d0c78af6c056303b",
+          "bytes": 106639
         }
       ]
     },
@@ -631,18 +685,23 @@
         {
           "location": "repository",
           "path": "engineering/governance/iteration.json",
-          "sha256": "4f5a680bb3e7544342feb7b2846c7ba7f606e2b35c05f48294d2c8fe1a71d5b6"
+          "sha256": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5"
         },
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/verification-status.json",
-          "sha256": "5a6ef8325b8ae230d1a4ae13e0b0308348a7d9f05cc706d7f6460dd9fc41b4a6"
+          "sha256": "30d1f43ba7a12f467d7216e7e14b98c78b980d90090e45844291244afc1f5b72"
         },
         {
           "location": "handoff",
           "path": "records/remote-observation.json",
           "sha256": "43a44462e442c8362ddf425f0429ffb448b95d33e9338db376a08286adf453ca",
           "bytes": 1685
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -654,17 +713,22 @@
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/qualification.json",
-          "sha256": "55bb40a7dd5c355d8492c2657707ff59d4062b8898c4f6868df8cfa3d0efc8a0"
+          "sha256": "48921c639b3891c608ecc680d692dc4353a2846bc66606b8ebc29b4696767965"
         },
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/acceptance.json",
-          "sha256": "bb42d1282132bab9bf4bde2f96687872bb953b518ac4b0da4b3ae5957ec7432a"
+          "sha256": "5b9cf7e32108bbee3876b285f94efa7b2bf04d798bc8e38c582c5819abf924c6"
         },
         {
           "location": "repository",
           "path": "docs/releases/0.6.0-delivery.md",
-          "sha256": "510985ff7fb12aeb0d44464be2f2fe0e177a8aaa913beb316f96d1f69b357ed3"
+          "sha256": "08cf4962d7a3f6009078d0baa6102e8ebd79911bc31a73bc4429ec35481d8048"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/hosted.json",
+          "sha256": "24c6b4b43f91dc3deea1fd08957eb607e7488976775d20dea5c295ac2d3d64fe"
         }
       ]
     },
@@ -732,8 +796,35 @@
           "path": "tools/indices.py",
           "sha256": "6706a707f4b91190368479f33b6a5ff7665d4baa37245cb84215131ade4975c8",
           "bytes": 4063
+        },
+        {
+          "location": "supplement",
+          "path": "ci/verify_hosted.py",
+          "sha256": "4bfd6ed5201dc674ea58b69725a49c1f4945a23be12c69f2aad0808d788db14b",
+          "bytes": 9476
+        },
+        {
+          "location": "supplement",
+          "path": "ci/check-assets.py",
+          "sha256": "fe9bc55c99376fa8652c667100e4e75878c94d4c44197d526b9da9f5c7e0e3b6",
+          "bytes": 6405
+        },
+        {
+          "location": "supplement",
+          "path": "ci/check-live.py",
+          "sha256": "a2a34013243acee1f98428f6a65eb1d6788ee8211552fee2ab404825089ade0c",
+          "bytes": 7051
+        },
+        {
+          "location": "supplement",
+          "path": "ci/gate-negatives.py",
+          "sha256": "381295d1a327f7833eb4d7729026de3e3b1379078b51e200e1b014e1207ad85e",
+          "bytes": 2821
         }
       ]
     }
-  ]
+  ],
+  "ci_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "prior_handoff": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8"
 }

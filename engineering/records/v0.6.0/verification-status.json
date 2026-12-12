@@ -3,7 +3,7 @@
   "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
   "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
   "upper_bound": "internal software evidence",
-  "scope": "每个 id 对应迭代记录中的原始问题及修复，在 evidence 文件中按 id 核对。历史与当期分别统计，CR-01 在冻结后补录。C5 和 P4 保留原始内存分区与补算口径。",
+  "scope": "每个 id 对应迭代记录中的原始问题及修复，在 evidence 文件中按 id 核对。历史与当期分别统计，CR-01 在冻结后补录。C5 和 P4 保留原始内存分区与补算口径。 本次托管复验按 ci_revision 单列。原提交的托管严格回归失败保留，未改变以往实测身份。",
   "origin_iteration_sha256": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
   "evidence": [
     {
@@ -91,6 +91,46 @@
       "path": "records/sdk-report.json",
       "sha256": "06e2e6008823b9d851520f795ae09ac02e2c5170389fd97e8709e91d0f8f9ffa",
       "bytes": 55327
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/verification.json",
+      "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/hosted.json",
+      "sha256": "24c6b4b43f91dc3deea1fd08957eb607e7488976775d20dea5c295ac2d3d64fe"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/comparison.json",
+      "sha256": "aa581c7b55fc6e1c816a8c385186579a6a825a061a5e83cef53f472b75b471c2"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/negative.json",
+      "sha256": "62bca373113caff057b6f631bf95a5a6b0c64a5c22b2c4f0b0185b5dd9cb25a2"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-hosted.json",
+      "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/qa-hosted.json",
+      "sha256": "380ce521bccaf288b141d80a8eb9d50bf0c4500232c833e4262e88fa09e173f0"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-d15.json",
+      "sha256": "ace0c3c2af83c530a33e54f71df26b6ed6857ccd25b02f13ab989dd833e3be62"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/d15-qa.json",
+      "sha256": "50ef5d19fb8c55fef751551bd5eeac8af8a37015a48d50817ae17747098b2286"
     }
   ],
   "internal_unresolved": [],
@@ -1111,23 +1151,79 @@
         "review-final.json",
         "qa-final.json"
       ]
-    }
-  ],
-  "external_blockers": [
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    },
     {
       "id": "SUP-02",
       "task": "V06-QA",
       "severity": "P1",
       "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "公开重建的执行独立性缺少本提交的托管证据。",
-      "resume_when": "受信托管任务独立生成两组原生回执，核对尝试身份、输入及工件摘要。",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
       "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
       ]
     },
+    {
+      "id": "V06-CI-GDB",
+      "task": "V06-QA",
+      "severity": "P1",
+      "observed_state": "FIXED",
+      "scope": "托管作业、原始回执、失败记录及双重建",
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run": 48948703667,
+      "evidence": [
+        "ci/verification.json",
+        "ci/review-hosted.json",
+        "ci/qa-hosted.json"
+      ]
+    }
+  ],
+  "external_blockers": [
     {
       "id": "SUP-04",
       "task": "V06-Release",
@@ -1167,52 +1263,13 @@
       "evidence": [
         "remote-observation.json"
       ]
-    },
-    {
-      "id": "REC-RUNNER-CHECKOUT",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "宿主检出和容器属主差异可阻断提交验证。",
-      "resume_when": "在真实受控 runner 完成 checkout、容器检出校验和提交绑定，保留作业记录。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
-    },
-    {
-      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "同名主机的工具和头文件差异可能导致独立重建失败。",
-      "resume_when": "在相同托管输入约束下完成两轮 Zephyr 构建，验证头文件和归档摘要。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
-    },
-    {
-      "id": "REC-CI-NATIVE-PYTHON-LOADER",
-      "task": "V06-QA",
-      "severity": "P1",
-      "observed_state": "FIXED",
-      "owner": "托管 CI 维护者",
-      "reason": "未在受信托管工作流复验本冻结提交。工作区结果只限本机。",
-      "impact": "挂载路径和动态库查找差异可阻止原生 Python 启动。",
-      "resume_when": "以受控路径在真实工作流冷启动 Python，完成两套原生 SDK 作业并验证产物。",
-      "evidence": [
-        "historical-qa.json",
-        "historical-review.json"
-      ]
     }
   ],
   "risk_accepted": [],
   "physical_runs": 0,
   "public_release": "BLOCKED",
-  "production": "BLOCKED"
+  "production": "BLOCKED",
+  "ci_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "prior_handoff": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8"
 }

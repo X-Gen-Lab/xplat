@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "report": "XPlat v0.6.0 内部工程 D15 独立托管复验",
+  "role": "review",
+  "actor": "reviewer",
+  "agent": "/root/reviewer",
+  "reviewed_utc": "2026-12-12T07:58:41+00:00",
+  "reviewed_inputs": {
+    "program": {
+      "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+    },
+    "ci_fix": {
+      "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "tree": "ded34e02ef92e1692999a4495bbc4171267c06fc"
+    },
+    "prior_records": {
+      "revision": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8",
+      "tree": "6a0c751b39585e1935fd6ba0921946e45ecc23c2"
+    }
+  },
+  "changed_by_ci_fix": [
+    "engineering/ci/ci/ubuntu-snapshot.sh"
+  ],
+  "prior_record": {
+    "revision": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8",
+    "accepted_tasks": [
+      "V06-M0",
+      "V06-M1",
+      "V06-M2",
+      "V06-M3",
+      "V06-M4",
+      "V06-M5",
+      "V06-M6",
+      "V06-M7",
+      "V06-M8",
+      "V06-M9"
+    ],
+    "d15": "BLOCKED",
+    "other_pass_count": 17,
+    "unchanged": true
+  },
+  "hosted_workflows": {
+    "4a91357": {
+      "run": {
+        "id": 48948701523,
+        "name": "Independent firmware rebuild",
+        "head_branch": "ci/v06-4a91357",
+        "head_sha": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+        "run_number": 101,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "workflow_id": 439091026,
+        "path": ".github/workflows/reproducibility.yml",
+        "created_at": "2026-12-12T07:46:15Z",
+        "run_started_at": "2026-12-12T07:46:15Z",
+        "updated_at": "2026-12-12T07:54:55Z",
+        "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523"
+      },
+      "rebuild": {
+        "first": {
+          "id": 150552104952,
+          "conclusion": "failure",
+          "runner": 1000032003,
+          "source_verified": true,
+          "received": {
+            "zephyr-native": 16605354013,
+            "esp32s3-idf": 16605709890
+          },
+          "strict_regression": "failure",
+          "assembly": "skipped",
+          "installed_and_relocated_consumers": "skipped",
+          "historical_replay": "skipped",
+          "asset_verifications": [],
+          "gdb_case": [
+            "2026-12-12T07:53:25.4258439Z test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board (tests.host.test_idf_station.WorkstationTests.test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board) ... skipped 'requires GDB'"
+          ],
+          "test_suites": [
+            "404"
+          ],
+          "failure_indicators": [
+            "2026-12-12T07:54:47.2131175Z OK (skipped=1)",
+            "2026-12-12T07:54:47.2147206Z Pinned qualification requires all discovered tests to pass",
+            "2026-12-12T07:54:47.2527565Z ##[error]Process completed with exit code 1."
+          ]
+        },
+        "second": {
+          "id": 150551716657,
+          "conclusion": "success",
+          "runner": 1000032001,
+          "source_verified": true,
+          "received": {
+            "zephyr-native": 16605659714,
+            "esp32s3-idf": 16606006698
+          },
+          "strict_regression": "skipped",
+          "assembly": "success",
+          "installed_and_relocated_consumers": "skipped",
+          "historical_replay": "success",
+          "asset_verifications": [
+            "qualification.json",
+            "release-notes.md",
+            "robot-lab-0.3.1.zip",
+            "support-matrix.json",
+            "xplat-platform-0.6.0.tar.gz",
+            "xplat-sdk-0.6.0.tar.gz",
+            "xplat-v0.6.0-verification.zip",
+            "xplat-v0.6.0.spdx.json",
+            "xplat_engine-0.6.0-py3-none-any.whl",
+            "xplat_engine-0.6.0.tar.gz"
+          ]
+        }
+      },
+      "comparison": {
+        "id": 150552906539,
+        "runner": 1000032005,
+        "outcome": "failure",
+        "builder_outputs": {
+          "FIRST_STATUS": "failure",
+          "SECOND_STATUS": "success",
+          "FIRST": "",
+          "SECOND": "bc4f8a1b7475c5308408157d088e6c3b75b28ede7a4a7688966f2dd2bfadd776",
+          "SUMS_FIRST": "",
+          "SUMS_SECOND": "2e23b9e90a51e086cdedf8615d8999ca61b196b0fc900e04f0b7344a70003a41",
+          "REVISION_FIRST": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+          "REVISION_SECOND": "4a913579b24ca08a1663abb23e5df4807a7373dd"
+        },
+        "builders": {}
+      },
+      "issues": {
+        "SUP-02": "PASS",
+        "REC-RUNNER-CHECKOUT": "PASS",
+        "REC-HOSTED-NATIVE-INPUT-DRIFT": "PASS",
+        "REC-CI-NATIVE-PYTHON-LOADER": "PASS"
+      }
+    },
+    "fc3668c": {
+      "run": {
+        "id": 48948703667,
+        "name": "Independent firmware rebuild",
+        "head_branch": "ci/v06-fc3668c",
+        "head_sha": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+        "run_number": 102,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 439091026,
+        "path": ".github/workflows/reproducibility.yml",
+        "created_at": "2026-12-12T07:46:17Z",
+        "run_started_at": "2026-12-12T07:46:17Z",
+        "updated_at": "2026-12-12T07:57:38Z",
+        "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667"
+      },
+      "rebuild": {
+        "first": {
+          "id": 150552366332,
+          "conclusion": "success",
+          "runner": 1000032004,
+          "source_verified": true,
+          "received": {
+            "zephyr-native": 16606046480,
+            "esp32s3-idf": 16606186461
+          },
+          "strict_regression": "success",
+          "assembly": "success",
+          "installed_and_relocated_consumers": "success",
+          "historical_replay": "success",
+          "asset_verifications": [
+            "qualification.json",
+            "release-notes.md",
+            "robot-lab-0.3.1.zip",
+            "support-matrix.json",
+            "xplat-platform-0.6.0.tar.gz",
+            "xplat-sdk-0.6.0.tar.gz",
+            "xplat-v0.6.0-verification.zip",
+            "xplat-v0.6.0.spdx.json",
+            "xplat_engine-0.6.0-py3-none-any.whl",
+            "xplat_engine-0.6.0.tar.gz"
+          ],
+          "gdb_case": [
+            "2026-12-12T07:54:24.0166331Z test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board (tests.host.test_idf_station.WorkstationTests.test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board) ... ok"
+          ],
+          "test_suites": [
+            "404",
+            "7",
+            "62",
+            "15",
+            "13",
+            "27",
+            "3",
+            "15",
+            "6",
+            "7",
+            "7",
+            "3"
+          ],
+          "failure_indicators": []
+        },
+        "second": {
+          "id": 150551752354,
+          "conclusion": "success",
+          "runner": 1000032002,
+          "source_verified": true,
+          "received": {
+            "zephyr-native": 16605298918,
+            "esp32s3-idf": 16606106273
+          },
+          "strict_regression": "skipped",
+          "assembly": "success",
+          "installed_and_relocated_consumers": "skipped",
+          "historical_replay": "success",
+          "asset_verifications": [
+            "qualification.json",
+            "release-notes.md",
+            "robot-lab-0.3.1.zip",
+            "support-matrix.json",
+            "xplat-platform-0.6.0.tar.gz",
+            "xplat-sdk-0.6.0.tar.gz",
+            "xplat-v0.6.0-verification.zip",
+            "xplat-v0.6.0.spdx.json",
+            "xplat_engine-0.6.0-py3-none-any.whl",
+            "xplat_engine-0.6.0.tar.gz"
+          ]
+        }
+      },
+      "comparison": {
+        "id": 150553625589,
+        "runner": 1000032006,
+        "outcome": "success",
+        "builder_outputs": {
+          "FIRST_STATUS": "success",
+          "SECOND_STATUS": "success",
+          "FIRST": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2",
+          "SECOND": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2",
+          "SUMS_FIRST": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+          "SUMS_SECOND": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+          "REVISION_FIRST": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+          "REVISION_SECOND": "fc3668c76d79129deacf6ce9d80987643ebdab3a"
+        },
+        "builders": {
+          "format": "xplat-independent-rebuild-v1",
+          "repository": "X-Gen-Lab/xplat",
+          "source_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+          "workflow_run_id": "48948703667",
+          "builders": {
+            "first": {
+              "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+              "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+            },
+            "second": {
+              "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+              "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+            }
+          }
+        }
+      },
+      "issues": {
+        "SUP-02": "PASS",
+        "REC-RUNNER-CHECKOUT": "PASS",
+        "REC-HOSTED-NATIVE-INPUT-DRIFT": "PASS",
+        "REC-CI-NATIVE-PYTHON-LOADER": "PASS"
+      }
+    }
+  },
+  "execution_identity": {
+    "job_ids": 14,
+    "distinct_github_runner_ids": 14,
+    "native_jobs": 8,
+    "attempt_per_run": 1,
+    "source_identity_negative_tests": 8,
+    "raw_receipt_validation": "经 REST、GitHub 插件和作业日志三方核对。逐一按实际 ZIP 复验摘要、记录、清单哈希、模型结果、构建 IR 与源输入。错误修订均被拒。独立 runner ID 不用于证明物理主机一定不同。"
+  },
+  "stage_results": {
+    "SUP-02": "逐个验证两条隔离链的原生运行 ID、runner、上传名称、工件 ID 与 SHA-256，再核对各自重建作业准确下载本链的两件工件。两链的作业与原生工件编号均互异。只针对复用同一执行结果的历史触发条件。4a 第一链下载后未完成整包组装。",
+    "REC-RUNNER-CHECKOUT": "两修订的四个重建作业均先设定检出目录，再检查 Git HEAD 与 GITHUB_SHA，Identify the checked-out revision 成功。compare 日志分别记录了相同修订的两个实际输出。",
+    "REC-HOSTED-NATIVE-INPUT-DRIFT": "同修订双链 Zephyr 原生证据逐字节一致，7 个有序头目录指纹、工具链及归档记录相同。独立复核 Git 输入、锁、构建 IR 与 ELF 摘要。结论限固定的 Ubuntu 环境，不把本地 Debian 的原始目录当作托管同环境。",
+    "REC-CI-NATIVE-PYTHON-LOADER": "八次作业均在各自非特权离线阶段完成实际仿真和重定位，工具锁均为 CPython 3.12.16。核对固定装载路径、缓存挂载、模型退出及目标观测。未额外取得运行时动态加载跟踪。"
+  },
+  "consumer_receipts": {
+    "artifacts": {
+      "4a91357": {
+        "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+        "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+        "epoch": 1797055572,
+        "wheel_members": 491,
+        "git_payload": 486,
+        "source_inventory_sha256": "75b74db49d6ae838a6c4423800df64b0b4dff8224c47ede75937874d2cc5873c",
+        "platform_members": 390,
+        "consumer_manifest": {
+          "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+          "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117"
+        },
+        "both_matched": true
+      },
+      "fc3668c": {
+        "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+        "tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+        "epoch": 1797060546,
+        "wheel_members": 491,
+        "git_payload": 486,
+        "source_inventory_sha256": "75b74db49d6ae838a6c4423800df64b0b4dff8224c47ede75937874d2cc5873c",
+        "platform_members": 390,
+        "consumer_manifest": {
+          "xplat_engine-0.6.0-py3-none-any.whl": "e81e5410187e8aae206d9af854886cb4d163039892e89821449eba2a48f77f0d",
+          "xplat-platform-0.6.0.tar.gz": "25b24d6062c0f22d92fe7cc31db2f77a7c5fe1df785e8b58f40d3adf5d2000b4"
+        },
+        "both_matched": true
+      }
+    },
+    "scope": "两提交各以 Git 时间构造 Platform Bundle。仅更新本地冻结 wheel 的 ZIP 成员时间并重压缩，逐一核对两提交中的实际源码和数据。两个时间各自精确重现对应托管回执。未把两个容器摘要视为同一身份，未据此证明其余发行工件。"
+  },
+  "cross_revision_comparison": {
+    "esp32s3-idf": {
+      "same_artifact_inventory": true,
+      "same_consumer_assets": false,
+      "divergent_files": [
+        "consumers.sha256",
+        "receipt.json"
+      ],
+      "same_header_roots": true
+    },
+    "zephyr-native": {
+      "same_artifact_inventory": true,
+      "same_consumer_assets": false,
+      "divergent_files": [
+        "consumers.sha256",
+        "receipt.json"
+      ],
+      "same_header_roots": true
+    }
+  },
+  "gdb": {
+    "severity": "P1",
+    "scope": "CI 更正",
+    "original_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "original_workflow_status": "FAIL",
+    "fixed_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+    "fixed_workflow_status": "PASS",
+    "original_problem": "首轮重建容器缺少 GDB，404 项中跳过 1 项，严格发现器退出 1，比较未生成最终双构建回执。",
+    "verification": "补丁只在首轮工具列表加入 gdb 并补注释，测试和零跳过条件不变。托管安装、原用例、完整回归、双重建及比较均通过。"
+  },
+  "determination": {
+    "historical_trigger_conditions": "PASS",
+    "internal_d15_for_scoped_delivery": "PASS",
+    "internal_definition_of_done_technical_opinion": "PASS",
+    "program_only_hosted_workflow": "FAIL",
+    "ci_fix_hosted_workflow": "PASS",
+    "stage_receipt": false,
+    "release_signoff": false,
+    "risk_accepted": false,
+    "physical_runs": 0,
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED",
+    "public_release": "BLOCKED",
+    "public_distribution": "BLOCKED"
+  },
+  "technical_opinion": "在分开标识和交付两项内容的前提下，原程序与原本地双冷构建仍绑定 4a91357，CI 配置修复和通过的托管双重建绑定 fc3668c。四项历史缺陷均已从各自触发点获得证据，额外发现的 GDB 缺口已修复回归。在上述组合范围内，结合已审查的另 17 条技术条件，独立技术意见支持内部工程 DoD。d506572 的旧结论保持原文。任何后续合并内容、工件和回执应按其自身修订重新核对。",
+  "limits": [
+    "原 4a91357 托管工作流失败，不存在该运行的双重建汇总。仅补丁提交通过本次托管双重建。两个历史记录的最终状态与本次不同。",
+    "两条链为独立 GitHub Actions runner。各原生 ZIP 内含回执、锁、计划和测量，镜像为登记摘要。未从手动工作流取回全部固件、完整软件发行归档或外部组合清单，不能只依赖该 ZIP 重算最终汇总。",
+    "旧 S3 IDF 5.4.2 的日志仍有 ESP_ROM_ELF_DIR 未设置诊断。模型成功不构成 ROM 调试或实板资格。托管原生工作流覆盖旧 S3 和 Zephyr，九款 IDF 5.5.6 的真实矩阵证据见单独 4a91357 原始记录。",
+    "不据此声明跨宿主整包一致、后继修订资格、公开分发、受保护分支审批、HIL、生产或风险接受。SUP-04、SUP-05、SUP-07 属于其他边界。"
+  ],
+  "evidence": {
+    "raw_archive_sha256": {
+      "4a91357": {
+        "native-second-esp32s3-idf": "8fe4b0984810717d8cbbb2296543f6a43b6779828cee6de5dadd9df0fee673c0",
+        "native-first-esp32s3-idf": "0a8f473a3f0cdf2772d9294c0c72bc6c6bcd2c5c239721110c56da211e0d520c",
+        "native-second-zephyr-native": "4785f412c498a47dff0a7ac770d50da420c80f34b1331f521170dd8a697c35b4",
+        "native-first-zephyr-native": "be06f39bbbb4fbdd4c6dcacbfec2f39998ef2f091ec832fe1699af9839f5c0c5"
+      },
+      "fc3668c": {
+        "xplat-independent-rebuild": "e7bf60285e6a00be003cdb0ce6f4d378f71acbeade1b189880b0c63b4e920ed9",
+        "native-first-esp32s3-idf": "365bf15451972f94b2a33951a90022bfe885fd17453594c551e863640ecc2ec9",
+        "native-second-esp32s3-idf": "e35b07aeeb73f5d44cec990fbfdb25273b868b843f05b3e596366478af48d1ea",
+        "native-first-zephyr-native": "d44401813dcd1155702a3f45349217fad3e46388a7a9f95907f8258ddea86393",
+        "native-second-zephyr-native": "51d1ec0df4693021244fe6d913b58f978b12ca61190db0c0d91505241065378c"
+      }
+    },
+    "reviewer_observations": [
+      "native-audit.json",
+      "consumer-time.json",
+      "ledger-before.json"
+    ],
+    "job_logs": "job-<id>.json 保留通过 GitHub 插件独立读取的作业原始行号和相关节选，不含完整日志。",
+    "trail": {
+      "4a91357": [
+        {
+          "at": "2026-12-12 07:47:01 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:48:13 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:49:18 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:50:23 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:51:28 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 5
+        },
+        {
+          "at": "2026-12-12 07:52:33 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:53:38 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:54:43 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:55:48 UTC",
+          "state": "completed",
+          "outcome": "failure",
+          "jobs": 7
+        },
+        {
+          "at": "2026-12-12 07:56:53 UTC",
+          "state": "completed",
+          "outcome": "failure",
+          "jobs": 7
+        },
+        {
+          "at": "2026-12-12 07:57:58 UTC",
+          "state": "completed",
+          "outcome": "failure",
+          "jobs": 7
+        }
+      ],
+      "fc3668c": [
+        {
+          "at": "2026-12-12 07:47:01 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:48:13 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:49:18 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:50:23 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 4
+        },
+        {
+          "at": "2026-12-12 07:51:28 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 5
+        },
+        {
+          "at": "2026-12-12 07:52:33 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 5
+        },
+        {
+          "at": "2026-12-12 07:53:38 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:54:43 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:55:48 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:56:53 UTC",
+          "state": "in_progress",
+          "outcome": null,
+          "jobs": 6
+        },
+        {
+          "at": "2026-12-12 07:57:58 UTC",
+          "state": "completed",
+          "outcome": "success",
+          "jobs": 7
+        }
+      ]
+    }
+  },
+  "replay": {
+    "environment": "在 4a91357 的干净检出执行，Git 对象需包含 fc3668c 和 d506572。使用独立工作副本。归档中包含九份原始 ZIP、两路独立状态和日志选段。consumer_check.py 另需原始 Debian 交付的 release 目录。",
+    "commands": [
+      "python3 -B engineering/governance/governance.py validate --revision d506572ff1ca8946d0b9bb949a150ff0e1be90f8",
+      "python3 -B \"$review/review_native.py\" final \"$review/raw\"",
+      "python3 -B \"$review/consumer_check.py\" \"$release\"",
+      "python3 -B \"$review/hosted_outcome.py\" \"$review/raw\""
+    ],
+    "optional_readback": "collect_rest.py final 在验证分支仍存在且回执尚未过期时可独立复读公开 metadata。重新采集到单独副本，以免覆盖本次记录。"
+  }
+}

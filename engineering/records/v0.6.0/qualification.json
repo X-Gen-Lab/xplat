@@ -3,7 +3,7 @@
   "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
   "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
   "branch": "feat/v06-integration",
-  "scope": "仅限冻结对象和明确测试范围的内部软件技术证据。目标行与本文件共享提交和树，每行给出板卡修订、SDK、工具链、配置、工件与测试证据。模型项只选择实际执行的行，构建行的运行状态单独保留。",
+  "scope": "仅限冻结对象和明确测试范围的内部软件技术证据。目标行与本文件共享提交和树，每行给出板卡修订、SDK、工具链、配置、工件与测试证据。模型项只选择实际执行的行，构建行的运行状态单独保留。 另列 CI 复验提交、作业及构建链，原始目标行不转用到该修订。",
   "rows": {
     "location": "repository",
     "path": "engineering/records/v0.6.0/target-evidence.json",
@@ -126,6 +126,11 @@
           "location": "repository",
           "path": "engineering/records/v0.6.0/core-verification.json",
           "sha256": "1c6be41b97dd99098577969f44c2284c858eed0a58db9a158a261b2c1b3505bf"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -199,6 +204,11 @@
           "path": "records/target-evidence.json",
           "sha256": "2fd6a09649ab86df32105059f98e62a318c33ce0c94f4910cd97069d0eb42b9d",
           "bytes": 109007
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -311,6 +321,11 @@
           "path": "records/device-report.json",
           "sha256": "1e501c40586bf3deb783648855f73f8d7d6dc6ee735d6366200b272446b451fe",
           "bytes": 43102
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -497,7 +512,7 @@
       "name": "Reproducibility",
       "scope": "独立可复现构建",
       "status": "PASS",
-      "reason": "同机独立构建，仅涵盖原八目标、网关矩阵、六镜像产品和独立 IDF 示例列出的确定性输出。",
+      "reason": "原程序在同机独立目录完成既定范围冷构建。另在 fc3668c 的两条托管链对原八目标、组合及历史重放逐项复核，固定 Ubuntu 本地两套组装摘要一致。",
       "rows": [
         "gateway/esp32-idf",
         "gateway/esp32c2-idf",
@@ -548,6 +563,11 @@
           "path": "records/archive-checks.json",
           "sha256": "27c857e399eb881b74206c09334d84826476cc4c4c8481dd1b4c6784396c2d30",
           "bytes": 6691
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -633,6 +653,11 @@
           "path": "records/archive-checks.json",
           "sha256": "27c857e399eb881b74206c09334d84826476cc4c4c8481dd1b4c6784396c2d30",
           "bytes": 6691
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     },
@@ -685,7 +710,7 @@
         {
           "location": "repository",
           "path": "engineering/governance/iteration.json",
-          "sha256": "4f5a680bb3e7544342feb7b2846c7ba7f606e2b35c05f48294d2c8fe1a71d5b6"
+          "sha256": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5"
         },
         {
           "location": "handoff",
@@ -806,7 +831,7 @@
       "name": "Release",
       "scope": "正式发行资格",
       "status": "BLOCKED",
-      "reason": "未取得托管复验、主线保护、权利决定及发布经理签收。远端未写入。",
+      "reason": "已获两个验证分支的公开运行授权。主线保护、再分发权利、依赖风险处置和发布经理签收仍欠缺。",
       "rows": [
         "family/esp32-idf",
         "family/esp32c2-idf",
@@ -863,7 +888,12 @@
         {
           "location": "repository",
           "path": "engineering/governance/iteration.json",
-          "sha256": "4f5a680bb3e7544342feb7b2846c7ba7f606e2b35c05f48294d2c8fe1a71d5b6"
+          "sha256": "6954fcce73ddc515361d53268bd1ea08a9c4ea938a96bfacc98f4b5962e776d5"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/ci/verification.json",
+          "sha256": "072b997d3e263b85b6a7ef42d35903490d44230bdabeac5dfcd3135ba84798d5"
         }
       ]
     }
@@ -871,10 +901,25 @@
   "physical_runs": 0,
   "public_release_authorized": false,
   "formal_promotion": "BLOCKED",
-  "independent_qualification_review": "BLOCKED",
+  "independent_qualification_review": "PASS_COMBINED_INTERNAL_SCOPE",
   "review_reference": {
     "location": "repository",
     "path": "engineering/records/v0.6.0/review-final.json",
     "sha256": "84af1ba4081661641d1f15da51fbb316b3309a78bd8015baf67dc62bfcb5d203"
-  }
+  },
+  "ci_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "prior_handoff": "d506572ff1ca8946d0b9bb949a150ff0e1be90f8",
+  "ci_review": [
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/review-hosted.json",
+      "sha256": "3275bb69a8b91e58891c4780c247886da32620380e9bec4158cc03e2c98fedc6"
+    },
+    {
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/ci/qa-hosted.json",
+      "sha256": "380ce521bccaf288b141d80a8eb9d50bf0c4500232c833e4262e88fa09e173f0"
+    }
+  ]
 }

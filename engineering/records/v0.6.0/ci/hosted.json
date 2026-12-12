@@ -1,0 +1,317 @@
+{
+  "sources": {
+    "4a913579b24ca08a1663abb23e5df4807a7373dd": {
+      "conclusion": "failure",
+      "created_at": "2026-12-12T07:46:15Z",
+      "event": "workflow_dispatch",
+      "head_branch": "ci/v06-4a91357",
+      "head_sha": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523",
+      "id": 48948701523,
+      "name": "Independent firmware rebuild",
+      "path": ".github/workflows/reproducibility.yml",
+      "repository": "X-Gen-Lab/xplat",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-12T07:54:55Z",
+      "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+      "push_checks": [
+        "https://github.com/X-Gen-Lab/xplat/actions/runs/48948689791",
+        "https://github.com/X-Gen-Lab/xplat/actions/runs/48948689785"
+      ],
+      "native": {
+        "esp32s3-idf": {
+          "record_sha256": {
+            "platform.lock": "844afc705e0dfd28c5a62909571674daa9fe7cfc61be8a7c4131666db9d43790",
+            "build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+            "receipt.json": "27ddcdfca1dfd488e073ab4ef94220eae49dd1c434560baa9a9fd218f539c709",
+            "resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+            "test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2"
+          },
+          "artifacts": {
+            "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+            "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+            "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+            "build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+            "composition.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+            "flash-plan.json": "770205454fccc8126c1d29e98143ca46b9aa0389b043c2bdf009f8bbacd33c17",
+            "flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+            "link.map": "b594ccb82e4ef3d9421265fd195201c9edac1a05235aa77bb151693305e21c47",
+            "manifest.json": "f88eda704c9fca7ce9eb88ae3e9ec7d0d9761e8174cd94f164103414ba11b831",
+            "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "platform.lock": "844afc705e0dfd28c5a62909571674daa9fe7cfc61be8a7c4131666db9d43790",
+            "resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+            "sdkconfig": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+            "test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2"
+          },
+          "consumers": {
+            "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+            "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117"
+          }
+        },
+        "zephyr-native": {
+          "record_sha256": {
+            "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+            "platform.lock": "560817ea9255444187131ea2e3afa02f11cdc232c84d1668e04d75b31bf9875e",
+            "receipt.json": "1206229d66a454a0c382a0b02ad28dd1746370943f9e6cc680c346228d45a811",
+            "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+            "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          },
+          "artifacts": {
+            "app.elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+            "composition.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+            "link.map": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+            "manifest.json": "1fdfe40a55db33e8e49cf64a15774541e408e23d920f4e8e3f18e2fffeefd25f",
+            "platform.lock": "560817ea9255444187131ea2e3afa02f11cdc232c84d1668e04d75b31bf9875e",
+            "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+            "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          },
+          "consumers": {
+            "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+            "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117"
+          }
+        }
+      },
+      "jobs": [
+        {
+          "name": "first / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+          "id": 150550549513,
+          "runner_id": 1000031997,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150550549513"
+        },
+        {
+          "name": "second / native / replay (zephyr, zephyr, zephyr-native)",
+          "id": 150550549701,
+          "runner_id": 1000031998,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150550549701"
+        },
+        {
+          "name": "first / native / replay (zephyr, zephyr, zephyr-native)",
+          "id": 150550549796,
+          "runner_id": 1000032000,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150550549796"
+        },
+        {
+          "name": "second / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+          "id": 150550549815,
+          "runner_id": 1000031999,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150550549815"
+        },
+        {
+          "name": "second / rebuild",
+          "id": 150551716657,
+          "runner_id": 1000032001,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150551716657"
+        },
+        {
+          "name": "first / rebuild",
+          "id": 150552104952,
+          "runner_id": 1000032003,
+          "conclusion": "failure",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150552104952"
+        },
+        {
+          "name": "Compare independent firmware locks and bytes",
+          "id": 150552906539,
+          "runner_id": 1000032005,
+          "conclusion": "failure",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523/job/150552906539"
+        }
+      ],
+      "logged_counts": [
+        404
+      ],
+      "strict_counts": [
+        404
+      ]
+    },
+    "fc3668c76d79129deacf6ce9d80987643ebdab3a": {
+      "conclusion": "success",
+      "created_at": "2026-12-12T07:46:17Z",
+      "event": "workflow_dispatch",
+      "head_branch": "ci/v06-fc3668c",
+      "head_sha": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667",
+      "id": 48948703667,
+      "name": "Independent firmware rebuild",
+      "path": ".github/workflows/reproducibility.yml",
+      "repository": "X-Gen-Lab/xplat",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-12T07:57:38Z",
+      "tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+      "push_checks": [
+        "https://github.com/X-Gen-Lab/xplat/actions/runs/48948689446",
+        "https://github.com/X-Gen-Lab/xplat/actions/runs/48948689467"
+      ],
+      "native": {
+        "esp32s3-idf": {
+          "record_sha256": {
+            "build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+            "platform.lock": "844afc705e0dfd28c5a62909571674daa9fe7cfc61be8a7c4131666db9d43790",
+            "receipt.json": "5114b0eee0fd102ea712bc8a8b9a018d8db81622b6ecd6a295be517fe8220c80",
+            "resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+            "test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2"
+          },
+          "artifacts": {
+            "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+            "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+            "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+            "build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+            "composition.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+            "flash-plan.json": "770205454fccc8126c1d29e98143ca46b9aa0389b043c2bdf009f8bbacd33c17",
+            "flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+            "link.map": "b594ccb82e4ef3d9421265fd195201c9edac1a05235aa77bb151693305e21c47",
+            "manifest.json": "f88eda704c9fca7ce9eb88ae3e9ec7d0d9761e8174cd94f164103414ba11b831",
+            "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "platform.lock": "844afc705e0dfd28c5a62909571674daa9fe7cfc61be8a7c4131666db9d43790",
+            "resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+            "sdkconfig": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+            "test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2"
+          },
+          "consumers": {
+            "xplat_engine-0.6.0-py3-none-any.whl": "e81e5410187e8aae206d9af854886cb4d163039892e89821449eba2a48f77f0d",
+            "xplat-platform-0.6.0.tar.gz": "25b24d6062c0f22d92fe7cc31db2f77a7c5fe1df785e8b58f40d3adf5d2000b4"
+          }
+        },
+        "zephyr-native": {
+          "record_sha256": {
+            "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+            "platform.lock": "560817ea9255444187131ea2e3afa02f11cdc232c84d1668e04d75b31bf9875e",
+            "receipt.json": "55949529545bbae3c3d5931531a47215452ddf958cd1818a0f013f75729d8db5",
+            "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+            "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          },
+          "artifacts": {
+            "app.elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+            "composition.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+            "link.map": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+            "manifest.json": "1fdfe40a55db33e8e49cf64a15774541e408e23d920f4e8e3f18e2fffeefd25f",
+            "platform.lock": "560817ea9255444187131ea2e3afa02f11cdc232c84d1668e04d75b31bf9875e",
+            "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+            "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+          },
+          "consumers": {
+            "xplat_engine-0.6.0-py3-none-any.whl": "e81e5410187e8aae206d9af854886cb4d163039892e89821449eba2a48f77f0d",
+            "xplat-platform-0.6.0.tar.gz": "25b24d6062c0f22d92fe7cc31db2f77a7c5fe1df785e8b58f40d3adf5d2000b4"
+          }
+        }
+      },
+      "jobs": [
+        {
+          "name": "second / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+          "id": 150550544837,
+          "runner_id": 1000031993,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150550544837"
+        },
+        {
+          "name": "second / native / replay (zephyr, zephyr, zephyr-native)",
+          "id": 150550545108,
+          "runner_id": 1000031994,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150550545108"
+        },
+        {
+          "name": "first / native / replay (zephyr, zephyr, zephyr-native)",
+          "id": 150550545127,
+          "runner_id": 1000031995,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150550545127"
+        },
+        {
+          "name": "first / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+          "id": 150550545213,
+          "runner_id": 1000031996,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150550545213"
+        },
+        {
+          "name": "second / rebuild",
+          "id": 150551752354,
+          "runner_id": 1000032002,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150551752354"
+        },
+        {
+          "name": "first / rebuild",
+          "id": 150552366332,
+          "runner_id": 1000032004,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150552366332"
+        },
+        {
+          "name": "Compare independent firmware locks and bytes",
+          "id": 150553625589,
+          "runner_id": 1000032006,
+          "conclusion": "success",
+          "html_url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667/job/150553625589"
+        }
+      ],
+      "logged_counts": [
+        404,
+        7,
+        62,
+        15,
+        13,
+        27,
+        3,
+        15,
+        6,
+        7,
+        7,
+        3
+      ],
+      "strict_counts": [
+        404,
+        7,
+        62
+      ],
+      "independent": {
+        "source_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+        "run_id": 48948703667,
+        "hosted_jobs": 7,
+        "archive_count": 5,
+        "source": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667",
+        "matched_outputs": {
+          "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+          "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+        },
+        "native": {
+          "esp32s3-idf": {
+            "artifacts": 14,
+            "sdk": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+            "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+            "python": "Python 3.12.16",
+            "model": "esp32s3",
+            "elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+            "config": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+            "lock": "844afc705e0dfd28c5a62909571674daa9fe7cfc61be8a7c4131666db9d43790"
+          },
+          "zephyr-native": {
+            "artifacts": 8,
+            "sdk": "413b789deb391d3a37d06b463288a5fe765ee57e",
+            "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "python": "Python 3.12.16",
+            "model": "zephyr-native-sim",
+            "elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+            "config": "646aa370938db913a664227fb914124f584696a555c3f1a8d0b6b058bab11232",
+            "lock": "560817ea9255444187131ea2e3afa02f11cdc232c84d1668e04d75b31bf9875e"
+          }
+        },
+        "scope": "Evidence for the requested commit only. No release or procurement authority."
+      }
+    }
+  },
+  "native_payloads": "identical cross-revision inventory",
+  "decision": "passed comparison for fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "release_authority": false,
+  "physical_runs": 0
+}

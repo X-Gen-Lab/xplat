@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "kind": "independent-hosted-technical-qa",
+  "actor": "qa",
+  "agent": "Codex /root/qa",
+  "role": "independent_qa",
+  "observed_utc": "2026-12-12T07:59:41.445309+00:00",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "ci_fix": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+  "ci_tree": "ded34e02ef92e1692999a4495bbc4171267c06fc",
+  "repository": "X-Gen-Lab/xplat",
+  "qualification_scope": "internal engineering evidence only",
+  "stage_receipt": false,
+  "release_signoff": false,
+  "risk_acceptance": false,
+  "physical_runs": 0,
+  "remote_writes_by_qa": 0,
+  "hosted_runs_started_by_qa": 0,
+  "sources": {
+    "original_qa_sha256": "f8c499c3daa7b43822bf145bfa95116a88ce69575ab5f8c1ff8cc1291fafca48",
+    "acceptance_commit": "7ddad841c44dff59e3c38ee892c18da1b1d73833",
+    "acceptance_sha256": "bb42d1282132bab9bf4bde2f96687872bb953b518ac4b0da4b3ae5957ec7432a",
+    "prior_qa_supplement_sha256": "50ef5d19fb8c55fef751551bd5eeac8af8a37015a48d50817ae17747098b2286",
+    "method": "独立从 GitHub REST 读取运行、作业、ZIP 摘要与运行次数，通过 GitHub 连接器读取作业日志。校验架构方下载的 9 个原始 ZIP，按两个实际 Git 检出分别加载仓库回执消费器。日志只保留所需原文行，API 元数据保存筛选字段和响应字节摘要。"
+  },
+  "runs": [
+    {
+      "sha": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+      "run_id": 48948701523,
+      "url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948701523",
+      "outcome": "FAIL",
+      "reason": "四个原生模型与第二构建器通过。第一构建器在 404 项严格回归中跳过唯一一项 GDB 失败管道测试，因缺少 GDB 退出 1。该构建器未组装，最终比较失败，无成功双构建证明。",
+      "failed_job": 150552104952,
+      "failed_comparison": 150552906539
+    },
+    {
+      "sha": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+      "run_id": 48948703667,
+      "url": "https://github.com/X-Gen-Lab/xplat/actions/runs/48948703667",
+      "outcome": "PASS",
+      "jobs_passed": 7,
+      "strict_tests": [
+        404,
+        7,
+        62
+      ],
+      "skipped": 0,
+      "details": "实际安装 Ubuntu GDB 15.1，原跳过项执行通过。两组各自下载和使用本组的两个原生回执，完成组装、七目标历史重演并取得相等清单。首组另行通过安装与重定位。",
+      "comparison": {
+        "id": 150553625589,
+        "conclusion": "success",
+        "receipt": {
+          "format": "xplat-independent-rebuild-v1",
+          "repository": "X-Gen-Lab/xplat",
+          "source_revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+          "workflow_run_id": "48948703667",
+          "builders": {
+            "first": {
+              "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+              "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+            },
+            "second": {
+              "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+              "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+            }
+          }
+        },
+        "sha256": "e7bf60285e6a00be003cdb0ce6f4d378f71acbeade1b189880b0c63b4e920ed9",
+        "artifact_id": 16606740217,
+        "as_4a91357": "independent build provenance mismatch"
+      }
+    }
+  ],
+  "controls": {
+    "native_jobs": 8,
+    "distinct_runner_ids": 8,
+    "native_zips": 8,
+    "independent_checks": "8 份回执各按受测 Git 源文件及 SDK 核对，S3 每份 24 个输入、14 项输出，Zephyr 每份 17 个输入、8 项输出。两版固件输出相同，来源回执和首组消费者摘要不同。补丁版原生 ZIP 中全部成员均与本地离线模型记录一致。两分支的 Host 和文档推送检查合计四项全过。",
+    "negative_cases": "仓库消费器每份拒绝错误修订、旧回执、旧版载荷混入、错目标载荷混入。另按 GitHub API 和原始日志拒绝跨运行和跨构建器来源混用。三项双构建来源反例覆盖旧证明、错误运行、将补丁证明套在旧版。正确证明和补丁工件组合止于缺少后续审批提交。",
+    "local_builder": "仅把架构方本地 Ubuntu second 用于此次资产核对。独立重建 SPDX，逐项核实 11 份文件、75 项原八目标输出，并复算两个托管清单摘要。未将另外一套本地流程计入本次资产复验。",
+    "local_comparison": {
+      "builders": [
+        "second"
+      ],
+      "count": 1,
+      "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+      "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2",
+      "checked": {
+        "files_per_set": 11,
+        "targets": 8,
+        "outputs": 75,
+        "historical": 7,
+        "historic_artifacts": 19
+      },
+      "comparisons": {
+        "SPDX": true,
+        "inventory_recomputed": true,
+        "exact_cold_set_equality": null,
+        "hosted_expected": true,
+        "positive_approval": false
+      }
+    },
+    "spdx_counts": {
+      "files": 1517,
+      "packages": 167,
+      "relationships": 1813
+    },
+    "limits": "GitHub 的 runner ID 无法证明物理宿主相互独立。托管作业未上传完整发行资产，资产复核使用同修订本地结果与托管两份受信摘要。另一个模拟实验把 .git 交给外部用户后克隆失败，托管原始工作区路径校验和实际历史克隆已成功，未扩大到任意目录所有权。"
+  },
+  "issues": [
+    {
+      "id": "SUP-02",
+      "assessment": "PASS",
+      "basis": "补丁两条托管构建各有独立原生作业。下载日志的 4 个工件编号、摘要逐一匹配上传日志和 API，比较证明包含两个相等结果。旧版两组独立下载亦有记录，未完成双组装。"
+    },
+    {
+      "id": "REC-RUNNER-CHECKOUT",
+      "assessment": "PASS",
+      "basis": "两个修订的四个托管构建作业均完成 Git 提交识别，补丁的两个构建器完成真实检出、组装与历史重演。"
+    },
+    {
+      "id": "REC-HOSTED-NATIVE-INPUT-DRIFT",
+      "assessment": "PASS",
+      "basis": "分别比对每个修订两组 Zephyr 的头目录、配置、平台锁、全部输出及原始观测，结果均一致，故意引入的外部头文件均被拒绝。"
+    },
+    {
+      "id": "REC-CI-NATIVE-PYTHON-LOADER",
+      "assessment": "PASS",
+      "basis": "8 个托管作业均以离线低权限环境运行已锁定的 Python 3.12.16。libpython3.12.so.1.0 有真实摘要，逐项匹配两套依赖版本 61 项及 41 项，模型均启动并成功。"
+    }
+  ],
+  "gdb_fix": {
+    "original": "FAIL",
+    "patch": "PASS",
+    "evidence": [
+      "job-lines/150552104952.json",
+      "job-lines/150552366332.json"
+    ],
+    "delta": "唯一变更是在 rebuild-first 的安装清单增加 gdb 和说明，未改用例、工程实现或严格门。"
+  },
+  "decision": {
+    "frozen_only": "FAIL_HOSTED_STRICT_GATE",
+    "D15": "PASS_COMBINED_INTERNAL_SCOPE",
+    "internal_engineering_dod": "PASS_COMBINED_INTERNAL_SCOPE",
+    "definition_of_done_items": 18,
+    "reason": "沿用既有冻结源的 17 项实测与范围，补充本次四项历史 P1 云端复验和 GDB 单一修复。按用户内部完成定义，对 4a91357 工程交付与 fc3668c 托管修复组合，18 项内部条件均有证据。此意见须与两份独立结果及原始失败一同保留，不能把成功改记到 4a91357，不能把旧版工件改标新 SHA。后续集成记录与 Git 签收需另行检查。",
+    "software_qualified": false,
+    "release": "BLOCKED",
+    "physical_hil": "BLOCKED",
+    "production": "BLOCKED",
+    "public_distribution": "BLOCKED",
+    "limits": "仅为本地与托管证据的独立技术判断。未批准分发权利、生产、主线治理或剩余风险，未代签整版或工作包。"
+  },
+  "commands": [
+    "python3 -I -B read-api.py",
+    "python3 -I -B read-push.py",
+    "python3 -I -B native-consumer.py 4a91357 hosted",
+    "python3 -I -B native-consumer.py fc3668c hosted",
+    "python3 -I -B native-consumer.py fc3668c local",
+    "python3 -I -B bind-native.py",
+    "python3 -I -B bind-builders.py",
+    "python3 -I -B local-assets.py second --compare-hosted",
+    "python3 -I -B assess-local.py second",
+    "python3 -I -B report.py"
+  ],
+  "replay": "工作区复验脚本依赖原始检出、作业记录和离线构建路径。可移植的 verify-offline.py 接收独立 QA ZIP、外部可信 SHA-256、含两份短提交子目录及 9 个原始 ZIP 的路径，只读验证记录与原件。",
+  "evidence_sha256": {
+    "4a91357-hosted.json": "805a33a4df1356f1d411033b04fb6956d9e153fee544bc760d2e28be882783f7",
+    "api/4a91357/20261212T074836Z.json": "f12ba6b334db154f0ff8e976973bdb6c4b0e6894b93baf92980e2d2e6f19715a",
+    "api/4a91357/20261212T075058Z.json": "e3586681cf3e00cde2d95672ba2588d56fd6076ab9587a8c95ea2c8f64daed78",
+    "api/4a91357/20261212T075328Z.json": "89ef8824d866c36889ae96839360a8eb25d707534effebc764b52da3659197f6",
+    "api/4a91357/20261212T075751Z.json": "73a42b231e830e67791de6a5d514b7d144d17acaf4118f650a969fd41ab902e3",
+    "api/fc3668c/20261212T074836Z.json": "515073252c4d049e0cb88909e4bfa5b74812da0a4957f13decfbe391caea4223",
+    "api/fc3668c/20261212T075058Z.json": "50e23b70757d5dc5435b928a6f23f6331dfe1a14d34fb2f01866643db4510c8d",
+    "api/fc3668c/20261212T075328Z.json": "ab29dc6c5cf299ae033de601088ef839490cd9d519296117196fa4ee6a6a8bc1",
+    "api/fc3668c/20261212T075751Z.json": "8df95f6f21fc09c29a902250f32c177a34b01d9dfa15a8fd06f7bec7f2d7b656",
+    "assess-local.py": "9332e713c2bdce0dfe6d24414c2d6724ec3dcbfcfbbdbb60dc6c693b38d98b3e",
+    "bind-builders.py": "4bb933cbd338453dbbd1440d4296fb47eaa35ece55d1255f8fb8f7b38f3d5ee0",
+    "bind-native.py": "b2c52f4abefa626a27cf8bb2fa8427a8376e4ee6a1caa2d671dff43eb2b2e299",
+    "builder-bindings.json": "7f9d5a737c2406820ba797ca827622af21f5a9f85507ed6e23fca86cfb037ed6",
+    "context/d15-qa.json": "50ef5d19fb8c55fef751551bd5eeac8af8a37015a48d50817ae17747098b2286",
+    "context/fc3668c.patch": "440fb1e91543630640e27b0d79ded8b6ef104dbf0ea4a99c3472039e6605e705",
+    "context/ownership-repro.log": "66dc49112f29cb0d9836b747c787f745b86c89a4fb10e365711766c6aa3cb747",
+    "fc3668c-hosted.json": "ee4e6442496036c1a4ababee0657c4a65facee270a7e15e49741b28268f71b46",
+    "fc3668c-local.json": "ab379c93ff2fa81ffd20b65f8a10bd0a49d1e09406999d0d339e6bb86b532db2",
+    "fc3668c-second-assets.json": "044f93a97a9a5cb560a7f62d3395279aa0ac32b7ea75e075e6b99e3b89f4cc9c",
+    "hosted-builders-fc3668c.json": "dca5c435e4eea48697c4e87a7f0d2a85291b8eedf64277616e20a0403e2f5f11",
+    "job-lines/150550544837.json": "7e03a04916673d8133fdc29e78be57380069fc060597733bc951155254f5116f",
+    "job-lines/150550545108.json": "08a2fd58bed9855f65ea01cb095dc3494a6adbeee3bbe62d4735544c5c0f180d",
+    "job-lines/150550545127.json": "85a93bfa3abf849c1daa240c01371b690ba9c34f4176858b41d2df11ac115e5f",
+    "job-lines/150550545213.json": "345339ad22900a7b0c7cf8dbe560a07a69887ac60452cbb254b62aadd4440f0c",
+    "job-lines/150550549513.json": "a870d9158fd47a1a1aa44405779c824b120c64ead8d033a3d5287a44e91074c5",
+    "job-lines/150550549701.json": "0c7b54a15ff412d00aea07ba49da4393a45b4d69bd8061173917287740a79f39",
+    "job-lines/150550549796.json": "1b7bf8bad9c0eab514db16d97ac9261e09d80240b6842ef48da2729e4f5096a2",
+    "job-lines/150550549815.json": "2f95863900c18e36de2f99c642c50407a14c6b0da3fe20b042340a1617a316b6",
+    "job-lines/150551716657.json": "25a51d4e6afd9015629b08097803fb6eefa7d9ba6ce9cd2ad8b803cb61adb43b",
+    "job-lines/150551752354.json": "2f31bd46df3511b84b4fa58d6918f495d2f19c1a5d451d778e30ad1fb5c87008",
+    "job-lines/150552104952.json": "7e773b9d743d58edaeb9ebf336fc9081bd9d2c55174e1f7fece8e843c84c1852",
+    "job-lines/150552366332.json": "0229f069f0ca0c5d67537f33b389daac074eb3f545a4992ccfb5fd037c94f104",
+    "job-lines/150552906539.json": "775b2c43e78b17150d4de04d063daab92f688f1d7302163ddb20b93379e77cd1",
+    "job-lines/150553625589.json": "531b1d9f14962320f7f103150022e68f61d4f639d5d01f958ada701691592c9b",
+    "local-assets.py": "138cc4e799d6922f3331dd2f266e7e244d18f14e9ca32631076525b9f92ee14e",
+    "local-match.json": "d43f142d46811aaacd8aec6416f895dfed3e041ca82f481ef45fe840267d8675",
+    "local-second/assets/SHA256SUMS": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+    "local-second/inventory.txt": "b50b172b21c6b1bc346653a30933d162023c76704040094f2720e0cc2e2781fa",
+    "local-second/output": "c14e554558b3791eac252f0e0e29540e5426a082ca62ee49878da0a716a503ed",
+    "local-second/replay.json": "f12644a28fafb826043801e0dedcd4ce6ad138a2580054faf7305faf095d9bd5",
+    "native-bindings.json": "efd5953d883f2f776845ae08e7ce51c09e97e45483c4fec66cba6dd1b86dcd7d",
+    "native-consumer.py": "1b26b7d3ad940df4a3cef59a5363ff3f946c80080ddeccafaf744cae21bd147d",
+    "poll/20261212T074744Z.json": "0831d42f448f28a06cf4b86cf39564aa5b9c5bc76c2e0cab892e41e9f80dcc5d",
+    "poll/20261212T074943Z.json": "1afc8d658d312f7ba8b7e7f944d8fe5c122e3da761cc5dabbe6682bb6d6721c1",
+    "poll/20261212T075056Z.json": "fae6fdbd9c82ebe6fe2a9a807dd614a447d9afde968b8181a244205c0438ecf1",
+    "poll/20261212T075222Z.json": "44f9bdf578373a8d73b2f5d31a1f5b83082197e5f74e7663874ea50c02013ae1",
+    "poll/20261212T075324Z.json": "3720141ca10e6522f3119b2e2395150b592cca7f6fc8032ec05bb52d7500b371",
+    "poll/20261212T075426Z.json": "796d5fb7988dd680d8900d0965d74c088ea5f3f710062b3ddd3b07afc7e2422c",
+    "poll/20261212T075532Z.json": "f5f507b0f279c2d220bf3accb067e126be34cfe2659af9e19314ba521308b7ec",
+    "poll/20261212T075637Z.json": "32fec328f4d784812df45c0d386a9be7a18b8613a865aa9d99df562a075e279d",
+    "poll/20261212T075742Z.json": "57a26c357fe95fbcd22bfb892a19b19cb9a0f8ce206a59622d10fdd1db46eb48",
+    "push.json": "2b63118ac4e938da1db0a8562a1529439129d26833611a9abca1b6a62a215d79",
+    "read-api.py": "ac9a5a661d24c4ac966fdf41a943b2857e7c141f8682378d5ca295b2ba548e84",
+    "read-push.py": "f831ee437e4bd980b59bd4cddab6a24e95854fb97efea1e7a234051ccdacc4d7",
+    "report.py": "a8cbe55d23189519ce2c9f718393a86cf41ff4afd4d1f7d91355a9242487d83d",
+    "verify-offline.py": "be95da4745aa3f42fc295ba63c23fab9dbc8de38de2c72c94dde2edb71550750"
+  }
+}

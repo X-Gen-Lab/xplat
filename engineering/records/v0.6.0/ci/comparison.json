@@ -1,0 +1,480 @@
+{
+  "first": {
+    "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+    "source_date_epoch": 1797060546,
+    "assets": {
+      "qualification.json": "dd19258c79d78cb9afa6321fda1f28043c82fcf0b58f407cbccb113d83bea401",
+      "release-notes.md": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c",
+      "robot-lab-0.3.1.zip": "6263b74db2a129e198e8dad4867e422d39cfcb0654fd0d8329405ec99659e3b1",
+      "support-matrix.json": "37ee4ede80f9711703bff4277901c034e074be6cd9904cbd1e837a55ad1ec212",
+      "xplat-platform-0.6.0.tar.gz": "25b24d6062c0f22d92fe7cc31db2f77a7c5fe1df785e8b58f40d3adf5d2000b4",
+      "xplat-sdk-0.6.0.tar.gz": "5e7ddd7b7703aa517d7ec467b7babd7bf8d5bf0526b8004a50a904c1c8387683",
+      "xplat-v0.6.0-verification.zip": "d626fc8bc2948c2b5ca4ced0fe5a25dd56fa942100e32ff1e7183136dfd8eb1a",
+      "xplat-v0.6.0.spdx.json": "020f90ffa6e1dcfe1e0bc066830471a69539c7c5656db09bbf79527a4ebba903",
+      "xplat_engine-0.6.0-py3-none-any.whl": "e81e5410187e8aae206d9af854886cb4d163039892e89821449eba2a48f77f0d",
+      "xplat_engine-0.6.0.tar.gz": "80cf5cdd79e01426d689568d5bc672e275010c57dffa2e703a95254a84bb1cc5"
+    },
+    "manifest": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+    "spdx": {
+      "packages": 167,
+      "files": 1517,
+      "reconstructed": true
+    },
+    "chain": {
+      "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+      "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+    }
+  },
+  "second": {
+    "revision": "fc3668c76d79129deacf6ce9d80987643ebdab3a",
+    "source_date_epoch": 1797060546,
+    "assets": {
+      "qualification.json": "dd19258c79d78cb9afa6321fda1f28043c82fcf0b58f407cbccb113d83bea401",
+      "release-notes.md": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c",
+      "robot-lab-0.3.1.zip": "6263b74db2a129e198e8dad4867e422d39cfcb0654fd0d8329405ec99659e3b1",
+      "support-matrix.json": "37ee4ede80f9711703bff4277901c034e074be6cd9904cbd1e837a55ad1ec212",
+      "xplat-platform-0.6.0.tar.gz": "25b24d6062c0f22d92fe7cc31db2f77a7c5fe1df785e8b58f40d3adf5d2000b4",
+      "xplat-sdk-0.6.0.tar.gz": "5e7ddd7b7703aa517d7ec467b7babd7bf8d5bf0526b8004a50a904c1c8387683",
+      "xplat-v0.6.0-verification.zip": "d626fc8bc2948c2b5ca4ced0fe5a25dd56fa942100e32ff1e7183136dfd8eb1a",
+      "xplat-v0.6.0.spdx.json": "020f90ffa6e1dcfe1e0bc066830471a69539c7c5656db09bbf79527a4ebba903",
+      "xplat_engine-0.6.0-py3-none-any.whl": "e81e5410187e8aae206d9af854886cb4d163039892e89821449eba2a48f77f0d",
+      "xplat_engine-0.6.0.tar.gz": "80cf5cdd79e01426d689568d5bc672e275010c57dffa2e703a95254a84bb1cc5"
+    },
+    "manifest": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+    "spdx": {
+      "packages": 167,
+      "files": 1517,
+      "reconstructed": true
+    },
+    "chain": {
+      "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+      "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+    }
+  },
+  "original": {
+    "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "source_date_epoch": 1797055572,
+    "assets": {
+      "qualification.json": "0fae142043747ef270ce015b9428c6d4dba589ee979318cc23f3ff863f2b5543",
+      "release-notes.md": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c",
+      "robot-lab-0.3.1.zip": "5061028d91c3a5ea4004fd59095ffb844dd40c0ace2b3c2b9c0bc17b4184b8ee",
+      "support-matrix.json": "db667f214b8055da7e3fd6a80339aea09a2a7661a92ce8175cf5948e23cc72fa",
+      "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+      "xplat-sdk-0.6.0.tar.gz": "ebd2164f4642b2858eb1e35e33ddb2166d87e6849e87a44ca4e9ef54878f34d7",
+      "xplat-v0.6.0-verification.zip": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+      "xplat-v0.6.0.spdx.json": "d0a99021db1d2524ab61486e70df05fa09089fb41b4604ac4df7f27d90e0c828",
+      "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+      "xplat_engine-0.6.0.tar.gz": "082d1d40843e39f0bd7935902516111da34259dc5aa155287aa4ba0da3f173fb"
+    },
+    "manifest": "e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1",
+    "spdx": {
+      "packages": 168,
+      "files": 1517,
+      "reconstructed": true
+    }
+  },
+  "frozen_ubuntu_second": {
+    "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "source_date_epoch": 1797055572,
+    "assets": {
+      "qualification.json": "172c0908bc6c88dee452a21d2965080fba04db9da0f73e02ef2d90b3e0be269b",
+      "release-notes.md": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c",
+      "robot-lab-0.3.1.zip": "6263b74db2a129e198e8dad4867e422d39cfcb0654fd0d8329405ec99659e3b1",
+      "support-matrix.json": "b49be084ee9af8ef2a096b5ae54af505308494711352662bc8910542d052bf5c",
+      "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+      "xplat-sdk-0.6.0.tar.gz": "ebd2164f4642b2858eb1e35e33ddb2166d87e6849e87a44ca4e9ef54878f34d7",
+      "xplat-v0.6.0-verification.zip": "5dccda8cd8aa5cb86a8bba65335a5a5cc6a58d117f2a3e34a942dc0c1f3e583d",
+      "xplat-v0.6.0.spdx.json": "eba547cd645e416894340988edd2fd2a9bea3b52c464ff38bffddc314a2c3690",
+      "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+      "xplat_engine-0.6.0.tar.gz": "082d1d40843e39f0bd7935902516111da34259dc5aa155287aa4ba0da3f173fb"
+    },
+    "manifest": "2e23b9e90a51e086cdedf8615d8999ca61b196b0fc900e04f0b7344a70003a41",
+    "spdx": {
+      "packages": 167,
+      "files": 1517,
+      "reconstructed": true
+    },
+    "chain": {
+      "sha256sums_sha256": "2e23b9e90a51e086cdedf8615d8999ca61b196b0fc900e04f0b7344a70003a41",
+      "inventory_sha256": "bc4f8a1b7475c5308408157d088e6c3b75b28ede7a4a7688966f2dd2bfadd776"
+    }
+  },
+  "identical_whole_assets_across_environments": [
+    "release-notes.md"
+  ],
+  "compared_archive_members": {
+    "toolchain_change_same_source": {
+      "xplat-platform-0.6.0.tar.gz": {
+        "count": 390,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": true,
+        "member_differences": []
+      },
+      "xplat-sdk-0.6.0.tar.gz": {
+        "count": 44,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": true,
+        "member_differences": []
+      },
+      "xplat_engine-0.6.0.tar.gz": {
+        "count": 493,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": true,
+        "member_differences": []
+      },
+      "xplat_engine-0.6.0-py3-none-any.whl": {
+        "count": 491,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": true,
+        "member_differences": []
+      },
+      "robot-lab-0.3.1.zip": {
+        "count": 47,
+        "same_member_names_and_content": false,
+        "archive_bytes_equal": false,
+        "member_differences": [
+          "images/controller-app/app.bin",
+          "images/controller-app/app.elf",
+          "images/controller-app/link.map",
+          "images/controller-app/manifest.json",
+          "images/controller-app/platform.lock",
+          "images/controller-app/resources.json",
+          "images/controller-app/test-result.json",
+          "images/io-app/app.bin",
+          "images/io-app/app.elf",
+          "images/io-app/link.map",
+          "images/io-app/manifest.json",
+          "images/io-app/platform.lock",
+          "images/io-app/resources.json",
+          "images/remote-app/app.elf",
+          "images/remote-app/app.hex",
+          "images/remote-app/link.map",
+          "images/remote-app/manifest.json",
+          "images/remote-app/platform.lock",
+          "images/remote-app/resources.json",
+          "images/remote-app/test-result.json",
+          "images/sensor-check/app.ihx",
+          "images/sensor-check/link.map",
+          "images/sensor-check/manifest.json",
+          "images/sensor-check/memory.mem",
+          "images/sensor-check/platform.lock",
+          "images/sensor-check/resources.json",
+          "images/sensor-check/test-result.json",
+          "inventory.json",
+          "product.lock"
+        ]
+      }
+    },
+    "ci_change_same_toolchain": {
+      "xplat-platform-0.6.0.tar.gz": {
+        "count": 390,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": false,
+        "member_differences": []
+      },
+      "xplat-sdk-0.6.0.tar.gz": {
+        "count": 44,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": false,
+        "member_differences": []
+      },
+      "xplat_engine-0.6.0.tar.gz": {
+        "count": 493,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": false,
+        "member_differences": []
+      },
+      "xplat_engine-0.6.0-py3-none-any.whl": {
+        "count": 491,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": false,
+        "member_differences": []
+      },
+      "robot-lab-0.3.1.zip": {
+        "count": 47,
+        "same_member_names_and_content": true,
+        "archive_bytes_equal": true,
+        "member_differences": []
+      }
+    }
+  },
+  "robot_tools": {
+    "initial": {
+      "images/controller-app/platform.lock": {
+        "compiler": {
+          "sha256": "9b369e040fa0889790fc1aaf673ed3099436f360cd022265f8e7c97d61ed00ec",
+          "version": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119"
+        },
+        "executor": {
+          "command": "renode",
+          "sha256": "09261a4b5ab9c5d63d590da68fd3c61a73031b6acf8874dc7de3b2c1a6a3b717"
+        }
+      },
+      "images/io-app/platform.lock": {
+        "compiler": {
+          "sha256": "9b369e040fa0889790fc1aaf673ed3099436f360cd022265f8e7c97d61ed00ec",
+          "version": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119"
+        },
+        "executor": {
+          "command": "renode",
+          "sha256": "09261a4b5ab9c5d63d590da68fd3c61a73031b6acf8874dc7de3b2c1a6a3b717"
+        }
+      },
+      "images/remote-app/platform.lock": {
+        "compiler": {
+          "sha256": "311363766aebdb0a08fbdbf098381df7d01aaafd174ccfa852ba4b0f4dbe2efa",
+          "version": "avr-gcc (GCC) 14.2.0"
+        },
+        "executor": {
+          "cc": {
+            "command": "cc",
+            "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+          },
+          "headers": {
+            "avr/avr_mcu_section.h": "c1c117a570ba04da48cd17310b73ef6baa6777f249d50fc215d13640750ddccc",
+            "avr_acomp.h": "7e51441e9f76f010aa3eda8edb9ce48422c44ec57faf7bb67350cbf5ef5c5369",
+            "avr_adc.h": "e7eb90424d174d69daa672fb32e5d7d5f8b36a0991a5331c577f17bb6d8d1a7b",
+            "avr_bitbang.h": "a8f37c9191af90cd0e136571112b96ecffd503c0c6f685b2a014844b195543e1",
+            "avr_eeprom.h": "570f633d23dc1efe234856c3fec3008c646529dbdac8c41e8365dec8c3382bec",
+            "avr_extint.h": "6858cc3fcd7f4863e8d0bd09f5b9f3d6e8c67e86ae1b2763cd205caca1907e88",
+            "avr_flash.h": "f497a999d41c2d529e6bb5ce205dc3b3f392d67783b1ae5ad0977269c12ca13e",
+            "avr_ioport.h": "106bce92b52d4abaa2bda1f0a8bf0af9c7a4422c37e68055ba919d54c2030566",
+            "avr_lin.h": "1115c135731a16ca27a9dd3c61eab12119c60bbd22d05c19ef9dc2307322472b",
+            "avr_spi.h": "d90ba48b8d041f1e1ce7aa5d53baabdae97b5d6af3dfd08e9a3d357c5267d4ec",
+            "avr_timer.h": "f884edfb8efc77a4a837c64092e75bcd1a92902a90a9e076749c9fca1d1bf1be",
+            "avr_twi.h": "76f459a74a5d8acf92f9530edf88cf5706134b8639c39531b99da27393cd60fa",
+            "avr_uart.h": "07eb6bd76ed9fc45468bb5b7451cbf2fed80409f9bd00547221c27ccb5f4f119",
+            "avr_usb.h": "da0674043c1d0fdefc569858a629768ab43ebc6be97818234b89052f53baf947",
+            "avr_watchdog.h": "76b72a7595b4b18aea57621d88a60ba145f8be78aab88f38b933a39ad8abe6c6",
+            "fifo_declare.h": "99ca703c1db1174ced8bf3b115bdd2c9ad04dfa6a650a5bbe5bed1a102fe98cb",
+            "parts/ac_input.h": "eb228aa73d11a99c117727558a8adb0d69d4c0c4594049105b12978645b8c1b7",
+            "parts/button.h": "90c0ce65aa56a1f7ddb94f9d4dcab99f9b55a2b831d925a07de7bf72fb1e31cd",
+            "parts/ds1338_virt.h": "2b58423c3b4ffeb96894104abee9374c0f45d7fb95afdfa274d51dc76da40496",
+            "parts/hc595.h": "841f78ae9f69abd8356e52ba0a63e5584421e6825394e77ef09f3e2968ae708b",
+            "parts/hd44780.h": "999c60125b490b07d5f111f22dd6cd7bb1d11ed6683d0d71ad152db9e53e5099",
+            "parts/hd44780_glut.h": "2352378009da57d9bc8940171db26ebf113c1e94d7f602f65f65b8115a374713",
+            "parts/i2c_eeprom.h": "a9a3b3d714c31df789f0a1cc53f6215b4fb41cadc6c7482c10e7d7f5bc36f82c",
+            "parts/lcd_font.h": "cd1a83e36b09374247d00fedfaa28a0fe77286b1e14aae2d57386eb1fb46dbfc",
+            "parts/ssd1306_glut.h": "6594afad5255a9fa851b415aeffdf46392d5dbf0ca2f8ad0ded931629ab5b997",
+            "parts/ssd1306_virt.h": "e591869690b1d4ce004f8834294c6187f5762c665fbcbc0dfafd73fef780d9b0",
+            "parts/uart_pty.h": "1297660c8db5a53ad3d1e99e89f5327eb29b7b33578248a5adab2d9abf9fe41e",
+            "parts/uart_udp.h": "172f19bfeb8b08c2d16bcf35c1e8fcac4da4e57c48306ceeb1dc907316766f96",
+            "parts/vhci_usb.h": "e4df90a00cd74c797913e4a0b35fa7577e0e1576416de3bac46205c9e576fd37",
+            "sim_avr.h": "60b6e0095617e1767460a23b82d5324a0a64392b3d5d078e52c6f919fc38ed7d",
+            "sim_avr_types.h": "c7b0c26a8683235b131297fd466733dbc98dfb83404b0e15a082d9fa1444cede",
+            "sim_cmds.h": "1d2360e0a1af71f28434d29eebe9f5381164d67c9d7865582637bb76b911061b",
+            "sim_core.h": "68b94d59de310283f7ad325c1b742011b02dac19d4be3595be16a8798bc73136",
+            "sim_core_config.h": "f178b7414190fedbd2467717d89dfe8a042cec0c1f5951239dd8ec56714926e9",
+            "sim_core_decl.h": "506b134245dc38bedec329df66f7b4ccb2bcd3e196e9c537d8d37a0e546034c2",
+            "sim_cycle_timers.h": "32028ad28902bea3603ab7191b8dcc9dee96d974ef57f7209c46299b71f73f2e",
+            "sim_elf.h": "6fe0a3c0e70a15f5c859e31843088a55975ff9a657797b80420d05ce97da5c3a",
+            "sim_gdb.h": "b8b8dcf173f3100d1b0ca7296729c81dfc189244d62566bd99a38307eb62dc5e",
+            "sim_hex.h": "47409499ea45487dd2754f7b388f0e3b136959726925cbfc1f83d132ca0893d6",
+            "sim_interrupts.h": "fd125e489e2a448bcb32032b4bc8bfc11cc58c4e9e3e9059424f00e43fdad1df",
+            "sim_io.h": "0ebcc19632d244b9889e6d8438db1c2970b58e7d3288470befe7a9676fca2438",
+            "sim_irq.h": "ff998093cc888035c3b11e4a92008cf69fd49546f783e376e8d0f02d7b210c17",
+            "sim_network.h": "05f3d312d40023d9a38f80a02faf17c56b143e39c626eebfc63fbd613021a61e",
+            "sim_regbit.h": "87fbf93f0475f8f79f8359fc22f08e271761c7cb124c97da47f6d3a20a14af01",
+            "sim_time.h": "8e6b5ec4950d93b44a8edd2b4548b6730adb851dbbbb0aa35aa2f5a20928c1d0",
+            "sim_utils.h": "65f7886e9f3adbc0874c46c706a8e59f6c7be0ddc6677b06c6570cabaa962e85",
+            "sim_vcd_file.h": "c602b76612494bfa8f990149d4523dc04c850d37745f4698f0f33e1b2e045013"
+          },
+          "libsimavr_sha256": "002f381767ed8dd1712c1bea0d8c12ac649a1b0222ef17901585589b54ddf7fc"
+        }
+      },
+      "images/sensor-check/platform.lock": {
+        "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+        "executor": {
+          "command": "ucsim_51",
+          "sha256": "90916688bfadbf42446a73d31ce91383d46045963544ac02085e1caa4a1f8ce1"
+        }
+      }
+    },
+    "control": {
+      "images/controller-app/platform.lock": {
+        "compiler": {
+          "sha256": "38fc178604a84beb10f9adb8ea243bd5e0475a9e6e31c9270f53e2fcaa79ec59",
+          "version": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+        },
+        "executor": {
+          "command": "renode",
+          "sha256": "09261a4b5ab9c5d63d590da68fd3c61a73031b6acf8874dc7de3b2c1a6a3b717"
+        }
+      },
+      "images/io-app/platform.lock": {
+        "compiler": {
+          "sha256": "38fc178604a84beb10f9adb8ea243bd5e0475a9e6e31c9270f53e2fcaa79ec59",
+          "version": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+        },
+        "executor": {
+          "command": "renode",
+          "sha256": "09261a4b5ab9c5d63d590da68fd3c61a73031b6acf8874dc7de3b2c1a6a3b717"
+        }
+      },
+      "images/remote-app/platform.lock": {
+        "compiler": {
+          "sha256": "119d3beaee499186dfa045b57801501e1e907132a6e3b5a0ccb64544b5eda095",
+          "version": "avr-gcc (GCC) 7.3.0"
+        },
+        "executor": {
+          "cc": {
+            "command": "cc",
+            "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+          },
+          "headers": {
+            "avr/avr_mcu_section.h": "c1c117a570ba04da48cd17310b73ef6baa6777f249d50fc215d13640750ddccc",
+            "avr_acomp.h": "7e51441e9f76f010aa3eda8edb9ce48422c44ec57faf7bb67350cbf5ef5c5369",
+            "avr_adc.h": "e7eb90424d174d69daa672fb32e5d7d5f8b36a0991a5331c577f17bb6d8d1a7b",
+            "avr_bitbang.h": "a8f37c9191af90cd0e136571112b96ecffd503c0c6f685b2a014844b195543e1",
+            "avr_eeprom.h": "570f633d23dc1efe234856c3fec3008c646529dbdac8c41e8365dec8c3382bec",
+            "avr_extint.h": "6858cc3fcd7f4863e8d0bd09f5b9f3d6e8c67e86ae1b2763cd205caca1907e88",
+            "avr_flash.h": "f497a999d41c2d529e6bb5ce205dc3b3f392d67783b1ae5ad0977269c12ca13e",
+            "avr_ioport.h": "106bce92b52d4abaa2bda1f0a8bf0af9c7a4422c37e68055ba919d54c2030566",
+            "avr_lin.h": "1115c135731a16ca27a9dd3c61eab12119c60bbd22d05c19ef9dc2307322472b",
+            "avr_spi.h": "d90ba48b8d041f1e1ce7aa5d53baabdae97b5d6af3dfd08e9a3d357c5267d4ec",
+            "avr_timer.h": "f884edfb8efc77a4a837c64092e75bcd1a92902a90a9e076749c9fca1d1bf1be",
+            "avr_twi.h": "76f459a74a5d8acf92f9530edf88cf5706134b8639c39531b99da27393cd60fa",
+            "avr_uart.h": "07eb6bd76ed9fc45468bb5b7451cbf2fed80409f9bd00547221c27ccb5f4f119",
+            "avr_usb.h": "da0674043c1d0fdefc569858a629768ab43ebc6be97818234b89052f53baf947",
+            "avr_watchdog.h": "76b72a7595b4b18aea57621d88a60ba145f8be78aab88f38b933a39ad8abe6c6",
+            "fifo_declare.h": "99ca703c1db1174ced8bf3b115bdd2c9ad04dfa6a650a5bbe5bed1a102fe98cb",
+            "parts/ac_input.h": "eb228aa73d11a99c117727558a8adb0d69d4c0c4594049105b12978645b8c1b7",
+            "parts/button.h": "90c0ce65aa56a1f7ddb94f9d4dcab99f9b55a2b831d925a07de7bf72fb1e31cd",
+            "parts/ds1338_virt.h": "2b58423c3b4ffeb96894104abee9374c0f45d7fb95afdfa274d51dc76da40496",
+            "parts/hc595.h": "841f78ae9f69abd8356e52ba0a63e5584421e6825394e77ef09f3e2968ae708b",
+            "parts/hd44780.h": "999c60125b490b07d5f111f22dd6cd7bb1d11ed6683d0d71ad152db9e53e5099",
+            "parts/hd44780_glut.h": "2352378009da57d9bc8940171db26ebf113c1e94d7f602f65f65b8115a374713",
+            "parts/i2c_eeprom.h": "a9a3b3d714c31df789f0a1cc53f6215b4fb41cadc6c7482c10e7d7f5bc36f82c",
+            "parts/lcd_font.h": "cd1a83e36b09374247d00fedfaa28a0fe77286b1e14aae2d57386eb1fb46dbfc",
+            "parts/ssd1306_glut.h": "6594afad5255a9fa851b415aeffdf46392d5dbf0ca2f8ad0ded931629ab5b997",
+            "parts/ssd1306_virt.h": "e591869690b1d4ce004f8834294c6187f5762c665fbcbc0dfafd73fef780d9b0",
+            "parts/uart_pty.h": "1297660c8db5a53ad3d1e99e89f5327eb29b7b33578248a5adab2d9abf9fe41e",
+            "parts/uart_udp.h": "172f19bfeb8b08c2d16bcf35c1e8fcac4da4e57c48306ceeb1dc907316766f96",
+            "parts/vhci_usb.h": "e4df90a00cd74c797913e4a0b35fa7577e0e1576416de3bac46205c9e576fd37",
+            "sim_avr.h": "60b6e0095617e1767460a23b82d5324a0a64392b3d5d078e52c6f919fc38ed7d",
+            "sim_avr_types.h": "c7b0c26a8683235b131297fd466733dbc98dfb83404b0e15a082d9fa1444cede",
+            "sim_cmds.h": "1d2360e0a1af71f28434d29eebe9f5381164d67c9d7865582637bb76b911061b",
+            "sim_core.h": "68b94d59de310283f7ad325c1b742011b02dac19d4be3595be16a8798bc73136",
+            "sim_core_config.h": "f178b7414190fedbd2467717d89dfe8a042cec0c1f5951239dd8ec56714926e9",
+            "sim_core_decl.h": "506b134245dc38bedec329df66f7b4ccb2bcd3e196e9c537d8d37a0e546034c2",
+            "sim_cycle_timers.h": "32028ad28902bea3603ab7191b8dcc9dee96d974ef57f7209c46299b71f73f2e",
+            "sim_elf.h": "6fe0a3c0e70a15f5c859e31843088a55975ff9a657797b80420d05ce97da5c3a",
+            "sim_gdb.h": "b8b8dcf173f3100d1b0ca7296729c81dfc189244d62566bd99a38307eb62dc5e",
+            "sim_hex.h": "47409499ea45487dd2754f7b388f0e3b136959726925cbfc1f83d132ca0893d6",
+            "sim_interrupts.h": "fd125e489e2a448bcb32032b4bc8bfc11cc58c4e9e3e9059424f00e43fdad1df",
+            "sim_io.h": "0ebcc19632d244b9889e6d8438db1c2970b58e7d3288470befe7a9676fca2438",
+            "sim_irq.h": "ff998093cc888035c3b11e4a92008cf69fd49546f783e376e8d0f02d7b210c17",
+            "sim_network.h": "05f3d312d40023d9a38f80a02faf17c56b143e39c626eebfc63fbd613021a61e",
+            "sim_regbit.h": "87fbf93f0475f8f79f8359fc22f08e271761c7cb124c97da47f6d3a20a14af01",
+            "sim_time.h": "8e6b5ec4950d93b44a8edd2b4548b6730adb851dbbbb0aa35aa2f5a20928c1d0",
+            "sim_utils.h": "65f7886e9f3adbc0874c46c706a8e59f6c7be0ddc6677b06c6570cabaa962e85",
+            "sim_vcd_file.h": "c602b76612494bfa8f990149d4523dc04c850d37745f4698f0f33e1b2e045013"
+          },
+          "libsimavr_sha256": "62eaad619b6c6ce33aca27962aefcfc85aec1314ef48be86bbe60b5c49179a03"
+        }
+      },
+      "images/sensor-check/platform.lock": {
+        "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502 4.2.0 #13081 (Linux)",
+        "executor": {
+          "command": "s51",
+          "sha256": "a0e3d71bd21a407bfa802f834dd3bea190e7a6c86bd59cf540a8b2585af35b50"
+        }
+      }
+    },
+    "patched": {
+      "images/controller-app/platform.lock": {
+        "compiler": {
+          "sha256": "38fc178604a84beb10f9adb8ea243bd5e0475a9e6e31c9270f53e2fcaa79ec59",
+          "version": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+        },
+        "executor": {
+          "command": "renode",
+          "sha256": "09261a4b5ab9c5d63d590da68fd3c61a73031b6acf8874dc7de3b2c1a6a3b717"
+        }
+      },
+      "images/io-app/platform.lock": {
+        "compiler": {
+          "sha256": "38fc178604a84beb10f9adb8ea243bd5e0475a9e6e31c9270f53e2fcaa79ec59",
+          "version": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+        },
+        "executor": {
+          "command": "renode",
+          "sha256": "09261a4b5ab9c5d63d590da68fd3c61a73031b6acf8874dc7de3b2c1a6a3b717"
+        }
+      },
+      "images/remote-app/platform.lock": {
+        "compiler": {
+          "sha256": "119d3beaee499186dfa045b57801501e1e907132a6e3b5a0ccb64544b5eda095",
+          "version": "avr-gcc (GCC) 7.3.0"
+        },
+        "executor": {
+          "cc": {
+            "command": "cc",
+            "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+          },
+          "headers": {
+            "avr/avr_mcu_section.h": "c1c117a570ba04da48cd17310b73ef6baa6777f249d50fc215d13640750ddccc",
+            "avr_acomp.h": "7e51441e9f76f010aa3eda8edb9ce48422c44ec57faf7bb67350cbf5ef5c5369",
+            "avr_adc.h": "e7eb90424d174d69daa672fb32e5d7d5f8b36a0991a5331c577f17bb6d8d1a7b",
+            "avr_bitbang.h": "a8f37c9191af90cd0e136571112b96ecffd503c0c6f685b2a014844b195543e1",
+            "avr_eeprom.h": "570f633d23dc1efe234856c3fec3008c646529dbdac8c41e8365dec8c3382bec",
+            "avr_extint.h": "6858cc3fcd7f4863e8d0bd09f5b9f3d6e8c67e86ae1b2763cd205caca1907e88",
+            "avr_flash.h": "f497a999d41c2d529e6bb5ce205dc3b3f392d67783b1ae5ad0977269c12ca13e",
+            "avr_ioport.h": "106bce92b52d4abaa2bda1f0a8bf0af9c7a4422c37e68055ba919d54c2030566",
+            "avr_lin.h": "1115c135731a16ca27a9dd3c61eab12119c60bbd22d05c19ef9dc2307322472b",
+            "avr_spi.h": "d90ba48b8d041f1e1ce7aa5d53baabdae97b5d6af3dfd08e9a3d357c5267d4ec",
+            "avr_timer.h": "f884edfb8efc77a4a837c64092e75bcd1a92902a90a9e076749c9fca1d1bf1be",
+            "avr_twi.h": "76f459a74a5d8acf92f9530edf88cf5706134b8639c39531b99da27393cd60fa",
+            "avr_uart.h": "07eb6bd76ed9fc45468bb5b7451cbf2fed80409f9bd00547221c27ccb5f4f119",
+            "avr_usb.h": "da0674043c1d0fdefc569858a629768ab43ebc6be97818234b89052f53baf947",
+            "avr_watchdog.h": "76b72a7595b4b18aea57621d88a60ba145f8be78aab88f38b933a39ad8abe6c6",
+            "fifo_declare.h": "99ca703c1db1174ced8bf3b115bdd2c9ad04dfa6a650a5bbe5bed1a102fe98cb",
+            "parts/ac_input.h": "eb228aa73d11a99c117727558a8adb0d69d4c0c4594049105b12978645b8c1b7",
+            "parts/button.h": "90c0ce65aa56a1f7ddb94f9d4dcab99f9b55a2b831d925a07de7bf72fb1e31cd",
+            "parts/ds1338_virt.h": "2b58423c3b4ffeb96894104abee9374c0f45d7fb95afdfa274d51dc76da40496",
+            "parts/hc595.h": "841f78ae9f69abd8356e52ba0a63e5584421e6825394e77ef09f3e2968ae708b",
+            "parts/hd44780.h": "999c60125b490b07d5f111f22dd6cd7bb1d11ed6683d0d71ad152db9e53e5099",
+            "parts/hd44780_glut.h": "2352378009da57d9bc8940171db26ebf113c1e94d7f602f65f65b8115a374713",
+            "parts/i2c_eeprom.h": "a9a3b3d714c31df789f0a1cc53f6215b4fb41cadc6c7482c10e7d7f5bc36f82c",
+            "parts/lcd_font.h": "cd1a83e36b09374247d00fedfaa28a0fe77286b1e14aae2d57386eb1fb46dbfc",
+            "parts/ssd1306_glut.h": "6594afad5255a9fa851b415aeffdf46392d5dbf0ca2f8ad0ded931629ab5b997",
+            "parts/ssd1306_virt.h": "e591869690b1d4ce004f8834294c6187f5762c665fbcbc0dfafd73fef780d9b0",
+            "parts/uart_pty.h": "1297660c8db5a53ad3d1e99e89f5327eb29b7b33578248a5adab2d9abf9fe41e",
+            "parts/uart_udp.h": "172f19bfeb8b08c2d16bcf35c1e8fcac4da4e57c48306ceeb1dc907316766f96",
+            "parts/vhci_usb.h": "e4df90a00cd74c797913e4a0b35fa7577e0e1576416de3bac46205c9e576fd37",
+            "sim_avr.h": "60b6e0095617e1767460a23b82d5324a0a64392b3d5d078e52c6f919fc38ed7d",
+            "sim_avr_types.h": "c7b0c26a8683235b131297fd466733dbc98dfb83404b0e15a082d9fa1444cede",
+            "sim_cmds.h": "1d2360e0a1af71f28434d29eebe9f5381164d67c9d7865582637bb76b911061b",
+            "sim_core.h": "68b94d59de310283f7ad325c1b742011b02dac19d4be3595be16a8798bc73136",
+            "sim_core_config.h": "f178b7414190fedbd2467717d89dfe8a042cec0c1f5951239dd8ec56714926e9",
+            "sim_core_decl.h": "506b134245dc38bedec329df66f7b4ccb2bcd3e196e9c537d8d37a0e546034c2",
+            "sim_cycle_timers.h": "32028ad28902bea3603ab7191b8dcc9dee96d974ef57f7209c46299b71f73f2e",
+            "sim_elf.h": "6fe0a3c0e70a15f5c859e31843088a55975ff9a657797b80420d05ce97da5c3a",
+            "sim_gdb.h": "b8b8dcf173f3100d1b0ca7296729c81dfc189244d62566bd99a38307eb62dc5e",
+            "sim_hex.h": "47409499ea45487dd2754f7b388f0e3b136959726925cbfc1f83d132ca0893d6",
+            "sim_interrupts.h": "fd125e489e2a448bcb32032b4bc8bfc11cc58c4e9e3e9059424f00e43fdad1df",
+            "sim_io.h": "0ebcc19632d244b9889e6d8438db1c2970b58e7d3288470befe7a9676fca2438",
+            "sim_irq.h": "ff998093cc888035c3b11e4a92008cf69fd49546f783e376e8d0f02d7b210c17",
+            "sim_network.h": "05f3d312d40023d9a38f80a02faf17c56b143e39c626eebfc63fbd613021a61e",
+            "sim_regbit.h": "87fbf93f0475f8f79f8359fc22f08e271761c7cb124c97da47f6d3a20a14af01",
+            "sim_time.h": "8e6b5ec4950d93b44a8edd2b4548b6730adb851dbbbb0aa35aa2f5a20928c1d0",
+            "sim_utils.h": "65f7886e9f3adbc0874c46c706a8e59f6c7be0ddc6677b06c6570cabaa962e85",
+            "sim_vcd_file.h": "c602b76612494bfa8f990149d4523dc04c850d37745f4698f0f33e1b2e045013"
+          },
+          "libsimavr_sha256": "62eaad619b6c6ce33aca27962aefcfc85aec1314ef48be86bbe60b5c49179a03"
+        }
+      },
+      "images/sensor-check/platform.lock": {
+        "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502 4.2.0 #13081 (Linux)",
+        "executor": {
+          "command": "s51",
+          "sha256": "a0e3d71bd21a407bfa802f834dd3bea190e7a6c86bd59cf540a8b2585af35b50"
+        }
+      }
+    }
+  },
+  "hosted": {
+    "sha256sums_sha256": "158e034028c0e791cabd89e635d9348682e21d19085be090c4511244d22a7ee0",
+    "inventory_sha256": "da925e7783e1e721bb78d191f220ab96bf0dd04bb55af9da6b317faf37b554f2"
+  }
+}
