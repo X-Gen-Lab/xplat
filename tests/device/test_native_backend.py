@@ -230,6 +230,10 @@ class NativeBackendTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, f"native {name} changed"):
                         native.verify_inputs({}, stage, prepared, tools, {})
                     path.write_text(baseline)
+            inputs["toolchain_specs"] = {"specs/nano.specs": "before"}
+            with self.assertRaisesRegex(ValueError, "configuration inventory changed.*toolchain_specs"):
+                native.verify_inputs({}, stage, prepared, tools, {})
+            del inputs["toolchain_specs"]
             native.python_identity.return_value = {"python_distributions": {"sensor": "new bytes"}}
             with self.assertRaisesRegex(ValueError, "native Python dependencies changed"):
                 native.verify_inputs({}, stage, prepared, tools, {})

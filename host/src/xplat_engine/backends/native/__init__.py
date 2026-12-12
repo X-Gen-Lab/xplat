@@ -57,6 +57,8 @@ def verify_inputs(plan, stage, prepared, tools, env):
                                    config["framework"] == "esp-idf")
     if config["framework"] == "esp-idf":
         components.check_project(plan, stage)
+    configured = prepared.inputs.keys() - {"source_units", "source_commands_sha256", "source_date_epoch"}
+    require(configured == current.keys(), f"native configuration inventory changed: {sorted(configured ^ current.keys())}")
     for name, digest in current.items():
         require(digest == prepared.inputs[name], f"native {name} changed during build")
     roots = compiler_include_roots(tools, env)

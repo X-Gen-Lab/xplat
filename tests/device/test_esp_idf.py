@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from xplat_engine.backends.native import configured_units, native_env
+from xplat_engine.backends.native import configuration_inputs, configured_units, native_env
 from xplat_engine.backends.native.esp_idf import check_elf, target_toolchain, validate_isa
 
 
@@ -45,6 +45,32 @@ class EspIdfSelectionTests(unittest.TestCase):
         c3.write_bytes(s3.read_bytes())
         with self.assertRaisesRegex(ValueError, "disagrees"):
             target_toolchain(self.root, "esp32c3")
+
+    def test_generated_nano_specs_are_portable_and_content_bound(self):
+        def layout(root, content):
+            project = root / "native-project"
+            project.mkdir(parents=True)
+            (project / "sdkconfig").write_text("CONFIG_LIBC_NEWLIB_NANO_FORMAT=y\n")
+            build = root / "native-build"
+            specs = build / "specs/nano.specs"
+            specs.parent.mkdir(parents=True)
+            specs.write_text(content)
+            description = {"git_revision": "pinned", "project_version": "1.0.0", "target": "esp32c2"}
+            (build / "project_description.json").write_text(json.dumps(description))
+            flags = build / "toolchain"
+            flags.mkdir()
+            for name in ("cflags", "cxxflags", "asmflags"):
+                (flags / name).write_text("-march=rv32imc_zicsr_zifencei\n")
+            (flags / "ldflags").write_text(f'"--specs={specs}"\n-fno-rtti\n')
+            return configuration_inputs(build, project, self.root / "sdk", True)
+
+        from unittest.mock import patch
+        with patch("xplat_engine.backends.native.input_audit.cmake_inputs", return_value="same"):
+            first = layout(self.root / "first", "-lc_nano")
+            self.assertEqual(first, layout(self.root / "elsewhere", "-lc_nano"))
+            changed = layout(self.root / "changed", "-lc")
+            self.assertEqual(first["toolchain_responses"], changed["toolchain_responses"])
+            self.assertNotEqual(first["toolchain_specs"], changed["toolchain_specs"])
 
     def test_mixed_c_and_cpp_use_their_own_driver_and_declared_abi(self):
         tools = {"cc": self.root / "tool/bin/gcc", "cxx": self.root / "tool/bin/g++",
