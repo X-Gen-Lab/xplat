@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "app.bxcan",
+  "version": "1.0.0",
+  "sources": [
+    "app.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.can"
+  ],
+  "requires": {
+    "device.can": 1
+  },
+  "provides": {},
+  "uses": []
+}

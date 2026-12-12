@@ -29,3 +29,6 @@ class DeviceContracts(unittest.TestCase):
         self.exercise("motor", ["platform/contracts/device/motor",
                                 "platform/providers/device/g4-motor/include"],
                       "platform/providers/device/g4-motor/src/loop.c")
+
+    def test_can_frame_format_identifiers_and_exact_dlc(self):
+        self.exercise("can", ["platform/contracts/device/can"])

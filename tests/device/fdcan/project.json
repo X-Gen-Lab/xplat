@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "name": "fdcan-check",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "app.fdcan",
+  "manifests": [
+    "component.json",
+    "@xplat/platform/contracts/device/can/component.json",
+    "@xplat/platform/providers/device/fdcan-can/provider.json"
+  ],
+  "providers": {
+    "device.can": "fdcan.can"
+  },
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "steps": [
+          32,
+          3
+        ]
+      }
+    }
+  }
+}

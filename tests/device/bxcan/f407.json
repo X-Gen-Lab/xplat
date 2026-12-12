@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "name": "bxcan-check",
+  "target": "f407-cube",
+  "profile": "standard",
+  "application": "app.bxcan",
+  "manifests": [
+    "component.json",
+    "@xplat/platform/contracts/device/can/component.json",
+    "@xplat/platform/providers/device/bxcan-can/provider.json"
+  ],
+  "providers": {
+    "device.can": "bxcan.can"
+  }
+}
