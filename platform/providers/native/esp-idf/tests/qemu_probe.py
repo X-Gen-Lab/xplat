@@ -77,7 +77,7 @@ def replay(uart, vectors, observations):
             raise RuntimeError(f"unexpected trailing data or EOF {extra!r}")
 
 
-def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expected=None):
+def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expected=None, *, exchange=replay):
     good = bytes.fromhex("7e 03 61 62 63 82 ca 7e")
     bad = bytes.fromhex("7e 03 61 62 63 82 cb 7e")
     vectors = [{"id": "bad-abc-crc", "wire": bad.hex(), "payload": None},
@@ -123,7 +123,7 @@ def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expecte
                         raise RuntimeError(f"{machine} boot or output failed, expected {expected!r}\n{log[-2000:]}")
                     time.sleep(0.1)
                 if vectors:
-                    replay(uart, vectors, observations)
+                    exchange(uart, vectors, observations)
                 finish_model(process)
                 print(f"{machine} QEMU reached app_main, observed {len(observations)} cases")
             finally:
