@@ -1692,6 +1692,76 @@
         "path": "engineering/records/v0.6.0/verification-status.json",
         "id": "V06-CI-GDB"
       }
+    },
+    {
+      "id": "F14-R01",
+      "task": "V06-M9",
+      "severity": "P1",
+      "owner": "product",
+      "problem": "产品离线验包接受成员结构不完整或 IR 相互矛盾的归档。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
+    },
+    {
+      "id": "F14-R02",
+      "task": "V06-M4",
+      "severity": "P1",
+      "owner": "sdk",
+      "problem": "声明依赖后应用仍可越过私有 include 目录边界。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
+    },
+    {
+      "id": "F14-R03",
+      "task": "V06-M9",
+      "severity": "P1",
+      "owner": "product",
+      "problem": "早先成员在其他成员执行期间变更，产品仍提交测试资格。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
+    },
+    {
+      "id": "F15-ZIP",
+      "task": "V06-M8",
+      "severity": "P2",
+      "owner": "product",
+      "problem": "截断归档会直出 BadZipFile 堆栈。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
+    },
+    {
+      "id": "F03-SELECT",
+      "task": "V06-M2",
+      "severity": "P2",
+      "owner": "hardware",
+      "problem": "板级默认实现强制覆盖显式外部 Provider。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
+    },
+    {
+      "id": "F04-EDGES",
+      "task": "V06-M4",
+      "severity": "P1",
+      "owner": "sdk",
+      "problem": "托管锁的依赖范围或仓库身份改变后仍可通过解析。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
+    },
+    {
+      "id": "F02-RAM",
+      "task": "V06-M3",
+      "severity": "P2",
+      "owner": "architect",
+      "problem": "IDF 内存汇总遗漏 C5 主核 SRAM 和 P4 专用 RAM。",
+      "state": "REPRODUCED",
+      "observed_at": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+      "evidence": "engineering/records/v0.6.0/closure/gap-analysis.json"
     }
   ],
   "qualification_scope": {
