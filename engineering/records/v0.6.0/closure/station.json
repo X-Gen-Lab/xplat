@@ -1,0 +1,450 @@
+{
+  "authorizations": 0,
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "contracts": [
+    "test_device_checks_capacity_and_identity_before_vendor_write",
+    "test_execution_reprobes_native_inputs_and_requires_a_connection_marker",
+    "test_explicit_target_and_device_are_required_before_io",
+    "test_helper_and_included_openocd_scripts_are_operation_inputs",
+    "test_monitor_requires_open_and_rejects_disconnect_or_wrong_usb_serial",
+    "test_no_io_on_scope_drift_and_cancellation_has_a_receipt",
+    "test_port_lock_refuses_a_second_operator_and_recovers",
+    "test_real_gdb_refuses_failed_local_pipe_without_openocd_or_a_board",
+    "test_vendor_invocations_are_bound_to_chip_and_plan",
+    "test_climb_tty_class_interface_and_usb_device",
+    "test_missing_or_wrong_usb_interface_is_rejected",
+    "test_missing_serial_does_not_borrow_parent_hub_serial",
+    "test_rejects_real_pty_and_regular_file",
+    "test_rejects_stale_tty_mapping_and_malformed_interface",
+    "test_wrong_identity_fields_and_underspecified_pin"
+  ],
+  "future": [
+    {
+      "bytes": 6395,
+      "location": "candidate",
+      "path": "docs/guides/esp-station.md",
+      "sha256": "5fb6235cb210d3a5104efec073a5339233b899ac8c66162486e0257d7b59e70f"
+    },
+    {
+      "bytes": 6579,
+      "location": "candidate",
+      "path": "docs/engineering/serial-bench.md",
+      "sha256": "c028573657c210c1c136f427d6f4a2f50f0e8c53627e1e37c34747e3741457f0"
+    },
+    {
+      "bytes": 4935,
+      "location": "candidate",
+      "path": "engineering/scripts/serial_identity.py",
+      "sha256": "3811fcf05c403d6bbd1eec1b90df5d02d6bb0014d9d0ce588c9030c1b3a2c4c4"
+    },
+    {
+      "bytes": 12956,
+      "location": "candidate",
+      "path": "engineering/scripts/serial_capture.py",
+      "sha256": "2a7988a786c1bc69d4fd0bc6c9dea05dc7424cd48b07db35a9e409e92ea57879"
+    },
+    {
+      "bytes": 291,
+      "location": "candidate",
+      "path": "examples/bench/serial-fixture.template.json",
+      "sha256": "4dee5c9f3aa0eb4697f6c5ae7d73f7967f9ca28e13ad5f96a247297e3d369120"
+    }
+  ],
+  "hardware": "NOT_EVALUATED",
+  "physical_runs": 0,
+  "plans": [
+    {
+      "action": "flash",
+      "board": "esp32-devkitc",
+      "flash_plan_sha256": "25b150664f8ee0f7341bd4a53d823c66ef17cecd2e93279c06205e0fc35b5c37",
+      "operation": "2a9a570d225a3d9455b83da96497d0a9175adb91a40d94228c15c7ef80df2c8e",
+      "record": {
+        "bytes": 2243,
+        "location": "handoff",
+        "path": "checks/station/esp32-idf-flash.json",
+        "sha256": "666bf0664128c7f1a25d4ba6976c2ffe2bfcf962f5ab99e22c5443906aa13201"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-devkitc",
+      "flash_plan_sha256": "25b150664f8ee0f7341bd4a53d823c66ef17cecd2e93279c06205e0fc35b5c37",
+      "operation": "5683b56f679b7aa9729f740283301a175240e741a48cd0dc3e055c06da82dc98",
+      "record": {
+        "bytes": 2815,
+        "location": "handoff",
+        "path": "checks/station/esp32-idf-monitor.json",
+        "sha256": "8e10c0c698c271cc37d7d533f29ad93b4d3a6e0f32ccb5a009972fb999419c53"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-devkitc",
+      "flash_plan_sha256": "25b150664f8ee0f7341bd4a53d823c66ef17cecd2e93279c06205e0fc35b5c37",
+      "operation": "c7c6589a82b21cc6c1ae993e4579994a8b5580110c9833cb451af8096e67587d",
+      "record": {
+        "bytes": 3912,
+        "location": "handoff",
+        "path": "checks/station/esp32-idf-debug.json",
+        "sha256": "4ee991e55535698c83ce49b8c82e295a2a1af51d841a353363a8e2ff1d981f1c"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp8684-devkitm-1",
+      "flash_plan_sha256": "9e3b529d602f8fb7df2299cde6594160273117b5ae9850e706308f012620489a",
+      "operation": "06a35c4f408c4f596c0287c7c0646f8244ac096bbb623fd07a783cfb8e40bb45",
+      "record": {
+        "bytes": 2252,
+        "location": "handoff",
+        "path": "checks/station/esp32c2-idf-flash.json",
+        "sha256": "e0491e8727c67372e0795737cd9e961b40902dad2a2fb7adaaeca84291777b12"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c2-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp8684-devkitm-1",
+      "flash_plan_sha256": "9e3b529d602f8fb7df2299cde6594160273117b5ae9850e706308f012620489a",
+      "operation": "6bb510aa531a60406d4c5d8dbe9bd7f02f86a5369edae1ea89946cd618c3c1bc",
+      "record": {
+        "bytes": 2542,
+        "location": "handoff",
+        "path": "checks/station/esp32c2-idf-monitor.json",
+        "sha256": "98fc7bf3f61028b70b3d6e326d35b32486bf1d5d405c576fa4ca728ea1481233"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c2-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp8684-devkitm-1",
+      "flash_plan_sha256": "9e3b529d602f8fb7df2299cde6594160273117b5ae9850e706308f012620489a",
+      "operation": "034252594a6ea793e0234952ff84e3f0b84da9be1a082cecab86f31791017da3",
+      "record": {
+        "bytes": 3920,
+        "location": "handoff",
+        "path": "checks/station/esp32c2-idf-debug.json",
+        "sha256": "f1ee743364ec016e10b687c86cfc3c23d252c580d4ff0de9c7949c3db8a9565d"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c2-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-c3-devkitm-1",
+      "flash_plan_sha256": "d354e03c6a0fdf415c9cb77a4071efd426ad663d4d12b2ec3315c731ce1ff1d2",
+      "operation": "acf6fa30b984f532eaa82036436fb436a5012b857f6435290992ee66a82f165c",
+      "record": {
+        "bytes": 2251,
+        "location": "handoff",
+        "path": "checks/station/esp32c3-idf-flash.json",
+        "sha256": "638440e25d9ab9e531d8c663eae3f7c834afe1205520f1118cf9b737aeffb246"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c3-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-c3-devkitm-1",
+      "flash_plan_sha256": "d354e03c6a0fdf415c9cb77a4071efd426ad663d4d12b2ec3315c731ce1ff1d2",
+      "operation": "333042d60c8e8d8b06b83ab201649f19981856d476b2cec5c788bea7a7746352",
+      "record": {
+        "bytes": 2541,
+        "location": "handoff",
+        "path": "checks/station/esp32c3-idf-monitor.json",
+        "sha256": "6f6674cae84e021159b8ef8d05f4e59b9366e808d71b24687663b75d96e063d9"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c3-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-c3-devkitm-1",
+      "flash_plan_sha256": "d354e03c6a0fdf415c9cb77a4071efd426ad663d4d12b2ec3315c731ce1ff1d2",
+      "operation": "2e30dc3d142ad7b1e5bdf7d3e4aadeceb728a5b0cdc9f377473d02e4d29eaa43",
+      "record": {
+        "bytes": 3928,
+        "location": "handoff",
+        "path": "checks/station/esp32c3-idf-debug.json",
+        "sha256": "f5c9870f4d7a254d72c3d10074c608adc96f794db83dadc65161aaf2ef337d0e"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c3-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-c5-devkitc-1",
+      "flash_plan_sha256": "a4a6517c40fd3c4e0815656f41e1e9cc8767d048f23d97285ccc56ce7b44c739",
+      "operation": "38513e27c9893c76e31b8ae30705f14463f38ffd02a411180ad5245da9b2e274",
+      "record": {
+        "bytes": 2256,
+        "location": "handoff",
+        "path": "checks/station/esp32c5-idf-flash.json",
+        "sha256": "65fa7eb5c1e9350a8d4a1082f244ea091e2c5e65296526dde172e4f217cc8262"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c5-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-c5-devkitc-1",
+      "flash_plan_sha256": "a4a6517c40fd3c4e0815656f41e1e9cc8767d048f23d97285ccc56ce7b44c739",
+      "operation": "41d9cd4a2e25d95c7c4788dad688a3001c0db34559587cad32b9dfed4b1c2ead",
+      "record": {
+        "bytes": 2543,
+        "location": "handoff",
+        "path": "checks/station/esp32c5-idf-monitor.json",
+        "sha256": "8699ef0c6dbe8939ed7b26cbd1649d73c1a51b6cec1c3f3e229afae434dc45ad"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c5-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-c5-devkitc-1",
+      "flash_plan_sha256": "a4a6517c40fd3c4e0815656f41e1e9cc8767d048f23d97285ccc56ce7b44c739",
+      "operation": "a8ec1953babbb792c17c5d12a311a5ec87ad324d27723f3e5343f6188604ea8a",
+      "record": {
+        "bytes": 3930,
+        "location": "handoff",
+        "path": "checks/station/esp32c5-idf-debug.json",
+        "sha256": "df8d84abb28ea52ab88bf1a638d43fbd1cb4ec9e00685b3688c089d9c1ce0272"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c5-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-c6-devkitc-1",
+      "flash_plan_sha256": "1b3fe37bb599f08bf4ae2a254c767f54e56832fd419740406bd4bd30874d0516",
+      "operation": "99bbe03096da51d661171d34ba2de1d9a32b5e1da5433cae5c3053ecd267b4fe",
+      "record": {
+        "bytes": 2253,
+        "location": "handoff",
+        "path": "checks/station/esp32c6-idf-flash.json",
+        "sha256": "1a905f406573a1357d02990c1c860be3870b94ebfb2587e667d5b6cbc605b55d"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c6-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-c6-devkitc-1",
+      "flash_plan_sha256": "1b3fe37bb599f08bf4ae2a254c767f54e56832fd419740406bd4bd30874d0516",
+      "operation": "525641247798a45e8086d75c2ddba385e91459b92a68e4def3fcb8dc5badbcce",
+      "record": {
+        "bytes": 2543,
+        "location": "handoff",
+        "path": "checks/station/esp32c6-idf-monitor.json",
+        "sha256": "d855fb381d1a2997d91c390ba1885800626fb6e8d738b389990cfbd5089dbe96"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c6-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-c6-devkitc-1",
+      "flash_plan_sha256": "1b3fe37bb599f08bf4ae2a254c767f54e56832fd419740406bd4bd30874d0516",
+      "operation": "b8e520f8e011c131803046f284b1cf690667945f291f0fd98f24396831e094b9",
+      "record": {
+        "bytes": 3930,
+        "location": "handoff",
+        "path": "checks/station/esp32c6-idf-debug.json",
+        "sha256": "000bb55d028d5ab56cf050d64f9037393bdb6d02644a6703c0f9c18e0a0b5f7e"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32c6-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-h2-devkitm-1",
+      "flash_plan_sha256": "c614e1ad5420155a01a28d320715c72458319bf0872da576bb14e81de39a7607",
+      "operation": "ac0820f5ec18c506bc381381096d792806e2ac8559c9224bc2dd7a1bea7ae384",
+      "record": {
+        "bytes": 2253,
+        "location": "handoff",
+        "path": "checks/station/esp32h2-idf-flash.json",
+        "sha256": "a484ae0bece53d71bbbd4315ffdb722d01022af45f2a8a844a14acf160b083d6"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32h2-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-h2-devkitm-1",
+      "flash_plan_sha256": "c614e1ad5420155a01a28d320715c72458319bf0872da576bb14e81de39a7607",
+      "operation": "0a71d11669d33c1a8a5662c7536e91451d9ae231f035079117719edb02d637fe",
+      "record": {
+        "bytes": 2543,
+        "location": "handoff",
+        "path": "checks/station/esp32h2-idf-monitor.json",
+        "sha256": "2ce6a0b9d0acf909447ca561a7e94e84256628e70c55e66d75f574fc9398a132"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32h2-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-h2-devkitm-1",
+      "flash_plan_sha256": "c614e1ad5420155a01a28d320715c72458319bf0872da576bb14e81de39a7607",
+      "operation": "e814997676e3e00a3f2fbdadb9b00f318342a43230f698e19df8911051e08153",
+      "record": {
+        "bytes": 3930,
+        "location": "handoff",
+        "path": "checks/station/esp32h2-idf-debug.json",
+        "sha256": "27a706ffcc49327210f089fcd8578d30945202e4c8cef6ff371cd61f87e4611f"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32h2-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-p4-function-ev-board",
+      "flash_plan_sha256": "b9b59235878893612ae352196502a36bdfc41f10a2433a5ebfc4650e9be9e0ab",
+      "operation": "9ff2d86adfd30fb58ed05b95bbf29dec82aa21c07c91b343b4af251cf6696dad",
+      "record": {
+        "bytes": 2265,
+        "location": "handoff",
+        "path": "checks/station/esp32p4-idf-flash.json",
+        "sha256": "007cae24b9f48a63f4d463982db5274eeb9e01ab2861a99cd09fe478b2c211f7"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32p4-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-p4-function-ev-board",
+      "flash_plan_sha256": "b9b59235878893612ae352196502a36bdfc41f10a2433a5ebfc4650e9be9e0ab",
+      "operation": "d676cbee671e700f97b561d896f9f4e4c34b52b606df55365caee5a2d296ca65",
+      "record": {
+        "bytes": 2551,
+        "location": "handoff",
+        "path": "checks/station/esp32p4-idf-monitor.json",
+        "sha256": "a15d98e873886cc6b439ad613b4cc2dbdcfd293b41eef389c321d12b38eb42a3"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32p4-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-p4-function-ev-board",
+      "flash_plan_sha256": "b9b59235878893612ae352196502a36bdfc41f10a2433a5ebfc4650e9be9e0ab",
+      "operation": "8eb52983dc98611b0bd0ff72de27de7831372a4f259858669b2fc391953fd9fb",
+      "record": {
+        "bytes": 3938,
+        "location": "handoff",
+        "path": "checks/station/esp32p4-idf-debug.json",
+        "sha256": "ba8745fc19896e888432cfc27cdf9336e22f257043c789d985abefa69b639f65"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32p4-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-s2-saola-1",
+      "flash_plan_sha256": "06699c7bcb14e4eb2a4a989560175cd2b89f9b417c5f54ede0ff2ec4e4dc966c",
+      "operation": "6c9c8ef1188f72c6f7004014eabb78901c0b9f6b6a6941bb1e6d9d47970928b2",
+      "record": {
+        "bytes": 2254,
+        "location": "handoff",
+        "path": "checks/station/esp32s2-idf-flash.json",
+        "sha256": "8370f8b8782f7a507afeda261e61e22d32d208cf31c29915462baae4602be0c9"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32s2-idf"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-s2-saola-1",
+      "flash_plan_sha256": "06699c7bcb14e4eb2a4a989560175cd2b89f9b417c5f54ede0ff2ec4e4dc966c",
+      "operation": "fd4a042ee8a64abc112d2e5c97b69684288061531b86adc1b57d018ab7b876d9",
+      "record": {
+        "bytes": 2828,
+        "location": "handoff",
+        "path": "checks/station/esp32s2-idf-monitor.json",
+        "sha256": "129073d90842fab8922c3117408d1dc558ebab5c92b2198c41b3007e4356d96f"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32s2-idf"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-s2-saola-1",
+      "flash_plan_sha256": "06699c7bcb14e4eb2a4a989560175cd2b89f9b417c5f54ede0ff2ec4e4dc966c",
+      "operation": "d97447493dd1b482edf2f91a6adb8e8fe8c2731496da85fa8f00e5b9bb6928a9",
+      "record": {
+        "bytes": 3929,
+        "location": "handoff",
+        "path": "checks/station/esp32s2-idf-debug.json",
+        "sha256": "9c40b454038c90820fd1d19b11fac0f4ec1d5181537ffbc5128f6f47c7a164bc"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32s2-idf"
+    },
+    {
+      "action": "flash",
+      "board": "esp32-s3-devkitc-1",
+      "flash_plan_sha256": "27f70a7486abc262f2a436128c937b3c8813c4bd34177766431afb44f5565ab9",
+      "operation": "87cc4d81909f70ee02e5b1d90176ed73aaaf0d28af6d07bbc882d9fb65b32bb9",
+      "record": {
+        "bytes": 2255,
+        "location": "handoff",
+        "path": "checks/station/esp32s3-idf55-flash.json",
+        "sha256": "45a4fb6aa2176d27ca2b966dbf8409b073e4675203338ad63363b747a3cfc78a"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32s3-idf55"
+    },
+    {
+      "action": "monitor",
+      "board": "esp32-s3-devkitc-1",
+      "flash_plan_sha256": "27f70a7486abc262f2a436128c937b3c8813c4bd34177766431afb44f5565ab9",
+      "operation": "96b8711e5737e7e211a1ba579350ac045a9bd018a95cdbc2aab9f6801acdfecd",
+      "record": {
+        "bytes": 2832,
+        "location": "handoff",
+        "path": "checks/station/esp32s3-idf55-monitor.json",
+        "sha256": "e737c2a98e333e1f90b5d46fec514acaa6378bdaf9698f496b6503bef739549e"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32s3-idf55"
+    },
+    {
+      "action": "debug",
+      "board": "esp32-s3-devkitc-1",
+      "flash_plan_sha256": "27f70a7486abc262f2a436128c937b3c8813c4bd34177766431afb44f5565ab9",
+      "operation": "f529b826cc5a03cd79cde802eaf9a11e1038b0e7798496b9a492f8795f0ff1b0",
+      "record": {
+        "bytes": 3936,
+        "location": "handoff",
+        "path": "checks/station/esp32s3-idf55-debug.json",
+        "sha256": "8b03bcc47e756f20d3bf8bed77e1949c26645093f812647f7cc9b6e0858ffa02"
+      },
+      "state": "PLAN_ONLY",
+      "target": "esp32s3-idf55"
+    }
+  ],
+  "regression": {
+    "bytes": 113507,
+    "location": "handoff",
+    "path": "checks/scheduling/strict-isolated",
+    "sha256": "3b5923e6e07e5c74f54e0b7295f2355bb1bac8fd052116fc51911a269a6b832a"
+  },
+  "scope": "Linux x86-64。正式安装 CLI 消费 A 侧各板同一代真实镜像。flash、monitor 与 debug 各 9 次只生成计划。合成标识和受控替身仅用于校验边界、失败处理、进程生命周期及回执。",
+  "station_log": {
+    "bytes": 915,
+    "location": "handoff",
+    "path": "checks/station/station.log",
+    "sha256": "6c048744c8fb650031f6c512b68b550242cfc4167a9fc0e930c1f3318d7cfa88"
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "wheel": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb"
+}
