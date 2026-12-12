@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "velocity.xlink",
+  "version": "0.3.0",
+  "sources": [
+    "src/velocity.c"
+  ],
+  "headers": [
+    "include/xplat_velocity.h"
+  ],
+  "dependencies": [
+    "xlink.compact"
+  ],
+  "requires": {},
+  "provides": {
+    "protocol.velocity.compact": 1
+  },
+  "uses": []
+}

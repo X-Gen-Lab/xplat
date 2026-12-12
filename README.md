@@ -1,10 +1,12 @@
 # XPlat
 
-XPlat 是面向 MCU 的通用嵌入式开发平台。你可以在自己的仓库编写 C 组件，在产品清单中选定板卡、执行环境和 Provider，由开发机生成构建计划、链接固件、执行测试并打包。小型 MCU 可以静态调用所选实现，高性能目标可以保留厂商 SDK 和 RTOS 的启动、调度及驱动所有权。[项目愿景](docs/vision.md) · [总体架构](docs/architecture/overview.md)
+你可以在自己的仓库编写 C 组件，在产品清单中选定板卡、执行环境和 Provider，由开发机生成构建计划、链接固件、执行测试并打包。小型 MCU 可以静态调用所选实现，高性能目标可以保留厂商 SDK 和 RTOS 的启动、调度及驱动所有权。[项目愿景](docs/vision.md) · [总体架构](docs/architecture/overview.md)
+
+当前源码是 0.5.0 架构收敛候选。已安装版本可从源码打包或选择已获准发行的工件。[0.5.0 变更](docs/releases/0.5.0.md) · [迁移指南](docs/guides/migrate-to-v05.md) · [公开发行](https://github.com/X-Gen-Lab/xplat/releases)
 
 ## 在 Linux 上运行第一个工程
 
-准备 Linux x86-64、Python 3.10+、venv、GCC、GNU Binutils、系统 C 开发文件，将同一发行版的 wheel 下载到一个空目录。核对发行页给出的 SHA-256 后，在该目录运行以下命令。[GitHub 发行与校验文件](https://github.com/X-Gen-Lab/xplat/releases)
+准备 Linux x86-64、Python 3.10+、venv、GCC、GNU Binutils、系统 C 开发文件，准备已校验的 XPlat wheel，在一个空目录运行以下命令。[从源码构建 wheel](host/packaging/README.md)
 
 ```sh
 python3 -m venv .venv
@@ -24,11 +26,11 @@ xplat inspect --target host --memory
 
 | 要完成的工作 | 权威入口 |
 |---|---|
-| 理解设计选择和演进顺序 | [设计原则](docs/principles.md) · [架构决策](docs/adr/README.md) · [长期路线图](docs/roadmap.md) |
+| 理解设计选择和演进顺序 | [设计原则](docs/principles.md) · [架构决策](docs/decisions/README.md) · [长期路线图](docs/roadmap.md) |
 | 查接口、配置格式、术语与命名 | [技术规范和参考](docs/specifications/README.md) |
-| 选择已验证的目标与执行器 | [v0.3 软件验收与目标矩阵](docs/v0.3/acceptance.md) · [当前目标描述](hardware/targets/) · [资格记录](planning/qualification.json) |
-| 组装实例或多板产品 | [双 UART](examples/hardware/dual-uart/README.md) · [同源通信服务](examples/communication/README.md) · [四板参考产品](examples/robot/README.md) |
-| 查找现行文档、版本记录与早期资料 | [知识库入口](docs/README.md) · [v0.4 迁移与发行范围](docs/releases/0.4.0.md) |
+| 选择已验证的目标与执行器 | [构建与验证合同](docs/specifications/build-and-delivery.md) · [当前目标描述](platform/targets/) · [资格记录](engineering/governance/qualification.json) |
+| 组装实例或多板产品 | [双 UART](examples/hardware/dual-uart/README.md) · [同源通信服务](examples/communication/README.md) · [四板参考产品](products/robot-lab/README.md) |
+| 查找现行文档、版本记录与早期资料 | [知识库入口](docs/README.md) · [历史 v0.4.0 迁移与发行范围](docs/releases/0.4.0.md) |
 | 参与开发或复核证据 | [维护入口](AGENTS.md) · [贡献指南](CONTRIBUTING.md) · [GitHub Issues](https://github.com/X-Gen-Lab/xplat/issues) |
 
-物理 HIL 和生产资格按产品、板修订与工位单独验收。源码和第三方材料的许可状态见发行范围说明。[验证边界](docs/engineering/qualification.md) · [分发与许可](distribution/README.md)
+物理 HIL 和生产资格按产品、板修订与工位单独验收。源码和第三方材料的许可状态见发行范围说明。[验证边界](docs/engineering/qualification.md) · [分发与许可](host/packaging/README.md)

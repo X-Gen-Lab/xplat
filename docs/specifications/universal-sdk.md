@@ -1,6 +1,6 @@
 # Universal SDK 设备与流传输契约
 
-本文使用两个可独立复制到仓外的产品说明 v0.4 的设备端边界。第一个产品用 ATmega328P 的 PB1 和 PB5 检验设备实例的装配、初始化和寄存器行为。第二个产品在三种执行环境里运行同一份四字节回显程序。
+本文使用两个可独立复制到仓外的产品说明当前设备端边界。第一个产品用 ATmega328P 的 PB1 和 PB5 检验设备实例的装配、初始化和寄存器行为。第二个产品在三种执行环境里运行同一份四字节回显程序。
 
 ## 从已有代码迁移
 
@@ -12,7 +12,9 @@
 | 裸机轮询、FreeRTOS 通知或 POSIX 文件描述符 | 把有界业务回调交给目标已有的 `rt_execute` | 同一业务源码按所选 Provider 链接和执行 |
 | 新增普通 C 组件 | 提供 schema 2 组件清单，列出源文件、公开头、直接依赖、所需契约和 ABI | 从产品根可达的组件进入 Build IR 与链接输入 |
 
-设备描述的正式机器格式位于 [Composition Schema](../../schemas/composition.schema.json)。现有时间、内存及执行语义以 [时间接口](../../contracts/time/rt_time.h)、[普通数据区借用](../../contracts/core/rt_memory.h) 和 [执行回调](../../contracts/execution/rt_execution.h) 为准。
+AVR 和 G474 FreeRTOS 执行器的固定外设及其时钟由所选 Provider 登记。静态 UART 实例对应 `device.uart@1`，执行器端口的行配置对应 `device.uart-line@1`。原有显式绑定的迁移方法与冲突判定见[执行器的硬件所有权和 UART 契约](../decisions/0008-provider-hardware-claims.md)。
+
+设备描述的正式机器格式位于 [Composition Schema](../../platform/schemas/composition.schema.json)。现有时间、内存及执行语义以 [时间接口](../../platform/contracts/time/rt_time.h)、[普通数据区借用](../../platform/contracts/core/rt_memory.h) 和 [执行回调](../../platform/contracts/execution/rt_execution.h) 为准。
 
 ## 设备类型由 Provider 发布
 
@@ -45,7 +47,7 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 
 ## 使用有界流传输
 
-引入 `io.stream-transfer` 及其依赖。调用者初始化 `xp_transfer_t op = {0}`，再调用 `xp_transfer_read` 或 `xp_transfer_write`，传入缓冲区、总长度、起始毫秒快照和超时时长。随后在任务或主循环中反复调用 `xp_transfer_step(&op, port, now_ms, budget)`。同一上下文由单个执行者串行驱动，整个操作使用同一端口。独立上下文可以交错推进。[公共头文件](../../components/stream-transfer/xp_transfer.h)
+引入 `io.stream-transfer` 及其依赖。调用者初始化 `xp_transfer_t op = {0}`，再调用 `xp_transfer_read` 或 `xp_transfer_write`，传入缓冲区、总长度、起始毫秒快照和超时时长。随后在任务或主循环中反复调用 `xp_transfer_step(&op, port, now_ms, budget)`。同一上下文由单个执行者串行驱动，整个操作使用同一端口。独立上下文可以交错推进。[公共头文件](../../platform/components/stream-transfer/include/xp_transfer.h)
 
 | 返回值 | 对调用者的约定 |
 | --- | --- |
@@ -60,7 +62,7 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 
 时钟使用毫秒、32 位无符号回绕。传入的 `now_ms` 是本步开始时的快照，每步在第一次 I/O 前判断 `(uint32_t)(now_ms - start_ms) >= timeout_ms`。预算为零也会检查时间。即使过了一次计数器回绕，只要从开始到观察时的实际时长小于一个完整计数周期，结果仍然有效。必须在活动期间及时唤醒任务。硬件完成时间和调用中途跨过截止时刻属于上层调度与目标端口的测量范围。
 
-使用系统现有的内存与 ABI 分层。该组件要求 8 位 C 字节、32 位无符号计数器、可寻址的普通数据缓冲和同步单字符流。长度为目标的 `size_t`，无分配器、线程或全局注册表。组件可按源代码移植，链接不同语言的消费者使用兼容的 C ABI。MCS-51 独立 CODE 访问使用专用 [ROM 契约](../../contracts/memory/8051/xp_mcs51_rom.h)。该数据缓冲接口没有声明 CODE、DMA、异步取消或 ISR 可用性。
+使用系统现有的内存与 ABI 分层。该组件要求 8 位 C 字节、32 位无符号计数器、可寻址的普通数据缓冲和同步单字符流。长度为目标的 `size_t`，无分配器、线程或全局注册表。组件可按源代码移植，链接不同语言的消费者使用兼容的 C ABI。MCS-51 独立 CODE 访问由专用 ROM Provider 提供。该数据缓冲接口的适用范围限于同步访问普通数据空间。[8051 ROM Provider 接口](../../platform/providers/bsp/mcs51-rom/include/xp_mcs51_rom.h)
 
 [仓外回显示例](../../examples/stream-transfer/app/main.c) 等待第一个字节后开始 250 ms 接收窗口，收到剩余三字节再进入 250 ms 发送窗口。接收超时丢弃残缺记录并等待新的首字节，发送超时终止业务以报告截断的输出。接收端空闲时可无限等待。业务每次步进最多尝试两次传输。POSIX 使用管道，AVR 使用 USART0，FreeRTOS 使用 G474 的 USART2。这个固定四字节样例是普通数据流的消费者，已发布的 Link 协议保留其原有编码与测试向量。
 
@@ -69,9 +71,9 @@ Provider 的 `provides` 声明 `"device.digital-output": 1`，`headers` 声明 `
 在源码树中执行以下命令。独立 C 契约只要求 C99 编译器和 Make，sanitizer 目标需要具有 AddressSanitizer 和 UndefinedBehaviorSanitizer 的宿主编译器。
 
 ```sh
-make -C components/stream-transfer test
-make -C runtime sdk-sanitize HOST_CC=gcc
-python3 -m unittest discover -v -s tests -p test_sdk_extensions.py
+make -C platform/components/stream-transfer test
+make -C tests/device/runtime sdk-sanitize HOST_CC=gcc
+python3 -m unittest discover -v -s tests -t . -p test_sdk_extensions.py
 ```
 
 仓外客户也可在有锁定平台的环境中直接执行完整产品测试。例如 `examples/stream-transfer` 的副本可用下面的命令复测 G474。另两个目标使用 `host`、`avr`。在 `examples/hardware/pin-output` 的副本运行同样的 `avr` 命令，即可观测 PORTB 与 DDRB。
@@ -91,4 +93,4 @@ xplat test --locked --target g474-freertos
 | AVR 与 G474 业务 | AVR-GCC/Arm GCC 交叉编译，分别在 simavr USART0、Renode USART2 分两段注入同一记录，检查第一段的静默和第二段结束后的实际输出 |
 | 拒绝路径 | 无效头文件导出及冲突、未声明静态契约、越界参数、遗漏引脚和参数、非法 C 名称 |
 
-MCU 测试需要对应编译器及模型。在工具缺席时 Python 用例显示 `skipped`，发布流水线应对承诺目标提供这些工具并核实实际执行。物理电平、中断延迟、外设电气特性、硬实时和量产资格由独立实板验收覆盖。[模型及负向测试](../../tests/test_sdk_extensions.py)
+MCU 测试需要对应编译器及模型。在工具缺席时 Python 用例显示 `skipped`，发布流水线应对承诺目标提供这些工具并核实实际执行。物理电平、中断延迟、外设电气特性、硬实时和量产资格由独立实板验收覆盖。[模型及负向测试](../../tests/device/test_sdk_extensions.py)

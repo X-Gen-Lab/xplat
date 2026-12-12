@@ -6,10 +6,10 @@
   "application": "product.zephyr",
   "manifests": [
     "component.json",
-    "@xplat/components/adapters/link-v1/component.json",
-    "@xplat/sdk/include/crc16-component.json",
-    "@xplat/contracts/core/component.json",
-    "@xplat/contracts/io/component.json"
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json"
   ],
   "providers": {}
 }

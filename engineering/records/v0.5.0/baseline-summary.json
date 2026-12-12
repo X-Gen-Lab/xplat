@@ -1,0 +1,123 @@
+{
+  "candidate_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "compiler_traces": [
+    {
+      "cli_exit": 0,
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "image_sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101",
+      "profile": "host",
+      "project": "examples/communication/project.json",
+      "symbol_records": 38,
+      "target": "host",
+      "translation_units": 7
+    },
+    {
+      "cli_exit": 0,
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "image_sha256": "081c3b0ff837804568cbaa25a4fceb831ec59837e7430dac4e92f14dc2f16952",
+      "profile": "host",
+      "project": "examples/composition/project.json",
+      "symbol_records": 7,
+      "target": "host",
+      "translation_units": 3
+    },
+    {
+      "cli_exit": 0,
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "image_sha256": "8c2350a1add261a57c618de3b4468c00e3378ae4e3319dfc5c7360c73bbbc8c0",
+      "profile": "standard",
+      "project": "examples/stream-transfer/project.json",
+      "symbol_records": 28,
+      "target": "host",
+      "translation_units": 4
+    }
+  ],
+  "dispositions": {
+    "ARCHIVE": 255,
+    "GENERATE": 2,
+    "KEEP": 140,
+    "MOVE": 231,
+    "REFACTOR": 112,
+    "REPLACE": 5
+  },
+  "distribution": {
+    "build_metadata": [
+      "README.md",
+      "VERSION",
+      "distribution/README.md",
+      "distribution/files.txt",
+      "distribution/sdk-README.md",
+      "pyproject.toml",
+      "setup.py",
+      "xplat_dist.py"
+    ],
+    "c_sdk_count": 46,
+    "inventory_count": 348,
+    "path_prefixes": {
+      "components": 18,
+      "contracts": 21,
+      "evidence": 1,
+      "examples": 56,
+      "fleet": 8,
+      "hardware": 36,
+      "licenses": 13,
+      "packages": 2,
+      "planning": 7,
+      "ports": 47,
+      "profiles": 5,
+      "providers": 15,
+      "runtime": 22,
+      "schemas": 3,
+      "sdk": 18,
+      "simulation": 3,
+      "tests": 1,
+      "tools": 26,
+      "xplat.py": 1,
+      "xplat_engine": 45
+    }
+  },
+  "edge_counts": {
+    "builtin-plugin-selection": 19,
+    "c-compiler-input": 67,
+    "c-include": 12,
+    "c-include-candidate": 75,
+    "c-sdk-distribution-member": 46,
+    "c-symbol-candidate": 23,
+    "distribution-build-input": 7,
+    "distribution-member": 348,
+    "docs-link": 526,
+    "hardware-board-selection": 7,
+    "literal-path": 321,
+    "manifest-reference": 634,
+    "observed-sdk-bridge": 3,
+    "product-target": 4,
+    "python-import": 255,
+    "python-sdk-bridge": 2,
+    "resolved-backend": 10,
+    "resolved-executor": 10,
+    "resolved-input": 258,
+    "resolved-module": 100,
+    "test-or-command-entry": 32,
+    "unittest-discovery": 55
+  },
+  "internal_python_cycles": [],
+  "parse_errors": [],
+  "resolved_by_target": {
+    "examples/8051/project.json (at89s52)": "resolved",
+    "examples/communication/project.json (avr)": "resolved",
+    "examples/communication/project.json (g474-freertos)": "resolved",
+    "examples/communication/project.json (host)": "resolved",
+    "examples/composition/project.json (host)": "resolved",
+    "examples/hardware/dual-uart/project.json (g474-bare)": "resolved",
+    "examples/native/esp32s3/project.json (esp32s3-idf)": "resolved",
+    "examples/native/zephyr/project.json (zephyr-native)": "resolved",
+    "examples/riscv/project.json (ch32v203)": "resolved",
+    "examples/stream-transfer/project.json (host)": "resolved"
+  },
+  "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+  "test_discovery": {
+    "simulation": 7,
+    "tests": 352
+  },
+  "tracked_files": 745
+}

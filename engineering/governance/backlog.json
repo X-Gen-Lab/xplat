@@ -1,0 +1,1262 @@
+{
+  "milestones": [
+    {
+      "id": "G0",
+      "title": "可行性与工程基线",
+      "description": "五行发布矩阵、能力契约、本地和远端协作基线、实物与使用权、初始资源和时序预算。"
+    },
+    {
+      "id": "G1",
+      "title": "跨端同源协议闭环",
+      "description": "Linux、AVR 裸机、G474 FreeRTOS 通过统一 CLI、相同向量和实板验证。"
+    },
+    {
+      "id": "G2",
+      "title": "五组合工程与注册表",
+      "description": "同一 G474 运行两种执行环境，ESP-IDF 原生管理；可按板修订和组件版本离线恢复工程。"
+    },
+    {
+      "id": "G3",
+      "title": "固件授权、升级与恢复",
+      "description": "独立 G4 Boot/App 和 S3 原生 OTA 在规定分区与故障工况中恢复；AVR 保留工装恢复。"
+    },
+    {
+      "id": "G4",
+      "title": "三板联调与试产",
+      "description": "AVR 遥控节点、G4 底盘、S3 网关验证混合版本、部分失败、工位追溯。"
+    },
+    {
+      "id": "G5",
+      "title": "可复现发布与移交",
+      "description": "锁定候选提交，独立重建、验签、复跑全矩阵，获准签发、交付并进入维护。"
+    },
+    {
+      "id": "V03",
+      "title": "v0.3.0 可组合平台软件交付",
+      "description": "M0–M7 跟踪软件装配和可复现验收；原有 G0–G5 继续跟踪产品实物和生产资格。"
+    },
+    {
+      "id": "V04",
+      "title": "v0.4.0 系统治理与通用 SDK 基础",
+      "description": "独立平台架构、工程规范、可组合设备与可核验的软件交付。实物和生产仍按产品资格台账验收。"
+    },
+    {
+      "id": "V04-R",
+      "title": "v0.4 软件恢复",
+      "description": "收敛原终审及后续缺陷，授权与签收按候选独立核验。"
+    },
+    {
+      "title": "v0.5.0 Architecture Consolidation",
+      "description": "按 M0–M8 收敛工作区、边界、平台、构建、证据与交付。正式资格按同一 Git 修订审阅。",
+      "id": "V05"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XP-001",
+      "title": "版本化样机与证据清点",
+      "milestone": "G0",
+      "area": "delivery",
+      "depends_on": [],
+      "acceptance": [
+        "保留 0.1 源码、许可证、工件摘要及重放入口",
+        "五行状态区分交叉链接、模拟执行及真板"
+      ],
+      "evidence": [
+        "本地 main 基线 b70b8a9，标签 sample-0.1 与 SHA256SUMS",
+        "docs/验证摘要.md"
+      ],
+      "role": "AI 发布工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-002",
+      "title": "建立单一 Linux 本地质量检查入口",
+      "milestone": "G0",
+      "area": "ci",
+      "depends_on": [
+        "XP-001"
+      ],
+      "acceptance": [
+        "在临时输出目录运行 SDK 契约、CLI/升级模型与包验证",
+        "失败返回非零且可定位步骤"
+      ],
+      "evidence": [
+        "本地执行命令、退出码及逐套结果",
+        "CI 脚本"
+      ],
+      "role": "AI 工具工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-003",
+      "title": "最小组件目录与能力契约接入 Host 解析",
+      "milestone": "G0",
+      "area": "contracts",
+      "depends_on": [
+        "XP-001"
+      ],
+      "acceptance": [
+        "从版本化目录读取组件、能力和 Provider，Host CLI 正常构建",
+        "缺失能力/目录引用错误及锁定输入漂移有测试"
+      ],
+      "evidence": [
+        "清单与解析器变更",
+        "主机端正负用例日志"
+      ],
+      "role": "AI SDK 工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-004",
+      "title": "建立 GitHub 协作配置和任务台账",
+      "milestone": "G0",
+      "area": "management",
+      "depends_on": [
+        "XP-001"
+      ],
+      "acceptance": [
+        "交付分支与 PR 规则、问题模板、评审及证据约定",
+        "验证任务 ID 唯一、依赖无环、里程碑完整",
+        "能离线检查拟同步内容"
+      ],
+      "evidence": [
+        "本地 .github、planning/backlog.json、治理文档",
+        "配置校验结果"
+      ],
+      "role": "AI 项目负责人",
+      "state": "done"
+    },
+    {
+      "id": "XP-005",
+      "title": "在目标 GitHub 仓库验证项目管理与首个 PR",
+      "milestone": "G0",
+      "area": "management",
+      "depends_on": [
+        "XP-002",
+        "XP-003",
+        "XP-004"
+      ],
+      "acceptance": [
+        "目标仓库可写且权限范围确认后，幂等建立里程碑与任务，远端 PR 关联任务并执行 CI",
+        "同一任务重跑无重复条目"
+      ],
+      "evidence": [
+        "公开仓库 https://github.com/X-Gen-Lab/xplat，6 个里程碑和 28 个 Issue 复跑编号一致",
+        "https://github.com/X-Gen-Lab/xplat/issues/5 与 https://github.com/X-Gen-Lab/xplat/pull/27",
+        "提交 101fbb404fd7d515df1aa08fe254ba61d0eb87fa 的 PR 检查成功 https://github.com/X-Gen-Lab/xplat/actions/runs/47013840041"
+      ],
+      "role": "AI 交付工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-006",
+      "title": "冻结协议与发布矩阵的验证输入",
+      "milestone": "G0",
+      "area": "validation",
+      "depends_on": [
+        "XP-001"
+      ],
+      "acceptance": [
+        "形成五组目标证据卡，为同一协议源码记录黄金向量、CRC 参数、缓冲区与触发条件",
+        "候选的 16 位编译证据单列"
+      ],
+      "evidence": [
+        "可重放向量及摘要",
+        "按目标的验收表与已知限制"
+      ],
+      "role": "AI 独立验证工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-007",
+      "title": "登记产品历史资产与使用权",
+      "milestone": "G0",
+      "area": "delivery",
+      "depends_on": [
+        "XP-001"
+      ],
+      "acceptance": [
+        "取得可合法使用的历史协议/Boot 样本、许可证或权利人对替代基线的明确决定",
+        "记录历史互操作目标与禁止再分发部分"
+      ],
+      "evidence": [
+        "资产清单、产品方授权引用与历史向量或范围决议",
+        "planning/upstream-assets.json 与 docs/engineering/reuse.md（已到位，历史样本及授权仍待补齐）",
+        "发起人确认历史协议与 Boot 尚未设计；受委托的负责人在 docs/engineering/new-product-baseline.md 定义首版范围与上游再分发边界"
+      ],
+      "role": "AI 发布工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-008",
+      "title": "接入首块真板并冻结资源与试产前提",
+      "milestone": "G0",
+      "area": "hardware",
+      "depends_on": [
+        "XP-006"
+      ],
+      "acceptance": [
+        "取得授权台架接口、三板采购/库存及实物修订",
+        "至少一块目标完成刷写、回读、抓取",
+        "产品方确认每板约束、恢复策略及试产条件"
+      ],
+      "evidence": [
+        "板号、接线、工具版本、串口抓取、刷写日志",
+        "产品约束和分区评审记录",
+        "发起人确认当前没有实物台架；板号、实测约束、烧录回读和物理串口记录待取得。",
+        "docs/engineering/serial-bench.md 与 evidence/bench/serial-pty/ 已交付采集工具和合成负例；实物为零。"
+      ],
+      "role": "AI BSP 工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-009",
+      "title": "签收 G0 与 G1 实施基线",
+      "milestone": "G0",
+      "area": "management",
+      "depends_on": [
+        "XP-005",
+        "XP-007",
+        "XP-008"
+      ],
+      "acceptance": [
+        "逐项关联真板、授权和远端证据，记录预算或产品范围偏差，提交发起方的资源决策"
+      ],
+      "evidence": [
+        "G0 证据索引与决议",
+        "工程范围已按 XP-007 定稿；G0 产品资源、实物约束及试产预算等待 XP-008。"
+      ],
+      "role": "AI 项目负责人",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-010",
+      "title": "发布独立基础组件与最小协议适配器",
+      "milestone": "G1",
+      "area": "sdk",
+      "depends_on": [
+        "XP-003",
+        "XP-006"
+      ],
+      "acceptance": [
+        "分离 CRC、Codec、RingBuffer、FSM 和可裁剪日志",
+        "双协议上下文独立",
+        "持久协议兼容声明引用 XP-007 资产"
+      ],
+      "evidence": [
+        "组件清单、独立构建日志、协议与边界测试",
+        "sdk/foundation.md 与 evidence/g1/xp010 记录五个组件、双实例、仓外安装及五端线向量；持久互操作范围见 XP-007 决定"
+      ],
+      "role": "AI SDK 工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-011",
+      "title": "统一三端配置、构建及烧录接口",
+      "milestone": "G1",
+      "area": "build",
+      "depends_on": [
+        "XP-002",
+        "XP-003",
+        "XP-006"
+      ],
+      "acceptance": [
+        "Linux、AVR-GCC、Arm GNU/FreeRTOS 各从锁文件恢复到指定产物",
+        "明确实际编译器及目标板身份，工具失败阻断后续发布"
+      ],
+      "evidence": [
+        "三端锁、ELF/map 摘要、构建日志及烧写器参数",
+        "evidence/xp011-integrated/replay.json：7 种目标和应用配置在第二源码树逐工件匹配，四个基础配置与三个运行时，19 个载荷。烧录计划与拒绝路径已测，物理烧录归 XP-008/013。"
+      ],
+      "role": "AI 工具工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-012",
+      "title": "实现三端 GPIO/UART/Time 与运行适配",
+      "milestone": "G1",
+      "area": "hardware",
+      "depends_on": [
+        "XP-006",
+        "XP-010",
+        "XP-011"
+      ],
+      "acceptance": [
+        "协议由裸机轮询、FreeRTOS 任务和 Host 事件循环驱动",
+        "记录时钟回绕、串口片段和缓冲生命周期",
+        "AVR 禁堆配置无动态申请"
+      ],
+      "evidence": [
+        "适配器源码、跨端契约日志、AVR 链接图",
+        "evidence/xp011-integrated/ 对同一套重建固件完成 Linux、simavr、Renode 串口和恢复验证；runtime/README.md 可重放。"
+      ],
+      "role": "AI BSP 工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-013",
+      "title": "上板重放三端协议与资源门禁",
+      "milestone": "G1",
+      "area": "hil",
+      "depends_on": [
+        "XP-008",
+        "XP-012"
+      ],
+      "acceptance": [
+        "同源摘要一致",
+        "AVR 和 G4 真板重放与 Host 相同的向量",
+        "实际 Flash、静态 RAM、栈余量与约定负载时延符合各自门限"
+      ],
+      "evidence": [
+        "同源摘要、串口轨迹、板修订、对照基线表、栈和时序实测",
+        "七个工程目标/变体指纹见 evidence/preview-targets/，串口工位支持五向量，等待两块实物、约定负载和栈余量测量。"
+      ],
+      "role": "AI 独立验证工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-014",
+      "title": "完成首个端到端构建门验收",
+      "milestone": "G1",
+      "area": "management",
+      "depends_on": [
+        "XP-009",
+        "XP-013"
+      ],
+      "acceptance": [
+        "G1 所需功能在统一 CLI 重放，锁文件与三端证据绑定",
+        "已承诺的协议兼容项逐项核验"
+      ],
+      "evidence": [
+        "G1 决议、CI run 与发布矩阵",
+        "工具重建与协议范围已有证据，待 XP-009、XP-013 的 G0 和现场记录。"
+      ],
+      "role": "AI 项目负责人",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-015",
+      "title": "交付版本化私有组件索引与离线缓存",
+      "milestone": "G2",
+      "area": "registry",
+      "depends_on": [
+        "XP-003",
+        "XP-010",
+        "XP-011"
+      ],
+      "acceptance": [
+        "发布两版本，锁定合法组合后断网重建",
+        "版本冲突和缓存摘要不符均中止，报告申请方与来源"
+      ],
+      "evidence": [
+        "索引快照、锁文件、离线及负向结果",
+        "evidence/registry/ 记录两个版本、真实无网络命名空间恢复及独立 C99 消费者；同一 CLI 可运行 registry publish/lock/restore。"
+      ],
+      "role": "AI 工具工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-016",
+      "title": "交付板修订资源注册表与冲突诊断",
+      "milestone": "G2",
+      "area": "contracts",
+      "depends_on": [
+        "XP-003",
+        "XP-008",
+        "XP-011"
+      ],
+      "acceptance": [
+        "同板复用外设资源唯一",
+        "显式检查 GPIO/定时器/DMA 独占及共享基频",
+        "两个同型板资源名可分别分配"
+      ],
+      "evidence": [
+        "硬件来源/修订表、所有权图、正负实例与诊断",
+        "hardware/reference-boards.json、tools/resources.py 与六项回归覆盖实例、独占 GPIO/DMA/计数器和共享基频，实物板修订待登记。"
+      ],
+      "role": "AI 架构工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-017",
+      "title": "完成 G474 同板双环境与 S3 原生集成",
+      "milestone": "G2",
+      "area": "hardware",
+      "depends_on": [
+        "XP-012",
+        "XP-016"
+      ],
+      "acceptance": [
+        "在同一物理 G474 执行裸机与 FreeRTOS，同样向量产生约定结果",
+        "S3 实物由 IDF 独占启动、分区和调度并完成协议收发"
+      ],
+      "evidence": [
+        "五组合运行记录、原生配置、同板对照及带载波形",
+        "五组合模型证据和 G474 双环境程序已归档，等待同一物理 G4 与实际 S3 模组。"
+      ],
+      "role": "AI BSP 工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-018",
+      "title": "按矩阵完成安装、调试及契约验收",
+      "milestone": "G2",
+      "area": "validation",
+      "depends_on": [
+        "XP-014",
+        "XP-015",
+        "XP-017"
+      ],
+      "acceptance": [
+        "在新 Linux 主机按手册建项、定位故障、重建五行",
+        "输出依赖闭包、map、每行支持的高级能力和资源开销",
+        "登记 G2 签收结论"
+      ],
+      "evidence": [
+        "G2 决议、CLI 会话、锁及运行证据索引",
+        "docs/engineering/workspace.md 实现仓外建项、工具诊断以及原生构建所有者；全矩阵真实安装/调试和现场数据待验。",
+        "独立 Ubuntu runner 对七配置、十九个工件进行跨机器复核；工具文档、板清单和调试准备可重放。五行正式签收仍需 XP-014/017。"
+      ],
+      "role": "AI 独立验证工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-019",
+      "title": "冻结 G4 与 S3 镜像、分区及更新状态契约",
+      "milestone": "G3",
+      "area": "update",
+      "depends_on": [
+        "XP-008",
+        "XP-016"
+      ],
+      "acceptance": [
+        "按 Flash 几何和保留区校验签名、元数据、暂存容量与恢复入口",
+        "冻结 Boot/App ABI、掉电状态表和防回滚推进时点"
+      ],
+      "evidence": [
+        "两个板的分区表、容量核算、状态表与签名策略",
+        "hardware/update-layouts.json、tools/update_layouts.py 与原生分区回读验证已交付，实际 G4 DBANK、实物 S3 容量和恢复入口待验。"
+      ],
+      "role": "AI 更新工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-020",
+      "title": "在 G474 部署独立 Boot/App 更新实现",
+      "milestone": "G3",
+      "area": "update",
+      "depends_on": [
+        "XP-007",
+        "XP-017",
+        "XP-019"
+      ],
+      "acceptance": [
+        "Boot 与 App 独立链接、可验证安装并试运行确认",
+        "错板、错签及低于门限版本被拒，恢复时仍按产品策略授权"
+      ],
+      "evidence": [
+        "独立 ELF/map、状态日志、拒绝向量与恢复镜像",
+        "ports/g474boot/ 独立构建 Boot、App、Recovery 和 UFI1 封套；真实 NOR 驱动的实板写入及电源故障试验等待工位。"
+      ],
+      "role": "AI 更新工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-021",
+      "title": "接入 ESP-IDF OTA 与原生回滚",
+      "milestone": "G3",
+      "area": "update",
+      "depends_on": [
+        "XP-017",
+        "XP-019"
+      ],
+      "acceptance": [
+        "原生 OTA 分区、校验、确认和回退可在指定模组执行",
+        "平台记录原生状态，与所签产品策略一致"
+      ],
+      "evidence": [
+        "S3 OTA 配置、板号、实板重启与回滚记录",
+        "ports/esp32s3/ota/、evidence/ota-s3/ 记录 IDF 原生 RSA/PSS 真镜像、QEMU 试运行、自检拒绝、回退及重新冷启动。实际模组和生产信任配置待验。"
+      ],
+      "role": "AI BSP 工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-022",
+      "title": "完成发布授权与升级断电台架验收",
+      "milestone": "G3",
+      "area": "hil",
+      "depends_on": [
+        "XP-018",
+        "XP-020",
+        "XP-021"
+      ],
+      "acceptance": [
+        "在隔离测试身份和物理掉电台架上覆盖擦除、编程、元数据切换及确认边界，AVR 验工装恢复",
+        "已授权镜像或恢复态为唯一允许结局"
+      ],
+      "evidence": [
+        "G3 决议、每一故障注入点、波形、复位状态及镜像摘要",
+        "Host 更新模型、固件模型与工位准备可独立回放；真实授权身份、供电波形及 AVR ISP 恢复待验。"
+      ],
+      "role": "AI 独立验证工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-023",
+      "title": "三板业务联调与混合版本编排",
+      "milestone": "G4",
+      "area": "integration",
+      "depends_on": [
+        "XP-017",
+        "XP-019"
+      ],
+      "acceptance": [
+        "遥控、底盘、网关有端到端信息流",
+        "按依赖顺序与兼容窗口处理失联、部分成功、重试",
+        "产品成功状态绑定所有必选板"
+      ],
+      "evidence": [
+        "三板接线及抓取、版本矩阵、产品清单和事务日志",
+        "fleet/ 与 evidence/g4/xp023/ 可复现三节点的 CRC、断链重试与混合版本事务；物理遥控、底盘、网关联调待验。"
+      ],
+      "role": "AI 集成工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-024",
+      "title": "实现试产工位与单机身份追溯",
+      "milestone": "G4",
+      "area": "factory",
+      "depends_on": [
+        "XP-011",
+        "XP-019"
+      ],
+      "acceptance": [
+        "工单绑定板型和批次",
+        "刷写、核验、功能测试和身份对账可恢复，重复序列号和错误目标按规则拒绝"
+      ],
+      "evidence": [
+        "工位脚本版本、工位模拟测试、读回与重试记录样本",
+        "tools/factory.py 与 evidence/factory/s3-crash-recovery.txt 验证三镜像、追溯、重启恢复和重复拒绝，实际工位与序列号试产待验。"
+      ],
+      "role": "AI 工厂集成工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-025",
+      "title": "用批准小批量验收整机与工厂交付",
+      "milestone": "G4",
+      "area": "hil",
+      "depends_on": [
+        "XP-022",
+        "XP-023",
+        "XP-024"
+      ],
+      "acceptance": [
+        "使用获批批次和工位，按 G0 样本量、节拍和首测良率验收，逐台回查身份、失败、返修与最终镜像",
+        "复测基线移植/诊断工时"
+      ],
+      "evidence": [
+        "G4 决议、L6 报告、小批履历、实测速率与成本回测",
+        "SQLite 工位已支持每台单独追溯，获准批次、实物产线节拍和首测良率待提供。",
+        "factory.py report 与 evidence/factory/batch-model.json 已演练五个目录工位单元、部分未完成和首测分母；现场样本、批准阈值与工厂接收待提供。"
+      ],
+      "role": "AI 独立验证工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-026",
+      "title": "从干净环境重建 RC 并审核供应链",
+      "milestone": "G5",
+      "area": "release",
+      "depends_on": [
+        "XP-015",
+        "XP-018",
+        "XP-025"
+      ],
+      "acceptance": [
+        "冻结提交和工具链",
+        "在两个隔离环境重建多板包，对签名前载荷逐项核对",
+        "归档 SBOM、来源、许可证、差异及复核结果"
+      ],
+      "evidence": [
+        "RC 提交、镜像摘要对照表、SBOM 与离线还原记录",
+        "独立双 runner 重建、7 份锁、19 份载荷、SPDX 2.3 检查已提供；正式 RC 需完成五行产品资格。",
+        "工程预览清单和独立运行器重建均可复验；正式候选仍受 XP-018/025 验收约束。"
+      ],
+      "role": "AI 发布工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-027",
+      "title": "独立重放发行矩阵与维护演练",
+      "milestone": "G5",
+      "area": "validation",
+      "depends_on": [
+        "XP-025",
+        "XP-026"
+      ],
+      "acceptance": [
+        "重跑所有承诺能力与系统场景，独立操作者演练定位和恢复",
+        "P0/P1 清零，支持期限和责任明确"
+      ],
+      "evidence": [
+        "L1–L6 索引、故障关闭清单、回退演练与维护手册",
+        "仓库质量检查和工程维护重放可运行；仍需候选产品的独立实物全量重放及现场恢复演练。"
+      ],
+      "role": "AI 独立验证工程师",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-028",
+      "title": "完成授权签发与正式交付",
+      "milestone": "G5",
+      "area": "release",
+      "depends_on": [
+        "XP-026",
+        "XP-027"
+      ],
+      "acceptance": [
+        "在批准的发布身份下核验所有签收并签发",
+        "标注签名信任根、目标修订、支持窗口、已知问题",
+        "工厂接收并可追溯"
+      ],
+      "evidence": [
+        "G5 决议、获授权签名、发布记录及接收凭证",
+        "tools/check_gates.py --production 对当前资料返回非零。正式生产信任根、批准范围、工厂签收和维护承诺待验。"
+      ],
+      "role": "AI 项目负责人",
+      "state": "blocked"
+    },
+    {
+      "id": "XP-029",
+      "title": "让仓外应用按能力选择实现并生成静态固件",
+      "milestone": "G2",
+      "area": "build",
+      "depends_on": [
+        "XP-003",
+        "XP-010",
+        "XP-011"
+      ],
+      "acceptance": [
+        "仓外应用可在清单中添加组件，无需修改平台源码或 Makefile。",
+        "同一应用可选择两个 CRC-16/IBM-3740 实现，在 Host 通过同一组向量，链接产物只含选中后端。",
+        "同一组应用源码通过统一 CLI 为 ATmega328P 和 STM32G474 裸机分别交叉链接；锁定输入变更、缺失能力、依赖环和配置禁止的实现产生明确错误。"
+      ],
+      "evidence": [
+        "docs/engineering/platform-blueprint.md 与 examples/composition/ 给出仓外建项与复跑方法。",
+        "evidence/xp029-composition/README.md 给出六个 ELF 的摘要、Host 与两个芯片模型的执行观测和 AVR 静态内存差额。",
+        "tests/host/test_composition.py, tests/integration/test_composition*.py 与双构建器工作流核验能力选择、拒绝路径、锁定输入、静态链接与可复现产物。"
+      ],
+      "role": "AI 平台构建负责人",
+      "state": "done"
+    },
+    {
+      "id": "XP-030",
+      "title": "把同源 Link 和 G4 FreeRTOS 接入仓外组合工程",
+      "milestone": "G1",
+      "area": "sdk",
+      "depends_on": [
+        "XP-006",
+        "XP-011",
+        "XP-029",
+        "XP-034"
+      ],
+      "acceptance": [
+        "同一产品组件声明 stream 和 monotonic 需求，Host、AVR 裸机和 G474 FreeRTOS 三个目标通过统一 CLI 选择执行器及传输后端。",
+        "在 Host、simavr、G4 模型回放已冻结的 link-v1 向量和超时用例，比较输出、锁、符号与段大小；实物结果归 XP-013。"
+      ],
+      "evidence": [
+        "examples/communication/README.md 与 evidence/xp030-link/results.json。",
+        "同一仓外应用在 POSIX、simavr ATmega328P 与 Renode STM32G474 FreeRTOS 的实际 I/O、超时和恢复结果；物理 HIL 另行验收。"
+      ],
+      "role": "AI SDK 与运行时工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-031",
+      "title": "在静态组合时检查板级实例、能力参数与资源冲突",
+      "milestone": "G2",
+      "area": "build",
+      "depends_on": [
+        "XP-029",
+        "XP-034"
+      ],
+      "acceptance": [
+        "将已维护的板卡、引脚、定时器与 DMA 资源模型接入 configure，解析产品实例请求并把选择写入锁。",
+        "同计数器频率不兼容、独占通道冲突或触发链无法满足时，诊断指出板卡修订和申请者；合法共享有正向用例。"
+      ],
+      "evidence": [
+        "examples/hardware/dual-uart/project.json、evidence/v03/m3/README.md 与 tests/device/test_hardware_composition.py。",
+        "G474 固件在 Renode 的两个独立 USART 报告了实际字节和波特率分频，互换逻辑路由后结果随之互换；参数冲突与 ABI 错配在 configure 拒绝。"
+      ],
+      "role": "AI 硬件描述与解析器工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-032",
+      "title": "以 8051 和 SDCC 验证分离地址空间与受限 C 接口",
+      "milestone": "G2",
+      "area": "bsp",
+      "depends_on": [
+        "XP-029",
+        "XP-034"
+      ],
+      "acceptance": [
+        "一个明确的 8051 型号与 SDCC 内存模型通过同一入口交叉构建，ROM 常量读取经过显式接口。",
+        "在该目标的指令模拟器回放已知向量，并用链接报告区分 CODE、DATA 与 XDATA；无法支持的能力在配置时有诊断。"
+      ],
+      "evidence": [
+        "evidence/v0.3/xp032/record.json",
+        "examples/8051/README.md",
+        "examples/riscv/README.md"
+      ],
+      "role": "AI BSP 与编译器工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-033",
+      "title": "冻结架构、迁移地图和基线",
+      "milestone": "V03",
+      "area": "architecture",
+      "depends_on": [
+        "XP-029"
+      ],
+      "acceptance": [
+        "四个责任边界、接口所有者、兼容迁移和 M0–M7 DAG 入库。",
+        "使用开发基准提交重测工程、资源和覆盖率，并给出验收命令。"
+      ],
+      "evidence": [
+        "docs/v0.3/architecture.md",
+        "planning/v0.3.json"
+      ],
+      "role": "AI 架构负责人",
+      "state": "done"
+    },
+    {
+      "id": "XP-034",
+      "title": "用可安装的 Host Engine、目标注册和 Build IR 驱动构建",
+      "milestone": "V03",
+      "area": "build",
+      "depends_on": [
+        "XP-033"
+      ],
+      "acceptance": [
+        "从仓外调用安装的 CLI，新增目标无需改 Resolver，新增受信后端无需改 CLI。",
+        "锁定构建按已配置 IR 执行，任何相关输入变化均拒绝且保留上次成功工件。"
+      ],
+      "evidence": [
+        "docs/v0.3/host-engine.md，tests/integration/test_installed_engine.py 及构建 IR、后端、外部消费者回归。",
+        "Host/AVR/G4 三个真实工具链、独立 wheel 消费、目标注册、后端来源、静态预算、冻结输入和失败保留。"
+      ],
+      "role": "AI 构建工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-036",
+      "title": "消费独立项目及原生工程工件",
+      "milestone": "V03",
+      "area": "integration",
+      "depends_on": [
+        "XP-034"
+      ],
+      "acceptance": [
+        "锁定上游提交、许可证及输入摘要，至少一个真实外部组件从仓外消费。",
+        "分别核对 Nexus、XLink、Universal Boot 的公开接口/格式；离线恢复和篡改拒绝有证据。"
+      ],
+      "evidence": [
+        "evidence/v03-ecosystem/consumer.json",
+        "evidence/v03-native/models.json",
+        "examples/ecosystem/README.md"
+      ],
+      "role": "AI 集成工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-037",
+      "title": "机器人产品清单到多板可验证工件",
+      "milestone": "V03",
+      "area": "product",
+      "depends_on": [
+        "XP-030",
+        "XP-031",
+        "XP-032",
+        "XP-036"
+      ],
+      "acceptance": [
+        "从一个仓外产品描述构建实际成员镜像，板身份、依赖和每个镜像的锁可反查。",
+        "重复打包一致；错板、工件被改及中途失败均拒绝发布。"
+      ],
+      "evidence": [
+        "examples/robot/README.md",
+        "evidence/v03-product/independent.json",
+        "tests/system/test_product_composition.py"
+      ],
+      "role": "AI 产品工程师",
+      "state": "done"
+    },
+    {
+      "id": "XP-038",
+      "title": "独立验证并发布可组合平台软件版本",
+      "milestone": "V03",
+      "area": "release",
+      "depends_on": [
+        "XP-037"
+      ],
+      "acceptance": [
+        "五个 P0 元组和十二条软件验收项逐条有证据；关闭 P0/P1 发布阻塞，冻结标签与产物。",
+        "干净环境独立重建；软件和实物资格分别列出。"
+      ],
+      "evidence": [
+        "docs/v0.3/acceptance.md",
+        "evidence/v03-release/candidate.json",
+        "tools/v03_release.py",
+        ".github/workflows/reproducibility.yml"
+      ],
+      "role": "AI 发布负责人",
+      "state": "done"
+    },
+    {
+      "id": "XP-040",
+      "title": "M0 冻结愿景、基线、责任边界和任务图",
+      "milestone": "V04",
+      "area": "architecture",
+      "depends_on": [
+        "XP-038"
+      ],
+      "acceptance": [
+        "实际仓库、发布、宿主和模型证据分级；可从任务图恢复剩余工作并追踪真实 Issue。"
+      ],
+      "evidence": [
+        "docs/vision.md",
+        "planning/iteration.json",
+        "evidence/v0.4/baseline.md"
+      ],
+      "role": "Chief Architect",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-041",
+      "title": "M1 建立可离线构建和搜索的知识系统",
+      "milestone": "V04",
+      "area": "docs",
+      "depends_on": [
+        "XP-040"
+      ],
+      "acceptance": [
+        "新开发者可按正式导航完成九条工程路径；链接、参考来源和站点构建可检查。"
+      ],
+      "evidence": [
+        "docs/roadmap.md",
+        "tools/build_docs.py"
+      ],
+      "role": "Documentation Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-042",
+      "title": "M2 冻结技术栈、公开契约与版本变更规则",
+      "milestone": "V04",
+      "area": "standards",
+      "depends_on": [
+        "XP-040"
+      ],
+      "acceptance": [
+        "设备、Host、硬件和软件包的责任、命名、ABI、数据格式和演进方式有唯一来源。"
+      ],
+      "evidence": [
+        "docs/principles.md",
+        "docs/specifications/README.md"
+      ],
+      "role": "Chief Architect",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-043",
+      "title": "M3 将正常构建路径收敛到 Host Engine",
+      "milestone": "V04",
+      "area": "build",
+      "depends_on": [
+        "XP-040",
+        "XP-042"
+      ],
+      "acceptance": [
+        "安装 CLI 及仓外消费者使用同一核心，不再反向依赖根启动脚本，历史工程及黄金件继续复现。"
+      ],
+      "evidence": [
+        "docs/development/host-migration.md",
+        "xplat_engine/cli.py"
+      ],
+      "role": "Host Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-044",
+      "title": "M4 验证可移植 Core 的内存、时间和状态契约",
+      "milestone": "V04",
+      "area": "sdk",
+      "depends_on": [
+        "XP-042"
+      ],
+      "acceptance": [
+        "用实际不同执行元组测试有效、边界和错误行为；调用者的缓冲和时间回绕正确。"
+      ],
+      "evidence": [
+        "docs/specifications/universal-sdk.md",
+        "contracts/core/rt_memory.h"
+      ],
+      "role": "Embedded Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-045",
+      "title": "M5 开放硬件和设备类型声明",
+      "milestone": "V04",
+      "area": "bsp",
+      "depends_on": [
+        "XP-042",
+        "XP-043"
+      ],
+      "acceptance": [
+        "从仓外声明新设备类型和 Provider，所需硬件和能力接受显式校验；冲突/缺失明确失败。"
+      ],
+      "evidence": [
+        "xplat_engine/devices.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "role": "Hardware Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-046",
+      "title": "M6 验证静态实例绑定和真实设备输入",
+      "milestone": "V04",
+      "area": "sdk",
+      "depends_on": [
+        "XP-044",
+        "XP-045"
+      ],
+      "acceptance": [
+        "实际编译并运行生成的静态绑定，不支持的绑定或不合法资源在构建前被拒绝。"
+      ],
+      "evidence": [
+        "tests/device/test_sdk_extensions.py",
+        "docs/specifications/universal-sdk.md"
+      ],
+      "role": "Hardware Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-047",
+      "title": "M7 验证按预算执行的可移植运行契约",
+      "milestone": "V04",
+      "area": "runtime",
+      "depends_on": [
+        "XP-042",
+        "XP-044"
+      ],
+      "acceptance": [
+        "不依赖堆或线程的同源状态机在正式宿主与 MCU 元组实跑；覆盖部分 IO、截止和恢复。"
+      ],
+      "evidence": [
+        "docs/specifications/universal-sdk.md",
+        "runtime/Makefile"
+      ],
+      "role": "Embedded Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-048",
+      "title": "M8 独立消费组件与通用 SDK",
+      "milestone": "V04",
+      "area": "component",
+      "depends_on": [
+        "XP-044",
+        "XP-046",
+        "XP-047"
+      ],
+      "acceptance": [
+        "仓外正负消费者可构建执行，SDK、组件及已选择 Provider 实际进入编译/链接。"
+      ],
+      "evidence": [
+        "docs/specifications/universal-sdk.md",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "role": "Component Engineer",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-049",
+      "title": "M9 通过独立审查、QA 和发行门交付软件版本",
+      "milestone": "V04",
+      "area": "release",
+      "depends_on": [
+        "XP-041",
+        "XP-043",
+        "XP-045",
+        "XP-046",
+        "XP-047",
+        "XP-048"
+      ],
+      "acceptance": [
+        "精确候选重新验证，16 条标准有证据；双机独立重建，逐件校验所发布 SDK/包、回执与供应链。"
+      ],
+      "evidence": [
+        "docs/development/governance.md",
+        "tools/governance.py",
+        "tools/software_release.py"
+      ],
+      "role": "Release Manager",
+      "state": "DONE"
+    },
+    {
+      "id": "XP-050",
+      "title": "执行回执与产品资格",
+      "milestone": "V04-R",
+      "area": "host",
+      "role": "host_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "失败、缺失、超时、部分成功和中断均不能替代候选的完整测试。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
+      ],
+      "state": "REVIEW"
+    },
+    {
+      "id": "XP-051",
+      "title": "构建锁与输入闭包",
+      "milestone": "V04-R",
+      "area": "host",
+      "role": "host_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "核对 GNU、SDCC、原生工具及可信插件的实际编译决策和依赖归属。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
+      ],
+      "state": "REVIEW"
+    },
+    {
+      "id": "XP-052",
+      "title": "物理内存预算与所有权复验",
+      "milestone": "V04-R",
+      "area": "hardware",
+      "role": "hardware_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "按已链接段和物理区验算预算，核对执行器及夹具的正式资源申请。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
+      ],
+      "state": "REVIEW"
+    },
+    {
+      "id": "XP-053",
+      "title": "供应链、授权与发行来源",
+      "milestone": "V04-R",
+      "area": "devops",
+      "role": "devops_engineer",
+      "depends_on": [
+        "XP-049"
+      ],
+      "acceptance": [
+        "核验通知、环境、权利决策、远端保护和同修订 CI。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
+      ],
+      "state": "BLOCKED"
+    },
+    {
+      "id": "XP-054",
+      "title": "最终候选独立重建与签收",
+      "milestone": "V04-R",
+      "area": "quality",
+      "role": "chief_architect",
+      "depends_on": [
+        "XP-050",
+        "XP-051",
+        "XP-052",
+        "XP-053"
+      ],
+      "acceptance": [
+        "八目标、仓外消费者、双构建和治理签收均绑定实际提交及工件。"
+      ],
+      "evidence": [
+        "docs/releases/0.4.1.md",
+        "evidence/v0.4.1/convergence.md"
+      ],
+      "state": "BLOCKED"
+    },
+    {
+      "id": "M0",
+      "title": "保留并复验恢复基线",
+      "milestone": "V05",
+      "area": "recovery",
+      "depends_on": [],
+      "acceptance": [
+        "保留并复验恢复基线"
+      ],
+      "evidence": [
+        "docs/releases/0.5.0-baseline.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M1",
+      "title": "核对全仓文件归属和依赖",
+      "milestone": "V05",
+      "area": "architecture",
+      "depends_on": [
+        "M0"
+      ],
+      "acceptance": [
+        "核对全仓文件归属和依赖"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/migration-ledger.jsonl"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M2",
+      "title": "校验工作区、安装和数据布局",
+      "milestone": "V05",
+      "area": "layout",
+      "depends_on": [
+        "M1"
+      ],
+      "acceptance": [
+        "校验工作区、安装和数据布局"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/architecture-review.json"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M3",
+      "title": "收敛 Host 装配及验证事务",
+      "milestone": "V05",
+      "area": "host",
+      "depends_on": [
+        "M2"
+      ],
+      "acceptance": [
+        "收敛 Host 装配及验证事务"
+      ],
+      "evidence": [
+        "docs/architecture/host-engine.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M4",
+      "title": "收敛设备契约组件与 Provider",
+      "milestone": "V05",
+      "area": "device",
+      "depends_on": [
+        "M2"
+      ],
+      "acceptance": [
+        "收敛设备契约组件与 Provider"
+      ],
+      "evidence": [
+        "docs/architecture/device-platform.md"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M5",
+      "title": "核对产品、SDK 和工件闭包",
+      "milestone": "V05",
+      "area": "delivery",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "acceptance": [
+        "核对产品、SDK 和工件闭包"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/SHA256SUMS"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M6",
+      "title": "执行架构、文档与依赖门禁",
+      "milestone": "V05",
+      "area": "quality",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "acceptance": [
+        "执行架构、文档与依赖门禁"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/offline-docs.json"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M7",
+      "title": "独立验证同修订八目标及双重建",
+      "milestone": "V05",
+      "area": "qa",
+      "depends_on": [
+        "M5",
+        "M6"
+      ],
+      "acceptance": [
+        "独立验证同修订八目标及双重建"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/candidate-qa.json"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "REVIEW"
+    },
+    {
+      "id": "M8",
+      "title": "独立签收与正式发行授权",
+      "milestone": "V05",
+      "area": "release",
+      "depends_on": [
+        "M7"
+      ],
+      "acceptance": [
+        "独立签收与正式发行授权"
+      ],
+      "evidence": [
+        "engineering/records/v0.5.0/promotion-refusals.json"
+      ],
+      "role": "XPlat 维护角色",
+      "state": "BLOCKED"
+    }
+  ]
+}

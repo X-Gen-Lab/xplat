@@ -1,0 +1,36 @@
+{
+  "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea": [
+    {
+      "members": [
+        "include/FreeRTOS.h",
+        "include/atomic.h",
+        "include/croutine.h",
+        "include/deprecated_definitions.h",
+        "include/event_groups.h",
+        "include/list.h",
+        "include/message_buffer.h",
+        "include/mpu_prototypes.h",
+        "include/mpu_syscall_numbers.h",
+        "include/mpu_wrappers.h",
+        "include/newlib-freertos.h",
+        "include/picolibc-freertos.h",
+        "include/portable.h",
+        "include/projdefs.h",
+        "include/queue.h",
+        "include/semphr.h",
+        "include/stack_macros.h",
+        "include/stream_buffer.h",
+        "include/task.h",
+        "include/timers.h",
+        "list.c",
+        "portable/GCC/ARM_CM4F/port.c",
+        "portable/GCC/ARM_CM4F/portmacro.h",
+        "tasks.c"
+      ],
+      "notices": [
+        "FreeRTOS-Kernel-attribution.txt",
+        "FreeRTOS-Kernel.txt"
+      ]
+    }
+  ]
+}

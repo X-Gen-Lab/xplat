@@ -1,7 +1,7 @@
 [build-system]
 requires = ["setuptools>=64", "wheel"]
 build-backend = "xplat_dist"
-backend-path = ["."]
+backend-path = ["host/packaging"]
 
 [project]
 name = "xplat-engine"
@@ -13,6 +13,7 @@ authors = [{name = "X-Gen-Lab"}]
 
 [project.optional-dependencies]
 yaml = ["PyYAML>=6"]
+plugins = ["packaging>=23"]
 
 [project.scripts]
 xplat = "xplat_engine.cli:main"
@@ -21,5 +22,6 @@ xplat = "xplat_engine.cli:main"
 version = {file = "VERSION"}
 
 [tool.setuptools.packages.find]
+where = ["host/src"]
 include = ["xplat_engine", "xplat_engine.*"]
 exclude = ["xplat_engine._platform*"]

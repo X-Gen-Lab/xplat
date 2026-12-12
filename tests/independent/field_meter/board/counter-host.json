@@ -1,6 +1,6 @@
 {
   "schema": 1, "kind": "soc", "id": "counter-host",
-  "core": "@xplat/hardware/cores/x86-64-host.json",
+  "core": "@xplat/platform/hardware/cores/x86-64-host.json",
   "memory": {}, "clocks": {"sampling": {"max_hz": 1000000}},
   "pins": {"gpio.PULSE_A": 11, "gpio.PULSE_B": 17}, "dma": {}, "timers": {}, "triggers": {},
   "peripherals": {

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "g474-bare",
+  "board": "nucleo-g474re",
+  "revision": "contract-v1",
+  "domain": "bare",
+  "image": "app",
+  "backend": "gnu",
+  "config": {
+    "tools": {
+      "gcc": "arm-none-eabi-gcc",
+      "objdump": "arm-none-eabi-objdump",
+      "objcopy": "arm-none-eabi-objcopy"
+    },
+    "tool_prefix_env": "CROSS",
+    "triple": "arm-none-eabi",
+    "abi": [
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=softfp"
+    ],
+    "cflags": [
+      "-ffreestanding"
+    ],
+    "ldflags": [
+      "-nostdlib"
+    ],
+    "libs": [
+      "gcc"
+    ],
+    "newlib_headers": true,
+    "runtime_files": [
+      "libgcc.a"
+    ],
+    "outputs": {
+      "app.bin": [
+        "-O",
+        "binary"
+      ]
+    },
+    "memory_regions": {
+      "flash": [
+        "FLASH"
+      ],
+      "ram": [
+        "RAM"
+      ]
+    }
+  },
+  "test": {
+    "executor": null
+  },
+  "hardware_claims": [
+    {"resource": "irq.SVCALL"},
+    {"resource": "irq.PENDSV"},
+    {"resource": "irq.SYSTICK"},
+    {"resource": "irq.USART2"},
+    {"resource": "clock.cpu", "frequency_hz": 16000000},
+    {"resource": "clock.apb1", "frequency_hz": 16000000},
+    {"resource": "clock.apb2", "frequency_hz": 16000000}
+  ],
+  "sources": [
+    "../providers/bsp/stm32g474/src/startup.c"
+  ],
+  "files": {
+    "linker": "../providers/bsp/stm32g474/linker/g474.ld"
+  },
+  "abi": {
+    "architecture_id": "armv7e-m"
+  }
+}

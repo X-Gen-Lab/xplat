@@ -41,7 +41,7 @@ arm-none-eabi-gdb /path/to/app.elf -ex 'target extended-remote localhost:3333' \
 
 ## ESP32-S3 的 USB-JTAG 调试
 
-需要 ESP-IDF v5.4.2、配套 Espressif OpenOCD、Xtensa GDB、可用的 USB-JTAG 接口和对应主机 USB 权限。对于内建 USB-JTAG 的参考接线，将调试主机连接到板上原生 USB 端口。两个终端均从检出仓库的 `ports/esp32s3` 目录运行，并先执行 `. "$IDF_PATH/export.sh"`。首次为干净工程构建时执行 `idf.py set-target esp32s3` 和 `idf.py build`，随后使用与板上镜像匹配的构建目录。
+需要 ESP-IDF v5.4.2、配套 Espressif OpenOCD、Xtensa GDB、可用的 USB-JTAG 接口和对应主机 USB 权限。对于内建 USB-JTAG 的参考接线，将调试主机连接到板上原生 USB 端口。两个终端均从检出仓库的 `platform/ports/esp32s3` 目录运行，并先执行 `. "$IDF_PATH/export.sh"`。首次为干净工程构建时执行 `idf.py set-target esp32s3` 和 `idf.py build`，随后使用与板上镜像匹配的构建目录。
 
 ```sh
 # 终端一
@@ -50,4 +50,4 @@ openocd -f board/esp32s3-builtin.cfg
 idf.py gdb
 ```
 
-GDB 中可以用 `break app_main`、`monitor reset halt` 和 `continue` 观察应用入口。两条实板调试流程仍待在登记的板修订、探针及固件上实测。[G474 端口](../../ports/g474/README.md) · [ESP32-S3 端口](../../ports/esp32s3/README.md)
+GDB 中可以用 `break app_main`、`monitor reset halt` 和 `continue` 观察应用入口。两条实板调试流程仍待在登记的板修订、探针及固件上实测。[G474 端口](../../examples/hardware/g474-link/README.md) · [ESP32-S3 端口](../../examples/native/esp32s3/idf/README.md)

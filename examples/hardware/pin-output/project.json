@@ -40,6 +40,7 @@
   "tests": {
     "avr": {
       "executor": "avr-pins",
+      "fixture": {"scope": "model", "shared": {"gpio.PB1": "observe", "gpio.PB5": "observe"}},
       "port": "B",
       "ddr": 34,
       "value": 34,

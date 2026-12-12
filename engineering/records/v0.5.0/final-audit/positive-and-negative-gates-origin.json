@@ -1,0 +1,113 @@
+{
+  "positive": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 12 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    },
+    "test_run": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_work (test_behavior.RealTest.test_work) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "root": {
+    "gate": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "ARCH-01 obsolete/file.txt: unexpected top-level directory\n"
+    }
+  },
+  "artifact": {
+    "gate": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "ARCH-17 platform/dependencies/cache/temporary.elf: tracked generated output or archive (997890bc85c5796408ceb20b0ca75dabe6fe868136e926d24ad0f36aa424f99d)\n"
+    }
+  },
+  "contract_provider_include": {
+    "gate": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "ARCH-06 platform/contracts/core/status.h:1: undeclared contract include 'provider_private.h'\n"
+    }
+  },
+  "known_dynamic_import": {
+    "gate": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "ARCH-16 host/src/xplat_engine/infrastructure/math_util.py:3: unapproved dynamic-import importlib.import_module\n"
+    }
+  },
+  "duplicate_module_id": {
+    "gate": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "ARCH-02 platform/components/right/component.json: duplicate module ID audit.example already owned by platform/components/left/component.json\n"
+    }
+  },
+  "unowned_source": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 13 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    }
+  },
+  "unknown_manifest_field": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 13 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    }
+  },
+  "duplicate_python_identity": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 13 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    }
+  },
+  "test_discovery_pattern_omits_tests": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 12 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    },
+    "test_run": {
+      "returncode": 5,
+      "stdout": "",
+      "stderr": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    }
+  },
+  "declared_test_has_no_test_cases": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 12 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    },
+    "test_run": {
+      "returncode": 5,
+      "stdout": "",
+      "stderr": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    }
+  },
+  "test_body_has_no_assertion": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 12 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    },
+    "test_run": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_pass (test_behavior.Empty.test_pass) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "schema_wrong_type_shape": {
+    "gate": {
+      "returncode": 0,
+      "stdout": "Architecture checks passed for 13 tracked files and 3 Host modules (0 import edges).\n",
+      "stderr": ""
+    }
+  }
+}

@@ -6,14 +6,14 @@
   "application": "product.link",
   "manifests": [
     "app/component.json",
-    "@xplat/runtime/common/component.json",
-    "@xplat/components/adapters/link-v1/component.json",
-    "@xplat/sdk/include/crc16-component.json",
-    "@xplat/contracts/core/component.json",
-    "@xplat/contracts/io/component.json",
-    "@xplat/contracts/time/component.json",
-    "@xplat/contracts/device/component.json",
-    "@xplat/contracts/execution/component.json"
+    "@xplat/platform/components/link.session/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/contracts/time/component.json",
+    "@xplat/platform/contracts/device/component.json",
+    "@xplat/platform/contracts/execution/component.json"
   ],
   "providers": {},
   "tests": {
@@ -25,19 +25,21 @@
     },
     "avr": {
       "executor": "link_avr",
+      "fixture": {"scope": "model", "shared": {"uart.USART0": "uart-peer", "gpio.PB5": "observe"}},
       "files": {
         "vectors": "@xplat/tests/vectors/link-v1.json",
-        "uart-probe": "@xplat/ports/avr/uart_sim.c",
-        "activity-probe": "@xplat/runtime/tests/avr_activity.c",
-        "replay": "@xplat/ports/avr/check_uart.py"
+        "uart-probe": "@xplat/platform/providers/runtime/avr/tests/uart_sim.c",
+        "activity-probe": "@xplat/platform/providers/runtime/avr/tests/avr_activity.c",
+        "replay": "@xplat/platform/providers/runtime/avr/tests/check_uart.py"
       }
     },
     "g474-freertos": {
       "executor": "link_renode",
+      "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer", "gpio.PA5": "observe"}},
       "files": {
         "vectors": "@xplat/tests/vectors/link-v1.json",
-        "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl",
-        "probe": "@xplat/runtime/tests/g474_renode.py"
+        "board": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl",
+        "probe": "@xplat/platform/providers/bsp/stm32g474/model/g474_renode.py"
       }
     }
   }

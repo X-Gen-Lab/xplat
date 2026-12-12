@@ -1,0 +1,874 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XPlat hardware packages and product bindings",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/architecture"
+    },
+    {
+      "$ref": "#/$defs/core"
+    },
+    {
+      "$ref": "#/$defs/soc"
+    },
+    {
+      "$ref": "#/$defs/board"
+    },
+    {
+      "$ref": "#/$defs/part"
+    },
+    {
+      "$ref": "#/$defs/boardExtension"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*([._-][a-z0-9]+)*$"
+    },
+    "resource": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*[.][A-Za-z0-9_]+([.][A-Za-z0-9_]+)?$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)[^\\\\:\\u0000-\\u001f]+$"
+    },
+    "scalar": {
+      "type": [
+        "integer",
+        "boolean",
+        "string"
+      ]
+    },
+    "contract": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*([._-][a-z0-9]+)*@[1-9][0-9]*$"
+    },
+    "rule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "values"
+          ],
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalar"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      ]
+    },
+    "wanted": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "$ref": "#/$defs/rule"
+        }
+      ]
+    },
+    "requirements": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "contract",
+          "params"
+        ],
+        "properties": {
+          "contract": {
+            "$ref": "#/$defs/contract"
+          },
+          "params": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/wanted"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "space",
+        "origin",
+        "size"
+      ],
+      "properties": {
+        "space": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alias_of": {
+          "$ref": "#/$defs/id"
+        },
+        "usage": {
+          "enum": [
+            "flash",
+            "sram",
+            "other"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "architecture": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "c_byte_bits",
+        "endianness",
+        "address_spaces",
+        "capabilities"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "architecture"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "c_byte_bits": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 64
+        },
+        "endianness": {
+          "enum": [
+            "little",
+            "big",
+            "compiler-defined"
+          ]
+        },
+        "address_spaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "capabilities": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "core": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "architecture",
+        "capabilities"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "core"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "architecture": {
+          "$ref": "#/$defs/path"
+        },
+        "capabilities": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "peripheral": {
+      "type": "object",
+      "required": [
+        "contract",
+        "selector",
+        "clock",
+        "parameters",
+        "pinmux"
+      ],
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/contract"
+        },
+        "selector": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "clock": {
+          "$ref": "#/$defs/id"
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "provider": {
+          "$ref": "#/$defs/id"
+        },
+        "baud_divider": {
+          "type": "object",
+          "required": [
+            "min",
+            "max",
+            "tolerance_ppm"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "tolerance_ppm": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "additionalProperties": false
+        },
+        "pinmux": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^gpio[.][A-Za-z0-9_]+$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "timer": {
+      "type": "object",
+      "required": [
+        "channels",
+        "clock",
+        "parameters",
+        "prescalers"
+      ],
+      "properties": {
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "clock": {
+          "$ref": "#/$defs/id"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          },
+          "required": [
+            "width_bits"
+          ],
+          "properties": {
+            "width_bits": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            }
+          }
+        },
+        "prescalers": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65536
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65536
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          ]
+        },
+        "complementary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "soc": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "core",
+        "memory",
+        "clocks",
+        "pins",
+        "dma",
+        "peripherals",
+        "timers",
+        "triggers"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "soc"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "core": {
+          "$ref": "#/$defs/path"
+        },
+        "memory": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "clocks": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "max_hz"
+            ],
+            "properties": {
+              "max_hz": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "pins": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^gpio[.][A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "interrupts": {
+          "type": "object", "propertyNames": {"pattern": "^irq[.][A-Za-z0-9_]+$"},
+          "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 65535}
+        },
+        "dma": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^dma[.][A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "requests"
+            ],
+            "properties": {
+              "requests": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/resource"
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "peripherals": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/resource"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/peripheral"
+          }
+        },
+        "timers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/timer"
+          }
+        },
+        "triggers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^trigger[.][A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/resource"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "board": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "revision",
+        "clocks",
+        "routes"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "board"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "soc": {
+          "$ref": "#/$defs/path"
+        },
+        "clocks": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "routes": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "instance",
+              "pins",
+              "function"
+            ],
+            "properties": {
+              "instance": {
+                "$ref": "#/$defs/resource"
+              },
+              "pins": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/id"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/resource"
+                }
+              },
+              "function": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "memory": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "part": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "soc"
+          ]
+        },
+        {
+          "required": [
+            "part"
+          ]
+        }
+      ]
+    },
+    "device": {
+      "type": "object",
+      "required": [
+        "route",
+        "params"
+      ],
+      "properties": {
+        "route": {
+          "$ref": "#/$defs/id"
+        },
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          }
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "claimFields": {
+      "type": "object",
+      "required": [
+        "resource"
+      ],
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "resource": {
+          "$ref": "#/$defs/resource"
+        },
+        "frequency_hz": {
+          "$ref": "#/$defs/wanted"
+        },
+        "requires": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/wanted"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/resource"
+        },
+        "request": {
+          "$ref": "#/$defs/resource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "allOf": [
+        {"$ref": "#/$defs/claimFields"},
+        {"required": ["owner"]}
+      ]
+    },
+    "product": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "board": {
+          "$ref": "#/$defs/path"
+        },
+        "devices": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/device"
+          }
+        },
+        "bindings": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          },
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "package",
+        "soc",
+        "memory"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "part"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "soc": {
+          "$ref": "#/$defs/path"
+        },
+        "memory": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          },
+          "uniqueItems": true
+        },
+        "peripherals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "boardExtension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "board",
+        "revision",
+        "soc"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "pins"
+          ],
+          "properties": {
+            "pins": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "peripherals"
+          ],
+          "properties": {
+            "peripherals": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "routes"
+          ],
+          "properties": {
+            "routes": {
+              "minProperties": 1
+            }
+          }
+        }
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "board-extension"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "board": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "soc": {
+          "$ref": "#/$defs/id"
+        },
+        "pins": {
+          "$ref": "#/$defs/soc/properties/pins"
+        },
+        "peripherals": {
+          "$ref": "#/$defs/soc/properties/peripherals"
+        },
+        "routes": {
+          "$ref": "#/$defs/board/properties/routes"
+        }
+      }
+    }
+  }
+}

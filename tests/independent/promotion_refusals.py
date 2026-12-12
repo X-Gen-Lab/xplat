@@ -1,4 +1,4 @@
-"""Exercise ordinary release and evidence errors on isolated Git snapshots of the v0.4 candidate."""
+"""Exercise ordinary release and evidence errors on isolated Git snapshots of an XPlat candidate."""
 import argparse
 import json
 import os
@@ -41,38 +41,37 @@ def assess(source, revision, candidate_assets):
         git(checkout, "checkout", "-q", "--detach", selected)
         assets = root / "empty-assets"
         assets.mkdir()
-        governance = [sys.executable, "tools/governance.py"]
+        governance = [sys.executable, "engineering/governance/governance.py"]
         report = {}
         status = json.loads(invoke(checkout, [*governance, "status"]))
         if status["physical_hil"] != "BLOCKED" or status["production"] != "BLOCKED":
-            raise ValueError("v0.4 product prerequisites changed; this test requires the recorded unsupported bench")
-        report["physical_prerequisites"] = invoke(checkout, [sys.executable, "tools/check_gates.py", "--production"],
+            raise ValueError("product prerequisites changed; this test requires the recorded unsupported bench")
+        report["physical_prerequisites"] = invoke(checkout, [sys.executable, "engineering/quality/check_gates.py", "--production"],
                                                   ["production: BLOCKED", "bench=unavailable"]).splitlines()[-1]
         report["unapproved_candidate"] = invoke(checkout, [*governance, "candidate"],
                                                 ["Rejected:"]).splitlines()[-1]
         if candidate_assets:
             refusal = invoke(checkout, [*governance, "release", "--assets", str(candidate_assets)],
                              ["Release failed:"])
-            if "evidence" not in refusal and "tasks outside" not in refusal and "software blocker" not in refusal:
-                raise ValueError(f"release did not reach the unsigned governance gate: {refusal}")
+            if "public software distribution authorization BLOCKED" not in refusal:
+                raise ValueError(f"intact release assets did not reach the public distribution gate: {refusal}")
             report["unapproved_release_assets"] = refusal.splitlines()[-1]
             changed = shutil.copytree(candidate_assets, root / "changed-asset")
             matrix_path = changed / "support-matrix.json"
             matrix = json.loads(matrix_path.read_bytes())
             matrix["physical_runs"] = 1
             matrix_path.write_text(json.dumps(matrix) + "\n")
-            tampered = invoke(checkout, [sys.executable, "tools/software_release.py", "--revision",
-                                         selected, "--verify", str(changed)], ["Release failed:"])
-            if tampered == refusal:
-                raise ValueError("changed support matrix reached the same governance gate as intact artifacts")
+            tampered = invoke(checkout, [sys.executable, "engineering/release/software_release.py", "--revision",
+                                         selected, "--verify", str(changed)],
+                              ["Release failed:", "support-matrix.json disagrees with execution receipts"])
             report["changed_support_matrix"] = tampered.splitlines()[-1]
-        report["empty_asset_directory"] = invoke(checkout, [sys.executable, "tools/software_release.py", "--revision",
+        report["empty_asset_directory"] = invoke(checkout, [sys.executable, "engineering/release/software_release.py", "--revision",
                                                              selected, "--verify", str(assets)],
                                                 ["incomplete or unexpected"]).splitlines()[-1]
 
         def altered(label, change, action, expected):
             git(checkout, "checkout", "-q", "--detach", selected)
-            name = "planning/iteration.json"
+            name = "engineering/governance/iteration.json"
             path = checkout / name
             plan = json.loads(path.read_bytes())
             change(plan)
@@ -87,10 +86,29 @@ def assess(source, revision, candidate_assets):
                 "validate", ["invalid qualification scope"])
         altered("missing_authority", lambda p: p["authorities"].update(master="docs/missing-master.md"),
                 "validate", ["docs/missing-master.md"])
-        altered("open_blocker", lambda p: p["defects"].append(
-            {"id": "QA-FIXTURE", "severity": "P1", "state": "OPEN", "task": "XP-049",
-             "problem": "Fixture blocks promotion", "evidence": "evidence/v0.4/baseline.md"}),
-                "candidate", ["open software blockers", "QA-FIXTURE"])
+        def mark_task_done(plan):
+            # This synthetic commit exists only inside the disposable QA clone.
+            name = "engineering/governance/backlog.json"
+            path = checkout / name
+            backlog = json.loads(path.read_bytes())
+            done = {row["id"] for row in backlog["tasks"] if row["state"] in {"DONE", "done"}}
+            task = next(row for row in backlog["tasks"] if row["milestone"] == plan["milestone"]
+                        and set(row["depends_on"]) <= done)
+            task["state"] = "DONE"
+            path.write_text(json.dumps(backlog, indent=2, ensure_ascii=False) + "\n")
+            git(checkout, "add", name)
+            return task
+
+        def inject_open_blocker(plan):
+            task = mark_task_done(plan)
+            plan["defects"].append({"id": "QA-FIXTURE", "severity": "P1", "state": "OPEN",
+                                    "task": task["id"], "problem": "Fixture blocks promotion",
+                                    "evidence": task["evidence"][0]})
+
+        altered("missing_signoff", mark_task_done, "validate",
+                ["missing evidence or authority", "review.json"])
+        altered("open_blocker", inject_open_blocker, "validate",
+                ["completed tasks have open blockers", "QA-FIXTURE"])
         return {"revision": selected, "refusals": report}
 
 

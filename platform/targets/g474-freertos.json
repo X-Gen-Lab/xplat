@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "g474-freertos",
+  "board": "nucleo-g474re",
+  "domain": "freertos",
+  "image": "app",
+  "backend": "gnu",
+  "config": {
+    "tools": {
+      "gcc": "arm-none-eabi-gcc",
+      "objdump": "arm-none-eabi-objdump",
+      "objcopy": "arm-none-eabi-objcopy"
+    },
+    "tool_prefix_env": "CROSS",
+    "triple": "arm-none-eabi",
+    "abi": [
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=softfp"
+    ],
+    "cflags": [
+      "-std=gnu99",
+      "-ffreestanding",
+      "-DUSE_FREERTOS"
+    ],
+    "ldflags": [
+      "-nostdlib"
+    ],
+    "libs": [
+      "gcc"
+    ],
+    "newlib_headers": true,
+    "runtime_files": [
+      "libgcc.a"
+    ],
+    "outputs": {
+      "app.bin": [
+        "-O",
+        "binary"
+      ]
+    },
+    "memory_regions": {
+      "flash": [
+        "FLASH"
+      ],
+      "ram": [
+        "RAM"
+      ]
+    }
+  },
+  "test": {
+    "executor": null
+  },
+  "sources": [
+    "../providers/bsp/stm32g474/src/startup.c",
+    "@xplat/platform/providers/runtime/freertos/src/freestanding.c",
+    "@xplat/platform/providers/runtime/freertos/src/default_irq.c"
+  ],
+  "files": {
+    "linker": "../providers/bsp/stm32g474/linker/g474.ld"
+  },
+  "revision": "contract-v1",
+  "headers": [
+    "@xplat/platform/providers/runtime/freertos/include/FreeRTOSConfig.h"
+  ],
+  "manifests": [
+    "@xplat/platform/providers/runtime/freertos/provider.json"
+  ],
+  "providers": {
+    "execution.work": "runtime.freertos",
+    "transport.stream": "runtime.freertos",
+    "time.monotonic": "runtime.freertos",
+    "gpio.activity": "runtime.freertos"
+  },
+  "hardware_claims": [
+    {"resource": "irq.SVCALL"},
+    {"resource": "irq.PENDSV"},
+    {"resource": "irq.SYSTICK"},
+    {"resource": "timer.SYSTICK"},
+    {"resource": "clock.cpu", "frequency_hz": 16000000},
+    {"resource": "clock.apb2", "frequency_hz": 16000000}
+  ],
+  "archives": [
+    {
+      "id": "freertos-kernel",
+      "file": "@xplat/platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz",
+      "sha256": "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea",
+      "prefix": "FreeRTOS-Kernel-dbf70559b27d39c1fdb68dfb9a32140b6a6777a0",
+      "sources": [
+        "tasks.c",
+        "list.c",
+        "portable/GCC/ARM_CM4F/port.c"
+      ],
+      "headers": [
+        "include/FreeRTOS.h",
+        "include/atomic.h",
+        "include/croutine.h",
+        "include/deprecated_definitions.h",
+        "include/event_groups.h",
+        "include/list.h",
+        "include/message_buffer.h",
+        "include/mpu_prototypes.h",
+        "include/mpu_syscall_numbers.h",
+        "include/mpu_wrappers.h",
+        "include/newlib-freertos.h",
+        "include/picolibc-freertos.h",
+        "include/portable.h",
+        "include/projdefs.h",
+        "include/queue.h",
+        "include/semphr.h",
+        "include/stack_macros.h",
+        "include/stream_buffer.h",
+        "include/task.h",
+        "include/timers.h",
+        "portable/GCC/ARM_CM4F/portmacro.h"
+      ]
+    }
+  ],
+  "abi": {
+    "architecture_id": "armv7e-m"
+  }
+}

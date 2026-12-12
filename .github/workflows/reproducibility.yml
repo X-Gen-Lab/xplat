@@ -2,36 +2,42 @@ name: Independent firmware rebuild
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'release/**', 'recovery/**', 'refactor/v0.5-architecture-consolidation']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  native:
-    uses: ./.github/workflows/native-adapters.yml
   first:
-    needs: native
     uses: ./.github/workflows/rebuild-targets.yml
     with:
-      publish_bundle: true
+      builder: first
+      publish_bundle: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
   second:
-    needs: native
     uses: ./.github/workflows/rebuild-targets.yml
+    with:
+      builder: second
   compare:
     name: Compare independent firmware locks and bytes
     needs: [first, second]
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - name: Require identical target inventories from both runners
         shell: bash
         env:
+          FIRST_STATUS: ${{ needs.first.result }}
+          SECOND_STATUS: ${{ needs.second.result }}
           FIRST: ${{ needs.first.outputs.inventory }}
           SECOND: ${{ needs.second.outputs.inventory }}
           SUMS_FIRST: ${{ needs.first.outputs.sums_digest }}
           SUMS_SECOND: ${{ needs.second.outputs.sums_digest }}
+          REVISION_FIRST: ${{ needs.first.outputs.revision }}
+          REVISION_SECOND: ${{ needs.second.outputs.revision }}
         run: |
           set -euo pipefail
+          [[ "$FIRST_STATUS" == success && "$SECOND_STATUS" == success ]]
+          [[ "$REVISION_FIRST" =~ ^[a-f0-9]{40}$ && "$REVISION_FIRST" == "$REVISION_SECOND" && "$REVISION_FIRST" == "$GITHUB_SHA" ]]
           [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
           [[ "$SUMS_FIRST" =~ ^[a-f0-9]{64}$ && "$SUMS_FIRST" == "$SUMS_SECOND" ]]
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg revision "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \

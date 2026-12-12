@@ -20,7 +20,7 @@ class BuildPlatform(build_py):
         root = Path.cwd()
         dest = Path(self.build_lib) / "xplat_engine/_platform"
         for name in [*members(root), *WHEEL_METADATA_INPUTS]:
-            if name.startswith("xplat_engine/"):
+            if name.startswith("host/src/xplat_engine/"):
                 continue
             target = dest / name
             target.parent.mkdir(parents=True, exist_ok=True)

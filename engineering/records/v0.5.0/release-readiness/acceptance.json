@@ -1,0 +1,89 @@
+{
+  "version": "0.5.0",
+  "repository": "X-Gen-Lab/xplat",
+  "workflow_run_id": null,
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "acceptances": {
+    "architect": {
+      "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+      "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+      "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+      "review_scope": "架构宪法、公开契约、关键不变量和本次变更边界",
+      "qualification_scope": "software",
+      "approver": null,
+      "decision": "PENDING",
+      "decision_date": null,
+      "evidence": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "reviewer": {
+      "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+      "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+      "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+      "review_scope": "实现复核、缺陷及恢复门的可追溯证据",
+      "qualification_scope": "software",
+      "approver": null,
+      "decision": "PENDING",
+      "decision_date": null,
+      "evidence": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "qa": {
+      "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+      "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+      "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+      "review_scope": "精确提交、目标执行、三条消费路径与独立双构建",
+      "qualification_scope": "software",
+      "approver": null,
+      "decision": "PENDING",
+      "decision_date": null,
+      "evidence": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "release_manager": {
+      "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+      "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+      "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+      "review_scope": "托管身份、权利链、晋级、资产、草稿恢复及发布范围",
+      "qualification_scope": "software",
+      "approver": null,
+      "decision": "PENDING",
+      "decision_date": null,
+      "evidence": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "project_owner": {
+      "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+      "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+      "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+      "review_scope": "权利、残余风险、交付边界与实际发行授权",
+      "qualification_scope": "software",
+      "approver": null,
+      "decision": "PENDING",
+      "decision_date": null,
+      "evidence": {
+        "path": null,
+        "sha256": null
+      }
+    }
+  },
+  "distribution_authorization": "BLOCKED",
+  "supply_chain": "BLOCKED",
+  "release_authorization": "PENDING",
+  "residual_risks": [
+    {
+      "id": "SUP-07",
+      "owner": null,
+      "decision": "PENDING",
+      "expires": null
+    }
+  ]
+}

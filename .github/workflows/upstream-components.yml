@@ -2,7 +2,7 @@ name: External component consumption
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'release/**', 'recovery/**', 'refactor/v0.5-architecture-consolidation']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +15,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Cache the exact upstream files
-        run: python3 tools/ecosystem.py cache --registry "$RUNNER_TEMP/cache"
+        run: python3 engineering/scripts/ecosystem.py cache --registry "$RUNNER_TEMP/cache"
       - name: Restore the locked consumer, execute the compiled code and verify UFI1
-        run: python3 tools/replay_ecosystem.py --registry "$RUNNER_TEMP/cache"
+        run: python3 engineering/scripts/replay_ecosystem.py --registry "$RUNNER_TEMP/cache"

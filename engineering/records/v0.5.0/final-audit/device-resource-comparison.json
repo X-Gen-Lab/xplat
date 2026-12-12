@@ -1,0 +1,126 @@
+{
+  "host": {
+    "recovery": {
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "compiler": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "image_sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101",
+      "load_bytes": 4908,
+      "static_ram_bytes": 752
+    },
+    "candidate": {
+      "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "compiler": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "image_sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101",
+      "load_bytes": 4908,
+      "static_ram_bytes": 752
+    },
+    "same_image": true
+  },
+  "avr": {
+    "recovery": {
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "compiler": "avr-gcc (GCC) 14.2.0",
+      "compiler_sha256": "311363766aebdb0a08fbdbf098381df7d01aaafd174ccfa852ba4b0f4dbe2efa",
+      "image_sha256": "0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+      "flash_bytes": 2226,
+      "static_ram_bytes": 101
+    },
+    "candidate": {
+      "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "compiler": "avr-gcc (GCC) 14.2.0",
+      "compiler_sha256": "311363766aebdb0a08fbdbf098381df7d01aaafd174ccfa852ba4b0f4dbe2efa",
+      "image_sha256": "0dbe5a5fbde34f2eab78280871dab1f576f5a7627c469d15decc42d48890a56d",
+      "flash_bytes": 2226,
+      "static_ram_bytes": 101
+    },
+    "same_image": true
+  },
+  "g474-bare": {
+    "recovery": {
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "compiler_sha256": "9b369e040fa0889790fc1aaf673ed3099436f360cd022265f8e7c97d61ed00ec",
+      "image_sha256": "b0ba618f95fc063abc095b29da8e7bf8c9271239f8614ab480aafd34a9cbe480",
+      "flash_bytes": 976,
+      "static_ram_bytes": 0
+    },
+    "candidate": {
+      "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "compiler_sha256": "9b369e040fa0889790fc1aaf673ed3099436f360cd022265f8e7c97d61ed00ec",
+      "image_sha256": "b0ba618f95fc063abc095b29da8e7bf8c9271239f8614ab480aafd34a9cbe480",
+      "flash_bytes": 976,
+      "static_ram_bytes": 0
+    },
+    "same_image": true
+  },
+  "g474-freertos": {
+    "recovery": {
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "compiler_sha256": "9b369e040fa0889790fc1aaf673ed3099436f360cd022265f8e7c97d61ed00ec",
+      "image_sha256": "f8896f20f042216f09bdb0123b85b97068a638d45745bf4b26a5992abbc784a2",
+      "flash_bytes": 4972,
+      "static_ram_bytes": 1980
+    },
+    "candidate": {
+      "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+      "compiler_sha256": "9b369e040fa0889790fc1aaf673ed3099436f360cd022265f8e7c97d61ed00ec",
+      "image_sha256": "f8896f20f042216f09bdb0123b85b97068a638d45745bf4b26a5992abbc784a2",
+      "flash_bytes": 4972,
+      "static_ram_bytes": 1980
+    },
+    "same_image": true
+  },
+  "ch32v203": {
+    "recovery": {
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "compiler_sha256": "9105719e661cb7362a3cd014f84807c8242e804716798d7f6b3a0770bd3c93da",
+      "image_sha256": "95dab4c89ef4871078ecf5308d7a1c38d820276e253a5785c5d3ae069531ad63",
+      "flash_bytes": 282,
+      "static_ram_bytes": 4
+    },
+    "candidate": {
+      "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "compiler_sha256": "9105719e661cb7362a3cd014f84807c8242e804716798d7f6b3a0770bd3c93da",
+      "image_sha256": "95dab4c89ef4871078ecf5308d7a1c38d820276e253a5785c5d3ae069531ad63",
+      "flash_bytes": 282,
+      "static_ram_bytes": 4
+    },
+    "same_image": true
+  },
+  "at89s52": {
+    "recovery": {
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+      "compiler_sha256": null,
+      "image_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732",
+      "flash_bytes": 829,
+      "flash_load_bytes": 824,
+      "static_ram_bytes": 46,
+      "iram_bytes": 26,
+      "xdata_bytes": 20,
+      "pdata_bytes": 0,
+      "stack_available_bytes": 230
+    },
+    "candidate": {
+      "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+      "compiler_sha256": null,
+      "image_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732",
+      "flash_bytes": 829,
+      "flash_load_bytes": 824,
+      "static_ram_bytes": 46,
+      "iram_bytes": 26,
+      "xdata_bytes": 20,
+      "pdata_bytes": 0,
+      "stack_available_bytes": 230
+    },
+    "same_image": true
+  }
+}

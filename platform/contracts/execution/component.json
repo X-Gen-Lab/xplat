@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.execution",
+  "version": "1.0.1",
+  "sources": [],
+  "headers": [
+    "rt_execution.h"
+  ],
+  "dependencies": [
+    "contract.core"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

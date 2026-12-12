@@ -1,6 +1,6 @@
 # XP-016 板修订、片上资源与申请者
 
-工程配置用 `(board, revision)` 选中接线，用 `id` 区分同一产品内的物理实例。`contract-v1` 标识仓库中端口的接线约定。收到实物后由 BSP 负责人登记 PCB 修订、跳线、复用方式和测量记录，再增加与实物对应的修订。新版注册表索引定位各板修订，片上事实与接线由对应的 SoC、Part 和 Board 包维护。原 `resources` 命令从这些包生成旧格式视图，`--catalog` 仍可读取独立的 schema 1 文件。组合工程使用实例绑定和固件链接路径。[工程注册表](../../hardware/reference-boards.json) · [仓外双 UART 组合](../../examples/hardware/dual-uart/README.md) · [三板资源计划](../../examples/board-resources.json)
+工程配置用 `(board, revision)` 选中接线，用 `id` 区分同一产品内的物理实例。`contract-v1` 标识仓库中端口的接线约定。收到实物后由 BSP 负责人登记 PCB 修订、跳线、复用方式和测量记录，再增加与实物对应的修订。新版注册表索引定位各板修订，片上事实与接线由对应的 SoC、Part 和 Board 包维护。原 `resources` 命令从这些包生成旧格式视图，`--catalog` 仍可读取独立的 schema 1 文件。组合工程使用实例绑定和固件链接路径。[工程注册表](../../platform/hardware/reference-boards.json) · [仓外双 UART 组合](../../examples/hardware/dual-uart/README.md) · [三板资源计划](../../examples/board-resources.json)
 
 | 工程板 | 芯片与时钟条件 | 业务串口资源 | 当前可检查的其他资源 |
 |---|---|---|---|
@@ -8,16 +8,16 @@
 | nucleo-g474re | STM32G474RET6，HSI16 | USART2，PA3 RX / PA2 TX，AF7 | PA5，DMA1 通道 1/2，TIM1 比较通道 1–4 |
 | esp32-s3-devkitc-1 | ESP32-S3，ESP-IDF 管理初始化 | UART1，GPIO18 RX / GPIO17 TX | 本次登记上述串口和引脚 |
 
-器件与接线依据见 [Microchip ATmega328P](https://www.microchip.com/en-us/product/ATmega328P)、[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)、[ESP32-S3-DevKitC-1 指南](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)。已构建固件实际选脚见 [AVR](../../ports/avr/README.md)、[G474](../../ports/g474/README.md)、[S3](../../ports/esp32s3/README.md)。
+器件与接线依据见 [Microchip ATmega328P](https://www.microchip.com/en-us/product/ATmega328P)、[ST RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)、[ESP32-S3-DevKitC-1 指南](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)。已构建固件实际选脚见 [AVR](../../examples/hardware/avr-link/README.md)、[G474](../../examples/hardware/g474-link/README.md)、[S3](../../examples/native/esp32s3/idf/README.md)。
 
 ## 从计划生成分配报告
 
 在仓库根目录执行。最后一条命令把分配报告及其摘要写入三板工程包。
 
 ```sh
-python3 tools/resources.py --plan examples/board-resources.json
+python3 engineering/scripts/resources.py --plan examples/board-resources.json
 python3 -m unittest discover -s tests -p test_resources.py
-python3 tools/product.py --manifest examples/product-three-node.json \
+python3 engineering/history/product.py --manifest examples/product-three-node.json \
   --resource-plan examples/board-resources.json --out build/product/allocated.zip
 ```
 

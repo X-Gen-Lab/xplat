@@ -2,10 +2,17 @@ name: Rebuild engineering target artifacts
 on:
   workflow_call:
     inputs:
+      builder:
+        description: Isolated build whose native receipts feed this release
+        type: string
+        required: true
       publish_bundle:
         type: boolean
         default: false
     outputs:
+      revision:
+        description: Git revision checked out and assembled by this builder
+        value: ${{ jobs.rebuild.outputs.revision }}
       sums_digest:
         description: SHA-256 of SHA256SUMS for the complete candidate
         value: ${{ jobs.rebuild.outputs.sums_digest }}
@@ -15,7 +22,12 @@ on:
 permissions:
   contents: read
 jobs:
+  native:
+    uses: ./.github/workflows/native-adapters.yml
+    with:
+      builder: ${{ inputs.builder }}
   rebuild:
+    needs: native
     runs-on: ubuntu-24.04
     container:
       image: ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
@@ -23,55 +35,34 @@ jobs:
         - /etc/ssl/certs/ca-certificates.crt:/tmp/xplat-bootstrap-ca.pem:ro
     timeout-minutes: 35
     outputs:
+      revision: ${{ steps.source.outputs.revision }}
       inventory: ${{ steps.build.outputs.digest }}
       sums_digest: ${{ steps.build.outputs.sums_digest }}
     steps:
+      - name: Read the bootstrap from the selected source archive
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install the pinned Ubuntu snapshot toolchain
         shell: bash
         env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          set -euo pipefail
-          cat > /etc/apt/sources.list.d/ubuntu.sources <<'SOURCES'
-          Types: deb
-          URIs: https://snapshot.ubuntu.com/ubuntu/20261201T000000Z/
-          Suites: noble noble-updates noble-security
-          Components: main universe
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          Check-Valid-Until: no
-          SOURCES
-          opts=(-o Acquire::https::CaInfo=/tmp/xplat-bootstrap-ca.pem -o Acquire::Retries=3)
-          # A transient HTTP 503 can make update exit zero with empty package indexes.
-          # Retry the same signed snapshot. Never resolve packages from a newer archive.
-          for delay in 0 3 8 15; do
-            sleep "$delay"
-            if apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update -qq; then break; fi
-            if [[ "$delay" == 15 ]]; then exit 1; fi
-          done
-          packages=(git ca-certificates make gcc libc6-dev python3 python3-yaml python3-coverage python3-build python3-pip python3-setuptools python3-wheel python3-venv jq gcc-avr avr-libc gcc-arm-none-eabi libnewlib-dev gcc-riscv64-unknown-elf sdcc sdcc-libraries sdcc-ucsim libsimavr-dev libelf-dev curl libicu74 libglib2.0-0t64 libfontconfig1)
-          # The signed snapshot chooses each package and SHA-256. Fetch its exact bytes concurrently.
-          apt-get "${opts[@]}" -o Acquire::ForceHash=SHA256 --print-uris -qq -y --no-install-recommends install "${packages[@]}" > /tmp/xplat-apt-uris
-          awk '$1 ~ /^.https:/ {gsub(/\047/, "", $1); print $1, $2, $4}' /tmp/xplat-apt-uris |
-            xargs -r -n3 -P8 bash -ceu '
-              uri=$1 file=$2 digest=$3
-              [[ "$uri" == https://snapshot.ubuntu.com/ubuntu/*/pool/* && "$file" == *.deb && "$file" != */* ]]
-              [[ "$digest" =~ ^SHA256:[a-fA-F0-9]{64}$ ]]
-              target="/var/cache/apt/archives/$file"
-              helper=(/usr/lib/apt/apt-helper -o Acquire::https::CaInfo=/tmp/xplat-bootstrap-ca.pem -o Acquire::https::Timeout=15)
-              mirror="https://azure.archive.ubuntu.com/ubuntu/pool/${uri#*/pool/}"
-              if "${helper[@]}" download-file "$mirror" "$target" "$digest"; then exit 0; fi
-              # A superseded file may live only in the snapshot; HTTP 5xx can be transient.
-              for delay in 0 2 5 10; do
-                sleep "$delay"
-                if "${helper[@]}" -o Acquire::Retries=2 download-file "$uri" "$target" "$digest"; then exit 0; fi
-              done
-              "${helper[@]}" download-file "https://launchpad.net/ubuntu/+archive/primary/+files/${uri##*/}" "$target" "$digest"
-            ' _
-          apt-get "${opts[@]}" --no-download -y --no-install-recommends install "${packages[@]}"
+          BUILDER: ${{ inputs.builder }}
+        run: bash engineering/ci/ci/ubuntu-snapshot.sh "rebuild-$BUILDER"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Identify the checked-out revision
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Checkout can use a temporary HOME. Later container steps use the
+          # runner's original Git configuration and a host-owned checkout.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          revision=$(git rev-parse HEAD)
+          [[ "$revision" == "$GITHUB_SHA" ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Link an external application against both CRC providers on all three composition targets
         shell: bash
         run: |
@@ -113,35 +104,80 @@ jobs:
           echo "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c  $archive" | sha256sum -c -
           tar -xzf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/renode_1.17.1-portable" >> "$GITHUB_PATH"
-      - name: Download the two native model receipts from this run
+      - name: Download this builder's independent native model receipts
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: native-*
+          pattern: native-${{ inputs.builder }}-*
           path: ${{ runner.temp }}/native-evidence
-      - name: Build the software candidate from an immutable checkout
+      - name: Execute the complete engineering regression with the pinned tools
+        if: inputs.builder == 'first'
         shell: bash
         run: |
           set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          XPLAT_REQUIRE_ALL_TESTS=1 XPLAT_STYLE_BASE=v0.4.0 bash engineering/ci/check.sh 2>&1 | tee "$RUNNER_TEMP/engineering.log"
+          if grep -E ' \.\.\. (skipped|expected failure)|^OK \([^)]*(skipped|expected failures)=' "$RUNNER_TEMP/engineering.log"; then
+            echo 'The pinned engineering workflow must run all applicable tests' >&2
+            exit 1
+          fi
+      - name: Prepare the pinned release packaging tools
+        shell: bash
+        run: bash engineering/ci/ci/release-python.sh "$RUNNER_TEMP/release-python" "$RUNNER_TEMP/release-wheel-cache"
+      - name: Build the software candidate from an immutable checkout
+        shell: bash
+        env:
+          RECEIPT_PREFIX: native-${{ inputs.builder }}
+          XPLAT_PACKAGING_PYTHON: ${{ runner.temp }}/release-python/bin/python
+        run: |
+          set -euo pipefail
           receipts="$RUNNER_TEMP/native-evidence"
-          for target in esp32s3-idf zephyr-native; do mv "$receipts/native-$target" "$receipts/$target"; done
-          python3 tools/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
+          for target in esp32s3-idf zephyr-native; do mv "$receipts/$RECEIPT_PREFIX-$target" "$receipts/$target"; done
+          if [[ "$RECEIPT_PREFIX" == native-first ]]; then
+            for target in esp32s3-idf zephyr-native; do
+              mv "$receipts/$target/consumers.sha256" "$RUNNER_TEMP/$target.sha256"
+            done
+          fi
+          python3 engineering/release/software_release.py --revision HEAD --out "$RUNNER_TEMP/software-release" --native-evidence "$receipts"
           (cd "$RUNNER_TEMP/software-release" && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/software-release/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
-      - name: Preserve one copy of the release for download
+      - name: Verify native consumer inputs and run external wheel and relocated consumers
+        if: inputs.builder == 'first'
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/software-release"
+          for target in esp32s3-idf zephyr-native; do
+            list="$RUNNER_TEMP/$target.sha256"
+            (cd "$assets" && sha256sum *.whl xplat-platform-*.tar.gz) | cmp - "$list"
+          done
+          "$RUNNER_TEMP/release-python/bin/python" tests/independent/field_meter_qa.py --wheel "$assets"/*.whl --out "$RUNNER_TEMP/field-meter.json"
+          "$RUNNER_TEMP/release-python/bin/python" tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl --out "$RUNNER_TEMP/installed"
+          "$RUNNER_TEMP/release-python/bin/python" tests/independent/installed_matrix.py --suite firmware --wheel "$assets"/*.whl \
+            --bundle "$assets"/xplat-platform-*.tar.gz --out "$RUNNER_TEMP/relocated"
+      - name: Read rights decision for a publishable bundle
+        id: rights
         if: inputs.publish_bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python3 engineering/governance/governance.py public-distribution --revision HEAD; then
+            echo 'verified=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Full bundle held in the builder because public distribution is blocked.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Preserve one copy of the release for download
+        if: inputs.publish_bundle && steps.rights.outputs.verified == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: xplat-software-release
           path: ${{ runner.temp }}/software-release/
           if-no-files-found: error
           retention-days: 14
-      - name: Rebuild all seven target configurations and compare restored files
+      - name: Replay the seven v0.4 reference configurations from the original source
         id: build
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/replay_targets.py --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
+          python3 engineering/history/recovery.py targets --runtime --evidence "$RUNNER_TEMP/evidence" --assets "$RUNNER_TEMP/artifacts"
           jq -e 'length == 7 and (map(.artifacts | length) | add) == 19' "$RUNNER_TEMP/evidence/replay.json"
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/evidence/replay.json"
           digest=$(cat "$RUNNER_TEMP/evidence/replay.json" "$RUNNER_TEMP/composed/inventory.txt" "$RUNNER_TEMP/software-release/SHA256SUMS" | sha256sum | cut -d' ' -f1)

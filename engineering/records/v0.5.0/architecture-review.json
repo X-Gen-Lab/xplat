@@ -1,0 +1,1715 @@
+{
+  "doc-links": {
+    "baseline": {
+      "errors": [],
+      "pages": 94
+    },
+    "physical_migration": {
+      "errors": [],
+      "pages": 92
+    }
+  },
+  "field-meter": {
+    "elf_sha256": "90ececbe511ea8626777be35a04aa1438d101c5c46927e474a8ac7bb83447579",
+    "observed_stdout": [
+      "meter first=15 second=55",
+      "meter first=35 second=55"
+    ],
+    "physical_runs": 0,
+    "rejections": {
+      "bad-scale": "ERROR: meter-bench@rev-a shift: counter.FINE does not support scale=33",
+      "init-cycle": "ERROR: meter-bench@rev-a: initialization cycle lifetime -> shift -> lifetime",
+      "missing-abi": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+      "missing-capability": "ERROR: field.reader: unsatisfied sensor.unavailable@1: no provider declared",
+      "pin-ownership": "ERROR: meter-bench@rev-a gpio.PULSE_B: shift conflicts with inspection",
+      "stale-provider": "ERROR: lock input digest changed: project/provider/counter.c; run configure to accept this input"
+    },
+    "relocated_identical": [
+      "app.elf",
+      "build-ir.json",
+      "platform.lock",
+      "resources.json",
+      "link.map",
+      "manifest.json",
+      "field-meter.zip"
+    ],
+    "verification": "host/T4",
+    "wheel_sha256": "1dfccde42330fd5a575b03fd5d78f89dfba2fa326ba7f3760bdbf16f04623be1"
+  },
+  "host-lock-review": {
+    "identical_sha256": {
+      "app.elf": "081c3b0ff837804568cbaa25a4fceb831ec59837e7430dac4e92f14dc2f16952",
+      "build-ir.json": "3343ca6af4caba3546fa1471d46556ca6cdbc66467ad3d9fec0f65013c1c8f35",
+      "link.map": "d36680d3f46266bc707b467837148c3df2921576fe66033bd6283d3cd9fbc334",
+      "manifest.json": "61a16911ce7799ed4357380d43a067de0c2236a637ed134151a54fb475949262",
+      "platform.lock": "12ac838b2ff5d33d617a1c10c2d9408808308c0e8266aed48811d071f2323426",
+      "test-result.json": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737"
+    },
+    "old_configure": {
+      "command": "configure",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "configure host OK: <temporary-audit>/old-output/platform.lock\n"
+    },
+    "old_lock_candidate_refusal": {
+      "command": "build",
+      "exit": 1,
+      "stderr": "ERROR: unsupported composition lock: run configure to create a new build plan and lock\n",
+      "stdout": ""
+    },
+    "rounds": [
+      [
+        {
+          "command": "configure",
+          "exit": 0,
+          "stderr": "",
+          "stdout": "configure host OK: <temporary-audit>/current-one/out/platform.lock\n"
+        },
+        {
+          "command": "test",
+          "exit": 0,
+          "stderr": "",
+          "stdout": "test host OK: <temporary-audit>/current-one/out/current\n"
+        },
+        {
+          "command": "verify",
+          "exit": 0,
+          "stderr": "",
+          "stdout": "{\n  \"files\": {\n    \"app.elf\": \"081c3b0ff837804568cbaa25a4fceb831ec59837e7430dac4e92f14dc2f16952\",\n    \"build-ir.json\": \"3343ca6af4caba3546fa1471d46556ca6cdbc66467ad3d9fec0f65013c1c8f35\",\n    \"composition.json\": \"3343ca6af4caba3546fa1471d46556ca6cdbc66467ad3d9fec0f65013c1c8f35\",\n    \"link.map\": \"d36680d3f46266bc707b467837148c3df2921576fe66033bd6283d3cd9fbc334\",\n    \"platform.lock\": \"12ac838b2ff5d33d617a1c10c2d9408808308c0e8266aed48811d071f2323426\",\n    \"resources.json\": \"43e4d896ed094911a42089714f88e4ef332abe5ea6174d962cce5e3da6177031\",\n    \"test-result.json\": \"4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737\"\n  },\n  \"target\": \"host\",\n  \"test_current\": true,\n  \"verified\": true\n}\n"
+        }
+      ],
+      [
+        {
+          "command": "configure",
+          "exit": 0,
+          "stderr": "",
+          "stdout": "configure host OK: <temporary-audit>/current-two/out/platform.lock\n"
+        },
+        {
+          "command": "test",
+          "exit": 0,
+          "stderr": "",
+          "stdout": "test host OK: <temporary-audit>/current-two/out/current\n"
+        },
+        {
+          "command": "verify",
+          "exit": 0,
+          "stderr": "",
+          "stdout": "{\n  \"files\": {\n    \"app.elf\": \"081c3b0ff837804568cbaa25a4fceb831ec59837e7430dac4e92f14dc2f16952\",\n    \"build-ir.json\": \"3343ca6af4caba3546fa1471d46556ca6cdbc66467ad3d9fec0f65013c1c8f35\",\n    \"composition.json\": \"3343ca6af4caba3546fa1471d46556ca6cdbc66467ad3d9fec0f65013c1c8f35\",\n    \"link.map\": \"d36680d3f46266bc707b467837148c3df2921576fe66033bd6283d3cd9fbc334\",\n    \"platform.lock\": \"12ac838b2ff5d33d617a1c10c2d9408808308c0e8266aed48811d071f2323426\",\n    \"resources.json\": \"43e4d896ed094911a42089714f88e4ef332abe5ea6174d962cce5e3da6177031\",\n    \"test-result.json\": \"4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737\"\n  },\n  \"target\": \"host\",\n  \"test_current\": true,\n  \"verified\": true\n}\n"
+        }
+      ]
+    ]
+  },
+  "nexus-paths": {
+    "commit": "8b4f02e2148182da67cd1b037222ce8b9206484e",
+    "files": {
+      "LICENSE": {
+        "remote": "LICENSE",
+        "sha256": "b7152bd37691794b676615577f8c2b292288fa0691159c1e04f129e07f322913",
+        "status": 200
+      },
+      "include/nexus/algorithms/crc.h": {
+        "remote": "components/algorithms/include/nexus/algorithms/crc.h",
+        "sha256": "a41de86208c4624c09340dbc4dfffd9c72b3a1a99eb28346464d7486db70dc5a",
+        "status": 200
+      },
+      "include/nexus/core/status.h": {
+        "remote": "core/include/nexus/core/status.h",
+        "sha256": "2aed38f391159a2bfb32f475c81967e3eec01beedde97b33a276ee0dd85d32fd",
+        "status": 200
+      },
+      "src/crc.c": {
+        "remote": "components/algorithms/src/crc.c",
+        "sha256": "ec98fdc4ca344406d6bb6e00f81c59387ac7b212cd97a30fc20e085a9d90f430",
+        "status": 200
+      }
+    },
+    "repository": "X-Gen-Lab/nexus"
+  },
+  "platform": {
+    "archive_sha256": "ce0a475c88415873348b54381548e20f5b1abec8a85032dae310de0b6ff55711",
+    "executed": true,
+    "host_image_sha256": "0cd71b0ca01934043b31d2eb61413f87507ff278cde911538dce8915b2ac0d2a",
+    "source_revision": "83187851ac489d80e75c3a8754332327a89c137a"
+  },
+  "quality": {
+    "distribution_group_passed": 3,
+    "docs_built": 92,
+    "docs_source_references": 141,
+    "docs_unit_passed": 5,
+    "frozen_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+    "release_group_passed": 13,
+    "standalone_c_sdk_sha256": "10604386e06c319fd5f378b4f57607c80627056c3f09dc40fb13c57a7fba9bb2",
+    "standalone_c_sdk_source_and_installed_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b"
+  },
+  "resolution": {
+    "baseline": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+    "candidate": "83187851ac489d80e75c3a8754332327a89c137a",
+    "targets": {
+      "at89s52": {
+        "backend": [
+          "sdcc",
+          "sdcc"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "ucsim",
+          "ucsim"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/8051/project.json",
+        "sources": [
+          1,
+          1
+        ]
+      },
+      "avr": {
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "link_avr",
+          "link_avr"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/communication/project.json",
+        "sources": [
+          6,
+          6
+        ]
+      },
+      "ch32v203": {
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "renode_rv32",
+          "renode_rv32"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/riscv/project.json",
+        "sources": [
+          4,
+          4
+        ]
+      },
+      "esp32s3-idf": {
+        "backend": [
+          "native",
+          "native"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "esp32s3-qemu",
+          "esp32s3-qemu"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/native/esp32s3/project.json",
+        "sources": [
+          3,
+          3
+        ]
+      },
+      "g474-bare": {
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "dual-uart-renode",
+          "dual-uart-renode"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/hardware/dual-uart/project.json",
+        "sources": [
+          4,
+          4
+        ]
+      },
+      "g474-freertos": {
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "link_renode",
+          "link_renode"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/communication/project.json",
+        "sources": [
+          12,
+          12
+        ]
+      },
+      "host": {
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "link_posix",
+          "link_posix"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/communication/project.json",
+        "sources": [
+          7,
+          7
+        ]
+      },
+      "zephyr-native": {
+        "backend": [
+          "native",
+          "native"
+        ],
+        "changed_fields": {},
+        "executor": [
+          "zephyr-native",
+          "zephyr-native"
+        ],
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "project": "examples/native/zephyr/project.json",
+        "sources": [
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "review": {
+    "archived_git_blob_identity": {
+      "evidence/": {
+        "absent_baseline_objects": [],
+        "baseline_count": 223
+      },
+      "licenses/": {
+        "absent_baseline_objects": [],
+        "baseline_count": 13
+      },
+      "packages/": {
+        "absent_baseline_objects": [],
+        "baseline_count": 2
+      }
+    },
+    "candidate": "83187851ac489d80e75c3a8754332327a89c137a",
+    "distribution": {
+      "engineering_members": [],
+      "historical_platform_paths": [],
+      "missing_or_untracked": [],
+      "outside_vectors": [
+        "tests/vectors/link-v1.json"
+      ],
+      "root_counts": {
+        "examples": 61,
+        "host": 71,
+        "licenses": 13,
+        "platform": 138,
+        "products": 2,
+        "tests": 1
+      },
+      "total_members": 286
+    },
+    "host_imports": {
+      "edges": 173,
+      "file_cycles": [],
+      "files": 71,
+      "package_cycles": [],
+      "package_dependencies": {
+        "__root__": [
+          "cli"
+        ],
+        "backends": [
+          "infrastructure",
+          "model",
+          "plugins"
+        ],
+        "build": [
+          "backends",
+          "infrastructure",
+          "model",
+          "resolver",
+          "verification"
+        ],
+        "catalog": [
+          "infrastructure",
+          "model"
+        ],
+        "cli": [
+          "build",
+          "catalog",
+          "infrastructure",
+          "model",
+          "product",
+          "resolver",
+          "verification",
+          "workspace"
+        ],
+        "infrastructure": [],
+        "model": [
+          "infrastructure"
+        ],
+        "plugins": [
+          "infrastructure"
+        ],
+        "product": [
+          "build",
+          "infrastructure",
+          "model",
+          "verification"
+        ],
+        "resolver": [
+          "catalog",
+          "model"
+        ],
+        "verification": [
+          "infrastructure",
+          "model",
+          "plugins"
+        ],
+        "workspace": [
+          "backends",
+          "catalog",
+          "infrastructure",
+          "model",
+          "product",
+          "resolver"
+        ]
+      },
+      "platform_history_or_engineering_imports": [],
+      "root_python_files": [
+        "xplat_engine/__init__.py",
+        "xplat_engine/__main__.py"
+      ]
+    },
+    "top_level": [
+      "docs",
+      "engineering",
+      "examples",
+      "host",
+      "licenses",
+      "platform",
+      "products",
+      "tests"
+    ],
+    "tracked_files": 800
+  },
+  "test-discovery": {
+    "added": {
+      "test_architecture_contract.ArchitectureContractTests.test_accepts_only_the_pinned_bytes_at_a_legacy_path": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_checks_an_owned_and_trackable_tree": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_distribution_closure_rejects_missing_formal_source_and_historical_input": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_boundary_escape_and_bad_pinned_hardware_references": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_duplicate_manifest_ids_missing_dependencies_and_schema_refs": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_engineering_imports_and_unapproved_import_mechanisms": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_paths_that_resolve_outside_a_tracked_regular_file": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_public_contract_provider_and_undeclared_sibling_headers": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_refuses_wildcard_exception_even_when_its_adr_exists": "tests/qualification/test_architecture_contract.py",
+      "test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test": "tests/qualification/test_architecture_contract.py",
+      "test_composition_build.CompositionBuildTests.test_backend_cannot_change_the_frozen_plan": "tests/integration/test_composition_build.py",
+      "test_docs.OfflineDocsTests.test_historical_records_remain_raw_link_targets": "tests/qualification/test_docs.py",
+      "test_engine_ir.EngineIRTests.test_fixture_inputs_validate_symbol_address_space_and_buffer_size": "tests/host/test_engine_ir.py",
+      "test_host_boundaries.HostBoundaryTests.test_schema_one_prompts_for_original_version": "tests/host/test_host_boundaries.py",
+      "test_software_release.ReleaseTests.test_sdk_archive_destination_is_exclusive": "tests/qualification/test_software_release.py"
+    },
+    "baseline": 359,
+    "baseline_errors": {
+      "simulation": [],
+      "tests": []
+    },
+    "candidate": 315,
+    "candidate_errors": {
+      "tests": [],
+      "tests/system/models/update": []
+    },
+    "common": 297,
+    "moved": {
+      "test_ab_update.UpdateTests.test_cut_after_attempt_marker_recovers_confirmed": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_ab_update.UpdateTests.test_cut_after_confirmation_persists_and_slots_can_reverse": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_ab_update.UpdateTests.test_cut_at_every_staging_boundary": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_ab_update.UpdateTests.test_cut_during_revert_is_idempotent": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_ab_update.UpdateTests.test_invalid_input_preserves_storage": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_ab_update.UpdateTests.test_pending_trial_protects_slots_and_confirmation": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_ab_update.UpdateTests.test_readback_mismatch_leaves_old_image_bootable": [
+        "simulation/test_ab_update.py",
+        "tests/system/models/update/test_ab_update.py"
+      ],
+      "test_composition.CompositionTests.test_ambiguity_precedes_transitive_policy_checks": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_capability_cycle_reports_members_and_missing_dependency_identifies_owner": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_component_must_be_compatible_with_profile": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_conflicting_exports_of_two_selected_providers": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_duplicate_json_keys_are_rejected": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_external_application_resolves_transitive_components_and_multi_contract_provider": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_global_header_exports_reject_different_files_with_the_same_basename": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_incompatible_requirement_on_same_contract_reports_both_owners": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_manifest_relative_paths_in_same_root_and_duplicate_sources": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_manifest_schema_owner_duplicate_and_bad_contract_majors": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_missing_capability_major_and_unreachable_pin": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_overrides_effective_tuple_and_component_can_supply_capability": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_profile_filters_provider_before_binding_and_rejects_pinned_forbidden_provider": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_symlink_escape_manifest_escape_and_absolute_source_are_rejected": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition.CompositionTests.test_yaml_loads_safely_with_nested_duplicate_key_rejection": [
+        "tests/test_composition.py",
+        "tests/host/test_composition.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_backend_must_supply_an_image_payload": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_changed_input_or_unlisted_header_cannot_enter_build": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_concurrent_package_and_failed_execution_preserve_complete_generation": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_corrupt_ir_and_over_budget_do_not_publish": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_cross_test_requires_an_executor": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_current_test_binds_project_attempt_and_live_inputs": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_executor_must_not_change_the_tested_payload": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_executor_must_supply_a_successful_observation": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_host_signal_and_timeout_disqualify_superseded_observation": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_locked_build_consumes_frozen_ir_without_resolving_again": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_locked_checks_g474_startup_and_linker_before_preprocessing": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_locked_edits_and_failed_build_leave_last_success": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_optional_header_decision_is_locked_without_an_include_dependency": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_posix_system_headers_exported_through_symlinks_are_locked": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_postlink_heap_policy_catches_undeclared_allocations": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_registered_cross_toolchains_link_declared_application": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_schema_change_before_running_revokes_previous_qualification": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_selected_objects_run_and_archives_are_reproducible": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_stage_specific_driver_options_are_frozen": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_build.CompositionBuildTests.test_staged_sources_have_reproducible_timestamps": [
+        "tests/test_composition_build.py",
+        "tests/integration/test_composition_build.py"
+      ],
+      "test_composition_cli.CompositionCLITests.test_consumer_composes_and_switches_providers": [
+        "tests/test_composition_cli.py",
+        "tests/integration/test_composition_cli.py"
+      ],
+      "test_composition_cli.CompositionCLITests.test_template_preserves_existing_files_and_validates_name": [
+        "tests/test_composition_cli.py",
+        "tests/integration/test_composition_cli.py"
+      ],
+      "test_composition_cli.CompositionCLITests.test_user_defined_capability_and_provider_compile_without_sdk_files": [
+        "tests/test_composition_cli.py",
+        "tests/integration/test_composition_cli.py"
+      ],
+      "test_composition_examples.CompositionExampleTest.test_external_application_build": [
+        "tests/test_composition_examples.py",
+        "tests/integration/test_composition_examples.py"
+      ],
+      "test_composition_examples.CompositionExampleTest.test_standalone_crc_contract": [
+        "tests/test_composition_examples.py",
+        "tests/integration/test_composition_examples.py"
+      ],
+      "test_distribution.DistributionTests.test_freertos_source_archive_carries_port_specific_notices": [
+        "tests/test_distribution.py",
+        "tests/integration/test_distribution.py"
+      ],
+      "test_distribution.DistributionTests.test_git_free_source_and_sdist_produce_the_same_installable_wheel": [
+        "tests/test_distribution.py",
+        "tests/integration/test_distribution.py"
+      ],
+      "test_distribution.DistributionTests.test_inventory_matches_tracked_host_and_sdk_files": [
+        "tests/test_distribution.py",
+        "tests/integration/test_distribution.py"
+      ],
+      "test_docs.OfflineDocsTests.test_broken_anchor_file_or_untracked_file_fails_with_origin": [
+        "tests/test_docs.py",
+        "tests/qualification/test_docs.py"
+      ],
+      "test_docs.OfflineDocsTests.test_live_schema_and_cli_reference_and_help_restriction": [
+        "tests/test_docs.py",
+        "tests/qualification/test_docs.py"
+      ],
+      "test_docs.OfflineDocsTests.test_offline_unicode_search_links_and_diagram": [
+        "tests/test_docs.py",
+        "tests/qualification/test_docs.py"
+      ],
+      "test_docs.OfflineDocsTests.test_overlapping_pages_and_external_images_fail_without_overwriting": [
+        "tests/test_docs.py",
+        "tests/qualification/test_docs.py"
+      ],
+      "test_engine_ir.EngineIRTests.test_abi_mismatch_rejected_before_compilation": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.EngineIRTests.test_duplicate_target_rejected": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.EngineIRTests.test_external_target_and_namespaced_headers_reach_the_ir": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.EngineIRTests.test_namespace_exports_allow_distinct_status_headers_and_reject_alias": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.EngineIRTests.test_nan_and_yaml_dates_cannot_enter_a_lock": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.EngineIRTests.test_provider_claims_require_hardware_and_own_their_identity": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.TargetValidationTests.test_compiler_may_refine_byte_order_on_a_compiler_defined_architecture": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.TargetValidationTests.test_contract_major_parameters_are_validated_at_the_owner": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.TargetValidationTests.test_duplicate_manifest_references_between_target_and_product_share_one_definition": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.TargetValidationTests.test_invalid_metadata_rejects_before_emitting_ir": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.TargetValidationTests.test_locks_board_support_test_inputs_and_tightest_budget": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_engine_ir.TargetValidationTests.test_target_default_pin_selects_one_abi_and_product_pin_wins": [
+        "tests/test_engine_ir.py",
+        "tests/host/test_engine_ir.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_fixture_cannot_grant_itself_another_module_output_or_excess_bytes": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_fixture_owns_free_pin_and_cannot_reserve_product_pin": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_irqs_follow_handlers_and_weak_uart_fallback": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_model_uart_needs_existing_endpoint_and_explicit_peer_access": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_native_boot_console_and_gateway_cannot_be_reallocated": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_rv32_reads_only_within_actual_data_object": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fixture_ownership.OwnershipTests.test_xdata_input_cannot_double_as_observation": [
+        "tests/test_fixture_ownership.py",
+        "tests/device/test_fixture_ownership.py"
+      ],
+      "test_fleet_demo.FleetDemoTest.test_replay_from_cli": [
+        "tests/test_fleet_demo.py",
+        "tests/system/test_fleet_demo.py"
+      ],
+      "test_fleet_nodes.FleetNodeTests.test_disconnect_in_middle_and_reconnect": [
+        "tests/test_fleet_nodes.py",
+        "tests/system/test_fleet_nodes.py"
+      ],
+      "test_fleet_nodes.FleetNodeTests.test_fragmentation_crc_and_ack_loss": [
+        "tests/test_fleet_nodes.py",
+        "tests/system/test_fleet_nodes.py"
+      ],
+      "test_fleet_nodes.FleetNodeTests.test_invalid_route_value_version_and_stale": [
+        "tests/test_fleet_nodes.py",
+        "tests/system/test_fleet_nodes.py"
+      ],
+      "test_fleet_nodes.FleetNodeTests.test_payload_shape_and_legacy_send_window": [
+        "tests/test_fleet_nodes.py",
+        "tests/system/test_fleet_nodes.py"
+      ],
+      "test_fleet_rollout.RolloutTests.test_partial_restarts_and_final_confirmation": [
+        "tests/test_fleet_rollout.py",
+        "tests/system/test_fleet_rollout.py"
+      ],
+      "test_fleet_rollout.RolloutTests.test_rejects_corrupt_reordered_or_inconsistent_snapshot": [
+        "tests/test_fleet_rollout.py",
+        "tests/system/test_fleet_rollout.py"
+      ],
+      "test_fleet_rollout.RolloutTests.test_rejects_stale_future_wrong_or_unsolicited_ack_without_progress": [
+        "tests/test_fleet_rollout.py",
+        "tests/system/test_fleet_rollout.py"
+      ],
+      "test_fleet_rollout.RolloutTests.test_required_roles_versions_and_transaction_range": [
+        "tests/test_fleet_rollout.py",
+        "tests/system/test_fleet_rollout.py"
+      ],
+      "test_fleet_rollout.RolloutTests.test_snapshot_and_inputs_are_detached": [
+        "tests/test_fleet_rollout.py",
+        "tests/system/test_fleet_rollout.py"
+      ],
+      "test_foundation.FoundationInstallTest.test_disabled_logging_emits_no_sink_or_argument_references": [
+        "tests/test_foundation.py",
+        "tests/device/test_foundation.py"
+      ],
+      "test_foundation.FoundationInstallTest.test_standalone_consumers": [
+        "tests/test_foundation.py",
+        "tests/device/test_foundation.py"
+      ],
+      "test_g474_boot.BootArtifacts.test_archived_products_and_signed_test_identities": [
+        "tests/test_g474_boot.py",
+        "tests/device/test_g474_boot.py"
+      ],
+      "test_g474_boot.ModelFixtureTests.test_reset_registers_and_uart_access_are_limited_to_boot_probe": [
+        "tests/test_g474_boot.py",
+        "tests/device/test_g474_boot.py"
+      ],
+      "test_github_plan.GithubPlanTests.test_adopt_and_preserve_human_metadata_ignore_pr": [
+        "tests/test_github_plan.py",
+        "tests/qualification/test_github_plan.py"
+      ],
+      "test_github_plan.GithubPlanTests.test_all_pages_fetched": [
+        "tests/test_github_plan.py",
+        "tests/qualification/test_github_plan.py"
+      ],
+      "test_github_plan.GithubPlanTests.test_ambiguous_match_blocks_before_writes": [
+        "tests/test_github_plan.py",
+        "tests/qualification/test_github_plan.py"
+      ],
+      "test_github_plan.GithubPlanTests.test_offline_and_explicit_write_target": [
+        "tests/test_github_plan.py",
+        "tests/qualification/test_github_plan.py"
+      ],
+      "test_github_plan.GithubPlanTests.test_synced_twice_and_dependency_issue_links": [
+        "tests/test_github_plan.py",
+        "tests/qualification/test_github_plan.py"
+      ],
+      "test_github_plan.GithubPlanTests.test_validation_and_topological_order": [
+        "tests/test_github_plan.py",
+        "tests/qualification/test_github_plan.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_a_strong_definition_overrides_a_reachable_weak_default": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_board_table_and_embedded_blob_are_frozen_inputs": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_collect2_linker_selected_by_a_board_driver_is_locked": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_gnu_compiler_detects_incompatible_byte_order_and_representation": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_gnu_explicitly_rejects_lto_from_a_compiler_launcher": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_optional_hooks_and_target_startup_are_outside_component_edges": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_module_contracts.ModuleContracts.test_sibling_header_and_strong_symbol_need_a_declared_dependency": [
+        "tests/test_gnu_module_contracts.py",
+        "tests/device/test_gnu_module_contracts.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_alias_metadata_requires_an_equal_primary_bank": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_consumer_part_too_small_and_wrong_load_address": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_encoded_spaces_are_unambiguous_and_complete": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_harvard_addresses_and_contiguous_banks": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_physical_aliases_padding_and_reserved_storage": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_second_physical_ram_bank_is_in_the_linked_budget": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_gnu_physical_memory.PhysicalAddresses.test_unmapped_elf_cannot_supply_a_freestanding_ram_budget": [
+        "tests/test_gnu_physical_memory.py",
+        "tests/device/test_gnu_physical_memory.py"
+      ],
+      "test_governance.PromotionTests.test_absent_receipt_missing_evidence_and_spurious_task": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_assets_require_correct_revision_scope_inventory_and_two_builds": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_distinct_roles_and_software_blocker": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_empty_evidence_and_variant_actor_cannot_approve": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_receipt_rejects_wrong_actor_duplicate_checks_and_corrupt_digest": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_recovery_requires_p3_closure_or_recorded_risk_disposition": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_recovery_requires_rights_and_p2_disposition_before_promotion": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_release_accepts_independent_committed_observations": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_review_does_not_follow_symbolic_evidence": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_source_and_task_acceptance_cannot_drift": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_stage_can_finish_before_unrelated_tasks_are_reviewed": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_governance.PromotionTests.test_status_and_done_require_current_evidence_and_local_blocker_resolution": [
+        "tests/test_governance.py",
+        "tests/qualification/test_governance.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_avr_discrete_and_st_timer_divisor": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_board_graph_binding_resources_and_init_order": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_board_instance_conflicts_and_unreachable_bindings": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_different_well_formed_contract_and_incomplete_pinout": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_duplicate_provider_selectors_and_part_excluded_dma_source": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_external_board_imports_installed_part_and_strict_board_parent": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_external_soc_clock_pin_and_catalog_rejections": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_hardware_fact_wrong_kind_or_fields": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_init_dependencies_and_c_symbol_collision": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_memory_uses_address_spaces_and_detects_overlaps": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_missing_instance_provider_and_wrong_contract": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_optional_part_filters_and_implicit_uart_clock_claim": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_physical_identity_and_detect_changed_input": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_project_owned_hardware_package_and_empty_device_set": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_reserved_gpio_and_peripheral_claims": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_resource_clock_trigger_timer_dma_rejections_name_owners": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_single_dma_request_owner_across_channels": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_soc_checks_signal_and_alternate_function_against_board_route": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_sparse_packages_and_timer_parent_refusal": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.DevicePlanTests.test_typed_capability_and_baud_constraints": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.HardwareCLITests.test_compiler_tuple_rejects_a_board_of_another_architecture": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.HardwareCLITests.test_external_board_bytes_are_locked_before_rebuild": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.HardwareCLITests.test_external_product_resolves_new_instances_and_reports_negative": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.HardwareCLITests.test_mmio_provider_rejected_for_other_soc_before_linking": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.HardwareCLITests.test_runtime_owns_its_wired_resources_and_clock": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_hardware_composition.HardwareCLITests.test_static_uart_alongside_executor_with_distinct_uart": [
+        "tests/test_hardware_composition.py",
+        "tests/device/test_hardware_composition.py"
+      ],
+      "test_host_boundaries.HostBoundaryTests.test_core_imports_only_packaged_implementations": [
+        "tests/test_host_boundaries.py",
+        "tests/host/test_host_boundaries.py"
+      ],
+      "test_host_boundaries.HostBoundaryTests.test_external_cli_uses_data_root_without_importing_its_code": [
+        "tests/test_host_boundaries.py",
+        "tests/host/test_host_boundaries.py"
+      ],
+      "test_installed_engine.InstalledEngineTests.test_clean_install_executes_from_outside_checkout": [
+        "tests/test_installed_engine.py",
+        "tests/integration/test_installed_engine.py"
+      ],
+      "test_link_composition.CommunicationTests.test_external_host_product_replays_stream_and_idle_deadline": [
+        "tests/test_link_composition.py",
+        "tests/integration/test_link_composition.py"
+      ],
+      "test_link_composition.CommunicationTests.test_freertos_rejects_a_profile_without_threads": [
+        "tests/test_link_composition.py",
+        "tests/integration/test_link_composition.py"
+      ],
+      "test_link_vectors.LinkGoldenVectors.test_host_vectors": [
+        "tests/test_link_vectors.py",
+        "tests/device/test_link_vectors.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_cmake_configuration_binds_the_modules_it_read": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_cmake_launchers_lock_the_real_program": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_compiler_identity_follows_launchers_to_gnu_programs": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_map_preserves_symbols_and_similar_paths_when_normalizing_roots": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_model_shutdown_failure_invalidates_observations": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_native_paths_are_literal_and_ambiguous_flags_rejected": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_native_report_identifies_sections_and_scope": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_native_runtime_follows_the_driver_and_rejects_other_link_inputs": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_native_system_headers_are_portable_and_guarded": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_project_compiler_arguments_preserve_options_and_relocation": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_project_compiler_must_match_locked_tool": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_python_package_drift_with_the_same_version": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_qemu_lock_includes_the_selected_rom": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_requested_kconfig_must_take_effect": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_sdk_identity_rejects_wrong_commit_and_dirty_files": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_backend.NativeBackendTests.test_source_inventory_rejects_missing_or_extra_project_unit": [
+        "tests/test_native_backend.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "test_native_python_inputs.NativePythonInputsTests.test_offline_archive_hash_and_missing_input_fail_before_caching": [
+        "tests/test_native_python_inputs.py",
+        "tests/host/test_native_python_inputs.py"
+      ],
+      "test_plugin_inputs.PluginInputTests.test_command_uses_the_child_process_search_path": [
+        "tests/test_plugin_inputs.py",
+        "tests/host/test_plugin_inputs.py"
+      ],
+      "test_plugin_inputs.PluginInputTests.test_direct_board_command_and_external_calibration": [
+        "tests/test_plugin_inputs.py",
+        "tests/host/test_plugin_inputs.py"
+      ],
+      "test_plugin_inputs.PluginInputTests.test_unregistered_file_is_distinct_from_staged_output": [
+        "tests/test_plugin_inputs.py",
+        "tests/host/test_plugin_inputs.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_concurrent_packaging_after_interrupted_product_test": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_default_product_output_revokes_proof_before_member_validation": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_external_product_round_trip_and_atomic_failure": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_locked_notice_travels_with_the_product_and_verifies_offline": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_member_attempt_must_belong_to_the_complete_product_test": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_packaging_requires_latest_success_and_keeps_previous_release_verifiable": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_composition.ProductCompositionTests.test_plan_detects_cycle_duplicate_identity_and_path_escape": [
+        "tests/test_product_composition.py",
+        "tests/system/test_product_composition.py"
+      ],
+      "test_product_notices.ProductNoticesTests.test_archive_identity_requires_reviewed_bytes_despite_local_name": [
+        "tests/test_product_notices.py",
+        "tests/integration/test_product_notices.py"
+      ],
+      "test_product_notices.ProductNoticesTests.test_linked_runtime_requires_notices_only_for_selected_inputs": [
+        "tests/test_product_notices.py",
+        "tests/integration/test_product_notices.py"
+      ],
+      "test_product_notices.ProductNoticesTests.test_unknown_linked_sdcc_runtime_requires_reviewed_notice_identity": [
+        "tests/test_product_notices.py",
+        "tests/integration/test_product_notices.py"
+      ],
+      "test_qualification.QualificationTests.test_changed_qualification_and_backlog_rejected": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_completion_needs_independent_approval": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_current_preview_and_production": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_incomplete_dependency_rejected_in_ci": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_model_and_incomplete_physical_records_rejected": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_new_product_scope_is_an_engineering_decision": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_no_historical_claim_without_identified_assets": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_real_board_modes_and_exact_candidate_required": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_qualification.QualificationTests.test_signed_fixture_is_bound_to_actual_release_and_report": [
+        "tests/test_qualification.py",
+        "tests/qualification/test_qualification.py"
+      ],
+      "test_rc_inventory.InventoryTests.test_changed_payload_or_lock_blocks_publication": [
+        "tests/test_rc_inventory.py",
+        "tests/qualification/test_rc_inventory.py"
+      ],
+      "test_rc_inventory.InventoryTests.test_committed_preview_evidence_can_be_selected": [
+        "tests/test_rc_inventory.py",
+        "tests/qualification/test_rc_inventory.py"
+      ],
+      "test_rc_inventory.InventoryTests.test_deterministic_inventory_and_kernel_edges": [
+        "tests/test_rc_inventory.py",
+        "tests/qualification/test_rc_inventory.py"
+      ],
+      "test_rc_inventory.InventoryTests.test_document_drift_and_source_snapshot_drift": [
+        "tests/test_rc_inventory.py",
+        "tests/qualification/test_rc_inventory.py"
+      ],
+      "test_rc_inventory.InventoryTests.test_extra_asset_requires_fixed_source_and_verified_hash": [
+        "tests/test_rc_inventory.py",
+        "tests/qualification/test_rc_inventory.py"
+      ],
+      "test_registered_backend.RegisteredBackendTests.test_avr_resource_budget_uses_copy_down_data_load_and_run_addresses": [
+        "tests/test_registered_backend.py",
+        "tests/integration/test_registered_backend.py"
+      ],
+      "test_registered_backend.RegisteredBackendTests.test_direct_url_checks_archive_hash_revision_and_source_subdirectory": [
+        "tests/test_registered_backend.py",
+        "tests/integration/test_registered_backend.py"
+      ],
+      "test_registered_backend.RegisteredBackendTests.test_external_target_and_installed_plugin_without_core_changes": [
+        "tests/test_registered_backend.py",
+        "tests/integration/test_registered_backend.py"
+      ],
+      "test_registered_backend.RegisteredBackendTests.test_g474_flash_budget_counts_linker_alignment_holes": [
+        "tests/test_registered_backend.py",
+        "tests/integration/test_registered_backend.py"
+      ],
+      "test_registered_backend.RegisteredBackendTests.test_plugin_dependencies_include_transitive_extras_and_file_changes": [
+        "tests/test_registered_backend.py",
+        "tests/integration/test_registered_backend.py"
+      ],
+      "test_registered_backend.RegisteredBackendTests.test_python_plugin_requires_its_imported_wheel_even_when_preloaded": [
+        "tests/test_registered_backend.py",
+        "tests/integration/test_registered_backend.py"
+      ],
+      "test_registry.RegistryTests.test_backtracks_if_preferred_release_has_missing_dependency": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_corrupt_or_missing_blob_preserves_output_and_lock": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_cycle_and_zero_major_caret_rejected": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_lock_cannot_overwrite_authoritative_inputs": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_lock_tamper_and_restore_to_nonempty_are_atomic": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_missing_and_conflicting_dependencies_report_both_requesters": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_publication_is_immutable_and_concurrent": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_source_escape_symlink_and_package_name_escape_rejected": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_tampered_snapshot_refused_before_destination_creation": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry.RegistryTests.test_two_releases_restore_and_compile_without_sources_or_live_index": [
+        "tests/test_registry.py",
+        "tests/host/test_registry.py"
+      ],
+      "test_registry_example.OfflineConsumer.test_publish_lock_restore_and_compile_each_release": [
+        "tests/test_registry_example.py",
+        "tests/integration/test_registry_example.py"
+      ],
+      "test_release_matrix.ReleaseMatrixTests.test_host_inventory_identifies_the_image_and_manifest_that_ran": [
+        "tests/test_release_matrix.py",
+        "tests/qualification/test_release_matrix.py"
+      ],
+      "test_release_sbom.InventoryTests.test_analyzed_file_group_has_spdx_verification_code": [
+        "tests/test_release_sbom.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "test_release_sbom.InventoryTests.test_archive_on_linker_command_line_is_only_a_build_input_until_selected": [
+        "tests/test_release_sbom.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "test_release_sbom.InventoryTests.test_bad_archive_members_are_rejected_without_extraction": [
+        "tests/test_release_sbom.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "test_release_sbom.InventoryTests.test_native_python_dependencies_bind_installed_versions_to_target_evidence": [
+        "tests/test_release_sbom.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "test_release_sbom.InventoryTests.test_sdcc_unknown_linked_object_rejected_by_notices": [
+        "tests/test_release_sbom.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "test_release_sbom.InventoryTests.test_write_inside_asset_directory_and_preserve_report_when_input_changes": [
+        "tests/test_release_sbom.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "test_release_staging.DraftReceiptTests.test_draft_retains_the_real_builder_receipt_before_and_after_upload": [
+        "tests/test_release_staging.py",
+        "tests/qualification/test_release_staging.py"
+      ],
+      "test_release_verify.ReleaseVerificationTests.test_changed_package_rejected": [
+        "tests/test_release_verify.py",
+        "tests/qualification/test_release_verify.py"
+      ],
+      "test_release_verify.ReleaseVerificationTests.test_changed_signature_rejected": [
+        "tests/test_release_verify.py",
+        "tests/qualification/test_release_verify.py"
+      ],
+      "test_release_verify.ReleaseVerificationTests.test_pinned_key_accepts_release": [
+        "tests/test_release_verify.py",
+        "tests/qualification/test_release_verify.py"
+      ],
+      "test_release_verify.ReleaseVerificationTests.test_replacement_signer_and_key_fail_original_pin": [
+        "tests/test_release_verify.py",
+        "tests/qualification/test_release_verify.py"
+      ],
+      "test_release_verify.ReleaseVerificationTests.test_wrong_key_rejected_even_with_its_own_pin": [
+        "tests/test_release_verify.py",
+        "tests/qualification/test_release_verify.py"
+      ],
+      "test_rv32.Rv32Hardware.test_cpu_memory_model_is_locked_and_agrees_with_link_windows": [
+        "tests/test_rv32.py",
+        "tests/device/test_rv32.py"
+      ],
+      "test_rv32.Rv32ModelTests.test_model_and_wrong_expected_value": [
+        "tests/test_rv32.py",
+        "tests/device/test_rv32.py"
+      ],
+      "test_sdcc_backend.ConsumerTests.test_abi_failure_precedes_tool_detection": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.ConsumerTests.test_absolute_and_paged_storage_in_their_own_address_spaces": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.ConsumerTests.test_external_target_cannot_advertise_unsupported_compiler_features": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.ConsumerTests.test_linked_allocator_obeys_nano_policy": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.ConsumerTests.test_linker_must_only_search_the_staged_runtime_libraries": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.ConsumerTests.test_replay_relocation_and_last_good_image": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.TargetLayoutTests.test_intel_hex_refuses_incomplete_overlapping_or_corrupt_images": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.TargetLayoutTests.test_malformed_model_probe_exits_before_running_an_image": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.TargetLayoutTests.test_memory_ranges_are_required_and_bounded": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdcc_backend.TargetLayoutTests.test_wrong_symbol_and_memory_type_are_rejected": [
+        "tests/test_sdcc_backend.py",
+        "tests/device/test_sdcc_backend.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_additions_share_canonical_selectors_and_follow_package_filters": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_avr_elf_changes_two_portb_pins_and_rejects_stale_lock": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_binding_header_cannot_be_shadowed_by_another_module": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_extensions_cannot_override_existing_facts_or_target_identity": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_nested_public_header_uses_its_export_name": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_new_type_resolves_and_generates_external_provider_calls": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_numeric_limits_and_missing_product_parameter": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.ExternalDeviceTests.test_refuses_malformed_and_unconsumed_static_inputs": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_avr_serial_delivers_four_octets_across_two_wakeups": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_incorrect_expectation_refuses_test_and_preserves_previous_evidence": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_invalid_vector_limits_and_changed_digest": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_posix_capture_waits_for_end_of_observation": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_posix_pipes_and_incomplete_record": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_sdk_extensions.StreamTransferTests.test_silent_stream_capture_is_an_observation": [
+        "tests/test_sdk_extensions.py",
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_concurrent_output_reservation_is_preserved": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_erroneous_echo_of_bad_crc": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_existing_evidence_is_preserved": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_flood_hits_explicit_byte_bound": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_physical_mode_rejects_pty": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_preflight_hash_mismatch_writes_no_bytes": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_real_c_peer": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_silent_peer_expires": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_capture.SerialCaptureTests.test_unplug_saves_partial_journal": [
+        "tests/test_serial_capture.py",
+        "tests/system/test_serial_capture.py"
+      ],
+      "test_serial_identity.SerialIdentityTests.test_climb_tty_class_interface_and_usb_device": [
+        "tests/test_serial_identity.py",
+        "tests/system/test_serial_identity.py"
+      ],
+      "test_serial_identity.SerialIdentityTests.test_missing_or_wrong_usb_interface_is_rejected": [
+        "tests/test_serial_identity.py",
+        "tests/system/test_serial_identity.py"
+      ],
+      "test_serial_identity.SerialIdentityTests.test_missing_serial_does_not_borrow_parent_hub_serial": [
+        "tests/test_serial_identity.py",
+        "tests/system/test_serial_identity.py"
+      ],
+      "test_serial_identity.SerialIdentityTests.test_rejects_real_pty_and_regular_file": [
+        "tests/test_serial_identity.py",
+        "tests/system/test_serial_identity.py"
+      ],
+      "test_serial_identity.SerialIdentityTests.test_rejects_stale_tty_mapping_and_malformed_interface": [
+        "tests/test_serial_identity.py",
+        "tests/system/test_serial_identity.py"
+      ],
+      "test_serial_identity.SerialIdentityTests.test_wrong_identity_fields_and_underspecified_pin": [
+        "tests/test_serial_identity.py",
+        "tests/system/test_serial_identity.py"
+      ],
+      "test_software_release.ReleaseTests.test_c_sdk_rejects_links_or_files_in_another_root": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_execution_level_and_record_digest_are_bound_without_upgrading_to_hardware": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_governance_public_entry_can_delegate_to_verify_without_recursion": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_missing_checksum_manifest_fails_before_promotion": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_partial_native_receipt_can_be_retried_at_the_same_destination": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_platform_and_product_versions_evolve_independently": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_release_entry_is_callable_from_a_clean_interpreter": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_staging_requires_latest_successful_main_push_for_each_workflow": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_standalone_archive_bytes_are_reproducible_and_paths_are_relative": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_software_release.ReleaseTests.test_successful_workflow_needs_actual_required_job_results": [
+        "tests/test_software_release.py",
+        "tests/qualification/test_software_release.py"
+      ],
+      "test_source_archives.SourceArchiveTests.test_digest_changes_do_not_enter_compiler_input": [
+        "tests/test_source_archives.py",
+        "tests/device/test_source_archives.py"
+      ],
+      "test_source_archives.SourceArchiveTests.test_frozen_members_are_the_only_extracted_files": [
+        "tests/test_source_archives.py",
+        "tests/device/test_source_archives.py"
+      ],
+      "test_source_archives.SourceArchiveTests.test_inconsistent_inputs_stop_before_staging": [
+        "tests/test_source_archives.py",
+        "tests/device/test_source_archives.py"
+      ],
+      "test_source_archives.SourceArchiveTests.test_nonregular_and_duplicate_members_rejected": [
+        "tests/test_source_archives.py",
+        "tests/device/test_source_archives.py"
+      ],
+      "test_update_layouts.UpdateLayoutTests.test_boundary_gap_overlap_and_erase_alignment": [
+        "tests/test_update_layouts.py",
+        "tests/system/test_update_layouts.py"
+      ],
+      "test_update_layouts.UpdateLayoutTests.test_native_idf_partitions_require_exact_offsets_and_subtypes": [
+        "tests/test_update_layouts.py",
+        "tests/system/test_update_layouts.py"
+      ],
+      "test_update_layouts.UpdateLayoutTests.test_reject_coupled_flash_slices_and_shifted_vector": [
+        "tests/test_update_layouts.py",
+        "tests/system/test_update_layouts.py"
+      ],
+      "test_update_layouts.UpdateLayoutTests.test_selected_layouts_and_image_overhead": [
+        "tests/test_update_layouts.py",
+        "tests/system/test_update_layouts.py"
+      ],
+      "test_update_layouts.UpdateLayoutTests.test_wrong_geometry_and_omitted_journal_rejected": [
+        "tests/test_update_layouts.py",
+        "tests/system/test_update_layouts.py"
+      ],
+      "test_upstream_packages.UpstreamPackageTests.test_bad_hash_and_missing_license_prevent_import": [
+        "tests/test_upstream_packages.py",
+        "tests/integration/test_upstream_packages.py"
+      ],
+      "test_upstream_packages.UpstreamPackageTests.test_rejects_unpinned_artifact_verifier": [
+        "tests/test_upstream_packages.py",
+        "tests/integration/test_upstream_packages.py"
+      ],
+      "test_upstream_packages.UpstreamPackageTests.test_source_only_package_reports_rights_before_release_import": [
+        "tests/test_upstream_packages.py",
+        "tests/integration/test_upstream_packages.py"
+      ],
+      "test_upstream_packages.UpstreamPackageTests.test_source_pins_and_offline_restore": [
+        "tests/test_upstream_packages.py",
+        "tests/integration/test_upstream_packages.py"
+      ],
+      "test_v03_coverage_cases.ReleaseCoverageTests.test_freertos_sources_headers_and_vector_files_reach_the_ir": [
+        "tests/test_v03_coverage_cases.py",
+        "tests/qualification/test_v03_coverage_cases.py"
+      ],
+      "test_v03_coverage_cases.ReleaseCoverageTests.test_gate_checks_each_exact_fraction_and_rejects_missing_counters": [
+        "tests/test_v03_coverage_cases.py",
+        "tests/qualification/test_v03_coverage_cases.py"
+      ],
+      "test_v03_coverage_cases.ReleaseCoverageTests.test_unknown_postlink_check_is_an_error": [
+        "tests/test_v03_coverage_cases.py",
+        "tests/qualification/test_v03_coverage_cases.py"
+      ],
+      "test_workspace.WorkspaceTests.test_init_to_locked_external_build": [
+        "tests/test_workspace.py",
+        "tests/host/test_workspace.py"
+      ],
+      "test_workspace.WorkspaceTests.test_invalid_name_does_not_write_project": [
+        "tests/test_workspace.py",
+        "tests/host/test_workspace.py"
+      ],
+      "test_workspace.WorkspaceTests.test_lists_and_missing_target_tools": [
+        "tests/test_workspace.py",
+        "tests/host/test_workspace.py"
+      ]
+    },
+    "retired": {
+      "test_catalog.HostCatalogTests.test_ambiguous_compiled_provider": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_component_resource_must_exist": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_duplicate_json_key_in_manifest": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_implicit_dependencies_and_versions": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_incompatible_component_contract": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_missing_binding_source": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_missing_compiled_provider": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_provider_major_mismatch": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_raw_metadata_drift_preserves_lock": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_reject_unversioned_component": "tests/test_catalog.py",
+      "test_catalog.HostCatalogTests.test_schema_revision_mismatch": "tests/test_catalog.py",
+      "test_cli.CliTest.test_conflict_explains_both_owners": "tests/test_cli.py",
+      "test_cli.CliTest.test_lock_drift_preserves_original": "tests/test_cli.py",
+      "test_cli.CliTest.test_package_evidence_and_determinism": "tests/test_cli.py",
+      "test_cli.CliTest.test_reject_missing_capability": "tests/test_cli.py",
+      "test_cli.CliTest.test_reject_provider": "tests/test_cli.py",
+      "test_cli.CliTest.test_reject_target": "tests/test_cli.py",
+      "test_cli.CliTest.test_reject_unknown_field": "tests/test_cli.py",
+      "test_factory.FactoryTests.test_bad_target_and_duplicate_identity": "tests/test_factory.py",
+      "test_factory.FactoryTests.test_concurrent_workers_do_not_duplicate_qualification": "tests/test_factory.py",
+      "test_factory.FactoryTests.test_crash_resume_matches_real_image_and_preserves_history": "tests/test_factory.py",
+      "test_factory.FactoryTests.test_failed_functional_test_and_readback_require_explicit_retry": "tests/test_factory.py",
+      "test_factory.FactoryTests.test_order_snapshots_all_roles_and_checks_db_content": "tests/test_factory.py",
+      "test_factory.FactoryTests.test_rollback_after_crash_preserves_identity_and_original_contents": "tests/test_factory.py",
+      "test_factory.FactoryTests.test_two_devices_cannot_claim_same_serial_concurrently": "tests/test_factory.py",
+      "test_factory_report.BatchReports.test_dangling_old_reservation_is_recovered_without_guessing_a_timestamp": "tests/test_factory_report.py",
+      "test_factory_report.BatchReports.test_empty_and_missing_batch": "tests/test_factory_report.py",
+      "test_factory_report.BatchReports.test_interrupted_first_run_is_not_an_uninterrupted_pass": "tests/test_factory_report.py",
+      "test_factory_report.BatchReports.test_legacy_completed_pass_has_only_a_yield_interval": "tests/test_factory_report.py",
+      "test_factory_report.BatchReports.test_multiple_orders_and_distinct_outcomes": "tests/test_factory_report.py",
+      "test_factory_report.BatchReports.test_rechecked_failure_preserves_first_pass_but_revokes_current_acceptance": "tests/test_factory_report.py",
+      "test_factory_report.BatchReports.test_reservation_power_cut_is_a_durable_attempt": "tests/test_factory_report.py",
+      "test_host_boundaries.HostBoundaryTests.test_schema_one_replay_accepts_existing_json_filenames": "tests/test_host_boundaries.py",
+      "test_locked_targets.LockedTargetTests.test_board_flash_dry_run_and_recorder": "tests/test_locked_targets.py",
+      "test_locked_targets.LockedTargetTests.test_changed_source_in_another_checkout_is_rejected": "tests/test_locked_targets.py",
+      "test_locked_targets.LockedTargetTests.test_clean_host_restore_from_detached_lock": "tests/test_locked_targets.py",
+      "test_locked_targets.LockedTargetTests.test_concurrent_publishers_reuse_complete_generation": "tests/test_locked_targets.py",
+      "test_locked_targets.LockedTargetTests.test_drift_preserves_current": "tests/test_locked_targets.py",
+      "test_locked_targets.LockedTargetTests.test_failed_backend_keeps_last_complete_generation": "tests/test_locked_targets.py",
+      "test_locked_targets.LockedTargetTests.test_incompatible_board_rejected": "tests/test_locked_targets.py",
+      "test_product.ProductTest.test_board_revision": "tests/test_product.py",
+      "test_product.ProductTest.test_cross_device_substitution": "tests/test_product.py",
+      "test_product.ProductTest.test_digest_failure_keeps_previous_package": "tests/test_product.py",
+      "test_product.ProductTest.test_hex_checksums_and_repeated_record": "tests/test_product.py",
+      "test_product.ProductTest.test_idf_reserved_partition_mismatch": "tests/test_product.py",
+      "test_product.ProductTest.test_incomplete_native_images": "tests/test_product.py",
+      "test_product.ProductTest.test_incomplete_product": "tests/test_product.py",
+      "test_product.ProductTest.test_relative_path": "tests/test_product.py",
+      "test_product.ProductTest.test_role": "tests/test_product.py",
+      "test_product.ProductTest.test_slot_outside_flash": "tests/test_product.py",
+      "test_product.ProductTest.test_slot_overlap": "tests/test_product.py",
+      "test_product.ProductTest.test_three_boards_five_image_roles": "tests/test_product.py",
+      "test_product.ProductTest.test_truncated_partition": "tests/test_product.py",
+      "test_product.ProductTest.test_verified_members_and_deterministic_order": "tests/test_product.py",
+      "test_resources.BoardResourceTests.test_duplicate_pin_and_dma_name_both_owners": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_product_accepts_matching_scope_and_preserves_last_good_archive_on_error": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_reference_images_require_link_route_owned_by_transport": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_rejects_unknown_revision_resource_and_invalid_frequency": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_routed_pins_and_per_instance_namespaces": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_timer_base_shared_only_with_equal_frequency_and_distinct_channels": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_timer_parent_excludes_children_in_both_orders": "tests/test_resources.py",
+      "test_resources.BoardResourceTests.test_whole_timer_with_no_compare_channels": "tests/test_resources.py"
+    }
+  }
+}

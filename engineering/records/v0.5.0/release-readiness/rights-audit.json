@@ -1,0 +1,154 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "primary_record": "engineering/governance/distribution-authorization.json",
+  "state": "BLOCKED",
+  "xplat": {
+    "root_license": null,
+    "git_author_labels": 13,
+    "rights_holder": null,
+    "license": "NOASSERTION",
+    "scope": "自有 Host、平台、设备、工具、文档、示例和参考产品。Git 作者标识没有证明权利归属或转授权。"
+  },
+  "github_license_readback": [
+    {
+      "repository": "universal-boot-tools",
+      "commit": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b",
+      "path": "LICENSE",
+      "http": 200,
+      "blob": "2fc4b798618744340e167579871c264cb2a2b07d",
+      "header": "MIT License\n\nCopyright (c) 2026 X-Gen-Lab and Universal Boot contributors\n"
+    },
+    {
+      "repository": "nexus",
+      "commit": "8b4f02e2148182da67cd1b037222ce8b9206484e",
+      "path": "LICENSE",
+      "http": 200,
+      "blob": "009c43ca5f64a3469c290c4aec4dcc79cef4d5ab",
+      "header": "MIT License\n\nCopyright (c) 2026 Nexus Embedded Platform Team\n"
+    },
+    {
+      "repository": "xgen-link",
+      "commit": "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f",
+      "path": "LICENSE",
+      "http": 404,
+      "blob": null,
+      "header": null
+    },
+    {
+      "repository": "xplat",
+      "commit": "4db10e24c194e0067cf8d677993f070834979829",
+      "path": "LICENSE",
+      "http": 404,
+      "blob": null,
+      "header": null
+    }
+  ],
+  "upstream_lock": "platform/dependencies/upstream.lock.json",
+  "external_consumers": {
+    "nexus.algorithms.crc": {
+      "repository": "X-Gen-Lab/nexus",
+      "commit": "8b4f02e2148182da67cd1b037222ce8b9206484e",
+      "upstream_version": "0.2.1",
+      "license": "MIT",
+      "notice": "LICENSE",
+      "files_checked": 4,
+      "unmodified_selected_files": true
+    },
+    "xlink.compact": {
+      "repository": "X-Gen-Lab/xgen-link",
+      "commit": "122d8c5a4cf34b08b94a1e25b4c244529e93dc8f",
+      "upstream_version": "4.0.0",
+      "license": "NOASSERTION",
+      "notice": null,
+      "files_checked": 5,
+      "unmodified_selected_files": true
+    },
+    "universalboot.image": {
+      "repository": "X-Gen-Lab/universal-boot-tools",
+      "commit": "9b8e04ffbe2e73445fb49ab37900dc0b70279b9b",
+      "upstream_version": "1.0.0-rc.5",
+      "license": "MIT",
+      "notice": "LICENSE",
+      "files_checked": 4,
+      "unmodified_selected_files": true
+    }
+  },
+  "external_execution": {
+    "host_elf": "c93f8a776a83cab2b4b7713fdb0dbe802d2fd2d423bbd1a55269000e2f9b3599",
+    "snapshot_receipts": [
+      "nexus.algorithms.crc@0.2.1 8b4f02e2148182da67cd1b037222ce8b9206484e 774a662dcf7084c5c237297d3206994350fe576d9864096dd2904e097627406b",
+      "xlink.compact@4.0.0 122d8c5a4cf34b08b94a1e25b4c244529e93dc8f c17643c31b3d9db235a855ede9c1b06e18b5ef19332f738dafe400052d7c4fcf",
+      "universalboot.image@1.0.0-rc.5 9b8e04ffbe2e73445fb49ab37900dc0b70279b9b 7a7830520eb443f5b75af9001fa510c26482276453d944013ebda8eb3af04d7f"
+    ],
+    "xlink_distribution": "ecosystem cache: xlink.compact: no redistribution grant registered (NOASSERTION)",
+    "scope": "外部复验不授予打包或下游使用权。"
+  },
+  "source_archives": [
+    {
+      "file": "platform/dependencies/cache/g474boot-sources.tar.gz",
+      "sha256": "ea9b94d3197174b3b1a64748554a29aba075aec47b5cc94fab066ece42849314",
+      "files": 91,
+      "notice_comparison": "Universal Boot 两份正文相同，BearSSL 许可证去除行末空格后相同。原归档未修改。",
+      "license_texts_matched": [
+        "tools/LICENSE",
+        "uff/LICENSE",
+        "uff/ext/bearssl/LICENSE.txt"
+      ],
+      "origin": "examples/hardware/g474-boot/sources.lock.json",
+      "upstream": [
+        {
+          "repository": "https://github.com/X-Gen-Lab/universal-boot",
+          "commit": "80816ea110b42855a0f8d4f79ba28f0a16803562",
+          "version": "1.0.0-rc.1",
+          "license": "MIT"
+        },
+        {
+          "repository": "https://www.bearssl.org/git/BearSSL",
+          "commit": "8ef7680081c61b486622f2d983c0d3d21e83caad",
+          "license": "MIT"
+        },
+        {
+          "repository": "https://github.com/X-Gen-Lab/universal-boot-tools",
+          "commit": "7ba214cfd89ef5e867381e737cdb1c948faf4b9e",
+          "version": "1.0.0-rc.1",
+          "license": "MIT"
+        }
+      ],
+      "distribution": "仅 Git 源树"
+    },
+    {
+      "file": "platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz",
+      "sha256": "31e570365bc3feb7fbbfa36b93cbc4e2da22f4d02801a1b1513b0f25594f1cea",
+      "files": 811,
+      "selected": 24,
+      "notice_map": "licenses/source-archive-notices.json",
+      "licenses": [
+        "MIT",
+        "BSD-3-Clause",
+        "Apache-2.0"
+      ],
+      "distribution": "Git、wheel、sdist、Platform Bundle。Robot Lab 使用链接子集。"
+    }
+  ],
+  "notices": {
+    "Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "BearSSL-MIT.txt": "6e191a41695072bf0a9f230aa67c233055b9f1d35321be8297804223b33fb7bf",
+    "FreeRTOS-Kernel-attribution.txt": "851aa0282e42b65da156c9f544e14ec62eba0b3b402e891fc08eb5d0d998fe97",
+    "FreeRTOS-Kernel.txt": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+    "GCC-runtime-exception.txt": "28e85c5aa4af9b4f1dfe6b4817aa3eefb3eaaee7fd735045016f29ccf50276a1",
+    "GPL-2.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "GPL-3.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "Nexus-style-MIT.txt": "b7152bd37691794b676615577f8c2b292288fa0691159c1e04f129e07f322913",
+    "SDCC-MCS51-runtime.json": "5e18533ff13ca6cfffdbce9e05fac5e804f76c340e038eb7c5087432ccc249d0",
+    "SDCC-MCS51-runtime.txt": "1c8a177d5c40b6b3febb025efc26213068ecfccd987b299be5d066174c4f8d1c",
+    "Universal-Boot-MIT.txt": "520bdc4e06a0f283521b77dc34811baed052ae31f717a3bb62e742d3c93336e6",
+    "avr-libc.txt": "3e825564b578ea42ae4f45bb72ae49034a05424e7b1cc501419f3c149867eeb9",
+    "source-archive-notices.json": "ccb9a144dbf3cfc6286317b28488af1e9896171741a1a6baa5de567b2e377206"
+  },
+  "model_notice": {
+    "source": "platform/providers/bsp/stm32g474/model/README.md",
+    "license": "Apache-2.0",
+    "license_sha256": "ac9bdcdfd8bf04f14929afa4cbf0219ee556158da674f25e59b64b2028ddeb7d"
+  },
+  "limits": "来源、声明、锁定包和通知比对。外部贡献、片段与转授权的完整权利链待权利人逐项确认。"
+}

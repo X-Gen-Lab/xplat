@@ -22,7 +22,11 @@ int main(int argc, char** argv) {
     avr_load_firmware(avr, &image);
     while (avr->cycle < 10000) {
         int state = avr_run(avr);
-        if (state == cpu_Done || state == cpu_Crashed)
+        if (state == cpu_Crashed) {
+            avr_terminate(avr);
+            return 1;
+        }
+        if (state == cpu_Done)
             break;
     }
     ok = avr_ioctl(avr, AVR_IOCTL_IOPORT_GETSTATE(port), &pins) == 0;

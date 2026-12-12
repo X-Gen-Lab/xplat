@@ -1,17 +1,17 @@
 # XP-026 工程候选物清单
 
-`tools/rc_inventory.py` 从指定 Git 提交的 `evidence/xp011-integrated/replay.json` 读取目标配置，逐份核验已提交的 target.lock、交付目录中的同名锁、锁引用的仓内源码以及实际产物字节。七个配置共含 19 个镜像、可执行文件和 map，以及 7 份锁。生成和复验仅用 Python 标准库、Git 和本地文件。真实构建另需对应的编译器与 sysroot。[七行构建及恢复说明](locked-targets.md)
+`engineering/release/rc_inventory.py` 从指定 Git 提交的 `engineering/records/xp011-integrated/replay.json` 读取目标配置，逐份核验已提交的 target.lock、交付目录中的同名锁、锁引用的仓内源码以及实际产物字节。七个配置共含 19 个镜像、可执行文件和 map，以及 7 份锁。生成和复验仅用 Python 标准库、Git 和本地文件。真实构建另需对应的编译器与 sysroot。[七行构建及恢复说明](locked-targets.md)
 
 ## 生成与验收
 
 在仓库根执行。下例将重编输出、清单与源码分离。也可直接使用已有的七配置资产目录，其结构为 `<variant>/target.lock` 及对应工件。在含历史示例清单的更新提交上，以 `--commit 880a90953464da611b837fc826db03e1dd733e04` 可复验该历史版本。
 
 ```sh
-python3 tools/replay_targets.py --runtime --assets build/rc-assets --evidence build/rc-replay
+python3 engineering/history/replay_targets.py --runtime --assets build/rc-assets --evidence build/rc-replay
 revision=$(git rev-parse HEAD)
-python3 tools/rc_inventory.py generate --commit "$revision" \
+python3 engineering/release/rc_inventory.py generate --commit "$revision" \
   --assets build/rc-assets --document build/rc.spdx.json
-python3 tools/rc_inventory.py verify --commit "$revision" \
+python3 engineering/release/rc_inventory.py verify --commit "$revision" \
   --assets build/rc-assets --document build/rc.spdx.json
 ```
 
@@ -40,12 +40,12 @@ entry = {"name": "Extra engineering image", "file": "extra/example.hex",
          "sha256": hashlib.sha256(asset.read_bytes()).hexdigest(),
          "source_repository": "https://github.com/X-Gen-Lab/xplat",
          "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-         "source_path": "ports/avr"}
+         "source_path": "platform/ports/avr"}
 Path("build/extra-rc.json").write_text(json.dumps([entry]))
 PY
-python3 tools/rc_inventory.py generate --assets build/rc-assets \
+python3 engineering/release/rc_inventory.py generate --assets build/rc-assets \
   --extra-manifest build/extra-rc.json --document build/rc-plus.spdx.json
-python3 tools/rc_inventory.py verify --assets build/rc-assets \
+python3 engineering/release/rc_inventory.py verify --assets build/rc-assets \
   --extra-manifest build/extra-rc.json --document build/rc-plus.spdx.json
 ```
 
@@ -53,6 +53,6 @@ python3 tools/rc_inventory.py verify --assets build/rc-assets \
 
 ## 验证证据
 
-提交 `880a90953464da611b837fc826db03e1dd733e04` 的实物料样例含 31 个 SPDX 包、26 个文件和 97 条关系。已逐项核对 7 个目标的真实重建目录，并按官方 SPDX 2.3 JSON Schema 验证样例，schema SHA-256 为 `239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b`。执行 `python3 -m unittest discover -s tests -p test_rc_inventory.py -v` 可复验确定性、来源关系、元数据变更、损坏工件、错误锁与未固定提交等情形。[实际样例](../../evidence/xp026/xplat-880a909.spdx.json) · [SPDX 2.3 JSON Schema](https://github.com/spdx/spdx-spec/blob/v2.3/schemas/spdx-schema.json)
+提交 `880a90953464da611b837fc826db03e1dd733e04` 的实物料样例含 31 个 SPDX 包、26 个文件和 97 条关系。已逐项核对 7 个目标的真实重建目录，并按官方 SPDX 2.3 JSON Schema 验证样例，schema SHA-256 为 `239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b`。执行 `python3 -m unittest discover -s tests -t . -p test_rc_inventory.py -v` 可复验确定性、来源关系、元数据变更、损坏工件、错误锁与未固定提交等情形。[实际样例](../../engineering/records/xp026/xplat-880a909.spdx.json) · [SPDX 2.3 JSON Schema](https://github.com/spdx/spdx-spec/blob/v2.3/schemas/spdx-schema.json)
 
-旗舰工程预览的 `generate` 和 `verify` 均使用 `--report-dir evidence/preview-targets`。工具始终从指定提交读取对应来源和目标锁。早期 SDK 示例使用默认的 `evidence/xp011-integrated`。
+旗舰工程预览的 `generate` 和 `verify` 均使用 `--report-dir engineering/records/preview-targets`。工具始终从指定提交读取对应来源和目标锁。早期 SDK 示例使用默认的 `engineering/records/xp011-integrated`。

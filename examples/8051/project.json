@@ -6,13 +6,14 @@
   "application": "example.rom.check",
   "manifests": [
     "component.json",
-    "@xplat/contracts/memory/8051/component.json",
-    "@xplat/sdk/include/crc16-component.json"
+    "@xplat/platform/providers/bsp/mcs51-rom/provider.json",
+    "@xplat/platform/components/foundation.crc16/component.json"
   ],
   "providers": {},
   "tests": {
     "at89s52": {
       "executor": "ucsim",
+      "fixture": {"scope": "model", "write_buffers": {"xp_packet": 19}},
       "cpu": "C52",
       "ready": "xp_test_ready",
       "stop": "xp_test_halt",

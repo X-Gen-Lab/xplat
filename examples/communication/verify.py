@@ -20,7 +20,7 @@ def check():
     parser.add_argument("--out", type=Path, help="write the JSON observations to this file")
     args = parser.parse_args()
     records = {}
-    shared = ["project/app/main.c", "platform/runtime/common/session.c", "platform/sdk/src/xplat_link.c"]
+    shared = ["project/app/main.c", "platform/platform/components/link.session/src/session.c", "platform/platform/components/adapters/link-v1/src/xplat_link.c"]
     with tempfile.TemporaryDirectory() as tmp:
         product = Path(tmp) / "consumer"
         subprocess.run([sys.executable, ROOT / "xplat.py", "init", product, "--template", "link"], check=True)

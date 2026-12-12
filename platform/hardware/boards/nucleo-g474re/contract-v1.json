@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "board",
+  "id": "nucleo-g474re",
+  "revision": "contract-v1",
+  "clocks": {
+    "cpu": 16000000,
+    "apb1": 16000000,
+    "apb2": 16000000
+  },
+  "routes": {
+    "link": {
+      "instance": "uart.USART2",
+      "pins": {
+        "tx": "gpio.PA2",
+        "rx": "gpio.PA3"
+      },
+      "function": 7
+    },
+    "extension": {
+      "instance": "uart.USART1",
+      "pins": {
+        "tx": "gpio.PA9",
+        "rx": "gpio.PA10"
+      },
+      "function": 7
+    }
+  },
+  "part": "../../parts/stm32g474ret6.json"
+}

@@ -45,7 +45,7 @@ jobs:
           fi
           echo "XPLAT_STYLE_BASE=$base" >> "$GITHUB_ENV"
           if git diff --quiet --diff-filter=ACMRT "$base" HEAD -- '*.c' '*.h' \
-              ':(exclude)evidence/**' ':(exclude)packages/**' ':(exclude)licenses/**' ':(exclude)vendors/**'; then
+              ':(exclude)engineering/records/**' ':(exclude)platform/dependencies/**' ':(exclude)licenses/**' ':(exclude)vendors/**'; then
             echo 'format=false' >> "$GITHUB_OUTPUT"
           else
             status=$?
@@ -60,4 +60,8 @@ jobs:
             sudo apt-get install -y --no-install-recommends clang-format-14
           fi
       - name: Check style, plan, SDK, model and packages
-        run: bash tools/check.sh
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-jsonschema
+          /usr/bin/python3 -c 'from jsonschema import Draft202012Validator'
+          PATH="/usr/bin:$PATH" bash engineering/ci/check.sh

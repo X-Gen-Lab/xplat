@@ -1,0 +1,37 @@
+{
+  "format": "xplat-software-qualification-v1",
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED",
+  "records": {
+    "coverage": "core-coverage.json",
+    "product_consumer": {
+      "archive_sha256": "9a18ab08445cd074d231ed5b1d9e90a82e440ea4f0dbb7f634216d4946e12aef",
+      "images": 4,
+      "verified_from_installed_wheel": true
+    },
+    "sdk_consumer": {
+      "archive_sha256": "10604386e06c319fd5f378b4f57607c80627056c3f09dc40fb13c57a7fba9bb2",
+      "executed": true,
+      "installed_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "link_demo_stdout_sha256": "74ba98c8a208485b31016f5a670eb856faf9b25e9c392655d82cdaa92273f14b",
+      "suites": [
+        "sdk/test",
+        "components/stream-transfer/test",
+        "installed-static-library"
+      ]
+    },
+    "targets": [
+      "matrix/at89s52/test-result.json",
+      "matrix/avr/test-result.json",
+      "matrix/ch32v203/test-result.json",
+      "matrix/esp32s3-idf/test-result.json",
+      "matrix/g474-bare/test-result.json",
+      "matrix/g474-freertos/test-result.json",
+      "matrix/host/test-result.json",
+      "matrix/zephyr-native/test-result.json"
+    ]
+  },
+  "scope": "software",
+  "source_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "version": "0.5.0"
+}

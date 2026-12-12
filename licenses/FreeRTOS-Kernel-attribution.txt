@@ -1,0 +1,6 @@
+FreeRTOS-Kernel V11.1.0
+Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+This notice appears in the sources and headers selected by XPlat's G474 port
+from FreeRTOS-Kernel commit dbf70559b27d39c1fdb68dfb9a32140b6a6777a0.
+Their MIT permission notice is included in FreeRTOS-Kernel.txt.

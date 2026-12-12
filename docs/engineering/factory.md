@@ -8,7 +8,7 @@
 
 ```sh
 work=$(mktemp -d)
-station() { python3 tools/factory.py --db "$work/work.sqlite" "$@"; }
+station() { python3 engineering/scripts/factory.py --db "$work/work.sqlite" "$@"; }
 station order --order LAB-01 --batch MODEL-01 --target gateway
 station device-init --device "$work/board" --board esp32-s3-devkitc-1 --revision contract-v1
 station run --order LAB-01 --serial MODEL-001 --device "$work/board" --power-cut after-first-write || test "$?" = 75
@@ -33,7 +33,7 @@ station refusals --order LAB-01
 
 目录使用操作系统排他锁串行化同一设备。SQLite 使用外键、唯一约束、立即写事务及同步提交，保存不可变工单输入、阶段、失败原因和 UTC 事件时间。每个角色写入临时文件，经 fsync 和替换后同步目录。DB 和多镜像文件之间采用重放恢复，实际回退涉及旧固件的保存，真实工站需要按设备的恢复策略和授权单独实现。在同一台 Linux 机的本地文件系统操作，受控账本及模型目录应避免外部并发修改。
 
-虚拟功能测试对固定协议帧使用 CRC 对照，检查虚拟通道拒绝坏帧、回显合法帧。其物料为现有工程镜像，参考修订 contract-v1 代表工程配置。虚拟机未执行写入的 MCU 指令。实板功能工装、物理读回、生产身份系统、节拍和实际良率仍由对应 XP 收集真实证据。[S3 断点演练记录](../../evidence/factory/s3-crash-recovery.txt)
+虚拟功能测试对固定协议帧使用 CRC 对照，检查虚拟通道拒绝坏帧、回显合法帧。其物料为现有工程镜像，参考修订 contract-v1 代表工程配置。虚拟机未执行写入的 MCU 指令。实板功能工装、物理读回、生产身份系统、节拍和实际良率仍由对应 XP 收集真实证据。[S3 断点演练记录](../../engineering/records/factory/s3-crash-recovery.txt)
 
 ## 回归
 
@@ -46,8 +46,8 @@ python3 -m unittest discover -s tests -p test_factory.py -v
 ## XP-025 批次报表
 
 ```sh
-python3 tools/factory.py --db "$work/work.sqlite" report --batch MODEL-01
-python3 tools/factory.py --db "$work/work.sqlite" report --batch MODEL-01 --model-min-samples 4
+python3 engineering/scripts/factory.py --db "$work/work.sqlite" report --batch MODEL-01
+python3 engineering/scripts/factory.py --db "$work/work.sqlite" report --batch MODEL-01 --model-min-samples 4
 ```
 
 `report` 使用只读 SQLite 连接，在同一快照中汇总该批次的所有工单、设备、事件及拒绝记录，可与运行中的工位并行查询。已有工单且尚未登记单元的批次返回 0 台及空良率；查不到批次会返回错误，避免把错误批次号解释成正常零产量。
@@ -58,7 +58,7 @@ python3 tools/factory.py --db "$work/work.sqlite" report --batch MODEL-01 --mode
 
 **样本门槛。** `--model-min-samples` 是查询者设置的正整数，用已产生测试结果的台数比较，未提供时显示 minimum_unspecified，数量不足时显示 insufficient。达到模型设定数目时仅显示 model_minimum_observed。现有工位后端的资格为 directory_model_only，G0 样本、良率与节拍阈值的验证状态为 not_verified；两种模型比较结果都不能触发生产放行。
 
-**实际演练。** 两张同批工单使用归档 AVR 镜像登记五个模型单元，另有一个其他批次单元不参加统计。当前状态为 2 台通过、1 台失败、1 台写入中、1 台已回退。3 台已有首测结果，其中 1 台首次通过，首测良率为 1/3；1 台返工一次，另有 1 次错板拒绝。按查询者假设的 4 台模型样本下限，状态为 insufficient，G0 批准阈值仍待提供。演练使用随机模型设备 ID 和 SQLite 实际写入的时间戳。[批次原始 JSON](../../evidence/factory/batch-model.json)
+**实际演练。** 两张同批工单使用归档 AVR 镜像登记五个模型单元，另有一个其他批次单元不参加统计。当前状态为 2 台通过、1 台失败、1 台写入中、1 台已回退。3 台已有首测结果，其中 1 台首次通过，首测良率为 1/3；1 台返工一次，另有 1 次错板拒绝。按查询者假设的 4 台模型样本下限，状态为 insufficient，G0 批准阈值仍待提供。演练使用随机模型设备 ID 和 SQLite 实际写入的时间戳。[批次原始 JSON](../../engineering/records/factory/batch-model.json)
 
 ```sh
 python3 -m unittest discover -s tests -p test_factory_report.py -v

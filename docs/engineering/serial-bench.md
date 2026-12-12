@@ -10,7 +10,7 @@
 | g474-bare 或 g474-freertos | STM32G474RE PA2/TX → RX，PA3/RX ← TX（USART2，AF7） | 115200，8N1 | 确认同一板号、跳线及板载 ST-LINK VCP 路由。外接适配器时只使一个发送器驱动 MCU RX |
 | esp32s3 | ESP32-S3 GPIO17/TX → RX，GPIO18/RX ← TX（UART1） | 115200，8N1 | 业务口与原生控制台/下载口分别记录。确认模组、板修订及引脚复用 |
 
-所有连接使用适配的逻辑 UART 电平及共同地线。供电按板卡和工位接线图，记录电压、地线、适配器编号和实际跳线；USB 适配器的电源脚保持工位设计规定的状态。程序使用无硬件流控的请求/应答节奏。核对实际图纸和原生端口说明后操作。[AVR](../../ports/avr/README.md) · [G474](../../ports/g474/README.md) · [S3](../../ports/esp32s3/README.md)
+所有连接使用适配的逻辑 UART 电平及共同地线。供电按板卡和工位接线图，记录电压、地线、适配器编号和实际跳线；USB 适配器的电源脚保持工位设计规定的状态。程序使用无硬件流控的请求/应答节奏。核对实际图纸和原生端口说明后操作。[AVR](../../examples/hardware/avr-link/README.md) · [G474](../../examples/hardware/g474-link/README.md) · [S3](../../examples/native/esp32s3/idf/README.md)
 
 ## 采集一份报告
 
@@ -20,8 +20,8 @@
 4. 将固定的 `/dev/serial/by-id/...` 路径填入 `device`。可用以下第一条只读命令取得一个候选适配器的身份，与工位台账核对。通过比对后，使用第二条命令发送五个探测帧，选择一个尚未使用的报告文件名。运行时按已打开 fd 的 major/minor 查 sysfs 中最近的 USB interface 和 device，并比对所有已固定字段；随后才设置串口和发送。采集时保持目标与工位独占，预先退出串口监视器。
 
 ```sh
-python3 tools/serial_identity.py "$BENCH_UART"
-python3 tools/serial_capture.py --fixture "$BENCH_CONFIG" --output "$NEW_REPORT" \
+python3 engineering/scripts/serial_identity.py "$BENCH_UART"
+python3 engineering/scripts/serial_capture.py --fixture "$BENCH_CONFIG" --output "$NEW_REPORT" \
     --settle-ms 500 --window-ms 300
 ```
 
@@ -36,11 +36,11 @@ python3 tools/serial_capture.py --fixture "$BENCH_CONFIG" --output "$NEW_REPORT"
 在仓库根目录执行。测试把已编译的 Linux C 事件循环接到 PTY master，从 slave 运行同一采集程序；另一次独立进程故意回显 CRC 错帧，另一进程在收到首个字节后退出。还会测无响应超时、固件摘要失败、普通文件/PTY 冒充真实 USB 端口和报告保护。
 
 ```sh
-python3 tests/test_serial_capture.py --save-synthetic-dir "$(mktemp -d)" -v
-python3 -m unittest discover -s tests -p test_serial_identity.py -v
+python3 tests/system/test_serial_capture.py --save-synthetic-dir "$(mktemp -d)" -v
+python3 -m unittest discover -s tests -t . -p test_serial_identity.py -v
 ```
 
-PTY 报告显式标为 `source=synthetic-pty`；回显全部通过的报告也有 `hil_qualified=false`。合成 sysfs 正向用例核查的是 USB 定位逻辑。当前实际采集证据均来自这些软件自检。[原始报告与测试](../../evidence/bench/serial-pty)
+PTY 报告显式标为 `source=synthetic-pty`；回显全部通过的报告也有 `hil_qualified=false`。合成 sysfs 正向用例核查的是 USB 定位逻辑。当前实际采集证据均来自这些软件自检。[原始报告与测试](../../engineering/records/bench/serial-pty)
 
 ## 可签收的范围
 

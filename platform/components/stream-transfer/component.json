@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "io.stream-transfer",
+  "version": "1.0.0",
+  "sources": ["src/xp_transfer.c"],
+  "headers": ["include/xp_transfer.h"],
+  "dependencies": ["contract.core", "contract.io", "contract.time"],
+  "requires": {"transport.stream": 1},
+  "provides": {},
+  "uses": [],
+  "abi": {"c_byte_bits": 8}
+}

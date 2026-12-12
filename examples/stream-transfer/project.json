@@ -6,12 +6,12 @@
   "application": "product.record-echo",
   "manifests": [
     "app/component.json",
-    "@xplat/components/stream-transfer/component.json",
-    "@xplat/contracts/core/component.json",
-    "@xplat/contracts/io/component.json",
-    "@xplat/contracts/time/component.json",
-    "@xplat/contracts/device/component.json",
-    "@xplat/contracts/execution/component.json"
+    "@xplat/platform/components/stream-transfer/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/contracts/time/component.json",
+    "@xplat/platform/contracts/device/component.json",
+    "@xplat/platform/contracts/execution/component.json"
   ],
   "providers": {},
   "tests": {
@@ -25,17 +25,19 @@
     "avr": {
       "executor": "stream-vectors",
       "runner": "simavr",
+      "fixture": {"scope": "model", "shared": {"uart.USART0": "uart-peer"}},
       "files": {
         "vectors": "vectors.json",
-        "probe": "@xplat/ports/avr/uart_sim.c"
+        "probe": "@xplat/platform/providers/runtime/avr/tests/uart_sim.c"
       }
     },
     "g474-freertos": {
       "executor": "stream-vectors",
       "runner": "renode",
+      "fixture": {"scope": "model", "shared": {"uart.USART2": "uart-peer"}},
       "files": {
         "vectors": "vectors.json",
-        "board": "@xplat/ports/g474/simulation/nucleo-g474re.repl"
+        "board": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
       }
     }
   }

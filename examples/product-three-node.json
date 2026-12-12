@@ -18,7 +18,7 @@
         {
           "role": "app",
           "slot": "app",
-          "file": "evidence/avr/link-echo.hex",
+          "file": "engineering/records/avr/link-echo.hex",
           "sha256": "7244d291b6a80a2b4f0beaa1f610a7a1a391543a52efe3f4d632644eda0a662c"
         }
       ]
@@ -38,7 +38,7 @@
         {
           "role": "app",
           "slot": "app",
-          "file": "evidence/g474/g474-freertos/app.bin",
+          "file": "engineering/records/g474/g474-freertos/app.bin",
           "sha256": "8a1670b8fb98e4c66e7133774447db0c4888abe941a77ed76a0d035344d93601"
         }
       ]
@@ -78,19 +78,19 @@
         {
           "role": "app",
           "slot": "factory",
-          "file": "evidence/esp32s3/xplat_s3_gateway.bin",
+          "file": "engineering/records/esp32s3/xplat_s3_gateway.bin",
           "sha256": "e0bda1e11afa5128e0170ee4a19418011d654fa4ad22811146475601a2d42c0b"
         },
         {
           "role": "bootloader",
           "slot": "bootloader",
-          "file": "evidence/esp32s3/bootloader/bootloader.bin",
+          "file": "engineering/records/esp32s3/bootloader/bootloader.bin",
           "sha256": "fb26709cb9f11198c0f4918750c38a5e1ee83c965bfa1c5f61de12f6b07e51c6"
         },
         {
           "role": "partition-table",
           "slot": "partition-table",
-          "file": "evidence/esp32s3/partition_table/partition-table.bin",
+          "file": "engineering/records/esp32s3/partition_table/partition-table.bin",
           "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
         }
       ]

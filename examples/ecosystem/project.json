@@ -8,9 +8,9 @@
     "application/component.json",
     "vendor/nexus.algorithms.crc/module.json",
     "vendor/xlink.compact/module.json",
-    "@xplat/contracts/service/crc16/component.json",
-    "@xplat/components/adapters/nexus-crc/component.json",
-    "@xplat/components/adapters/xlink-velocity/component.json"
+    "@xplat/platform/contracts/service/crc16/component.json",
+    "@xplat/platform/providers/service/checksum/nexus-crc/provider.json",
+    "@xplat/platform/providers/service/xlink-velocity/provider.json"
   ],
   "providers": {
     "checksum.crc16": "crc.nexus",

@@ -1,0 +1,118 @@
+{
+  "candidate": {
+    "revision": "83187851ac489d80e75c3a8754332327a89c137a",
+    "tree": "d4f30e11d1c65e724dc3960f9d8b072b391dfd07",
+    "physical_hil_runs": 0
+  },
+  "evidence_commit": {
+    "revision": "fdd98111f7378f7268f7fe880896b55592b37089",
+    "tree": "65e43e39f5af7e7ec592512370a805a772775dc1",
+    "differences_include": [
+      "engineering/quality/audit/audit_repository.py",
+      "engineering/quality/audit/migration-policy.json",
+      "tests/independent/promotion_refusals.py"
+    ]
+  },
+  "checks": {
+    "fresh_ci_stages": {
+      "PASS": 20
+    },
+    "regression": [
+      {
+        "discovered": 308,
+        "result": "OK",
+        "summary": ""
+      },
+      {
+        "discovered": 7,
+        "result": "OK",
+        "summary": ""
+      },
+      {
+        "discovered": 62,
+        "result": "OK",
+        "summary": ""
+      }
+    ],
+    "source_targets": [
+      "at89s52",
+      "avr",
+      "ch32v203",
+      "esp32s3-idf",
+      "g474-bare",
+      "g474-freertos",
+      "host",
+      "zephyr-native"
+    ],
+    "installed_wheel_targets": 8,
+    "native_receipts": {
+      "esp32s3-idf": "519f6d874985e7f0a3de833721f51bc9f6b4efdb1692940aede52bbc10f4e03d",
+      "zephyr-native": "ee71d9226c9f76432c223e976f3cefb9b470e70db3ffa5331e2104ee384cdffd"
+    },
+    "source_build_summary": "/workspace/work/final-audit/qa/qa-83187851ac48-audit-origin/candidate-qa.json",
+    "historical_artifacts": 19,
+    "transaction_log_records": 42,
+    "independently_installed_executor_records": 20,
+    "qualified_release": false,
+    "relocated_platform_bundle_targets": 8,
+    "relocated_observations_match": true,
+    "robot_lab_four_node_fault_cycle": "9a18ab08445cd074d231ed5b1d9e90a82e440ea4f0dbb7f634216d4946e12aef",
+    "robot_lab_fault_cycle_checks": 15,
+    "representative_avr_stack": 81
+  },
+  "assets": {
+    "compared": 10,
+    "sums_sha256": "32dbe45b71fd4c8e617b38df111f7e557b46c152c3e351b6e21e3401974edb1e",
+    "original_candidate_matches_fresh_pair": true
+  },
+  "defects": [
+    {
+      "id": "QA-AUDIT-PACKAGE-01",
+      "severity": "P1",
+      "module": "Host single-image build and verification",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "source": [
+        "host/src/xplat_engine/build/__init__.py:102",
+        "host/src/xplat_engine/build/__init__.py:111",
+        "host/src/xplat_engine/verification/images.py:110"
+      ],
+      "actual": "After real exit 23 aborts test, package --locked exits 0 and writes a new untested ZIP. Successful test followed by package also loses current verified qualification.",
+      "expected": "Package consumes the currently tested generation or fails before publication. A normal verified build remains verified after packaging.",
+      "contracts": [
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "observations": [
+        "single-pre-package-failed-test.log",
+        "single-assembly-without-qualification.log",
+        "single-archive-inspected.log",
+        "single-archive-does-not-promote.log",
+        "single-positive-package-origin.log"
+      ],
+      "state": "REPRODUCED"
+    },
+    {
+      "id": "QA-AUDIT-PROCESS-01",
+      "severity": "P2",
+      "module": "Host process cleanup",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "source": [
+        "host/src/xplat_engine/verification/process.py:25",
+        "host/src/xplat_engine/verification/process.py:30"
+      ],
+      "actual": "SIGTERM of CLI while a benign Host process slept exited CLI -15 and left child running. SIGINT and the configured timeout cleaned the child. Normal verified exit of the leader can also leave a benign same-group helper running.",
+      "expected": "CLI cancellation reaps active child/session while retaining failure state.",
+      "contracts": [
+        "INV-05"
+      ],
+      "observations": [
+        "results.json#service-termination",
+        "service-termination-current-verification.log",
+        "ctrl-c.log",
+        "../process-helper-origin/result.json"
+      ],
+      "state": "REPRODUCED"
+    }
+  ]
+}

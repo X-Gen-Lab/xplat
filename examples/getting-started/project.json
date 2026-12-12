@@ -1,0 +1,9 @@
+{
+  "schema": 2,
+  "name": "host-demo",
+  "target": "host",
+  "profile": "host",
+  "application": "example.host",
+  "manifests": ["component.json"],
+  "providers": {}
+}

@@ -2,6 +2,11 @@ name: Native SDK model replay
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      builder:
+        description: Independent release build receiving these native receipts
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
@@ -17,69 +22,35 @@ jobs:
             example: esp32s3
             target: esp32s3-idf
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
-      - name: Install ESP32-S3 model runtime libraries
-        if: matrix.framework == 'esp-idf'
-        run: |
-          sudo apt-get -o Acquire::Retries=3 update -qq
-          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libslirp0 libsdl2-2.0-0
-      - name: Install pinned native SDK and model environment
+      - name: Provision pinned inputs in a separate temporary container
         env:
           FRAMEWORK: ${{ matrix.framework }}
-        run: bash tools/ci/native-environment.sh "$FRAMEWORK" "$RUNNER_TEMP/xplat-sdk"
-      - name: Replay a separately copied consumer in its native execution environment
+        run: bash engineering/ci/ci/provision-native.sh "$FRAMEWORK" "$RUNNER_TEMP/runtime"
+      - name: Execute and relocate the native model offline with no privileges
         shell: bash
         env:
-          EXAMPLE: ${{ matrix.example }}
-          TARGET: ${{ matrix.target }}
+          FRAMEWORK: ${{ matrix.framework }}
+          BUILDER: ${{ inputs.builder }}
         run: |
           set -euo pipefail
-          source "$RUNNER_TEMP/xplat-sdk/environment"
-          for generation in first second; do
-            if [[ "$generation" == second && "$EXAMPLE" == esp32s3 ]]; then
-              cp -al "$IDF_PATH" "$RUNNER_TEMP/idf-relocated"
-              export IDF_PATH="$RUNNER_TEMP/idf-relocated"
-            elif [[ "$generation" == second ]]; then
-              cp -al "$ZEPHYR_BASE" "$RUNNER_TEMP/zephyr-relocated"
-              export ZEPHYR_BASE="$RUNNER_TEMP/zephyr-relocated"
-              git -C "$ZEPHYR_BASE" fetch --depth=1 https://github.com/zephyrproject-rtos/zephyr.git tag v4.2.0
-              test "$(git -C "$ZEPHYR_BASE" rev-parse 'v4.2.0^{commit}')" = "$(git -C "$ZEPHYR_BASE" rev-parse HEAD)"
-            fi
-            work="$RUNNER_TEMP/xplat-native-$generation"
-            cp -R "examples/native/$EXAMPLE" "$work"
-            python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
-            python3 xplat.py simulate --locked --project "$work/project.json" --out-dir "$work/out"
-          done
-          diff -rq "$RUNNER_TEMP/xplat-native-first/out/current/" "$RUNNER_TEMP/xplat-native-second/out/current/"
-          cat "$work/out/current/test-result.json" >> "$GITHUB_STEP_SUMMARY"
-          python3 tools/release_matrix.py --capture-native "$TARGET" --current "$work/out/current" --out "$RUNNER_TEMP/native-receipt"
+          source_dir="$RUNNER_TEMP/source"
+          git init -q "$source_dir"
+          git -C "$source_dir" fetch -q --depth=1 --no-tags "$GITHUB_WORKSPACE" "$GITHUB_SHA"
+          git -C "$source_dir" checkout -q --detach FETCH_HEAD
+          [[ "$(git -C "$source_dir" rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          mkdir "$RUNNER_TEMP/results"
+          bash engineering/ci/ci/run-native-offline.sh "$RUNNER_TEMP/runtime" "$source_dir" "$RUNNER_TEMP/results" \
+            bash engineering/ci/ci/replay-native.sh "$FRAMEWORK" "$BUILDER"
+          cat "$RUNNER_TEMP/results/native-receipt/test-result.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve the revision-bound native model receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: native-${{ matrix.target }}
-          path: ${{ runner.temp }}/native-receipt/
+          name: native-${{ inputs.builder || 'standalone' }}-${{ matrix.target }}
+          path: ${{ runner.temp }}/results/native-receipt/
           if-no-files-found: error
           retention-days: 14
-      - name: Reject a compiled header outside the resolved input set
-        if: matrix.framework == 'zephyr'
-        shell: bash
-        run: |
-          set -euo pipefail
-          source "$RUNNER_TEMP/xplat-sdk/environment"
-          work="$RUNNER_TEMP/xplat-negative"
-          cp -R examples/native/zephyr "$work"
-          touch "$RUNNER_TEMP/foreign.h"
-          sed -i "1i#include \"$RUNNER_TEMP/foreign.h\"" "$work/application.c"
-          python3 xplat.py configure --project "$work/project.json" --out-dir "$work/out"
-          if python3 xplat.py build --locked --project "$work/project.json" --out-dir "$work/out" > "$work/build.log" 2>&1; then
-            exit 1
-          fi
-          grep -F "undeclared native compiler input:" "$work/build.log"
-          test ! -e "$work/out/current"

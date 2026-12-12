@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XPlat static composition manifests",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/project"
+    },
+    {
+      "$ref": "#/$defs/module"
+    },
+    {
+      "$ref": "#/$defs/profile"
+    },
+    {
+      "$ref": "#/$defs/targetManifest"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "profileId": {
+      "enum": [
+        "nano",
+        "tiny",
+        "standard",
+        "advanced",
+        "host"
+      ]
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)[^\\\\:\\u0000-\\u001F]+$"
+    },
+    "capabilities": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "name",
+        "target",
+        "profile",
+        "application",
+        "manifests",
+        "providers"
+      ],
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,47}$"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "profile": {
+          "$ref": "#/$defs/profileId"
+        },
+        "application": {
+          "$ref": "#/$defs/id"
+        },
+        "manifests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.(json|ya?ml)$"
+              }
+            ]
+          }
+        },
+        "providers": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "target_manifests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.(json|ya?ml)$"
+              }
+            ]
+          }
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "tests": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/executor"
+          }
+        },
+        "hardware": {
+          "type": "object"
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "version",
+        "sources",
+        "headers",
+        "dependencies",
+        "requires",
+        "provides",
+        "uses"
+      ],
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "kind": {
+          "enum": [
+            "component",
+            "provider"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.c$"
+              }
+            ]
+          }
+        },
+        "headers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.h$"
+              }
+            ]
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "requires": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "provides": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "uses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "abi": {
+          "$ref": "#/$defs/abi"
+        },
+        "include_dirs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "device_requires": {
+          "type": "object"
+        },
+        "fixture_inputs": {
+          "type": "object", "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+          "additionalProperties": {"type": "object", "required": ["space", "bytes"], "additionalProperties": false,
+            "properties": {"space": {"const": "xdata"}, "bytes": {"type": "integer", "minimum": 1, "maximum": 65536}}}
+        },
+        "hardware_claims": {"$ref": "#/$defs/moduleClaims"},
+        "device_bindings": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_.-]*@[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "header",
+              "type",
+              "init",
+              "fields"
+            ],
+            "properties": {
+              "header": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z][A-Za-z0-9_-]*\\.h$"
+              },
+              "type": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "init": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(selector|function|clock_hz|(pin|param)\\.[a-z][a-z0-9]*([._-][a-z0-9]+)*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moduleClaims": {
+      "type": "array", "uniqueItems": true,
+      "items": {"allOf": [
+        {"$ref": "hardware.schema.json#/$defs/claimFields"},
+        {"not": {"required": ["owner"]}}
+      ]}
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "id",
+        "allows"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/profileId"
+        },
+        "allows": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "const": "no_heap"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "abi": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "flash_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "static_ram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "executor": {
+      "type": "object",
+      "required": [
+        "executor"
+      ],
+      "properties": {
+        "executor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture": {
+          "type": "object", "required": ["scope"], "additionalProperties": false,
+          "properties": {
+            "scope": {"const": "model"},
+            "shared": {"type": "object", "additionalProperties": {"enum": ["observe", "uart-peer"]}},
+            "claims": {"$ref": "#/$defs/moduleClaims"},
+            "write_buffers": {"type": "object", "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+              "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 65536}}
+          }
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        }
+      }
+    },
+    "targetManifest": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "board",
+        "domain",
+        "image",
+        "backend",
+        "config",
+        "test"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "target"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "board": {
+          "$ref": "#/$defs/id"
+        },
+        "domain": {
+          "$ref": "#/$defs/id"
+        },
+        "image": {
+          "$ref": "#/$defs/id"
+        },
+        "backend": {
+          "$ref": "#/$defs/id"
+        },
+        "config": {
+          "type": "object"
+        },
+        "test": {
+          "$ref": "#/$defs/executor"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "hardware": {
+          "$ref": "#/$defs/path"
+        },
+        "hardware_claims": {"$ref": "#/$defs/moduleClaims"},
+        "abi": {
+          "$ref": "#/$defs/abi"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "manifests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.(json|ya?ml)$"
+              }
+            ]
+          }
+        },
+        "providers": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.c$"
+              }
+            ]
+          }
+        },
+        "headers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "pattern": "\\.h$"
+              }
+            ]
+          }
+        },
+        "include_dirs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        },
+        "archives": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "owner": {
+          "enum": [
+            "platform-owned",
+            "native-owned"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

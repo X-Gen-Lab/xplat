@@ -1,0 +1,18 @@
+{
+  "html_pages": 233,
+  "local_hrefs_and_assets": 1732,
+  "search_destination": "../../docs/architecture/constitution.html",
+  "help_commands": [
+    "xplat --help",
+    "xplat init --help",
+    "xplat resolve --help",
+    "xplat configure --help",
+    "xplat build --help",
+    "xplat test --help",
+    "xplat simulate --help",
+    "xplat inspect --help",
+    "xplat package --help",
+    "xplat verify --help"
+  ],
+  "outbound_requests": 0
+}

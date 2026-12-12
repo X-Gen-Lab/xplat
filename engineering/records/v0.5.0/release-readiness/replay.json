@@ -1,0 +1,231 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "final_asset_manifest_sha256": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "actual_hosted_run": false,
+  "actual_local_rerun": true,
+  "qualified_profile": "ubuntu-snapshot.sh native, fresh Zephyr /usr, matching ESP installation, common host/firmware verification environment",
+  "supplemental_commands": [
+    "bash engineering/ci/ci/run-native-offline.sh RUNTIME CHECKOUT OUTPUT bash engineering/ci/ci/replay-native.sh FRAMEWORK first",
+    "python tests/independent/field_meter_qa.py --wheel WHEEL --out RESULT_JSON",
+    "python tests/independent/installed_matrix.py --suite firmware --wheel WHEEL [--bundle PLATFORM] --out NEW_OUTPUT"
+  ],
+  "scope": "精简原生输入两组为最终候选。综合对照组只用于确认输入差异。工作流脚本的本地执行没有 GitHub Run ID。",
+  "comparison": {
+    "diagnostic_only": "build/candidates/0.5.0-86f0634f",
+    "qualified": "build/candidates/0.5.0-86f0634f-native",
+    "changes": {
+      "SHA256SUMS": {
+        "diagnostic_sha256": "bf286a251606daab0a6b886c98f21138f805c7ca8b7385fb96f94cfa8ec18a09",
+        "final_sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de"
+      },
+      "xplat-v0.5.0-verification.zip": {
+        "diagnostic_sha256": "ee92ba944cb073a1cb7c769ca8143c93b23bf604f225ee138a3c6004a1d61c2b",
+        "final_sha256": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945"
+      },
+      "xplat-v0.5.0.spdx.json": {
+        "diagnostic_sha256": "041df11e70b2d9e7ee14f0f3cc278c87b79a4d677685d6dd7b6f12aa883e314c",
+        "final_sha256": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369"
+      }
+    },
+    "verification_pack_modified_entries": [
+      "matrix/inventory.json",
+      "matrix/zephyr-native/platform.lock"
+    ],
+    "other_assets_identical": 8,
+    "root_input": "profile-difference.json",
+    "independent_full_comparison_sha256": "50de60235d92e98fe5d7665443eaa2e7bc433c38df4d5c296773e6451b395fb3",
+    "diagnostic_qa_sha256": "36fdba581a521f461887ccaa974b7c8304d913c74601542c22663ff50a23d26d",
+    "resolution": "保留所有字段。按精简原生环境完整重建两次，核对每条新回执与候选，未合并不同工具环境的锁定输入。"
+  },
+  "native_first_replay": {
+    "esp32s3-idf": {
+      "framework": "esp-idf",
+      "receipt_file_digests": {
+        "platform.lock": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+        "test-result.json": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+        "build-ir.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+        "resources.json": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+        "receipt.json": "cc2b3a1a678523e80abc974688122e7930ec3d99955781a19b4f3f3f36214fe0"
+      },
+      "consumer_sha256_file": "aad49e7a4c8205a9752469974516457a90dfec4fa14f8acea46a7182234928c1",
+      "consumer_result": {
+        "level": "model",
+        "payload_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "observations_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+      },
+      "log_sha256": "21cd061f0eb3e7e93db81162c74e7df8ae3ac633b2249b6949fdbd5210a10cef",
+      "checks": [
+        "source",
+        "relocated SDK",
+        "standalone wheel",
+        "relocated platform bundle",
+        "consumers.sha256 matches final assets",
+        "all five native files byte match both builders"
+      ],
+      "diagnostic_only_control": {
+        "platform_lock_sha256": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+        "receipt_sha256": "cc2b3a1a678523e80abc974688122e7930ec3d99955781a19b4f3f3f36214fe0",
+        "same_payload_and_observation": true
+      }
+    },
+    "zephyr-native": {
+      "framework": "zephyr",
+      "receipt_file_digests": {
+        "platform.lock": "27ac06faff28826ebc50af416837e7d13a4ddc89b4dd7a07915db219d03651f9",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "build-ir.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+        "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+        "receipt.json": "2c56d5ae444589f649b5ad4df7ac6684e57e84f9337bd78d87d05543eae7b754"
+      },
+      "consumer_sha256_file": "aad49e7a4c8205a9752469974516457a90dfec4fa14f8acea46a7182234928c1",
+      "consumer_result": {
+        "level": "model",
+        "payload_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+        "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+      },
+      "log_sha256": "cd6dd8d968865990d18b78adcc7c7df3e8933ea690b2cf1265553214d804df44",
+      "checks": [
+        "source",
+        "relocated SDK",
+        "standalone wheel",
+        "relocated platform bundle",
+        "consumers.sha256 matches final assets",
+        "all five native files byte match both builders"
+      ],
+      "diagnostic_only_control": {
+        "platform_lock_sha256": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+        "receipt_sha256": "44ce854f6b7cd8165f17dd057993720c9158acd2ac5087cd1a9c5839ef5d2df8",
+        "same_payload_and_observation": true
+      }
+    }
+  },
+  "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+  "bundle_sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef",
+  "packaging_python_3_12_3": {
+    "log_sha256": "6bc603c1c8a5260c70a098590d6e7a568e381bb70f681aaf91ba3573a98a475a",
+    "field_meter_backend": {
+      "elf_sha256": "32fa5f7014db72bd072f783fa80455366ec876da683aee3f1c2961194828b047",
+      "observed_stdout": [
+        "meter first=15 second=55",
+        "meter first=35 second=55"
+      ],
+      "physical_runs": 0,
+      "rejections": {
+        "bad-scale": "ERROR: meter-bench@rev-a shift: counter.FINE does not support scale=33",
+        "init-cycle": "ERROR: meter-bench@rev-a: initialization cycle lifetime -> shift -> lifetime",
+        "missing-abi": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+        "missing-capability": "ERROR: field.reader: unsatisfied sensor.unavailable@1: no provider declared",
+        "pin-ownership": "ERROR: meter-bench@rev-a gpio.PULSE_B: shift conflicts with inspection",
+        "stale-provider": "ERROR: lock input digest changed: project/provider/counter.c; run configure to accept this input"
+      },
+      "relocated_identical": [
+        "app.elf",
+        "build-ir.json",
+        "platform.lock",
+        "resources.json",
+        "link.map",
+        "manifest.json",
+        "field-meter.zip"
+      ],
+      "verification": "host/T4",
+      "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd"
+    },
+    "installed_and_relocated_firmware": {
+      "at89s52": {
+        "level": "model",
+        "observations_sha256": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+        "payload_sha256": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37"
+      },
+      "avr": {
+        "level": "model",
+        "observations_sha256": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+        "payload_sha256": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10"
+      },
+      "ch32v203": {
+        "level": "model",
+        "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+        "payload_sha256": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b"
+      },
+      "g474-bare": {
+        "level": "model",
+        "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+        "payload_sha256": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b"
+      },
+      "g474-freertos": {
+        "level": "model",
+        "observations_sha256": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+        "payload_sha256": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e"
+      },
+      "host": {
+        "level": "host",
+        "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+        "payload_sha256": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e"
+      }
+    }
+  },
+  "robot_offline": {
+    "initial_harness_exit": 127,
+    "cause": "精简环境未在默认 PATH 设置 python3，工具尚未执行。",
+    "initial_log_sha256": "04944d69df599a7db9514ad96fe57e9d13ac40640cadb0bb8490a9e835887d20",
+    "recovered": "同一隔离环境、同一脚本、同样的 wheel 和产品包。QA 明确选择 /opt/xplat-python312/bin/python3，3.12.16、pip 25.0.1，仅 --no-index --no-deps 离线消费。Reviewer 载入 Zephyr venv，工程复验载入 ESP venv，两者均使用 pip 26.3。三个入口全通过，未修改候选或工件。",
+    "qa_retry_log_sha256": "949eb8bc15f830d8c583af6e2a21b56a1ed59b4fd743d1c514a36c405fd60c4f",
+    "review_log_sha256": "3068972962ce39de93cc6b9ffb57a3b6092e8bcb930958a7216390f21168f49e",
+    "engineering_retry_log_sha256": "791c357e80a0d425b63f073b91de743abb3a50a9dd33499885b3c39d60591b5e",
+    "images": 4,
+    "verify_exit": 0,
+    "archive_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e"
+  },
+  "docs": {
+    "html_pages": 258,
+    "local_hrefs_and_assets": 1868,
+    "search_destination": "../../docs/architecture/constitution.html",
+    "help_commands": [
+      "xplat --help",
+      "xplat init --help",
+      "xplat resolve --help",
+      "xplat configure --help",
+      "xplat build --help",
+      "xplat test --help",
+      "xplat simulate --help",
+      "xplat inspect --help",
+      "xplat package --help",
+      "xplat verify --help"
+    ],
+    "outbound_requests": 0
+  },
+  "retention": "列出的原始运行日志摘要用于核对工作区内原件。Git 保存可移植的结果与身份，完整工件保存在候选目录。",
+  "local_release_drill": {
+    "public_channel": false,
+    "scope": "本地候选模拟仓外使用，未满足 R8 公开读取。",
+    "wheel_sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+    "environment": "native profile, network none, new venv, local wheel only, no external package index",
+    "commands": [
+      "xplat init instrument --template component",
+      "cd instrument",
+      "xplat resolve --output resolved.json",
+      "xplat configure --target host",
+      "xplat build --target host --locked",
+      "xplat test --target host --locked",
+      "xplat inspect --target host --memory",
+      "xplat verify --target host --require-test"
+    ],
+    "result": {
+      "files": {
+        "app.elf": "5070f2462d857c8aec1fd87b8592d96fcabc6333ecab9ce1f6848113323f64eb",
+        "build-ir.json": "1b68f3634eb43c896c33a452d650fb2002ff2c94f9aa678c174e2d7cde14085b",
+        "composition.json": "1b68f3634eb43c896c33a452d650fb2002ff2c94f9aa678c174e2d7cde14085b",
+        "link.map": "15654acc843a2a7b9a408612c5126a4c8574b4d8c084536fa26a29064abf709d",
+        "platform.lock": "b8319206ba3e64889bb7934cea72688b233c4048ff4e59eef0af75ccfbccae70",
+        "resources.json": "2087ff48266886c16fc2a36e71958945950c29f0558e8a32dc909449aa2cc9cc",
+        "test-result.json": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737"
+      },
+      "target": "host",
+      "test_current": true,
+      "verified": true
+    },
+    "memory_sha256": "2087ff48266886c16fc2a36e71958945950c29f0558e8a32dc909449aa2cc9cc",
+    "log_sha256": "07a70d24a1f0bf3316b30e9b5ab4ca33ccdf26ec1bc1b1c5ae596185aca2dc23"
+  }
+}

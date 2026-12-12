@@ -1,0 +1,3083 @@
+{
+  "gate-probes": {
+    "positive": {
+      "gate": {
+        "returncode": 0,
+        "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+        "stderr": ""
+      },
+      "test_run": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "test_work (test_behavior.RealTest.test_work) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      }
+    },
+    "root": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-01 obsolete/file.txt: unexpected top-level directory\n"
+      }
+    },
+    "artifact": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-17 platform/dependencies/cache/temporary.elf: tracked generated output or archive (997890bc85c5796408ceb20b0ca75dabe6fe868136e926d24ad0f36aa424f99d)\n"
+      }
+    },
+    "contract_provider_include": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-07 platform/providers/device/sample/provider_private.h: Platform input has no owning declaration\nARCH-06 platform/contracts/core/status.h:1: undeclared contract include 'provider_private.h'\n"
+      }
+    },
+    "known_dynamic_import": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-16 host/src/xplat_engine/infrastructure/math_util.py:3: unapproved dynamic-import importlib.import_module\n"
+      }
+    },
+    "duplicate_module_id": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-02 platform/components/right/component.json: duplicate module ID audit.example already owned by platform/components/left/component.json\n"
+      }
+    },
+    "unowned_source": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-07 platform/components/orphan/extra.c: Platform input has no owning declaration\n"
+      }
+    },
+    "unknown_manifest_field": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-02 platform/components/valid/component.json: invalid public declaration: {'schema': 2, 'kind': 'component', 'id': 'audit.example', 'version': '1.0.0', 'sources': [], 'headers': [], 'dependencies': [], 'provides': {}, 'requires': {}, 'uses': [], 'typo_budget': 1} is not valid under any of the given schemas\n"
+      }
+    },
+    "duplicate_python_identity": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-04 host/src/xplat_engine/infrastructure/math_util.py: duplicate Host module identity xplat_engine.infrastructure.math_util also supplied by host/src/xplat_engine/infrastructure/math_util/__init__.py\n"
+      }
+    },
+    "test_discovery_pattern_omits_tests": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-26 tests/test_behavior.py: expected one unittest discovery pass, found 0\n"
+      },
+      "test_run": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-26 discovery selection has no tracked test files\n"
+      }
+    },
+    "declared_test_has_no_test_cases": {
+      "gate": {
+        "returncode": 0,
+        "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+        "stderr": ""
+      },
+      "test_run": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-26 tests/test_behavior.py: discovered no test cases\n"
+      }
+    },
+    "test_body_has_no_assertion": {
+      "gate": {
+        "returncode": 0,
+        "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+        "stderr": ""
+      },
+      "test_run": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "test_pass (test_behavior.Empty.test_pass) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      }
+    },
+    "schema_wrong_type_shape": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-02 platform/schemas/invalid.schema.json: 'potato' is not valid under any of the given schemas\n"
+      }
+    },
+    "expected_failure_local": {
+      "gate": {
+        "returncode": 0,
+        "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+        "stderr": ""
+      },
+      "test_run": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "test_value (test_behavior.F.test_value) ... expected failure\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK (expected failures=1)\n"
+      }
+    },
+    "expected_failure_strict": {
+      "gate": {
+        "returncode": 0,
+        "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+        "stderr": ""
+      },
+      "test_run": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "test_value (test_behavior.F.test_value) ... expected failure\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK (expected failures=1)\nPinned qualification requires all discovered tests to pass\n"
+      }
+    },
+    "duplicate_discovery": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-26 tests/test_behavior.py: expected one unittest discovery pass, found 2\n"
+      }
+    },
+    "duplicate_schema_identity": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-02 platform/schemas/duplicate/product.schema.json: duplicate public schema identity, owned by platform/schemas/product.schema.json\n"
+      }
+    },
+    "missing_canonical_schema": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-02 platform/schemas/product.schema.json: required public schema is missing\n"
+      }
+    },
+    "nested_schema_without_canonical": {
+      "gate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "ARCH-02 platform/schemas/product.schema.json: required public schema is missing\nARCH-02 platform/schemas/duplicate/product.schema.json: duplicate public schema identity, owned by platform/schemas/product.schema.json\n"
+      }
+    }
+  },
+  "gate-mutations": {
+    "layout": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_refuses_unowned_root_files_and_generated_outputs (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.465s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_refuses_unowned_root_files_and_generated_outputs (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs) ... FAIL\n\n======================================================================\nFAIL: test_refuses_unowned_root_files_and_generated_outputs (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 90, in test_refuses_unowned_root_files_and_generated_outputs\n    self.refuses(\"unexpected top-level directory\", \"tracked generated output or archive\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 82, in refuses\n    self.assertIn(message, result.stderr)\nAssertionError: 'unexpected top-level directory' not found in 'ARCH-17 platform/providers/bsp/avr/app.hex: tracked generated output or archive (8ff380455776389e7f113d525a23d5b7b449afc859b07b25ca23a8b9c3c13d89)\\n'\n\n----------------------------------------------------------------------\nRan 1 test in 0.472s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "discovery": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_requires_a_discovery_pass_for_each_tracked_python_test (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.902s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_requires_a_discovery_pass_for_each_tracked_python_test (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test) ... FAIL\n\n======================================================================\nFAIL: test_requires_a_discovery_pass_for_each_tracked_python_test (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 170, in test_requires_a_discovery_pass_for_each_tracked_python_test\n    self.refuses(\"expected one unittest discovery pass, found 0\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 80, in refuses\n    self.assertEqual(result.returncode, 1, result.stdout)\nAssertionError: 0 != 1 : Architecture checks passed for 20 tracked files and 6 Host modules (1 import edges).\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.228s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "module_ownership": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_refuses_module_sources_under_a_different_owner (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.482s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_refuses_module_sources_under_a_different_owner (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner) ... FAIL\n\n======================================================================\nFAIL: test_refuses_module_sources_under_a_different_owner (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 146, in test_refuses_module_sources_under_a_different_owner\n    self.refuses(\"sources must be owned by the declaring module\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 80, in refuses\n    self.assertEqual(result.returncode, 1, result.stdout)\nAssertionError: 0 != 1 : Architecture checks passed for 21 tracked files and 6 Host modules (1 import edges).\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.248s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "host_edges": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_refuses_reverse_dependencies_and_function_local_cycles (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.316s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_refuses_reverse_dependencies_and_function_local_cycles (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles) ... FAIL\n\n======================================================================\nFAIL: test_refuses_reverse_dependencies_and_function_local_cycles (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 113, in test_refuses_reverse_dependencies_and_function_local_cycles\n    self.refuses(\"cannot depend on xplat_engine.resolver\", \"Host import cycle\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 82, in refuses\n    self.assertIn(message, result.stderr)\nAssertionError: 'cannot depend on xplat_engine.resolver' not found in 'ARCH-04 Host import cycle: xplat_engine.cli.extra → xplat_engine.cli.main → xplat_engine.cli.extra\\nARCH-03 host/packaging/files.txt: formal Host source missing from installation: host/src/xplat_engine/cli/extra.py\\n'\n\n----------------------------------------------------------------------\nRan 1 test in 0.281s\n\nFAILED (failures=1)\n"
+      }
+    }
+  },
+  "assembly-comparison": {
+    "baseline": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+    "candidate": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "targets": {
+      "host": {
+        "project": "examples/communication/project.json",
+        "changed_fields": {},
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "executor": [
+          "link_posix",
+          "link_posix"
+        ],
+        "sources": [
+          7,
+          7
+        ]
+      },
+      "avr": {
+        "project": "examples/communication/project.json",
+        "changed_fields": {},
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "executor": [
+          "link_avr",
+          "link_avr"
+        ],
+        "sources": [
+          6,
+          6
+        ]
+      },
+      "g474-freertos": {
+        "project": "examples/communication/project.json",
+        "changed_fields": {
+          "resource_assignments": [
+            {
+              "clock.apb1": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "runtime.freertos"
+                ]
+              },
+              "clock.cpu": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "target.g474-freertos"
+                ]
+              },
+              "gpio.PA2": {
+                "owner": "runtime.freertos"
+              },
+              "gpio.PA3": {
+                "owner": "runtime.freertos"
+              },
+              "gpio.PA5": {
+                "owner": "runtime.freertos"
+              },
+              "irq.PENDSV": {
+                "owner": "target.g474-freertos"
+              },
+              "irq.SVCALL": {
+                "owner": "target.g474-freertos"
+              },
+              "irq.SYSTICK": {
+                "owner": "target.g474-freertos"
+              },
+              "irq.USART2": {
+                "owner": "runtime.freertos"
+              },
+              "timer.SYSTICK": {
+                "owner": "target.g474-freertos"
+              },
+              "uart.USART2": {
+                "owner": "runtime.freertos"
+              }
+            },
+            {
+              "clock.apb1": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "runtime.freertos"
+                ]
+              },
+              "clock.apb2": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "target.g474-freertos"
+                ]
+              },
+              "clock.cpu": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "target.g474-freertos"
+                ]
+              },
+              "gpio.PA2": {
+                "owner": "runtime.freertos"
+              },
+              "gpio.PA3": {
+                "owner": "runtime.freertos"
+              },
+              "gpio.PA5": {
+                "owner": "runtime.freertos"
+              },
+              "irq.PENDSV": {
+                "owner": "target.g474-freertos"
+              },
+              "irq.SVCALL": {
+                "owner": "target.g474-freertos"
+              },
+              "irq.SYSTICK": {
+                "owner": "target.g474-freertos"
+              },
+              "irq.USART2": {
+                "owner": "runtime.freertos"
+              },
+              "timer.SYSTICK": {
+                "owner": "target.g474-freertos"
+              },
+              "uart.USART2": {
+                "owner": "runtime.freertos"
+              }
+            }
+          ]
+        },
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "executor": [
+          "link_renode",
+          "link_renode"
+        ],
+        "sources": [
+          12,
+          12
+        ]
+      },
+      "g474-bare": {
+        "project": "examples/hardware/dual-uart/project.json",
+        "changed_fields": {
+          "resource_assignments": [
+            {
+              "clock.apb1": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "console"
+                ]
+              },
+              "clock.apb2": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "drive"
+                ]
+              },
+              "gpio.PA10": {
+                "owner": "drive"
+              },
+              "gpio.PA2": {
+                "owner": "console"
+              },
+              "gpio.PA3": {
+                "owner": "console"
+              },
+              "gpio.PA9": {
+                "owner": "drive"
+              },
+              "irq.PENDSV": {
+                "owner": "target.g474-bare"
+              },
+              "irq.SVCALL": {
+                "owner": "target.g474-bare"
+              },
+              "irq.SYSTICK": {
+                "owner": "target.g474-bare"
+              },
+              "irq.USART2": {
+                "owner": "target.g474-bare"
+              },
+              "uart.USART1": {
+                "owner": "drive"
+              },
+              "uart.USART2": {
+                "owner": "console"
+              }
+            },
+            {
+              "clock.apb1": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "console",
+                  "target.g474-bare"
+                ]
+              },
+              "clock.apb2": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "drive",
+                  "target.g474-bare"
+                ]
+              },
+              "clock.cpu": {
+                "frequency_hz": 16000000,
+                "owners": [
+                  "target.g474-bare"
+                ]
+              },
+              "gpio.PA10": {
+                "owner": "drive"
+              },
+              "gpio.PA2": {
+                "owner": "console"
+              },
+              "gpio.PA3": {
+                "owner": "console"
+              },
+              "gpio.PA9": {
+                "owner": "drive"
+              },
+              "irq.PENDSV": {
+                "owner": "target.g474-bare"
+              },
+              "irq.SVCALL": {
+                "owner": "target.g474-bare"
+              },
+              "irq.SYSTICK": {
+                "owner": "target.g474-bare"
+              },
+              "irq.USART2": {
+                "owner": "target.g474-bare"
+              },
+              "uart.USART1": {
+                "owner": "drive"
+              },
+              "uart.USART2": {
+                "owner": "console"
+              }
+            }
+          ]
+        },
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "executor": [
+          "dual-uart-renode",
+          "dual-uart-renode"
+        ],
+        "sources": [
+          4,
+          4
+        ]
+      },
+      "at89s52": {
+        "project": "examples/8051/project.json",
+        "changed_fields": {},
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "sdcc",
+          "sdcc"
+        ],
+        "executor": [
+          "ucsim",
+          "ucsim"
+        ],
+        "sources": [
+          1,
+          1
+        ]
+      },
+      "ch32v203": {
+        "project": "examples/riscv/project.json",
+        "changed_fields": {},
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "gnu",
+          "gnu"
+        ],
+        "executor": [
+          "renode_rv32",
+          "renode_rv32"
+        ],
+        "sources": [
+          4,
+          4
+        ]
+      },
+      "esp32s3-idf": {
+        "project": "examples/native/esp32s3/project.json",
+        "changed_fields": {},
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "native",
+          "native"
+        ],
+        "executor": [
+          "esp32s3-qemu",
+          "esp32s3-qemu"
+        ],
+        "sources": [
+          3,
+          3
+        ]
+      },
+      "zephyr-native": {
+        "project": "examples/native/zephyr/project.json",
+        "changed_fields": {},
+        "formats": [
+          "xplat-build-ir-v1",
+          "xplat-build-ir-v2"
+        ],
+        "backend": [
+          "native",
+          "native"
+        ],
+        "executor": [
+          "zephyr-native",
+          "zephyr-native"
+        ],
+        "sources": [
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "host-package-transition": {
+    "configure": {
+      "exit": 0,
+      "stdout": "configure host OK: <scratch>/output/platform.lock\n",
+      "stderr": ""
+    },
+    "package_before_run": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: no successful current test; run test again\n"
+    },
+    "test": {
+      "exit": 0,
+      "stdout": "xplat host ready\ntest host OK: <scratch>/output/current\n",
+      "stderr": ""
+    },
+    "package_tested": {
+      "exit": 0,
+      "stdout": "package host OK: <scratch>/output/current\n",
+      "stderr": ""
+    },
+    "tested_manifest_sha256": "44b549da878ed52697a23ef456d71c5bef8528957693829abae11a885560527e",
+    "verify_packaged": {
+      "exit": 0,
+      "stdout": "{\n  \"files\": {\n    \"app.elf\": \"0cd71b0ca01934043b31d2eb61413f87507ff278cde911538dce8915b2ac0d2a\",\n    \"build-ir.json\": \"a9e866faabb58a5415d29803507c8ed198cbd86b33b7b90ba1d89b0e6225710c\",\n    \"composition.json\": \"a9e866faabb58a5415d29803507c8ed198cbd86b33b7b90ba1d89b0e6225710c\",\n    \"link.map\": \"fa38af7cf92ce77249792a096a10dd3acaa88bb29bf99d9e24f199594f7c65fc\",\n    \"platform.lock\": \"c210897362e0bfefe148b16933fa1825e2a45fd0b4fcc60a4a1a87efe2d9ebff\",\n    \"resources.json\": \"38c0f6eeec6528802807b1cd317085ace65aea84e5557903ccb401898911308c\",\n    \"test-result.json\": \"4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737\"\n  },\n  \"target\": \"host\",\n  \"test_current\": true,\n  \"verified\": true\n}\n",
+      "stderr": ""
+    },
+    "verify_live_drift_without_given_project": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: the selected image has no successful current test\n"
+    },
+    "test_source_drift": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: lock input digest changed: project/main.c; run configure to accept this input\n"
+    },
+    "package_after_failure": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: no successful current test; run test again\n"
+    },
+    "verify_history_after_failure": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: the selected image has no successful current test\n"
+    }
+  },
+  "structure-metrics": {
+    "baseline": {
+      "c_files": 61,
+      "c_header_public_names_lexical": [
+        "rt_elapsed",
+        "rt_execute",
+        "rt_gpio_write",
+        "rt_interest",
+        "rt_now_ms",
+        "rt_packet_encode",
+        "rt_read",
+        "rt_uart_configure",
+        "rt_write",
+        "xp_rom_read_octet",
+        "xp_uart_configure",
+        "xp_uart_try_write",
+        "xplat_checksum_crc16_update",
+        "xplat_codec_read",
+        "xplat_codec_shape",
+        "xplat_codec_write",
+        "xplat_crc16_octet",
+        "xplat_crc16_update",
+        "xplat_fsm_init",
+        "xplat_fsm_step",
+        "xplat_link_encode",
+        "xplat_link_feed",
+        "xplat_link_init",
+        "xplat_log_emit",
+        "xplat_ringbuffer_init",
+        "xplat_ringbuffer_pop",
+        "xplat_ringbuffer_push"
+      ],
+      "c_headers": 29,
+      "distribution_member_bytes": 3965300,
+      "distribution_members": 348,
+      "distribution_owner_counts": {
+        "components": 18,
+        "contracts": 21,
+        "evidence": 1,
+        "examples": 56,
+        "fleet": 8,
+        "hardware": 36,
+        "licenses": 13,
+        "packages": 2,
+        "planning": 7,
+        "ports": 47,
+        "profiles": 5,
+        "providers": 15,
+        "runtime": 22,
+        "schemas": 3,
+        "sdk": 18,
+        "simulation": 3,
+        "tests": 1,
+        "tools": 26,
+        "xplat.py": 1,
+        "xplat_engine": 45
+      },
+      "formal_module_manifest_count": 21,
+      "formal_module_manifests": {
+        "components/adapters/link-v1/component.json": "link.codec",
+        "components/adapters/nexus-crc/component.json": "crc.nexus",
+        "components/adapters/xlink-velocity/component.json": "velocity.xlink",
+        "components/stream-transfer/component.json": "io.stream-transfer",
+        "contracts/core/component.json": "contract.core",
+        "contracts/device/component.json": "contract.device",
+        "contracts/device/uart/component.json": "contract.uart.binding",
+        "contracts/execution/component.json": "contract.execution",
+        "contracts/io/component.json": "contract.io",
+        "contracts/memory/8051/component.json": "memory.mcs51.rom",
+        "contracts/service/crc16/component.json": "contract.crc16",
+        "contracts/time/component.json": "contract.time",
+        "providers/checksum/bitwise/provider.json": "crc.bitwise",
+        "providers/checksum/nibble/provider.json": "crc.nibble",
+        "providers/hardware/stm32g4-uart/provider.json": "stm32g4.uart",
+        "providers/native/esp-idf/gateway.json": "product.gateway",
+        "providers/runtime/avr/provider.json": "runtime.avr",
+        "providers/runtime/freertos/provider.json": "runtime.freertos",
+        "providers/runtime/posix/provider.json": "runtime.posix",
+        "runtime/common/component.json": "link.session",
+        "sdk/include/crc16-component.json": "foundation.crc16"
+      },
+      "generated_artifacts_bytes": 5108259,
+      "generated_artifacts_files": 96,
+      "git_tree": "eaacf91cd3b4190bbc58a0ab82298b812f86e73c",
+      "history_roots_bytes": 2744956,
+      "history_roots_files": 228,
+      "host_ast_declared_public_definition_count": 259,
+      "host_direct_import_cycles": [],
+      "host_direct_import_edges": 112,
+      "host_files_over_500_lines": {},
+      "host_functions_over_80_lines": [
+        [
+          "build.py",
+          "run",
+          102
+        ],
+        [
+          "backends/gnu.py",
+          "inspect",
+          101
+        ],
+        [
+          "product.py",
+          "action",
+          93
+        ],
+        [
+          "hardware.py",
+          "check_soc",
+          92
+        ],
+        [
+          "resolver.py",
+          "resolve",
+          88
+        ],
+        [
+          "backends/sdcc.py",
+          "inspect",
+          84
+        ]
+      ],
+      "host_layers": {
+        "(root)": 28,
+        "backends": 4,
+        "executors": 12,
+        "sdk": 1
+      },
+      "host_modules": 45,
+      "host_no_static_incoming_candidates": [
+        "__main__.py",
+        "backends/gnu.py",
+        "backends/native.py",
+        "backends/sdcc.py",
+        "executors/avr_pins.py",
+        "executors/dual_uart_renode.py",
+        "executors/esp32s3_qemu.py",
+        "executors/host.py",
+        "executors/link_posix.py",
+        "executors/link_renode.py",
+        "executors/renode_rv32.py",
+        "executors/stream_vectors.py",
+        "executors/ucsim.py",
+        "executors/zephyr_native.py"
+      ],
+      "host_source_lines": 6429,
+      "malformed_tracked_json": [],
+      "python_files": 166,
+      "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+      "root_owner_count": 21,
+      "static_edges": {
+        "__main__.py": [
+          [
+            "cli.py",
+            "python-import",
+            "1: xplat_engine.cli (module)"
+          ]
+        ],
+        "backends/__init__.py": [
+          [
+            "common.py",
+            "python-import",
+            "10: xplat_engine.common (module)"
+          ],
+          [
+            "plugin_actions.py",
+            "python-import",
+            "11: xplat_engine.plugin_actions (module)"
+          ],
+          [
+            "plugin_inputs.py",
+            "python-import",
+            "12: xplat_engine.plugin_inputs (module)"
+          ]
+        ],
+        "backends/gnu.py": [
+          [
+            "backends/__init__.py",
+            "python-import",
+            "11: xplat_engine.backends (module)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "12: xplat_engine.common (module)"
+          ],
+          [
+            "gnu_driver.py",
+            "python-import",
+            "13: xplat_engine.gnu_driver (module)"
+          ],
+          [
+            "tool_inputs.py",
+            "python-import",
+            "14: xplat_engine.tool_inputs (module)"
+          ],
+          [
+            "toolchain.py",
+            "python-import",
+            "15: xplat_engine.toolchain (module)"
+          ]
+        ],
+        "backends/native.py": [
+          [
+            "backends/__init__.py",
+            "python-import",
+            "13: xplat_engine.backends (module)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "16: xplat_engine.common (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "17: xplat_engine.manifest (module)"
+          ],
+          [
+            "tool_inputs.py",
+            "python-import",
+            "14: xplat_engine.tool_inputs (module)"
+          ],
+          [
+            "toolchain.py",
+            "python-import",
+            "15: xplat_engine.toolchain (module)"
+          ]
+        ],
+        "backends/sdcc.py": [
+          [
+            "backends/__init__.py",
+            "python-import",
+            "11: xplat_engine.backends (module)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "12: xplat_engine.common (module)"
+          ],
+          [
+            "tool_inputs.py",
+            "python-import",
+            "13: xplat_engine.tool_inputs (module)"
+          ],
+          [
+            "toolchain.py",
+            "python-import",
+            "14: xplat_engine.toolchain (module)"
+          ]
+        ],
+        "build.py": [
+          [
+            "archive_inputs.py",
+            "python-import",
+            "50: xplat_engine.archive_inputs (deferred)"
+          ],
+          [
+            "backends/__init__.py",
+            "python-import",
+            "14: xplat_engine.backends (module)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "10: xplat_engine.common (module)"
+          ],
+          [
+            "executors/__init__.py",
+            "python-import",
+            "15: xplat_engine.executors (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "12: xplat_engine.manifest (module)"
+          ],
+          [
+            "resolver.py",
+            "python-import",
+            "13: xplat_engine.resolver (module)"
+          ]
+        ],
+        "cli.py": [
+          [
+            "__init__.py",
+            "python-import",
+            "239: xplat_engine (deferred)"
+          ],
+          [
+            "__init__.py",
+            "python-import",
+            "242: xplat_engine (deferred)"
+          ],
+          [
+            "__init__.py",
+            "python-import",
+            "245: xplat_engine (deferred)"
+          ],
+          [
+            "build.py",
+            "python-import",
+            "187: xplat_engine.build (deferred)"
+          ],
+          [
+            "build.py",
+            "python-import",
+            "224: xplat_engine.build (deferred)"
+          ],
+          [
+            "build.py",
+            "python-import",
+            "46: xplat_engine.build (deferred)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "12: xplat_engine.common (module)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "188: xplat_engine.common (deferred)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "198: xplat_engine.common (deferred)"
+          ],
+          [
+            "legacy.py",
+            "python-import",
+            "229: xplat_engine.legacy (deferred)"
+          ],
+          [
+            "legacy.py",
+            "python-import",
+            "276: xplat_engine.legacy (deferred)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "13: xplat_engine.manifest (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "39: xplat_engine.manifest (deferred)"
+          ],
+          [
+            "paths.py",
+            "python-import",
+            "15: xplat_engine.paths (module)"
+          ],
+          [
+            "product.py",
+            "python-import",
+            "110: xplat_engine.product (deferred)"
+          ],
+          [
+            "product.py",
+            "python-import",
+            "199: xplat_engine.product (deferred)"
+          ],
+          [
+            "reference.py",
+            "python-import",
+            "247: xplat_engine.reference (deferred)"
+          ],
+          [
+            "reference_resources.py",
+            "python-import",
+            "242: xplat_engine.reference_resources (deferred)"
+          ],
+          [
+            "registry.py",
+            "python-import",
+            "245: xplat_engine.registry (deferred)"
+          ],
+          [
+            "resolver.py",
+            "python-import",
+            "14: xplat_engine.resolver (module)"
+          ],
+          [
+            "workspace.py",
+            "python-import",
+            "16: xplat_engine.workspace (module)"
+          ],
+          [
+            "workspace.py",
+            "python-import",
+            "239: xplat_engine.workspace (deferred)"
+          ]
+        ],
+        "device_binding.py": [
+          [
+            "hardware.py",
+            "python-import",
+            "4: xplat_engine.hardware (module)"
+          ]
+        ],
+        "devices.py": [
+          [
+            "device_binding.py",
+            "python-import",
+            "5: xplat_engine.device_binding (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "8: xplat_engine.fixture (module)"
+          ],
+          [
+            "hardware.py",
+            "python-import",
+            "6: xplat_engine.hardware (module)"
+          ],
+          [
+            "resource_claims.py",
+            "python-import",
+            "7: xplat_engine.resource_claims (module)"
+          ]
+        ],
+        "executors/__init__.py": [
+          [
+            "common.py",
+            "python-import",
+            "11: xplat_engine.common (module)"
+          ]
+        ],
+        "executors/avr_pins.py": [
+          [
+            "executors/link_avr.py",
+            "python-import",
+            "7: xplat_engine.executors.link_avr (module)"
+          ],
+          [
+            "executors/link_avr.py",
+            "python-import",
+            "8: xplat_engine.executors.link_avr (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "10: xplat_engine.fixture (module)"
+          ],
+          [
+            "link_probes.py",
+            "python-import",
+            "9: xplat_engine.link_probes (module)"
+          ]
+        ],
+        "executors/dual_uart_renode.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "8: xplat_engine.executors (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "9: xplat_engine.fixture (module)"
+          ]
+        ],
+        "executors/esp32s3_qemu.py": [
+          [
+            "common.py",
+            "python-import",
+            "9: xplat_engine.common (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "10: xplat_engine.fixture (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "11: xplat_engine.manifest (module)"
+          ]
+        ],
+        "executors/host.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "2: xplat_engine.executors (module)"
+          ]
+        ],
+        "executors/link_avr.py": [
+          [
+            "common.py",
+            "python-import",
+            "8: xplat_engine.common (module)"
+          ],
+          [
+            "executors/__init__.py",
+            "python-import",
+            "9: xplat_engine.executors (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "10: xplat_engine.fixture (module)"
+          ],
+          [
+            "link_probes.py",
+            "python-import",
+            "11: xplat_engine.link_probes (module)"
+          ]
+        ],
+        "executors/link_posix.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "12: xplat_engine.executors (module)"
+          ],
+          [
+            "link_probes.py",
+            "python-import",
+            "13: xplat_engine.link_probes (module)"
+          ]
+        ],
+        "executors/link_renode.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "6: xplat_engine.executors (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "10: xplat_engine.fixture (module)"
+          ],
+          [
+            "link_probes.py",
+            "python-import",
+            "7: xplat_engine.link_probes (module)"
+          ]
+        ],
+        "executors/renode_rv32.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "8: xplat_engine.executors (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "9: xplat_engine.fixture (module)"
+          ]
+        ],
+        "executors/stream_vectors.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "13: xplat_engine.executors (module)"
+          ],
+          [
+            "executors/link_avr.py",
+            "python-import",
+            "14: xplat_engine.executors.link_avr (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "16: xplat_engine.fixture (module)"
+          ],
+          [
+            "link_probes.py",
+            "python-import",
+            "15: xplat_engine.link_probes (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "17: xplat_engine.manifest (module)"
+          ]
+        ],
+        "executors/ucsim.py": [
+          [
+            "executors/__init__.py",
+            "python-import",
+            "7: xplat_engine.executors (module)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "8: xplat_engine.fixture (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "50: xplat_engine.manifest (deferred)"
+          ]
+        ],
+        "executors/zephyr_native.py": [
+          [
+            "manifest.py",
+            "python-import",
+            "4: xplat_engine.manifest (module)"
+          ]
+        ],
+        "fixture.py": [
+          [
+            "hardware.py",
+            "python-import",
+            "4: xplat_engine.hardware (module)"
+          ]
+        ],
+        "gnu_driver.py": [
+          [
+            "common.py",
+            "python-import",
+            "8: xplat_engine.common (module)"
+          ]
+        ],
+        "legacy.py": [
+          [
+            "sdk/__init__.py",
+            "python-import",
+            "10: xplat_engine.sdk (deferred)"
+          ],
+          [
+            "sdk/__init__.py",
+            "python-import",
+            "5: xplat_engine.sdk (deferred)"
+          ]
+        ],
+        "notices.py": [
+          [
+            "common.py",
+            "python-import",
+            "6: xplat_engine.common (module)"
+          ]
+        ],
+        "paths.py": [
+          [
+            "manifest.py",
+            "python-import",
+            "5: xplat_engine.manifest (module)"
+          ]
+        ],
+        "plugin_actions.py": [
+          [
+            "common.py",
+            "python-import",
+            "10: xplat_engine.common (module)"
+          ],
+          [
+            "tool_inputs.py",
+            "python-import",
+            "11: xplat_engine.tool_inputs (module)"
+          ]
+        ],
+        "plugin_inputs.py": [
+          [
+            "common.py",
+            "python-import",
+            "9: xplat_engine.common (module)"
+          ],
+          [
+            "plugin_actions.py",
+            "python-import",
+            "10: xplat_engine.plugin_actions (module)"
+          ]
+        ],
+        "product.py": [
+          [
+            "build.py",
+            "python-import",
+            "252: xplat_engine.build (deferred)"
+          ],
+          [
+            "build.py",
+            "python-import",
+            "272: xplat_engine.build (deferred)"
+          ],
+          [
+            "build.py",
+            "python-import",
+            "86: xplat_engine.build (deferred)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "13: xplat_engine.common (module)"
+          ],
+          [
+            "executors/__init__.py",
+            "python-import",
+            "16: xplat_engine.executors (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "15: xplat_engine.manifest (module)"
+          ],
+          [
+            "notices.py",
+            "python-import",
+            "17: xplat_engine.notices (module)"
+          ]
+        ],
+        "reference_resources.py": [
+          [
+            "devices.py",
+            "python-import",
+            "44: xplat_engine.devices (deferred)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "45: xplat_engine.manifest (deferred)"
+          ],
+          [
+            "paths.py",
+            "python-import",
+            "9: xplat_engine.paths (module)"
+          ],
+          [
+            "resource_claims.py",
+            "python-import",
+            "10: xplat_engine.resource_claims (module)"
+          ]
+        ],
+        "registry.py": [
+          [
+            "common.py",
+            "python-import",
+            "14: xplat_engine.common (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "15: xplat_engine.manifest (module)"
+          ]
+        ],
+        "resolver.py": [
+          [
+            "archive_inputs.py",
+            "python-import",
+            "342: xplat_engine.archive_inputs (deferred)"
+          ],
+          [
+            "device_binding.py",
+            "python-import",
+            "7: xplat_engine.device_binding (module)"
+          ],
+          [
+            "devices.py",
+            "python-import",
+            "253: xplat_engine.devices (deferred)"
+          ],
+          [
+            "devices.py",
+            "python-import",
+            "328: xplat_engine.devices (deferred)"
+          ],
+          [
+            "fixture.py",
+            "python-import",
+            "10: xplat_engine.fixture (module)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "8: xplat_engine.manifest (module)"
+          ],
+          [
+            "targets.py",
+            "python-import",
+            "11: xplat_engine.targets (module)"
+          ]
+        ],
+        "resource_claims.py": [
+          [
+            "hardware.py",
+            "python-import",
+            "2: xplat_engine.hardware (module)"
+          ]
+        ],
+        "sdk/__init__.py": [
+          [
+            "paths.py",
+            "python-import",
+            "2: xplat_engine.paths (module)"
+          ]
+        ],
+        "targets.py": [
+          [
+            "manifest.py",
+            "python-import",
+            "5: xplat_engine.manifest (module)"
+          ]
+        ],
+        "tool_inputs.py": [
+          [
+            "common.py",
+            "python-import",
+            "9: xplat_engine.common (module)"
+          ]
+        ],
+        "toolchain.py": [
+          [
+            "common.py",
+            "python-import",
+            "8: xplat_engine.common (module)"
+          ]
+        ],
+        "workspace.py": [
+          [
+            "backends/__init__.py",
+            "python-import",
+            "164: xplat_engine.backends (deferred)"
+          ],
+          [
+            "common.py",
+            "python-import",
+            "13: xplat_engine.common (module)"
+          ],
+          [
+            "legacy.py",
+            "python-import",
+            "142: xplat_engine.legacy (deferred)"
+          ],
+          [
+            "manifest.py",
+            "python-import",
+            "14: xplat_engine.manifest (module)"
+          ],
+          [
+            "paths.py",
+            "python-import",
+            "15: xplat_engine.paths (module)"
+          ],
+          [
+            "product.py",
+            "python-import",
+            "136: xplat_engine.product (deferred)"
+          ],
+          [
+            "reference.py",
+            "python-import",
+            "17: xplat_engine.reference (module)"
+          ],
+          [
+            "reference_resources.py",
+            "python-import",
+            "56: xplat_engine.reference_resources (deferred)"
+          ],
+          [
+            "resolver.py",
+            "python-import",
+            "165: xplat_engine.resolver (deferred)"
+          ],
+          [
+            "resolver.py",
+            "python-import",
+            "84: xplat_engine.resolver (deferred)"
+          ],
+          [
+            "targets.py",
+            "python-import",
+            "16: xplat_engine.targets (module)"
+          ]
+        ]
+      },
+      "top_level_owner_counts": {
+        "components": 18,
+        "contracts": 21,
+        "distribution": 3,
+        "docs": 63,
+        "evidence": 223,
+        "examples": 56,
+        "fleet": 8,
+        "hardware": 36,
+        "licenses": 13,
+        "packages": 2,
+        "planning": 7,
+        "ports": 47,
+        "profiles": 5,
+        "providers": 15,
+        "runtime": 22,
+        "schemas": 3,
+        "sdk": 18,
+        "simulation": 3,
+        "tests": 73,
+        "tools": 40,
+        "xplat_engine": 45
+      },
+      "tracked": 745,
+      "tracked_bytes": 7613991
+    },
+    "candidate": {
+      "c_files": 62,
+      "c_header_public_names_lexical": [
+        "rt_elapsed",
+        "rt_execute",
+        "rt_gpio_write",
+        "rt_interest",
+        "rt_link_dispatch",
+        "rt_link_work_init",
+        "rt_now_ms",
+        "rt_packet_encode",
+        "rt_read",
+        "rt_session_init",
+        "rt_step",
+        "rt_uart_configure",
+        "rt_write",
+        "xp_rom_read_octet",
+        "xp_transfer_cancel",
+        "xp_transfer_read",
+        "xp_transfer_step",
+        "xp_transfer_write",
+        "xp_uart_configure",
+        "xp_uart_try_write",
+        "xplat_checksum_crc16_update",
+        "xplat_codec_read",
+        "xplat_codec_shape",
+        "xplat_codec_write",
+        "xplat_crc16_octet",
+        "xplat_crc16_update",
+        "xplat_fsm_init",
+        "xplat_fsm_step",
+        "xplat_link_encode",
+        "xplat_link_feed",
+        "xplat_link_init",
+        "xplat_log_emit",
+        "xplat_ringbuffer_init",
+        "xplat_ringbuffer_pop",
+        "xplat_ringbuffer_push",
+        "xplat_velocity_decode",
+        "xplat_velocity_encode"
+      ],
+      "c_headers": 29,
+      "distribution_member_bytes": 3318815,
+      "distribution_members": 286,
+      "distribution_owner_counts": {
+        "examples": 61,
+        "host": 71,
+        "licenses": 13,
+        "platform": 138,
+        "products": 2,
+        "tests": 1
+      },
+      "formal_module_manifest_count": 24,
+      "formal_module_manifests": {
+        "platform/components/adapters/link-v1/component.json": "link.codec",
+        "platform/components/foundation.codec/component.json": "foundation.codec",
+        "platform/components/foundation.crc16/component.json": "foundation.crc16",
+        "platform/components/foundation.fsm/component.json": "foundation.fsm",
+        "platform/components/foundation.logger/component.json": "foundation.logger",
+        "platform/components/foundation.ringbuffer/component.json": "foundation.ringbuffer",
+        "platform/components/link.session/component.json": "link.session",
+        "platform/components/stream-transfer/component.json": "io.stream-transfer",
+        "platform/contracts/core/component.json": "contract.core",
+        "platform/contracts/device/component.json": "contract.device",
+        "platform/contracts/device/uart/component.json": "contract.uart.binding",
+        "platform/contracts/execution/component.json": "contract.execution",
+        "platform/contracts/io/component.json": "contract.io",
+        "platform/contracts/service/crc16/component.json": "contract.crc16",
+        "platform/contracts/time/component.json": "contract.time",
+        "platform/providers/bsp/mcs51-rom/provider.json": "memory.mcs51.rom",
+        "platform/providers/device/stm32g4-uart/provider.json": "stm32g4.uart",
+        "platform/providers/runtime/avr/provider.json": "runtime.avr",
+        "platform/providers/runtime/freertos/provider.json": "runtime.freertos",
+        "platform/providers/runtime/posix/provider.json": "runtime.posix",
+        "platform/providers/service/checksum/bitwise/provider.json": "crc.bitwise",
+        "platform/providers/service/checksum/nexus-crc/provider.json": "crc.nexus",
+        "platform/providers/service/checksum/nibble/provider.json": "crc.nibble",
+        "platform/providers/service/xlink-velocity/provider.json": "velocity.xlink"
+      },
+      "generated_artifacts_bytes": 5108259,
+      "generated_artifacts_files": 96,
+      "git_tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+      "history_roots_bytes": 5677426,
+      "history_roots_files": 258,
+      "host_ast_declared_public_definition_count": 269,
+      "host_direct_import_cycles": [],
+      "host_direct_import_edges": 172,
+      "host_files_over_500_lines": {},
+      "host_functions_over_80_lines": [
+        [
+          "backends/gnu.py",
+          "inspect",
+          115
+        ],
+        [
+          "build/__init__.py",
+          "run",
+          104
+        ],
+        [
+          "catalog/hardware.py",
+          "check_soc",
+          92
+        ],
+        [
+          "product/__init__.py",
+          "action",
+          91
+        ],
+        [
+          "resolver/__init__.py",
+          "resolve",
+          88
+        ],
+        [
+          "backends/sdcc.py",
+          "inspect",
+          84
+        ]
+      ],
+      "host_layers": {
+        "(root)": 2,
+        "backends": 7,
+        "build": 3,
+        "catalog": 7,
+        "cli": 3,
+        "infrastructure": 4,
+        "model": 9,
+        "plugins": 5,
+        "product": 2,
+        "resolver": 6,
+        "verification": 22,
+        "workspace": 1
+      },
+      "host_modules": 71,
+      "host_no_static_incoming_candidates": [
+        "__init__.py",
+        "__main__.py",
+        "backends/gnu.py",
+        "backends/native.py",
+        "backends/sdcc.py",
+        "catalog/__init__.py",
+        "infrastructure/__init__.py",
+        "model/__init__.py",
+        "plugins/__init__.py",
+        "verification/__init__.py",
+        "verification/executors/__init__.py",
+        "verification/executors/avr_pins.py",
+        "verification/executors/dual_uart_renode.py",
+        "verification/executors/esp32s3_qemu.py",
+        "verification/executors/host.py",
+        "verification/executors/link_posix.py",
+        "verification/executors/link_renode.py",
+        "verification/executors/renode_rv32.py",
+        "verification/executors/stream_vectors.py",
+        "verification/executors/ucsim.py",
+        "verification/executors/zephyr_native.py"
+      ],
+      "host_source_lines": 6504,
+      "malformed_tracked_json": [],
+      "python_files": 193,
+      "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "root_owner_count": 8,
+      "static_edges": {
+        "__main__.py": [
+          [
+            "cli/__init__.py",
+            "python-import",
+            "1: xplat_engine.cli (module)"
+          ]
+        ],
+        "backends/gnu.py": [
+          [
+            "backends/gnu_driver.py",
+            "python-import",
+            "13: xplat_engine.backends.gnu_driver (module)"
+          ],
+          [
+            "backends/inputs.py",
+            "python-import",
+            "11: xplat_engine.backends.inputs (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "12: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/tool_inputs.py",
+            "python-import",
+            "14: xplat_engine.infrastructure.tool_inputs (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "15: xplat_engine.infrastructure.toolchain (module)"
+          ]
+        ],
+        "backends/gnu_driver.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "8: xplat_engine.infrastructure.files (module)"
+          ]
+        ],
+        "backends/native.py": [
+          [
+            "backends/inputs.py",
+            "python-import",
+            "14: xplat_engine.backends.inputs (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "24: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/tool_inputs.py",
+            "python-import",
+            "16: xplat_engine.infrastructure.tool_inputs (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "17: xplat_engine.infrastructure.toolchain (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "23: xplat_engine.infrastructure.toolchain (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "25: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "plugins/identity.py",
+            "python-import",
+            "15: xplat_engine.plugins.identity (module)"
+          ]
+        ],
+        "backends/registry.py": [
+          [
+            "backends/__init__.py",
+            "python-import",
+            "2: xplat_engine.backends (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "3: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "plugins/discovery.py",
+            "python-import",
+            "4: xplat_engine.plugins.discovery (module)"
+          ]
+        ],
+        "backends/sdcc.py": [
+          [
+            "backends/inputs.py",
+            "python-import",
+            "11: xplat_engine.backends.inputs (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "12: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/tool_inputs.py",
+            "python-import",
+            "13: xplat_engine.infrastructure.tool_inputs (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "14: xplat_engine.infrastructure.toolchain (module)"
+          ]
+        ],
+        "build/__init__.py": [
+          [
+            "backends/registry.py",
+            "python-import",
+            "8: xplat_engine.backends.registry (module)"
+          ],
+          [
+            "build/artifacts.py",
+            "python-import",
+            "9: xplat_engine.build.artifacts (module)"
+          ],
+          [
+            "build/frozen.py",
+            "python-import",
+            "10: xplat_engine.build.frozen (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "11: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "12: xplat_engine.infrastructure.toolchain (module)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "13: xplat_engine.model.build (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "17: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "resolver/__init__.py",
+            "python-import",
+            "18: xplat_engine.resolver (module)"
+          ],
+          [
+            "verification/attempts.py",
+            "python-import",
+            "19: xplat_engine.verification.attempts (module)"
+          ],
+          [
+            "verification/execution.py",
+            "python-import",
+            "20: xplat_engine.verification.execution (module)"
+          ],
+          [
+            "verification/executors/registry.py",
+            "python-import",
+            "21: xplat_engine.verification.executors.registry (module)"
+          ],
+          [
+            "verification/images.py",
+            "python-import",
+            "22: xplat_engine.verification.images (module)"
+          ]
+        ],
+        "build/artifacts.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "6: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "7: xplat_engine.model.build (module)"
+          ]
+        ],
+        "build/frozen.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "6: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/archive_inputs.py",
+            "python-import",
+            "16: xplat_engine.model.archive_inputs (deferred)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "7: xplat_engine.model.build (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "8: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "catalog/hardware.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "4: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "catalog/inventory.py": [
+          [
+            "catalog/modules.py",
+            "python-import",
+            "2: xplat_engine.catalog.modules (module)"
+          ],
+          [
+            "catalog/targets.py",
+            "python-import",
+            "3: xplat_engine.catalog.targets (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "4: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "catalog/modules.py": [
+          [
+            "model/device_binding.py",
+            "python-import",
+            "4: xplat_engine.model.device_binding (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "5: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "model/modules.py",
+            "python-import",
+            "8: xplat_engine.model.modules (module)"
+          ],
+          [
+            "model/targets.py",
+            "python-import",
+            "9: xplat_engine.model.targets (module)"
+          ]
+        ],
+        "catalog/paths.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "5: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "catalog/registry.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "12: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "13: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "catalog/targets.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "2: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "model/targets.py",
+            "python-import",
+            "3: xplat_engine.model.targets (module)"
+          ]
+        ],
+        "cli/__init__.py": [
+          [
+            "build/__init__.py",
+            "python-import",
+            "134: xplat_engine.build (deferred)"
+          ],
+          [
+            "catalog/inventory.py",
+            "python-import",
+            "7: xplat_engine.catalog.inventory (module)"
+          ],
+          [
+            "catalog/paths.py",
+            "python-import",
+            "8: xplat_engine.catalog.paths (module)"
+          ],
+          [
+            "cli/registry.py",
+            "python-import",
+            "150: xplat_engine.cli.registry (deferred)"
+          ],
+          [
+            "cli/workspace.py",
+            "python-import",
+            "147: xplat_engine.cli.workspace (deferred)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "9: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "106: xplat_engine.model.build (deferred)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "135: xplat_engine.model.build (deferred)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "10: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "product/__init__.py",
+            "python-import",
+            "118: xplat_engine.product (deferred)"
+          ],
+          [
+            "product/__init__.py",
+            "python-import",
+            "27: xplat_engine.product (deferred)"
+          ],
+          [
+            "resolver/__init__.py",
+            "python-import",
+            "11: xplat_engine.resolver (module)"
+          ],
+          [
+            "verification/attempts.py",
+            "python-import",
+            "107: xplat_engine.verification.attempts (deferred)"
+          ],
+          [
+            "verification/attempts.py",
+            "python-import",
+            "117: xplat_engine.verification.attempts (deferred)"
+          ],
+          [
+            "verification/images.py",
+            "python-import",
+            "12: xplat_engine.verification.images (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "13: xplat_engine.verification.process (module)"
+          ],
+          [
+            "workspace/__init__.py",
+            "python-import",
+            "14: xplat_engine.workspace (module)"
+          ]
+        ],
+        "cli/registry.py": [
+          [
+            "catalog/registry.py",
+            "python-import",
+            "6: xplat_engine.catalog.registry (module)"
+          ]
+        ],
+        "cli/workspace.py": [
+          [
+            "workspace/__init__.py",
+            "python-import",
+            "7: xplat_engine.workspace (module)"
+          ]
+        ],
+        "infrastructure/tool_inputs.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "9: xplat_engine.infrastructure.files (module)"
+          ]
+        ],
+        "infrastructure/toolchain.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "8: xplat_engine.infrastructure.files (module)"
+          ]
+        ],
+        "model/build.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "6: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "7: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "model/device_binding.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "4: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "model/fixture.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "4: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "model/modules.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "4: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "model/targets.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "5: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "plugins/actions.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "11: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/tool_inputs.py",
+            "python-import",
+            "12: xplat_engine.infrastructure.tool_inputs (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "10: xplat_engine.infrastructure.toolchain (module)"
+          ]
+        ],
+        "plugins/discovery.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "8: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "plugins/actions.py",
+            "python-import",
+            "9: xplat_engine.plugins.actions (module)"
+          ],
+          [
+            "plugins/identity.py",
+            "python-import",
+            "10: xplat_engine.plugins.identity (module)"
+          ],
+          [
+            "plugins/inputs.py",
+            "python-import",
+            "11: xplat_engine.plugins.inputs (module)"
+          ]
+        ],
+        "plugins/identity.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "5: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "plugins/inputs.py",
+            "python-import",
+            "6: xplat_engine.plugins.inputs (module)"
+          ]
+        ],
+        "plugins/inputs.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "9: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "plugins/actions.py",
+            "python-import",
+            "10: xplat_engine.plugins.actions (module)"
+          ]
+        ],
+        "product/__init__.py": [
+          [
+            "build/__init__.py",
+            "python-import",
+            "45: xplat_engine.build (deferred)"
+          ],
+          [
+            "build/artifacts.py",
+            "python-import",
+            "216: xplat_engine.build.artifacts (deferred)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "18: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "237: xplat_engine.infrastructure.files (deferred)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "24: xplat_engine.model.build (module)"
+          ],
+          [
+            "product/manifest.py",
+            "python-import",
+            "25: xplat_engine.product.manifest (module)"
+          ],
+          [
+            "verification/attempts.py",
+            "python-import",
+            "11: xplat_engine.verification.attempts (module)"
+          ],
+          [
+            "verification/images.py",
+            "python-import",
+            "217: xplat_engine.verification.images (deferred)"
+          ],
+          [
+            "verification/notices.py",
+            "python-import",
+            "27: xplat_engine.verification.notices (module)"
+          ],
+          [
+            "verification/receipts.py",
+            "python-import",
+            "26: xplat_engine.verification.receipts (module)"
+          ]
+        ],
+        "product/manifest.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "5: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "6: xplat_engine.model.manifest (module)"
+          ]
+        ],
+        "resolver/__init__.py": [
+          [
+            "catalog/hardware.py",
+            "python-import",
+            "5: xplat_engine.catalog.hardware (module)"
+          ],
+          [
+            "catalog/modules.py",
+            "python-import",
+            "6: xplat_engine.catalog.modules (module)"
+          ],
+          [
+            "catalog/targets.py",
+            "python-import",
+            "7: xplat_engine.catalog.targets (module)"
+          ],
+          [
+            "model/archive_inputs.py",
+            "python-import",
+            "190: xplat_engine.model.archive_inputs (deferred)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "8: xplat_engine.model.build (module)"
+          ],
+          [
+            "model/fixture.py",
+            "python-import",
+            "9: xplat_engine.model.fixture (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "10: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "model/targets.py",
+            "python-import",
+            "11: xplat_engine.model.targets (module)"
+          ],
+          [
+            "resolver/capabilities.py",
+            "python-import",
+            "12: xplat_engine.resolver.capabilities (module)"
+          ],
+          [
+            "resolver/devices.py",
+            "python-import",
+            "176: xplat_engine.resolver.devices (deferred)"
+          ]
+        ],
+        "resolver/capabilities.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "5: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "model/modules.py",
+            "python-import",
+            "6: xplat_engine.model.modules (module)"
+          ],
+          [
+            "model/targets.py",
+            "python-import",
+            "7: xplat_engine.model.targets (module)"
+          ]
+        ],
+        "resolver/device_binding.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "2: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "resolver/devices.py": [
+          [
+            "catalog/hardware.py",
+            "python-import",
+            "6: xplat_engine.catalog.hardware (module)"
+          ],
+          [
+            "model/hardware.py",
+            "python-import",
+            "7: xplat_engine.model.hardware (module)"
+          ],
+          [
+            "resolver/device_binding.py",
+            "python-import",
+            "5: xplat_engine.resolver.device_binding (module)"
+          ],
+          [
+            "resolver/fixture.py",
+            "python-import",
+            "9: xplat_engine.resolver.fixture (module)"
+          ],
+          [
+            "resolver/resource_claims.py",
+            "python-import",
+            "8: xplat_engine.resolver.resource_claims (module)"
+          ]
+        ],
+        "resolver/fixture.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "2: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "resolver/resource_claims.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "2: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "verification/attempts.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "5: xplat_engine.infrastructure.files (module)"
+          ]
+        ],
+        "verification/execution.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "2: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "verification/receipts.py",
+            "python-import",
+            "3: xplat_engine.verification.receipts (module)"
+          ]
+        ],
+        "verification/executors/avr_pins.py": [
+          [
+            "verification/executors/link_avr.py",
+            "python-import",
+            "7: xplat_engine.verification.executors.link_avr (module)"
+          ],
+          [
+            "verification/executors/link_avr.py",
+            "python-import",
+            "8: xplat_engine.verification.executors.link_avr (module)"
+          ],
+          [
+            "verification/executors/probes.py",
+            "python-import",
+            "9: xplat_engine.verification.executors.probes (module)"
+          ],
+          [
+            "verification/fixture.py",
+            "python-import",
+            "10: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "6: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/dual_uart_renode.py": [
+          [
+            "verification/fixture.py",
+            "python-import",
+            "8: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "7: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/esp32s3_qemu.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "9: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "11: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "verification/fixture.py",
+            "python-import",
+            "10: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "8: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/host.py": [
+          [
+            "verification/process.py",
+            "python-import",
+            "2: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/link_avr.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "7: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "verification/executors/probes.py",
+            "python-import",
+            "10: xplat_engine.verification.executors.probes (module)"
+          ],
+          [
+            "verification/fixture.py",
+            "python-import",
+            "9: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "8: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/link_posix.py": [
+          [
+            "verification/executors/probes.py",
+            "python-import",
+            "13: xplat_engine.verification.executors.probes (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "12: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/link_renode.py": [
+          [
+            "verification/executors/probes.py",
+            "python-import",
+            "6: xplat_engine.verification.executors.probes (module)"
+          ],
+          [
+            "verification/fixture.py",
+            "python-import",
+            "9: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "5: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/registry.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "6: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "plugins/actions.py",
+            "python-import",
+            "7: xplat_engine.plugins.actions (module)"
+          ],
+          [
+            "plugins/discovery.py",
+            "python-import",
+            "8: xplat_engine.plugins.discovery (module)"
+          ]
+        ],
+        "verification/executors/renode_rv32.py": [
+          [
+            "verification/fixture.py",
+            "python-import",
+            "8: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "7: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/stream_vectors.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "19: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "verification/executors/link_avr.py",
+            "python-import",
+            "16: xplat_engine.verification.executors.link_avr (module)"
+          ],
+          [
+            "verification/executors/probes.py",
+            "python-import",
+            "17: xplat_engine.verification.executors.probes (module)"
+          ],
+          [
+            "verification/fixture.py",
+            "python-import",
+            "18: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "13: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/ucsim.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "50: xplat_engine.model.manifest (deferred)"
+          ],
+          [
+            "verification/fixture.py",
+            "python-import",
+            "8: xplat_engine.verification.fixture (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "7: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/executors/zephyr_native.py": [
+          [
+            "model/manifest.py",
+            "python-import",
+            "4: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "verification/process.py",
+            "python-import",
+            "3: xplat_engine.verification.process (module)"
+          ]
+        ],
+        "verification/fixture.py": [
+          [
+            "model/hardware.py",
+            "python-import",
+            "2: xplat_engine.model.hardware (module)"
+          ]
+        ],
+        "verification/images.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "7: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "model/build.py",
+            "python-import",
+            "8: xplat_engine.model.build (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "12: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "verification/attempts.py",
+            "python-import",
+            "13: xplat_engine.verification.attempts (module)"
+          ],
+          [
+            "verification/receipts.py",
+            "python-import",
+            "14: xplat_engine.verification.receipts (module)"
+          ]
+        ],
+        "verification/notices.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "6: xplat_engine.infrastructure.files (module)"
+          ]
+        ],
+        "verification/process.py": [
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "12: xplat_engine.infrastructure.files (module)"
+          ]
+        ],
+        "workspace/__init__.py": [
+          [
+            "backends/registry.py",
+            "python-import",
+            "123: xplat_engine.backends.registry (deferred)"
+          ],
+          [
+            "catalog/paths.py",
+            "python-import",
+            "12: xplat_engine.catalog.paths (module)"
+          ],
+          [
+            "catalog/targets.py",
+            "python-import",
+            "13: xplat_engine.catalog.targets (module)"
+          ],
+          [
+            "infrastructure/files.py",
+            "python-import",
+            "10: xplat_engine.infrastructure.files (module)"
+          ],
+          [
+            "infrastructure/toolchain.py",
+            "python-import",
+            "9: xplat_engine.infrastructure.toolchain (module)"
+          ],
+          [
+            "model/manifest.py",
+            "python-import",
+            "11: xplat_engine.model.manifest (module)"
+          ],
+          [
+            "product/__init__.py",
+            "python-import",
+            "100: xplat_engine.product (deferred)"
+          ],
+          [
+            "resolver/__init__.py",
+            "python-import",
+            "124: xplat_engine.resolver (deferred)"
+          ],
+          [
+            "resolver/__init__.py",
+            "python-import",
+            "49: xplat_engine.resolver (deferred)"
+          ]
+        ]
+      },
+      "top_level_owner_counts": {
+        "docs": 78,
+        "engineering": 301,
+        "examples": 96,
+        "host": 76,
+        "licenses": 13,
+        "platform": 139,
+        "products": 2,
+        "tests": 91
+      },
+      "tracked": 819,
+      "tracked_bytes": 10710316
+    }
+  },
+  "schema-consumers": {
+    "examples/8051/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/8051/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/communication/app/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/communication/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/composition/app/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/composition/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/composition/telemetry/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/ecosystem/application/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/ecosystem/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/getting-started/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/getting-started/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/hardware/dual-uart/app/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/hardware/dual-uart/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/hardware/pin-output/app/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/hardware/pin-output/outputs.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "examples/hardware/pin-output/portb/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/hardware/pin-output/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/native/esp32s3/gateway/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/native/esp32s3/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/native/zephyr/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/native/zephyr/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/riscv/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/stream-transfer/app/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "examples/stream-transfer/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/adapters/link-v1/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/foundation.codec/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/foundation.crc16/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/foundation.fsm/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/foundation.logger/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/foundation.ringbuffer/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/link.session/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/components/stream-transfer/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/core/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/device/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/device/uart/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/execution/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/io/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/service/crc16/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/contracts/time/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/hardware/architectures/armv7e-m.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/architectures/avr5.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/architectures/mcs51.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/architectures/rv32imac.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/architectures/x86-64.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/architectures/xtensa-lx7.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/boards/at89s52-xram-ref/contract-v1.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/boards/atmega328p-16mhz-ref/contract-v1.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/boards/ch32v203c8t6-flash-ref/cpu-memory-v1.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/boards/esp32-s3-devkitc-1/contract-v1.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/boards/linux-x86-64/contract-v1.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/boards/nucleo-g474re/contract-v1.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/cores/8052.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/cores/atmega-avr.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/cores/cortex-m4f.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/cores/esp32s3-lx7.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/cores/qingke-v4b.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/cores/x86-64-host.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/parts/ch32v203c8t6.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/parts/stm32g474ret6.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/socs/at89s52.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/socs/atmega328p.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/socs/ch32v203.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/socs/esp32s3.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/socs/linux-x86-64.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/hardware/socs/stm32g474.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "platform/profiles/advanced.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/profiles/host.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/profiles/nano.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/profiles/standard.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/profiles/tiny.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/bsp/mcs51-rom/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/device/stm32g4-uart/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/runtime/avr/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/runtime/freertos/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/runtime/posix/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/service/checksum/bitwise/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/service/checksum/nexus-crc/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/service/checksum/nibble/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/providers/service/xlink-velocity/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/at89s52.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/avr.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/ch32v203.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/esp32s3-idf.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/g474-bare.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/g474-freertos.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/host.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "platform/targets/zephyr-native.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "products/robot-lab/product.json": {
+      "schema": "product.schema.json",
+      "errors": []
+    },
+    "tests/independent/field_meter/app/component.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "tests/independent/field_meter/board/counter-host.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "tests/independent/field_meter/board/rev-a.json": {
+      "schema": "hardware.schema.json",
+      "errors": []
+    },
+    "tests/independent/field_meter/project.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "tests/independent/field_meter/provider/provider.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    },
+    "tests/independent/field_meter/target.json": {
+      "schema": "composition.schema.json",
+      "errors": []
+    }
+  }
+}

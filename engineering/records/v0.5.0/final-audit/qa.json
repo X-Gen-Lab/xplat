@@ -1,0 +1,452 @@
+{
+  "scope": "independent engineering QA, two cold builds within one pinned host",
+  "original_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "repaired_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "repaired_source_tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+  "regression": [
+    {
+      "discovered": 327,
+      "result": "OK",
+      "summary": ""
+    },
+    {
+      "discovered": 7,
+      "result": "OK",
+      "summary": ""
+    },
+    {
+      "discovered": 62,
+      "result": "OK",
+      "summary": ""
+    }
+  ],
+  "source_and_installed_targets": [
+    "at89s52",
+    "avr",
+    "ch32v203",
+    "esp32s3-idf",
+    "g474-bare",
+    "g474-freertos",
+    "host",
+    "zephyr-native"
+  ],
+  "relocated_bundle_targets": {
+    "at89s52": {
+      "artifacts_sha256": {
+        "app.ihx": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37",
+        "build-ir.json": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+        "composition.json": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+        "link.map": "6be143932eb54e069e0330a563fb976132a3ad2c4b9a2c00775879fac790a7c0",
+        "memory.mem": "7f48a9b1a09db4b63d7495a0f694b3c1bdab403f6afd367990e0b2fd421a8fb9",
+        "platform.lock": "65bb6525f3c07ef9d234505683d936667d65e4d4404f5c1f031c769e75201e51",
+        "resources.json": "9ef215c4eaa3addfae3cc505813d89445bfe8df86a0b13195fd97e64aaed6a79",
+        "test-result.json": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732"
+      },
+      "level": "model",
+      "observations_sha256": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+      "payload_sha256": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37",
+      "matches_normal_installed_target": true
+    },
+    "avr": {
+      "artifacts_sha256": {
+        "app.elf": "12da95d35a28df4220ee370113aee59d789c2305a6d56081f3dd039736228e0c",
+        "app.hex": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10",
+        "build-ir.json": "fcc42cc0abfcc2458581fa3c2e421e2342b5a19fa14e62f1dd2742464afa52ec",
+        "composition.json": "fcc42cc0abfcc2458581fa3c2e421e2342b5a19fa14e62f1dd2742464afa52ec",
+        "link.map": "cf2a2062c59227b55fd01c327e27b7d42426389ec1a1077bf370cc841cd65910",
+        "platform.lock": "fe6e422896d9889a2dfdc437fb5a7ed4de288afff226fc404da9aa193e01e5a6",
+        "resources.json": "4fe59b348b9c927458ada82d036e73945110f3fb8782f515549d2835c5705410",
+        "test-result.json": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085"
+      },
+      "level": "model",
+      "observations_sha256": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+      "payload_sha256": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10",
+      "matches_normal_installed_target": true
+    },
+    "ch32v203": {
+      "artifacts_sha256": {
+        "app.bin": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b",
+        "app.elf": "d8d065d5ae1b0ad253e3cf87861451c01d22cefc993bedb55156169c9d015ebf",
+        "build-ir.json": "36e5e0efccd7eb99c47cf949da3c648f6f67600bbd6d04b0aa401498125ae47c",
+        "composition.json": "36e5e0efccd7eb99c47cf949da3c648f6f67600bbd6d04b0aa401498125ae47c",
+        "link.map": "c0c8152c986b406023d976dd9f94d83712a59f3b7ff0fb3c76122bed569510ab",
+        "platform.lock": "a3b9be01bbe64a1f39a9c9900585a8cde9aff31b20558da8be54edad70980ff3",
+        "resources.json": "0d0fe874fd5b69af27b2c2f82e362d6e722b9277bf50fa2979edbb90357df56b",
+        "test-result.json": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253"
+      },
+      "level": "model",
+      "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+      "payload_sha256": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b",
+      "matches_normal_installed_target": true
+    },
+    "g474-bare": {
+      "artifacts_sha256": {
+        "app.bin": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b",
+        "app.elf": "b4d7d583fba4b13b90de653bd2c40fb38ff076f30fa9a5de648d8e84625ca3fc",
+        "build-ir.json": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+        "composition.json": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+        "link.map": "99ff33f140121c80ef16092a52a0e78248c17c67f0a1b3f13934f81914245d93",
+        "platform.lock": "b78a7813fc45d14613c67723628f9b810772f4ffaf899eb400dfde8f39a7ea76",
+        "resources.json": "720ebb381b1f70a322a4ea4d6fff81d5c2f3fce06ffbf5c1fe8effafcac3ebfd",
+        "test-result.json": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2"
+      },
+      "level": "model",
+      "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+      "payload_sha256": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b",
+      "matches_normal_installed_target": true
+    },
+    "g474-freertos": {
+      "artifacts_sha256": {
+        "app.bin": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e",
+        "app.elf": "1643a11bf888bbd50e9168f0a7eb2efff64b05bfcd85bff8e1038a21a3a36fc2",
+        "build-ir.json": "8291b2301be88d2b1027588ebe969fb5a8b7955f7bf30612097bb7087ae3fc56",
+        "composition.json": "8291b2301be88d2b1027588ebe969fb5a8b7955f7bf30612097bb7087ae3fc56",
+        "link.map": "2ad5d519d8f7f2eacc569a79991b92da39c09e92a087cd7d003befbeb665cd07",
+        "platform.lock": "4f9bbf2816bc6c7758124804eec383d8c8532a8889bded538101e383cc920d13",
+        "resources.json": "7d16ecc4c306fcb2bea0feb97df6c52de2a954b9b1ce48785cf4ba0ba2da3e83",
+        "test-result.json": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc"
+      },
+      "level": "model",
+      "observations_sha256": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+      "payload_sha256": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e",
+      "matches_normal_installed_target": true
+    },
+    "host": {
+      "artifacts_sha256": {
+        "app.elf": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e",
+        "build-ir.json": "68e9d96750dc59afc391d56bee2e0e4da00db01f8ea6c85ccfa55fe7c7c904f3",
+        "composition.json": "68e9d96750dc59afc391d56bee2e0e4da00db01f8ea6c85ccfa55fe7c7c904f3",
+        "link.map": "1199b90ae58e1b467fe95d4a0c1c4082f5f69286dd9f1a1718dbcbce2a92f862",
+        "platform.lock": "a73d2e05d56dd724ddfbdda6d53083d871153de5f9ade8fc07b7e0f4018f04eb",
+        "resources.json": "60ce9dbf291520a290681fb79dba29f9e5fe37a123bcb5f8daae13f9a9228a11",
+        "test-result.json": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a"
+      },
+      "level": "host",
+      "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+      "payload_sha256": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e",
+      "matches_normal_installed_target": true
+    },
+    "esp32s3-idf": {
+      "artifacts_sha256": {
+        "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "build-ir.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+        "composition.json": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+        "flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+        "link.map": "a05c283704627e2aaaeaf8f93c4cab43e8c7208dcbddb441a4d78ff8319fd9b1",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "platform.lock": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+        "resources.json": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+        "test-result.json": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+      },
+      "level": "model",
+      "observations_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+      "payload_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+      "matches_normal_installed_target": true
+    },
+    "zephyr-native": {
+      "artifacts_sha256": {
+        "app.elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+        "build-ir.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+        "composition.json": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+        "link.map": "f584dab3b6fff82e63f76bcfc5c1acb160b94cc6a494f8cdd2447913fb8f5ed8",
+        "platform.lock": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+        "resources.json": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+        "test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+      },
+      "level": "model",
+      "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+      "payload_sha256": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db",
+      "matches_normal_installed_target": true
+    }
+  },
+  "relocated_bundle_identity": {
+    "active_platform_root": "/workspace/work/final-audit/qa/platform-bundle-final-audit/relocated data",
+    "bundled_platform_data_removed_from_installation": true,
+    "platform_sha256": "5a233570f40da4e69081afea2c6d6a34c6233d280fbff62e32de2fb2b70d8d2c",
+    "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "wheel_sha256": "22624a148cee9bae554f676741764f610f6cea8e1db26ae4bb4ffc706f691796"
+  },
+  "original_assets_sums_sha256": "32dbe45b71fd4c8e617b38df111f7e557b46c152c3e351b6e21e3401974edb1e",
+  "repaired_assets_sums_sha256": "01aeb040b038f7dcb4601ee29e91cc29d1ece96314ac52045d7db74deaa85ca0",
+  "external_executor": {
+    "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "wheel_sha256": "22624a148cee9bae554f676741764f610f6cea8e1db26ae4bb4ffc706f691796",
+    "external_executor_wheel_sha256": "fa6a932733eabe0e1d03724727c72e97ccdcb6d86c6716b62114a77dc0cc14ff",
+    "open_project_commit": "477e30b9b710534d6db9aeb3a0c6d2bad213675c",
+    "linked_image_sha256": "6cbdc38c2fac64062f00ed5365bea67b8c21c2615a80af0941042e0811e1ef83",
+    "lock_format": "xplat-build-lock-v3",
+    "executor_identity": {
+      "distribution": "xplat-audit-posix",
+      "entry_point": "xplat_audit_posix",
+      "external": {
+        "environment": {
+          "XPLAT_AUDIT_POSIX_LINE": "50990fbce88ae36d8d5d020aea7655c3aa0d9790dc2fadf841ec068d7357dbd2"
+        }
+      },
+      "sha256": "31170e307b354476b1c3e1cf8d55dfa7a922e55397610da8da276dcab2dc4729",
+      "version": "1.0.0"
+    },
+    "observation": {
+      "exit_code": 0,
+      "level": "host",
+      "observed": {
+        "stdout_line": "external observation ready"
+      }
+    },
+    "checks": {
+      "build-external-executor-wheel": {
+        "exit": 0,
+        "log_sha256": "c9d2f709f6dca94ef432c3abd37c66ce038d1b0184a84beeb6c1092ca9f8601f"
+      },
+      "create-offline-venv": {
+        "exit": 0,
+        "log_sha256": "08994edfbfcac4352030c9c01c735aee83e291cfa4d38ad820a2b8db1ae5ad86"
+      },
+      "install-candidate-and-plugin": {
+        "exit": 0,
+        "log_sha256": "63c754f09603e8332ea0b930c087dbc3e5b1e7af73510c26f48f5072150f46b0"
+      },
+      "installed-target-descriptor": {
+        "exit": 0,
+        "log_sha256": "0d39eb26099a28946eac17449e99264e6374692324312e74b0528326d1201405"
+      },
+      "new-application-repository": {
+        "exit": 0,
+        "log_sha256": "13c65733b6959c39e95086a1473b35ad9956f683c8888979ca2949ff7ad44de8"
+      },
+      "git-add-application-inputs": {
+        "exit": 0,
+        "log_sha256": "cf8a8a0c1080ccfc42eb2f75d32980dbfc2c64d925561b46a03414dca5007cb5"
+      },
+      "freeze-application-repository": {
+        "exit": 0,
+        "log_sha256": "50d038b2d95bc7660177f3513cf558dd219d1a61861b8b84714b32338bfd50d1"
+      },
+      "application-commit": {
+        "exit": 0,
+        "log_sha256": "8a04afa97ae8fb114b97183bfcb7c36919ff6d50cab1643de6f2b7cd6acbaca4"
+      },
+      "configure-installed-consumer": {
+        "exit": 0,
+        "log_sha256": "f8bd1de71dde114de4478117b9dcc14e42a67a33fc81f6f211ce088ff05df3fe"
+      },
+      "execute-real-host-app-with-external-executor": {
+        "exit": 0,
+        "log_sha256": "a9b78a25f03adb45a746117a011a7030ca4572bd37b4925a505963829a0ba0c2"
+      },
+      "verify-current-external-execution": {
+        "exit": 0,
+        "log_sha256": "ca388a2ebd592a8d70ec00a905f0d56b85d281710d93939cec78e6ae4a58d97a"
+      },
+      "refuse-declared-execution-input-drift": {
+        "exit": 1,
+        "log_sha256": "29770da8f86722968ed2fa08c6787e865e107d3acb62417b0abc8c05ea893729"
+      },
+      "drift-cannot-inherit-earlier-observation": {
+        "exit": 1,
+        "log_sha256": "513c507500300dad7690a69642d88db9af7473c43cdcd78d63dc4d4e002c13c8"
+      },
+      "explicitly-configure-changed-observation": {
+        "exit": 0,
+        "log_sha256": "f8bd1de71dde114de4478117b9dcc14e42a67a33fc81f6f211ce088ff05df3fe"
+      },
+      "reject-actual-output-mismatch": {
+        "exit": 1,
+        "log_sha256": "b9c3f4aee17fb89dd96911754b0f635fbe398fc483730999d02ca6bd31887b63"
+      },
+      "output-mismatch-cannot-inherit-earlier-observation": {
+        "exit": 1,
+        "log_sha256": "513c507500300dad7690a69642d88db9af7473c43cdcd78d63dc4d4e002c13c8"
+      },
+      "restore-locked-observer": {
+        "exit": 0,
+        "log_sha256": "f8bd1de71dde114de4478117b9dcc14e42a67a33fc81f6f211ce088ff05df3fe"
+      },
+      "restore-actual-observation": {
+        "exit": 0,
+        "log_sha256": "a9b78a25f03adb45a746117a011a7030ca4572bd37b4925a505963829a0ba0c2"
+      },
+      "verify-restored-external-qualified-observation": {
+        "exit": 0,
+        "log_sha256": "ca388a2ebd592a8d70ec00a905f0d56b85d281710d93939cec78e6ae4a58d97a"
+      },
+      "consumer-tree-clean": {
+        "exit": 0,
+        "log_sha256": "43013c8a9d8bb45262f1a5ec00aa41a9c24725aea0853240c25ac03e0da46e78"
+      }
+    },
+    "physical_runs": 0
+  },
+  "external_backend": {
+    "elf_sha256": "32fa5f7014db72bd072f783fa80455366ec876da683aee3f1c2961194828b047",
+    "observed_stdout": [
+      "meter first=15 second=55",
+      "meter first=35 second=55"
+    ],
+    "physical_runs": 0,
+    "rejections": {
+      "bad-scale": "ERROR: meter-bench@rev-a shift: counter.FINE does not support scale=33",
+      "init-cycle": "ERROR: meter-bench@rev-a: initialization cycle lifetime -> shift -> lifetime",
+      "missing-abi": "ERROR: meter-bench@rev-a lifetime: no static binding ABI for device.counter@1",
+      "missing-capability": "ERROR: field.reader: unsatisfied sensor.unavailable@1: no provider declared",
+      "pin-ownership": "ERROR: meter-bench@rev-a gpio.PULSE_B: shift conflicts with inspection",
+      "stale-provider": "ERROR: lock input digest changed: project/provider/counter.c; run configure to accept this input"
+    },
+    "relocated_identical": [
+      "app.elf",
+      "build-ir.json",
+      "platform.lock",
+      "resources.json",
+      "link.map",
+      "manifest.json",
+      "field-meter.zip"
+    ],
+    "verification": "host/T4",
+    "wheel_sha256": "22624a148cee9bae554f676741764f610f6cea8e1db26ae4bb4ffc706f691796"
+  },
+  "robot_lab_failure_recovery": {
+    "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "physical_runs": 0,
+    "original_and_recovered_archive_sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+    "fault": "G474 Bare dual UART model sends a changed octet from a locally edited fixture",
+    "node": "power-io",
+    "checks": {
+      "init-from-installed-assets": {
+        "exit": 0,
+        "log_sha256": "5ba55d18eee2eda34b0f29dc4b96ffe76d27188bb96243a4dd23fa29c1e97737"
+      },
+      "configure-product": {
+        "exit": 0,
+        "log_sha256": "da8b253783505592751495bcc5f05d3716255dadd86c740bc20b1990ad38efa6"
+      },
+      "test-all-four-model-members": {
+        "exit": 0,
+        "log_sha256": "0bbcd0985ade190dd9afbdb18937719939ea4a403526f8d58bc4bb033a3e3045"
+      },
+      "package-complete-robot": {
+        "exit": 0,
+        "log_sha256": "75ace928eebebe256f3d6b069f9cfc8f5c1bbe89a39ca7926cfe0909251487a9"
+      },
+      "verify-original-archive": {
+        "exit": 0,
+        "log_sha256": "812c1de65cd01c501f5978af62f7e45c5553cec09b1dccf6647c199b353ed9dd"
+      },
+      "refuse-stale-robot-lock": {
+        "exit": 1,
+        "log_sha256": "6ed8b80c5a0ae0820b6ccbef8c565b0f040e0b1537046eee2a590f5cdb40abb6"
+      },
+      "stale-build-refuses-package": {
+        "exit": 1,
+        "log_sha256": "4ea5bf2f4869acea6d10c05cff5521e30e155a74683aeebfb5f65d7f31278878"
+      },
+      "configure-intentional-uart-change": {
+        "exit": 0,
+        "log_sha256": "582f711a3801b070e110bb0037d4d0a711ff7b3b3faf62c798615cfe9da8ff81"
+      },
+      "real-g474-model-rejects-wrong-uart-byte": {
+        "exit": 1,
+        "log_sha256": "de75c31e1c7eec1229ff9395e789a741cbc777446c1c53e4e17276766c638303"
+      },
+      "failed-mandatory-member-refuses-package": {
+        "exit": 1,
+        "log_sha256": "0580ec0dc4ca620aa046bee310298a9cdc7c04fa273fc03e6d7eb32ccf21cdb9"
+      },
+      "prior-archive-verifies-after-member-failure": {
+        "exit": 0,
+        "log_sha256": "6445719ba1349fae02103bf52fffa9c9d4e666956ce9c9d9361f419569f3a300"
+      },
+      "reconfigure-restored-original": {
+        "exit": 0,
+        "log_sha256": "6344943eab2e102ddd073aa9f2da11b23c45edd1bcbb6a564f39d28738ac261f"
+      },
+      "retest-restored-four-model-members": {
+        "exit": 0,
+        "log_sha256": "2f625e327688ca8fc0d4c8af0053b27304ec5253908791149b659d88e01c6bff"
+      },
+      "repackage-restored-robot": {
+        "exit": 0,
+        "log_sha256": "b8dbd50b0145403637b46dbea4a4b9df0d6ff18c731491b77b5729582ce7810c"
+      },
+      "verify-recovered-original-archive": {
+        "exit": 0,
+        "log_sha256": "16ad7975be56384342e27c115ff4bb284cdf7bb0117bcda4d48bc33986521062"
+      }
+    }
+  },
+  "original_defects_retested": {
+    "QA-AUDIT-PACKAGE-01": {
+      "disposition": "VERIFIED",
+      "records": {
+        "single-positive-package": {
+          "exit": 0,
+          "stderr": "",
+          "elapsed_seconds": 0.599
+        },
+        "single-positive-package-retains-qualification": {
+          "exit": 0,
+          "stderr": "",
+          "elapsed_seconds": 0.08
+        },
+        "single-pre-package-failed-test": {
+          "exit": 1,
+          "stderr": "ERROR: Command '[PosixPath('/workspace/work/final-audit/qa/transactions-final-audit/single-out/tmpbkkydudf/image/app.elf')]' returned non-zero exit status 23.\n",
+          "elapsed_seconds": 0.425
+        },
+        "single-unqualified-package-refused": {
+          "exit": 1,
+          "stderr": "ERROR: no successful current test; run test again\n",
+          "elapsed_seconds": 0.138
+        },
+        "single-archive-does-not-promote": {
+          "exit": 1,
+          "stderr": "ERROR: the selected image has no successful current test\n",
+          "elapsed_seconds": 0.111
+        },
+        "product-concurrent-package": {
+          "exit": 1,
+          "waiting_behind_active_test": true,
+          "prior_archive_preserved": true
+        }
+      }
+    },
+    "QA-AUDIT-PROCESS-01": {
+      "disposition": "VERIFIED",
+      "records": {
+        "service_termination": {
+          "signal": "SIGTERM",
+          "exit": 143,
+          "test_process_alive_after_cli_exit": false,
+          "cleanup_performed_by_harness": false
+        },
+        "normal_leader_exit": {
+          "configure_exit": 0,
+          "test_exit": 0,
+          "verify_exit": 0,
+          "helper_running_after_verified_success": false
+        },
+        "ctrl_c": {
+          "signal": "SIGINT",
+          "exit": 130,
+          "test_process_alive_after_cli_exit": false,
+          "cleanup_performed_by_harness": false
+        }
+      }
+    }
+  },
+  "release_promotion": {
+    "observation": "Release failed: public software distribution authorization BLOCKED\nexit=1",
+    "state": "BLOCKED"
+  },
+  "physical_runs": 0,
+  "project_release_signatures": [],
+  "linked_evidence_sha256": {
+    "qa-07b37a3c7700-final-audit/candidate-qa.json": "2a3a223886b2c9765b57a8a7edf3fd0f0828fab494562a12d7f5f1815fe4d02f",
+    "transactions-final-audit/results.json": "4cdda8fae5eba3d62af7651e09b259a4bd5b5c9cb35b9b5b19ba4cfffeef0bdc",
+    "process-helper-final-audit/result.json": "0de428a18d1b5d06d8e4b84b93bc9279bee147db138b452c9c20499a98ac448e",
+    "external-executor-final-audit/results.json": "7c1c79be356493ebc895e530c2a99cdaabfe25a6546878a8e7b571e6630592cd",
+    "robot-lab-final-audit/result.json": "dc4d6e3b686f05d9016582b01f94e58276089336c05a538a8ae18195ba6b83fc",
+    "platform-bundle-final-audit/input-identity.json": "4f2cbdb8f97ae556317257ba5f12775552a03ba56aa42151939a17566fd28142"
+  }
+}

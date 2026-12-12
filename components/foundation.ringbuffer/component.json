@@ -1,7 +1,0 @@
-{
-  "schema": 1,
-  "id": "foundation.ringbuffer",
-  "version": "0.1.0",
-  "requires": {},
-  "exclusive_resources": []
-}

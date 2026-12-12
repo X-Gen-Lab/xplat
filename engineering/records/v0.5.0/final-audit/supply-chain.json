@@ -1,0 +1,1981 @@
+{
+  "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "baseline": "83187851ac489d80e75c3a8754332327a89c137a",
+  "risk_scopes": [
+    "pinned SDK host tools",
+    "Ubuntu packaging base versions",
+    "shipping artifact composition"
+  ],
+  "risk_advisories": {
+    "checked_at": "2026-12-12T02:42:21.372764+00:00",
+    "candidate": "83187851ac489d80e75c3a8754332327a89c137a",
+    "domains": {
+      "esp-idf": [
+        [
+          "annotated-types",
+          "0.8.0"
+        ],
+        [
+          "argcomplete",
+          "3.8.0"
+        ],
+        [
+          "bitarray",
+          "3.12.4"
+        ],
+        [
+          "bitstring",
+          "4.4.0"
+        ],
+        [
+          "certifi",
+          "2026.11.20"
+        ],
+        [
+          "cffi",
+          "2.1.1"
+        ],
+        [
+          "charset-normalizer",
+          "3.5.3"
+        ],
+        [
+          "click",
+          "8.1.8"
+        ],
+        [
+          "cmake",
+          "3.31.10"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "construct",
+          "2.10.70"
+        ],
+        [
+          "cryptography",
+          "44.0.3"
+        ],
+        [
+          "ecdsa",
+          "0.19.2"
+        ],
+        [
+          "esp-coredump",
+          "1.18.1"
+        ],
+        [
+          "esp-idf-kconfig",
+          "2.6.0"
+        ],
+        [
+          "esp-idf-monitor",
+          "1.11.0"
+        ],
+        [
+          "esp-idf-nvs-partition-gen",
+          "0.4.0"
+        ],
+        [
+          "esp-idf-panic-decoder",
+          "1.5.0"
+        ],
+        [
+          "esp-idf-size",
+          "1.8.0"
+        ],
+        [
+          "esp-pylib",
+          "1.2.1"
+        ],
+        [
+          "esptool",
+          "4.14.0"
+        ],
+        [
+          "freertos-gdb",
+          "1.0.4"
+        ],
+        [
+          "idf-component-manager",
+          "2.5.3"
+        ],
+        [
+          "idna",
+          "3.20"
+        ],
+        [
+          "intelhex",
+          "2.3.0"
+        ],
+        [
+          "jsonref",
+          "1.1.0"
+        ],
+        [
+          "markdown-it-py",
+          "4.3.0"
+        ],
+        [
+          "mdurl",
+          "0.1.2"
+        ],
+        [
+          "ninja",
+          "1.13.2"
+        ],
+        [
+          "packaging",
+          "26.4"
+        ],
+        [
+          "pathvalidate",
+          "3.3.1"
+        ],
+        [
+          "pip",
+          "26.3"
+        ],
+        [
+          "psutil",
+          "7.2.2"
+        ],
+        [
+          "pyclang",
+          "0.7.0"
+        ],
+        [
+          "pycparser",
+          "3.12"
+        ],
+        [
+          "pydantic",
+          "2.14.4"
+        ],
+        [
+          "pydantic-core",
+          "2.50.5"
+        ],
+        [
+          "pydantic-settings",
+          "2.16.3"
+        ],
+        [
+          "pyelftools",
+          "0.33"
+        ],
+        [
+          "pygdbmi",
+          "0.11.0.0"
+        ],
+        [
+          "pygments",
+          "2.21.0"
+        ],
+        [
+          "pyparsing",
+          "3.2.5"
+        ],
+        [
+          "pyserial",
+          "3.5"
+        ],
+        [
+          "python-dotenv",
+          "1.2.4"
+        ],
+        [
+          "pyyaml",
+          "6.0.4"
+        ],
+        [
+          "reedsolo",
+          "1.7.0"
+        ],
+        [
+          "requests",
+          "2.34.2"
+        ],
+        [
+          "requests-file",
+          "3.0.1"
+        ],
+        [
+          "requests-toolbelt",
+          "1.0.0"
+        ],
+        [
+          "rich",
+          "15.0.0"
+        ],
+        [
+          "rich-click",
+          "1.9.9"
+        ],
+        [
+          "ruamel-yaml",
+          "0.19.1"
+        ],
+        [
+          "setuptools",
+          "84.2.1"
+        ],
+        [
+          "six",
+          "1.17.0"
+        ],
+        [
+          "tibs",
+          "0.5.7"
+        ],
+        [
+          "tqdm",
+          "4.70.1"
+        ],
+        [
+          "truststore",
+          "0.10.5"
+        ],
+        [
+          "typing-extensions",
+          "4.16.0"
+        ],
+        [
+          "typing-inspection",
+          "0.4.5"
+        ],
+        [
+          "urllib3",
+          "1.26.20"
+        ],
+        [
+          "websockets",
+          "17.4"
+        ]
+      ],
+      "zephyr": [
+        [
+          "anytree",
+          "2.13.0"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "boolean-py",
+          "5.0"
+        ],
+        [
+          "canopen",
+          "2.4.1"
+        ],
+        [
+          "certifi",
+          "2026.11.20"
+        ],
+        [
+          "charset-normalizer",
+          "3.5.3"
+        ],
+        [
+          "click",
+          "8.5.1"
+        ],
+        [
+          "cmake",
+          "3.31.10"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "docopt",
+          "0.6.2"
+        ],
+        [
+          "idna",
+          "3.21"
+        ],
+        [
+          "intelhex",
+          "2.3.0"
+        ],
+        [
+          "jinja2",
+          "3.1.6"
+        ],
+        [
+          "license-expression",
+          "30.4.4"
+        ],
+        [
+          "markupsafe",
+          "3.0.4"
+        ],
+        [
+          "ninja",
+          "1.13.2"
+        ],
+        [
+          "packaging",
+          "26.4"
+        ],
+        [
+          "patool",
+          "4.1.0"
+        ],
+        [
+          "pip",
+          "26.3"
+        ],
+        [
+          "progress",
+          "1.6.1"
+        ],
+        [
+          "psutil",
+          "7.2.2"
+        ],
+        [
+          "pyelftools",
+          "0.33"
+        ],
+        [
+          "pykwalify",
+          "1.8.0"
+        ],
+        [
+          "pylink-square",
+          "2.1.2"
+        ],
+        [
+          "pyserial",
+          "3.5"
+        ],
+        [
+          "python-can",
+          "4.6.1"
+        ],
+        [
+          "python-dateutil",
+          "4.0.0"
+        ],
+        [
+          "python-debian",
+          "1.1.1"
+        ],
+        [
+          "python-magic",
+          "0.4.27"
+        ],
+        [
+          "pyyaml",
+          "6.0.4"
+        ],
+        [
+          "requests",
+          "2.34.2"
+        ],
+        [
+          "reuse",
+          "6.3.0"
+        ],
+        [
+          "ruamel-yaml",
+          "0.19.1"
+        ],
+        [
+          "semver",
+          "3.2.1"
+        ],
+        [
+          "tomlkit",
+          "0.15.3"
+        ],
+        [
+          "tqdm",
+          "4.70.1"
+        ],
+        [
+          "typing-extensions",
+          "4.16.0"
+        ],
+        [
+          "tzdata",
+          "2026.6"
+        ],
+        [
+          "urllib3",
+          "2.8.0"
+        ],
+        [
+          "west",
+          "1.5.0"
+        ],
+        [
+          "wrapt",
+          "1.17.3"
+        ]
+      ],
+      "packaging": [
+        [
+          "build",
+          "1.0.3"
+        ],
+        [
+          "pip",
+          "24.0"
+        ],
+        [
+          "setuptools",
+          "68.1.2"
+        ],
+        [
+          "wheel",
+          "0.42.0"
+        ]
+      ]
+    },
+    "scans": [
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "url": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "anytree",
+        "version": "2.13.0",
+        "url": "https://pypi.org/pypi/anytree/2.13.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "argcomplete",
+        "version": "3.8.0",
+        "url": "https://pypi.org/pypi/argcomplete/3.8.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "url": "https://pypi.org/pypi/attrs/26.1.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "bitarray",
+        "version": "3.12.4",
+        "url": "https://pypi.org/pypi/bitarray/3.12.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "bitstring",
+        "version": "4.4.0",
+        "url": "https://pypi.org/pypi/bitstring/4.4.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "boolean-py",
+        "version": "5.0",
+        "url": "https://pypi.org/pypi/boolean-py/5.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "build",
+        "version": "1.0.3",
+        "url": "https://pypi.org/pypi/build/1.0.3/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "canopen",
+        "version": "2.4.1",
+        "url": "https://pypi.org/pypi/canopen/2.4.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "url": "https://pypi.org/pypi/cffi/2.1.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3",
+        "url": "https://pypi.org/pypi/charset-normalizer/3.5.3/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "click",
+        "version": "8.1.8",
+        "url": "https://pypi.org/pypi/click/8.1.8/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "url": "https://pypi.org/pypi/click/8.5.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "cmake",
+        "version": "3.31.10",
+        "url": "https://pypi.org/pypi/cmake/3.31.10/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "url": "https://pypi.org/pypi/colorama/0.4.6/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "construct",
+        "version": "2.10.70",
+        "url": "https://pypi.org/pypi/construct/2.10.70/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "cryptography",
+        "version": "44.0.3",
+        "url": "https://pypi.org/pypi/cryptography/44.0.3/json",
+        "error": null,
+        "advisories": [
+          {
+            "id": "GHSA-r6ph-v2qm-q3c2",
+            "aliases": [
+              "CVE-2026-26007",
+              "PYSEC-2026-2141"
+            ],
+            "fixed_in": [
+              "46.0.5"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-m959-cc7f-wv43",
+            "aliases": [
+              "CVE-2026-34073",
+              "PYSEC-2026-35"
+            ],
+            "fixed_in": [
+              "46.0.6"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-35",
+            "aliases": [
+              "CVE-2026-34073",
+              "GHSA-m959-cc7f-wv43"
+            ],
+            "fixed_in": [
+              "46.0.6"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-537c-gmf6-5ccf",
+            "aliases": [],
+            "fixed_in": [
+              "48.0.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-2141",
+            "aliases": [
+              "CVE-2026-26007",
+              "GHSA-r6ph-v2qm-q3c2"
+            ],
+            "fixed_in": [
+              "46.0.5"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-g6cj-pr64-35w5",
+            "aliases": [
+              "CVE-2026-69247",
+              "PYSEC-2026-3552"
+            ],
+            "fixed_in": [
+              "50.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-jwv3-5hgf-82ww",
+            "aliases": [
+              "CVE-2026-69249",
+              "PYSEC-2026-3553"
+            ],
+            "fixed_in": [
+              "49.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-3552",
+            "aliases": [
+              "CVE-2026-69247",
+              "GHSA-g6cj-pr64-35w5"
+            ],
+            "fixed_in": [
+              "50.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-3553",
+            "aliases": [
+              "CVE-2026-69249",
+              "GHSA-jwv3-5hgf-82ww"
+            ],
+            "fixed_in": [
+              "49.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-3554",
+            "aliases": [
+              "CVE-2026-69248",
+              "GHSA-m2h6-j472-rp4c"
+            ],
+            "fixed_in": [
+              "49.0.0"
+            ],
+            "withdrawn": null
+          }
+        ]
+      },
+      {
+        "name": "docopt",
+        "version": "0.6.2",
+        "url": "https://pypi.org/pypi/docopt/0.6.2/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "ecdsa",
+        "version": "0.19.2",
+        "url": "https://pypi.org/pypi/ecdsa/0.19.2/json",
+        "error": null,
+        "advisories": [
+          {
+            "id": "PYSEC-2026-1325",
+            "aliases": [
+              "CVE-2024-23342",
+              "GHSA-wj6h-64fc-37mp"
+            ],
+            "fixed_in": [],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-wj6h-64fc-37mp",
+            "aliases": [
+              "CVE-2024-23342",
+              "PYSEC-2026-1325"
+            ],
+            "fixed_in": [],
+            "withdrawn": null
+          }
+        ]
+      },
+      {
+        "name": "esp-coredump",
+        "version": "1.18.1",
+        "url": "https://pypi.org/pypi/esp-coredump/1.18.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esp-idf-kconfig",
+        "version": "2.6.0",
+        "url": "https://pypi.org/pypi/esp-idf-kconfig/2.6.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esp-idf-monitor",
+        "version": "1.11.0",
+        "url": "https://pypi.org/pypi/esp-idf-monitor/1.11.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esp-idf-nvs-partition-gen",
+        "version": "0.4.0",
+        "url": "https://pypi.org/pypi/esp-idf-nvs-partition-gen/0.4.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esp-idf-panic-decoder",
+        "version": "1.5.0",
+        "url": "https://pypi.org/pypi/esp-idf-panic-decoder/1.5.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esp-idf-size",
+        "version": "1.8.0",
+        "url": "https://pypi.org/pypi/esp-idf-size/1.8.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esp-pylib",
+        "version": "1.2.1",
+        "url": "https://pypi.org/pypi/esp-pylib/1.2.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "esptool",
+        "version": "4.14.0",
+        "url": "https://pypi.org/pypi/esptool/4.14.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "freertos-gdb",
+        "version": "1.0.4",
+        "url": "https://pypi.org/pypi/freertos-gdb/1.0.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "idf-component-manager",
+        "version": "2.5.3",
+        "url": "https://pypi.org/pypi/idf-component-manager/2.5.3/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "url": "https://pypi.org/pypi/idna/3.20/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "idna",
+        "version": "3.21",
+        "url": "https://pypi.org/pypi/idna/3.21/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "intelhex",
+        "version": "2.3.0",
+        "url": "https://pypi.org/pypi/intelhex/2.3.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "jinja2",
+        "version": "3.1.6",
+        "url": "https://pypi.org/pypi/jinja2/3.1.6/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "jsonref",
+        "version": "1.1.0",
+        "url": "https://pypi.org/pypi/jsonref/1.1.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "license-expression",
+        "version": "30.4.4",
+        "url": "https://pypi.org/pypi/license-expression/30.4.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.3.0",
+        "url": "https://pypi.org/pypi/markdown-it-py/4.3.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "markupsafe",
+        "version": "3.0.4",
+        "url": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2",
+        "url": "https://pypi.org/pypi/mdurl/0.1.2/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "ninja",
+        "version": "1.13.2",
+        "url": "https://pypi.org/pypi/ninja/1.13.2/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "url": "https://pypi.org/pypi/packaging/26.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pathvalidate",
+        "version": "3.3.1",
+        "url": "https://pypi.org/pypi/pathvalidate/3.3.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "patool",
+        "version": "4.1.0",
+        "url": "https://pypi.org/pypi/patool/4.1.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pip",
+        "version": "24.0",
+        "url": "https://pypi.org/pypi/pip/24.0/json",
+        "error": null,
+        "advisories": [
+          {
+            "id": "GHSA-4xh5-x5gv-qwph",
+            "aliases": [
+              "CVE-2025-8869",
+              "PYSEC-2026-1795"
+            ],
+            "fixed_in": [
+              "25.3"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-6vgw-5pg2-w6jp",
+            "aliases": [
+              "CVE-2026-1703",
+              "PYSEC-2026-1796"
+            ],
+            "fixed_in": [
+              "26.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-58qw-9mgm-455v",
+            "aliases": [
+              "CVE-2026-3219",
+              "PYSEC-2026-2875"
+            ],
+            "fixed_in": [
+              "26.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-jp4c-xjxw-mgf9",
+            "aliases": [
+              "CVE-2026-6357",
+              "PYSEC-2026-2876"
+            ],
+            "fixed_in": [
+              "26.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-196",
+            "aliases": [
+              "CVE-2026-8643",
+              "GHSA-wf93-45jw-7689"
+            ],
+            "fixed_in": [
+              "26.1.2"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1795",
+            "aliases": [
+              "CVE-2025-8869",
+              "GHSA-4xh5-x5gv-qwph"
+            ],
+            "fixed_in": [
+              "25.3"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1796",
+            "aliases": [
+              "CVE-2026-1703",
+              "GHSA-6vgw-5pg2-w6jp"
+            ],
+            "fixed_in": [
+              "26.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-wf93-45jw-7689",
+            "aliases": [
+              "CVE-2026-8643",
+              "PYSEC-2026-196"
+            ],
+            "fixed_in": [
+              "26.1.2"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-2875",
+            "aliases": [
+              "CVE-2026-3219",
+              "GHSA-58qw-9mgm-455v"
+            ],
+            "fixed_in": [
+              "26.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-2876",
+            "aliases": [
+              "CVE-2026-6357",
+              "GHSA-jp4c-xjxw-mgf9"
+            ],
+            "fixed_in": [
+              "26.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-3721",
+            "aliases": [
+              "CVE-2026-13346",
+              "GHSA-qwm4-qh6w-59xr"
+            ],
+            "fixed_in": [
+              "26.2"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-qwm4-qh6w-59xr",
+            "aliases": [
+              "CVE-2026-13346",
+              "PYSEC-2026-3721"
+            ],
+            "fixed_in": [
+              "26.2.0"
+            ],
+            "withdrawn": null
+          }
+        ]
+      },
+      {
+        "name": "pip",
+        "version": "26.3",
+        "url": "https://pypi.org/pypi/pip/26.3/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "progress",
+        "version": "1.6.1",
+        "url": "https://pypi.org/pypi/progress/1.6.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "psutil",
+        "version": "7.2.2",
+        "url": "https://pypi.org/pypi/psutil/7.2.2/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pyclang",
+        "version": "0.7.0",
+        "url": "https://pypi.org/pypi/pyclang/0.7.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12",
+        "url": "https://pypi.org/pypi/pycparser/3.12/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "url": "https://pypi.org/pypi/pydantic/2.14.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.5",
+        "url": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.16.3",
+        "url": "https://pypi.org/pypi/pydantic-settings/2.16.3/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pyelftools",
+        "version": "0.33",
+        "url": "https://pypi.org/pypi/pyelftools/0.33/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pygdbmi",
+        "version": "0.11.0.0",
+        "url": "https://pypi.org/pypi/pygdbmi/0.11.0.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pygments",
+        "version": "2.21.0",
+        "url": "https://pypi.org/pypi/pygments/2.21.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pykwalify",
+        "version": "1.8.0",
+        "url": "https://pypi.org/pypi/pykwalify/1.8.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pylink-square",
+        "version": "2.1.2",
+        "url": "https://pypi.org/pypi/pylink-square/2.1.2/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.2.5",
+        "url": "https://pypi.org/pypi/pyparsing/3.2.5/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pyserial",
+        "version": "3.5",
+        "url": "https://pypi.org/pypi/pyserial/3.5/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "python-can",
+        "version": "4.6.1",
+        "url": "https://pypi.org/pypi/python-can/4.6.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "url": "https://pypi.org/pypi/python-dateutil/4.0.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "python-debian",
+        "version": "1.1.1",
+        "url": "https://pypi.org/pypi/python-debian/1.1.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4",
+        "url": "https://pypi.org/pypi/python-dotenv/1.2.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "python-magic",
+        "version": "0.4.27",
+        "url": "https://pypi.org/pypi/python-magic/0.4.27/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.4",
+        "url": "https://pypi.org/pypi/pyyaml/6.0.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "reedsolo",
+        "version": "1.7.0",
+        "url": "https://pypi.org/pypi/reedsolo/1.7.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2",
+        "url": "https://pypi.org/pypi/requests/2.34.2/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "requests-file",
+        "version": "3.0.1",
+        "url": "https://pypi.org/pypi/requests-file/3.0.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "requests-toolbelt",
+        "version": "1.0.0",
+        "url": "https://pypi.org/pypi/requests-toolbelt/1.0.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "reuse",
+        "version": "6.3.0",
+        "url": "https://pypi.org/pypi/reuse/6.3.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0",
+        "url": "https://pypi.org/pypi/rich/15.0.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "rich-click",
+        "version": "1.9.9",
+        "url": "https://pypi.org/pypi/rich-click/1.9.9/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "ruamel-yaml",
+        "version": "0.19.1",
+        "url": "https://pypi.org/pypi/ruamel-yaml/0.19.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "semver",
+        "version": "3.2.1",
+        "url": "https://pypi.org/pypi/semver/3.2.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "setuptools",
+        "version": "68.1.2",
+        "url": "https://pypi.org/pypi/setuptools/68.1.2/json",
+        "error": null,
+        "advisories": [
+          {
+            "id": "GHSA-5rjg-fvgr-3xxf",
+            "aliases": [
+              "BIT-setuptools-2025-47273",
+              "CVE-2025-47273",
+              "PYSEC-2025-49"
+            ],
+            "fixed_in": [
+              "78.1.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2025-49",
+            "aliases": [
+              "CVE-2025-47273",
+              "GHSA-5rjg-fvgr-3xxf"
+            ],
+            "fixed_in": [
+              "78.1.1"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-cx63-2mw6-8hw5",
+            "aliases": [
+              "BIT-setuptools-2024-6345",
+              "CVE-2024-6345",
+              "PYSEC-2026-1918"
+            ],
+            "fixed_in": [
+              "70.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1918",
+            "aliases": [
+              "CVE-2024-6345",
+              "GHSA-cx63-2mw6-8hw5"
+            ],
+            "fixed_in": [
+              "70.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-3447",
+            "aliases": [
+              "CVE-2026-59890",
+              "GHSA-h35f-9h28-mq5c"
+            ],
+            "fixed_in": [
+              "83.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-h35f-9h28-mq5c",
+            "aliases": [
+              "BIT-setuptools-2026-59890",
+              "CVE-2026-59890",
+              "PYSEC-2026-3447"
+            ],
+            "fixed_in": [
+              "83.0.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-xmj3-9gf7-h52w",
+            "aliases": [],
+            "fixed_in": [
+              "84.1.0"
+            ],
+            "withdrawn": null
+          }
+        ]
+      },
+      {
+        "name": "setuptools",
+        "version": "84.2.1",
+        "url": "https://pypi.org/pypi/setuptools/84.2.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "six",
+        "version": "1.17.0",
+        "url": "https://pypi.org/pypi/six/1.17.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "tibs",
+        "version": "0.5.7",
+        "url": "https://pypi.org/pypi/tibs/0.5.7/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "tomlkit",
+        "version": "0.15.3",
+        "url": "https://pypi.org/pypi/tomlkit/0.15.3/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1",
+        "url": "https://pypi.org/pypi/tqdm/4.70.1/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5",
+        "url": "https://pypi.org/pypi/truststore/0.10.5/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "url": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "url": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "url": "https://pypi.org/pypi/tzdata/2026.6/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "urllib3",
+        "version": "1.26.20",
+        "url": "https://pypi.org/pypi/urllib3/1.26.20/json",
+        "error": null,
+        "advisories": [
+          {
+            "id": "GHSA-pq67-6m6q-mj2v",
+            "aliases": [
+              "CVE-2025-50181",
+              "PYSEC-2026-1999"
+            ],
+            "fixed_in": [
+              "2.5.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-gm62-xv2j-4w53",
+            "aliases": [
+              "CVE-2025-66418",
+              "PYSEC-2026-1998"
+            ],
+            "fixed_in": [
+              "2.6.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-2xpw-w6gg-jr37",
+            "aliases": [
+              "CVE-2025-66471",
+              "PYSEC-2026-1994"
+            ],
+            "fixed_in": [
+              "2.6.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-38jv-5279-wg99",
+            "aliases": [
+              "CVE-2026-21441",
+              "PYSEC-2026-1996"
+            ],
+            "fixed_in": [
+              "2.6.3"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-qccp-gfcp-xxvc",
+            "aliases": [
+              "CVE-2026-44431",
+              "PYSEC-2026-141"
+            ],
+            "fixed_in": [
+              "2.7.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-141",
+            "aliases": [
+              "CVE-2026-44431",
+              "GHSA-qccp-gfcp-xxvc"
+            ],
+            "fixed_in": [
+              "2.7.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1999",
+            "aliases": [
+              "CVE-2025-50181",
+              "GHSA-pq67-6m6q-mj2v"
+            ],
+            "fixed_in": [
+              "2.5.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1998",
+            "aliases": [
+              "CVE-2025-66418",
+              "GHSA-gm62-xv2j-4w53"
+            ],
+            "fixed_in": [
+              "2.6.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1994",
+            "aliases": [
+              "CVE-2025-66471",
+              "GHSA-2xpw-w6gg-jr37"
+            ],
+            "fixed_in": [
+              "2.6.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-1996",
+            "aliases": [
+              "CVE-2026-21441",
+              "GHSA-38jv-5279-wg99"
+            ],
+            "fixed_in": [
+              "2.6.3"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-8988-9cw3-xx77",
+            "aliases": [
+              "CVE-2026-97687"
+            ],
+            "fixed_in": [
+              "2.8.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "GHSA-vxq7-64xx-v4gw",
+            "aliases": [
+              "CVE-2026-97689"
+            ],
+            "fixed_in": [
+              "2.8.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-4177",
+            "aliases": [
+              "CVE-2026-97689",
+              "GHSA-vxq7-64xx-v4gw"
+            ],
+            "fixed_in": [
+              "2.8.0"
+            ],
+            "withdrawn": null
+          },
+          {
+            "id": "PYSEC-2026-4175",
+            "aliases": [
+              "CVE-2026-97687",
+              "GHSA-8988-9cw3-xx77"
+            ],
+            "fixed_in": [
+              "2.8.0"
+            ],
+            "withdrawn": null
+          }
+        ]
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0",
+        "url": "https://pypi.org/pypi/urllib3/2.8.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "websockets",
+        "version": "17.4",
+        "url": "https://pypi.org/pypi/websockets/17.4/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "west",
+        "version": "1.5.0",
+        "url": "https://pypi.org/pypi/west/1.5.0/json",
+        "error": null,
+        "advisories": []
+      },
+      {
+        "name": "wheel",
+        "version": "0.42.0",
+        "url": "https://pypi.org/pypi/wheel/0.42.0/json",
+        "error": null,
+        "advisories": [
+          {
+            "id": "GHSA-8rrh-rw8j-w5fx",
+            "aliases": [
+              "CVE-2026-24049"
+            ],
+            "fixed_in": [
+              "0.46.2"
+            ],
+            "withdrawn": null
+          }
+        ]
+      },
+      {
+        "name": "wrapt",
+        "version": "1.17.3",
+        "url": "https://pypi.org/pypi/wrapt/1.17.3/json",
+        "error": null,
+        "advisories": []
+      }
+    ],
+    "advisory_metadata": [
+      {
+        "id": "GHSA-2xpw-w6gg-jr37",
+        "url": "https://github.com/advisories/GHSA-2xpw-w6gg-jr37",
+        "cve_id": "CVE-2025-66471",
+        "severity": "high",
+        "published_at": "2025-12-05T18:15:54Z",
+        "title": "urllib3 streaming API improperly handles highly compressed data",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": ">= 1.0, < 2.6.0",
+            "fixed": "2.6.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-38jv-5279-wg99",
+        "url": "https://github.com/advisories/GHSA-38jv-5279-wg99",
+        "cve_id": "CVE-2026-21441",
+        "severity": "high",
+        "published_at": "2026-01-07T19:18:14Z",
+        "title": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": ">= 1.22, < 2.6.3",
+            "fixed": "2.6.3"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-4xh5-x5gv-qwph",
+        "url": "https://github.com/advisories/GHSA-4xh5-x5gv-qwph",
+        "cve_id": "CVE-2025-8869",
+        "severity": "medium",
+        "published_at": "2025-09-24T15:31:14Z",
+        "title": "pip's fallback tar extraction doesn't check symbolic links point to extraction directory",
+        "affected": [
+          {
+            "name": "pip",
+            "versions": "<= 25.2",
+            "fixed": "25.3"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-537c-gmf6-5ccf",
+        "url": "https://github.com/advisories/GHSA-537c-gmf6-5ccf",
+        "cve_id": null,
+        "severity": "high",
+        "published_at": "2026-06-15T20:12:27Z",
+        "title": "Vulnerable OpenSSL included in cryptography wheels",
+        "affected": [
+          {
+            "name": "cryptography",
+            "versions": ">= 0.5.0, < 48.0.1",
+            "fixed": "48.0.1"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-58qw-9mgm-455v",
+        "url": "https://github.com/advisories/GHSA-58qw-9mgm-455v",
+        "cve_id": "CVE-2026-3219",
+        "severity": "medium",
+        "published_at": "2026-04-20T18:31:48Z",
+        "title": "pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files",
+        "affected": [
+          {
+            "name": "pip",
+            "versions": "<= 26.0.1",
+            "fixed": "26.1"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-5rjg-fvgr-3xxf",
+        "url": "https://github.com/advisories/GHSA-5rjg-fvgr-3xxf",
+        "cve_id": "CVE-2025-47273",
+        "severity": "high",
+        "published_at": "2025-05-19T16:52:43Z",
+        "title": "setuptools has a path traversal vulnerability in PackageIndex.download that leads to Arbitrary File Write",
+        "affected": [
+          {
+            "name": "setuptools",
+            "versions": "< 78.1.1",
+            "fixed": "78.1.1"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-6vgw-5pg2-w6jp",
+        "url": "https://github.com/advisories/GHSA-6vgw-5pg2-w6jp",
+        "cve_id": "CVE-2026-1703",
+        "severity": "low",
+        "published_at": "2026-02-02T15:30:34Z",
+        "title": "pip Path Traversal vulnerability",
+        "affected": [
+          {
+            "name": "pip",
+            "versions": "< 26.0",
+            "fixed": "26.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-8988-9cw3-xx77",
+        "url": "https://github.com/advisories/GHSA-8988-9cw3-xx77",
+        "cve_id": "CVE-2026-97687",
+        "severity": "high",
+        "published_at": "2026-09-30T14:46:04Z",
+        "title": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": ">= 1.26.0, < 2.8.0",
+            "fixed": "2.8.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-8rrh-rw8j-w5fx",
+        "url": "https://github.com/advisories/GHSA-8rrh-rw8j-w5fx",
+        "cve_id": "CVE-2026-24049",
+        "severity": "high",
+        "published_at": "2026-01-22T18:02:56Z",
+        "title": "Wheel Affected by Arbitrary File Permission Modification via Path Traversal in wheel unpack",
+        "affected": [
+          {
+            "name": "wheel",
+            "versions": ">= 0.40.0, <= 0.46.1",
+            "fixed": "0.46.2"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-cx63-2mw6-8hw5",
+        "url": "https://github.com/advisories/GHSA-cx63-2mw6-8hw5",
+        "cve_id": "CVE-2024-6345",
+        "severity": "high",
+        "published_at": "2024-07-15T03:30:57Z",
+        "title": "setuptools vulnerable to Command Injection via package URL",
+        "affected": [
+          {
+            "name": "setuptools",
+            "versions": "< 70.0.0",
+            "fixed": "70.0.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-g6cj-pr64-35w5",
+        "url": "https://github.com/advisories/GHSA-g6cj-pr64-35w5",
+        "cve_id": "CVE-2026-69247",
+        "severity": "high",
+        "published_at": "2026-08-03T21:17:00Z",
+        "title": "cryptography: PKCS#7 EnvelopedData decryption exposes a Bleichenbacher oracle through distinguishable errors and timing",
+        "affected": [
+          {
+            "name": "cryptography",
+            "versions": ">= 44.0.0, < 50.0.0",
+            "fixed": "50.0.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-gm62-xv2j-4w53",
+        "url": "https://github.com/advisories/GHSA-gm62-xv2j-4w53",
+        "cve_id": "CVE-2025-66418",
+        "severity": "high",
+        "published_at": "2025-12-05T18:15:19Z",
+        "title": "urllib3 allows an unbounded number of links in the decompression chain",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": ">= 1.24, < 2.6.0",
+            "fixed": "2.6.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-h35f-9h28-mq5c",
+        "url": "https://github.com/advisories/GHSA-h35f-9h28-mq5c",
+        "cve_id": "CVE-2026-59890",
+        "severity": "medium",
+        "published_at": "2026-07-21T19:09:21Z",
+        "title": "setuptools: MANIFEST.in exclusion bypass in sdist via Unicode normalization collision (NFC/NFD) on macOS APFS/HFS+",
+        "affected": [
+          {
+            "name": "setuptools",
+            "versions": "< 83.0.0",
+            "fixed": "83.0.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-jp4c-xjxw-mgf9",
+        "url": "https://github.com/advisories/GHSA-jp4c-xjxw-mgf9",
+        "cve_id": "CVE-2026-6357",
+        "severity": "medium",
+        "published_at": "2026-04-27T15:30:52Z",
+        "title": "pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere",
+        "affected": [
+          {
+            "name": "pip",
+            "versions": "< 26.1",
+            "fixed": "26.1"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-jwv3-5hgf-82ww",
+        "url": "https://github.com/advisories/GHSA-jwv3-5hgf-82ww",
+        "cve_id": "CVE-2026-69249",
+        "severity": "high",
+        "published_at": "2026-08-03T21:26:50Z",
+        "title": "python-cryptography: Duplicate self-signed intermediates can cause exponential path-building",
+        "affected": [
+          {
+            "name": "cryptography",
+            "versions": ">= 42.0.0, < 49.0.0",
+            "fixed": "49.0.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-m2h6-j472-rp4c",
+        "url": "https://github.com/advisories/GHSA-m2h6-j472-rp4c",
+        "cve_id": "CVE-2026-69248",
+        "severity": "medium",
+        "published_at": "2026-08-03T21:26:57Z",
+        "title": "python-cryptography verifier accepts wildcard DNS names allowing escape from permittedSubtrees",
+        "affected": [
+          {
+            "name": "cryptography",
+            "versions": ">= 45.0.0, < 49.0.0",
+            "fixed": "49.0.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-m959-cc7f-wv43",
+        "url": "https://github.com/advisories/GHSA-m959-cc7f-wv43",
+        "cve_id": "CVE-2026-34073",
+        "severity": "low",
+        "published_at": "2026-03-27T19:56:21Z",
+        "title": "cryptography has incomplete DNS name constraint enforcement on peer names",
+        "affected": [
+          {
+            "name": "cryptography",
+            "versions": "< 46.0.6",
+            "fixed": "46.0.6"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-pq67-6m6q-mj2v",
+        "url": "https://github.com/advisories/GHSA-pq67-6m6q-mj2v",
+        "cve_id": "CVE-2025-50181",
+        "severity": "medium",
+        "published_at": "2025-06-18T17:50:00Z",
+        "title": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": "< 2.5.0",
+            "fixed": "2.5.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-qccp-gfcp-xxvc",
+        "url": "https://github.com/advisories/GHSA-qccp-gfcp-xxvc",
+        "cve_id": "CVE-2026-44431",
+        "severity": "high",
+        "published_at": "2026-05-11T14:51:20Z",
+        "title": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": ">= 1.23, < 2.7.0",
+            "fixed": "2.7.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-qwm4-qh6w-59xr",
+        "url": "https://github.com/advisories/GHSA-qwm4-qh6w-59xr",
+        "cve_id": "CVE-2026-13346",
+        "severity": "medium",
+        "published_at": "2026-07-29T21:30:59Z",
+        "title": "pip would incorrectly handle doubly-encoded package URLs from indexes",
+        "affected": [
+          {
+            "name": "pip",
+            "versions": "< 26.2.0",
+            "fixed": "26.2.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-r6ph-v2qm-q3c2",
+        "url": "https://github.com/advisories/GHSA-r6ph-v2qm-q3c2",
+        "cve_id": "CVE-2026-26007",
+        "severity": "high",
+        "published_at": "2026-02-10T21:27:06Z",
+        "title": "cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
+        "affected": [
+          {
+            "name": "cryptography",
+            "versions": "<= 46.0.4",
+            "fixed": "46.0.5"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-vxq7-64xx-v4gw",
+        "url": "https://github.com/advisories/GHSA-vxq7-64xx-v4gw",
+        "cve_id": "CVE-2026-97689",
+        "severity": "high",
+        "published_at": "2026-09-30T14:46:18Z",
+        "title": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+        "affected": [
+          {
+            "name": "urllib3",
+            "versions": ">= 1.10.3, < 2.8.0",
+            "fixed": "2.8.0"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-wf93-45jw-7689",
+        "url": "https://github.com/advisories/GHSA-wf93-45jw-7689",
+        "cve_id": "CVE-2026-8643",
+        "severity": "medium",
+        "published_at": "2026-06-01T18:31:53Z",
+        "title": " pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory",
+        "affected": [
+          {
+            "name": "pip",
+            "versions": "< 26.1.2",
+            "fixed": "26.1.2"
+          }
+        ]
+      },
+      {
+        "id": "GHSA-wj6h-64fc-37mp",
+        "url": "https://github.com/advisories/GHSA-wj6h-64fc-37mp",
+        "cve_id": "CVE-2024-23342",
+        "severity": "high",
+        "published_at": "2024-01-22T21:35:27Z",
+        "title": "Minerva timing attack on P-256 in python-ecdsa",
+        "affected": [
+          {
+            "name": "ecdsa",
+            "versions": ">= 0",
+            "fixed": null
+          }
+        ]
+      },
+      {
+        "id": "GHSA-xmj3-9gf7-h52w",
+        "url": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w",
+        "cve_id": null,
+        "severity": "low",
+        "published_at": "2026-10-23T21:44:11Z",
+        "title": "setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+        "affected": [
+          {
+            "name": "setuptools",
+            "versions": ">= 38.2.2, < 84.1.0",
+            "fixed": "84.1.0"
+          }
+        ]
+      }
+    ]
+  },
+  "remote": {
+    "main": "4db10e24c194e0067cf8d677993f070834979829",
+    "protected": false,
+    "visible_effective_rules": [],
+    "read_admin_protection_http": 403,
+    "review_draft": "https://github.com/X-Gen-Lab/xplat/pull/65",
+    "review_head": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+    "push_runs_for_final": 0,
+    "pr_runs_for_final": 0,
+    "version_release_http": 404
+  },
+  "current_packaging_lock": {
+    "file": "engineering/ci/ci/release-python.txt",
+    "sha256": "5050b9d3b5a4cb62e0517b4c8fab8cf5cccb67fbb228704c96fe2827261a1d28",
+    "tools": [
+      "build==1.0.3",
+      "packaging==26.4",
+      "pip==26.3",
+      "pyproject-hooks==1.2.0",
+      "setuptools==84.2.1",
+      "wheel==0.47.0"
+    ]
+  },
+  "native_disposition": "ESP-IDF 5.4.2 pins cryptography<45 and urllib3<2 and admits ecdsa==0.19.2. The affected packages are host/build dependencies. No project risk acceptance was issued.",
+  "public_distribution": "BLOCKED"
+}

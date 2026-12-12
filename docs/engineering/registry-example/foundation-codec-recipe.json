@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "source": "xplat:components/foundation.codec",
+  "source": "xplat:platform/components/foundation.codec",
   "license": "LicenseRef-XPlat-Internal",
-  "manifest": "components/foundation.codec/component.json",
+  "manifest": "platform/components/foundation.codec/component.json",
   "dependencies": {},
   "files": {
-    "include/xplat_codec.h": "sdk/include/xplat_codec.h"
+    "include/xplat_codec.h": "platform/components/foundation.codec/include/xplat_codec.h"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "source_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "defects": [
+    {
+      "id": "V05-PACKAGING-ROOT",
+      "severity": "P1",
+      "finding": "src 布局下 PEP 517 后端入口和 wheel 平台数据路径失配",
+      "verification": "由同一后端生成 wheel 和 sdist，校验安装后的数据入口与字节一致性",
+      "engineering_state": "VERIFIED"
+    },
+    {
+      "id": "V05-HISTORY-SCOPE-DIGEST",
+      "severity": "P1",
+      "finding": "签名范围历史说明的相对链接迁移改变原摘要",
+      "verification": "原始字节归档到 scope 目录，验证相同摘要并通过资格与历史回放",
+      "engineering_state": "VERIFIED"
+    },
+    {
+      "id": "V05-FROZEN-IR-IDENTITY",
+      "severity": "P1",
+      "finding": "产品 SBOM 仍按旧锁格式与旧插件路径核对",
+      "verification": "按 IR v2 和 Lock v3 读取精确源布局，两套完整资产及 SPDX 一致",
+      "engineering_state": "VERIFIED"
+    },
+    {
+      "id": "V05-TOOL-AND-FIXTURE-PATHS",
+      "severity": "P1",
+      "finding": "迁移后遗留部分编译、执行与仓外测试路径",
+      "verification": "修复目标与工具入口并完成八个源目标、八个安装目标及回归",
+      "engineering_state": "VERIFIED"
+    },
+    {
+      "id": "V05-UPSTREAM-PATH",
+      "severity": "P1",
+      "finding": "本仓路径前缀污染 Nexus 远端锁定条目，HTTPS 返回 404",
+      "verification": "恢复原始锁字节，重新获取三个固定包并实际执行仓外消费者",
+      "engineering_state": "VERIFIED"
+    },
+    {
+      "id": "V05-PROMOTION-QA",
+      "severity": "P2",
+      "finding": "拒绝用例仍以旧版任务 ID 构造缺陷，授权与工件诊断已更新",
+      "verification": "仓外 QA 工具使用冻结候选的任务图；验证缺失签收、旧资格与被修改工件等拒绝",
+      "engineering_state": "VERIFIED"
+    }
+  ]
+}

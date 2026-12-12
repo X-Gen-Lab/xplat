@@ -1,0 +1,156 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "authoritative": [
+    "engineering/governance/iteration.json",
+    "engineering/governance/backlog.json",
+    "engineering/governance/qualification.json"
+  ],
+  "purpose": "仅为 R0–R9 在 M7/M8 下的本地证据索引，不驱动治理状态转换。VERIFIED 仅表示该项限定技术范围。下级依赖 .technical / .local 表示已复验的工程部分，.publish_source 表示待授 GitHub 源码可见范围。",
+  "milestones": {
+    "M0": "REVIEW",
+    "M1": "REVIEW",
+    "M2": "REVIEW",
+    "M3": "REVIEW",
+    "M4": "REVIEW",
+    "M5": "REVIEW",
+    "M6": "REVIEW",
+    "M7": "REVIEW",
+    "M8": "BLOCKED"
+  },
+  "accepted": [],
+  "defects": {
+    "FIXED": 71,
+    "BLOCKED": 3
+  },
+  "unresolved": {
+    "SUP-04": "P1",
+    "SUP-07": "P2",
+    "SUP-05": "P2"
+  },
+  "work_packages": {
+    "R0": {
+      "title": "Candidate Freeze",
+      "milestone": "M7",
+      "observation": "VERIFIED",
+      "depends_on": [],
+      "responsible": "工程负责人",
+      "record": "origin.json",
+      "condition": "原候选与前次审查、当前源码、分发输入及工件身份已分别核验。"
+    },
+    "R1": {
+      "title": "Supply Chain Remediation",
+      "milestone": "M7",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R0"
+      ],
+      "responsible": "DevOps 和风险授权人",
+      "record": "supply-chain.json",
+      "condition": "核准有期风险处置或使用厂商支持的修复并重新全验。"
+    },
+    "R2": {
+      "title": "Remote Engineering Governance",
+      "milestone": "M7",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R0"
+      ],
+      "responsible": "GitHub 管理员",
+      "record": "governance.json",
+      "condition": "批准后部署、真实读回并验证合规与拒绝两条路径。"
+    },
+    "R3": {
+      "title": "Hosted Qualification",
+      "milestone": "M7",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R1",
+        "R2",
+        "R4.publish_source"
+      ],
+      "responsible": "维护者和权利人",
+      "record": "hosted-ci.json",
+      "condition": "取得适用范围授权，受控分支和拟发 main 各自执行同修订验证。"
+    },
+    "R4": {
+      "title": "Distribution Authorization",
+      "milestone": "M7",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R0"
+      ],
+      "responsible": "项目权利人",
+      "record": "authorization.json",
+      "condition": "核实权利链、许可和十一项范围。影响包内容时重新冻结和构建。"
+    },
+    "R5": {
+      "title": "Formal Acceptance",
+      "milestone": "M8",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R6"
+      ],
+      "responsible": "五个签收角色",
+      "record": "acceptance.json",
+      "condition": "绑定最终 main 身份、托管运行、资产摘要和各自原始决定。"
+    },
+    "R6": {
+      "title": "Release Candidate Finalization",
+      "milestone": "M7",
+      "observation": "VERIFIED",
+      "depends_on": [
+        "R0",
+        "R1.technical",
+        "R2.local"
+      ],
+      "responsible": "构建负责人和独立 QA",
+      "record": "asset-inventory.json",
+      "condition": "当前本地技术资产已重验。R3、R4 与 R5 仍约束正式晋级。任何输入变化后按新身份复验。"
+    },
+    "R7": {
+      "title": "Authorized Release",
+      "milestone": "M8",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "responsible": "项目负责人、发行经理",
+      "record": "acceptance.json",
+      "condition": "正式授权后核对 PR、main、标签、草稿、资产、声明并分阶段发布。"
+    },
+    "R8": {
+      "title": "Post-release Verification",
+      "milestone": "M8",
+      "observation": "BLOCKED",
+      "depends_on": [
+        "R7"
+      ],
+      "responsible": "独立 QA",
+      "record": "hosted-ci.json",
+      "condition": "重新公开下载，核对身份、字节和仓外消费，不使用本地副本。"
+    },
+    "R9": {
+      "title": "Long-term Maintenance Handover",
+      "milestone": "M7",
+      "observation": "VERIFIED",
+      "depends_on": [
+        "R6"
+      ],
+      "responsible": "各模块维护者",
+      "record": "qualification.json",
+      "condition": "已形成可复验基线、维护策略、发行和 HIL 交接。无项目方正式接收。"
+    }
+  }
+}

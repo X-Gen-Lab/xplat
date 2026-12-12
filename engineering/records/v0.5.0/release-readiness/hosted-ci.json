@@ -1,0 +1,206 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "state": "BLOCKED",
+  "ref_identity": {
+    "pr_head": null,
+    "pr_merge": null,
+    "push": null,
+    "main": "4db10e24c194e0067cf8d677993f070834979829",
+    "release_tag": null,
+    "unrelated_open_pr": [
+      {
+        "number": 65,
+        "draft": true,
+        "base": "main",
+        "head": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+        "merge": "a38cde1ecf742201ea31bd7a43b0edb71fadbc16"
+      }
+    ]
+  },
+  "exact_sha": {
+    "github_connector": {
+      "pull_request": [],
+      "push": [],
+      "workflow_dispatch": []
+    },
+    "rest": [
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/actions/runs?head_sha=86f0634fdb343198ff4046e556abcd96bb2896a5&event=push",
+        "read_at": "2026-12-12T03:40:35.251063+00:00",
+        "http": 200,
+        "digest": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "total_count": 0,
+        "runs": []
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/actions/runs?head_sha=86f0634fdb343198ff4046e556abcd96bb2896a5&event=pull_request",
+        "read_at": "2026-12-12T03:40:35.403306+00:00",
+        "http": 200,
+        "digest": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "total_count": 0,
+        "runs": []
+      },
+      {
+        "url": "https://api.github.com/repos/X-Gen-Lab/xplat/actions/runs?head_sha=86f0634fdb343198ff4046e556abcd96bb2896a5&event=workflow_dispatch",
+        "read_at": "2026-12-12T03:40:35.432557+00:00",
+        "http": 200,
+        "digest": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+        "response_date": "Sat, 12 Dec 2026 03:40:35 GMT",
+        "total_count": 0,
+        "runs": []
+      }
+    ]
+  },
+  "hosted_runner": null,
+  "physical_host_identity": "unknown",
+  "hosted_assets": null,
+  "historical_job_names_only": {
+    "revision": "0ec6385cc63e63ac491b93bfad8d736032773e41",
+    "rebuild_run": 48744916745,
+    "check_app_id": 15368,
+    "not_qualification": true
+  },
+  "required_jobs": {
+    "ci.yml": [
+      "Host contracts and product package"
+    ],
+    "docs.yml": [
+      "Build searchable docs and check links"
+    ],
+    "upstream-components.yml": [
+      "upstream"
+    ],
+    "reproducibility.yml": [
+      "Compare independent firmware locks and bytes",
+      "first / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+      "first / native / replay (zephyr, zephyr, zephyr-native)",
+      "first / rebuild",
+      "second / native / replay (esp-idf, esp32s3, esp32s3-idf)",
+      "second / native / replay (zephyr, zephyr, zephyr-native)",
+      "second / rebuild"
+    ]
+  },
+  "authorization_workflow": "qualification.yml",
+  "workflows": {
+    "ci.yml": {
+      "sha256": "8f8c176d51baf05afa0762ac81d6259ea9f0a5c122392d6e72c5109477789e17",
+      "events": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "host"
+      ],
+      "shell_steps": 3
+    },
+    "docs.yml": {
+      "sha256": "967975f1dd1a1f70076a1dc7d8947e2e74db2a83075de8e5e6085a6ad0744ee5",
+      "events": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "docs"
+      ],
+      "shell_steps": 2
+    },
+    "native-adapters.yml": {
+      "sha256": "4e328c50e592a8a58006e78b75565f9a2474f960f415de5ebc10817be24e45bf",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "jobs": [
+        "replay"
+      ],
+      "shell_steps": 2
+    },
+    "qualification.yml": {
+      "sha256": "93123188e089e52d29cd06c6108d267ebc5c21907316182d0bcf366159388757",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "qualification"
+      ],
+      "shell_steps": 1
+    },
+    "rebuild-targets.yml": {
+      "sha256": "10674aeb175d0d4bdac738ba39ca0c81331ff7a2f69a1f63512fc9ff1aeb4da9",
+      "events": [
+        "workflow_call"
+      ],
+      "jobs": [
+        "native",
+        "rebuild"
+      ],
+      "shell_steps": 10
+    },
+    "reproducibility.yml": {
+      "sha256": "61b4a525fb7e8a2844a6d64be759b254d3b1f0489dc9f517d3010d72f3692eca",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "first",
+        "second",
+        "compare"
+      ],
+      "shell_steps": 1
+    },
+    "stage-tagged-software.yml": {
+      "sha256": "fbcb10912cbdc63d4b76280a4fb765a5e153de15c64f549335fcb024c3492a9d",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "verify",
+        "stage"
+      ],
+      "shell_steps": 2
+    },
+    "upstream-components.yml": {
+      "sha256": "72111786cfcd650dbb6d5f76b9787e0c3601ca9259aaca8c62b1f1efd8e70915",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "upstream"
+      ],
+      "shell_steps": 2
+    }
+  },
+  "local_lint": {
+    "actionlint": {
+      "browser_download_url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz",
+      "digest": "sha256:8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    },
+    "options": [
+      "-shellcheck=",
+      "-pyflakes="
+    ],
+    "exit_code": 0,
+    "bash_steps": 23,
+    "standalone_bash_scripts": 6
+  },
+  "reason": "候选不在远端。公开 GitHub 分支的源码、文档、回执可见范围尚未获批准。",
+  "recovery": "取得范围授权，推送明确 SHA 至受控 release 分支，分别核验四个技术工作流。PR 合成提交、合并后的 main 和标签指向均独立比对。最终晋级只接受同修订最新 main push、双构建回执及有效规则。",
+  "difference_order": [
+    "Git SHA / tree / source archive",
+    "Ubuntu image, snapshot, installed packages",
+    "CPython / tool binaries / compiler headers / runtimes",
+    "SDK SHA, gitlinks, venv file hashes",
+    "platform.lock / Build IR / model and observations",
+    "archive members / SPDX / SHA256SUMS / builders.json"
+  ]
+}

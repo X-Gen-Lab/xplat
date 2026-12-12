@@ -1,0 +1,127 @@
+{
+  "base": "host/src/xplat_engine/",
+  "notes": "Root agent owns legacy.py, reference.py, reference_resources.py and sdk; executor package initializer is split into process, receipt and registry modules.",
+  "paths": {
+    "__init__.py": [
+      "__init__.py"
+    ],
+    "__main__.py": [
+      "__main__.py"
+    ],
+    "archive_inputs.py": [
+      "model/archive_inputs.py"
+    ],
+    "backends/__init__.py": [
+      "backends/__init__.py",
+      "backends/inputs.py",
+      "backends/registry.py",
+      "plugins/discovery.py",
+      "plugins/identity.py"
+    ],
+    "backends/gnu.py": [
+      "backends/gnu.py"
+    ],
+    "backends/native.py": [
+      "backends/native.py"
+    ],
+    "backends/sdcc.py": [
+      "backends/sdcc.py"
+    ],
+    "build.py": [
+      "build/__init__.py",
+      "build/frozen.py",
+      "build/artifacts.py",
+      "model/build.py",
+      "verification/images.py",
+      "verification/execution.py"
+    ],
+    "cli.py": [
+      "cli/__init__.py",
+      "catalog/inventory.py",
+      "verification/images.py"
+    ],
+    "common.py": [
+      "infrastructure/files.py",
+      "infrastructure/toolchain.py",
+      "verification/attempts.py"
+    ],
+    "device_binding.py": [
+      "resolver/device_binding.py",
+      "model/device_binding.py"
+    ],
+    "devices.py": [
+      "resolver/devices.py"
+    ],
+    "executors/__init__.py": [
+      "verification/executors/__init__.py",
+      "verification/executors/registry.py",
+      "verification/receipts.py",
+      "verification/process.py"
+    ],
+    "fixture.py": [
+      "model/fixture.py",
+      "resolver/fixture.py",
+      "verification/fixture.py"
+    ],
+    "gnu_driver.py": [
+      "backends/gnu_driver.py"
+    ],
+    "hardware.py": [
+      "catalog/hardware.py",
+      "model/hardware.py"
+    ],
+    "link_probes.py": [
+      "verification/executors/probes.py"
+    ],
+    "manifest.py": [
+      "model/manifest.py"
+    ],
+    "notices.py": [
+      "verification/notices.py"
+    ],
+    "paths.py": [
+      "catalog/paths.py"
+    ],
+    "plugin_actions.py": [
+      "plugins/actions.py"
+    ],
+    "plugin_inputs.py": [
+      "plugins/inputs.py"
+    ],
+    "product.py": [
+      "product/__init__.py",
+      "product/manifest.py"
+    ],
+    "registry.py": [
+      "catalog/registry.py",
+      "cli/registry.py"
+    ],
+    "resolver.py": [
+      "resolver/__init__.py",
+      "catalog/modules.py",
+      "model/modules.py",
+      "resolver/capabilities.py"
+    ],
+    "resource_claims.py": [
+      "resolver/resource_claims.py"
+    ],
+    "targets.py": [
+      "catalog/targets.py",
+      "model/targets.py"
+    ],
+    "tool_inputs.py": [
+      "infrastructure/tool_inputs.py"
+    ],
+    "toolchain.py": [
+      "infrastructure/toolchain.py"
+    ],
+    "workspace.py": [
+      "workspace/__init__.py",
+      "cli/workspace.py",
+      "catalog/targets.py"
+    ]
+  },
+  "prefixes": {
+    "executors/": "verification/executors/"
+  }
+}

@@ -1,5 +1,5 @@
 * text=auto eol=lf
-evidence/** -text -whitespace
-packages/cache/** -text -whitespace
+engineering/records/** -text -whitespace
+platform/dependencies/cache/** -text -whitespace
 *.pdf binary
 *.bundle binary

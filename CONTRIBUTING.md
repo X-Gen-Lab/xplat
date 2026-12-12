@@ -8,16 +8,18 @@ documents the original style reference.
 ## Local workflow
 
 Use Linux x86-64, Python 3.10+, GCC, GNU Make, Git and OpenSSL 3.
+Install `jsonschema` with Draft 2020-12 support in the Python environment used for engineering checks
+(`python3-jsonschema` with the system Python on Ubuntu 24.04).
 Select an XP task and create a branch such as `feat/XP-003-host-catalog`.
 In a new clone with no custom hooks, enable `git config core.hooksPath .githooks`.
 When existing hooks are in use, chain the two checked-in hooks through the
 existing hook manager. Run these checks from the repository root.
 
 ```sh
-python3 tools/github_plan.py --preview-file /tmp/xplat-issues.md
-bash tools/check.sh
+python3 engineering/governance/github_plan.py --preview-file /tmp/xplat-issues.md
+bash engineering/ci/check.sh
 git add <changed-paths>
-python3 tools/style.py --staged
+python3 engineering/quality/style.py --staged
 git commit -m 'feat(catalog): validate host capability versions'
 ```
 
@@ -57,4 +59,4 @@ factory identities in the product's authorized storage.
 
 [中文维护入口](docs/engineering/ai-workflow.md) ·
 [仓库架构](docs/engineering/system-design.md) ·
-[任务清单](planning/backlog.json)
+[任务清单](engineering/governance/backlog.json)

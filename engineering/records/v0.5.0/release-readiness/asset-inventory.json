@@ -1,0 +1,260 @@
+{
+  "candidate_commit": "86f0634fdb343198ff4046e556abcd96bb2896a5",
+  "candidate_tree": "258cb079ec9825132b7c527e91adcaa429f2b0d4",
+  "asset_manifest_digest": "dcbee661dee071dd8663c552f880dc937aca2d7d9eebb7e5bd4b8cddfef69d3d",
+  "sha256sums_digest": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+  "manifest_algorithm": "engineering.governance.governance.asset_manifest",
+  "contents_digest": "SHA-256 over compact key-sorted JSON {regular member path: SHA-256} without trailing newline",
+  "common_build_source": "engineering/release/software_release.py --revision 86f0634fdb343198ff4046e556abcd96bb2896a5 --out <new> --native-evidence <two exact model receipts>",
+  "common_build_environment": "supply-chain.json / environment, native, packaging",
+  "build_tools": {
+    "package_lock_sha256": "5050b9d3b5a4cb62e0517b4c8fab8cf5cccb67fbb228704c96fe2827261a1d28",
+    "packages": {
+      "build": "1.0.3",
+      "packaging": "26.4",
+      "pip": "26.3",
+      "pyproject-hooks": "1.2.0",
+      "setuptools": "84.2.1",
+      "wheel": "0.47.0"
+    },
+    "python": "3.12.3",
+    "source_date_epoch": 1797046788,
+    "wheel_umask": "022"
+  },
+  "common_verification": "A/B 独立组装，文件集、名称、字节、长度及 SHA-256 相同。独立成员检查、SPDX 重建及消费记录见 QA。",
+  "assets": [
+    {
+      "name": "qualification.json",
+      "sha256": "6f03c68951cf552a68a0d893c9faf90a94fd29c867c9dcf87158acaa30cf47fc",
+      "size": 1300,
+      "version": "0.5.0",
+      "scope": "仅软件资格，不含实板与生产签发",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "待权利人决定",
+      "verified": "PASS"
+    },
+    {
+      "name": "release-notes.md",
+      "sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e",
+      "size": 1039,
+      "version": "0.5.0",
+      "scope": "冻结的中文发行说明",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "待权利人决定",
+      "verified": "PASS"
+    },
+    {
+      "name": "robot-lab-0.3.1.zip",
+      "sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+      "size": 428590,
+      "version": "0.3.1",
+      "scope": "Robot Lab 0.3.1 四节点与各自的回执和通知",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "FreeRTOS MIT、avr-libc、GCC 与 SDCC 例外及所附通知",
+      "verified": "PASS",
+      "regular_files": 47,
+      "contents_digest": "ba2d537b230e6eaba308f556f8ef093ce5a0b5d9e30961b3b4a0ea48662b9490",
+      "archive_members": 47
+    },
+    {
+      "name": "support-matrix.json",
+      "sha256": "ce774854a163d800a071634d1898985aa821aeaa5c11191ebae6058e281b3eea",
+      "size": 8790,
+      "version": "0.5.0",
+      "scope": "八个实际目标的工具、等级及静态计量",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "待权利人决定",
+      "verified": "PASS"
+    },
+    {
+      "name": "xplat-platform-0.5.0.tar.gz",
+      "sha256": "284e38bc702ea35dfe17b4140b1ea5153d8169ec986dfbeab1db4ba71beb97ef",
+      "size": 2724643,
+      "version": "0.5.0",
+      "scope": "可独立重定位的非 Python 平台数据",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "含 FreeRTOS 原归档和 G474 模型，详见 rights-audit.json 与原通知",
+      "verified": "PASS",
+      "regular_files": 216,
+      "contents_digest": "0040db65229fea9fa7e4ebd4636e30a57dcf89f01ceaeddff0b63b8d5e6692eb",
+      "archive_members": 216
+    },
+    {
+      "name": "xplat-sdk-0.5.0.tar.gz",
+      "sha256": "736a40291d5b4aae3d26b4cf8ab0d1cbf5345ad451e92aa51fd1ca7bbce6eb21",
+      "size": 22621,
+      "version": "0.5.0",
+      "scope": "独立 C SDK、公开头、静态链接及测试入口",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "独立归档无自有授权正文，公开前须确认",
+      "verified": "PASS",
+      "regular_files": 44,
+      "contents_digest": "416ca4411bab75012c3763e8509251410d04000c2e5acd088da48cab7b168c3b",
+      "archive_members": 44
+    },
+    {
+      "name": "xplat-v0.5.0-verification.zip",
+      "sha256": "c670f3208ffb006f66bed7058ba4ed451b6b9cab8d8eb14e830fa0fb47eaa945",
+      "size": 155959,
+      "version": "0.5.0",
+      "scope": "软件资格证明、工具、矩阵、覆盖率及通知",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "所涉第三方通知按各自条款保留",
+      "verified": "PASS",
+      "regular_files": 52,
+      "contents_digest": "6575738e3301e94a85dd430e4d71611057f53f918d7056bc4116c29307c5508f",
+      "archive_members": 52
+    },
+    {
+      "name": "xplat-v0.5.0.spdx.json",
+      "sha256": "245605ff71f80b6150b1cf5df5f320671d2afbbd85588cb6fcaef89a59935369",
+      "size": 908523,
+      "version": "0.5.0",
+      "scope": "SPDX 2.3 软件物料清单",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "清单数据许可 CC0-1.0 不改变被列举的资产许可",
+      "verified": "PASS"
+    },
+    {
+      "name": "xplat_engine-0.5.0-py3-none-any.whl",
+      "sha256": "c989ff057583975563ec237646b648310205cb9a1143e7723f39f004783481bd",
+      "size": 2939808,
+      "version": "0.5.0",
+      "scope": "可安装 Host Engine、CLI 和平台数据",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "含 FreeRTOS 原归档和 G474 模型，详见 rights-audit.json 与原通知",
+      "verified": "PASS",
+      "regular_files": 295,
+      "contents_digest": "0cae56dbd78fd01ee458d1e150b798b1b007ba52aab26f6e0e21fe5d43dad18c",
+      "archive_members": 295
+    },
+    {
+      "name": "xplat_engine-0.5.0.tar.gz",
+      "sha256": "40f1a5ae34eb5cd226f9c14501199d6cdee416664196adbd67f2ced35a0ff9d6",
+      "size": 2829232,
+      "version": "0.5.0",
+      "scope": "Host 与平台分发闭包的 PEP 517 源码包",
+      "license": "XPlat NOASSERTION",
+      "third_party_or_restriction": "含 FreeRTOS 原归档和 G474 模型，详见 rights-audit.json 与原通知",
+      "verified": "PASS",
+      "regular_files": 297,
+      "contents_digest": "d8429297f745a096a92ccb45f0659cea0daaab8cd6085606bb577ac18b525afa",
+      "archive_members": 446
+    }
+  ],
+  "checksums": {
+    "file": "SHA256SUMS",
+    "size": 902,
+    "sha256": "9596371520b3568564d8ea5d1d62aee021fe283b87de27583e7469ff9ef0f5de",
+    "covers": 10,
+    "publisher_signature": null
+  },
+  "matrix": [
+    {
+      "target": "at89s52",
+      "board": "at89s52-xram-ref",
+      "revision": "contract-v1",
+      "profile": "nano",
+      "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502 4.2.0 #13081 (Linux)",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732"
+    },
+    {
+      "target": "avr",
+      "board": "atmega328p-16mhz-ref",
+      "revision": "contract-v1",
+      "profile": "tiny",
+      "compiler": "avr-gcc (GCC) 7.3.0",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085"
+    },
+    {
+      "target": "ch32v203",
+      "board": "ch32v203c8t6-flash-ref",
+      "revision": "cpu-memory-v1",
+      "profile": "tiny",
+      "compiler": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253"
+    },
+    {
+      "target": "esp32s3-idf",
+      "board": "esp32-s3-devkitc-1",
+      "revision": "contract-v1",
+      "profile": "standard",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee"
+    },
+    {
+      "target": "g474-bare",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "profile": "standard",
+      "compiler": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2"
+    },
+    {
+      "target": "g474-freertos",
+      "board": "nucleo-g474re",
+      "revision": "contract-v1",
+      "profile": "standard",
+      "compiler": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc"
+    },
+    {
+      "target": "host",
+      "board": "linux-x86-64",
+      "revision": "contract-v1",
+      "profile": "host",
+      "compiler": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "evidence_level": "host",
+      "support_level": "host-executed",
+      "receipt_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a"
+    },
+    {
+      "target": "zephyr-native",
+      "board": "native-sim-64",
+      "revision": "native-v1",
+      "profile": "standard",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "evidence_level": "model",
+      "support_level": "S2",
+      "receipt_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+    }
+  ],
+  "coverage_files": 15,
+  "spdx": {
+    "schema": "SPDX 2.3",
+    "schema_sha256": "239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b",
+    "schema_validation": "PASS",
+    "regenerated_exactly": true,
+    "packages": 167,
+    "files": 951,
+    "relationships": 1247,
+    "data_license": "CC0-1.0",
+    "sdk_python_coverage": "61 + 41 versions checked in locked native distributions"
+  },
+  "promotion_refusals": {
+    "release": {
+      "exit": 1,
+      "diagnostic": "Release failed: public software distribution authorization BLOCKED"
+    },
+    "verify": {
+      "exit": 1,
+      "diagnostic": "Release failed: public software distribution authorization BLOCKED"
+    },
+    "prior_assets": {
+      "exit": 1,
+      "diagnostic": "Release failed: verification ZIP belongs to another release"
+    }
+  }
+}

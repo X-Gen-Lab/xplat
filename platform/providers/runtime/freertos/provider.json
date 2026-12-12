@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "runtime.freertos",
+  "version": "2.0.0",
+  "sources": [
+    "src/executor.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.core",
+    "contract.io",
+    "contract.time",
+    "contract.device",
+    "contract.execution"
+  ],
+  "requires": {},
+  "provides": {
+    "execution.work": 1,
+    "transport.stream": 1,
+    "time.monotonic": 1,
+    "gpio.activity": 1,
+    "device.uart-line": 1
+  },
+  "abi": {"soc_id": "stm32g474"},
+  "hardware_claims": [
+    {"resource": "uart.USART2"},
+    {"resource": "gpio.PA2"},
+    {"resource": "gpio.PA3"},
+    {"resource": "gpio.PA5"},
+    {"resource": "irq.USART2"},
+    {"resource": "clock.apb1", "frequency_hz": 16000000}
+  ],
+  "uses": [
+    "threads"
+  ]
+}
