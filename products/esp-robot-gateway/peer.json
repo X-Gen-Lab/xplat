@@ -6,6 +6,7 @@
   "application": "robot.peer",
   "manifests": [
     "peer/component.json",
+    "peer/transport.json",
     "gateway/component.json",
     "@xplat/platform/contracts/core/component.json",
     "@xplat/platform/contracts/io/component.json",

@@ -94,6 +94,7 @@ host/src/xplat_engine/build/__init__.py
 host/src/xplat_engine/build/artifacts.py
 host/src/xplat_engine/build/frozen.py
 host/src/xplat_engine/build/idf.py
+host/src/xplat_engine/build/station.py
 host/src/xplat_engine/catalog/__init__.py
 host/src/xplat_engine/catalog/hardware.py
 host/src/xplat_engine/catalog/inventory.py
@@ -106,6 +107,7 @@ host/src/xplat_engine/cli/__init__.py
 host/src/xplat_engine/cli/idf.py
 host/src/xplat_engine/cli/native_sdk.py
 host/src/xplat_engine/cli/registry.py
+host/src/xplat_engine/cli/station.py
 host/src/xplat_engine/cli/workspace.py
 host/src/xplat_engine/infrastructure/__init__.py
 host/src/xplat_engine/infrastructure/files.py
@@ -155,6 +157,7 @@ host/src/xplat_engine/verification/executors/stream_vectors.py
 host/src/xplat_engine/verification/executors/ucsim.py
 host/src/xplat_engine/verification/executors/zephyr_native.py
 host/src/xplat_engine/verification/fixture.py
+host/src/xplat_engine/verification/idf_device.py
 host/src/xplat_engine/verification/images.py
 host/src/xplat_engine/verification/notices.py
 host/src/xplat_engine/verification/process.py
@@ -391,6 +394,9 @@ platform/targets/g474-bare.json
 platform/targets/g474-freertos.json
 platform/targets/host.json
 platform/targets/zephyr-native.json
+products/esp-robot-gateway/compact.json
+products/esp-robot-gateway/compact/component.json
+products/esp-robot-gateway/compact/receive.c
 products/esp-robot-gateway/gateway/component.json
 products/esp-robot-gateway/gateway/contract.c
 products/esp-robot-gateway/gateway/gateway.c
@@ -407,9 +413,12 @@ products/esp-robot-gateway/peer/component.json
 products/esp-robot-gateway/peer/main.c
 products/esp-robot-gateway/peer/transport.c
 products/esp-robot-gateway/peer/transport.h
+products/esp-robot-gateway/peer/transport.json
 products/esp-robot-gateway/product.json
 products/esp-robot-gateway/project.json
 products/esp-robot-gateway/sdkconfig.defaults
+products/esp-robot-gateway/tests/boot_host.py
+products/esp-robot-gateway/tests/compact.py
 products/robot-lab/README.md
 products/robot-lab/product.json
 tests/vectors/link-v1.json
