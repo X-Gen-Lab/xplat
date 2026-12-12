@@ -149,7 +149,7 @@ python3 "$P/tests/acceptance.py" --suite network --suite services --work "$OUT/s
 
 [六成员驱动](tests/product.py)导出指定提交，复制仓外消费者，依次配置、锁定执行、锁定封包、本地和独立核验，再故意改变描述符、摘要及最后成员退出码。它检查失败后的资格撤销，并验证原 ZIP 摘要和发布指针未变。`--positive-only` 供第二侧独立重建使用。
 
-[系统入口](tests/acceptance.py)每项保留原始日志，在 `acceptance.json` 中记录 Git 提交、树、耗时、退出码和日志摘要。它核对独立 S3 工件与包内四个启动文件。按需重复指定 `--suite`，省略时运行全部组别。
+[系统入口](tests/acceptance.py)每项保留原始日志，在 `acceptance.json` 中记录 Git 提交、树、耗时、退出码和日志摘要。它将独立 S3 镜像目录中的完整文件清单和每个文件的 SHA-256 与产品包逐项比对，涵盖固件、锁、资源报告和模型结果。按需重复指定 `--suite`，省略时运行全部组别。
 
 | 组别 | 配置与实际观测 |
 | --- | --- |
