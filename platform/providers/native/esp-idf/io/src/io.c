@@ -56,7 +56,10 @@ esp_err_t xp_idf_io_error(void) {
 
 static int begin(instance* item, const void* binding,
                  esp_err_t (*stop)(instance*)) {
-    if (item->state != UNINITIALIZED && item->state != RELEASED)
+    /* An interrupted unwind still owns its native resources. Require the
+     * owner to resume cleanup before starting any new instances. */
+    if ((latest && latest->state == STOPPING) ||
+        (item->state != UNINITIALIZED && item->state != RELEASED))
         return reject(ESP_ERR_INVALID_STATE);
     *item = (instance){binding, stop, latest, INITIALIZING};
     latest = item;
@@ -155,11 +158,16 @@ static esp_err_t reset_uart_pins(instance* item) {
     return status == ESP_OK ? gpio_reset_pin(b->rx) : status;
 }
 
+static esp_err_t delete_uart(instance* item) {
+    const xp_idf_uart* b = item->binding;
+    return uart_driver_delete(b->selector);
+}
+
 static esp_err_t stop_uart(instance* item) {
     const xp_idf_uart* b = item->binding;
     esp_err_t status = uart_wait_tx_done(b->selector, pdMS_TO_TICKS(100));
     if (status == ESP_OK)
-        status = uart_driver_delete(b->selector);
+        status = delete_uart(item);
     if (status != ESP_OK)
         return status;
     item->stop = reset_uart_pins;
@@ -182,12 +190,15 @@ int xp_idf_uart_init(const xp_idf_uart* b) {
                                   .source_clk = UART_SCLK_DEFAULT};
     esp_err_t status = uart_driver_install(b->selector, 1024, 0, 0, NULL, 0);
     if (status == ESP_OK) {
-        item->stop = stop_uart;
+        /* No pins or outstanding TX belong to this driver until routing. */
+        item->stop = delete_uart;
         status = uart_param_config(b->selector, &config);
     }
-    if (status == ESP_OK)
+    if (status == ESP_OK) {
+        item->stop = stop_uart;
         status = uart_set_pin(b->selector, b->tx, b->rx, UART_PIN_NO_CHANGE,
                               UART_PIN_NO_CHANGE);
+    }
     return complete(item, status);
 }
 
@@ -280,12 +291,15 @@ static esp_err_t reap(spi_slot* slot, uint8_t* rx, size_t capacity,
     if (rx && capacity < bytes)
         return ESP_ERR_INVALID_SIZE;
     spi_transaction_t* result = NULL;
-    esp_err_t status = spi_device_get_trans_result(slot->device, &result,
-                                                   pdMS_TO_TICKS(timeout_ms));
+    /* Zero explicitly polls. Do not turn positive sub-tick waits into polls. */
+    TickType_t wait =
+        ((uint32_t)timeout_ms * configTICK_RATE_HZ + 999u) / 1000u;
+    esp_err_t status = spi_device_get_trans_result(slot->device, &result, wait);
+    if (result == &slot->transfer)
+        slot->pending = false;
     if (status != ESP_OK)
         return status;
-    slot->pending = false;
-    if (result != &slot->transfer)
+    if (slot->pending)
         return ESP_ERR_INVALID_STATE;
     if (rx)
         memcpy(rx, result->rx_data, bytes);
@@ -307,7 +321,9 @@ static esp_err_t stop_spi(instance* item) {
 int xp_idf_spi_init(const xp_idf_spi* b) {
     if (!b || b->selector < SPI2_HOST || b->selector >= SOC_SPI_PERIPH_NUM ||
         !output_pin(b->mosi) || !input_pin(b->miso) || !output_pin(b->sclk) ||
-        !output_pin(b->cs) || !b->frequency_hz || b->frequency_hz > INT_MAX)
+        !output_pin(b->cs) || !b->frequency_hz || b->frequency_hz > INT_MAX ||
+        b->mosi == b->miso || b->mosi == b->sclk || b->mosi == b->cs ||
+        b->miso == b->sclk || b->miso == b->cs || b->sclk == b->cs)
         return reject(ESP_ERR_INVALID_ARG);
     spi_slot* slot = &hosts[b->selector];
     if (!begin(&slot->owner, b, NULL))
