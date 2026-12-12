@@ -1,4 +1,5 @@
 """Native providers must consume the exact source closure and pinned clean SDK."""
+from contextlib import ExitStack
 import json
 import os
 import runpy
@@ -9,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from xplat_engine.backends import native
 from xplat_engine.model.build import check_budget
@@ -137,6 +139,50 @@ class NativeBackendTests(unittest.TestCase):
             effective.write_text('CONFIG_PRINTK=y\nCONFIG_PORT=16\nCONFIG_NAME="bus 1"\n')
             with self.assertRaisesRegex(ValueError, "CONFIG_PRINTK: requested 'n', effective 'y'"):
                 native.check_kconfig(fragment, effective)
+
+    def test_postflight_rechecks_native_configuration_and_tools(self):
+        with tempfile.TemporaryDirectory() as work, ExitStack() as fixed:
+            root = Path(work)
+            stage = root / "stage"
+            project = stage / "native-project"
+            build = stage / "native-build"
+            reply = build / ".cmake/api/v1/reply"
+            reply.mkdir(parents=True)
+            project.mkdir()
+            effective = build / "zephyr/.config"
+            effective.parent.mkdir()
+            effective.write_text("CONFIG_PRINTK=n\n")
+            cmake = root / "cmake"
+            cmake.mkdir()
+            module = cmake / "module.cmake"
+            module.write_text("set(mode 1)\n")
+            (reply / "index-fixture.json").write_text(json.dumps(
+                {"cmake": {"paths": {"root": str(cmake)}}, "reply": {"cmakeFiles-v1": {"jsonFile": "inputs.json"}}}))
+            (reply / "inputs.json").write_text(json.dumps({"inputs": [{"path": str(module)}]}))
+            sdk = root / "sdk"
+            inputs = native.configuration_inputs(build, project, sdk, False)
+            inputs["source_commands_sha256"] = "commands"
+            prepared = native.NativeBuild(build, {}, {}, inputs)
+            tools = {"sdk": sdk, "observed": ToolFiles({}), "include_digests": {}, "runtime_digests": {},
+                     "runtime_paths": set(), "sdk_record": {}, "python": Path(sys.executable), "python_record": {}}
+            for name, result in {
+                "native_config": {"framework": "zephyr", "sdk_commit": "example"},
+                "configured_units": ({}, "commands"), "compiler_include_roots": [], "include_inputs": ({}, set()),
+                "compiler_runtime_inputs": ({}, set()), "sdk_identity": {}, "python_identity": {},
+            }.items():
+                fixed.enter_context(patch.object(native, name, return_value=result))
+            native.verify_inputs({}, stage, prepared, tools, {})
+            for name, path, contents in (("configuration", effective, "CONFIG_PRINTK=y\n"),
+                                         ("cmake_inputs_sha256", module, "set(mode 2)\n")):
+                with self.subTest(name=name):
+                    baseline = path.read_text()
+                    path.write_text(contents)
+                    with self.assertRaisesRegex(ValueError, f"native {name} changed"):
+                        native.verify_inputs({}, stage, prepared, tools, {})
+                    path.write_text(baseline)
+            native.python_identity.return_value = {"python_distributions": {"sensor": "new bytes"}}
+            with self.assertRaisesRegex(ValueError, "native Python dependencies changed"):
+                native.verify_inputs({}, stage, prepared, tools, {})
 
     def test_model_shutdown_failure_invalidates_observations(self):
         handler = ("import signal,sys; signal.signal(signal.SIGTERM, lambda *_: sys.exit(17)); "

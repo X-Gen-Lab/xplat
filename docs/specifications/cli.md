@@ -39,4 +39,4 @@ XPLAT_INPUTS = {
 
 执行器的 `execute(plan, image, platform_root, env)` 返回 JSON 对象。成功需要与计划相符的执行级别、实际观测和明确状态（布尔值 `passed: true` 或进程退出整数 `exit_code: 0`）。两项同时出现时均须成功。模型回执需要真实模型观测，工具摘要和退出状态本身只标识运行。纯宿主退出测试使用 `observed` 中的 `kind: process-exit` 和实际 `exit_code`。预期失败的子用例可在各自观测中记录非零状态。失败、超时、信号终止和解析异常应抛出错误。执行器可提供 `tool_identity(plan, env)` 将工具身份纳入锁。测试期间镜像只读。默认 Host 测试超时为 30 秒，可在相应测试项中用整数 `timeout_seconds` 设置为 1 至 3600 秒。[回执检查](../../host/src/xplat_engine/verification/receipts.py)
 
-测试事务开始即撤销该输出目录的当前资格。失败保留上一代镜像和已发布归档。单镜像 `verify` 校验镜像字节，需要当前成功回执时增加 `--require-test`。同时指定 `--project` 时还核对工程归属及当前文件输入。产品在一次测试中绑定每个成员的本次回执及镜像，封包重验冻结输入并直接使用这些镜像。历史归档以独立可信摘要验证原始记录。实物和生产资格另行核验。[单镜像事务](../../host/src/xplat_engine/build/__init__.py) · [产品验证](../../host/src/xplat_engine/product/__init__.py)
+测试事务开始即撤销该输出目录的当前资格。失败保留上一代镜像和已发布归档。单镜像 `package` 重验冻结输入，使用本次成功测试的镜像与回执。单镜像 `verify` 校验镜像字节。增加 `--require-test` 时还核对当前成功回执、回执记录的工程和实时文件摘要。单镜像和产品封包均保留已验证镜像。产品同时绑定各成员的测试尝试。历史归档以独立可信摘要验证原始记录。实物和生产资格另行核验。[单镜像事务](../../host/src/xplat_engine/build/__init__.py) · [产品验证](../../host/src/xplat_engine/product/__init__.py)

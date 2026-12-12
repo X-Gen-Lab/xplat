@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 from xplat_engine.backends.inputs import check_symbol_dependencies, compiler_inputs as source_inputs
-from xplat_engine.infrastructure.files import require, sha
+from xplat_engine.infrastructure.files import file_hash, require, sha
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import freeze_preprocessed
 
@@ -206,8 +206,9 @@ def prepare(plan, stage, tools, env):
                 raise ValueError(f"undeclared SDCC compiler input: {name} for {source}; check module dependencies")
         output = Path("objects-sdcc") / f"unit{index}.i"
         run_driver(tools["sdcc"], [*flags, "-E", source, "-o", output], stage, env, observed, preprocessor)
-        compiler_inputs["translation/" + source] = freeze_preprocessed(stage / output, tools["include"])
-        prepared.append(output)
+        digest = freeze_preprocessed(stage / output, tools["include"])
+        compiler_inputs["translation/" + source] = digest
+        prepared.append((output, digest))
     # Give the linker relocatable, locked library paths. Its map then names
     # identical inputs in different SDK installations and checkout locations.
     libdir = stage / "sdcc-lib"
@@ -223,11 +224,12 @@ def prepare(plan, stage, tools, env):
 def build(plan, stage, prepared, tools, env):
     objects = []
     symbols = []
-    for key, source in zip(plan["sources"], prepared):
+    for key, (source, digest) in zip(plan["sources"], prepared):
         assembly, obj = source.with_suffix(".asm"), source.with_suffix(".rel")
-        with (stage / source).open("rb") as preprocessed:
-            subprocess.run([tools["sdcc"], "--c1mode", *TARGET_MODE, "--std-c99",
-                            "--opt-code-size", "-o", assembly], stdin=preprocessed, cwd=stage, env=env, check=True)
+        preprocessed = (stage / source).read_bytes()
+        require(sha(preprocessed) == digest, f"SDCC preprocessed input changed: {key}")
+        subprocess.run([tools["sdcc"], "--c1mode", *TARGET_MODE, "--std-c99",
+                        "--opt-code-size", "-o", assembly], input=preprocessed, cwd=stage, env=env, check=True)
         absolute_ram_definitions((stage / assembly).read_text())
         if re.search(rb"(?im)^\s*\.(?:include|incbin)\b", (stage / assembly).read_bytes()):
             raise ValueError("undeclared assembler input in SDCC source")
@@ -256,6 +258,8 @@ def build(plan, stage, prepared, tools, env):
 
 
 def verify_inputs(plan, stage, prepared, tools, env):
+    for name, digest in tools["library_hashes"].items():
+        require(file_hash(stage / "sdcc-lib" / name) == digest, f"staged SDCC runtime changed: {name}")
     tools["observed"].verify()
 
 

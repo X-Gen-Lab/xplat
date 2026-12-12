@@ -1,4 +1,5 @@
 """Delegate a closed source selection to ESP-IDF or Zephyr's native CMake project."""
+from dataclasses import dataclass
 import json
 from importlib import metadata
 import os
@@ -27,6 +28,14 @@ from xplat_engine.model.manifest import fields
 RUNTIME_FILES = ("crt0.o", "crt1.o", "Scrt1.o", "crti.o", "crtn.o", "crtbegin.o", "crtbeginS.o", "crtend.o",
                  "crtendS.o", "libgcc.a", "libgcc_eh.a", "libgcc_s.so", "libstdc++.a", "libstdc++.so",
                  "libc.a", "libc.so", "libc_nonshared.a", "libm.a", "libm.so", "libnosys.a")
+
+
+@dataclass(frozen=True)
+class NativeBuild:
+    directory: Path
+    env: dict
+    units: dict
+    inputs: dict
 
 
 def cmake_string(text):
@@ -200,7 +209,8 @@ def probe(plan, env):
     tools["include_digests"] = record["compiler_include_dirs"] = include_digests
     runtime_digests, tools["runtime_paths"] = compiler_runtime_inputs(config, tools, env)
     tools["runtime_digests"] = record["compiler_runtime_files"] = runtime_digests
-    record.update(python_identity(tools["python"], env))
+    tools["python_record"] = python_identity(tools["python"], env)
+    record.update(tools["python_record"])
     return tools, record
 
 
@@ -319,6 +329,17 @@ def check_kconfig(fragment, effective):
         require(value == actual, f"native Kconfig {name}: requested {value!r}, effective {actual!r}")
 
 
+def configuration_inputs(build_dir, project, sdk, idf):
+    config_file = project / "sdkconfig" if idf else build_dir / "zephyr/.config"
+    inputs = {"configuration": file_hash(config_file),
+              "cmake_inputs_sha256": cmake_inputs(build_dir, project, sdk)}
+    if idf:
+        # IDF embeds its Git description and the selected application version.
+        manifest = json.loads((build_dir / "project_description.json").read_bytes())
+        inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"])
+    return inputs
+
+
 def prepare(plan, stage, tools, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
@@ -363,17 +384,12 @@ def prepare(plan, stage, tools, env):
     (query / "cmakeFiles-v1").touch()
     subprocess.run(args, check=True, env=native)
     units, commands = configured_units(plan, stage, tools, build_dir)
-    config_file = (project / "sdkconfig") if idf else (build_dir / "zephyr/.config")
     if conf:
+        config_file = project / "sdkconfig" if idf else build_dir / "zephyr/.config"
         check_kconfig(stage / conf, config_file)
-    inputs = {"configuration": file_hash(config_file), "source_units": sorted(units.values()),
-              "source_commands_sha256": commands,
-              "cmake_inputs_sha256": cmake_inputs(build_dir, project, tools["sdk"])}
-    if idf:
-        # The IDF embeds its own Git description and an optional Kconfig product version.
-        manifest = json.loads((build_dir / "project_description.json").read_bytes())
-        inputs.update(sdk_version=manifest["git_revision"], application_version=manifest["project_version"])
-    return (build_dir, native, units, commands), inputs
+    inputs = configuration_inputs(build_dir, project, tools["sdk"], idf)
+    inputs.update(source_units=sorted(units.values()), source_commands_sha256=commands)
+    return NativeBuild(build_dir, native, units, inputs), inputs
 
 
 def audit_includes(plan, stage, tools, build_dir, units, env):
@@ -392,18 +408,24 @@ def audit_includes(plan, stage, tools, build_dir, units, env):
 
 
 def verify_inputs(plan, stage, prepared, tools, env):
-    build_dir, _, units, commands = prepared
-    require(configured_units(plan, stage, tools, build_dir) == (units, commands),
+    require(configured_units(plan, stage, tools, prepared.directory) ==
+            (prepared.units, prepared.inputs["source_commands_sha256"]),
             "native compiler commands changed during build")
+    config = native_config(plan)
+    current = configuration_inputs(prepared.directory, stage / "native-project", tools["sdk"],
+                                   config["framework"] == "esp-idf")
+    for name, digest in current.items():
+        require(digest == prepared.inputs[name], f"native {name} changed during build")
     roots = compiler_include_roots(tools, env)
     digests, _ = include_inputs(roots, tools["observed"])
     require(digests == tools["include_digests"], "native compiler header search or contents changed during build")
-    config = native_config(plan)
     runtime_digests, runtime_paths = compiler_runtime_inputs(config, tools, env)
     require((runtime_digests, runtime_paths) == (tools["runtime_digests"], tools["runtime_paths"]),
             "native compiler runtime search or contents changed during build")
     require(sdk_identity(tools["sdk"], config["sdk_commit"], env) == tools["sdk_record"],
             "native SDK identity changed during build")
+    require(python_identity(tools["python"], env) == tools["python_record"],
+            "native Python dependencies changed during build")
     tools["observed"].verify()
 
 
@@ -437,7 +459,7 @@ def idf_images(build_dir, image):
 
 
 def build(plan, stage, prepared, tools, env):
-    build_dir, native, units, _ = prepared
+    build_dir, native, units = prepared.directory, prepared.env, prepared.units
     subprocess.run([tools["cmake"], "--build", build_dir, "--parallel", "4"], env=native, check=True)
     audit_includes(plan, stage, tools, build_dir, units, native)
     check_symbol_dependencies(plan, object_symbols(tools["nm"], units, build_dir, native))

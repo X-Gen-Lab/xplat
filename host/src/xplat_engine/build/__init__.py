@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 from pathlib import Path
 import re
+import shutil
 import tempfile
 
 from xplat_engine.backends.registry import load_backend
@@ -10,13 +11,15 @@ from xplat_engine.build.frozen import engine_fingerprint, read_frozen, stage_pla
 from xplat_engine.infrastructure.files import encoded, inventory, require, sha
 from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.model.build import (
-    GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF, BuildRequest, check_budget,
+    GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
+    BuildRequest, check_budget, verify_input_digests,
 )
 from xplat_engine.model.manifest import read_document
 from xplat_engine.resolver import resolve
 from xplat_engine.verification.attempts import begin_test, complete_test, invalidate_test, revoke_test_outputs
 from xplat_engine.verification.execution import execute_test
 from xplat_engine.verification.executors.registry import load_executor
+from xplat_engine.verification.images import inspect_bundle, tested_image
 
 
 def run(args: BuildRequest, project_path, platform_root):
@@ -41,6 +44,7 @@ def run(args: BuildRequest, project_path, platform_root):
     with output_lock(out), ExitStack() as cleanup:
         proof = out / TEST_PROOF
         attempt = begin_test(proof, project_path) if execute else None
+        qualified = tested_image(out, project_path)[0] if command == "package" else None
         stage = Path(cleanup.enter_context(tempfile.TemporaryDirectory(dir=out)))
         if args.locked or (command != "configure" and (out / "platform.lock").exists()):
             plan, prior = read_frozen(out, args, roots["project"], project_path)
@@ -66,7 +70,7 @@ def run(args: BuildRequest, project_path, platform_root):
         if prior is not None:
             for key, value in header.items():
                 require(prior.get(key) == value, f"composition lock mismatch: {key}")
-        stage_plan(plan, paths, roots, stage, int(env["SOURCE_DATE_EPOCH"]))
+        staged, staged_roots = stage_plan(plan, paths, roots, stage, int(env["SOURCE_DATE_EPOCH"]))
         tools, header["tools"] = backend.probe(plan, env)
         if test_tool_identity is not None:
             header["tools"] = dict(header["tools"], executor=test_tool_identity(plan, env))
@@ -78,7 +82,16 @@ def run(args: BuildRequest, project_path, platform_root):
         require(prior is None or encoded(prior) == lock,
                 "composition lock mismatch: compiler headers or lock contents")
         image = None
-        if command != "configure":
+        if qualified is not None:
+            image = stage / "image"
+            image.mkdir()
+            for member in qualified.iterdir():
+                shutil.copy2(member, image)
+            require(qualified.name == "image-" + sha(encoded(inventory(image))),
+                    "tested generation changed while packaging")
+            package(image, plan["name"])
+            inspect_bundle(image)
+        elif command != "configure":
             image = backend.build(plan, stage, prepared, tools, env)
             require(image == stage / "image" and image.is_dir() and not image.is_symlink() and
                     all(p.is_file() and not p.is_symlink() for p in image.iterdir()),
@@ -99,12 +112,12 @@ def run(args: BuildRequest, project_path, platform_root):
             (image / "build-ir.json").write_bytes(ir_bytes)
             (image / "composition.json").write_bytes(ir_bytes)
             (image / "manifest.json").write_bytes(encoded({"format": IMAGE_FORMAT, "files": inventory(image)}))
-            if command == "package":
-                package(image, plan["name"])
         verify_inputs = getattr(backend, "verify_inputs", None)
         if verify_inputs is not None:
             verify_inputs(plan, stage, prepared, tools, env)
             require(encoded(plan) == ir_bytes, "backend changed the frozen build IR while verifying inputs")
+        verify_input_digests(staged, staged_roots, staged=True)
+        verify_input_digests(plan["inputs"], roots)
         current_lock = out / "platform.lock"
         if not execute and current_lock.is_file() and current_lock.read_bytes() != lock:
             invalidate_test(proof)

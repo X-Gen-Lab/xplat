@@ -7,7 +7,7 @@ import zipfile
 from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, inventory, require, sha
 from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
-    check_budget, input_path, read_json,
+    check_budget, read_json, verify_input_digests,
 )
 from xplat_engine.model.manifest import ProjectError, identifier, read_document
 from xplat_engine.verification.attempts import read_test_proof
@@ -99,12 +99,18 @@ def inspect_output(out, project, platform_root, *, target=None, check_current=Fa
 
 def _is_current(out, image, plan, project, platform_root):
     try:
+        if project is None:
+            proof = read_test_proof(out / TEST_PROOF)
+            project = Path(proof["owner"])
         qualified, _, _ = tested_image(out, project)
-        if project is not None:
-            roots = {"project": project.parent.resolve(), "platform": platform_root.resolve()}
-            for key, digest in plan["inputs"].items():
-                if file_hash(input_path(key, roots)) != digest:
-                    return False
+        roots = {"project": project.parent.resolve(), "platform": platform_root.resolve()}
+        verify_input_digests(plan["inputs"], roots)
+        if qualified == image:
+            return True
+        # A package adds an archive to an otherwise byte-identical tested generation.
+        return (image.parent == out / "generations" and
+                image.name == "image-" + sha(encoded(inventory(image))) and
+                (image / (plan["name"] + ".zip")).is_file() and
+                file_hash(qualified / "manifest.json") == file_hash(image / "manifest.json"))
     except (OSError, ValueError):
         return False
-    return qualified == image

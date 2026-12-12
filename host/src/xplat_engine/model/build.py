@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path, PurePosixPath
 
-from xplat_engine.infrastructure.files import require
+from xplat_engine.infrastructure.files import file_hash, require
 from xplat_engine.model.manifest import unique_keys
 
 
@@ -43,6 +43,14 @@ def input_path(key, roots):
     resolved = root.joinpath(*path.parts[1:]).resolve()
     require(resolved.is_relative_to(root), f"lock input escapes its root: {key}")
     return resolved
+
+
+def verify_input_digests(inputs, roots, *, staged=False):
+    scope = "staged lock input" if staged else "lock input"
+    for key, expected in inputs.items():
+        path = input_path(key, roots)
+        require(path.is_file(), f"missing {scope}: {key}")
+        require(file_hash(path) == expected, f"{scope} digest changed: {key}")
 
 
 def check_budget(plan, usage):

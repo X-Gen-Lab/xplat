@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 
-from xplat_engine.infrastructure.files import require, sha
+from xplat_engine.infrastructure.files import file_hash, require, sha
 from xplat_engine.model.build import IR_FORMAT, LOCK_FORMAT, input_path, read_json
 from xplat_engine.model.manifest import unique_keys
 
@@ -36,10 +36,13 @@ def stage_plan(plan, paths, roots, stage, epoch):
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content.encode("utf-8"))
     staged_roots = {name: stage / name for name in ("project", "platform", "generated", "archive")}
+    staged = {}
     for key in sorted(needed):
         dest = input_path(key, staged_roots)
         require(dest.is_file(), f"missing staged IR input: {key}")
         os.utime(dest, (epoch, epoch))
+        staged[key] = file_hash(dest)
+    return staged, staged_roots
 
 
 def engine_fingerprint():

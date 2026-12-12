@@ -237,6 +237,8 @@ def build(plan, stage, prepared, tools, env):
     for index, source in enumerate(plan["sources"]):
         obj = f"obj/{index}.o"
         dep = f"obj/{index}.as.d"
+        require(file_hash(stage / f"obj/{index}.i") == decisions["translation/" + source],
+                f"GNU preprocessed input changed: {source}")
         command = compile_command(gcc, flags, index)
         actual, _ = trace_driver(command, stage, env, tools["observed"], [("cc1",), ("as",)], execute=True)
         require(actual == decisions["driver/" + source], f"GNU compiler driver command changed for {source}")
@@ -263,6 +265,10 @@ def build(plan, stage, prepared, tools, env):
 
 
 def verify_inputs(plan, stage, prepared, tools, env):
+    _, decisions = prepared
+    for index, source in enumerate(plan["sources"]):
+        require(file_hash(stage / f"obj/{index}.i") == decisions["translation/" + source],
+                f"GNU preprocessed input changed: {source}")
     tools["observed"].verify()
 
 

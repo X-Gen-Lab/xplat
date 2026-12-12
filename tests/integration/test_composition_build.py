@@ -18,7 +18,7 @@ import zipfile
 from xplat_engine import build as backend
 from xplat_engine.model.build import IR_FORMAT
 from xplat_engine.verification.executors import host
-from xplat_engine.verification.images import inspect_bundle
+from xplat_engine.verification.images import inspect_bundle, inspect_output
 from xplat_engine.verification.receipts import validate_report
 
 
@@ -86,10 +86,17 @@ class CompositionBuildTests(unittest.TestCase):
         self.invoke("package", locked=True)
         artifact = current / "app-test.zip"
         contents = artifact.read_bytes()
+        self.assertTrue(inspect_output(self.out, None, ROOT, check_current=True)["test_current"])
+        self.invoke("package", locked=True)
+        self.assertEqual(contents, artifact.read_bytes())
         with zipfile.ZipFile(artifact) as archive:
             self.assertEqual(archive.read("app.elf"), (current / "app.elf").read_bytes())
+            self.assertEqual(archive.read("test-result.json"), (current / "test-result.json").read_bytes())
             self.assertEqual(json.loads(archive.read("composition.json"))["modules"], ["app", "test.check"])
         self.out = self.root / "second output"
+        with self.assertRaisesRegex(ValueError, "no successful current test"):
+            self.invoke("package")
+        self.invoke("test")
         self.invoke("package")
         self.assertEqual(contents, (self.out / "current/app-test.zip").read_bytes())
 
@@ -207,7 +214,10 @@ class CompositionBuildTests(unittest.TestCase):
         original = self.provider.read_bytes()
         self.provider.write_bytes(b"int check(void) { return 23; }")
         self.assertNotEqual(verify("--project", self.project).returncode, 0)
-        self.assertEqual(verify().returncode, 0)  # The output-only check uses the archived inputs.
+        self.assertNotEqual(verify().returncode, 0)
+        offline = subprocess.run(cli[:-1], cwd=self.root, capture_output=True, check=True)
+        self.assertTrue(json.loads(offline.stdout)["verified"])
+        self.assertFalse(json.loads(offline.stdout)["test_current"])
         self.provider.write_bytes(original)
 
         execute = host.execute
@@ -335,6 +345,11 @@ class CompositionBuildTests(unittest.TestCase):
         self.assertEqual((self.out / "platform.lock").read_bytes(), lock)
 
     def test_concurrent_package_and_failed_execution_preserve_complete_generation(self):
+        self.invoke("test")
+        self.invoke("package")
+        current = self.out / "current"
+        previous = current.resolve()
+        contents = (previous / "app-test.zip").read_bytes()
         self.provider.write_text("int check(void) {return 9;}\n")
         self.invoke("configure")
         settings = dict(out_dir=self.out, locked=True, target=None, profile=None)
@@ -344,12 +359,59 @@ class CompositionBuildTests(unittest.TestCase):
                     for command in ("test", "package")}
             with self.assertRaises(subprocess.CalledProcessError):
                 jobs["test"].result()
-            jobs["package"].result()
-        current = self.out / "current"
+            with self.assertRaisesRegex(ValueError, "no successful current test"):
+                jobs["package"].result()
+        self.assertEqual(current.resolve(), previous)
+        self.assertEqual((previous / "app-test.zip").read_bytes(), contents)
+        self.assertFalse(inspect_output(self.out, None, ROOT, check_current=True)["test_current"])
         with zipfile.ZipFile(current / "app-test.zip") as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(archive.read("app.elf"), (current / "app.elf").read_bytes())
-            self.assertEqual(archive.read("platform.lock"), (self.out / "platform.lock").read_bytes())
+            self.assertEqual(archive.read("platform.lock"), (previous / "platform.lock").read_bytes())
+
+    def test_current_verification_checks_the_test_owners_live_sources(self):
+        self.invoke("test")
+        self.assertTrue(inspect_output(self.out, None, ROOT, check_current=True)["test_current"])
+        current = (self.out / "current").resolve()
+        self.provider.write_text("int check(void) {return 9;}\n")
+        self.assertFalse(inspect_output(self.out, None, ROOT, check_current=True)["test_current"])
+        self.assertEqual(inspect_bundle(current)["ir"]["name"], "app-test")
+        with self.assertRaisesRegex(ValueError, "lock input digest changed"):
+            self.invoke("package")
+        self.assertEqual((self.out / "current").resolve(), current)
+
+    def test_locked_build_rejects_changed_preprocessed_input(self):
+        from xplat_engine.backends import gnu
+
+        self.invoke("test")
+        previous = (self.out / "current").resolve()
+        build = gnu.build
+
+        def changed_translation(plan, stage, *args):
+            translated = stage / "obj/1.i"
+            translated.write_bytes(translated.read_bytes().replace(b"return 0", b"return 9"))
+            return build(plan, stage, *args)
+
+        with patch.object(gnu, "build", side_effect=changed_translation):
+            with self.assertRaisesRegex(ValueError, "GNU preprocessed input changed"):
+                self.invoke("build", locked=True)
+        self.assertEqual((self.out / "current").resolve(), previous)
+
+    def test_test_rejects_live_input_change_during_execution(self):
+        self.invoke("test")
+        previous = (self.out / "current").resolve()
+        execute = backend.execute_test
+
+        def changed_source(*args):
+            result = execute(*args)
+            self.provider.write_text("int check(void) {return 9;}\n")
+            return result
+
+        with patch.object(backend, "execute_test", side_effect=changed_source):
+            with self.assertRaisesRegex(ValueError, "lock input digest changed"):
+                self.invoke("test", locked=True)
+        self.assertEqual((self.out / "current").resolve(), previous)
+        self.assertFalse(inspect_output(self.out, None, ROOT, check_current=True)["test_current"])
 
     def test_locked_build_consumes_frozen_ir_without_resolving_again(self):
         self.invoke("configure")
