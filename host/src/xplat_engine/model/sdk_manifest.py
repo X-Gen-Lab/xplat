@@ -65,8 +65,10 @@ def read_catalog(platform=None):
     if platform is None:
         platform = shipped_root()
         # SDK help and listing must still work when a workspace override is stale.
-        if not (platform / CATALOG).is_file() and os.getenv("XPLAT_ROOT"):
-            platform = Path(os.environ["XPLAT_ROOT"]).expanduser().resolve()
+        if os.getenv("XPLAT_ROOT"):
+            selected = Path(os.environ["XPLAT_ROOT"]).expanduser().resolve()
+            if (selected / CATALOG).is_file():
+                platform = selected
     data = read_object(platform / CATALOG)
     schema(data, {"schema", "packages", "releases"}, 1, CATALOG)
     packages = data["packages"]

@@ -1,7 +1,10 @@
 """Install pinned source SDKs or prepared native runtimes and verify their identities."""
 import argparse
+import os
 from pathlib import Path
 
+from xplat_engine.catalog.paths import platform_root
+from xplat_engine.model.sdk_manifest import CATALOG
 from xplat_engine.infrastructure.files import encoded
 from xplat_engine.workspace.native_sdk import inspect, install, list_sdks
 
@@ -21,6 +24,9 @@ def main(argv):
     verify = actions.add_parser("verify", aliases=["inspect"], help="verify installed SDK and toolchain identities")
     verify.add_argument("name", help="exact SDK ID@version")
     args = parser.parse_args(argv)
+    if args.action != "list" or (os.getenv("XPLAT_ROOT") and
+                                 (Path(os.environ["XPLAT_ROOT"]).expanduser() / CATALOG).is_file()):
+        platform_root()
     if args.action == "list":
         result = list_sdks()
     elif args.action == "install":

@@ -12,7 +12,49 @@
 
 运行 `xplat sdk list` 查看固定版本、官方来源及本机注册状态。`absent` 表示未注册，`invalid` 会附上登记损坏、路径漂移或必要文件缺失的错误，`registered` 表示登记可读且存在运行目录。该命令不会启动工具，实际环境复核使用 `sdk inspect`。目标清单的 framework 与 sdk_commit 共同选择版本。ESP-IDF 适配器核对 SDK 的正式目标列表、CMake 主处理器工具前缀、tools.json 推荐版本、GNU 目标元组、C 与 C++ 的 ABI 以及最终 ELF。S2 和 S3 的 ULP 工具不会替换主处理器编译器。
 
-## 联网收集与离线还原
+## STM32Cube 源码安装
+
+[平台 SDK 清单](../../platform/dependencies/sdk/releases.json)为每个发行版记录官方提交、兼容 Part 和依赖图。
+Cube 组合包的 Device、HAL 与 LL 来自对应 ST 发布提交中的 Git 子模块，CMSIS Core 独立锁定为 Arm CMSIS 5.9.0。
+同一个 Core 归档由六个系列共用。G4 的来源可对照 [ST 的子模块记录](https://github.com/STMicroelectronics/STM32CubeG4/tree/d11b194a9f05d1b143d154771f3dbc282c8052a5/Drivers) 和 [Arm 的 Core](https://github.com/ARM-software/CMSIS_5/tree/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/CMSIS/Core)。
+
+| SDK | 适用 Part | CMSIS Device | HAL 与 LL |
+|---|---|---|---|
+| stm32cube-g0@1.6.3 | STM32G071RBT6 | 1.4.5 | 1.4.7 |
+| stm32cube-f1@1.8.7 | STM32F103RBT6 | 4.3.5 | 1.1.10 |
+| stm32cube-f4@1.29.0 | STM32F407VGT6 | 2.6.12 | 1.8.6 |
+| stm32cube-g4@1.6.3 | STM32G474RET6 | 1.2.6 | 1.2.7 |
+| stm32cube-h7@1.13.1 | STM32H743ZIT6 | 1.10.8 | 1.11.7 |
+| stm32cube-u5@1.9.0 | STM32U575ZIT6Q | 1.4.3 | 1.6.3 |
+
+使用明确的版本号。首次联网安装需要 curl。将缓存复制到离线环境后，用相同版本的 XPlat 重新注册。
+
+```sh
+export SDK_WORK="$(mktemp -d)"
+export XPLAT_SDK_HOME="$SDK_WORK/online"
+xplat sdk install stm32cube-g4@1.6.3 --cache "$SDK_WORK/archives"
+xplat sdk verify stm32cube-g4@1.6.3
+
+export XPLAT_SDK_HOME="$SDK_WORK/offline"
+xplat sdk install stm32cube-g4@1.6.3 --cache "$SDK_WORK/archives" --offline
+xplat sdk verify stm32cube-g4@1.6.3
+```
+
+每次安装按归档 SHA-256 取包，只展开清单选定的目录和许可文件。每次使用重算组件内所有文件的相对路径及内容摘要，
+与清单中的树摘要比对。两个位置的安装身份 `sha256` 应相同，`root` 和 `location_sha256` 随机器而异。
+`sdk verify` 与旧拼写 `sdk inspect` 调用同一个复验入口。未声明的文件、缺失上游许可、链接文件以及内容漂移都会失败。
+安装成功只表示源码来源和内容已核验。交叉编译器身份、实际选中的源码和头文件仍要通过目标构建锁和工件检查。
+
+若缓存损坏，先保留原登记，用同一命令加 `--repair` 联网重新下载损坏的归档。
+已准备好正确缓存时也可用 `--offline --repair` 重建安装。修复先写新目录，所有检查成功才替换本地登记。
+旧目录可能正被其他构建使用，因此保留在原处。恢复之前发布的固件时，使用该固件的 XPlat 修订和相应的 SDK 清单。
+更新版本需增加带完整提交、归档摘要、提取范围、许可和树摘要的新清单项，验证新组合，重新配置目标并审核构建锁变化。
+
+源码包只记录获取与校验方法。使用 ST 和 Arm 核心代码的下游产品需保留对应许可与归属，实际再分发仍由产品权利人审核。
+CMSIS Core 和 Device 的上游许可文件为 Apache-2.0，HAL 和 LL 的上游许可文件为 BSD-3-Clause。
+`sdk verify` 的每个组件都含对应文件名、SHA-256 和来源。
+
+## 原生运行时的联网收集与离线还原
 
 在对应发行的仓库根目录运行以下命令。这里把恢复材料与 SDK 注册目录分开。请在使用 CLI 的每个终端设置相同的绝对路径。
 
@@ -22,7 +64,7 @@ export XPLAT_SDK_HOME="$SDK_WORK/registry"
 python3 -I engineering/ci/ci/prepare-idf55.py fetch --cache "$SDK_WORK/cache55"
 ```
 
-`fetch` 以[发行清单](../../host/src/xplat_engine/model/native_sdk.py)中的 SHA-256 核验 ESP-IDF ZIP 和官方约束，用 ZIP 内的工具清单核验两套编译器、两套 QEMU、两套 GDB、OpenOCD 与 ROM ELF。Python 依赖来自[构建工具锁](../../engineering/ci/ci/wheel-build-python312-ubuntu24.txt)、[基础输入锁](../../engineering/ci/ci/esp-idf-python312-ubuntu24.txt)和[5.5 增量锁](../../engineering/ci/ci/esp-idf55-extra-python312-linux.txt)。保留整个缓存、这三份锁、同版本工具脚本和 XPlat 安装包，转移到离线主机后重新设置上述变量。
+`fetch` 以[发行清单](../../platform/dependencies/sdk/releases.json)中的 SHA-256 核验 ESP-IDF ZIP 和官方约束，用 ZIP 内的工具清单核验两套编译器、两套 QEMU、两套 GDB、OpenOCD 与 ROM ELF。Python 依赖来自[构建工具锁](../../engineering/ci/ci/wheel-build-python312-ubuntu24.txt)、[基础输入锁](../../engineering/ci/ci/esp-idf-python312-ubuntu24.txt)和[5.5 增量锁](../../engineering/ci/ci/esp-idf55-extra-python312-linux.txt)。保留整个缓存、这三份锁、同版本工具脚本和 XPlat 安装包，转移到离线主机后重新设置上述变量。
 
 ```sh
 PIP_NO_INDEX=1 python3 -I engineering/ci/ci/prepare-idf55.py restore \
