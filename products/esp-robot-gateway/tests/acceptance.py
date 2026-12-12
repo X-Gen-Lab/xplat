@@ -132,8 +132,8 @@ def main():
         check(digest(args.archive) == args.sha256, "unexpected six-member ZIP digest")
         with ZipFile(args.archive) as product:
             files = json.loads(product.read("inventory.json"))["images"]["gateway-app"]
-            for name in ("app.bin", "app.elf", "partition-table.bin", "bootloader.bin"):
-                check(files[name] == digest(args.s3 / name), f"S3 evidence and product differ at {name}")
+            actual = {path.name: digest(path) for path in args.s3.iterdir() if path.is_file()}
+            check("app.bin" in files and files == actual, "S3 evidence and product inventories differ")
         evidence["product_sha256"] = args.sha256
         evidence["s3_bin_sha256"] = files["app.bin"]
         run("joint", sys.executable, HERE / "joint.py", "--archive", args.archive, "--sha256", args.sha256, *model)

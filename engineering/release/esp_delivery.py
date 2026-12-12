@@ -246,6 +246,13 @@ def gateway_archive(side, version):
     return side / "product/verified" / f"esp-robot-gateway-{version}.zip"
 
 
+def check_shared_image(key, inventory, matrix):
+    # Both shared consumers are packaged from the exact same projects as
+    # their matrix rows. Compare the whole set, including lock and receipts.
+    if key in ("gateway-app", "linux-observer"):
+        require(inventory == matrix, f"{key}: product and shared matrix differ")
+
+
 def verify_product_source(src, package, matrix):
     members = read_zip(package.read_bytes())
     descriptor = ROOT / PROJECTS["gateway"] / "product.json"
@@ -261,10 +268,8 @@ def verify_product_source(src, package, matrix):
         require(document(members[f"images/{key}/build-ir.json"]) == ir and
                 document(members[f"images/{key}/platform.lock"])["engine"] == engine_fingerprint(),
                 f"{key}: product member differs from frozen inputs")
-        if key == "gateway-app":
-            for name in ("app.elf", "app.bin", "bootloader.bin", "partition-table.bin", "link.map", "sdkconfig"):
-                require(inventory[key][name] == matrix["images"][row["target"]]["files"][name],
-                        f"product and shared matrix differ: {name}")
+        shared = matrix["images"].get(row["target"], {})
+        check_shared_image(key, inventory[key], shared.get("files"))
 
 
 def collect(src, first, second):

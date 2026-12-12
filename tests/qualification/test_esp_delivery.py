@@ -6,7 +6,7 @@ import unittest
 from engineering.release.esp_consumers import normalized_map, runtime_marker
 from engineering.release.esp_matrix import check_flash_settings
 from engineering.release.esp_delivery import (
-    archive, check_attempts, cold_builds, distinct_outputs, firmware_members, read_zip, sha, targets,
+    archive, check_attempts, check_shared_image, cold_builds, distinct_outputs, firmware_members, read_zip, sha, targets,
 )
 
 
@@ -15,6 +15,15 @@ class ESPDelivery(unittest.TestCase):
         work = TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.base = Path(work.name)
+
+    def test_product_matches_the_complete_shared_image_inventory(self):
+        for name in ("gateway-app", "linux-observer"):
+            image = {"platform.lock": "control", "resources.json": "original", "manifest.json": "reviewed"}
+            check_shared_image(name, image, dict(image))
+            for drift in (None, {"manifest.json": "reviewed"}, dict(image, extra="new"),
+                          {**image, "resources.json": "stale"}):
+                with self.assertRaisesRegex(ValueError, "product and shared matrix differ"):
+                    check_shared_image(name, image, drift)
 
     def test_identical_root_is_not_a_second_build(self):
         with self.assertRaisesRegex(ValueError, "independent directories"):
