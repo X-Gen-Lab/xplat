@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "7c97744c3159b8302c019c47343f32ca486c8c2f",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh check)",
+      "observed": "从冻结提交冷检出，复读工程入口、历史基线及阶段记录，逐一核对工作包提交祖先关系。Ubuntu 24.04 隔离根文件系统全检返回 0，发现并执行 511、7、62 项，含历史回归。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "sdk_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh bootstrap) && (cd $LAB/qf-7c97744c && bash run.sh negative) && (cd $LAB/qf-7c97744c && bash run.sh native)",
+      "observed": "无网络命名空间中对 6 份 STM32Cube 安装及 verify。破坏 G4 缓存或丢失头文件被拒，缺档修复保留登记，补齐后迁移到新目录并恢复原身份。Zephyr 4.2.0 与 ESP-IDF 5.5.6 均实际核验和构建。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "cube_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh matrix) && (cd $LAB/qf-7c97744c && bash run.sh native)",
+      "observed": "14 场景均有 CMSIS 启动、HAL 和 LL GPIO 及 C++ 来源。仓外 CMake 自主管理 Cube 的构建消费通过，Zephyr 原生 g474-zephyr 构建和 verify 通过，未将 Zephyr 链接计为模型执行。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "hardware_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh bootstrap) && (cd $LAB/qf-7c97744c && bash run.sh negative) && (cd $LAB/qf-7c97744c && bash run.sh check)",
+      "observed": "6 款芯片的官方头文件和 DFP 对账均无差异。GPIO、DMA 通道和请求、IRQ 优先级及复用、频率、定时器、触发关系和安全域冲突均被拒，原始工程解析恢复。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "memory_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh matrix) && (cd $LAB/qf-7c97744c && bash run.sh negative) && (cd $LAB/qf-7c97744c && bash run.sh audit)",
+      "observed": "14 个 ELF 的栈顶与复位向量、MAP、HEX 行校验和及二进制范围一致。偏移向量 0x08008000。H743 分区 AXI 52 字节、SRAM1 32 字节，四个 SRAM 独立测得 42。缓存对齐、物理别名及栈堆检查通过，DTCM 与 DMA1、重叠、越界和不对齐用例被拒。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "runtime_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh second) && (cd $LAB/qf-7c97744c/cold-A && ../../run-engine unshare -n python3 -u ../callback.py)",
+      "observed": "五个 QEMU 核型探针均输出 SCHEDULED，涵盖静态队列、互斥、信号、重入与时基。G071、G474、H743 的 FreeRTOS 模型均读到 4。G474 独立注入回调失败，计数仅 1，基准测试和验证被拒，恢复后回到 4 且 ELF 一致。裸机、协作调度回归通过。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "device_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh check) && (cd $LAB/qf-7c97744c && bash run.sh second)",
+      "observed": "6 系列串口均已实编，G474 的 Renode 观测为串口 6 步、边沿与捕获及 SPI/I2C 8 步、RTC 错误路径与单调时间、空闲和看门狗 5 步。GPIO 生命周期与重入恢复在 Host 检查。无外部总线器件与实物时序结论。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "control_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh check) && (cd $LAB/qf-7c97744c && bash run.sh second)",
+      "observed": "实编 G474 采样和 PWM，模型不提供 ADC 校准完成事件，初始化失败保护位图 63。FDCAN、暂存区分别测得 3 步，F407 bxCAN 已链接。Host 验证双轴故障锁存、重连和 Flash 写擦失败。未驱动电机或断电。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "family_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh matrix) && (cd $LAB/qf-7c97744c && bash run.sh second) && (cd $LAB/qf-7c97744c && bash run.sh audit)",
+      "observed": "G071RB、F103RB、F407VG、G474RE、H743ZI、U575ZI 共 12 目标，另有 offset、split-ram。GNU Arm 10.3.1 编译链接及 ELF/MAP/BIN/HEX 核验。8 例 Renode，F103、F407、U575 的 6 例仅构建。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "tools_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh negative) && (cd $LAB/qf-7c97744c && bash run.sh second)",
+      "observed": "自编 57 步公开 CLI 试验全部符合预期，含 38 次预期拒绝。17 个编译单元热重建全部命中，单项缓存损坏和 C++ 内容变化分别只重编 1 个单元。旧证据、误配探针、输入漂移和损坏镜像被拒，恢复后 ELF 与基线一致。全部探针仅导出计划。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "product_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh native) && (cd $LAB/qf-7c97744c/cold-A && ../../run-engine unshare -n python3 -u ../fleet.py) && (cd $LAB/qf-7c97744c && bash run.sh audit)",
+      "observed": "6 节点独立编译及测试，包括 Host、S3 QEMU、四个 STM32 Renode。重连与隔离覆盖 Host 场景，左右控制器独立开发签封、验签和损坏拒绝通过。72 个 ZIP 成员通过校验，修改载荷及错误归档摘要分别被拒，恢复后 verify 通过。归档与另一侧逐字节相同。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "review_qa",
+      "command": "(cd $LAB/qf-7c97744c && bash run.sh negative) && (cd $LAB/qf-7c97744c/cold-A && ../../run-engine unshare -n python3 ../qa05.py) && (cd $LAB/qf-7c97744c && bash run.sh check)",
+      "observed": "按同一冻结提交复验 QA-01 至 QA-05，未再发生。缺失 ABI 或探针、字段类型错误及布尔 schema 均返回 1 且无异常堆栈，恢复后解析与原始输入一致。核对 10 项审查发现及其回归，15 项台账均已关闭，未发现未处置的 P0、P1 或 P2。",
+      "evidence": "engineering/records/v0.7.0/qa-05-retest.json",
+      "sha256": "bd1c8009691d63cc46d3ca5a9e814ee2ef188bccb86dc709e70f280ad0a95390"
+    },
+    {
+      "criterion": "qualification_qa",
+      "command": "(cd \"$LAB\" && bash qa-suite/prepare.sh 7c97744c3159b8302c019c47343f32ca486c8c2f) && (cd $LAB/qf-7c97744c && bash run.sh audit)",
+      "observed": "独立冷目录 A 的源码、全新 wheel、sdist 重建安装和删除内置资料后的外置平台包，以及冷目录 B 的 6 个 SDK 作业，五套报告和 134 项文件一致。核对 wheel 代码数据 669 项，外置平台包 558 项。两次锁定环境打包的 3 个归档逐字节一致。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    },
+    {
+      "criterion": "candidate_qa",
+      "command": "(cd $LAB/qf-7c97744c/cold-A && ../../run-engine unshare -n python3 -u ../assets.py rc-A) && (cd $LAB/qf-7c97744c/cold-A && ../../run-engine unshare -n python3 -u ../assets.py rc-B)",
+      "observed": "独立审查员已确认相同修订及两侧清单。本人逐字节比对两侧 13 件、重建源码快照、安装 C SDK，核对 1455 项源码、400 项文档、25 项锁与归因、68 个 SPDX 包和 88 条关系、产品、许可证与发行说明。SHA256SUMS 摘要 fe7f8dc13aaacebf59426e52f1bb41d9c87303537d0a221a6efbd869f146eac8。结论仅限内部软件候选。 独立同修订 qa-final.json 的 SHA-256 为 82a31769820038abc626811be3bde38930fb93dbef5858236f518c3f53ab200e。",
+      "evidence": "engineering/records/v0.7.0/qa.json",
+      "sha256": "98937e44190ccf24cad5b192bafaa382cbbc8fd9e365d08d6c6037884895f009"
+    }
+  ]
+}
