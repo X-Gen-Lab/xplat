@@ -1,0 +1,76 @@
+# 安装、锁定和核验原生 SDK
+
+以下流程面向 Linux x86-64。先按[安装说明](../../README.md)安装与源码同版本的 XPlat wheel。源码检出中的 `python3 xplat.py` 和安装后的 `xplat` 使用同一入口。准备工具需要 CPython 3.12、venv、Git、curl、unzip、GNU tar、xz、gzip 和基础编译工具。Zephyr 的 native_sim 还使用宿主 GCC、G++ 和 Make。工具归档和已解压的 SDK 需要数 GB 的独立磁盘空间。
+
+## 选择版本
+
+|注册名|SDK 提交|项目目标|
+|---|---|---|
+|esp-idf@5.4.2|`f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0`|`esp32s3-idf`|
+|esp-idf@5.5.6|`880a203ae603d08a94d06aa01e0d6761958e5e9e`|`esp32-idf`、`esp32s2-idf`、`esp32s3-idf55`、`esp32c2-idf`、`esp32c3-idf`、`esp32c5-idf`、`esp32c6-idf`、`esp32h2-idf`、`esp32p4-idf`|
+|zephyr@4.2.0|`413b789deb391d3a37d06b463288a5fe765ee57e`|`zephyr-native`|
+
+运行 `xplat sdk list` 查看目录、固定版本、官方来源及本机注册状态。目标清单的 framework 与 sdk_commit 共同选择版本。ESP-IDF 适配器核对 SDK 的正式目标列表、CMake 主处理器工具前缀、tools.json 推荐版本、GNU 目标元组、C 与 C++ 的 ABI 以及最终 ELF。S2 和 S3 的 ULP 工具不会替换主处理器编译器。
+
+## 联网收集与离线还原
+
+在对应发行的仓库根目录运行以下命令。这里把恢复材料与 SDK 注册目录分开。请在使用 CLI 的每个终端设置相同的绝对路径。
+
+```sh
+export SDK_WORK="$PWD/build/native-work"
+export XPLAT_SDK_HOME="$SDK_WORK/registry"
+python3 -I engineering/ci/ci/prepare-idf55.py fetch --cache "$SDK_WORK/cache55"
+```
+
+`fetch` 以[发行清单](../../host/src/xplat_engine/model/native_sdk.py)中的 SHA-256 核验 ESP-IDF ZIP 和官方约束，用 ZIP 内的工具清单核验两套编译器、两套 QEMU、两套 GDB、OpenOCD 与 ROM ELF。Python 依赖来自[构建工具锁](../../engineering/ci/ci/wheel-build-python312-ubuntu24.txt)、[基础输入锁](../../engineering/ci/ci/esp-idf-python312-ubuntu24.txt)和[5.5 增量锁](../../engineering/ci/ci/esp-idf55-extra-python312-linux.txt)。保留整个缓存、这三份锁、同版本工具脚本和 XPlat 安装包，转移到离线主机后重新设置上述变量。
+
+```sh
+PIP_NO_INDEX=1 python3 -I engineering/ci/ci/prepare-idf55.py restore \
+    --cache "$SDK_WORK/cache55" --runtime "$SDK_WORK/idf55"
+xplat sdk install esp-idf@5.5.6 --from "$SDK_WORK/idf55" --in-place
+xplat sdk inspect esp-idf@5.5.6 > "$SDK_WORK/verified-idf55.json"
+xplat doctor --target esp32c3-idf
+```
+
+`restore` 要求一个新目录。缺失归档或摘要不符时会拒绝解压。隔离的构建环境从本地输入生成 wheel，在目标 venv 中验证完整包集合、`pip check` 与官方 SDK 核心依赖。保留 `wheel-sha256.json` 和 `python-inputs.txt` 以便比对冷重建。官方约束文件的上游 URL 可以变化，缓存已核验的字节可避免这种变化导致恢复失败。遇到摘要变化需先审阅新输入，再更新固定清单。
+
+在联网准备主机上，可并行维护另外两个各自独立的基线环境。
+
+```sh
+bash engineering/ci/ci/native-environment.sh esp-idf "$SDK_WORK/idf54"
+bash engineering/ci/ci/native-environment.sh zephyr "$SDK_WORK/zephyr42"
+xplat sdk install esp-idf@5.4.2 --from "$SDK_WORK/idf54" --in-place
+xplat sdk install zephyr@4.2.0 --from "$SDK_WORK/zephyr42" --in-place
+xplat sdk inspect esp-idf@5.4.2
+xplat sdk inspect zephyr@4.2.0
+xplat sdk list
+```
+
+旧基线准备脚本的 Python 归档锁对应 Ubuntu 24.04 与 CPython 3.12.16，其他环境可解析出不同依赖。离线使用时保留已验证的准备目录，含 Git 元数据、子模块、venv、工具及约束文件。在相同宿主条件下可用 `sdk install --from` 从准备目录复制到独立注册目录。Python 解释器仍然依赖宿主，同机路径迁移与跨系统移植的条件不同。
+
+## 注册与复核的边界
+
+- `--from` 只接受受信任的本地准备目录，安装会实际启动其中的 Python 和工具。默认复制到注册目录，`--in-place` 直接引用原位置，需长期保留原目录。安装使用独占锁，所有验证完成后原子发布记录。同一注册目录拒绝覆盖同名版本，要试验另一个运行环境可另设 `XPLAT_SDK_HOME`。
+- 显式设置 `XPLAT_SDK_HOME` 后，缺少目标版本就报错。未设置时默认读取 `$XDG_DATA_HOME/xplat/sdks`，未设 XDG 时读取 `~/.local/share/xplat/sdks`。仅在默认目录没有对应版本时，允许使用显式激活的供应商环境。
+- `sdk inspect` 重算 Git 提交、工作树、子模块、主仓 Git tar 摘要、编译器和宿主依赖、Python 包文件、已安装的官方辅助工具版本及相关 ROM。注册中的官方 ZIP 和工具包 SHA-256 是来源约束，实际本地安装身份由观测文件与探测结果生成。检查注册记录与清洁源码需要读取大量文件。安装记录含本地路径，公开前检查内容。
+- 许可字段保留 SDK 许可、工具清单的声明、Python 包元数据中的表达式、分类及许可文件名。空字段表示上游未提供相应声明。分发前仍需审查第三方文件与许可范围。
+- 两份固定官方约束在 Python 3.12 下都将 cryptography、ecdsa、urllib3 分别限制在 44.0.3、0.19.2 和 1.26.20 及以下。当前锁取这些上限。升级到 IDF 5.5.6 仍受同一约束，已知依赖风险继续保留，隔离构建环境并限制输入来源。升级须重新验证上游兼容性和供应链审计。
+
+## 从空目录创建 ESP-IDF 工程
+
+下列命令在仓外执行，保留前面的注册路径。模板包含可移植链路帧业务、C 与 C++ 编译单元，默认目标为 ESP32-C3。
+
+```sh
+xplat init instrument --template esp-idf
+cd instrument
+xplat resolve --target esp32c3-idf --output resolved.json
+xplat configure --target esp32c3-idf
+xplat build --target esp32c3-idf --locked
+xplat test --target esp32c3-idf --locked
+xplat verify --target esp32c3-idf --require-test
+xplat package --target esp32c3-idf --locked
+```
+
+检查 `build/esp32c3-idf/platform.lock`、`build-ir.json` 和 `current/` 下的产物。原生配置记录固定的 `SOURCE_DATE_EPOCH=315532800`，锁定构建禁止 IDF Component Manager 联网解析，复核配置和实际编译、链接输入。切换目标时对新目标再次执行 configure。变更工具、依赖、目标、板配置或工程后先复核差异，再更新锁。
+
+ESP32、ESP32-C3 与 ESP32-S3 的 QEMU 执行会核对机器和 ROM、启动固件并观察控制台业务输出。模型结果只覆盖对应的模拟行为。其他目标可执行 configure 和锁定 build，例如 `esp32p4-idf`。缺少执行器时 test 会拒绝，不能取得要求测试证据的交付包。注册、构建、模型观测和实板验收分别记录。

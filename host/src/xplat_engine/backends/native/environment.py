@@ -1,6 +1,7 @@
 """Identify the checked-out SDK and Python environment used by native builds."""
 from importlib import metadata
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -53,7 +54,8 @@ def native_env(config, stage, tools, env):
                       IDF_PYTHON_ENV_PATH=str(tools["python"].parent.parent))
         result["IDF_TOOLS_PATH"] = str(tools["idf_tools_path"])
         if "rom_elfs" in tools:
-            result["ESP_ROM_ELF_DIR"] = str(tools["rom_elfs"])
+            # gen_gdbinit.py concatenates the ROM filename directly, as specified by tools.json.
+            result["ESP_ROM_ELF_DIR"] = str(tools["rom_elfs"]) + os.sep
     else:
         result.update(ZEPHYR_BASE=str(tools["sdk"]), ZEPHYR_TOOLCHAIN_VARIANT="host")
     return result

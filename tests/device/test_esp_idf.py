@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from xplat_engine.backends.native import configured_units
+from xplat_engine.backends.native import configured_units, native_env
 from xplat_engine.backends.native.esp_idf import check_elf, target_toolchain, validate_isa
 
 
@@ -15,6 +15,13 @@ class EspIdfSelectionTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.build = self.root / "native-build"
         self.build.mkdir()
+
+    def test_rom_symbols_use_sdk_directory_separator_contract(self):
+        tools = {"sdk": self.root / "sdk", "idf_tools_path": self.root / "tools",
+                 "python": self.root / "venv/bin/python", "rom_elfs": self.root / "roms"}
+        env = native_env({"framework": "esp-idf", "board": "esp32c3"}, self.root, tools, {})
+        name = "esp32c3_rev0_rom.elf"
+        self.assertEqual(Path(env["ESP_ROM_ELF_DIR"] + name), tools["rom_elfs"] / name)
 
     def test_cmake_main_processor_wins_over_ulp_and_rejects_preview(self):
         tools = self.root / "tools"
