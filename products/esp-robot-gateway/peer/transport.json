@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.submit",
+  "version": "1.0.0",
+  "sources": [
+    "transport.c"
+  ],
+  "headers": [
+    "transport.h"
+  ],
+  "dependencies": [
+    "robot.gateway"
+  ],
+  "requires": {},
+  "provides": {},
+  "uses": [],
+  "abi": {
+    "architecture_id": "x86-64"
+  }
+}

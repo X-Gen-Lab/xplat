@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "name": "robot-compact",
+  "target": "host",
+  "profile": "host",
+  "application": "robot.compact",
+  "manifests": [
+    "compact/component.json",
+    "peer/transport.json",
+    "gateway/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/components/foundation.codec/component.json",
+    "vendor/nexus.algorithms.crc/module.json",
+    "vendor/xlink.compact/module.json",
+    "@xplat/platform/contracts/service/crc16/component.json",
+    "@xplat/platform/providers/service/checksum/nexus-crc/provider.json",
+    "@xplat/platform/providers/service/xlink-velocity/provider.json"
+  ],
+  "providers": {
+    "checksum.crc16": "crc.nexus",
+    "protocol.velocity.compact": "velocity.xlink"
+  }
+}
