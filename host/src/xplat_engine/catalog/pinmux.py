@@ -15,10 +15,13 @@ def check_matrix(soc, die_pins, where):
     matrix = soc.get("gpio_matrix")
     if matrix is None:
         return
-    fields(matrix, ("function", "input_only", "strapping", "io"), (), where + " GPIO matrix")
+    fields(matrix, ("function", "input_only", "strapping", "io"), ("usb_serial_jtag",), where + " GPIO matrix")
     integer(matrix["function"], 0, 65535, where + " GPIO matrix function")
     for key in ("input_only", "strapping"):
         _pins(matrix[key], die_pins, where + " " + key)
+    if "usb_serial_jtag" in matrix:
+        pair = _pins(matrix["usb_serial_jtag"], die_pins, where + " USB serial/JTAG")
+        require(len(pair) == 2, f"{where}: expected USB DM and DP pins")
     port = matrix["io"]
     fields(port, ("provider", "contract", "clock"), (), where + " GPIO contract")
     name(port["provider"], where)

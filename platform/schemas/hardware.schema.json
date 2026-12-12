@@ -479,6 +479,7 @@
             "function": {"type": "integer", "minimum": 0, "maximum": 65535},
             "input_only": {"$ref": "#/$defs/pads"},
             "strapping": {"$ref": "#/$defs/pads"},
+            "usb_serial_jtag": {"$ref": "#/$defs/pads", "minItems": 2, "maxItems": 2},
             "io": {
               "type": "object", "additionalProperties": false,
               "required": ["clock", "provider", "contract"],

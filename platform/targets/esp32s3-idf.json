@@ -18,11 +18,6 @@
       "esp_common"
     ]
   },
-  "hardware_claims": [
-    {"resource": "uart.UART0"},
-    {"resource": "gpio.GPIO43"},
-    {"resource": "gpio.GPIO44"}
-  ],
   "files": {
     "kconfig": "@xplat/platform/providers/native/esp-idf/sdkconfig.defaults"
   },

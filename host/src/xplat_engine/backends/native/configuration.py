@@ -77,6 +77,34 @@ def merged_defaults(plan, stage):
     return result
 
 
+def check_idf_console(hardware, selected):
+    board = hardware.get("board", {})
+    if "console" not in board:
+        return
+    soc = hardware["soc"]
+    route = board["routes"][board["console"]]
+    instance = route["instance"]
+    where = f"{board['id']}@{board['revision']} console {instance}"
+    custom = selected.get("CONFIG_ESP_CONSOLE_UART_CUSTOM") == "y"
+    number = selected.get("CONFIG_ESP_CONSOLE_UART_NUM")
+    require(selected.get("CONFIG_ESP_CONSOLE_UART") == "y"
+            and (custom or selected.get("CONFIG_ESP_CONSOLE_UART_DEFAULT") == "y")
+            and number == soc["peripherals"][instance]["selector"],
+            f"{where} conflicts with CONFIG_ESP_CONSOLE_UART_NUM={number!r}")
+    # Both the bootloader and app resolve -1 to UART0's direct IO MUX pad.
+    default = soc["peripherals"]["uart.UART0"]["pinmux"]
+    for signal, pin in route["pins"].items():
+        symbol = f"CONFIG_ESP_CONSOLE_UART_{signal.upper()}_GPIO"
+        actual = selected.get(symbol) if custom else -1
+        matches = pin in default[signal] if actual == -1 else actual == soc["pins"][pin]
+        require(matches, f"{where} needs {pin}, effective {symbol}={actual!r}")
+    if selected.get("CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG") == "y":
+        pads = soc["gpio_matrix"].get("usb_serial_jtag")
+        require(pads, f"{where}: secondary USB console has no declared pins")
+        for pin in pads:
+            require(pin in hardware.get("reserved", {}), f"{where}: secondary USB console needs reserved {pin}")
+
+
 def check_idf_config(plan, stage, menu):
     """Use the SDK's actual symbol tree, including disabled dependencies."""
     known = set()
@@ -91,6 +119,7 @@ def check_idf_config(plan, stage, menu):
         require(key in known, f"unknown Kconfig symbol for selected SDK and components: {key}")
         actual = selected.get(key, "n")
         require(actual == value, f"native Kconfig {key}: requested {value!r}, effective {actual!r}")
+    check_idf_console(plan.get("hardware", {}), selected)
     storage = plan.get("hardware", {}).get("storage", {})
     if "flash_bytes" in storage:
         require(selected.get("CONFIG_ESPTOOLPY_FLASHSIZE") == f'"{storage["flash_bytes"] // 1048576}MB"',

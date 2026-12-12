@@ -56,6 +56,7 @@
     "function": 1,
     "input_only": [],
     "strapping": ["gpio.GPIO4", "gpio.GPIO5", "gpio.GPIO8", "gpio.GPIO9", "gpio.GPIO15"],
+    "usb_serial_jtag": ["gpio.GPIO12", "gpio.GPIO13"],
     "io": {"clock": "apb", "provider": "esp-idf.io", "contract": "device.idf-gpio@1"}
   },
   "interrupts": {"irq.UART0": 43, "irq.UART1": 44, "irq.I2C0": 50, "irq.SPI2": 72, "irq.LEDC": 45},

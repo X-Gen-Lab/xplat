@@ -80,6 +80,7 @@
     "function": 1,
     "input_only": [],
     "strapping": ["gpio.GPIO34", "gpio.GPIO35", "gpio.GPIO36", "gpio.GPIO37", "gpio.GPIO38"],
+    "usb_serial_jtag": ["gpio.GPIO24", "gpio.GPIO25"],
     "io": {"clock": "apb", "provider": "esp-idf.io", "contract": "device.idf-gpio@1"}
   },
   "interrupts": {
