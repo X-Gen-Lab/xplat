@@ -5,7 +5,7 @@ import re
 from xplat_engine.model.hardware import require
 from xplat_engine.model.manifest import fields, strings
 from xplat_engine.model.native_sdk import source_sdk
-from xplat_engine.resolver.cortex_layout import partition_layout, linker_script
+from xplat_engine.resolver.cortex_layout import partition_layout, linker_script, staging_header
 
 
 def _cube_selection(spec, requests):
@@ -39,6 +39,7 @@ def _cube_modules(spec, root, family, generated):
     generated[f"generated/{family}_hal_conf.h"] = config
     generated["generated/xplat_cube.h"] = f'#pragma once\n#include "{family}_hal.h"\n' + "".join(
         f'#include "{family}_ll_{module}.h"\n' for module in sorted(ll))
+    generated["generated/xplat_cube.h"] += "int xp_cube_poll_ready(void);\n"
     sources = [f"hal/Src/{family}_hal.c"]
     for kind, modules in (("hal", hal), ("ll", ll)):
         for module in sorted(modules):
@@ -72,6 +73,9 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     if "linker" not in support:
         generated[layout_key] = linker_script(layout, hardware["memory"])
         support["linker"] = layout_key
+        staging = staging_header(layout, hardware["memory"]["flash"]["origin"])
+        if staging:
+            generated["generated/xplat_staging.h"] = staging
     sources = [f"device/Source/Templates/gcc/startup_{device.lower()}.s",
                f"device/Source/Templates/system_{family}.c"]
     selected = _cube_selection(spec, requests)

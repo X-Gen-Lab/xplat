@@ -12,6 +12,10 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t priority) {
     uwTickPrio = priority;
     return HAL_OK;
 }
+int xp_kernel_tick_paused(void) {
+    return paused != 0;
+}
+
 void HAL_SuspendTick(void) {
     paused = 1;
 }

@@ -44,11 +44,11 @@ static int consume(void* context, uint32_t now) {
     vSemaphoreDelete(event);
     vSemaphoreDelete(lock);
     vQueueDelete(mailbox);
-    if (calls == 1 && HAL_GetTick() == 10)
+    if (calls == 1 && xp_kernel_tick_paused() == 0 && HAL_GetTick() == 10)
         HAL_SuspendTick();
-    else if (calls == 2 && HAL_GetTick() == 10)
+    else if (calls == 2 && xp_kernel_tick_paused() == 1 && HAL_GetTick() == 10)
         HAL_ResumeTick();
-    else if (calls == 3 && HAL_GetTick() == 20)
+    else if (calls == 3 && xp_kernel_tick_paused() == 0 && HAL_GetTick() == 20)
         report(0);
     else
         report(3);

@@ -22,6 +22,23 @@ void SysTick_Handler(void) {
 }
 #endif
 
+/* HAL timeouts need an active, unmasked millisecond interrupt. */
+int xp_cube_poll_ready(void) {
+    if (__get_IPSR() || __get_PRIMASK())
+        return 0;
+#if !defined(__ARM_ARCH_6M__)
+    if (__get_BASEPRI() || __get_FAULTMASK())
+        return 0;
+#endif
+#ifdef USE_FREERTOS
+    extern int xp_kernel_tick_paused(void);
+    if (xp_kernel_tick_paused())
+        return 0;
+#endif
+    unsigned enabled = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_TICKINT_Msk;
+    return (SysTick->CTRL & enabled) == enabled;
+}
+
 static volatile int return_code;
 
 static void stop(int status) {

@@ -42,6 +42,19 @@ def partition_layout(request, image, hardware, default_ram):
                 alignment=hardware["core"]["capabilities"].get("cache_line_bytes", 4))
 
 
+def staging_header(layout, flash_origin):
+    """Expose a disjoint staging region only to a separately linked image."""
+    part = layout["partitions"].get("staging")
+    if part is None or layout["origin"] == flash_origin + part["offset"]:
+        return None
+    return f"""#pragma once
+#define XPLAT_STAGING_BASE {flash_origin + part['offset']}u
+#define XPLAT_STAGING_BYTES {part['size']}u
+#define XPLAT_ACTIVE_BASE {layout['origin']}u
+#define XPLAT_ACTIVE_BYTES {layout['size']}u
+"""
+
+
 def linker_script(layout, memory):
     ram = memory[layout["ram"]]
     dma = memory[layout["dma_bank"]]
