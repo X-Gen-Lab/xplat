@@ -23,6 +23,7 @@ from xplat_engine.infrastructure.files import (
 )
 from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT
 from xplat_engine.product.manifest import _manifest_path, declared_product_id, load_product
+from xplat_engine.verification.images import inspect_members
 from xplat_engine.verification.receipts import validate_report
 from xplat_engine.verification.notices import validate_image_notices
 
@@ -134,13 +135,15 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                 image_lock = json.loads(archive.read(f"images/{key}/platform.lock"))
                 _require(image_lock.get("plan_sha256") == config["ir_sha256"], f"{key}: lock is not bound to this IR")
                 version = plan.get("format"), image_lock.get("format")
-                if not issuing and version == HISTORICAL_IMAGE_FORMATS:
+                historical = not issuing and version == HISTORICAL_IMAGE_FORMATS
+                if historical:
                     validate_report(observation.get("report"), require_status=current, historical=True)
                 else:
                     _require(current and lock["format"] == PRODUCT_LOCK and version == (IR_FORMAT, LOCK_FORMAT),
                              f"{key}: unsupported image and product evidence formats")
                     _require(isinstance(plan.get("inputs"), dict) and image_lock.get("inputs") == plan["inputs"],
                              f"{key}: inconsistent frozen inputs")
+                    inspect_members(lambda name: archive.read(f"images/{key}/{name}"), inventory_files=files)
                     validate_report(observation.get("report"), require_status=True, plan=plan)
                 _require(observation["inputs"] == _image_identity(files) and
                          observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
@@ -152,7 +155,8 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                     _require(name == Path(name).name and name not in {".", ".."}, f"unexpected file name: {name}")
                     entry = "images/" + key + "/" + name
                     expected.add(entry)
-                    _require(_digest(archive.read(entry)) == sha, f"{entry}: digest mismatch")
+                    if historical:
+                        _require(_digest(archive.read(entry)) == sha, f"{entry}: digest mismatch")
                 if current:
                     report_bytes = archive.read(f"images/{key}/test-result.json")
                     manifest = json.loads(archive.read(f"images/{key}/manifest.json"))

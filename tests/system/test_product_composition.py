@@ -125,6 +125,64 @@ class ProductCompositionTests(unittest.TestCase):
             self.act("configure")
         self.assertEqual(before, archive.read_bytes())
 
+    def test_detached_verification_rejects_incomplete_producer_output_even_with_matching_hashes(self):
+        from xplat_engine.model.build import GENERATED_METADATA
+
+        self.spec["images"] = self.spec["images"][1:]
+        self.write()
+        self.act("test")
+        archive = self.act("package", locked=True)
+        with zipfile.ZipFile(archive) as bundle:
+            original = {name: bundle.read(name) for name in bundle.namelist()}
+
+        def digest(data):
+            return hashlib.sha256(data).hexdigest()
+
+        prefix = "images/sensor/"
+        for case, error in (("payload", "no payload"), ("resources", "incomplete"),
+                            ("manifest", "unrecognized"), ("composition", "IR digest"),
+                            ("measurement", "expected an object"), ("budget", "exceeds budget")):
+            with self.subTest(case=case):
+                members = original.copy()
+                inventory = json.loads(members["inventory.json"])
+                manifest = json.loads(members[prefix + "manifest.json"])
+                if case == "payload":
+                    for name in manifest["files"].keys() - GENERATED_METADATA:
+                        del members[prefix + name]
+                elif case == "resources":
+                    del members[prefix + "resources.json"]
+                elif case == "manifest":
+                    manifest["format"] = "unrecognized"
+                elif case == "composition":
+                    members[prefix + "composition.json"] = b"{}"
+                elif case == "measurement":
+                    members[prefix + "resources.json"] = b"[]"
+                else:
+                    plan = json.loads(members[prefix + "build-ir.json"])
+                    plan["budget"] = {"flash_bytes": 1}
+                    ir = product.canonical_json(plan)
+                    members[prefix + "build-ir.json"] = members[prefix + "composition.json"] = ir
+                    lock = json.loads(members[prefix + "platform.lock"])
+                    lock["plan_sha256"] = digest(ir)
+                    members[prefix + "platform.lock"] = product.canonical_json(lock)
+                    members[prefix + "resources.json"] = b'{"flash_bytes":2}'
+                    top = json.loads(members["product.lock"])
+                    top["images"][0].update(ir_sha256=digest(ir), lock_sha256=digest(members[prefix + "platform.lock"]))
+                    members["product.lock"] = product.canonical_json(top)
+                    inventory["lock_sha256"] = digest(members["product.lock"])
+                manifest["files"] = {k: digest(members[prefix + k]) for k in manifest["files"] if prefix + k in members}
+                members[prefix + "manifest.json"] = product.canonical_json(manifest)
+                files = {**manifest["files"], "manifest.json": digest(members[prefix + "manifest.json"])}
+                inventory["images"]["sensor"] = files
+                inventory["verification"]["sensor"]["inputs"] = product._image_identity(files)
+                members["inventory.json"] = product.canonical_json(inventory)
+                sample = self.root / f"{case}.zip"
+                with zipfile.ZipFile(sample, "w") as revised:
+                    for name, data in members.items():
+                        revised.writestr(name, data)
+                with self.assertRaisesRegex(ValueError, error):
+                    self.act("verify", archive=sample, expected_sha256=digest(sample.read_bytes()))
+
     def test_packaging_requires_latest_success_and_keeps_previous_release_verifiable(self):
         project = self.root / "consumer"
         shutil.copytree(ROOT / "examples/composition", project)
