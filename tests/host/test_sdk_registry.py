@@ -99,6 +99,21 @@ class SdkRegistryTests(unittest.TestCase):
         self.assertFalse(runtime.exists())
 
 
+    def test_native_recovery_needs_exact_pins_before_creating_runtime(self):
+        cache = self.work / "offline"
+        cache.mkdir()
+        runtime = self.work / "runtime"
+        cli = ROOT / "engineering/ci/ci/prepare-idf55.py"
+        for name in RELEASES:
+            if "sha256" in RELEASES[name]:
+                (cache / Path(RELEASES[name]["source"]).name).write_bytes(b"incomplete SDK archive")
+            with self.subTest(name=name):
+                result = subprocess.run([sys.executable, "-I", cli, "restore", "--sdk", name, "--cache", cache,
+                                         "--runtime", runtime], cwd=self.work, text=True, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("missing or changed offline SDK input", result.stderr)
+                self.assertFalse(runtime.exists())
+
     def test_interrupted_restore_releases_only_the_new_destination(self):
         runtime = self.work / "fresh"
         restore = runpy.run_path(str(ROOT / "engineering/ci/ci/prepare-idf55.py"))["restore"]
