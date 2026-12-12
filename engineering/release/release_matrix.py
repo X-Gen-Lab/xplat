@@ -81,6 +81,8 @@ def validate_native_records(target, row, records, revision, source, *, legacy=Fa
     required = {*RECORDS, "app.elf", "link.map", "composition.json", "manifest.json"}
     if target == "esp32s3-idf":
         required.update(("app.bin", "partition-table.bin", "bootloader.bin", "flasher_args.json"))
+        if not legacy:
+            required.update(("flash-plan.json", "sdkconfig"))
     require(files.keys() == required, f"{target}: incomplete native image inventory")
     require(set(records) == set(RECORDS) and all(sha256(raw).hexdigest() == files[k] for k, raw in records.items()),
             f"{target}: native record digest mismatch")

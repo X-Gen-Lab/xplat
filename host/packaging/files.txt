@@ -115,6 +115,7 @@ host/src/xplat_engine/model/archive_inputs.py
 host/src/xplat_engine/model/build.py
 host/src/xplat_engine/model/device_binding.py
 host/src/xplat_engine/model/fixture.py
+host/src/xplat_engine/model/flash.py
 host/src/xplat_engine/model/hardware.py
 host/src/xplat_engine/model/manifest.py
 host/src/xplat_engine/model/modules.py
@@ -176,6 +177,10 @@ platform/components/adapters/link-v1/src/link_packet.c
 platform/components/adapters/link-v1/src/xplat_link.c
 platform/components/adapters/link-v1/tests/link_contracts.c
 platform/components/adapters/link-v1/tests/test_packet_api.c
+platform/components/connectivity/component.json
+platform/components/connectivity/include/xp_connection.h
+platform/components/connectivity/src/connection.c
+platform/components/connectivity/tests/lifecycle.c
 platform/components/foundation.codec/component.json
 platform/components/foundation.codec/include/xplat_codec.h
 platform/components/foundation.codec/tests/codec_test.c
@@ -327,6 +332,9 @@ platform/providers/device/stm32g4-uart/src/uart.c
 platform/providers/native/esp-idf/io/include/xp_idf_io.h
 platform/providers/native/esp-idf/io/provider.json
 platform/providers/native/esp-idf/io/src/io.c
+platform/providers/native/esp-idf/ota/include/xp_idf_ota.h
+platform/providers/native/esp-idf/ota/provider.json
+platform/providers/native/esp-idf/ota/src/ota.c
 platform/providers/native/esp-idf/runtime/include/xp_idf_runtime.h
 platform/providers/native/esp-idf/runtime/provider.json
 platform/providers/native/esp-idf/runtime/src/execution.c
@@ -354,6 +362,9 @@ platform/providers/service/checksum/nexus-crc/provider.json
 platform/providers/service/checksum/nexus-crc/src/crc16.c
 platform/providers/service/checksum/nibble/provider.json
 platform/providers/service/checksum/nibble/src/crc16.c
+platform/providers/service/esp-network/include/xp_idf_network.h
+platform/providers/service/esp-network/provider.json
+platform/providers/service/esp-network/src/network.c
 platform/providers/service/xlink-velocity/include/xplat_velocity.h
 platform/providers/service/xlink-velocity/provider.json
 platform/providers/service/xlink-velocity/src/velocity.c
@@ -377,6 +388,15 @@ platform/targets/g474-bare.json
 platform/targets/g474-freertos.json
 platform/targets/host.json
 platform/targets/zephyr-native.json
+products/esp-robot-gateway/gateway/component.json
+products/esp-robot-gateway/gateway/contract.c
+products/esp-robot-gateway/gateway/gateway.c
+products/esp-robot-gateway/gateway/gateway.h
+products/esp-robot-gateway/idf/component.json
+products/esp-robot-gateway/idf/main.c
+products/esp-robot-gateway/partitions.csv
+products/esp-robot-gateway/project.json
+products/esp-robot-gateway/sdkconfig.defaults
 products/robot-lab/README.md
 products/robot-lab/product.json
 tests/vectors/link-v1.json

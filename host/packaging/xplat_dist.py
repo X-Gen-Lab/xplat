@@ -12,7 +12,7 @@ INVENTORY = "host/packaging/files.txt"
 WHEEL_METADATA_INPUTS = ("VERSION", INVENTORY, "host/packaging/README.md", "host/packaging/sdk-README.md")
 BUILD_FILES = ("pyproject.toml", "setup.py", "README.md", "xplat.py", "host/packaging/xplat_dist.py", *WHEEL_METADATA_INPUTS)
 SOURCE_ROOTS = (
-    "host/src/xplat_engine", "platform", "licenses", "products/robot-lab",
+    "host/src/xplat_engine", "platform", "licenses", "products/robot-lab", "products/esp-robot-gateway",
     "examples/8051", "examples/communication", "examples/composition",
     "examples/ecosystem", "examples/getting-started",
     "examples/hardware/dual-uart", "examples/hardware/pin-output",
