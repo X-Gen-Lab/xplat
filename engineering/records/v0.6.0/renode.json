@@ -1,0 +1,21 @@
+{
+  "defect": "V06-RENODE",
+  "developer_elapsed_seconds": [
+    53.09,
+    33.797,
+    27.644
+  ],
+  "evidence_sha256": "60eecbd618808fc78420683c7342b2257e9c7897510dd31a69991b7ad3c5a0ab",
+  "independent_assembly_exits": [
+    1,
+    0,
+    0
+  ],
+  "initial_discovery_error": "首次单项命令未设 PYTHONPATH，未载入 Host 引擎。补齐源码路径后正常发现。",
+  "limitation": "只确认此工作负载和调度方案的复测结果。未宣称任意并发度下的实时保证。",
+  "source": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "technical_scope": "保留原用例和 60 秒超时。限制高负载编译的 CPU 亲和性，模型进程沿用 3、4 号 CPU。测试命令外层也包含编译与清理。共享宿主仍有调度竞争。",
+  "test": "tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records",
+  "time_limit_seconds": 60,
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+}

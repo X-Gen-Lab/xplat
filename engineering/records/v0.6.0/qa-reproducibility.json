@@ -1,0 +1,194 @@
+{
+  "consumer": {
+    "esp-idf": {
+      "installed/esp32s3-idf": {
+        "level": "model",
+        "observations_sha256": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2",
+        "payload_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b"
+      },
+      "relocated/esp32s3-idf": {
+        "level": "model",
+        "observations_sha256": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2",
+        "payload_sha256": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b"
+      }
+    },
+    "firmware": {
+      "installed/at89s52": {
+        "level": "model",
+        "observations_sha256": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205",
+        "payload_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732"
+      },
+      "installed/avr": {
+        "level": "model",
+        "observations_sha256": "7c92a178622d7a232c7d042e530b791b4942ff57d1bcc03317216edf18553a2e",
+        "payload_sha256": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c"
+      },
+      "installed/ch32v203": {
+        "level": "model",
+        "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+        "payload_sha256": "fe4f22a7be23a471ce62b228c04f612252accd711bc88aa71a274323f7e0e5ae"
+      },
+      "installed/g474-bare": {
+        "level": "model",
+        "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+        "payload_sha256": "f3454268384eee8e95e9fd6047ebfd839cceeab718515ad05c89d70e5dc50027"
+      },
+      "installed/g474-freertos": {
+        "level": "model",
+        "observations_sha256": "9eb4a94ea3c57769d61fd20f35eb9c98d47f6bf239fd50f4f24ff97c06eb85c1",
+        "payload_sha256": "b7d678eecea69e314b2687b5e423d781da1bea60a8c0cd1b7489e4fd153c86f5"
+      },
+      "installed/host": {
+        "level": "host",
+        "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+        "payload_sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101"
+      },
+      "relocated/at89s52": {
+        "level": "model",
+        "observations_sha256": "ff5dcd3cb4d8fd10bd5d3c5db08d137ceaf47e18df60040b79f466afc59d4205",
+        "payload_sha256": "6d0c6f3f76371bb204d302a8bb5a4c0c2cc8df5cb0794100cbceec840198d732"
+      },
+      "relocated/avr": {
+        "level": "model",
+        "observations_sha256": "7c92a178622d7a232c7d042e530b791b4942ff57d1bcc03317216edf18553a2e",
+        "payload_sha256": "7e2ac35a9e1904a45607bfd58792b8f72fc710921530ffcc1b92be38b067118c"
+      },
+      "relocated/ch32v203": {
+        "level": "model",
+        "observations_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+        "payload_sha256": "fe4f22a7be23a471ce62b228c04f612252accd711bc88aa71a274323f7e0e5ae"
+      },
+      "relocated/g474-bare": {
+        "level": "model",
+        "observations_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+        "payload_sha256": "f3454268384eee8e95e9fd6047ebfd839cceeab718515ad05c89d70e5dc50027"
+      },
+      "relocated/g474-freertos": {
+        "level": "model",
+        "observations_sha256": "9eb4a94ea3c57769d61fd20f35eb9c98d47f6bf239fd50f4f24ff97c06eb85c1",
+        "payload_sha256": "b7d678eecea69e314b2687b5e423d781da1bea60a8c0cd1b7489e4fd153c86f5"
+      },
+      "relocated/host": {
+        "level": "host",
+        "observations_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+        "payload_sha256": "caf489c39dd2fc3e253e47f64415b628d6729ce8bd4e02fcee28ac206bb28101"
+      }
+    },
+    "zephyr": {
+      "installed/zephyr-native": {
+        "level": "model",
+        "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "payload_sha256": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479"
+      },
+      "relocated/zephyr-native": {
+        "level": "model",
+        "observations_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+        "payload_sha256": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479"
+      }
+    }
+  },
+  "equal": true,
+  "first": {
+    "asset_sha256": {
+      "SHA256SUMS": "e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1",
+      "qualification.json": "0fae142043747ef270ce015b9428c6d4dba589ee979318cc23f3ff863f2b5543",
+      "release-notes.md": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c",
+      "robot-lab-0.3.1.zip": "5061028d91c3a5ea4004fd59095ffb844dd40c0ace2b3c2b9c0bc17b4184b8ee",
+      "support-matrix.json": "db667f214b8055da7e3fd6a80339aea09a2a7661a92ce8175cf5948e23cc72fa",
+      "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+      "xplat-sdk-0.6.0.tar.gz": "ebd2164f4642b2858eb1e35e33ddb2166d87e6849e87a44ca4e9ef54878f34d7",
+      "xplat-v0.6.0-verification.zip": "0eaf9835846b5f75eb53517b3b96c4ac55cf62872faec4b355871faa97fd791d",
+      "xplat-v0.6.0.spdx.json": "d0a99021db1d2524ab61486e70df05fa09089fb41b4604ac4df7f27d90e0c828",
+      "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4",
+      "xplat_engine-0.6.0.tar.gz": "082d1d40843e39f0bd7935902516111da34259dc5aa155287aa4ba0da3f173fb"
+    },
+    "audit_sha256": "21d140196f71ba736252a257a02d672fe9da92d4c6986af2d6c8cf244eb9c9ef",
+    "commit": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+    "native_sha256": {
+      "esp32s3-idf/app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+      "esp32s3-idf/app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+      "esp32s3-idf/bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+      "esp32s3-idf/build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+      "esp32s3-idf/composition.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+      "esp32s3-idf/flash-plan.json": "770205454fccc8126c1d29e98143ca46b9aa0389b043c2bdf009f8bbacd33c17",
+      "esp32s3-idf/flasher_args.json": "eb3966ef7802cb47edd74bd60bb4387c77d0884bc71eb167de7e9fb70faeb7b8",
+      "esp32s3-idf/link.map": "b594ccb82e4ef3d9421265fd195201c9edac1a05235aa77bb151693305e21c47",
+      "esp32s3-idf/manifest.json": "085f3f2cb8fd6455bb8c1e85b803a7d86a026e761ad977035141f2f9512d6e29",
+      "esp32s3-idf/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "esp32s3-idf/platform.lock": "27fe320b993cc9ab1210c894a656cb24b44932972a0e0b1d210833c42e008327",
+      "esp32s3-idf/resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+      "esp32s3-idf/sdkconfig": "7c4841be91dca83cb29c0d8c568bd21ce60d21a38cd19a5e78a90fa8ceae7642",
+      "esp32s3-idf/test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2",
+      "zephyr-native/app.elf": "d0a7f421632b17a5bf34fe4dede248779ca32e6ea1be0a05e37c0dd208e15479",
+      "zephyr-native/build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+      "zephyr-native/composition.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+      "zephyr-native/link.map": "3b2cb5c0a8de79c8a7ab2bdf7c438c773f64ed01714da58fc12e57fa53b466d4",
+      "zephyr-native/manifest.json": "56ef2fb57be882fb77b94220038f323d1e415d821198bcbac9fb6ec6f41296bf",
+      "zephyr-native/platform.lock": "ba38e6dbe7ab1c78d1c8f44a5e9ee53f3594a47653b2288864d21263ed313e52",
+      "zephyr-native/resources.json": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8",
+      "zephyr-native/test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+    },
+    "proof_sha256": {
+      "esp32s3-idf/build-ir.json": "bf299fb938511288f75b9f7f8f4c17c18d383b21df952d2517d73ccfa14f87ee",
+      "esp32s3-idf/platform.lock": "27fe320b993cc9ab1210c894a656cb24b44932972a0e0b1d210833c42e008327",
+      "esp32s3-idf/receipt.json": "a80cb10de1d994901d71f4613a9db35f4ed020da27849d635bd9a95157089842",
+      "esp32s3-idf/resources.json": "149ae6df2aad83bcc0c78509df945382181240376a23d3c2362786c42862c969",
+      "esp32s3-idf/test-result.json": "f381fe51fb0c9b6c4a03201933253a9ed09a3aa7fe9ea2f16cb7f2667937b1b2",
+      "zephyr-native/build-ir.json": "9c241197f1fb78d343ff62bbfa35b21592fef74233b344474808aa83a11d3df5",
+      "zephyr-native/platform.lock": "ba38e6dbe7ab1c78d1c8f44a5e9ee53f3594a47653b2288864d21263ed313e52",
+      "zephyr-native/receipt.json": "b8c0639c6d2b8a769d1e448d05c5130b0d24637960f476e5f90ee1d68767098b",
+      "zephyr-native/resources.json": "c839b10c05e01f3bb9f232e4e8a6df7fcb01bff22a6146117ab57098272bdde8",
+      "zephyr-native/test-result.json": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3"
+    },
+    "source_sdk": {
+      "esp32s3-idf": {
+        "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+        "gitlinks": 23,
+        "index_count": 15855,
+        "index_sha256": "173b2ba204feb685a4e3bcb59f0d38db807decd293da5075969251cf540b5b27",
+        "tree": "65511af5d8811f42a4e8f3a4fdb9c13a6e66e3ef"
+      },
+      "zephyr-native": {
+        "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "gitlinks": 0,
+        "index_count": 48356,
+        "index_sha256": "8872c366c87b5425f6fe4134f4fbbf90225d74e153a966799cc2e849dda11714",
+        "tree": "9b638145b840477bcab325020346ad3706fca938"
+      }
+    },
+    "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+    "verification": {
+      "coverage": {
+        "host/src/xplat_engine/catalog/hardware.py": 100.0,
+        "host/src/xplat_engine/catalog/modules.py": 100.0,
+        "host/src/xplat_engine/catalog/pinmux.py": 100.0,
+        "host/src/xplat_engine/model/device_binding.py": 100.0,
+        "host/src/xplat_engine/model/hardware.py": 100.0,
+        "host/src/xplat_engine/model/modules.py": 100.0,
+        "host/src/xplat_engine/resolver/__init__.py": 95.83,
+        "host/src/xplat_engine/resolver/capabilities.py": 100.0,
+        "host/src/xplat_engine/resolver/device_binding.py": 100.0,
+        "host/src/xplat_engine/resolver/devices.py": 96.34,
+        "host/src/xplat_engine/resolver/resource_claims.py": 100.0,
+        "platform/components/adapters/link-v1/src/link_packet.c": 100.0,
+        "platform/components/adapters/link-v1/src/xplat_link.c": 100.0,
+        "platform/components/link.session/src/link_work.c": 100.0,
+        "platform/components/link.session/src/session.c": 100.0,
+        "platform/components/stream-transfer/src/xp_transfer.c": 100.0
+      },
+      "targets": [
+        "at89s52",
+        "avr",
+        "ch32v203",
+        "esp32s3-idf",
+        "g474-bare",
+        "g474-freertos",
+        "host",
+        "zephyr-native"
+      ]
+    }
+  },
+  "format": "xplat-independent-qa-rebuild-v1",
+  "physical_runs": 0,
+  "scope": "same Linux host, separate workspaces and SDK trees, shared toolchains and pinned Python environments, no remote promotion or signing"
+}
