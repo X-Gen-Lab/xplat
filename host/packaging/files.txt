@@ -114,6 +114,7 @@ host/src/xplat_engine/resolver/__init__.py
 host/src/xplat_engine/resolver/capabilities.py
 host/src/xplat_engine/resolver/device_binding.py
 host/src/xplat_engine/resolver/devices.py
+host/src/xplat_engine/resolver/esp_idf.py
 host/src/xplat_engine/resolver/fixture.py
 host/src/xplat_engine/resolver/resource_claims.py
 host/src/xplat_engine/verification/__init__.py

@@ -17,7 +17,8 @@ def native_config(plan):
     require(isinstance(requires, list) and all(isinstance(s, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]+", s)
             for s in requires) and len(set(requires)) == len(requires), "invalid native component requirements")
     require(config["framework"] == "esp-idf" or not requires, "declare Zephyr features in the Kconfig input")
-    require(set(plan["build"]["files"]) <= {"kconfig"}, "unsupported native file role")
+    roles = {"kconfig", "soc_defaults", "board_defaults"} if config["framework"] == "esp-idf" else {"kconfig"}
+    require(set(plan["build"]["files"]) <= roles, "unsupported native file role")
     return config
 
 
@@ -27,7 +28,7 @@ def kconfig_values(fragment):
         line = raw.strip()
         disabled = re.fullmatch(r"# (CONFIG_\w+) is not set", line)
         if disabled:
-            values[disabled[1]] = "n"
+            name, value = disabled[1], "n"
         elif line and not line.startswith("#"):
             match = re.fullmatch(r"(CONFIG_\w+)=(.*)", line)
             require(match, f"invalid native Kconfig assignment in {fragment.name}: {line}")
@@ -36,7 +37,11 @@ def kconfig_values(fragment):
                 value = int(value, 10)
             elif re.fullmatch(r"0[xX][0-9a-fA-F]+", value):
                 value = int(value, 16)
-            values[match[1]] = value
+            name = match[1]
+        else:
+            continue
+        require(name not in values, f"duplicate Kconfig assignment {name} in {fragment.name}")
+        values[name] = value
     return values
 
 
@@ -45,3 +50,54 @@ def check_kconfig(fragment, effective):
     for name, value in kconfig_values(fragment).items():
         actual = selected.get(name, "n")  # Kconfig omits symbols with disabled dependencies.
         require(value == actual, f"native Kconfig {name}: requested {value!r}, effective {actual!r}")
+
+
+def merged_defaults(plan, stage):
+    """An explicit product override may replace a feature default, never a physical constraint."""
+    options = plan["esp_idf"]
+    overrides = set(options["overrides"])
+    result, owners = {}, {}
+    for layer in options["layers"]:
+        owner = layer["owner"]
+        for symbol, value in kconfig_values(stage / layer["file"]).items():
+            if symbol in owners and result[symbol] != value:
+                old = owners[symbol]
+                require(owner == "product" and symbol in overrides and old not in ("board_defaults", "soc_defaults"),
+                        f"Kconfig conflict {symbol}: {old} and {owner} ({layer['file']})")
+                overrides.remove(symbol)
+            owners.setdefault(symbol, owner)
+            result[symbol] = value
+    require(not overrides, f"unused Kconfig overrides: {sorted(overrides)}")
+    if options["partitions"]:
+        for symbol, value in {"CONFIG_PARTITION_TABLE_CUSTOM": "y",
+                              "CONFIG_PARTITION_TABLE_CUSTOM_FILENAME": '"partitions.csv"'}.items():
+            require(result.setdefault(symbol, value) == value, f"partition input conflicts with {symbol}")
+    else:
+        require(result.get("CONFIG_PARTITION_TABLE_CUSTOM") != "y", "missing frozen partition table")
+    return result
+
+
+def check_idf_config(plan, stage, menu):
+    """Use the SDK's actual symbol tree, including disabled dependencies."""
+    known = set()
+    pending = list(menu)
+    while pending:
+        entry = pending.pop()
+        if entry.get("name"):
+            known.add("CONFIG_" + entry["name"])
+        pending.extend(entry.get("children", []))
+    selected = kconfig_values(stage / "native-project/sdkconfig")
+    for key, value in merged_defaults(plan, stage).items():
+        require(key in known, f"unknown Kconfig symbol for selected SDK and components: {key}")
+        actual = selected.get(key, "n")
+        require(actual == value, f"native Kconfig {key}: requested {value!r}, effective {actual!r}")
+    storage = plan.get("hardware", {}).get("storage", {})
+    if "flash_bytes" in storage:
+        require(selected.get("CONFIG_ESPTOOLPY_FLASHSIZE") == f'"{storage["flash_bytes"] // 1048576}MB"',
+                "Kconfig flash size differs from board storage")
+        if selected.get("CONFIG_SPIRAM") == "y":
+            require(storage.get("psram_bytes", 0) > 0, "Kconfig requests PSRAM on a board without PSRAM")
+            for size in (2, 4, 8, 16, 32, 64):
+                if selected.get(f"CONFIG_SPIRAM_TYPE_ESPPSRAM{size * 8}") == "y":
+                    require(size * 1048576 == storage["psram_bytes"], "configured PSRAM density differs from module")
+    return selected

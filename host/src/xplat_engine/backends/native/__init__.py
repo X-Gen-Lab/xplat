@@ -36,9 +36,10 @@ def prepare(plan, stage, tools, env):
     (query / "cmakeFiles-v1").touch()
     subprocess.run(args, check=True, env=native)
     units, commands = configured_units(plan, stage, tools, build_dir)
-    if conf:
-        config_file = project / "sdkconfig" if idf else build_dir / "zephyr/.config"
-        check_kconfig(stage / conf, config_file)
+    if idf:
+        components.check_project(plan, stage)
+    elif conf:
+        check_kconfig(stage / conf, build_dir / "zephyr/.config")
     inputs = configuration_inputs(build_dir, project, tools["sdk"], idf)
     if idf:
         require(inputs["sdk_target"] == config["board"], "effective ESP-IDF target differs from the frozen plan")
@@ -53,6 +54,8 @@ def verify_inputs(plan, stage, prepared, tools, env):
     config = native_config(plan)
     current = configuration_inputs(prepared.directory, stage / "native-project", tools["sdk"],
                                    config["framework"] == "esp-idf")
+    if config["framework"] == "esp-idf":
+        components.check_project(plan, stage)
     for name, digest in current.items():
         require(digest == prepared.inputs[name], f"native {name} changed during build")
     roots = compiler_include_roots(tools, env)

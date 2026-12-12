@@ -1,25 +1,79 @@
-"""Translate resolved sources to ESP-IDF CMake project inputs."""
+"""Translate the frozen component DAG into the ESP-IDF build and check SDK observations."""
+import json
 import os
+from pathlib import Path
+import shutil
 
+from xplat_engine.backends.native.configuration import check_idf_config, merged_defaults
 from xplat_engine.backends.native.contract import cmake_string
+from xplat_engine.infrastructure.files import require
+from xplat_engine.model.build import read_json
+
+
+def _directory(project, name):
+    return project / "main" if name == "main" else project / "components" / name
+
+
+def component_file(part, base, directory, *, prefix_map=None):
+    args = []
+    for key, role in (("sources", "SRCS"), ("include_dirs", "INCLUDE_DIRS"),
+                      ("priv_include_dirs", "PRIV_INCLUDE_DIRS"), ("ldfragments", "LDFRAGMENTS")):
+        if part[key]:
+            args.append(role + " " + " ".join(cmake_string(os.path.relpath(base / path, directory))
+                                             for path in part[key]))
+    for key in ("requires", "priv_requires"):
+        if part[key]:
+            args.append(key.upper() + " " + " ".join(part[key]))
+    result = "idf_component_register(\n    " + "\n    ".join(args) + "\n)\n"
+    if prefix_map is not None and part["sources"]:
+        result += f"target_compile_options(${{COMPONENT_LIB}} PRIVATE {cmake_string(prefix_map)})\n"
+    return result
 
 
 def write_project(plan, stage, tools, args):
     project = stage / "native-project"
     config = plan["build"]["config"]
-    source_dir = project / "main"
-    source_dir.mkdir(exist_ok=True)
-    source_list = " ".join(cmake_string(os.path.relpath(stage / key, source_dir)) for key in plan["sources"])
-    include_list = " ".join(cmake_string(os.path.relpath(stage / key, source_dir)) for key in plan["include_dirs"])
-    conf = plan["build"]["files"].get("kconfig")
-    stage_map = cmake_string(f"-ffile-prefix-map={stage}=/XPLAT")
-    top = ('set(COMPONENTS main)\ninclude("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
+    spec = plan["esp_idf"]
+    for name, part in spec["components"].items():
+        directory = _directory(project, name)
+        directory.mkdir(parents=True)
+        if "kconfig" in part:
+            shutil.copyfile(stage / part["kconfig"], directory / "Kconfig")
+        (directory / "CMakeLists.txt").write_text(component_file(
+            part, stage, directory, prefix_map=f"-ffile-prefix-map={stage}=/XPLAT"))
+    if spec["partitions"]:
+        shutil.copyfile(stage / spec["partitions"], project / "partitions.csv")
+    values = merged_defaults(plan, stage)
+    (project / "sdkconfig.defaults").write_text("".join(f"{key}={val}\n" for key, val in values.items()))
     args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
-                 "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"]])
-    if conf:
-        args.append("-DSDKCONFIG_DEFAULTS=" + str(stage / conf))
-    requires = " ".join(config["requires"])
-    (source_dir / "CMakeLists.txt").write_text(
-        f"idf_component_register(SRCS {source_list} INCLUDE_DIRS {include_list} PRIV_REQUIRES {requires})\n"
-        f"target_compile_options(${{COMPONENT_LIB}} PRIVATE {stage_map})\n")
-    (project / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.20)\n" + top)
+                 "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"],
+                 "-DSDKCONFIG_DEFAULTS=" + str(project / "sdkconfig.defaults")])
+    (project / "CMakeLists.txt").write_text(
+        'cmake_minimum_required(VERSION 3.20)\nset(COMPONENTS main)\n'
+        'include("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_native)\n')
+
+
+def check_project(plan, stage):
+    build = stage / "native-build"
+    project = stage / "native-project"
+    desc = read_json(build / "project_description.json")
+    menu = json.loads((build / "config/kconfig_menus.json").read_bytes())
+    check_idf_config(plan, stage, menu)
+    observed = desc["build_component_info"]
+    expected = plan["esp_idf"]["components"]
+    require({key for key in observed if key == "main" or key.startswith("xp_")} == set(expected),
+            "ESP-IDF component selection differs from the frozen module graph")
+    for name, part in expected.items():
+        row = observed[name]
+        folder = _directory(project, name)
+        require(Path(row["dir"]).resolve() == folder, f"ESP-IDF component origin changed: {name}")
+        require({Path(s).resolve() for s in row["sources"]} == {stage / s for s in part["sources"]},
+                f"ESP-IDF source ownership differs for {name}")
+        for key, actual in (("requires", "reqs"), ("priv_requires", "priv_reqs")):
+            require(set(row[actual]) == set(part[key]), f"ESP-IDF {key} differs for {name}: {row[actual]}")
+        if "kconfig" in part:
+            require((folder / "Kconfig").read_bytes() == (stage / part["kconfig"]).read_bytes(),
+                    f"generated Kconfig changed for {name}")
+    if plan["esp_idf"]["partitions"]:
+        require((project / "partitions.csv").read_bytes() == (stage / plan["esp_idf"]["partitions"]).read_bytes(),
+                "generated partition table changed")

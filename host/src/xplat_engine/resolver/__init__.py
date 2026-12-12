@@ -42,7 +42,7 @@ def _read_profile(inputs, profile):
     return data
 
 
-def _file_inputs(modules, inputs):
+def _file_inputs(modules, inputs, *, native=False):
     files = {"sources": [], "headers": []}
     origins = {"sources": {}, "headers": {}}
     search = set()
@@ -61,7 +61,8 @@ def _file_inputs(modules, inputs):
         for field, suffix in (("sources", ".c"), ("headers", ".h")):
             for reference in sorted(data.get(field, [])):
                 _, key, path = inputs.reference(reference, module.origin, module.path.parent, owner)
-                if path.suffix != suffix:
+                allowed = ((".c", ".cpp", ".cc", ".cxx") if field == "sources" else (".h", ".hpp", ".hh"))
+                if path.suffix not in (allowed if native else (suffix,)):
                     raise ProjectError(f"{owner}: expected {suffix} in {field}, got {reference!r}")
                 owners_files[field].append(key)
                 if field == "headers":
@@ -132,7 +133,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     inputs = Inputs(path.parent.resolve(), Path(platform_root).resolve())
     project_doc = declaration(inputs, path.name, "project", inputs.roots["project"], "project")
     project = project_doc.data
-    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget"})
+    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf"})
     if not isinstance(project["name"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", project["name"]):
         raise ProjectError(f"{project_doc.key}: invalid project name")
     registry = TargetCatalog(inputs, project)
@@ -160,7 +161,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
-    files, search, by_manifest = _file_inputs([*modules, desc], inputs)
+    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] == "native")
     packages = {m.data["id"]: {"kind": m.data["kind"], "version": m.data["version"],
                                "manifest": m.key, **by_manifest[m.key]} for m in modules}
     support = {}
@@ -213,4 +214,6 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "modules": order, "module_graph": graph, "packages": packages, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}
+    from xplat_engine.resolver.esp_idf import resolve_idf
+    resolve_idf(plan, project_doc, modules, inputs)
     return plan, inputs.paths

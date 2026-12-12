@@ -44,6 +44,12 @@
         "minimum": 1
       }
     },
+    "idfNames": {
+      "type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"}
+    },
+    "idfPaths": {
+      "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/path"}
+    },
     "project": {
       "type": "object",
       "additionalProperties": false,
@@ -122,6 +128,14 @@
             "$ref": "#/$defs/executor"
           }
         },
+        "esp_idf": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "defaults": {"$ref": "#/$defs/path"},
+            "partitions": {"$ref": "#/$defs/path"},
+            "overrides": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^CONFIG_[A-Za-z0-9_]+$"}}
+          }
+        },
         "hardware": {
           "type": "object"
         }
@@ -159,6 +173,17 @@
           "type": "string",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
         },
+        "esp_idf": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "requires": {"$ref": "#/$defs/idfNames"},
+            "priv_requires": {"$ref": "#/$defs/idfNames"},
+            "priv_include_dirs": {"$ref": "#/$defs/idfPaths"},
+            "kconfig": {"$ref": "#/$defs/path"},
+            "defaults": {"$ref": "#/$defs/path"},
+            "ldfragments": {"$ref": "#/$defs/idfPaths"}
+          }
+        },
         "sources": {
           "type": "array",
           "uniqueItems": true,
@@ -168,7 +193,7 @@
                 "$ref": "#/$defs/path"
               },
               {
-                "pattern": "\\.c$"
+                "pattern": "\\.(c|cc|cpp|cxx)$"
               }
             ]
           }
@@ -182,7 +207,7 @@
                 "$ref": "#/$defs/path"
               },
               {
-                "pattern": "\\.h$"
+                "pattern": "\\.(h|hh|hpp)$"
               }
             ]
           }
@@ -243,7 +268,7 @@
             "properties": {
               "header": {
                 "type": "string",
-                "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z][A-Za-z0-9_-]*\\.h$"
+                "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z][A-Za-z0-9_-]*\\.(h|hh|hpp)$"
               },
               "type": {
                 "type": "string",
@@ -476,7 +501,7 @@
                 "$ref": "#/$defs/path"
               },
               {
-                "pattern": "\\.c$"
+                "pattern": "\\.(c|cc|cpp|cxx)$"
               }
             ]
           }
@@ -490,7 +515,7 @@
                 "$ref": "#/$defs/path"
               },
               {
-                "pattern": "\\.h$"
+                "pattern": "\\.(h|hh|hpp)$"
               }
             ]
           }
