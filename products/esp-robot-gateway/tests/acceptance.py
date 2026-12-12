@@ -22,6 +22,17 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def checkout():
+    def git(*args):
+        return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
+
+    check(Path(git("rev-parse", "--show-toplevel")).resolve() == ROOT, "expected the XPlat checkout root")
+    check(not git("status", "--porcelain=v1", "--untracked-files=all"),
+          "use a clean checkout for acceptance and a separate output directory")
+    commit = git("rev-parse", "HEAD")
+    return {"commit": commit, "tree": git("rev-parse", commit + "^{tree}")}
+
+
 def inputs():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", action="append", choices=("all", *SUITES), help="repeatable, default all")
@@ -63,10 +74,11 @@ def inputs():
 def main():
     args = inputs()
     work, suites = args.work, args.suite
+    revision = checkout()
     work.mkdir(parents=True, exist_ok=False)
     logs = work / "logs"
     logs.mkdir()
-    evidence = {"suites": sorted(suites), "checks": [], "complete": False}
+    evidence = {**revision, "suites": sorted(suites), "checks": [], "complete": False}
     cli = [sys.executable, ROOT / "xplat.py"]
     environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(ROOT / "host/src"),
                        XPLAT_ROOT=str(ROOT))
@@ -89,6 +101,7 @@ def main():
         save()
         check(process.returncode == 0, f"{label} failed, see {log}\n{log.read_text(errors='replace')[-1500:]}")
 
+    save()
     if "host" in suites:
         run("host-tests", sys.executable, "-m", "unittest", "-v", "tests.device.test_robot_gateway",
             "tests.device.test_connectivity", "tests.device.test_esp_services", "tests.system.test_esp_robot_gateway")
@@ -145,6 +158,7 @@ def main():
             run(label, *cli, "test" if name == "provision" else "build", "--project", PRODUCT / (name + ".json"),
                 "--target", target, "--out-dir", work / label)
             run(label + "-verify", *cli, "verify", "--out-dir", work / label)
+    check(checkout() == revision, "acceptance checkout changed while checks were running")
     evidence["complete"] = True
     save()
     print("Gateway acceptance complete", work / "acceptance.json")
