@@ -27,11 +27,16 @@ exec docker run --pull=never --rm --network none --read-only --cap-drop ALL \
     "$image" bash -euc '
         mkdir -m 700 "$HOME"
         test "$(id -u)" != 0
-        test ! -w /opt && test ! -w /src && test -w /out
+        test ! -w /opt
+        test ! -w /src
+        test ! -w /usr
+        test ! -w /relocated
+        test -w /out
         test ! -e /var/run/docker.sock
         test "$(ls /sys/class/net)" = lo
         grep -Eq "^CapEff:[[:space:]]+0+$" /proc/self/status
         grep -Eq "^NoNewPrivs:[[:space:]]+1$" /proc/self/status
-        printf "offline uid=%s net=lo caps=0 no-new-privileges=1 ro=src,opt,usr rev=%s\n" "$(id -u)" "$(git rev-parse HEAD)"
+        revision=$(git rev-parse HEAD)
+        printf "offline uid=%s net=lo caps=0 no-new-privileges=1 ro=src,opt,usr rev=%s\n" "$(id -u)" "$revision"
         exec "$@"
     ' offline "$@"

@@ -41,7 +41,8 @@ if [[ "${2:-}" == first ]]; then
     bash engineering/ci/ci/release-python.sh "$work/packaging" "$work/cache"
     git clone -q --no-local . "$work/source"
     cd "$work/source"
-    export SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)
+    SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)
+    export SOURCE_DATE_EPOCH
     export PYTHONHASHSEED=0 TZ=UTC
     umask 022
     py="$work/packaging/bin/python"

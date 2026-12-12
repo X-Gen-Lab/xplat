@@ -158,6 +158,15 @@
   },
   "defects": [
     {
+      "id": "CI-OFFLINE-MOUNT-CHECK",
+      "severity": "P2",
+      "task": "M7",
+      "problem": "隔离容器实际只读，但挂载自检中 AND 列表的前置失败不能终止 Bash，且未逐项检查运行时与重定位目录。",
+      "observed_at": "feda035d141e8be1662691766d215e072a740115",
+      "evidence": "tests/qualification/test_native_bootstrap.py",
+      "state": "FIXED"
+    },
+    {
       "id": "ENG-EXEC",
       "severity": "P1",
       "task": "M3",
