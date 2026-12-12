@@ -92,7 +92,7 @@ def _managed(plan, project, ref, inputs, staged, components):
     data = lock.data
     fields(data, {"schema", "sdk_commit", "target", "components", "metadata"}, lock.key)
     cfg = plan["build"]["config"]
-    require(type(data["schema"]) is int and data["schema"] == 1 and data["target"] == cfg["board"] and data["sdk_commit"] == cfg["sdk_commit"],
+    require(type(data["schema"]) is int and data["schema"] == 2 and data["target"] == cfg["board"] and data["sdk_commit"] == cfg["sdk_commit"],
             "managed dependency lock targets a different chip or SDK")
     fields(data["metadata"], {"dependencies.lock", "idf_component.yml"}, lock.key)
     require(isinstance(data["components"], dict) and data["components"], "empty managed lock")
@@ -111,12 +111,12 @@ def _managed(plan, project, ref, inputs, staged, components):
     require(inputs.paths[key] != lock.path.parent / "idf_component.yml" and
             inputs.digests[key] == data["metadata"]["idf_component.yml"],
             "component manifest differs from prepared request, run idf prepare again")
-    solution = vendor_solution(lock.path.parent / "dependencies.lock", cfg, data["components"])
+    solution, edges = vendor_solution(lock.path.parent / "dependencies.lock", cfg, data["components"])
     managed = {}
     for name, row in data["components"].items():
         require(re.fullmatch(r"[a-zA-Z0-9_-]+__[a-zA-Z0-9_-]+", name) and name not in components,
                 f"invalid managed name: {name}")
-        verify_metadata(name, row, solution[name])
+        verify_metadata(name, row, solution[name], edges[name])
         keys = {path: checked(f"{name}/{path}", digest) for path, digest in row["files"].items()}
         verify_registry(lock.path.parent / name, row)
         sources = [keys[path] for path in row["sources"]]
@@ -125,7 +125,7 @@ def _managed(plan, project, ref, inputs, staged, components):
         headers = sorted(key for key in keys.values() if key.endswith((".h", ".hpp", ".inc", ".hh")))
         plan["headers"].extend(headers)
         managed[name] = {**{k: row[k] for k in ("version", "component_hash", "source", "requires", "priv_requires")},
-                         "licenses": [keys[path] for path in row["licenses"]], "sources": sources, "headers": headers,
+                         "vendor_edges": edges[name], "licenses": [keys[path] for path in row["licenses"]], "sources": sources, "headers": headers,
                          "root": str(PurePosixPath(keys["CMakeLists.txt"]).parent)}
     reached = set()
     pending = list(components.values())

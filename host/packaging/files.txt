@@ -80,6 +80,10 @@ examples/native/managed-qr/component.json
 examples/native/managed-qr/enroll.c
 examples/native/managed-qr/idf_component.yml
 examples/native/managed-qr/project.json
+examples/native/managed-touch/component.json
+examples/native/managed-touch/idf_component.yml
+examples/native/managed-touch/project.json
+examples/native/managed-touch/touch.c
 examples/native/zephyr/application.c
 examples/native/zephyr/component.json
 examples/native/zephyr/project.json

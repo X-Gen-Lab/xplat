@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 
 from xplat_engine.backends.native.configuration import check_idf_config, merged_defaults
 from xplat_engine.backends.native.contract import cmake_string
@@ -42,13 +43,40 @@ def _managed_project(project, stage, name, part):
             (folder / item.name).symlink_to(item, target_is_directory=item.is_dir())
     lines = [f'include({cmake_string(str(root / "CMakeLists.txt"))})', 'if(CMAKE_SCRIPT_MODE_FILE)']
     for field in ("requires", "priv_requires"):
-        if part[field]:
-            lines += [f'  list(APPEND __component_{field} {" ".join(part[field])})',
+        if part["vendor_edges"][field]:
+            # Some vendor components supply short aliases when the manager
+            # is off. Resolve aliases to the fully qualified solver identity.
+            edges = part["vendor_edges"][field]
+            short = [edge.split("__", 1)[1] for edge in edges]
+            lines += [f'  list(REMOVE_ITEM __component_{field} {" ".join(short)})',
+                      f'  list(APPEND __component_{field} {" ".join(edges)})',
                       f'  list(REMOVE_DUPLICATES __component_{field})']
     lines += ['elseif(COMPONENT_LIB AND NOT CONFIG_ONLY)',
               f'  target_compile_options(${{COMPONENT_LIB}} PRIVATE {cmake_string(f"-ffile-prefix-map={stage}=/XPLAT")})',
               'endif()']
     (folder / "CMakeLists.txt").write_text("\n".join(lines) + "\n")
+
+
+_CHECK_SOLUTION = """
+import sys, yaml
+from pathlib import Path
+from idf_component_tools.manager import ManifestManager
+from idf_component_tools.utils import ProjectRequirements
+from idf_component_tools.semver import SimpleSpec, Version
+
+root = Path(sys.argv[1])
+manifest = ManifestManager(root / "idf_component.yml", "main").load()
+lock = yaml.safe_load((root / "dependencies.lock").read_bytes())
+if not ProjectRequirements([manifest]).matches_manifest_hash(lock["manifest_hash"]):
+    raise ValueError("native Component Manager request digest mismatch")
+rows = lock["dependencies"]
+constraints = [(dep.name, str(dep.version_spec)) for dep in manifest.raw_requirements]
+for row in rows.values():
+    constraints.extend((dep["name"], dep["version"]) for dep in row.get("dependencies", []))
+for name, constraint in constraints:
+    if not SimpleSpec(constraint).match(Version(rows[name]["version"])):
+        raise ValueError(f"unsatisfied locked component version for {name} ({constraint})")
+"""
 
 
 def write_project(plan, stage, tools, args):
@@ -69,6 +97,9 @@ def write_project(plan, stage, tools, args):
     args.extend(["-DCCACHE_ENABLE=0", "-DIDF_TARGET=" + config["board"], "-DPYTHON=" + str(tools["python"]),
                  "-DPROJECT_VER=" + plan["packages"][plan["application"]]["version"],
                  "-DSDKCONFIG_DEFAULTS=" + str(project / "sdkconfig.defaults")])
+    if spec["managed"]:
+        cache = (stage / next(iter(spec["managed"].values()))["root"]).parent
+        subprocess.run([tools["python"], "-I", "-c", _CHECK_SOLUTION, cache], check=True)
     for name, part in spec["managed"].items():
         _managed_project(project, stage, name, part)
     (project / "CMakeLists.txt").write_text(

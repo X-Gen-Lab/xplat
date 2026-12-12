@@ -104,11 +104,13 @@ class ComponentPlan(unittest.TestCase):
         vendor = dict(component_hash=identity.hexdigest(), source=dict(type="service", registry_url="https://example.org"),
                       version="1.2.3")
         row = dict(vendor, sources=["lib.c"], files=files, licenses=["LICENSE"], requires=[], priv_requires=[])
-        verify_metadata("a__b", row, vendor)
+        edges = dict(requires=[], priv_requires=[])
+        row["cmake"] = edges
+        verify_metadata("a__b", row, vendor, edges)
         verify_registry(self.root, row)
-        for changes in [dict(version="2.0.0"), dict(source={}), dict(licenses=["lib.c"]), dict(requires=[{}])]:
+        for changes in [dict(version="2.0.0"), dict(source={}), dict(licenses=["lib.c"]), dict(requires=["esp_timer"]), dict(requires=[{}])]:
             with self.subTest(changes=changes), self.assertRaises(ValueError):
-                verify_metadata("a__b", dict(row, **changes), vendor)
+                verify_metadata("a__b", dict(row, **changes), vendor, edges)
         files["lib.c"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "checksums differ"):
             verify_registry(self.root, row)

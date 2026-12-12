@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "name": "touch",
+  "target": "esp32c3-idf",
+  "profile": "standard",
+  "application": "lcd.touch",
+  "manifests": [
+    "component.json"
+  ],
+  "esp_idf": {
+    "managed_lock": "deps/managed.json"
+  },
+  "providers": {}
+}

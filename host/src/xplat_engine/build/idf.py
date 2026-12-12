@@ -11,7 +11,7 @@ import tempfile
 from xplat_engine.backends.native.components import component_file
 from xplat_engine.infrastructure.files import encoded, file_hash, require
 from xplat_engine.model.build import read_json, verify_input_digests
-from xplat_engine.model.idf import component_name, verify_registry
+from xplat_engine.model.idf import component_name, vendor_solution, verify_metadata, verify_registry
 from xplat_engine.resolver import resolve
 
 
@@ -77,6 +77,8 @@ def _component_record(folder, dep, row):
     require(licenses, f"missing license notice: {folder.name}")
     return {"files": files, "sources": sources, "licenses": licenses, "version": dep["version"],
             "source": dep["source"], "component_hash": dep["component_hash"],
+            "cmake": {"requires": sorted(set(row["reqs"]) - set(row["managed_reqs"])),
+                      "priv_requires": sorted(set(row["priv_reqs"]) - set(row["managed_priv_reqs"]))},
             "requires": sorted(set(row["managed_reqs"] + row["reqs"])),
             "priv_requires": sorted(set(row["managed_priv_reqs"] + row["priv_reqs"]))}
 
@@ -121,6 +123,10 @@ def prepare_components(manifest, target, output):
         require(records, "no external components were selected")
         shutil.copyfile(lock, tree / "dependencies.lock")
         shutil.copyfile(main / "idf_component.yml", tree / "idf_component.yml")
+        config = dict(board=target, framework="esp-idf", sdk_commit=sdk_revision)
+        solution, edges = vendor_solution(tree / "dependencies.lock", config, records)
+        for name, record in records.items():
+            verify_metadata(name, record, solution[name], edges[name])
         (tree / "managed.json").write_bytes(encoded({
-            "schema": 1, "target": target, "sdk_commit": sdk_revision, "components": records,
+            "schema": 2, "target": target, "sdk_commit": sdk_revision, "components": records,
             "metadata": {key: file_hash(tree / key) for key in ("dependencies.lock", "idf_component.yml")}}))
