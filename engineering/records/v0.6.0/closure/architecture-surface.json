@@ -2,8 +2,8 @@
   "after": {
     "groups": {
       "docs": {
-        "files": 76,
-        "lines": 3719
+        "files": 83,
+        "lines": 4190
       },
       "engineering": {
         "files": 73,
@@ -166,8 +166,8 @@
   "before": {
     "groups": {
       "docs": {
-        "files": 75,
-        "lines": 3617
+        "files": 82,
+        "lines": 4088
       },
       "engineering": {
         "files": 65,
