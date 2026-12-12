@@ -78,6 +78,22 @@ class NativeBackendTests(unittest.TestCase):
             (first / "optional.h").unlink()
             self.assertNotEqual(initial, native.include_inputs([first], observed)[0])
 
+    def test_nested_include_aliases_remain_visible_and_cycles_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            nested = root / "headers"
+            nested.mkdir()
+            (nested / "config.h").write_bytes(b"#define LEVEL 3\n")
+            observed = ToolFiles(build_env())
+            before, paths = native.include_inputs([root], observed)
+            (root / "compat").symlink_to("headers", target_is_directory=True)
+            after, repeated = native.include_inputs([root], observed)
+            self.assertNotEqual(before, after)
+            self.assertEqual(paths, repeated)
+            (nested / "again").symlink_to("..", target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "cyclic native compiler include"):
+                native.include_inputs([root], observed)
+
     def test_python_package_drift_with_the_same_version(self):
         with tempfile.TemporaryDirectory() as work:
             envdir = Path(work) / "env"
@@ -105,6 +121,9 @@ class NativeBackendTests(unittest.TestCase):
             after = native.python_identity(python, os.environ)
             self.assertEqual(before["python_packages_sha256"], after["python_packages_sha256"])
             self.assertNotEqual(before["python_distributions"], after["python_distributions"])
+            module.unlink()
+            with self.assertRaisesRegex(ValueError, "missing installed plugin file sensor.py"):
+                native.python_identity(python, os.environ)
 
     def test_cmake_configuration_binds_the_modules_it_read(self):
         with tempfile.TemporaryDirectory() as work:

@@ -21,7 +21,10 @@ class ToolFiles:
         return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
     def digest(self, path):
-        path = Path(path).resolve()
+        return self.digest_resolved(Path(path).resolve())
+
+    def digest_resolved(self, path):
+        """Hash a canonical filename discovered by a directory walk, retaining pre/post stamps."""
         stamp = self.stamp(path)
         if path in self.files:
             previous, digest = self.files[path]
@@ -43,7 +46,7 @@ class ToolFiles:
 
     def program(self, path):
         path = Path(path).resolve()
-        digest = self.digest(path)
+        digest = self.digest_resolved(path)
         if path in self.runtime:
             return self.runtime[path]
         with path.open("rb") as handle:

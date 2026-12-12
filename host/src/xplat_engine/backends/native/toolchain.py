@@ -65,20 +65,25 @@ def include_inputs(roots, observed):
     files = set()
     inventory = []
 
-    def visit(root, folder, parents, members):
-        real = folder.resolve()
-        require(real not in parents, f"cyclic native compiler include directory: {folder}")
-        for path in sorted(folder.iterdir()):
-            if path.is_dir():
-                visit(root, path, parents | {real}, members)
-            elif path.is_file():
-                resolved = path.resolve()
-                files.add(resolved)
-                members[path.relative_to(root).as_posix()] = observed.digest(resolved)
+    def visit(folder, parents, prefix, members):
+        require(folder not in parents, f"cyclic native compiler include directory: {folder}")
+        with os.scandir(folder) as entries:
+            for entry in entries:
+                key = prefix + entry.name
+                # The parent is already canonical. Resolve links individually while keeping the
+                # compiler-visible spelling in the sorted inventory, including directory aliases.
+                path = Path(entry.path)
+                if entry.is_symlink():
+                    path = path.resolve()
+                if entry.is_dir():
+                    visit(path, parents | {folder}, key + "/", members)
+                elif entry.is_file():
+                    files.add(path)
+                    members[key] = observed.digest_resolved(path)
 
     for root in roots:
         members = {}
-        visit(root, root, set(), members)
+        visit(root.resolve(), set(), "", members)
         inventory.append(sha(encoded(members)))
     return inventory, files
 
