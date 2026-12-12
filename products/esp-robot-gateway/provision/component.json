@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.provision",
+  "version": "1.0.0",
+  "sources": ["enroll.c"],
+  "headers": [],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": ["heap", "threads"],
+  "abi": {"ble": true, "wifi": true},
+  "esp_idf": {
+    "priv_requires": ["esp_wifi", "esp_netif", "nvs_flash", "esp_event", "wifi_provisioning", "protocomm", "bt", "freertos"],
+    "defaults": "sdkconfig.defaults"
+  }
+}

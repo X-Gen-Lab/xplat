@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "name": "robot-provision",
+  "target": "esp32s3-idf55",
+  "profile": "advanced",
+  "application": "robot.provision",
+  "manifests": ["provision/component.json"],
+  "esp_idf": {"partitions": "partitions.csv"},
+  "providers": {},
+  "tests": {
+    "esp32s3-idf55": {
+      "executor": "esp-qemu",
+      "fixture": {"scope": "model", "shared": {"uart.UART0": "observe"}},
+      "expect": "Enrollment refused missing station record",
+      "files": {"probe": "@xplat/platform/providers/native/esp-idf/tests/qemu_probe.py"}
+    }
+  }
+}
