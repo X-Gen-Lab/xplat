@@ -71,6 +71,33 @@ class IDFInstances(unittest.TestCase):
         binding["sense"] = "left-imu"
         self.assertIn("contract mismatch", self.resolve(False))
 
+    def test_p4_capture_owns_both_dmas_and_real_onboard_bindings(self):
+        capture = ROOT / "examples/native/esp-p4-capture"
+        self.project = self.project.parent.parent / "p4" / "project.json"
+        shutil.copytree(capture, self.project.parent)
+        self.data = json.loads(self.project.read_bytes())
+        plan = self.resolve(True)
+        resources = plan["resource_assignments"]
+        self.assertEqual(resources["dma.DW_GDMA"]["requests"], {"esp-idf.p4-av": 2})
+        self.assertEqual(resources["dma.AHB_GDMA"]["requests"], {"esp-idf.p4-av": 1})
+        for name in ("usb.OTG_HS", "isp.ISP", "mipi.CSI", "mipi.DSI", "ldo.LDO3", "ldo.LDO4"):
+            self.assertEqual(resources[name]["owner"], "esp-idf.p4-av")
+        self.assertEqual(resources["irq.I2S0"]["owner"], "microphone")
+        self.assertEqual(resources["irq.SDMMC0"]["owner"], "removable")
+        bindings = plan["device_bindings"]["instances"]
+        self.assertEqual(bindings["microphone"]["binding"]["values"], [0, 13, 12, 10, 9, 11, 16000])
+        self.assertEqual(bindings["removable"]["binding"]["values"], [0, 39, 40, 41, 42, 44, 43])
+        claims = [{"owner": "extra", "resource": "dma.DW_GDMA", "requires": {"units": 3}}]
+        self.data["hardware"]["claims"] = claims
+        self.assertIn("dma.DW_GDMA", self.resolve(False))
+        claims[0] = {"owner": "extra", "resource": "gpio.GPIO39"}
+        self.assertIn("removable", self.resolve(False))
+        claims[0] = {"owner": "extra", "resource": "mipi.CSI"}
+        self.assertIn("esp-idf.p4-av", self.resolve(False))
+        del self.data["hardware"]["claims"]
+        self.data["hardware"]["devices"]["microphone"]["params"]["sample_rate"] = 32000
+        self.assertIn("sample_rate", self.resolve(False))
+
     def test_runtime_distinguishes_isa_and_selected_source(self):
         shutil.copytree(ROOT / "examples/native/esp-runtime/app", self.project.parent / "app",
                         dirs_exist_ok=True)

@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "diagnostic.capture",
+  "version": "1.0.0",
+  "sources": ["capture.c"],
+  "headers": [],
+  "dependencies": [],
+  "requires": {"diagnostics.idf-capture": 1},
+  "provides": {},
+  "uses": [],
+  "device_requires": {
+    "audio": {"contract": "device.idf-i2s@1", "params": {"sample_rate": 16000}},
+    "sd": {"contract": "device.idf-sdmmc@1", "params": {}}
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "esp-idf.p4-av",
+  "version": "1.0.0",
+  "sources": ["src/station.c", "src/video.c"],
+  "headers": ["include/xp_idf_p4.h", "src/xp_idf_p4_video.h"],
+  "dependencies": [],
+  "requires": {},
+  "provides": {
+    "device.idf-i2s": 1,
+    "device.idf-sdmmc": 1,
+    "diagnostics.idf-capture": 1
+  },
+  "device_bindings": {
+    "device.idf-i2s@1": {
+      "header": "xp_idf_p4.h",
+      "type": "xp_idf_i2s",
+      "init": "xp_idf_i2s_init",
+      "fields": ["selector", "pin.mclk", "pin.bclk", "pin.ws", "pin.dout", "pin.din", "param.sample_rate"]
+    },
+    "device.idf-sdmmc@1": {
+      "header": "xp_idf_p4.h",
+      "type": "xp_idf_sdmmc",
+      "init": "xp_idf_sdmmc_init",
+      "fields": ["selector", "pin.d0", "pin.d1", "pin.d2", "pin.d3", "pin.cmd", "pin.clk"]
+    }
+  },
+  "uses": ["threads"],
+  "abi": {"soc_id": "esp32p4"},
+  "hardware_claims": [
+    {"resource": "usb.OTG_HS"},
+    {"resource": "mipi.CSI"},
+    {"resource": "mipi.DSI"},
+    {"resource": "isp.ISP"},
+    {"resource": "ldo.LDO3"},
+    {"resource": "ldo.LDO4"},
+    {"resource": "irq.USB_OTG"},
+    {"resource": "irq.CSI"},
+    {"resource": "irq.DSI"},
+    {"resource": "irq.CSI_BRIDGE"},
+    {"resource": "irq.DSI_BRIDGE"},
+    {"resource": "irq.ISP"},
+    {"resource": "irq.DW_GDMA"},
+    {"resource": "dma.DW_GDMA", "requires": {"units": 2}},
+    {"resource": "dma.AHB_GDMA", "requires": {"units": 1}}
+  ],
+  "esp_idf": {
+    "requires": ["esp_common"],
+    "priv_requires": [
+      "esp_driver_cam", "esp_driver_i2s", "esp_driver_isp", "esp_driver_sdmmc",
+      "esp_hw_support", "esp_lcd", "esp_mm", "esp_psram", "esp_timer",
+      "freertos", "sdmmc", "usb"
+    ],
+    "defaults": "sdkconfig.defaults"
+  }
+}
