@@ -1,0 +1,143 @@
+"""Resolve CMake, GNU drivers, runtime files and include search roots."""
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from xplat_engine.backends.native.configuration import native_config
+from xplat_engine.backends.native.environment import python_identity, sdk_identity
+from xplat_engine.infrastructure.files import encoded, require, sha
+from xplat_engine.infrastructure.tool_inputs import ToolFiles
+from xplat_engine.infrastructure.toolchain import run_text, system_includes
+
+
+RUNTIME_FILES = ("crt0.o", "crt1.o", "Scrt1.o", "crti.o", "crtn.o", "crtbegin.o", "crtbeginS.o", "crtend.o",
+                 "crtendS.o", "libgcc.a", "libgcc_eh.a", "libgcc_s.so", "libstdc++.a", "libstdc++.so",
+                 "libc.a", "libc.so", "libc_nonshared.a", "libm.a", "libm.so", "libnosys.a")
+
+
+def cmake_program(frontend, env):
+    # Python-installed CMake has a location-specific shebang in the launcher.
+    # Ask CMake for its own executable, then fingerprint and invoke that file.
+    with tempfile.TemporaryDirectory() as work:
+        script = Path(work) / "identity.cmake"
+        script.write_text('file(WRITE "${CMAKE_SCRIPT_MODE_FILE}.path" "${CMAKE_COMMAND}")\n')
+        subprocess.run([frontend, "-P", script], env=env, check=True)
+        binary = Path(script.with_suffix(".cmake.path").read_text())
+        require(binary.is_absolute() and binary.is_file() and os.access(binary, os.X_OK),
+                "CMake failed to identify its executable")
+        return binary.resolve()
+
+
+def compiler_programs(tools, env):
+    """Identify the actual GNU drivers and subprocesses behind the SDK launchers."""
+    programs = {}
+    for role in ("cc", "cxx"):
+        invocation = subprocess.check_output([tools[role], "-###", "-c", "-x", "c", os.devnull],
+                                             stderr=subprocess.STDOUT, text=True, env=env)
+        match = re.search(r"^COLLECT_GCC=(.+)$", invocation, re.MULTILINE)
+        require(match, f"cannot identify the GNU driver for {role}")
+        programs[role + "_driver"] = match[1]
+        if role == "cc":
+            # Board launchers can select an ISA description loaded by the underlying compiler.
+            config = re.search(r"'-mdynconfig=([A-Za-z0-9_.-]+)'", invocation)
+            if config:
+                programs["xtensa_configuration"] = str(Path(match[1]).resolve().parent.parent / "lib" / config[1])
+    for role in ("cc1", "cc1plus", "as", "collect2", "ld", "ar", "ranlib", "nm", "objcopy", "objdump"):
+        compiler = tools["cxx"] if role == "cc1plus" else tools["cc"]
+        programs[role] = subprocess.check_output([compiler, "-print-prog-name=" + role],
+                                                 text=True, env=env).strip()
+    resolved = {}
+    for role, name in programs.items():
+        binary = shutil.which(name, mode=os.F_OK if role == "xtensa_configuration" else os.X_OK, path=env["PATH"])
+        require(binary, f"missing native compiler program {role}: {name}")
+        resolved[role] = Path(binary).resolve()
+    return resolved
+
+
+def include_inputs(roots, observed):
+    """Lock search order, names and bytes, including optional headers and symlinks."""
+    files = set()
+    inventory = []
+
+    def visit(root, folder, parents, members):
+        real = folder.resolve()
+        require(real not in parents, f"cyclic native compiler include directory: {folder}")
+        for path in sorted(folder.iterdir()):
+            if path.is_dir():
+                visit(root, path, parents | {real}, members)
+            elif path.is_file():
+                resolved = path.resolve()
+                files.add(resolved)
+                members[path.relative_to(root).as_posix()] = observed.digest(resolved)
+
+    for root in roots:
+        members = {}
+        visit(root, root, set(), members)
+        inventory.append(sha(encoded(members)))
+    return inventory, files
+
+
+def compiler_include_roots(tools, env):
+    roots = system_includes(tools["cc"], [], env)
+    roots.extend(system_includes(tools["cxx"], [], env, language="c++"))
+    sysroot = run_text([tools["cc"], "-print-sysroot"], env)
+    if sysroot:
+        roots.extend(path for base in ("include", "sys-include", "usr/include")
+                     if (path := Path(sysroot) / base).is_dir())
+    return list(dict.fromkeys(roots))
+
+
+def compiler_runtime_inputs(config, tools, env):
+    """Resolve runtime objects in the compiler's supported native multilib modes."""
+    modes = {"default": ()}
+    if config["framework"] == "esp-idf":
+        modes["no-rtti"] = ("-fno-rtti",)
+    records, paths = {}, set()
+    for mode, flags in modes.items():
+        for name in RUNTIME_FILES:
+            candidate = Path(run_text([tools["cc"], *flags, "-print-file-name=" + name], env))
+            if candidate.is_absolute() and candidate.is_file():
+                paths.add(candidate.resolve())
+                records[f"{mode}/{name}"] = tools["observed"].digest(candidate)
+        require(f"{mode}/libgcc.a" in records, f"native compiler did not resolve libgcc.a for {mode}")
+    return records, paths
+
+
+def probe(plan, env):
+    config = native_config(plan)
+    idf = config["framework"] == "esp-idf"
+    var = "IDF_PATH" if idf else "ZEPHYR_BASE"
+    require(os.environ.get(var), f"{var} must point to the pinned native SDK")
+    sdk = Path(os.environ[var]).resolve()
+    record = {"sdk": sdk_identity(sdk, config["sdk_commit"], env)}
+    prefix = "xtensa-" + config["board"] + "-elf-" if idf else ""
+    names = {"cmake": "cmake", "ninja": "ninja", "python": os.getenv("XPLAT_NATIVE_PYTHON", sys.executable),
+             "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd",
+             "git": "git"}
+    if not idf:
+        names["make"] = "make"  # Zephyr builds its native simulator runner with Make.
+    observed = ToolFiles(env)
+    tools = {"sdk": sdk, "sdk_record": record["sdk"], "observed": observed}
+    for role, name in names.items():
+        binary = shutil.which(name, path=env["PATH"])
+        require(binary, f"missing native {role}: {name}")
+        # Keep the interpreter's venv symlink when invoking it.
+        tools[role] = cmake_program(binary, env) if role == "cmake" else Path(binary).absolute()
+        record[role] = dict(observed.program(tools[role]), version=run_text([tools[role], "--version"], env).splitlines()[0])
+    programs = compiler_programs(tools, env)
+    tools.update(nm=programs["nm"], objdump=programs["objdump"])
+    compiler_ids = {role: observed.program(path) for role, path in programs.items()}
+    record["compiler_programs"] = {role: info["sha256"] for role, info in compiler_ids.items()}
+    record["compiler_runtime"] = {role: info["runtime"] for role, info in compiler_ids.items()}
+    include_roots = compiler_include_roots(tools, env)
+    include_digests, tools["system_headers"] = include_inputs(include_roots, observed)
+    tools["include_digests"] = record["compiler_include_dirs"] = include_digests
+    runtime_digests, tools["runtime_paths"] = compiler_runtime_inputs(config, tools, env)
+    tools["runtime_digests"] = record["compiler_runtime_files"] = runtime_digests
+    tools["python_record"] = python_identity(tools["python"], env)
+    record.update(tools["python_record"])
+    return tools, record

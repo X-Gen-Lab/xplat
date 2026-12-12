@@ -65,7 +65,15 @@ host/src/xplat_engine/backends/__init__.py
 host/src/xplat_engine/backends/gnu.py
 host/src/xplat_engine/backends/gnu_driver.py
 host/src/xplat_engine/backends/inputs.py
-host/src/xplat_engine/backends/native.py
+host/src/xplat_engine/backends/native/__init__.py
+host/src/xplat_engine/backends/native/components.py
+host/src/xplat_engine/backends/native/configuration.py
+host/src/xplat_engine/backends/native/contract.py
+host/src/xplat_engine/backends/native/environment.py
+host/src/xplat_engine/backends/native/firmware.py
+host/src/xplat_engine/backends/native/input_audit.py
+host/src/xplat_engine/backends/native/toolchain.py
+host/src/xplat_engine/backends/native/zephyr.py
 host/src/xplat_engine/backends/registry.py
 host/src/xplat_engine/backends/sdcc.py
 host/src/xplat_engine/build/__init__.py
