@@ -81,9 +81,17 @@
     "irq.I2C1": 43,
     "irq.SPI2": 21,
     "irq.SPI3": 22,
-    "irq.LEDC": 35
+    "irq.LEDC": 35,
+    "irq.ADC": 65,
+    "irq.RMT": 40,
+    "irq.PCNT": 41,
+    "irq.PWM0": 31,
+    "irq.TWAI0": 37
   },
-  "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.AHB_GDMA": 5},
+  "sdk_pools": {
+    "irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.AHB_GDMA": 5,
+    "rmt.TX": 4, "rmt.RX": 4, "pcnt.UNIT": 4
+  },
   "dma": {},
   "timers": {
     "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1},
@@ -92,6 +100,15 @@
     "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 14}, "prescalers": 1}
   },
   "peripherals": {
+    "adc.ADC1": {
+      "contract": "device.idf-adc@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
+    },
+    "mcpwm.CAPTURE0": {
+      "contract": "device.idf-capture@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
+    },
+    "twai.TWAI0": {
+      "contract": "device.idf-twai@1", "selector": 0, "clock": "apb", "parameters": {}, "pinmux": {}
+    },
     "uart.UART0": {
       "contract": "device.idf-uart@1",
       "provider": "esp-idf.io",

@@ -95,6 +95,23 @@ class OnboardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integer"):
             self.solve()
 
+    def test_s3_station_owns_fixed_devices_and_budgets_dynamic_channels(self):
+        target = json.loads((ROOT / "platform/targets/esp32s3-idf55.json").read_text())
+        fixed = ["adc.ADC1", "mcpwm.CAPTURE0", "twai.TWAI0", "irq.RMT", "irq.PCNT", "irq.PWM0", "irq.TWAI0"]
+        dynamic = ["timer.GPTIMER", "rmt.TX", "pcnt.UNIT"]
+        module = {"hardware_claims": [{"resource": value} for value in fixed] +
+                  [{"resource": value, "requires": {"units": 1}} for value in dynamic]}
+        result = resolve_hardware({}, target, {"station": module}, Inputs(self.path, ROOT))
+        for resource in fixed:
+            self.assertEqual(result["resource_assignments"][resource], {"owner": "station"})
+        for resource in dynamic:
+            pool = result["resource_assignments"][resource]
+            self.assertEqual(pool["capacity"], 4)
+            self.assertEqual(pool["requests"], {"station": 1})
+        with self.assertRaisesRegex(ValueError, "rmt.TX.*capacity"):
+            resolve_hardware({"claims": [{"resource": "rmt.TX", "owner": "more", "requires": {"units": 4}}]},
+                             target, {"station": module}, Inputs(self.path, ROOT))
+
     def test_disabled_board_wiring_and_dynamic_pools_are_not_fixture_endpoints(self):
         self.request = {}
         for resource in ["gpio.GPIO52", "dma.AHB_GDMA"]:

@@ -103,8 +103,8 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
     check_matrix(soc, die_pins, where)
     pools = obj(soc.get("sdk_pools", {}), where + " SDK resources")
     for pool, capacity in pools.items():
-        require(re.fullmatch(r"(dma|timer|irq)\.[A-Za-z0-9_]+", pool)
-                and pool not in timer_ids | soc["dma"].keys() | interrupts.keys(),
+        require(re.fullmatch(r"(dma|timer|irq|rmt|pcnt)\.[A-Za-z0-9_]+", pool)
+                and pool not in timer_ids | soc["dma"].keys() | interrupts.keys() | die_peripherals,
                 f"{where}: invalid or overlapping SDK resource pool {pool}")
         integer(capacity, 1, 65535, f"{where} {pool} capacity")
     selectors = {}
