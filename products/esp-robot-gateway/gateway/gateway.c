@@ -59,13 +59,23 @@ static bool valid_sample(robot_sample sample) {
            !(sample.flags & ~(ROBOT_FAULT | ROBOT_UPDATE_FAILED));
 }
 
+bool robot_payload(robot_sample sample, uint8_t out[ROBOT_PAYLOAD]) {
+    if (!out || !valid_sample(sample))
+        return false;
+    out[0] = 'G';
+    out[1] = 1;
+    out[2] = sample.node;
+    out[3] = sample.flags;
+    write_field(out + 4, 2, sample.boot);
+    write_field(out + 6, 4, sample.sequence);
+    write_field(out + 10, 2, sample.value);
+    return true;
+}
+
 size_t robot_frame(robot_sample sample, uint8_t* output, size_t capacity) {
-    uint8_t wire[ROBOT_PAYLOAD] = {'G', 1, sample.node, sample.flags};
-    if (!valid_sample(sample))
+    uint8_t wire[ROBOT_PAYLOAD];
+    if (!robot_payload(sample, wire))
         return 0;
-    write_field(wire + 4, 2, sample.boot);
-    write_field(wire + 6, 4, sample.sequence);
-    write_field(wire + 10, 2, sample.value);
     return xplat_link_encode(wire, sizeof wire, output, capacity);
 }
 

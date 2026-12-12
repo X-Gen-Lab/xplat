@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "name": "robot-node",
+  "target": "avr",
+  "profile": "tiny",
+  "application": "robot.node",
+  "manifests": [
+    "node/component.json",
+    "gateway/component.json",
+    "@xplat/platform/components/foundation.codec/component.json",
+    "@xplat/platform/components/adapters/link-v1/component.json",
+    "@xplat/platform/components/foundation.crc16/component.json",
+    "@xplat/platform/contracts/core/component.json",
+    "@xplat/platform/contracts/io/component.json",
+    "@xplat/platform/contracts/time/component.json",
+    "@xplat/platform/contracts/device/component.json",
+    "@xplat/platform/contracts/execution/component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "avr": {
+      "executor": "link_avr",
+      "fixture": {
+        "scope": "model",
+        "shared": {
+          "uart.USART0": "uart-peer",
+          "gpio.PB5": "observe"
+        }
+      },
+      "files": {
+        "vectors": "@xplat/tests/vectors/link-v1.json",
+        "uart-probe": "@xplat/platform/providers/runtime/avr/tests/uart_sim.c",
+        "activity-probe": "@xplat/platform/providers/runtime/avr/tests/avr_activity.c",
+        "replay": "@xplat/platform/providers/runtime/avr/tests/check_uart.py"
+      }
+    },
+    "g474-freertos": {
+      "executor": "link_renode",
+      "fixture": {
+        "scope": "model",
+        "shared": {
+          "uart.USART2": "uart-peer",
+          "gpio.PA5": "observe"
+        }
+      },
+      "files": {
+        "vectors": "@xplat/tests/vectors/link-v1.json",
+        "board": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl",
+        "probe": "@xplat/platform/providers/bsp/stm32g474/model/g474_renode.py"
+      }
+    }
+  }
+}

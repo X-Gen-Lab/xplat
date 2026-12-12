@@ -47,6 +47,10 @@ bool robot_config_write(robot_config config, uint8_t out[ROBOT_CONFIG_SIZE]);
 bool robot_config_read(robot_config* config, const uint8_t* data, size_t size);
 /** \brief Reset volatile sessions after validating the configuration. */
 bool robot_gateway_init(robot_gateway* gateway, robot_config config);
+/** \brief Validate a sample and emit its canonical, unframed payload.
+ * Invalid samples leave the caller's output unchanged.
+ */
+bool robot_payload(robot_sample sample, uint8_t out[ROBOT_PAYLOAD]);
 /** \brief Build a single Link-v1 frame or return zero for invalid input. */
 size_t robot_frame(robot_sample sample, uint8_t* output, size_t capacity);
 /** \brief Accept one CRC-checked payload. Serial numbers use half-range

@@ -22,7 +22,7 @@
       "profile": "tiny",
       "board": "atmega328p-16mhz-ref",
       "revision": "contract-v1",
-      "project": "@xplat/examples/communication/project.json",
+      "project": "node.json",
       "depends_on": []
     },
     {
@@ -33,7 +33,7 @@
       "profile": "standard",
       "board": "nucleo-g474re",
       "revision": "contract-v1",
-      "project": "@xplat/examples/communication/project.json",
+      "project": "node.json",
       "depends_on": [
         "remote-app"
       ]
