@@ -1,0 +1,31 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "cube.watchdog",
+  "version": "1.0.0",
+  "sources": [
+    "src/watchdog.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.watchdog"
+  ],
+  "requires": {},
+  "provides": {
+    "device.watchdog": 1
+  },
+  "uses": [],
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "modules": {
+      "hal": [
+        "iwdg"
+      ]
+    }
+  },
+  "hardware_claims": [
+    {
+      "resource": "watchdog.IWDG"
+    }
+  ]
+}

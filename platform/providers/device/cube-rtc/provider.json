@@ -1,0 +1,31 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "cube.rtc",
+  "version": "1.0.0",
+  "sources": [
+    "src/rtc.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.rtc"
+  ],
+  "requires": {},
+  "provides": {
+    "device.rtc": 1
+  },
+  "uses": [],
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "modules": {
+      "hal": [
+        "rtc"
+      ]
+    }
+  },
+  "hardware_claims": [
+    {
+      "resource": "rtc.RTC"
+    }
+  ]
+}

@@ -4,17 +4,6 @@
 static UART_HandleTypeDef line;
 static unsigned opened;
 
-static int task_context(void) {
-    if (__get_IPSR() || __get_PRIMASK())
-        return 0;
-#if !defined(__ARM_ARCH_6M__)
-    if (__get_BASEPRI())
-        return 0;
-#endif
-    unsigned enabled = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_TICKINT_Msk;
-    return (SysTick->CTRL & enabled) == enabled;
-}
-
 static int release_line(void) {
     HAL_StatusTypeDef status = HAL_UART_DeInit(&line);
     __HAL_RCC_USART2_FORCE_RESET();
@@ -27,7 +16,7 @@ static int release_line(void) {
 
 int xp_serial_open(uint32_t baud) {
     if (opened || (baud != 9600 && baud != 57600 && baud != 115200) ||
-        !task_context())
+        !xp_cube_poll_ready())
         return -1;
     GPIO_InitTypeDef pad = {0};
     pad.Mode = GPIO_MODE_AF_PP;
@@ -120,14 +109,14 @@ int xp_serial_try_write(uint8_t octet) {
 
 int xp_serial_send(const uint8_t* data, uint16_t bytes, uint16_t timeout_ms) {
     if (!opened || !data || !bytes || !timeout_ms || timeout_ms > 32767 ||
-        !task_context())
+        !xp_cube_poll_ready())
         return -1;
     return HAL_UART_Transmit(&line, data, bytes, timeout_ms) == HAL_OK ? 0 : -1;
 }
 
 int xp_serial_receive(uint8_t* data, uint16_t bytes, uint16_t timeout_ms) {
     if (!opened || !data || !bytes || !timeout_ms || timeout_ms > 32767 ||
-        !task_context())
+        !xp_cube_poll_ready())
         return -1;
     uint32_t start = HAL_GetTick();
     for (uint16_t i = 0; i < bytes;) {

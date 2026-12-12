@@ -45,8 +45,7 @@ int xp_i2c_open(void) {
 static int transfer(uint8_t address, uint8_t* data, uint16_t bytes,
                     uint16_t timeout_ms, int read) {
     if (!opened || address < 8 || address > 0x77 || !data || !bytes ||
-        !timeout_ms || timeout_ms > 32767 || __get_IPSR() || __get_PRIMASK() ||
-        __get_BASEPRI() || !(SysTick->CTRL & SysTick_CTRL_TICKINT_Msk))
+        !timeout_ms || timeout_ms > 32767 || !xp_cube_poll_ready())
         return -1;
     uint16_t device = (uint16_t)(address << 1);
     HAL_StatusTypeDef status =

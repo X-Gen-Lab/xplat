@@ -49,8 +49,7 @@ int xp_spi_transfer(const uint8_t* tx, uint8_t* rx, uint16_t bytes,
                     uint16_t timeout_ms) {
     uintptr_t a = (uintptr_t)tx, b = (uintptr_t)rx;
     if (!opened || !tx || !rx || !bytes || (a > b ? a - b : b - a) < bytes ||
-        !timeout_ms || timeout_ms > 32767 || __get_IPSR() || __get_PRIMASK() ||
-        __get_BASEPRI() || !(SysTick->CTRL & SysTick_CTRL_TICKINT_Msk))
+        !timeout_ms || timeout_ms > 32767 || !xp_cube_poll_ready())
         return -1;
     HAL_StatusTypeDef status =
         HAL_SPI_TransmitReceive(&bus, tx, rx, bytes, timeout_ms);

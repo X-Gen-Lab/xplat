@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "app.clock",
+  "version": "1.0.0",
+  "sources": [
+    "app.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.watchdog",
+    "contract.rtc",
+    "contract.power",
+    "contract.time"
+  ],
+  "requires": {
+    "device.watchdog": 1,
+    "device.rtc": 1,
+    "device.power": 1,
+    "time.monotonic": 1
+  },
+  "provides": {},
+  "uses": []
+}

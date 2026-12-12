@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "runtime.cube-clock",
+  "version": "1.0.0",
+  "sources": ["src/clock.c"],
+  "headers": [],
+  "dependencies": ["contract.time"],
+  "requires": {},
+  "provides": {"time.monotonic": 1},
+  "source_sdk": {"adapter": "stm32cube", "modules": {"hal": ["cortex"]}},
+  "uses": []
+}
