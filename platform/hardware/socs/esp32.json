@@ -75,10 +75,10 @@
   "sdk_pools": {"irq.CPU0": 32, "irq.CPU1": 32, "timer.GPTIMER": 4, "dma.SPI": 2},
   "dma": {},
   "timers": {
-    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
-    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
-    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1},
-    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "prescalers": 1}
+    "LEDC0": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"},
+    "LEDC1": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"},
+    "LEDC2": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"},
+    "LEDC3": {"channels": [], "clock": "apb", "parameters": {"width_bits": 20}, "divider_owner": "sdk"}
   },
   "peripherals": {
     "uart.UART0": {

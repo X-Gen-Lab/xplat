@@ -88,6 +88,19 @@ class MatrixTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "storage"):
             self.solve()
 
+    def test_sdk_owned_timer_does_not_offer_a_fictitious_static_divider(self):
+        self.soc["timers"]["PWM"] = {"channels": [], "clock": "bus", "parameters": {"width_bits": 14},
+                                      "divider_owner": "sdk"}
+        self.request["claims"] = [{"resource": "timer.PWM", "owner": "pwm"}]
+        self.assertEqual(self.solve()["resource_assignments"]["timer.PWM"], {"owner": "pwm"})
+        self.soc["timers"]["PWM"]["channels"] = ["CH0"]
+        with self.assertRaisesRegex(ValueError, "SDK divider"):
+            self.solve()
+        self.soc["timers"]["PWM"]["channels"] = []
+        self.soc["timers"]["PWM"]["prescalers"] = 1
+        with self.assertRaisesRegex(ValueError, "SDK divider"):
+            self.solve()
+
     def test_implicit_exclusions_are_not_bypassed_by_extensions(self):
         self.board["reserved"] = {"usb": ["gpio.P1"]}
         with self.assertRaisesRegex(ValueError, "gpio.P1.*usb.*peer"):
