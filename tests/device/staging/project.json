@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "name": "staging-check",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "app.staging",
+  "manifests": [
+    "component.json",
+    "@xplat/platform/contracts/device/staging/component.json",
+    "@xplat/platform/providers/device/g4-staging/provider.json"
+  ],
+  "providers": {
+    "device.staging": "g4.staging"
+  },
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "steps": [
+          32,
+          3
+        ]
+      }
+    }
+  },
+  "layout": {
+    "partitions": {
+      "app": {
+        "offset": 0,
+        "size": 262144
+      },
+      "staging": {
+        "offset": 262144,
+        "size": 131072
+      }
+    }
+  }
+}

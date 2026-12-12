@@ -1,0 +1,7 @@
+#ifndef XPLAT_TEST_STAGING_H
+#define XPLAT_TEST_STAGING_H
+#define XPLAT_ACTIVE_BASE   start
+#define XPLAT_ACTIVE_BYTES  262144u
+#define XPLAT_STAGING_BASE  storage
+#define XPLAT_STAGING_BYTES bytes
+#endif

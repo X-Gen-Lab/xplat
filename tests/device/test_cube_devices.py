@@ -8,14 +8,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class DeviceContracts(unittest.TestCase):
-    def exercise(self, name, paths, *sources):
+    def exercise(self, name, paths, *sources, runs=((),)):
         with tempfile.TemporaryDirectory() as tmp:
             image = Path(tmp) / name
             subprocess.run(["gcc", "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic",
                             *["-I" + p for p in paths], "-Itests/device/cube",
                             f"tests/device/cube/{name}.c", *sources, "-o", image],
                            cwd=ROOT, check=True)
-            subprocess.run([image], timeout=5, check=True)
+            for args in runs:
+                subprocess.run([image, *args], timeout=5, check=True)
 
     def test_gpio_order_context_and_lifecycle(self):
         self.exercise("output", ["platform/contracts/device/output"],
@@ -32,3 +33,8 @@ class DeviceContracts(unittest.TestCase):
 
     def test_can_frame_format_identifiers_and_exact_dlc(self):
         self.exercise("can", ["platform/contracts/device/can"])
+
+    def test_inactive_flash_bank_erasure_programming_and_relock_failures(self):
+        self.exercise("staging", ["platform/contracts/device/staging", "tests/device/flash"],
+                      "platform/providers/device/g4-staging/src/staging.c",
+                      runs=[(case,) for case in ("ok", "unlock", "lock", "erase", "dirty", "program", "verify")])
