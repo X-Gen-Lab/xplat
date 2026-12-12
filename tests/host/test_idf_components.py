@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from xplat_engine.backends.native import components
 from xplat_engine.backends.native.configuration import kconfig_values
@@ -121,6 +122,42 @@ class ComponentPlan(unittest.TestCase):
         rows["espressif/sensor"]["source"]["registry_url"] = "https://changed.example.com"
         with self.assertRaisesRegex(ValueError, "registry differs"):
             edges(sensor, sdk)
+
+    def test_unsupported_manager_sources_stop_before_native_probe(self):
+        from xplat_engine.build.idf import prepare_components
+        request = self.root / "idf_component.yml"
+        for key in ("git", "path", "override_path", "rules", "matches"):
+            request.write_text(json.dumps({"dependencies": {"acme/touch": {"version": "1.0.0", key: "value"}}}))
+            with self.subTest(key=key), patch("xplat_engine.build.idf.probe") as probe:
+                with self.assertRaisesRegex(ValueError, key):
+                    prepare_components(request, "esp32c3", self.root / "stage")
+                probe.assert_not_called()
+
+    def test_explicit_sdk_selection_and_incomplete_offline_cache(self):
+        from xplat_engine.build.idf import _select, prepare_components
+        with patch.dict("os.environ", {"XPLAT_SDK_HOME": str(self.root / "registry")}):
+            with self.assertRaisesRegex(ValueError, "--sdk"):
+                _select("esp32s3", None)
+            with self.assertRaisesRegex(ValueError, "does not support"):
+                _select("esp32c3", "esp-idf@5.4.2")
+            config = _select("esp32c3", None)
+            self.assertEqual(config, _select("esp32c3", "esp-idf@5.5.6"))
+            cache = self.root / "deps"
+            cache.mkdir()
+            dest = self.root / "restored"
+            manifest = self.root / "request.yml"
+            manifest.write_text('dependencies: {sensor: "1.0.0"}')
+            (cache / "managed.json").write_text(json.dumps(dict(
+                schema=2, target="esp32", sdk_commit=config["sdk_commit"], metadata={}, components={})))
+            with patch("xplat_engine.build.idf.probe") as probe:
+                with self.assertRaisesRegex(ValueError, "different chip"):
+                    prepare_components(manifest, "esp32c3", dest, cache=cache)
+                self.assertFalse(dest.exists())
+                (cache / "link").symlink_to(manifest)
+                with self.assertRaisesRegex(ValueError, "invalid cache input"):
+                    prepare_components(manifest, "esp32c3", dest, cache=cache)
+                self.assertFalse(dest.exists())
+                probe.assert_not_called()
 
     def test_offline_registry_metadata_and_bytes(self):
         import hashlib
