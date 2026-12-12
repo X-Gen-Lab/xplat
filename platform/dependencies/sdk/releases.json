@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "packages": {
+    "cmsis-core": {
+      "source": "https://codeload.github.com/ARM-software/CMSIS_5/tar.gz/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+      "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+      "version": "5.9.0",
+      "sha256": "9f7f0080795b1635b82d9f7b084d37011866cd78365749997391ba0f9602f9fe",
+      "tree_sha256": "24784b4a71200cd989f61ad7e866c8daf264522b55699797500ba7dd8669ccfc",
+      "paths": [
+        "CMSIS/Core/Include"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE.txt",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+      }
+    },
+    "f1-device": {
+      "source": "https://codeload.github.com/STMicroelectronics/cmsis-device-f1/tar.gz/c8e9a4a4f16b6d2cb2a2083cbe5161025280fb22",
+      "commit": "c8e9a4a4f16b6d2cb2a2083cbe5161025280fb22",
+      "version": "4.3.5",
+      "sha256": "a48369b6cbd9196c6e15606cb031772e29521043be730d3e3ddcd165f8268541",
+      "tree_sha256": "5b8f264ce22250d30186fc6ddeaca387ba2241975a5391c19cd9b80080ea06d4",
+      "paths": [
+        "Include",
+        "Source/Templates"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "License.md",
+        "sha256": "b645e89bbfb6accf914cf7adca011712bf90055391fdd55f2af6439d98aa36d4"
+      }
+    },
+    "f1-hal": {
+      "source": "https://codeload.github.com/STMicroelectronics/stm32f1xx-hal-driver/tar.gz/fee494a92b5ad331f92ad21f76c66a5cb83773ee",
+      "commit": "fee494a92b5ad331f92ad21f76c66a5cb83773ee",
+      "version": "1.1.10",
+      "sha256": "70444182beec1a7c58cfda19e2c65420c1153422e532f8ee5f71e972e0873987",
+      "tree_sha256": "ca44c3783003f95325ff212f05f527449e05797e689e931db6e8e2d82c4f5fc9",
+      "paths": [
+        "Inc",
+        "Src"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "file": "LICENSE.md",
+        "sha256": "dff179cfe1405dc3381dc6865bf4a5173b35605b65694d73356b01aaec1f09f1"
+      }
+    },
+    "f4-device": {
+      "source": "https://codeload.github.com/STMicroelectronics/cmsis-device-f4/tar.gz/8c79dcf2f1d866d139a5d66240083ae6194b6dd1",
+      "commit": "8c79dcf2f1d866d139a5d66240083ae6194b6dd1",
+      "version": "2.6.12",
+      "sha256": "8ce38285fbfb7ec9c4936c0b23a0c8f9e4e67ae7729e0b7d10f2aef9f4f9ae25",
+      "tree_sha256": "e372c04e97a08d7b6772c3dfc0a4b7f8cbe454e40d436266b73e3d8ad88138b7",
+      "paths": [
+        "Include",
+        "Source/Templates"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE.md",
+        "sha256": "438d3731b7775cf53569ad192b091df1beb9faa1f1722f925b46dc8634ae11cb"
+      }
+    },
+    "f4-hal": {
+      "source": "https://codeload.github.com/STMicroelectronics/stm32f4xx-hal-driver/tar.gz/6ef30cf0ef6cc29ad518f37b9e6de89b6b815f90",
+      "commit": "6ef30cf0ef6cc29ad518f37b9e6de89b6b815f90",
+      "version": "1.8.6",
+      "sha256": "a5259615ec1e2041e2eda26ca7063fe747aa1bddce0f56e257cfb18688ff60ec",
+      "tree_sha256": "239e05cc27aeef024bd48e1bc5115c93914f06feb7bf5d5a49df45fb9c076017",
+      "paths": [
+        "Inc",
+        "Src"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "file": "LICENSE.md",
+        "sha256": "1a0c3a2cf55d2d808048d452c6598d441f89890d62d0890147459ec6db61037a"
+      }
+    },
+    "g0-device": {
+      "source": "https://codeload.github.com/STMicroelectronics/cmsis-device-g0/tar.gz/f576c24e123edf3332988ecd49512c0f35f85186",
+      "commit": "f576c24e123edf3332988ecd49512c0f35f85186",
+      "version": "1.4.5",
+      "sha256": "069d196db0c3adba6cdd71d0aa3298ad3d4e7d8642036d9f25e58d656cba8b2d",
+      "tree_sha256": "8de165dde3d1344b43bd659e051514b11a38beea62d1498abce85974affa8e1f",
+      "paths": [
+        "Include",
+        "Source/Templates"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE.md",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "g0-hal": {
+      "source": "https://codeload.github.com/STMicroelectronics/stm32g0xx-hal-driver/tar.gz/a0cf8a8b96183fdcc2e3b1cf0bcf0825f27bd0c9",
+      "commit": "a0cf8a8b96183fdcc2e3b1cf0bcf0825f27bd0c9",
+      "version": "1.4.7",
+      "sha256": "406bd9d71c7cd02e5fb8dc4319f933905a5593125b7a5c01ec2a6163f0c9ff7b",
+      "tree_sha256": "eeff2707b3ad58bad3a8b32cd67edf9a16e34053fbc4d7eccb3bcf9190f43e0c",
+      "paths": [
+        "Inc",
+        "Src"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "file": "LICENSE.md",
+        "sha256": "3564c849dfd5e628732afb7933ccb1c983b53f7ac6bb237b6177691339082671"
+      }
+    },
+    "g4-device": {
+      "source": "https://codeload.github.com/STMicroelectronics/cmsis-device-g4/tar.gz/25664ddc3a7624ae9627ae8c4c672073dc5b2539",
+      "commit": "25664ddc3a7624ae9627ae8c4c672073dc5b2539",
+      "version": "1.2.6",
+      "sha256": "29f1c6a51740012cb6fec5c75ec175b1aac1f1a98adc2989eff4f5f5dbb4c6b5",
+      "tree_sha256": "2a2ec20abb720d21880e596c836fd6c9ede10de81bebaa6f95d55e03c86ffce2",
+      "paths": [
+        "Include",
+        "Source/Templates"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE.md",
+        "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
+      }
+    },
+    "g4-hal": {
+      "source": "https://codeload.github.com/STMicroelectronics/stm32g4xx-hal-driver/tar.gz/f5929f431f9effe45fbe18f5337e4753ced9ac92",
+      "commit": "f5929f431f9effe45fbe18f5337e4753ced9ac92",
+      "version": "1.2.7",
+      "sha256": "08616f4ce3dcb3089386409b3a204c0e93ca560f5d5c180df0c1d3af729095e3",
+      "tree_sha256": "c8adebce11bb3dd75f3e96081d59aac8bb7f6aa109d6e69d7a964a84227f346d",
+      "paths": [
+        "Inc",
+        "Src"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "file": "LICENSE.md",
+        "sha256": "1a0c3a2cf55d2d808048d452c6598d441f89890d62d0890147459ec6db61037a"
+      }
+    },
+    "h7-device": {
+      "source": "https://codeload.github.com/STMicroelectronics/cmsis-device-h7/tar.gz/277b283ad9ab79ea85ee42920e371b019d7defb0",
+      "commit": "277b283ad9ab79ea85ee42920e371b019d7defb0",
+      "version": "1.10.8",
+      "sha256": "29a9e511f8173baf853127b01849a15231f7c2033da708dbf177f06bba5587ee",
+      "tree_sha256": "05d3c1e619e624ca732e7053d47896a0ac44e946a0561c8a544ec73e896c04b6",
+      "paths": [
+        "Include",
+        "Source/Templates"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE.md",
+        "sha256": "053a83960032ab6bbd2231a3b6300bde3b4e526dcf11a61394907c0bdaacd713"
+      }
+    },
+    "h7-hal": {
+      "source": "https://codeload.github.com/STMicroelectronics/stm32h7xx-hal-driver/tar.gz/65e5c7e40456f4d76d79f972738a16cb3a17762c",
+      "commit": "65e5c7e40456f4d76d79f972738a16cb3a17762c",
+      "version": "1.11.7",
+      "sha256": "7e7671284043532cbe6bc3deebad1e1bb48ff5bd487abc268abe622107c99230",
+      "tree_sha256": "64b327d23f7fd9c6c6babad87077ea778ac31bd9f5eec726d8c618cd835e6183",
+      "paths": [
+        "Inc",
+        "Src"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "file": "LICENSE.md",
+        "sha256": "1a0c3a2cf55d2d808048d452c6598d441f89890d62d0890147459ec6db61037a"
+      }
+    },
+    "u5-device": {
+      "source": "https://codeload.github.com/STMicroelectronics/cmsis-device-u5/tar.gz/624374fa1e21ca195d6f2102ac0caaa50d0ea4c8",
+      "commit": "624374fa1e21ca195d6f2102ac0caaa50d0ea4c8",
+      "version": "1.4.3",
+      "sha256": "2acf79a2ae6a6773a2213ca61117febda7054c19682bf26b0b98ba5bd87b6354",
+      "tree_sha256": "9cd6bc8eadc45d03eb5fc31c33986965544b1b8ecd2377ff27ae83dbf7347f68",
+      "paths": [
+        "Include",
+        "Source/Templates"
+      ],
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE.md",
+        "sha256": "fdb37bec600bb3784d8c5fffdddf225f9d4ee8cc225320a01394f5da01e7efc1"
+      }
+    },
+    "u5-hal": {
+      "source": "https://codeload.github.com/STMicroelectronics/stm32u5xx-hal-driver/tar.gz/2552682ee5a0d6f826a6435750fc9267be65868b",
+      "commit": "2552682ee5a0d6f826a6435750fc9267be65868b",
+      "version": "1.6.3",
+      "sha256": "bfec36e28f032d0c1742a94b1f1a3567b98f5a28750b2d37c19c749471322d21",
+      "tree_sha256": "70d329cd4fa30d756e5eb29b02d6114c148ccd0ab0e092e4355ab126ab392634",
+      "paths": [
+        "Inc",
+        "Src"
+      ],
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "file": "LICENSE.md",
+        "sha256": "3ef135517604c828e7e2ac60daa5d34ce90a258dd0dfbec140651ac173b45ced"
+      }
+    }
+  },
+  "releases": {
+    "esp-idf@5.4.2": {
+      "adapter": "esp-idf",
+      "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+      "source": "https://github.com/espressif/esp-idf/releases/download/v5.4.2/esp-idf-v5.4.2.zip",
+      "sha256": "5fd4eb083a8a5007af4ea28bd04f0d595c9d310b86ad4321d9dd72fbaac2bcd2",
+      "constraints": "espidf.constraints.v5.4.txt",
+      "constraints_sha256": "967336ab795c9a0acd638788edd851436cdcf5135d35dad49cadb3f4f53a5880",
+      "targets": [
+        "esp32s3"
+      ]
+    },
+    "esp-idf@5.5.6": {
+      "adapter": "esp-idf",
+      "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+      "source": "https://github.com/espressif/esp-idf/releases/download/v5.5.6/esp-idf-v5.5.6.zip",
+      "sha256": "d6c08f2bd7f0875c46c65cb5a34f83337bea092c9b0337405f62d1923ed73ddb",
+      "constraints": "espidf.constraints.v5.5.txt",
+      "constraints_sha256": "37f5a6814195f23c3b0d802921857a2e30d9981783b7ce5b906b0a9ba5d5a253",
+      "targets": [
+        "esp32",
+        "esp32s3",
+        "esp32c3",
+        "esp32c6",
+        "esp32s2",
+        "esp32c2",
+        "esp32h2",
+        "esp32c5",
+        "esp32p4"
+      ]
+    },
+    "zephyr@4.2.0": {
+      "adapter": "zephyr",
+      "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+      "source": "https://github.com/zephyrproject-rtos/zephyr.git",
+      "targets": [
+        "native_sim/native/64"
+      ]
+    },
+    "stm32cube-f1@1.8.7": {
+      "adapter": "source",
+      "source": "https://github.com/STMicroelectronics/STM32CubeF1.git",
+      "commit": "d12e75247d5bcedc734f829b394517ab4c2726e3",
+      "targets": [
+        "stm32f103rbt6"
+      ],
+      "components": {
+        "core": {
+          "package": "cmsis-core",
+          "depends": []
+        },
+        "device": {
+          "package": "f1-device",
+          "depends": [
+            "core"
+          ]
+        },
+        "hal": {
+          "package": "f1-hal",
+          "depends": [
+            "device"
+          ]
+        }
+      }
+    },
+    "stm32cube-f4@1.29.0": {
+      "adapter": "source",
+      "source": "https://github.com/STMicroelectronics/STM32CubeF4.git",
+      "commit": "94895b5f5f42522741f49d902ad9b8af32ded191",
+      "targets": [
+        "stm32f407vgt6"
+      ],
+      "components": {
+        "core": {
+          "package": "cmsis-core",
+          "depends": []
+        },
+        "device": {
+          "package": "f4-device",
+          "depends": [
+            "core"
+          ]
+        },
+        "hal": {
+          "package": "f4-hal",
+          "depends": [
+            "device"
+          ]
+        }
+      }
+    },
+    "stm32cube-g0@1.6.3": {
+      "adapter": "source",
+      "source": "https://github.com/STMicroelectronics/STM32CubeG0.git",
+      "commit": "878a6fd8ad440c70ee32bc6d7ad526babb6e04f4",
+      "targets": [
+        "stm32g071rbt6"
+      ],
+      "components": {
+        "core": {
+          "package": "cmsis-core",
+          "depends": []
+        },
+        "device": {
+          "package": "g0-device",
+          "depends": [
+            "core"
+          ]
+        },
+        "hal": {
+          "package": "g0-hal",
+          "depends": [
+            "device"
+          ]
+        }
+      }
+    },
+    "stm32cube-g4@1.6.3": {
+      "adapter": "source",
+      "source": "https://github.com/STMicroelectronics/STM32CubeG4.git",
+      "commit": "d11b194a9f05d1b143d154771f3dbc282c8052a5",
+      "targets": [
+        "stm32g474ret6"
+      ],
+      "components": {
+        "core": {
+          "package": "cmsis-core",
+          "depends": []
+        },
+        "device": {
+          "package": "g4-device",
+          "depends": [
+            "core"
+          ]
+        },
+        "hal": {
+          "package": "g4-hal",
+          "depends": [
+            "device"
+          ]
+        }
+      }
+    },
+    "stm32cube-h7@1.13.1": {
+      "adapter": "source",
+      "source": "https://github.com/STMicroelectronics/STM32CubeH7.git",
+      "commit": "4a358b8aad71369e1af744ad54e28235c578882f",
+      "targets": [
+        "stm32h743zit6"
+      ],
+      "components": {
+        "core": {
+          "package": "cmsis-core",
+          "depends": []
+        },
+        "device": {
+          "package": "h7-device",
+          "depends": [
+            "core"
+          ]
+        },
+        "hal": {
+          "package": "h7-hal",
+          "depends": [
+            "device"
+          ]
+        }
+      }
+    },
+    "stm32cube-u5@1.9.0": {
+      "adapter": "source",
+      "source": "https://github.com/STMicroelectronics/STM32CubeU5.git",
+      "commit": "d88042df24f16799957c24f00c2b234c9e306188",
+      "targets": [
+        "stm32u575zit6q"
+      ],
+      "components": {
+        "core": {
+          "package": "cmsis-core",
+          "depends": []
+        },
+        "device": {
+          "package": "u5-device",
+          "depends": [
+            "core"
+          ]
+        },
+        "hal": {
+          "package": "u5-hal",
+          "depends": [
+            "device"
+          ]
+        }
+      }
+    }
+  }
+}

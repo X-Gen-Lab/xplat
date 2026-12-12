@@ -16,17 +16,21 @@ from xplat_engine.backends.native.toolchain import probe_runtime
 from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, publish, require, sha
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import build_env
-from xplat_engine.model.native_sdk import IDF_TOOLS, RELEASES, activate, installation, registration, registry_root, runtime_layout
+from xplat_engine.model.native_sdk import (
+    IDF_TOOLS, RELEASES, activate, installation, registration, registry_root, runtime_layout, source_sdk,
+)
+from xplat_engine.model.sdk_manifest import read_catalog
+from xplat_engine.workspace.sdk_sources import install_sources
 
 
 def list_sdks():
     """Read registration envelopes without running tools. Inspection probes the runtime."""
     entries = []
-    for name, release in RELEASES.items():
+    for name, release in read_catalog().items():
         row = {"name": name, **release, "installed": False, "status": "absent"}
         if os.path.lexists(registry_root() / (name + ".json")):
             try:
-                record = installation(name)
+                record = inspect(name) if release["adapter"] == "source" else installation(name)
             except (OSError, ValueError) as error:
                 row.update(status="invalid", error=str(error))
             else:
@@ -170,9 +174,14 @@ def copy_runtime(source, root, name):
         path.write_bytes(path.read_bytes().replace(old, new))
 
 
-def install(name, source, in_place=False):
+def install(name, source=None, in_place=False, *, cache=None, offline=False, repair=False):
     """Publish the record last. An incomplete copy is never selected by a build."""
-    require(name in RELEASES, f"unknown SDK release {name}")
+    release = read_catalog().get(name)
+    require(release, f"unknown SDK release {name}")
+    if release["adapter"] == "source":
+        require(source is None and not in_place, f"{name}: use --cache for pinned source archives")
+        return install_sources(name, release, cache, offline=offline, repair=repair)
+    require(source and not (cache or offline or repair), f"{name}: use --from with a prepared SDK runtime")
     source = source.resolve()
     home = registry_root()
     require(source.is_dir() and not home.is_relative_to(source), "select a prepared SDK outside the registry")
@@ -196,6 +205,12 @@ def install(name, source, in_place=False):
 
 
 def inspect(name):
+    release = read_catalog().get(name)
+    require(release, f"unknown SDK release {name}")
+    if release["adapter"] == "source":
+        root, identity = source_sdk(name)
+        identity.pop("sha256")
+        return registration(root, identity)
     document = installation(name)
     current = observe(name, Path(document["root"]))
     require(current == document["identity"], f"{name}: installed SDK or toolchain differs from registration")
