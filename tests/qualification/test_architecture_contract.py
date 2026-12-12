@@ -153,6 +153,13 @@ class ArchitectureContractTests(unittest.TestCase):
         self.refuses("Platform input has no owning declaration", "invalid public declaration",
                      "'nonexistent' is not valid")
 
+    def test_public_schema_is_owned_by_its_canonical_path(self):
+        canonical = self.root / "platform/schemas/product.schema.json"
+        self.write("platform/schemas/extra/product.schema.json", canonical.read_text())
+        self.refuses("duplicate public schema identity, owned by platform/schemas/product.schema.json")
+        canonical.unlink()
+        self.refuses("required public schema is missing")
+
     def test_distribution_closure_rejects_missing_formal_source_and_historical_input(self):
         self.write("engineering/history/replay.py", "")
         self.write(INVENTORY, "engineering/history/replay.py\n")

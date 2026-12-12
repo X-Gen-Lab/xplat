@@ -123,14 +123,19 @@ def schema_validators(root, documents, issues):
                if path.is_relative_to(PLATFORM / "schemas") and path.name.endswith(".schema.json")}
     store = {(root / path).as_uri(): doc for path, doc in schemas.items()}
     validators = {}
-    for name in sorted(PUBLIC_SCHEMAS - {path.name for path in schemas}):
-        issues.append(f"ARCH-02 platform/schemas/{name}: required public schema is missing")
+    schema_root = PLATFORM / "schemas"
+    for name in sorted(PUBLIC_SCHEMAS):
+        canonical = schema_root / name
+        if canonical not in schemas:
+            issues.append(f"ARCH-02 {canonical}: required public schema is missing")
     for path, schema in schemas.items():
         try:
+            if path.name in PUBLIC_SCHEMAS and path.parent != schema_root:
+                raise ValueError(f"duplicate public schema identity, owned by {schema_root / path.name}")
             Draft202012Validator.check_schema(schema)
             schema_pointers(schemas, path, schema)
             resolver = CheckoutSchemas((root / path).as_uri(), schema, store=store)
-            validators[path.name] = Draft202012Validator(schema, resolver=resolver)
+            validators[path] = Draft202012Validator(schema, resolver=resolver)
         except (AttributeError, KeyError, TypeError, ValueError, SchemaError) as error:
             detail = error.message if isinstance(error, SchemaError) else str(error)
             issues.append(f"ARCH-02 {path}: {detail}")
@@ -368,7 +373,8 @@ def check_platform(root, tracked, directories, issues, exceptions):
     declared_inputs = set()
     validators = schema_validators(root, documents, issues)
     for path, value in documents.items():
-        validator = validators.get(declaration_schema(path, value))
+        schema_name = declaration_schema(path, value)
+        validator = validators.get(PLATFORM / "schemas" / schema_name) if schema_name is not None else None
         if validator is not None:
             try:
                 validator.validate(value)
