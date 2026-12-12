@@ -1,0 +1,1114 @@
+{
+  "archive": {
+    "bytes": 3309927,
+    "location": "handoff",
+    "path": "checks/hardware/F3-ef6304a-portable.zip",
+    "sha256": "1ad46245003d4606c54e5fcbd33575ad76c18dafbc1d69535e9eafddd34ee36d"
+  },
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "physical": {
+    "HIL": "NOT_EVALUATED",
+    "RF": "NOT_EVALUATED",
+    "power": "NOT_EVALUATED",
+    "wiring": "NOT_EVALUATED"
+  },
+  "requirements": [
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/architectures",
+        "platform/hardware/cores",
+        "platform/hardware/socs"
+      ],
+      "observations": [
+        "abi",
+        "selected"
+      ],
+      "requirement": "ISA, address spaces and ABI",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/cores",
+        "platform/hardware/socs"
+      ],
+      "observations": [
+        "abi",
+        "check-sdk.log"
+      ],
+      "requirement": "HP cores, ULP FSM, ULP RISC-V and LP core",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts"
+      ],
+      "observations": [
+        "part_pads",
+        "claims.excluded_by_package",
+        "claims.invalid_pin_rejections"
+      ],
+      "requirement": "Part/package pin restrictions",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "module",
+        "clocks",
+        "review.crystal_quote"
+      ],
+      "requirement": "Module antenna, bonded pads, internal reservations and crystal",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_idf_console.py",
+      "implementation": [
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "storage",
+        "tests.log"
+      ],
+      "requirement": "Flash, PSRAM capacity, bus and exact configuration",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "review.pin_check",
+        "sources.json"
+      ],
+      "requirement": "Reference revision, PCB connectors and silicon sources",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "routes.gpio1",
+        "routes.gpio2"
+      ],
+      "requirement": "GPIO input/output direction and input-only pads",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "routes",
+        "matrix",
+        "check-sdk.log"
+      ],
+      "requirement": "GPIO matrix and direct or mixed IO MUX",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "reserved",
+        "claims.reserved_rejections"
+      ],
+      "requirement": "Flash, PSRAM, boot straps and connector exclusions",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_idf_console.py",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "console",
+        "routes.console",
+        "tests.log"
+      ],
+      "requirement": "Default UART console and USB/JTAG",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "examples/native/esp-devices/project.json",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "routes",
+        "tests.log"
+      ],
+      "requirement": "UART, SPI, I2C, PWM and shared pad conflicts",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "examples/native/esp-devices/project.json",
+      "implementation": [
+        "platform/hardware/socs",
+        "platform/hardware/parts",
+        "platform/hardware/modules",
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "claims.pools",
+        "routes",
+        "tests.log"
+      ],
+      "requirement": "DMA, IRQ, timer, LEDC channel and fixed controllers",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "host/src/xplat_engine/resolver/resource_claims.py"
+      ],
+      "observations": [
+        "claims.pools",
+        "tests.log"
+      ],
+      "requirement": "Native SDK ownership and dynamic pool capacity",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "examples/native/esp-p4-capture/project.json",
+      "implementation": [
+        "platform/hardware/boards"
+      ],
+      "observations": [
+        "esp32p4-idf.json",
+        "tests.log"
+      ],
+      "requirement": "Onboard media, EMAC mixed routing and auxiliary C6 external firmware",
+      "result": "PASS",
+      "scope": [
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "host/src/xplat_engine/catalog/pinmux.py"
+      ],
+      "observations": [
+        "claims.invalid_pin_rejections",
+        "claims.unsupported_peripheral"
+      ],
+      "requirement": "Illegal pin and absent peripheral rejection",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_fixture_ownership.py",
+      "implementation": [
+        "host/src/xplat_engine/resolver/devices.py"
+      ],
+      "observations": [
+        "routes",
+        "tests.log"
+      ],
+      "requirement": "Exclusive resources, shared clock, duplicate physical instance and fixture permissions",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "host/src/xplat_engine/catalog/hardware.py"
+      ],
+      "observations": [
+        "tests.log"
+      ],
+      "requirement": "Explicit target manifest identity and fixed frequency drift",
+      "result": "PASS",
+      "scope": [
+        "esp32-idf",
+        "esp32s3-idf55",
+        "esp32c3-idf",
+        "esp32c6-idf",
+        "esp32s2-idf",
+        "esp32c2-idf",
+        "esp32h2-idf",
+        "esp32c5-idf",
+        "esp32p4-idf"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "host/src/xplat_engine/resolver/devices.py"
+      ],
+      "observations": [
+        "tests.log"
+      ],
+      "requirement": "Contract-selected external provider and missing ABI",
+      "result": "PASS",
+      "scope": [
+        "esp32s3-idf55"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "tests/device/test_esp_hardware.py",
+      "implementation": [
+        "platform/schemas/hardware.schema.json"
+      ],
+      "observations": [
+        "tests.log"
+      ],
+      "requirement": "External board package and target registration",
+      "result": "PASS",
+      "scope": [
+        "esp32s3-idf55"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "/workspace/work/closure/hardware-proof/validate.py",
+        "/workspace/work/closure/hardware-proof/source-ef6304a",
+        "/workspace/work/closure/hardware-proof/report-ef6304a",
+        "--reroute",
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "consumer": "project/app/main.c",
+      "implementation": [
+        "host/src/xplat_engine/resolver/devices.py"
+      ],
+      "observations": [
+        "/workspace/work/closure/hardware-proof/locked-ef6304a/run.json"
+      ],
+      "requirement": "Unchanged business rerouted by board only. Distinct ELF constants, BIN, lock and QEMU output",
+      "result": "PASS",
+      "scope": "S3 model",
+      "status": "VERIFIED"
+    }
+  ],
+  "reroute_report": "reroute/run.json",
+  "result": "PASS",
+  "routes": [
+    {
+      "binding": {
+        "after": [],
+        "binding": {
+          "header": "wire.h",
+          "init": "bench_open",
+          "type": "bench_port",
+          "values": [
+            1,
+            17,
+            18,
+            115200
+          ]
+        },
+        "clock": "apb",
+        "clock_hz": 80000000,
+        "contract": "device.idf-uart@1",
+        "function": 2,
+        "instance": "uart.UART1",
+        "params": {
+          "baudrate": 115200
+        },
+        "pins": {
+          "rx": 18,
+          "tx": 17
+        },
+        "provider": "bench.uart",
+        "route": "uart1",
+        "selector": 1
+      },
+      "board_snapshot": "direct-board.json",
+      "elf_object": [
+        1,
+        17,
+        18,
+        115200
+      ],
+      "files": {
+        "app.bin": {
+          "bytes": 185008,
+          "sha256": "fa6a0a20bc26794203a3de14ecb0ff6c365bd6fe17a53dbd8b4d726b2e4b862d"
+        },
+        "app.elf": {
+          "bytes": 3377908,
+          "sha256": "ffac013ded1bf52af43441af8301d26088fe17cb177f557fb8d52fea08e114cc"
+        },
+        "bootloader.bin": {
+          "bytes": 20416,
+          "sha256": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b"
+        },
+        "build-ir.json": {
+          "bytes": 29014,
+          "sha256": "8028219287a23981d612ab8bab544764a838296153f2a9d25de9b48e1c83a8a6"
+        },
+        "composition.json": {
+          "bytes": 29014,
+          "sha256": "8028219287a23981d612ab8bab544764a838296153f2a9d25de9b48e1c83a8a6"
+        },
+        "flash-plan.json": {
+          "bytes": 1184,
+          "sha256": "31742c4b950f5a54a9f8e7a986257bead574369fe18db15eadae90362b0bdbc2"
+        },
+        "flasher_args.json": {
+          "bytes": 219,
+          "sha256": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe"
+        },
+        "link.map": {
+          "bytes": 2356652,
+          "sha256": "7b2f2da51920f0f36c62c565fd75bd78d9b64fd1ae410067bbeed96ff21a4d63"
+        },
+        "manifest.json": {
+          "bytes": 1212,
+          "sha256": "689cf94d21cdd1e8a5b8768d3483b994cf8a5ae2d49be317c31cd7c25a1a48df"
+        },
+        "partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "platform.lock": {
+          "bytes": 44453,
+          "sha256": "d919f91ede79febe1e98ac4a74a4c60724caea820389164c0815cc02e9490eab"
+        },
+        "resources.json": {
+          "bytes": 6768,
+          "sha256": "e7be4aceccf627b834022a00cb3fe93c4ecebf7963019630d366af0a7c6005ba"
+        },
+        "sdkconfig": {
+          "bytes": 46124,
+          "sha256": "2c1b9e904b48f1d36cf5347512de4b2bff97377b5c5e6cfcbb654a221098e715"
+        },
+        "test-result.json": {
+          "bytes": 502,
+          "sha256": "919136f0dae097af019512fe72f94baff30d3e9aa4ff1312cbfdf57f1d0f3df3"
+        }
+      },
+      "inputs": {
+        "app/component.json": "522ff28771273b904b167208aa5b9cc420f4d4c59f0eee3f77afce47f4b88df5",
+        "app/main.c": "27be3b89ab236b89a142ef6453426bfce05bbe465463beb17e5abb8848b173ce",
+        "bench.defaults": "6fb266aa1e99892aea0eb2913c29d66147c3764cf18d10dc6eafa569ca66b1b7",
+        "board.json": "4f260738a085e6fe86b3363a67ce978ac75753e2bc768ebfe9153616637810ad",
+        "driver/provider.json": "11aa0d002214fecba524f005662d2c9743b63a95fabcdf17962f260f0a8c9a94",
+        "driver/wire.c": "14dab24641d51b7077a49e8549c167085b40df76930353b93115c7f39ea5d1f9",
+        "driver/wire.h": "976939e67ef1a0eaf223427e8edaf676a282f6c2547dd9865be5c662a021a298",
+        "project.json": "8265a738e75391eaa4ac11b20b04a2fe23d90436bef9cb68de1c6757ee289e69",
+        "target.json": "8d66fe041a87f17f9e5da6a930060cfdcbfd7053e1c4250bc2efa936fe360cf9"
+      },
+      "name": "direct",
+      "observation": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS port=1 tx=17 rx=18 baud=115200"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "payload": {
+        "app_sha256": "fa6a0a20bc26794203a3de14ecb0ff6c365bd6fe17a53dbd8b4d726b2e4b862d",
+        "application_bytes": 185008,
+        "elf_sha256": "ffac013ded1bf52af43441af8301d26088fe17cb177f557fb8d52fea08e114cc",
+        "flash_payload_bytes": 111750,
+        "initialized_ram_copy_bytes": 11680,
+        "internal_ram_bytes": 75295,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 61455,
+        "ram_load_bytes": 73135,
+        "ram_load_segments": {
+          ".dram0.data": 11648,
+          ".iram0.text": 60427,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 184885,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 75351,
+        "verified_sections": 7
+      }
+    },
+    {
+      "binding": {
+        "after": [],
+        "binding": {
+          "header": "wire.h",
+          "init": "bench_open",
+          "type": "bench_port",
+          "values": [
+            1,
+            4,
+            5,
+            115200
+          ]
+        },
+        "clock": "apb",
+        "clock_hz": 80000000,
+        "contract": "device.idf-uart@1",
+        "function": 1,
+        "instance": "uart.UART1",
+        "params": {
+          "baudrate": 115200
+        },
+        "pins": {
+          "rx": 5,
+          "tx": 4
+        },
+        "provider": "bench.uart",
+        "route": "uart1",
+        "selector": 1
+      },
+      "board_snapshot": "matrix-board.json",
+      "elf_object": [
+        1,
+        4,
+        5,
+        115200
+      ],
+      "files": {
+        "app.bin": {
+          "bytes": 185008,
+          "sha256": "6909a711a8593a53065e5dc0806d20a2206b062c6478bdccfa33c7a4dcf52a38"
+        },
+        "app.elf": {
+          "bytes": 3377908,
+          "sha256": "bfb40f2241a3061ab0244ec81cb0ed61cdca3735d670f40ee68d06501c3f6e18"
+        },
+        "bootloader.bin": {
+          "bytes": 20416,
+          "sha256": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b"
+        },
+        "build-ir.json": {
+          "bytes": 29004,
+          "sha256": "92a89b543f5715ab275b03575e430ce704f45d0ad9212ac1275325b175193530"
+        },
+        "composition.json": {
+          "bytes": 29004,
+          "sha256": "92a89b543f5715ab275b03575e430ce704f45d0ad9212ac1275325b175193530"
+        },
+        "flash-plan.json": {
+          "bytes": 1184,
+          "sha256": "22a21ad5127d052d73a56d4f8afb5399c567199db1ba85ba6af853e6cff65181"
+        },
+        "flasher_args.json": {
+          "bytes": 219,
+          "sha256": "eb1637aded4b3dfcb5829df355987479048a89daf37f0ca05c7b1e4055965bfe"
+        },
+        "link.map": {
+          "bytes": 2356652,
+          "sha256": "7b2f2da51920f0f36c62c565fd75bd78d9b64fd1ae410067bbeed96ff21a4d63"
+        },
+        "manifest.json": {
+          "bytes": 1212,
+          "sha256": "3639c05098acb1c056f4bab8a7bb80065ffe42a3cbe0bd576f06be53fa74922c"
+        },
+        "partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "platform.lock": {
+          "bytes": 44453,
+          "sha256": "d2469b51eef3d25509e29188bbb339ac8b9f32c6134bcd66a6e286b470f4f144"
+        },
+        "resources.json": {
+          "bytes": 6768,
+          "sha256": "e7be4aceccf627b834022a00cb3fe93c4ecebf7963019630d366af0a7c6005ba"
+        },
+        "sdkconfig": {
+          "bytes": 46124,
+          "sha256": "2c1b9e904b48f1d36cf5347512de4b2bff97377b5c5e6cfcbb654a221098e715"
+        },
+        "test-result.json": {
+          "bytes": 500,
+          "sha256": "183ff186906fefdee9d56046e3ef6fa6edd2844a5687eda84f4530942c05de51"
+        }
+      },
+      "inputs": {
+        "app/component.json": "522ff28771273b904b167208aa5b9cc420f4d4c59f0eee3f77afce47f4b88df5",
+        "app/main.c": "27be3b89ab236b89a142ef6453426bfce05bbe465463beb17e5abb8848b173ce",
+        "bench.defaults": "6fb266aa1e99892aea0eb2913c29d66147c3764cf18d10dc6eafa569ca66b1b7",
+        "board.json": "31b58fcd3635197966b1aaac61c0c259be54b7a5933c2c4eed01b4ede6af7940",
+        "driver/provider.json": "11aa0d002214fecba524f005662d2c9743b63a95fabcdf17962f260f0a8c9a94",
+        "driver/wire.c": "14dab24641d51b7077a49e8549c167085b40df76930353b93115c7f39ea5d1f9",
+        "driver/wire.h": "976939e67ef1a0eaf223427e8edaf676a282f6c2547dd9865be5c662a021a298",
+        "project.json": "8265a738e75391eaa4ac11b20b04a2fe23d90436bef9cb68de1c6757ee289e69",
+        "target.json": "8d66fe041a87f17f9e5da6a930060cfdcbfd7053e1c4250bc2efa936fe360cf9"
+      },
+      "name": "matrix",
+      "observation": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "model_version": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+        "observations": [
+          {
+            "console": "XPLAT PASS port=1 tx=4 rx=5 baud=115200"
+          }
+        ],
+        "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence."
+      },
+      "payload": {
+        "app_sha256": "6909a711a8593a53065e5dc0806d20a2206b062c6478bdccfa33c7a4dcf52a38",
+        "application_bytes": 185008,
+        "elf_sha256": "bfb40f2241a3061ab0244ec81cb0ed61cdca3735d670f40ee68d06501c3f6e18",
+        "flash_payload_bytes": 111750,
+        "initialized_ram_copy_bytes": 11680,
+        "internal_ram_bytes": 75295,
+        "mapped_segments": 6,
+        "ram_code_copy_bytes": 61455,
+        "ram_load_bytes": 73135,
+        "ram_load_segments": {
+          ".dram0.data": 11648,
+          ".iram0.text": 60427,
+          ".iram0.vectors": 1028,
+          ".rtc.force_slow": 32
+        },
+        "retention_ram_bytes": 56,
+        "section_payload_bytes": 184885,
+        "spm_payload_bytes": 0,
+        "static_ram_bytes": 75351,
+        "verified_sections": 7
+      }
+    }
+  ],
+  "rows": {
+    "esp32-idf": {
+      "bytes": 15157,
+      "contacts": 26,
+      "log": "esp32-idf.json",
+      "pools": 4,
+      "reserved_pads": 16,
+      "result": "PASS",
+      "route_count": 10,
+      "sha256": "15b235ea49e6ffeb2bb6bbcc2a68f2b2c041c7c778b1fe372b56fd04e57d0067"
+    },
+    "esp32c2-idf": {
+      "bytes": 11678,
+      "contacts": 14,
+      "log": "esp32c2-idf.json",
+      "pools": 3,
+      "reserved_pads": 8,
+      "result": "PASS",
+      "route_count": 7,
+      "sha256": "0df1ebc49279bf07d70362b2d3199e7e6473694ff400ceae22cd57dc52f89d0d"
+    },
+    "esp32c3-idf": {
+      "bytes": 12539,
+      "contacts": 15,
+      "log": "esp32c3-idf.json",
+      "pools": 3,
+      "reserved_pads": 16,
+      "result": "PASS",
+      "route_count": 7,
+      "sha256": "4f9daa53e24155eb9591eccb8c24649c1534b47ef5c7829ae6735c688f05a0f2"
+    },
+    "esp32c5-idf": {
+      "bytes": 13728,
+      "contacts": 22,
+      "log": "esp32c5-idf.json",
+      "pools": 3,
+      "reserved_pads": 18,
+      "result": "PASS",
+      "route_count": 7,
+      "sha256": "bbafa801e2d9cc80e8084444a4866fc9f487d334ba206c50e03d9cf99826b7ef"
+    },
+    "esp32c6-idf": {
+      "bytes": 13442,
+      "contacts": 23,
+      "log": "esp32c6-idf.json",
+      "pools": 3,
+      "reserved_pads": 16,
+      "result": "PASS",
+      "route_count": 7,
+      "sha256": "29592b802421da7e3c0771a7157ac4512d600ae6011e5adadfe7ae1418a26153"
+    },
+    "esp32h2-idf": {
+      "bytes": 13215,
+      "contacts": 19,
+      "log": "esp32h2-idf.json",
+      "pools": 3,
+      "reserved_pads": 11,
+      "result": "PASS",
+      "route_count": 8,
+      "sha256": "8d417605f0e9be157f47361e22273c28d464b6f40dbe085a3c1238baf16551aa"
+    },
+    "esp32p4-idf": {
+      "bytes": 22591,
+      "contacts": 28,
+      "log": "esp32p4-idf.json",
+      "pools": 6,
+      "reserved_pads": 43,
+      "result": "PASS",
+      "route_count": 13,
+      "sha256": "529644abafdee111d7967bf7af32a9b3cac55413cd9ba21b6ef39f1eb89e4463"
+    },
+    "esp32s2-idf": {
+      "bytes": 15106,
+      "contacts": 37,
+      "log": "esp32s2-idf.json",
+      "pools": 3,
+      "reserved_pads": 17,
+      "result": "PASS",
+      "route_count": 9,
+      "sha256": "01e722c253f5b221f8fb7c0d89cd7a4f3220611f55143e7ae590b53f6ce60107"
+    },
+    "esp32s3-idf55": {
+      "bytes": 19326,
+      "contacts": 36,
+      "log": "esp32s3-idf55.json",
+      "pools": 7,
+      "reserved_pads": 23,
+      "result": "PASS",
+      "route_count": 11,
+      "sha256": "a722f904e02cdcc34285b534b085cc159104e560b201943c482f51f1c82050bd"
+    }
+  },
+  "schema_entries": 71,
+  "scope": "Host resolver and official catalog review. Capacity denotes nominal hardware limits, not guaranteed run-time availability.",
+  "sdk_negative_controls": [
+    {
+      "bytes": 896,
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "-c",
+        "from pathlib import Path; import sys; import engineering.quality.check_esp_hardware as c; c.CATALOG=Path(sys.argv[1]); c.check_chip(sys.argv[2],Path(sys.argv[3]),'cc')",
+        "/tmp/tmpohcj6knc",
+        "esp32s3",
+        "/workspace/work/esp/esp-idf-v5.5.6"
+      ],
+      "exit_code": 1,
+      "expected_rejection": "ETS_UART1_INTR_SOURCE",
+      "log": "rejected-esp32s3.log",
+      "mutation": {
+        "after": 999,
+        "before": 28,
+        "chip": "esp32s3",
+        "field": "irq.UART1",
+        "group": "interrupts"
+      },
+      "result": "PASS",
+      "sha256": "ee3503146723759ab494709ee6964a8a65d2616697b5a69ac36618950ac8dc9a"
+    },
+    {
+      "bytes": 918,
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "-c",
+        "from pathlib import Path; import sys; import engineering.quality.check_esp_hardware as c; c.CATALOG=Path(sys.argv[1]); c.check_chip(sys.argv[2],Path(sys.argv[3]),'cc')",
+        "/tmp/tmpohcj6knc",
+        "esp32s2",
+        "/workspace/work/esp/esp-idf-v5.5.6"
+      ],
+      "exit_code": 1,
+      "expected_rejection": "SOC_GPIO_VALID_OUTPUT_GPIO_MASK",
+      "log": "rejected-esp32s2.log",
+      "mutation": {
+        "after": [],
+        "before": [
+          "gpio.GPIO46"
+        ],
+        "chip": "esp32s2",
+        "field": "input_only",
+        "group": "gpio_matrix"
+      },
+      "result": "PASS",
+      "sha256": "9e2a3fe8e018ba6056eae7d6179c5a27dab0e2638bc46ad5e80cf6b270de8721"
+    },
+    {
+      "bytes": 958,
+      "command": [
+        "/workspace/work/qa-artifacts/hostenv/bin/python3",
+        "-c",
+        "from pathlib import Path; import sys; import engineering.quality.check_esp_hardware as c; c.CATALOG=Path(sys.argv[1]); c.check_chip(sys.argv[2],Path(sys.argv[3]),'cc')",
+        "/tmp/tmpohcj6knc",
+        "esp32p4",
+        "/workspace/work/esp/esp-idf-v5.5.6"
+      ],
+      "exit_code": 1,
+      "expected_rejection": "SOC_LP_CORE_SUPPORTED",
+      "log": "rejected-esp32p4.log",
+      "mutation": {
+        "after": false,
+        "before": true,
+        "chip": "esp32p4",
+        "field": "lp_core",
+        "group": "capabilities"
+      },
+      "result": "PASS",
+      "sha256": "d869e8620764a2baf7f4f16abec7d9bc7ad994c869c37e0eae69cf64cb93b078"
+    }
+  ],
+  "source_report": "reports/f3-capabilities.json",
+  "tests": 84,
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "verifier": "python3 -IB stage.py .",
+  "wheel_sha256": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb"
+}
