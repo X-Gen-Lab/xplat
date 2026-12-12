@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "role": "release",
+  "actor": "release-manager",
+  "source_revision": "a02cadf6c0b713f8ab3f73362f4751da68406a4b",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "review",
+      "command": "cd \"$LAB/main\" && python3 -B engineering/governance/governance.py internal-candidate --revision a02cadf6c0b713f8ab3f73362f4751da68406a4b && git show a02cadf6c0b713f8ab3f73362f4751da68406a4b:engineering/records/governance/v0.7.0/review.json | sha256sum && sha256sum \"$LAB/review-final.json\" && git diff --name-status 7c97744c3159b8302c019c47343f32ca486c8c2f a02cadf6c0b713f8ab3f73362f4751da68406a4b",
+      "observed": "独立审查针对 7c97744c3159b8302c019c47343f32ca486c8c2f 的 14 项准则均通过。review-final.json 的 SHA-256 为 80305bc06760ed034167d735f2950a1be6c8fe24c49da15a852c8f5a1576ff52。已核对 51 项独立证据和 64 项交叉检查摘要，R01 至 R10 均在冻结修订复验。后继提交仅增加两份独立收据。仅签收内部软件候选，公开分发、实物 HIL 和生产维持 BLOCKED。",
+      "evidence": "engineering/records/governance/v0.7.0/review.json",
+      "sha256": "acde12ad591a125810605aa7c87a203f3d568912723e3c86237cbf9bc86b87c1"
+    },
+    {
+      "criterion": "qa",
+      "command": "cd \"$LAB/main\" && python3 -B engineering/governance/governance.py internal-candidate --revision a02cadf6c0b713f8ab3f73362f4751da68406a4b && git show a02cadf6c0b713f8ab3f73362f4751da68406a4b:engineering/records/governance/v0.7.0/qa.json | sha256sum && sha256sum \"$LAB/qa-final.json\" && diff -rq \"$LAB/rc-A\" \"$LAB/rc-B\" && (cd \"$LAB/rc-A\" && sha256sum -c SHA256SUMS) && (cd \"$LAB/rc-B\" && sha256sum -c SHA256SUMS)",
+      "observed": "独立 QA针对 7c97744c3159b8302c019c47343f32ca486c8c2f 的 14 项准则均通过。qa-final.json 的 SHA-256 为 82a31769820038abc626811be3bde38930fb93dbef5858236f518c3f53ab200e。已核对 188 项日志与 22 项脚本，57 步含 38 次预期拒绝。六套矩阵每套 134 个文件一致，六节点两侧实建互异，13 件候选逐字节相同。SHA256SUMS 的 SHA-256 为 fe7f8dc13aaacebf59426e52f1bb41d9c87303537d0a221a6efbd869f146eac8。仅签收内部软件候选，公开分发、实物 HIL 和生产维持 BLOCKED。",
+      "evidence": "engineering/records/governance/v0.7.0/qa.json",
+      "sha256": "20cc6ba549653ded624bf26c56f70cde43adbab2f65d92a36415c176d2a7fdd6"
+    }
+  ]
+}

@@ -1554,7 +1554,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "architecture",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M1",
@@ -1573,7 +1573,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "sdk",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M2",
@@ -1593,7 +1593,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "cube",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M3",
@@ -1612,7 +1612,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "hardware",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M4",
@@ -1631,7 +1631,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "memory",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M5",
@@ -1650,7 +1650,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "runtime",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M6",
@@ -1670,7 +1670,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "device",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M7",
@@ -1690,7 +1690,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "control",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M8",
@@ -1711,7 +1711,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "family",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M9",
@@ -1730,7 +1730,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "tools",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M10",
@@ -1751,7 +1751,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "product",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-M11",
@@ -1769,7 +1769,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "review",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-QA",
@@ -1787,7 +1787,7 @@
         "engineering/records/v0.7.0/review.json"
       ],
       "role": "qualification",
-      "state": "REVIEW"
+      "state": "DONE"
     },
     {
       "id": "V07-RC",
@@ -1806,7 +1806,7 @@
         "engineering/records/v0.7.0/qa.json"
       ],
       "role": "candidate",
-      "state": "REVIEW"
+      "state": "DONE"
     }
   ]
 }
