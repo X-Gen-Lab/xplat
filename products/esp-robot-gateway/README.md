@@ -71,6 +71,16 @@ python3 xplat.py build --project "$P/ethernet.json" --out-dir "$OUT/ethernet"
 
 后三个工程是分别构建的原生服务消费者。P4 板载 C6 若用于无线网络，需要单独的 C6 固件、主从传输和上层驱动。H2 与 P4 的网关默认保持串行路径，没有自动安装外部网卡。不要在这些网关上设置 broker，除非应用同时提供已初始化的外部 IP 接口。
 
+### 共享业务进入固件的证据
+
+在同一源码树中执行上文的 Linux 网关和 S3 测试后，运行以下命令。它逐项比对网关源文件、构建锁、实际翻译单元和链接图，再用 `nm` 核对 `robot_receive`、`robot_expire`、`robot_self_check` 的符号地址。
+
+```sh
+python3 "$P/tests/shared.py" "$OUT/gateway/current" "$OUT/s3/current"
+```
+
+提供 Linux 和九个 ESP 目标的各一份 `current` 目录时，加 `--complete` 强制检查完整集合。Linux 和三种 QEMU 机型必须附成功执行回执，另六个目标按构建记录单独列出。此工具核对本地可信构建，接收外部发行包时还应验证独立来源的摘要。
+
 ### 联合模型与 NVS 故障
 
 以下脚本只接受自己构建并信任的本地镜像目录。先完成上文的 `peer.json` 和 S3 测试。设置 `S3_ROM` 指向与该 QEMU 匹配的 `esp32s3_rev0_rom.bin`。
