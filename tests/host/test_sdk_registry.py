@@ -1,5 +1,6 @@
 """Exercise the public SDK registry and its refusal paths from outside the checkout."""
 import json
+import runpy
 import os
 from pathlib import Path
 import subprocess
@@ -68,6 +69,21 @@ class SdkRegistryTests(unittest.TestCase):
         self.assertIn("missing or changed offline SDK input", result.stderr)
         self.assertFalse(runtime.exists())
 
+
+    def test_interrupted_restore_releases_only_the_new_destination(self):
+        runtime = self.work / "fresh"
+        restore = runpy.run_path(str(ROOT / "engineering/ci/ci/prepare-idf55.py"))["restore"]
+        with patch("platform.system", return_value="Linux"), patch("platform.machine", return_value="x86_64"), \
+                patch("sys.version_info", (3, 12)), patch("subprocess.run", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                restore(self.work, runtime, self.work / "sdk.zip", None, {})
+            self.assertFalse(runtime.exists())
+            runtime.mkdir()
+            marker = runtime / "existing"
+            marker.touch()
+            with self.assertRaises(FileExistsError):
+                restore(self.work, runtime, self.work / "sdk.zip", None, {})
+            self.assertTrue(marker.is_file())
 
     def test_license_declarations_match_the_observed_python_inventory(self):
         dist = self.work / "example-1.0.dist-info"
