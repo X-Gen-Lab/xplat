@@ -220,7 +220,7 @@ def summaries(version, revision, matrix, reports, coverage, sdk, product):
         if version == "0.4.0":
             validate_report(obs)
         else:
-            validate_report(obs, require_status=True, plan=plan)
+            validate_report(obs, require_status=True, plan=plan, tools=tools)
         if row["execution"] != obs["level"] or obs["level"] not in ("host", "model"):
             raise ValueError(f"execution level mismatch for {target}")
         cc = tools.get("gcc", tools.get("cc", {})).get("version", tools.get("version"))

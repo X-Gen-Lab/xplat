@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
+from engineering.quality.verify_idf_payload import audit
 from engineering.release.rc_inventory import relative
 from xplat_engine.backends.native.firmware import ram_usage
 from xplat_engine.model.flash import validate_layout, validate_image
@@ -81,7 +82,7 @@ def audit_idf(image, ir, lock, usage, files):
     computed = ram_usage(usage["banks"], usage["sections"])
     require("static_ram_bytes" in computed and all(usage[k] == v for k, v in computed.items()),
             f"{target}: inconsistent IDF memory report")
-    return chip_id
+    return chip_id, audit(usage, (image / "app.elf").read_bytes(), (image / "app.bin").read_bytes())
 
 
 def measure(image, project, target, level):
@@ -96,11 +97,11 @@ def measure(image, project, target, level):
     report = bundle.get("test")
     require((not report if level == "build" else report and report["level"] == level),
             f"{target}: incorrect execution tier")
-    chip_id = None if level == "host" else audit_idf(image, ir, lock, usage, files)
+    chip_id, payload = (None, None) if level == "host" else audit_idf(image, ir, lock, usage, files)
     return dict(target=target, board=ir.get("board"), revision=ir.get("revision"),
                 hardware={k: ir["hardware"].get(k, {}).get("id") for k in
                           ("architecture", "core", "soc", "part", "module", "board")},
-                configuration=files.get("sdkconfig", files["build-ir.json"]), chip_id=chip_id,
+                configuration=files.get("sdkconfig", files["build-ir.json"]), chip_id=chip_id, payload=payload,
                 sdk=lock["tools"].get("sdk", {}).get("commit"), compiler=lock["tools"]["gcc" if level == "host" else "cc"],
                 sdk_version=lock["compiler_headers"].get("sdk_version"), application=ir["application"],
                 toolchain=lock["tools"].get("sdk_toolchain"), level=level, files=files,

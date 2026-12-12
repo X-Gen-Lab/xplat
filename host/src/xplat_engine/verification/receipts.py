@@ -88,7 +88,7 @@ def check_builtin(executor, report, plan, tools):
             raise ValueError("executor missing successful host exit")
     elif executor == "zephyr_native":
         if report["observed"] != test["success_line"]:
-            raise ValueError("executor missing native_sim success marker")
+            raise ValueError("executor missing native_sim observation for the expected success marker")
     elif executor == "ucsim":
         if (report["executor"] != "ucsim" or report["cpu"] != test["cpu"] or not report["cases"] or
                 report["executable_sha256"] != locked["sha256"]):
