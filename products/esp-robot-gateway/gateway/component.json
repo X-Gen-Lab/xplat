@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "robot.gateway",
+  "version": "1.0.0",
+  "sources": ["gateway.c"],
+  "headers": ["gateway.h"],
+  "dependencies": ["link.codec", "foundation.crc16", "foundation.codec"],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}
