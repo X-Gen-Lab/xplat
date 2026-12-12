@@ -27,7 +27,8 @@ def run(*, target_evidence=None, artifacts=None, runtime=False):
     tool_env["PYTHONDONTWRITEBYTECODE"] = "1"
     with tempfile.TemporaryDirectory(prefix="xplat-recovery-") as temp:
         checkout = Path(temp) / "checkout"
-        subprocess.run(["git", "clone", "-q", "--local", "--no-checkout", ROOT, checkout],
+        # Hosted checkouts and temporary directories can be on different mounts.
+        subprocess.run(["git", "clone", "-q", "--no-local", "--no-checkout", ROOT, checkout],
                        check=True, env=tool_env)
         subprocess.run(["git", "checkout", "-q", "--detach", RECOVERY],
                        cwd=checkout, check=True, env=tool_env)
