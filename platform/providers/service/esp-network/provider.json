@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "esp-idf.network",
+  "version": "1.0.0",
+  "sources": ["src/network.c"],
+  "headers": ["include/xp_idf_network.h"],
+  "dependencies": ["service.connectivity"],
+  "requires": {},
+  "provides": {"service.idf-network": 1},
+  "uses": ["heap", "threads"],
+  "esp_idf": {
+    "requires": ["esp_common"],
+    "priv_requires": ["mqtt", "esp_wifi", "esp_netif", "esp_event", "mbedtls", "freertos", "lwip"]
+  }
+}
