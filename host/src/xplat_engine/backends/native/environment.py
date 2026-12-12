@@ -1,7 +1,6 @@
 """Identify the checked-out SDK and Python environment used by native builds."""
 from importlib import metadata
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -43,13 +42,14 @@ def python_identity(python, env):
 
 def native_env(config, stage, tools, env):
     result = dict(env, HOME=str(stage / "home"), PYTHONDONTWRITEBYTECODE="1",
-                  PYTHONPYCACHEPREFIX=str(stage / "pycache"))
+                  PYTHONPYCACHEPREFIX=str(stage / "pycache"), PIP_NO_INDEX="1", GIT_ALLOW_PROTOCOL="")
     (stage / "home").mkdir(exist_ok=True)
     if config["framework"] == "esp-idf":
         result.update(IDF_PATH=str(tools["sdk"]), IDF_COMPONENT_MANAGER="0", IDF_TARGET=config["board"],
                       IDF_PYTHON_ENV_PATH=str(tools["python"].parent.parent))
-        if "IDF_TOOLS_PATH" in os.environ:
-            result["IDF_TOOLS_PATH"] = os.environ["IDF_TOOLS_PATH"]
+        result["IDF_TOOLS_PATH"] = str(tools["idf_tools_path"])
+        if "rom_elfs" in tools:
+            result["ESP_ROM_ELF_DIR"] = str(tools["rom_elfs"])
     else:
         result.update(ZEPHYR_BASE=str(tools["sdk"]), ZEPHYR_TOOLCHAIN_VARIANT="host")
     return result

@@ -13,6 +13,7 @@ from xplat_engine.backends.native.esp_idf import target_toolchain, validate_comp
 from xplat_engine.infrastructure.files import encoded, require, sha
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import run_text, system_includes
+from xplat_engine.model.native_sdk import RELEASES, activate, installation_for, release_name
 
 
 RUNTIME_FILES = ("crt0.o", "crt1.o", "Scrt1.o", "crti.o", "crtn.o", "crtbegin.o", "crtbeginS.o", "crtend.o",
@@ -124,22 +125,54 @@ def compiler_runtime_inputs(config, tools, env):
 def probe(plan, env):
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
+    selected = installation_for(config)
+    if selected is not None:
+        name = release_name(config)
+        root = Path(selected["root"])
+        sdk, python = activate(root, name, env)
+        tools, record = probe_runtime(plan, env, sdk, python, root / "tools")
+        expected = selected["identity"].get("toolchains", {}).get(config["board"])
+        require(sha(encoded(record)) == expected, f"{name}: installed SDK or toolchain differs from its registration")
+        record["installation_sha256"] = selected["sha256"]
+        return tools, record
     var = "IDF_PATH" if idf else "ZEPHYR_BASE"
     require(os.environ.get(var), f"{var} must point to the pinned native SDK")
     sdk = Path(os.environ[var]).resolve()
+    python = os.environ.get("XPLAT_NATIVE_PYTHON", sys.executable)
+    idf_tools = Path(os.environ.get("IDF_TOOLS_PATH", Path.home() / ".espressif")).resolve()
+    return probe_runtime(plan, env, sdk, python, idf_tools)
+
+
+def probe_runtime(plan, env, sdk, python, idf_tools):
+    config = plan["build"]["config"]
+    idf = config["framework"] == "esp-idf"
     record = {"sdk": sdk_identity(sdk, config["sdk_commit"], env)}
     prefix = ""
     if idf:
         selection = target_toolchain(sdk, config["board"])
         prefix = selection["prefix"]
         record["sdk_toolchain"] = selection
-    names = {"cmake": "cmake", "ninja": "ninja", "python": os.getenv("XPLAT_NATIVE_PYTHON", sys.executable),
+    names = {"cmake": "cmake", "ninja": "ninja", "python": str(python),
              "cc": prefix + "gcc", "cxx": prefix + "g++", "ld": prefix + "ld" if idf else "ld.bfd",
              "git": "git"}
     if not idf:
         names["make"] = "make"  # Zephyr builds its native simulator runner with Make.
     observed = ToolFiles(env)
     tools = {"sdk": sdk, "sdk_record": record["sdk"], "observed": observed}
+    if idf:
+        tools["idf_tools_path"] = idf_tools
+        roms = idf_tools.parent / "esp-rom-elfs"
+        if roms.is_dir():
+            record["rom_elfs"] = {entry.name: observed.digest(entry) for entry in sorted(roms.glob("*.elf"))}
+            require(record["rom_elfs"], "empty ESP ROM ELF directory")
+            tools["rom_elfs"] = roms
+        release = RELEASES.get(release_name(config))
+        if release:
+            constraint = idf_tools / release["constraints"]
+            require(constraint.is_file(), f"missing offline ESP-IDF constraints {constraint}")
+            record["constraints_sha256"] = observed.digest(constraint)
+            require(record["constraints_sha256"] == release["constraints_sha256"],
+                    f"ESP-IDF Python constraint file changed: {constraint}")
     for role, name in names.items():
         binary = shutil.which(name, path=env["PATH"])
         require(binary, f"missing native {role}: {name}")
