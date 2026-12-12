@@ -1,0 +1,213 @@
+{
+  "format": "xplat-final-release-audit-v1",
+  "candidate": "83187851ac489d80e75c3a8754332327a89c137a",
+  "evidence_commit": "fdd98111f7378f7268f7fe880896b55592b37089",
+  "findings": [
+    {
+      "id": "REL-CI-01",
+      "severity": "P1",
+      "module": "Hosted native provisioning",
+      "affected_commit": "83187851ac489d80e75c3a8754332327a89c137a",
+      "source": [
+        ".github/workflows/native-adapters.yml:61",
+        ".github/workflows/native-adapters.yml:64",
+        "engineering/ci/ci/native-environment.sh:97"
+      ],
+      "condition": "ESP-IDF workflow provisions pinned Xtensa and QEMU archives in a source checkout.",
+      "observed": "Active bootstrap reads the removed evidence/esp32s3/tools.json.",
+      "expected": "Preflight verifies the tracked, current tool-input authority before installing an SDK.",
+      "root_cause": "Hosted provisioning retained a pre-consolidation path.",
+      "impact": "Both isolated hosted ESP-IDF model/rebuild jobs stop before model execution.",
+      "invariants": [
+        "ARCH-02",
+        "ARCH-16",
+        "INV-08"
+      ],
+      "reproduction": "Read the manifest path from native-environment.sh and verify it is absent; the two pin rows are present under engineering/records/esp32s3/tools.json.",
+      "fix": "Use a current CI-owned pinned tool manifest and route provisioning and offline preflight through the same validation.",
+      "fix_commit": "0ae5b52",
+      "acceptance": "Both framework preflights succeed in an external CWD; a missing ESP-IDF manifest aborts before the provisioning directory is created. Follow-up hosted run binds the new candidate.",
+      "status": "FIXED",
+      "independent_reverification": "Exact final source workflow reference, active manifest presence, both framework preflights, and hosted-input refusal tested locally. Both original native model builds completed twice. Actual hosted exact-candidate runs: zero.",
+      "reverified_candidate": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "REL-SBOM-01",
+      "severity": "P2",
+      "module": "Software distribution SBOM",
+      "affected_commit": "83187851ac489d80e75c3a8754332327a89c137a",
+      "source": [
+        "engineering/release/release_sbom.py:120",
+        "engineering/release/release_sbom.py:166",
+        "engineering/release/release_sbom.py:428"
+      ],
+      "condition": "Read SPDX generated from the closed v0.5.0 candidate folder.",
+      "observed": "No wheel/sdist file entities or native SDK source/dependency nodes, despite actual file and SDK evidence.",
+      "expected": "Actual Python distribution payload hashes and pinned SDK origins are represented under the correct artifact and build relationships.",
+      "root_cause": "Distribution validation returned no contents to the SPDX writer; native verification only enumerated installed Python dependencies.",
+      "impact": "Package-level provenance remained while per-file scope and SDK dependency classification were missing from SPDX.",
+      "invariants": [
+        "INV-06",
+        "INV-08"
+      ],
+      "reproduction": "Regenerate original SPDX and compare SPDX namespace file prefixes/native SDK commits with asset-audit.json.",
+      "fix": "Inventory each validated wheel/sdist member; add SDK source commit as BUILD_DEPENDENCY_OF the relevant model evidence.",
+      "fix_commit": "74d9e42",
+      "acceptance": "Official SPDX validation passes and reports 295 wheel + 297 sdist files and exactly one locked SDK build node for each native target.",
+      "status": "FIXED",
+      "independent_reverification": "On both final candidate directories, ten assets and checksum manifests match. Actual SPDX independently regenerated with identical bytes, official SPDX-2.3 validation passed, and 295 wheel plus 297 sdist files and both exact native SDK build-dependency nodes verified.",
+      "reverified_candidate": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "REL-SUPPLY-01",
+      "severity": "P2",
+      "module": "Release PEP 517 build environment",
+      "affected_commit": "83187851ac489d80e75c3a8754332327a89c137a",
+      "source": [
+        "engineering/ci/ci/ubuntu-snapshot.sh:10",
+        "engineering/release/software_release.py:124",
+        "verification/distribution-toolchain.json"
+      ],
+      "condition": "Assemble using the Ubuntu snapshot package versions recorded in the candidate proof.",
+      "observed": "Ubuntu noble exact pip/setuptools/wheel versions have applicable installed-package advisory matches that must be evaluated in the Linux/no-index workflow scope.",
+      "expected": "The packaging-only environment used for releases is derived from patched, hash-pinned wheels with no package index needed during assembly.",
+      "root_cause": "Distro package revision captured only as upstream base version, while the focused native pinning does not cover the build assembler.",
+      "impact": "Installed host tooling exposure; observed canonical build uses a reviewed source tree, a locally produced sdist, and no wheel unpack command.",
+      "invariants": [
+        "ARCH-13",
+        "INV-02"
+      ],
+      "status": "FIXED",
+      "scope": "Resolved packaging-only use on the release path. Original Ubuntu system packages may remain installed for unrelated tooling. Native ESP-IDF SDK risks remain externally blocked.",
+      "fix": "Use a separately provisioned, SHA-256-pinned packaging Python interpreter for PEP 517 and pip; record the verified tool versions and lock digest in the candidate proof.",
+      "fix_commit": "81be2e03bb6a728cd7f8bf7f4984cd394f04009b",
+      "reproduction": "Compare installed distro revisions with the Canonical noble CVE tracker and the original proof distribution-toolchain.json.",
+      "acceptance": "The sourced lock is verified before assembly; artifact assembly builds a cold wheel from sdist without an index and integrates the verified tool lock into SPDX.",
+      "independent_reverification": "Both isolated final assembly runs and ordinary unpinned interpreter refusal passed. Each actual cache and environment has the exact six wheel digests and installed versions; archive proof binds the exact source lock. Distro assemblers no longer use the original pip/setuptools/wheel tooling for PEP 517 and pip work.",
+      "reverified_candidate": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    }
+  ],
+  "external_blockers": [
+    "rights holder decision",
+    "qualified organizational Review and QA signatures",
+    "real exact-revision hosted CI and active required checks",
+    "authorized disposition of constrained ESP-IDF tool risks",
+    "physical HIL",
+    "production"
+  ],
+  "observations": {
+    "original_asset_count": 10,
+    "original_sbom_schema": "SPDX-2.3",
+    "candidate_integrity": "PASS",
+    "release_authorization": "BLOCKED",
+    "main_protected": false,
+    "main_effective_rules": 0,
+    "known_open_pull_requests": [
+      65
+    ],
+    "hosted_exact_source_runs": {
+      "83187851ac489d80e75c3a8754332327a89c137a": {
+        "push": 0,
+        "pull_request": 0
+      },
+      "fdd98111f7378f7268f7fe880896b55592b37089": {
+        "push": 0,
+        "pull_request": 0
+      },
+      "688dedd177ee627747fb07f11428226d8f6ed966": {
+        "push": 0,
+        "pull_request": 0
+      },
+      "07b37a3c770019680e563dd7f4182104bd5997c5": {
+        "push": 0,
+        "pull_request": 0
+      }
+    }
+  },
+  "final_candidate": {
+    "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "source_tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+    "asset_count": 10,
+    "asset_pair_equal": true,
+    "sha256sums_sha256": "01aeb040b038f7dcb4601ee29e91cc29d1ece96314ac52045d7db74deaa85ca0",
+    "spdx_regenerated_byte_identically": true,
+    "spdx_schema": "SPDX-2.3",
+    "spdx_packages": 167,
+    "spdx_files": 951,
+    "spdx_relations": 1247,
+    "host_target_count": 1,
+    "model_target_count": 7,
+    "robot_nodes": 4,
+    "physical_runs": 0,
+    "promotion_exit_status": 1,
+    "promotion_diagnostic": "Release failed: public software distribution authorization BLOCKED",
+    "provisioned_inputs": {
+      "verified_caches": 2,
+      "venvs_metadata_parsed": 2,
+      "packaging_wheels": {
+        "build": {
+          "version": "1.0.3",
+          "sha256": "589bf99a67df7c9cf07ec0ac0e5e2ea5d4b37ac63301c4986d1acb126aa83f8f",
+          "file": "build-1.0.3-py3-none-any.whl"
+        },
+        "packaging": {
+          "version": "26.4",
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "file": "packaging-26.4-py3-none-any.whl"
+        },
+        "pip": {
+          "version": "26.3",
+          "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+          "file": "pip-26.3-py3-none-any.whl"
+        },
+        "pyproject-hooks": {
+          "version": "1.2.0",
+          "sha256": "9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913",
+          "file": "pyproject_hooks-1.2.0-py3-none-any.whl"
+        },
+        "setuptools": {
+          "version": "84.2.1",
+          "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+          "file": "setuptools-84.2.1-py3-none-any.whl"
+        },
+        "wheel": {
+          "version": "0.47.0",
+          "sha256": "212281cab4dff978f6cedd499cd893e1f620791ca6ff7107cf270781e587eced",
+          "file": "wheel-0.47.0-py3-none-any.whl"
+        }
+      },
+      "native_models": {
+        "esp32s3-idf": {
+          "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+          "python_inventory_count": 61,
+          "python_inventory_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+          "model_artifacts_checked_per_run": 12,
+          "spdx_sdk_build_dependency": {
+            "relatedSpdxElement": "SPDXRef-NativeVerification-ad800989555892497e813f82",
+            "relationshipType": "BUILD_DEPENDENCY_OF",
+            "spdxElementId": "SPDXRef-NativeSDK-c43ff3c2feb9e070a02976e9"
+          }
+        },
+        "zephyr-native": {
+          "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+          "python_inventory_count": 41,
+          "python_inventory_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+          "model_artifacts_checked_per_run": 8,
+          "spdx_sdk_build_dependency": {
+            "relatedSpdxElement": "SPDXRef-NativeVerification-09e7764801c388e2808eead1",
+            "relationshipType": "BUILD_DEPENDENCY_OF",
+            "spdxElementId": "SPDXRef-NativeSDK-0b1c14a6356fb78cb1376e0a"
+          }
+        }
+      }
+    },
+    "evidence": [
+      "final-release-readback-07b37a3c.json",
+      "asset-audit-07b37a3c.json",
+      "provisioned-inputs-07b37a3c.log",
+      "workflow-audit-07b37a3c.json",
+      "github-run-07b37a3c-push.json",
+      "github-run-07b37a3c-pull_request.json"
+    ]
+  }
+}

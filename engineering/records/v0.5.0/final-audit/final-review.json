@@ -1,0 +1,194 @@
+{
+  "candidate": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+  "architecture_scope": "PASS",
+  "full_technical_qualification": "independent QA and same-revision assets required",
+  "organizational_signoff": false,
+  "public_distribution": "BLOCKED",
+  "physical_hil": "BLOCKED",
+  "production": "BLOCKED",
+  "architecture_checks": "Architecture checks passed for 819 tracked files and 71 Host modules (172 import edges).",
+  "doc_build": "Built 93 documents, 154 source references",
+  "tests": {
+    "architecture_and_documentation_passed": 23,
+    "spdx_passed": 6,
+    "discovered_current_and_model": 334,
+    "discovered_history": 62,
+    "baseline_id_renamed": {
+      "from": "test_native_python_dependencies_bind_installed_versions_to_target_evidence",
+      "to": "test_native_sdk_and_python_inputs_are_build_dependencies_of_target_evidence"
+    }
+  },
+  "closures": {
+    "AUD-ARCH-01": {
+      "status": "VERIFIED",
+      "probes": {
+        "test_discovery_pattern_omits_tests": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-26 tests/test_behavior.py: expected one unittest discovery pass, found 0\n"
+          },
+          "test_run": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-26 discovery selection has no tracked test files\n"
+          }
+        },
+        "declared_test_has_no_test_cases": {
+          "gate": {
+            "returncode": 0,
+            "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+            "stderr": ""
+          },
+          "test_run": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-26 tests/test_behavior.py: discovered no test cases\n"
+          }
+        },
+        "duplicate_discovery": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-26 tests/test_behavior.py: expected one unittest discovery pass, found 2\n"
+          }
+        },
+        "expected_failure_strict": {
+          "gate": {
+            "returncode": 0,
+            "stdout": "Architecture checks passed for 19 tracked files and 3 Host modules (0 import edges).\n",
+            "stderr": ""
+          },
+          "test_run": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "test_value (test_behavior.F.test_value) ... expected failure\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK (expected failures=1)\nPinned qualification requires all discovered tests to pass\n"
+          }
+        }
+      }
+    },
+    "AUD-ARCH-02": {
+      "status": "VERIFIED",
+      "probes": {
+        "duplicate_python_identity": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-04 host/src/xplat_engine/infrastructure/math_util.py: duplicate Host module identity xplat_engine.infrastructure.math_util also supplied by host/src/xplat_engine/infrastructure/math_util/__init__.py\n"
+          }
+        }
+      }
+    },
+    "AUD-ARCH-03": {
+      "status": "VERIFIED",
+      "probes": {
+        "unowned_source": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-07 platform/components/orphan/extra.c: Platform input has no owning declaration\n"
+          }
+        }
+      }
+    },
+    "AUD-ARCH-04": {
+      "status": "VERIFIED",
+      "probes": {
+        "unknown_manifest_field": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-02 platform/components/valid/component.json: invalid public declaration: {'schema': 2, 'kind': 'component', 'id': 'audit.example', 'version': '1.0.0', 'sources': [], 'headers': [], 'dependencies': [], 'provides': {}, 'requires': {}, 'uses': [], 'typo_budget': 1} is not valid under any of the given schemas\n"
+          }
+        },
+        "schema_wrong_type_shape": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-02 platform/schemas/invalid.schema.json: 'potato' is not valid under any of the given schemas\n"
+          }
+        }
+      }
+    },
+    "AUD-ARCH-06": {
+      "status": "VERIFIED",
+      "probes": {
+        "duplicate_schema_identity": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-02 platform/schemas/duplicate/product.schema.json: duplicate public schema identity, owned by platform/schemas/product.schema.json\n"
+          }
+        },
+        "missing_canonical_schema": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-02 platform/schemas/product.schema.json: required public schema is missing\n"
+          }
+        },
+        "nested_schema_without_canonical": {
+          "gate": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "ARCH-02 platform/schemas/product.schema.json: required public schema is missing\nARCH-02 platform/schemas/duplicate/product.schema.json: duplicate public schema identity, owned by platform/schemas/product.schema.json\n"
+          }
+        }
+      }
+    },
+    "AUD-ARCH-05": {
+      "status": "EXTERNAL_DISPOSITION",
+      "observed": "declared required checks do not include docs/upstream; release_checks requires both"
+    }
+  },
+  "host_package_observations": {
+    "configure": {
+      "exit": 0,
+      "stdout": "configure host OK: <scratch>/output/platform.lock\n",
+      "stderr": ""
+    },
+    "package_before_run": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: no successful current test; run test again\n"
+    },
+    "test": {
+      "exit": 0,
+      "stdout": "xplat host ready\ntest host OK: <scratch>/output/current\n",
+      "stderr": ""
+    },
+    "package_tested": {
+      "exit": 0,
+      "stdout": "package host OK: <scratch>/output/current\n",
+      "stderr": ""
+    },
+    "tested_manifest_sha256": "44b549da878ed52697a23ef456d71c5bef8528957693829abae11a885560527e",
+    "verify_packaged": {
+      "exit": 0,
+      "stdout": "{\n  \"files\": {\n    \"app.elf\": \"0cd71b0ca01934043b31d2eb61413f87507ff278cde911538dce8915b2ac0d2a\",\n    \"build-ir.json\": \"a9e866faabb58a5415d29803507c8ed198cbd86b33b7b90ba1d89b0e6225710c\",\n    \"composition.json\": \"a9e866faabb58a5415d29803507c8ed198cbd86b33b7b90ba1d89b0e6225710c\",\n    \"link.map\": \"fa38af7cf92ce77249792a096a10dd3acaa88bb29bf99d9e24f199594f7c65fc\",\n    \"platform.lock\": \"c210897362e0bfefe148b16933fa1825e2a45fd0b4fcc60a4a1a87efe2d9ebff\",\n    \"resources.json\": \"38c0f6eeec6528802807b1cd317085ace65aea84e5557903ccb401898911308c\",\n    \"test-result.json\": \"4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737\"\n  },\n  \"target\": \"host\",\n  \"test_current\": true,\n  \"verified\": true\n}\n",
+      "stderr": ""
+    },
+    "verify_live_drift_without_given_project": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: the selected image has no successful current test\n"
+    },
+    "test_source_drift": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: lock input digest changed: project/main.c; run configure to accept this input\n"
+    },
+    "package_after_failure": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: no successful current test; run test again\n"
+    },
+    "verify_history_after_failure": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ERROR: the selected image has no successful current test\n"
+    }
+  },
+  "source": "07b37a3c770019680e563dd7f4182104bd5997c5"
+}

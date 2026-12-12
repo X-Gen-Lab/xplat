@@ -1,0 +1,153 @@
+{
+  "original_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "direct_guard_tests": {
+    "original_build_closure": [
+      {
+        "source_drift_current": true
+      },
+      {
+        "locked_source_drift": "lock input digest changed: project/check.c; run configure to accept this input"
+      },
+      {
+        "staged_translation_drift": "accepted",
+        "image_exit": 7,
+        "same_lock": true,
+        "different_image": true
+      },
+      {
+        "history_unchanged": true
+      }
+    ],
+    "final_build_closure": [
+      {
+        "source_drift_current": false
+      },
+      {
+        "locked_source_drift": "lock input digest changed: project/check.c; run configure to accept this input"
+      },
+      {
+        "staged_translation_drift": "GNU preprocessed input changed: project/check.c"
+      },
+      {
+        "history_unchanged": true
+      }
+    ],
+    "original_native_postflight": [
+      {
+        "changed_input": "effective configuration",
+        "status": "accepted"
+      },
+      {
+        "changed_input": "CMake module",
+        "status": "accepted"
+      }
+    ],
+    "final_native_postflight": [
+      {
+        "changed_input": "effective configuration",
+        "status": "refused",
+        "diagnostic": "native configuration changed during build"
+      },
+      {
+        "changed_input": "CMake module",
+        "status": "refused",
+        "diagnostic": "native cmake_inputs_sha256 changed during build"
+      }
+    ]
+  },
+  "mutations": {
+    "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+    "results": [
+      {
+        "fixture": "preprocessed input drift",
+        "test": "tests.integration.test_composition_build.CompositionBuildTests.test_locked_build_rejects_changed_preprocessed_input",
+        "control": 0,
+        "mutation": 1,
+        "detected": true,
+        "assertions": [
+          "FAIL: test_locked_build_rejects_changed_preprocessed_input (tests.integration.test_composition_build.CompositionBuildTests.test_locked_build_rejects_changed_preprocessed_input)",
+          "AssertionError: ValueError not raised"
+        ]
+      },
+      {
+        "fixture": "mandatory budget limit",
+        "test": "tests.integration.test_registered_backend.RegisteredBackendTests.test_g474_flash_budget_counts_linker_alignment_holes",
+        "control": 0,
+        "mutation": 1,
+        "detected": true,
+        "assertions": [
+          "FAIL: test_g474_flash_budget_counts_linker_alignment_holes (tests.integration.test_registered_backend.RegisteredBackendTests.test_g474_flash_budget_counts_linker_alignment_holes)",
+          "AssertionError: True != False : build padded-g474 OK: /tmp/tmp28y8ra6_/padded/build/padded-g474/current"
+        ]
+      },
+      {
+        "fixture": "frozen live input in current verification",
+        "test": "tests.integration.test_composition_build.CompositionBuildTests.test_current_verification_checks_the_test_owners_live_sources",
+        "control": 0,
+        "mutation": 1,
+        "detected": true,
+        "assertions": [
+          "FAIL: test_current_verification_checks_the_test_owners_live_sources (tests.integration.test_composition_build.CompositionBuildTests.test_current_verification_checks_the_test_owners_live_sources)",
+          "AssertionError: True is not false"
+        ]
+      }
+    ]
+  },
+  "original_architecture_mutations": {
+    "layout": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_refuses_unowned_root_files_and_generated_outputs (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.125s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_refuses_unowned_root_files_and_generated_outputs (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs) ... FAIL\n\n======================================================================\nFAIL: test_refuses_unowned_root_files_and_generated_outputs (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_unowned_root_files_and_generated_outputs)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 85, in test_refuses_unowned_root_files_and_generated_outputs\n    self.refuses(\"unexpected top-level directory\", \"tracked generated output or archive\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 77, in refuses\n    self.assertIn(message, result.stderr)\nAssertionError: 'unexpected top-level directory' not found in 'ARCH-17 platform/providers/bsp/avr/app.hex: tracked generated output or archive (8ff380455776389e7f113d525a23d5b7b449afc859b07b25ca23a8b9c3c13d89)\\n'\n\n----------------------------------------------------------------------\nRan 1 test in 0.088s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "discovery": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_requires_a_discovery_pass_for_each_tracked_python_test (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.343s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_requires_a_discovery_pass_for_each_tracked_python_test (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test) ... FAIL\n\n======================================================================\nFAIL: test_requires_a_discovery_pass_for_each_tracked_python_test (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_requires_a_discovery_pass_for_each_tracked_python_test)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 146, in test_requires_a_discovery_pass_for_each_tracked_python_test\n    self.refuses(\"expected one unittest discovery pass, found 0\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 75, in refuses\n    self.assertEqual(result.returncode, 1, result.stdout)\nAssertionError: 0 != 1 : Architecture checks passed for 17 tracked files and 6 Host modules (1 import edges).\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.106s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "module_ownership": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_refuses_module_sources_under_a_different_owner (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.125s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_refuses_module_sources_under_a_different_owner (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner) ... FAIL\n\n======================================================================\nFAIL: test_refuses_module_sources_under_a_different_owner (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_module_sources_under_a_different_owner)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 137, in test_refuses_module_sources_under_a_different_owner\n    self.refuses(\"sources must be owned by the declaring module\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 75, in refuses\n    self.assertEqual(result.returncode, 1, result.stdout)\nAssertionError: 0 != 1 : Architecture checks passed for 18 tracked files and 6 Host modules (1 import edges).\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.122s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "host_edges": {
+      "test": "tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles",
+      "control": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_refuses_reverse_dependencies_and_function_local_cycles (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.213s\n\nOK\n"
+      },
+      "mutated": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "test_refuses_reverse_dependencies_and_function_local_cycles (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles) ... FAIL\n\n======================================================================\nFAIL: test_refuses_reverse_dependencies_and_function_local_cycles (tests.qualification.test_architecture_contract.ArchitectureContractTests.test_refuses_reverse_dependencies_and_function_local_cycles)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 108, in test_refuses_reverse_dependencies_and_function_local_cycles\n    self.refuses(\"cannot depend on xplat_engine.resolver\", \"Host import cycle\")\n  File \"<disposable-clone>/scratch/tests/qualification/test_architecture_contract.py\", line 77, in refuses\n    self.assertIn(message, result.stderr)\nAssertionError: 'cannot depend on xplat_engine.resolver' not found in 'ARCH-04 Host import cycle: xplat_engine.cli.extra → xplat_engine.cli.main → xplat_engine.cli.extra\\nARCH-03 host/packaging/files.txt: formal Host source missing from installation: host/src/xplat_engine/cli/extra.py\\n'\n\n----------------------------------------------------------------------\nRan 1 test in 0.174s\n\nFAILED (failures=1)\n"
+      }
+    }
+  },
+  "strict_tests": "XPLAT_REQUIRE_ALL_TESTS=1 bash engineering/ci/check.sh",
+  "scope": "Temporary local build fixtures and schema repositories, with real gate and test entry points"
+}

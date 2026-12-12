@@ -1,0 +1,658 @@
+{
+  "original_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+  "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+  "items": [
+    {
+      "id": "BUILD-QUALIFIED-PACKAGE",
+      "priority": "P1",
+      "module": "Build/Verification",
+      "location": "host/src/xplat_engine/build/__init__.py run",
+      "trigger": "成功 test 后封包，以及失败 test 后再封包",
+      "actual": "旧版失败后 package 退出 0；成功后封包切到未测试镜像",
+      "expected": "封包使用当前已测镜像和回执；失败后退出非零并保留历史",
+      "root_cause": "package 分支独立调用 backend.build 并发布",
+      "impact": "单镜像所有目标",
+      "rules": "ARCH-14 INV-06 G09",
+      "fix": "读取当前资格，拷贝并核对受测 generation 后归档",
+      "recheck": "qa.json transactions，正反向 CLI 及已测试镜像完整性",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "2ddae1e58e28647cfb8c3c5bdc6449024976c01f"
+      ],
+      "reproduction_command": "xplat test --locked; xplat package --locked; xplat verify --require-test",
+      "acceptance": "封包使用当前已测镜像和回执；失败后退出非零并保留历史",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "BUILD-VERIFY-LIVE",
+      "priority": "P1",
+      "module": "Verification",
+      "location": "host/src/xplat_engine/verification/images.py _is_current",
+      "trigger": "历史测试成功后普通 C 输入变化，仅按目录请求当前资格",
+      "actual": "原检验仍给 test_current=true",
+      "expected": "按已记录工程身份核对实时冻结输入",
+      "root_cause": "仅在调用者传 --project 时核对实时文件",
+      "impact": "单镜像当前资格",
+      "rules": "ARCH-15 INV-05 INV-06 G09",
+      "fix": "从本次证明取工程归属并始终核验当前输入",
+      "recheck": "guards.json；tests.integration.test_composition_build 中 live inputs 用例",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "2ddae1e58e28647cfb8c3c5bdc6449024976c01f"
+      ],
+      "reproduction_command": "python3 -m unittest tests.integration.test_composition_build.CompositionBuildTests.test_current_verification_checks_the_test_owners_live_sources",
+      "acceptance": "按已记录工程身份核对实时冻结输入",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "BUILD-TRANSLATION",
+      "priority": "P1",
+      "module": "Build/GNU/SDCC",
+      "location": "host/src/xplat_engine/backends/gnu.py build；sdcc.py build",
+      "trigger": "冻结后受控改动 GNU 预处理文件",
+      "actual": "同锁产生不同 ELF，实际返回 7",
+      "expected": "在实际编译前拒绝读取变更字节并维持历史产物",
+      "root_cause": "保存了实际翻译摘要，编译时未检查该摘要",
+      "impact": "工具暂存和锁定编译",
+      "rules": "ARCH-13 INV-05 G08",
+      "fix": "核验 GNU 翻译及暂存输入，SDCC 向编译器传已核对内容并检查暂存库",
+      "recheck": "guards.json 前后策略及实际 ELF 测试",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "2ddae1e58e28647cfb8c3c5bdc6449024976c01f"
+      ],
+      "reproduction_command": "python3 -m unittest tests.integration.test_composition_build.CompositionBuildTests.test_locked_build_rejects_changed_preprocessed_input",
+      "acceptance": "在实际编译前拒绝读取变更字节并维持历史产物",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "BUILD-NATIVE-FINALIZE",
+      "priority": "P1",
+      "module": "Native",
+      "location": "host/src/xplat_engine/backends/native.py verify_inputs",
+      "trigger": "有效 Kconfig 或文件 API 中的 CMake 模块在配置后变化",
+      "actual": "两种后置校验均返回成功",
+      "expected": "有效配置、CMake 文件和宿主 Python 内容均须与已锁值一致",
+      "root_cause": "只后验编译命令、库和 SDK Git 状态",
+      "impact": "ESP-IDF、Zephyr 的原生配置及工具依赖",
+      "rules": "ARCH-12 ARCH-13 INV-05 G08",
+      "fix": "重验真实 CMake 配置和 Python 内容",
+      "recheck": "guards.json 正反对照与两个真实 SDK 捕获",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "2ddae1e58e28647cfb8c3c5bdc6449024976c01f"
+      ],
+      "reproduction_command": "python3 -m unittest tests.device.test_native_backend.NativeBackendTests.test_postflight_rechecks_native_configuration_and_tools",
+      "acceptance": "有效配置、CMake 文件和宿主 Python 内容均须与已锁值一致",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "HOST-INVALID-MANIFEST",
+      "priority": "P1",
+      "module": "CLI/Model",
+      "location": "host/src/xplat_engine/model/manifest.py read_document",
+      "trigger": "正常测试后将工程文档写为 JSON 数组",
+      "actual": "test 未有受控诊断且留下原 proof 和 attempt",
+      "expected": "受控诊断并撤销当前尝试",
+      "root_cause": "入口在进入撤销逻辑前直接对任意 JSON 值调用 get",
+      "impact": "CLI、Build 和 Catalog 当前资格",
+      "rules": "ARCH-14 INV-06 G09",
+      "fix": "共用 read_object 并在失败路径继续撤销资格",
+      "recheck": "qa.json；tests.host.test_workspace 和 test_engine_ir",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "04ea57fd554a5908262d691aefda822c9aa03588",
+        "d1f9318d6da4f9959184e86a12411abe6b7808a6"
+      ],
+      "reproduction_command": "python3 -m unittest tests.host.test_workspace tests.host.test_engine_ir",
+      "acceptance": "受控诊断并撤销当前尝试",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "HOST-NONFINITE",
+      "priority": "P2",
+      "module": "Model",
+      "location": "host/src/xplat_engine/model/manifest.py read_document",
+      "trigger": "有效工程的设置填写 1e999",
+      "actual": "resolve 退出 0 并输出 Infinity",
+      "expected": "入口拒绝非有限 JSON 数值",
+      "root_cause": "仅验证非标准字面常量",
+      "impact": "用户工程配置和 JSON 输出",
+      "rules": "ARCH-18 INV-08 G04",
+      "fix": "解析数值时验证有限性并保证标准 JSON 编码",
+      "recheck": "tests.host.test_engine_ir 的有限数值反例",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "04ea57fd554a5908262d691aefda822c9aa03588"
+      ],
+      "reproduction_command": "python3 -m unittest tests.host.test_engine_ir",
+      "acceptance": "入口拒绝非有限 JSON 数值",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "HOST-PROCESS-CLEANUP",
+      "priority": "P2",
+      "module": "Verification",
+      "location": "host/src/xplat_engine/verification/process.py test_process",
+      "trigger": "终止 CLI 或正常主进程退出且普通同组帮助进程仍活跃",
+      "actual": "留下持续运行的帮助进程",
+      "expected": "退出及取消统一清理已启动的进程组",
+      "root_cause": "异常路径清理无法覆盖 SIGTERM、启动窗口及正常退出",
+      "impact": "Host 和 shipped observers 的运行期",
+      "rules": "ARCH-14 INV-06 G09",
+      "fix": "进程组由一次运行上下文管理并保证信号和正常退出清理",
+      "recheck": "qa.json transactions/process helper，实际 benign 子进程回收",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "04ea57fd554a5908262d691aefda822c9aa03588"
+      ],
+      "reproduction_command": "python3 -m unittest tests.host.test_workspace tests.integration.test_composition_build",
+      "acceptance": "退出及取消统一清理已启动的进程组",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "HOST-PRODUCT-REPORT",
+      "priority": "P2",
+      "module": "Product",
+      "location": "host/src/xplat_engine/product/__init__.py verify_snapshot",
+      "trigger": "离线校验有可信摘要的现行产品归档",
+      "actual": "原代码对现行格式沿用历史回执检查",
+      "expected": "现行 IR v2 回执按冻结计划核对；旧格式以历史合同读取",
+      "root_cause": "验证仅按是否签发分支选择历史规则",
+      "impact": "当前产品归档的观测、目标和模型一致性",
+      "rules": "ARCH-15 INV-06 G09",
+      "fix": "按实际 IR/Lock 版本区分规则并核验当前回执",
+      "recheck": "tests.system.test_product_composition；旧产品信任摘要恢复复验",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "04ea57fd554a5908262d691aefda822c9aa03588"
+      ],
+      "reproduction_command": "python3 -m unittest tests.system.test_product_composition",
+      "acceptance": "现行 IR v2 回执按冻结计划核对；旧格式以历史合同读取",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "DEVICE-G474-RESET-CLOCK",
+      "priority": "P1",
+      "module": "Target",
+      "location": "platform/targets/g474-bare.json；platform/targets/g474-freertos.json",
+      "trigger": "外部板把固定复位时钟声明为 32 MHz",
+      "actual": "原 configure 和 build 接受，UART 计算使用 32 MHz",
+      "expected": "配置阶段拒绝与 BSP 固定起始时钟不符的声明",
+      "root_cause": "启动固定 16 MHz 的时钟约束未完全由目标拥有",
+      "impact": "G474 裸机和 FreeRTOS",
+      "rules": "ARCH-10 INV-03 G07",
+      "fix": "声明固定总线和 CPU 所有者",
+      "recheck": "tests.device.test_hardware_composition.HardwareCLITests.test_g474_targets_reject_incompatible_reset_clocks",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ce970498575fb6880b20e4a49955a618b357f645"
+      ],
+      "reproduction_command": "python3 -m unittest tests.device.test_hardware_composition",
+      "acceptance": "配置阶段拒绝与 BSP 固定起始时钟不符的声明",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "DEVICE-GNU-WRITABLE-FLASH",
+      "priority": "P1",
+      "module": "GNU physical",
+      "location": "host/src/xplat_engine/backends/gnu.py inspect",
+      "trigger": "受控外部链接布局把 96 B 的可写 .bss 置于 Flash",
+      "actual": "原构建接受且静态 RAM 预算 0 B 通过",
+      "expected": "拒绝可写 VMA 映射到物理 Flash，同时接受合法的 copy-down LMA",
+      "root_cause": "角色只验证了地址覆盖",
+      "impact": "依 GNU 计量的 MCU 假成功",
+      "rules": "ARCH-10 INV-04 G06",
+      "fix": "核对写属性与真实物理角色",
+      "recheck": "tests.device.test_gnu_physical_memory；独立 ELF 和实际预算回归",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ce970498575fb6880b20e4a49955a618b357f645"
+      ],
+      "reproduction_command": "python3 -m unittest tests.device.test_gnu_physical_memory",
+      "acceptance": "拒绝可写 VMA 映射到物理 Flash，同时接受合法的 copy-down LMA",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "DEVICE-GNU-PARTIAL-MEMORY",
+      "priority": "P1",
+      "module": "GNU physical",
+      "location": "host/src/xplat_engine/backends/gnu.py inspect",
+      "trigger": "只发布 Flash 权威窗口，却要求静态 RAM 限额",
+      "actual": "原输出静态 RAM 0 B 并通过",
+      "expected": "强制预算在没有同角色物理映射时拒绝",
+      "root_cause": "以任意窗口存在代表全部类型均可计量",
+      "impact": "外部不完整硬件声明",
+      "rules": "ARCH-10 INV-04 G06",
+      "fix": "逐角色确认地址匹配及计量的可用性",
+      "recheck": "tests.device.test_gnu_physical_memory.PhysicalAddresses.test_numeric_ram_budget_requires_a_matching_physical_bank",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ce970498575fb6880b20e4a49955a618b357f645"
+      ],
+      "reproduction_command": "python3 -m unittest tests.device.test_gnu_physical_memory",
+      "acceptance": "强制预算在没有同角色物理映射时拒绝",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "DEVICE-CH32-STACK-OVERLAP",
+      "priority": "P1",
+      "module": "CH32 linker",
+      "location": "platform/providers/bsp/ch32v203/linker/ch32v203.ld",
+      "trigger": "静态对象占用 20 KiB 量级的全部 SRAM",
+      "actual": "原 ELF 接受，启动栈与静态分配重叠",
+      "expected": "固定栈隔离，超界链接失败，数值可在资源报告复核",
+      "root_cause": "链接布局未保留 BSP 使用的栈区域",
+      "impact": "CH32V203 的默认 linker",
+      "rules": "ARCH-10 INV-04 G06",
+      "fix": "分离 256 B STACK、静态 SRAM、符号与资源报告",
+      "recheck": "tests.device.test_rv32 实际链接边界及模型资源验证",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ce970498575fb6880b20e4a49955a618b357f645"
+      ],
+      "reproduction_command": "python3 -m unittest tests.device.test_rv32",
+      "acceptance": "固定栈隔离，超界链接失败，数值可在资源报告复核",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "ARCH-DISCOVERY",
+      "priority": "P1",
+      "module": "Quality/CI",
+      "location": "engineering/quality/check_architecture.py check_test_discovery",
+      "trigger": "排除匹配模式、空类、重复发现、资格预期失败",
+      "actual": "原静态门通过这些缺口",
+      "expected": "实际加载、发现次数、匹配和固定资格分别拦截",
+      "root_cause": "仅统计起始目录集合，不能证明真实加载且 CI 偏重跳过文本",
+      "impact": "现行测试完整性",
+      "rules": "ARCH-20 ARCH-26 G01 G05",
+      "fix": "检查真实命令并用统一 runner 核对已发现的测试和最终结果",
+      "recheck": "review.md；直接试验 empty、strict expected failure",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ebb54ba21bb8f2865189663d3c4c079b46512f12"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_architecture_contract",
+      "acceptance": "实际加载、发现次数、匹配和固定资格分别拦截",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "ARCH-MODULE-IDENTITY",
+      "priority": "P2",
+      "module": "Quality",
+      "location": "engineering/quality/host_dependencies.py module_graph",
+      "trigger": "同路径前缀的 Python 模块文件和包初始化器",
+      "actual": "原静态图仅保留最后条目",
+      "expected": "明确拒绝并诊断两条路径",
+      "root_cause": "字典推导静默覆盖",
+      "impact": "Host 静态依赖追溯",
+      "rules": "ARCH-02 ARCH-04 G02",
+      "fix": "构建身份索引时检查重复",
+      "recheck": "review.md；同身份纯算术模块夹具返回 1",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ebb54ba21bb8f2865189663d3c4c079b46512f12"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_architecture_contract",
+      "acceptance": "明确拒绝并诊断两条路径",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "ARCH-PLATFORM-CLOSURE",
+      "priority": "P2",
+      "module": "Quality",
+      "location": "engineering/quality/platform_dependencies.py check_platform",
+      "trigger": "正式组件下新增没有声明的普通 C 源",
+      "actual": "原架构门通过",
+      "expected": "能回溯到本模块、已登记目标或所属测试",
+      "root_cause": "旧规则只验证正向引用",
+      "impact": "Device 文件责任和仓库结构",
+      "rules": "ARCH-01 ARCH-07 G01 G03",
+      "fix": "反向检查正式翻译、头及脚本归属",
+      "recheck": "review.md；正式源、孤立源和本地测试三个对照",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ebb54ba21bb8f2865189663d3c4c079b46512f12"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_architecture_contract",
+      "acceptance": "能回溯到本模块、已登记目标或所属测试",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "ARCH-REAL-SCHEMA",
+      "priority": "P2",
+      "module": "Quality",
+      "location": "engineering/quality/platform_dependencies.py schema_pointers",
+      "trigger": "未知模块字段、非法 Schema type",
+      "actual": "原架构门通过",
+      "expected": "实际使用权威 Draft 2020-12 验证器，拒绝类型及扩展错误",
+      "root_cause": "结构检查从未执行元模式和实例验证",
+      "impact": "公开 Manifest 校验",
+      "rules": "ARCH-02 ARCH-18 INV-08 G04",
+      "fix": "本地 Schema 元模式和权威目录声明验证",
+      "recheck": "review.md；94 个正式输入和两类错误同时验证",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "ebb54ba21bb8f2865189663d3c4c079b46512f12"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_architecture_contract",
+      "acceptance": "实际使用权威 Draft 2020-12 验证器，拒绝类型及扩展错误",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "ARCH-SCHEMA-AUTHORITY",
+      "priority": "P2",
+      "module": "Quality",
+      "location": "engineering/quality/platform_dependencies.py schema_validators",
+      "trigger": "复核时添加同名同内容的 nested product.schema.json",
+      "actual": "中间候选接受且 basename 写覆盖主入口",
+      "expected": "拒绝重复权威名和主路径丢失",
+      "root_cause": "验证器以 basename 登记",
+      "impact": "公开 Schema 单一来源",
+      "rules": "ARCH-02 ARCH-18 G04",
+      "fix": "用规范相对路径登记验证器并显式拒绝重复",
+      "recheck": "review.md；同内容重复和规范路径移除反例",
+      "disposition": "CLOSED",
+      "affected_revision": "688dedd177ee627747fb07f11428226d8f6ed966",
+      "fix_revisions": [
+        "07b37a3c770019680e563dd7f4182104bd5997c5"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_architecture_contract",
+      "acceptance": "拒绝重复权威名和主路径丢失",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "CI-NATIVE-PROVISION",
+      "priority": "P1",
+      "module": "Hosted CI",
+      "location": "engineering/ci/ci/native-environment.sh",
+      "trigger": "调用托管 ESP-IDF 默认安装入口",
+      "actual": "找不到旧 evidence 路径而提前终止",
+      "expected": "活动工具清单可读，缺失时在安装前明确拒绝",
+      "root_cause": "路径迁移未更新 CI 所有者",
+      "impact": "ESP-IDF hosted job",
+      "rules": "ARCH-20 ARCH-30 G10 G15",
+      "fix": "增加现行清单并用同一引导脚本验证输入",
+      "recheck": "tests.qualification.test_native_bootstrap；托管结果单列 BLOCKED",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "8830c90ddf44f4045d8986e3c6aa9ec4922fc802"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_native_bootstrap",
+      "acceptance": "活动工具清单可读，缺失时在安装前明确拒绝",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "RELEASE-SBOM-FILES",
+      "priority": "P2",
+      "module": "Release",
+      "location": "engineering/release/release_sbom.py",
+      "trigger": "以实际十件套建立 SPDX",
+      "actual": "缺 295 项 wheel 和 297 项 sdist 普通文件及两个实际 SDK 节点",
+      "expected": "SPDX 与实际归档以及锁定构建依赖对齐",
+      "root_cause": "归档核对与 SPDX 编模分离",
+      "impact": "分发和供应链内容归因",
+      "rules": "ARCH-27 ARCH-30 G12 G13",
+      "fix": "为已验证成员建立 SPDX File，增加 SDK 构建依赖",
+      "recheck": "qa.json；官方 SPDX 2.3 及实际归档比对",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "9c6c50632fca7f58ddf3312424dd353c370e2f57"
+      ],
+      "reproduction_command": "python3 -m unittest tests.qualification.test_release_sbom",
+      "acceptance": "SPDX 与实际归档以及锁定构建依赖对齐",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "SUPPLY-PACKAGING",
+      "priority": "P2",
+      "module": "Release",
+      "location": "engineering/release/software_release.py",
+      "trigger": "实际 Ubuntu 打包器使用已受公告影响的版本",
+      "actual": "可重复组装依赖旧 pip、setuptools 和 wheel",
+      "expected": "候选使用已校验并固定的新打包工具",
+      "root_cause": "依赖发行版默认工具，打包工具选择未独立固定",
+      "impact": "发行组装宿主供应链",
+      "rules": "ARCH-27 ARCH-30 G12 G13",
+      "fix": "固定六件 hash-pinned 依赖，由独立离线环境执行",
+      "recheck": "qa.json；双冷环境、从 sdist 构建 wheel、工具输入锁",
+      "disposition": "CLOSED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [
+        "688dedd177ee627747fb07f11428226d8f6ed966"
+      ],
+      "reproduction_command": "bash engineering/ci/ci/release-python.sh <venv> <cache>",
+      "acceptance": "候选使用已校验并固定的新打包工具",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "FIXED",
+        "REVIEWED",
+        "VERIFIED",
+        "CLOSED"
+      ],
+      "independent_revision": "07b37a3c770019680e563dd7f4182104bd5997c5"
+    },
+    {
+      "id": "SUPPLY-NATIVE-RISK",
+      "priority": "P2",
+      "module": "Supply chain",
+      "location": "engineering/ci/ci/esp-idf-python312-ubuntu24.txt",
+      "trigger": "查询精确安装和供应商依赖约束",
+      "actual": "cryptography、urllib3、ecdsa 有剩余公告条件",
+      "expected": "采用支持安全依赖的 SDK 或有权方处置残余风险",
+      "root_cause": "原生 SDK 支持矩阵有上限且 ecdsa 无已知修复",
+      "impact": "ESP-IDF 构建宿主，风险需批准",
+      "rules": "ARCH-27 ARCH-30 G15",
+      "fix": "保留精确哈希与隔离；需要适配并验证受支持的升级路径",
+      "recheck": "supply-chain.json；当前授权缺失",
+      "disposition": "BLOCKED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [],
+      "reproduction_command": "Compare verification.zip native lock Python distributions with the pinned SDK and vendor constraints",
+      "acceptance": "采用支持安全依赖的 SDK 或有权方处置残余风险",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "BLOCKED"
+      ],
+      "independent_revision": null
+    },
+    {
+      "id": "GITHUB-MERGE-RULES",
+      "priority": "P2",
+      "module": "Governance",
+      "location": "engineering/governance/main-ruleset.json 与远端 main",
+      "trigger": "实际读取 Required Checks 和 effective Rulesets",
+      "actual": "远端空列表；计划只绑定部分工作流",
+      "expected": "维护者确认并配置正式符合项目政策的主分支门",
+      "root_cause": "治理草案尚未在远端生效",
+      "impact": "托管与合并权限",
+      "rules": "ARCH-20 ARCH-30 G11 G14 G15",
+      "fix": "由有权管理员依正式流程决定、启用并复验",
+      "recheck": "review.md；管理端读取 403，远端精确候选 CI 为零",
+      "disposition": "BLOCKED",
+      "affected_revision": "83187851ac489d80e75c3a8754332327a89c137a",
+      "fix_revisions": [],
+      "reproduction_command": "git ls-remote --heads origin main; GitHub REST GET /repos/X-Gen-Lab/xplat/rules/branches/main",
+      "acceptance": "维护者确认并配置正式符合项目政策的主分支门",
+      "status_history": [
+        "REPRODUCED",
+        "ROOT_CAUSED",
+        "BLOCKED"
+      ],
+      "independent_revision": null
+    }
+  ]
+}

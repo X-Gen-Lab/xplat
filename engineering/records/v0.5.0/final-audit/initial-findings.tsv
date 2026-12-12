@@ -1,0 +1,20 @@
+id	severity	scope	original_evidence
+BUILD-QUALIFIED-PACKAGE	P1	single-image Build/package	qa/transactions-origin/single-{assembly-without-qualification,positive-package-origin}.log
+BUILD-VERIFY-LIVE	P1	verify --require-test without explicit project	root-records/build-closure-original.log
+BUILD-TRANSLATION	P1	locked GNU preprocessed inputs	root-records/build-closure-original.log
+BUILD-NATIVE-FINALIZE	P1	native effective configuration, CMake dependency closure	root-records/native-postflight-original.log
+HOST-INVALID-MANIFEST	P1	malformed project revocation	host-records/stale-state-8318785.json
+HOST-NONFINITE	P2	manifest and JSON numeric domain	host-records/behavior-8318785.json
+HOST-PROCESS-CLEANUP	P2	test process lifecycle	qa/transactions-origin/results.json
+HOST-PRODUCT-REPORT	P2	active detached receipt validation	host-records
+DEVICE-G474-RESET-CLOCK	P1	G474 target clock authority	device-records/g474-fixed-startup-clock
+DEVICE-GNU-WRITABLE-FLASH	P1	GNU physical placement	device-records/g474-writable-section-in-flash/verification.log
+DEVICE-GNU-PARTIAL-MEMORY	P1	GNU incomplete physical memory	device-records/g474-flash-only/verification.log
+DEVICE-CH32-STACK-OVERLAP	P1	CH32 fixed stack reservation	device-records
+ARCH-DISCOVERY	P1	discovery contract	reviewer-records/gate-probes.json
+ARCH-MODULE-IDENTITY	P2	Python identity check	reviewer-records/gate-probes.json
+ARCH-PLATFORM-CLOSURE	P2	uncatalogued implementation	reviewer-records/gate-probes.json
+ARCH-REAL-SCHEMA	P2	G04 Schema check	reviewer-records/gate-probes.json
+CI-NATIVE-PROVISION	P1	hosted ESP-IDF bootstrap	release-records
+RELEASE-SBOM-FILES	P2	release SBOM inventory completeness	release-records
+SUPPLY-NATIVE-RISK	P2	pinned native dependencies	release-records/native-python-advisories.json

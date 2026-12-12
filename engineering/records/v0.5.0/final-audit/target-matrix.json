@@ -1,0 +1,779 @@
+{
+  "revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "physical_runs": 0,
+  "targets": [
+    {
+      "target": "at89s52",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "at89s52-xram-ref",
+      "board_revision": "contract-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "code",
+          "data",
+          "idata",
+          "xdata"
+        ],
+        "architecture_id": "mcs51",
+        "atomic_32": false,
+        "board_id": "at89s52-xram-ref",
+        "c_byte_bits": 8,
+        "code_pointer_bits": 16,
+        "core_id": "intel-8052",
+        "data_pointer_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 24,
+        "hardware_float": false,
+        "idata_pointer_bits": 8,
+        "indirect_upper_iram": true,
+        "memory_model": "mcs51.small",
+        "soc_id": "at89s52",
+        "xdata_pointer_bits": 16
+      },
+      "compiler_probed_abi": {
+        "address_spaces": [
+          "code",
+          "data",
+          "idata",
+          "xdata"
+        ],
+        "architecture_id": "mcs51",
+        "c_byte_bits": 8,
+        "code_pointer_bits": 16,
+        "data_pointer_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 24,
+        "idata_pointer_bits": 8,
+        "memory_model": "mcs51.small",
+        "xdata_pointer_bits": 16
+      },
+      "sdk": null,
+      "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502 4.2.0 #13081 (Linux)",
+      "execution_environment": "uCsim s51",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "8070e55dc3471b08c8d1148104228a01e8621829ff44d62c45312d92851b4254",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "65bb6525f3c07ef9d234505683d936667d65e4d4404f5c1f031c769e75201e51",
+      "linked_payloads": {
+        "app.ihx": "10dd529845b4da4485cc400cc23eab10d0c6946746178e8df8233a39b3a67b37"
+      },
+      "report_sha256": "af6253135877c157b6250183f0740b8dc57af8000f1774baa8fe639b72ac6732",
+      "execution_result": {
+        "cases": [
+          {
+            "id": "standard",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 41,
+              "xp_vector_low": 177
+            }
+          },
+          {
+            "id": "empty",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 255,
+              "xp_vector_low": 255
+            }
+          },
+          {
+            "id": "binary",
+            "observations": {
+              "xp_test_status": 165,
+              "xp_vector_high": 14,
+              "xp_vector_low": 239
+            }
+          },
+          {
+            "id": "bad-check",
+            "observations": {
+              "xp_test_status": 90,
+              "xp_vector_high": 41,
+              "xp_vector_low": 177
+            }
+          },
+          {
+            "id": "length-exceeded",
+            "observations": {
+              "xp_test_status": 225
+            }
+          }
+        ],
+        "cpu": "C52",
+        "executable_sha256": "a0e3d71bd21a407bfa802f834dd3bea190e7a6c86bd59cf540a8b2585af35b50",
+        "executor": "ucsim",
+        "level": "model",
+        "passed": true,
+        "version": "0.6.4"
+      },
+      "resources": {
+        "flash_bytes": 811,
+        "heap_peak_bytes": null,
+        "stack_peak_bytes": null,
+        "static_ram_bytes": 46,
+        "xram_extent_bytes": 20
+      },
+      "resources_sha256": "9ef215c4eaa3addfae3cc505813d89445bfe8df86a0b13195fd97e64aaed6a79",
+      "applicable_negative_checks": [
+        "absolute RAM without measurement",
+        "incorrect model observation",
+        "ABI mismatch"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak"
+      ]
+    },
+    {
+      "target": "avr",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "atmega328p-16mhz-ref",
+      "board_revision": "contract-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "code",
+          "data",
+          "eeprom"
+        ],
+        "architecture_id": "avr5",
+        "atomic_64": false,
+        "board_id": "atmega328p-16mhz-ref",
+        "c_byte_bits": 8,
+        "core_id": "atmega-avr",
+        "endianness": "little",
+        "fpu": false,
+        "soc_id": "atmega328p"
+      },
+      "compiler_probed_abi": {
+        "c_byte_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 16
+      },
+      "sdk": null,
+      "compiler": {
+        "sha256": "119d3beaee499186dfa045b57801501e1e907132a6e3b5a0ccb64544b5eda095",
+        "version": "avr-gcc (GCC) 7.3.0"
+      },
+      "execution_environment": "simavr",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "fcc42cc0abfcc2458581fa3c2e421e2342b5a19fa14e62f1dd2742464afa52ec",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "fe6e422896d9889a2dfdc437fb5a7ed4de288afff226fc404da9aa193e01e5a6",
+      "linked_payloads": {
+        "app.elf": "12da95d35a28df4220ee370113aee59d789c2305a6d56081f3dd039736228e0c",
+        "app.hex": "f6de6b3f9d258a4f3b2af1c6c219ccd0e4fe4f8d3e3b02edc4afa5204cb3fc10"
+      },
+      "report_sha256": "ce2f4aad653ca8bb596c4b73dd880af62c5eae89f6920e3a75ae88a28acc2085",
+      "execution_result": {
+        "activity_result": "PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered",
+        "level": "model",
+        "model": "simavr-atmega328p",
+        "passed": true,
+        "vector_results": [
+          "vector_set_sha256 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+          "elf_sha256 12da95d35a28df4220ee370113aee59d789c2305a6d56081f3dd039736228e0c",
+          "bad-empty-crc PASS 0 octets []",
+          "empty PASS 5 octets [7e 00 e1 f0 7e]",
+          "escaped PASS 9 octets [7e 02 7d 5d 7d 5e 43 a0 7e]",
+          "bad-abc-crc PASS 0 octets []",
+          "abc PASS 8 octets [7e 03 61 62 63 82 ca 7e]",
+          "continuous_session PASS"
+        ]
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 2284,
+            "bank": "flash",
+            "charged_bytes": 2284,
+            "padding_bytes": 0,
+            "role": "flash"
+          },
+          {
+            "allocated_bytes": 101,
+            "bank": "sram",
+            "charged_bytes": 101,
+            "padding_bytes": 0,
+            "role": "ram"
+          }
+        ],
+        "flash_bytes": 2284,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 2284,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 101
+      },
+      "resources_sha256": "4fe59b348b9c927458ada82d036e73945110f3fb8782f515549d2835c5705410",
+      "applicable_negative_checks": [
+        "measured Flash budget",
+        "copy-down VMA/LMA",
+        "fixture GPIO ownership"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak"
+      ]
+    },
+    {
+      "target": "ch32v203",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "ch32v203c8t6-flash-ref",
+      "board_revision": "cpu-memory-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "rv32imac",
+        "board_id": "ch32v203c8t6-flash-ref",
+        "c_byte_bits": 8,
+        "compiler_abi": "ilp32",
+        "core_id": "qingke-v4b",
+        "endianness": "little",
+        "isa": "rv32imac",
+        "part_id": "ch32v203c8t6",
+        "soc_id": "ch32v203"
+      },
+      "compiler_probed_abi": {
+        "c_byte_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 32
+      },
+      "sdk": null,
+      "compiler": {
+        "sha256": "8c7a8599f3e56e6abe23d4d54025f77ad03efd4113394eac16f1d6060b626974",
+        "version": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0"
+      },
+      "execution_environment": "Renode 1.17.1 CPU/RAM model",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "36e5e0efccd7eb99c47cf949da3c648f6f67600bbd6d04b0aa401498125ae47c",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "a3b9be01bbe64a1f39a9c9900585a8cde9aff31b20558da8be54edad70980ff3",
+      "linked_payloads": {
+        "app.bin": "7e8a48cfa64d54ed7d0091bad26a375598e10f5466ba5a5193b17c578960e26b",
+        "app.elf": "d8d065d5ae1b0ad253e3cf87861451c01d22cefc993bedb55156169c9d015ebf"
+      },
+      "report_sha256": "4cb73017032eeee9a3423cac6766fcef62b190227ba2957486fc8bee8ecf6253",
+      "execution_result": {
+        "executor": "Renode v1.17.1",
+        "exit_code": 0,
+        "level": "model",
+        "passed": true,
+        "scope": "RV32IMAC CPU and memory",
+        "symbols": {
+          "xplat_example_complete": 1,
+          "xplat_example_crc": 58291
+        }
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 278,
+            "bank": "flash",
+            "charged_bytes": 278,
+            "padding_bytes": 0,
+            "role": "flash"
+          },
+          {
+            "allocated_bytes": 4,
+            "bank": "sram",
+            "charged_bytes": 4,
+            "padding_bytes": 0,
+            "role": "ram"
+          },
+          {
+            "allocated_bytes": 256,
+            "bank": "sram",
+            "charged_bytes": 256,
+            "padding_bytes": 0,
+            "role": "stack"
+          }
+        ],
+        "flash_bytes": 278,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 278,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": 256,
+        "static_ram_bytes": 4
+      },
+      "resources_sha256": "0d0fe874fd5b69af27b2c2f82e362d6e722b9277bf50fa2979edbb90357df56b",
+      "applicable_negative_checks": [
+        "incorrect Renode symbol observation",
+        "static memory encroaching reserved stack"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak"
+      ]
+    },
+    {
+      "target": "esp32s3-idf",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "esp32-s3-devkitc-1",
+      "board_revision": "contract-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "xtensa-lx7",
+        "atomic_64": false,
+        "board_id": "esp32-s3-devkitc-1",
+        "c_byte_bits": 8,
+        "core_id": "esp32s3-lx7",
+        "endianness": "little",
+        "fpu": true,
+        "soc_id": "esp32s3"
+      },
+      "compiler_probed_abi": null,
+      "sdk": {
+        "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+        "gitlinks": [
+          "0225775e49669cd4f070400908f73718bddce83b components/bt/host/nimble/nimble",
+          "06c5ef1481e6e5ff9308d6abe9c1e576d60c946f components/bt/controller/lib_esp32c2/esp32c2-bt-lib",
+          "0dbb3f71c5f6fae3747a9d935372773762baf852 components/spiffs/spiffs",
+          "19bce59850e593a1e0231a1f051e24a1532c38d6 components/bt/controller/lib_esp32c5/esp32c5-bt-lib",
+          "206fe3e13e788b5fad8be6d39b5d9742e4bd9985 components/esp_wifi/lib",
+          "24c60e243580c7868f4334a1ba3123481fe1aa48 components/bootloader/subproject/components/micro-ecc/micro-ecc",
+          "2867f6883a12920b1969ff9624c0ab0e4185c2ce components/heap/tlsf",
+          "601990b1d81510a135da9bb0476d6ed3cb8c011b components/mbedtls/mbedtls",
+          "6d007b7167146b31256b29fed31e04dc46989885 components/bt/controller/lib_esp32",
+          "71b47be7c950f1bf5f7e5303779fa99a16224bb6 components/cmock/CMock/vendor/c_exception",
+          "72599d583c232ea78d6461b5b502426c6e5a1ec9 components/bt/controller/lib_esp32c3_family",
+          "841466ff3cf6635bf061c18e836807ee7f99ce78 components/bt/controller/lib_esp32c6/esp32c6-bt-lib",
+          "8f2beb57ddad1f94bed899790b00f46df893ccac components/json/cJSON",
+          "a62a98132cdec59d2f2745da7b0598964b38bdae components/bt/esp_ble_mesh/lib/lib",
+          "abc67a11c6db271bedbb9f58be85d6f4e2ea8389 components/protobuf-c/protobuf-c",
+          "bd09406c74d135d1d4e68c5e578540a8bcffbcac components/bt/controller/lib_esp32h2/esp32h2-bt-lib",
+          "bf560290f6020737eafaa8b5cbd2177c3956c03f components/unity/unity",
+          "cac1552e62b0474c162547b7cce345d7cd1aecfe components/mqtt/esp-mqtt",
+          "cb6667841f63457246d56a9170f3409917e9d5a8 components/esp_coex/lib",
+          "cf949f45ca6d172a177b00da21310607b97bc7a7 components/cmock/CMock/vendor/unity",
+          "d4d4738d0d757dbcead167179ecf829a8c1d477b components/openthread/lib",
+          "ec2b0d487356d2955346457a6515201039140037 components/openthread/openthread",
+          "eeecc49ce8af123cf8ad40efdb9673e37b56230f components/cmock/CMock",
+          "fa4dffdfac52587a26c1f29258376df750cf8474 components/lwip/lwip",
+          "fc76520d481fc3d08cbc001ef47804a4457fffd7 components/esp_phy/lib"
+        ]
+      },
+      "compiler": {
+        "runtime": {
+          "ld-linux-x86-64.so.2": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+          "libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+          "libdl.so.2": "4dbcca3c01ca84d092b5b7b2610f5835b55fc70a0288dd9d766b40ac9386e2d9",
+          "libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+          "libpthread.so.0": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+          "librt.so.1": "5a00236da5864e8d1123d74e616713110708d6e3e604188f4f256dab4c6941d4"
+        },
+        "sha256": "d968578945d9f62c2769e03a786d8853eb0ba226cfff1e8ee6588550927941a3",
+        "version": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0"
+      },
+      "execution_environment": "ESP-IDF 5.4.2 / QEMU",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "30682d484e62607af9ee62d9a9b44e1cb7169490cbf2cc0c811a8ef17b0d8bea",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "4884a6f590353a9a4cf331d20aaa2c8003f864d39c0b6475ae482d6a80a333f4",
+      "linked_payloads": {
+        "app.bin": "4c129c66ba86da4a21ee422c049f8e688d4677f827d73fe554c574f8f4c0413b",
+        "app.elf": "05da032abcf42966d7889b78d418ff284698bbfb2dccbba4888bee7e8682973f",
+        "bootloader.bin": "31b343a18a928ee2f13406e748dde4656cd64be9b2c794002df1580886b19989",
+        "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      },
+      "report_sha256": "7de77bca82fc865c8308324033af98a6604cf7aedd0a2fb21a9f62f4516f38ee",
+      "execution_result": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "esp32s3",
+        "observations": [
+          {
+            "case": "bad-empty-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": "",
+            "quiet_ms": 400
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "qemu_sha256": "ea849bf73984d0b0d87dd56ccbab587f3287d59720451dd0860cce248477e990",
+        "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913",
+        "vector_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "resources": {
+        "application_bytes": 206064,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "physical_bank_accounting": "unresolved: native SDK owns placement",
+        "scope": "ESP-IDF application binary",
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "resources_sha256": "0e3b98420aa180435c070b8c88e7744b8e56d4d0c4eda3c168a0c12c55e9b2f3",
+      "applicable_negative_checks": [
+        "CMake and Kconfig postflight",
+        "QEMU ROM identity",
+        "model shutdown status"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak",
+        "physical flash and RAM bank accounting"
+      ]
+    },
+    {
+      "target": "g474-bare",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "nucleo-g474re",
+      "board_revision": "contract-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "armv7e-m",
+        "atomic_64": false,
+        "board_id": "nucleo-g474re",
+        "c_byte_bits": 8,
+        "core_id": "cortex-m4f",
+        "endianness": "little",
+        "fpu": true,
+        "part_id": "stm32g474ret6",
+        "soc_id": "stm32g474"
+      },
+      "compiler_probed_abi": {
+        "c_byte_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 32
+      },
+      "sdk": null,
+      "compiler": {
+        "sha256": "38fc178604a84beb10f9adb8ea243bd5e0475a9e6e31c9270f53e2fcaa79ec59",
+        "version": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+      },
+      "execution_environment": "Renode 1.17.1",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "41198f0316742de2fead344b7b85ed06f29d175332c7effb81dc73738f41005f",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "b78a7813fc45d14613c67723628f9b810772f4ffaf899eb400dfde8f39a7ea76",
+      "linked_payloads": {
+        "app.bin": "4562716bc9ec499e86707dcf563b665baa8ee79c6cc044c3852b0f0c2a90646b",
+        "app.elf": "b4d7d583fba4b13b90de653bd2c40fb38ff076f30fa9a5de648d8e84625ca3fc"
+      },
+      "report_sha256": "df34760534f6caee98d863f49ee9df26e15808ae85dd59107647c2182aeab7a2",
+      "execution_result": {
+        "capture": "USART1/USART2 ['4d', '44'] BRR [278, 139]",
+        "level": "model",
+        "model": "renode-nucleo-g474re",
+        "model_version": "Renode v1.17.1",
+        "passed": true,
+        "uart1": {
+          "divisor": 278,
+          "octet": 77
+        },
+        "uart2": {
+          "divisor": 139,
+          "octet": 68
+        }
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 980,
+            "bank": "flash",
+            "charged_bytes": 980,
+            "padding_bytes": 0,
+            "role": "flash"
+          }
+        ],
+        "flash_bytes": 980,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 980,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 0
+      },
+      "resources_sha256": "720ebb381b1f70a322a4ea4d6fff81d5c2f3fce06ffbf5c1fe8effafcac3ebfd",
+      "applicable_negative_checks": [
+        "fixed APB2 clock",
+        "writable VMA in Flash",
+        "incomplete SRAM map"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak"
+      ]
+    },
+    {
+      "target": "g474-freertos",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "nucleo-g474re",
+      "board_revision": "contract-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "armv7e-m",
+        "atomic_64": false,
+        "board_id": "nucleo-g474re",
+        "c_byte_bits": 8,
+        "core_id": "cortex-m4f",
+        "endianness": "little",
+        "fpu": true,
+        "part_id": "stm32g474ret6",
+        "soc_id": "stm32g474"
+      },
+      "compiler_probed_abi": {
+        "c_byte_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 32
+      },
+      "sdk": null,
+      "compiler": {
+        "sha256": "38fc178604a84beb10f9adb8ea243bd5e0475a9e6e31c9270f53e2fcaa79ec59",
+        "version": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+      },
+      "execution_environment": "Renode 1.17.1",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "8291b2301be88d2b1027588ebe969fb5a8b7955f7bf30612097bb7087ae3fc56",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "4f9bbf2816bc6c7758124804eec383d8c8532a8889bded538101e383cc920d13",
+      "linked_payloads": {
+        "app.bin": "0afc09651e8c4f783fd52fcc6931b6ac446989e416e3e24a5e8dbe259ae0555e",
+        "app.elf": "1643a11bf888bbd50e9168f0a7eb2efff64b05bfcd85bff8e1038a21a3a36fc2"
+      },
+      "report_sha256": "635c171fa4b136a2340c3e3d17b413efa5de2bffe7fdb5b9c599287e8af8a2cc",
+      "execution_result": {
+        "level": "model",
+        "model": "renode-nucleo-g474re",
+        "model_version": "Renode v1.17.1",
+        "passed": true,
+        "vector_results": [
+          "ELF 1643a11bf888bbd50e9168f0a7eb2efff64b05bfcd85bff8e1038a21a3a36fc2",
+          "vectors 884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec",
+          "PASS bad-empty-crc: echo=[] GPIOA5=0",
+          "PASS empty: echo=[7e 00 e1 f0 7e] GPIOA5=1",
+          "PASS escaped: echo=[7e 02 7d 5d 7d 5e 43 a0 7e] GPIOA5=0",
+          "PASS bad-abc-crc: echo=[] GPIOA5=0",
+          "PASS abc: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=1",
+          "PASS stale-prefix: echo=[] GPIOA5=1",
+          "PASS after-timeout: echo=[7e 03 61 62 63 82 ca 7e] GPIOA5=0",
+          "PASS FreeRTOS IRQ/notification session, fragment timeout and recovery"
+        ]
+      },
+      "resources": {
+        "bank_charges": [
+          {
+            "allocated_bytes": 4980,
+            "bank": "flash",
+            "charged_bytes": 4980,
+            "padding_bytes": 0,
+            "role": "flash"
+          },
+          {
+            "allocated_bytes": 1980,
+            "bank": "sram1",
+            "charged_bytes": 1980,
+            "padding_bytes": 0,
+            "role": "ram"
+          }
+        ],
+        "flash_bytes": 4980,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 4980,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 1980
+      },
+      "resources_sha256": "7d16ecc4c306fcb2bea0feb97df6c52de2a954b9b1ce48785cf4ba0ba2da3e83",
+      "applicable_negative_checks": [
+        "fixed APB2 clock",
+        "static UART coexistence",
+        "UART mismatch in Robot Lab"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak"
+      ]
+    },
+    {
+      "target": "host",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "linux-x86-64",
+      "board_revision": "contract-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "architecture_id": "x86-64",
+        "atomic_64": true,
+        "board_id": "linux-x86-64",
+        "c_byte_bits": 8,
+        "core_id": "x86-64-host",
+        "endianness": "little",
+        "fpu": true,
+        "soc_id": "linux-x86-64"
+      },
+      "compiler_probed_abi": {
+        "c_byte_bits": 8,
+        "endianness": "little",
+        "generic_pointer_bits": 64
+      },
+      "sdk": null,
+      "compiler": {
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+      },
+      "execution_environment": "POSIX real process",
+      "execution_level": "host",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "68e9d96750dc59afc391d56bee2e0e4da00db01f8ea6c85ccfa55fe7c7c904f3",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "a73d2e05d56dd724ddfbdda6d53083d871153de5f9ade8fc07b7e0f4018f04eb",
+      "linked_payloads": {
+        "app.elf": "b7f51ecb93baf0e741b66c28453749febb43d1aab2b962581e1f79e1603b902e"
+      },
+      "report_sha256": "b30f13f979acc5c4d34c47b7329ecb638e838fc6f7e34e5db5a1d5a5dad4275a",
+      "execution_result": {
+        "exit_code": 0,
+        "level": "host",
+        "model": "linux-posix",
+        "observations": [
+          {
+            "case": "bad-empty-crc",
+            "echo": ""
+          },
+          {
+            "case": "empty",
+            "echo": "7e00e1f07e"
+          },
+          {
+            "case": "escaped",
+            "echo": "7e027d5d7d5e43a07e"
+          },
+          {
+            "case": "bad-abc-crc",
+            "echo": ""
+          },
+          {
+            "case": "abc",
+            "echo": "7e0361626382ca7e"
+          },
+          {
+            "case": "stale-prefix",
+            "echo": ""
+          },
+          {
+            "case": "after-timeout",
+            "echo": "7e0361626382ca7e"
+          }
+        ],
+        "passed": true,
+        "vectors_sha256": "884654434060591c28248e819857b27318f1ee251bbcfc064db74be316624aec"
+      },
+      "resources": {
+        "bank_charges": [],
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "load_bytes": 5368,
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null,
+        "static_ram_bytes": 760
+      },
+      "resources_sha256": "60ce9dbf291520a290681fb79dba29f9e5fe37a123bcb5f8daae13f9a9228a11",
+      "applicable_negative_checks": [
+        "exit 23",
+        "timeout",
+        "SIGINT",
+        "SIGTERM",
+        "ordinary source drift"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak"
+      ]
+    },
+    {
+      "target": "zephyr-native",
+      "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+      "board": "native-sim-64",
+      "board_revision": "native-v1",
+      "isa_abi": {
+        "address_spaces": [
+          "unified"
+        ],
+        "c_byte_bits": 8,
+        "endianness": "little"
+      },
+      "compiler_probed_abi": null,
+      "sdk": {
+        "commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "gitlinks": []
+      },
+      "compiler": {
+        "runtime": {
+          "ld-linux-x86-64.so.2": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+          "libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+        },
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+      },
+      "execution_environment": "Zephyr 4.2.0 / native_sim",
+      "execution_level": "model",
+      "ir_format": "xplat-build-ir-v2",
+      "ir_sha256": "69ba2d247dc00bb2385f28107fc9513b5b59e4858d394a4a7feaab070a77d298",
+      "lock_format": "xplat-build-lock-v3",
+      "lock_sha256": "c9cf06914b308dfb20a020cead9003f985845ed10b99d5947159464d10309193",
+      "linked_payloads": {
+        "app.elf": "282d1d5fd128499c589610ab01f494d1362efef61ad822f23ac59785ea6547db"
+      },
+      "report_sha256": "cb1975e74347677ea9c18fed2b3dd710fc68e953f52a84107f859c6f0e6892f3",
+      "execution_result": {
+        "exit_code": 0,
+        "level": "model",
+        "model": "zephyr-native-sim",
+        "observed": "XPlat native received abc"
+      },
+      "resources": {
+        "executable_bytes": 390936,
+        "heap_peak_bytes": null,
+        "heap_reservation_bytes": null,
+        "physical_bank_accounting": "unresolved: native SDK owns placement",
+        "scope": "Zephyr native-sim process",
+        "stack_peak_bytes": null,
+        "stack_reservation_bytes": null
+      },
+      "resources_sha256": "42d41f5bdeae0065d1190905246ce084942e12dcf0b6ac7e84b2050e47d6f99c",
+      "applicable_negative_checks": [
+        "CMake and Kconfig postflight",
+        "Python package content",
+        "model exit report"
+      ],
+      "limits": [
+        "physical HIL",
+        "runtime stack and heap peak",
+        "physical flash and RAM bank accounting"
+      ]
+    }
+  ]
+}

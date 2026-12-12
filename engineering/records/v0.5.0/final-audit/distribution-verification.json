@@ -1,0 +1,135 @@
+{
+  "source_revision": "07b37a3c770019680e563dd7f4182104bd5997c5",
+  "source_tree": "752a594fc3ff0eff7c7202e64cc849d9ebf31507",
+  "sha256sums_sha256": "01aeb040b038f7dcb4601ee29e91cc29d1ece96314ac52045d7db74deaa85ca0",
+  "asset_pair_equal": true,
+  "asset_count": 10,
+  "archives_read_only": true,
+  "spdx_regenerated_byte_identically": true,
+  "spdx_schema": "SPDX-2.3",
+  "spdx_packages": 167,
+  "spdx_files": 951,
+  "spdx_relations": 1247,
+  "observed_packaging_toolchain": {
+    "package_lock_sha256": "5050b9d3b5a4cb62e0517b4c8fab8cf5cccb67fbb228704c96fe2827261a1d28",
+    "packages": {
+      "build": "1.0.3",
+      "packaging": "26.4",
+      "pip": "26.3",
+      "pyproject-hooks": "1.2.0",
+      "setuptools": "84.2.1",
+      "wheel": "0.47.0"
+    },
+    "python": "3.12.3",
+    "source_date_epoch": 1797044423,
+    "wheel_umask": "022"
+  },
+  "model_target_count": 7,
+  "host_target_count": 1,
+  "robot_nodes": 4,
+  "physical_runs": 0,
+  "promotion_exit_status": 1,
+  "promotion_diagnostic": "Release failed: public software distribution authorization BLOCKED",
+  "distributions": {
+    "qualification.json": {
+      "sha256": "8fcee169e47b7d2195029d8c3d31726e057b119432ffd1bf982284721d2f91cd",
+      "size_bytes": 1300
+    },
+    "release-notes.md": {
+      "sha256": "cc9b557481c0376a5f3cb2dd218646f24749453731e6d61681fdc17532ccd31e",
+      "size_bytes": 1039
+    },
+    "robot-lab-0.3.1.zip": {
+      "sha256": "e0d67351e19f3b257b117c8bbebf84507cad2a19405e3044a7c3a264d6f1634e",
+      "size_bytes": 428590
+    },
+    "support-matrix.json": {
+      "sha256": "e74c19b075312150f7c3adbe0ff70fd40eba0d57632b450abf14a70f86b6cba4",
+      "size_bytes": 8790
+    },
+    "xplat-platform-0.5.0.tar.gz": {
+      "sha256": "5a233570f40da4e69081afea2c6d6a34c6233d280fbff62e32de2fb2b70d8d2c",
+      "size_bytes": 2724650
+    },
+    "xplat-sdk-0.5.0.tar.gz": {
+      "sha256": "13c7af01bbc6b22974ec09b8606ad73be82432c8fb835366bbd8342174a303dc",
+      "size_bytes": 22626
+    },
+    "xplat-v0.5.0-verification.zip": {
+      "sha256": "e91bbc9006ee32403c9204694bc156f4640708175890b5d06276263d72f33061",
+      "size_bytes": 155963
+    },
+    "xplat-v0.5.0.spdx.json": {
+      "sha256": "ecfbb03959679069ee28a6a4fba6fa58e78da19f6b55ca6f4fe13dcd18f33035",
+      "size_bytes": 908523
+    },
+    "xplat_engine-0.5.0-py3-none-any.whl": {
+      "sha256": "22624a148cee9bae554f676741764f610f6cea8e1db26ae4bb4ffc706f691796",
+      "size_bytes": 2939808
+    },
+    "xplat_engine-0.5.0.tar.gz": {
+      "sha256": "07ffb990d6dd79023674c281b7b29cfcad510e6f23686d2b92a1c65891ca3ef4",
+      "size_bytes": 2829270
+    }
+  },
+  "provisioned_inputs": {
+    "verified_caches": 2,
+    "venvs_metadata_parsed": 2,
+    "packaging_wheels": {
+      "build": {
+        "version": "1.0.3",
+        "sha256": "589bf99a67df7c9cf07ec0ac0e5e2ea5d4b37ac63301c4986d1acb126aa83f8f",
+        "file": "build-1.0.3-py3-none-any.whl"
+      },
+      "packaging": {
+        "version": "26.4",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "file": "packaging-26.4-py3-none-any.whl"
+      },
+      "pip": {
+        "version": "26.3",
+        "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+        "file": "pip-26.3-py3-none-any.whl"
+      },
+      "pyproject-hooks": {
+        "version": "1.2.0",
+        "sha256": "9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913",
+        "file": "pyproject_hooks-1.2.0-py3-none-any.whl"
+      },
+      "setuptools": {
+        "version": "84.2.1",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "file": "setuptools-84.2.1-py3-none-any.whl"
+      },
+      "wheel": {
+        "version": "0.47.0",
+        "sha256": "212281cab4dff978f6cedd499cd893e1f620791ca6ff7107cf270781e587eced",
+        "file": "wheel-0.47.0-py3-none-any.whl"
+      }
+    },
+    "native_models": {
+      "esp32s3-idf": {
+        "sdk_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+        "python_inventory_count": 61,
+        "python_inventory_sha256": "931ef54cf608b77b04d8deee1483629a17912eed7653624b966956d491cda0af",
+        "model_artifacts_checked_per_run": 12,
+        "spdx_sdk_build_dependency": {
+          "relatedSpdxElement": "SPDXRef-NativeVerification-ad800989555892497e813f82",
+          "relationshipType": "BUILD_DEPENDENCY_OF",
+          "spdxElementId": "SPDXRef-NativeSDK-c43ff3c2feb9e070a02976e9"
+        }
+      },
+      "zephyr-native": {
+        "sdk_commit": "413b789deb391d3a37d06b463288a5fe765ee57e",
+        "python_inventory_count": 41,
+        "python_inventory_sha256": "e5dc00ee351d73a80c5b1012fb92f0a692e38e8bcf0365e2182e819a6261c32b",
+        "model_artifacts_checked_per_run": 8,
+        "spdx_sdk_build_dependency": {
+          "relatedSpdxElement": "SPDXRef-NativeVerification-09e7764801c388e2808eead1",
+          "relationshipType": "BUILD_DEPENDENCY_OF",
+          "spdxElementId": "SPDXRef-NativeSDK-0b1c14a6356fb78cb1376e0a"
+        }
+      }
+    }
+  }
+}
