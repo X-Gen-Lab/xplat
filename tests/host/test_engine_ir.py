@@ -1,4 +1,5 @@
 """A project-defined target joins static composition through public manifests."""
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import subprocess
@@ -99,12 +100,14 @@ class EngineIRTests(ProductFixture):
 
     def test_nan_and_yaml_dates_cannot_enter_a_lock(self):
         from xplat_engine.model.manifest import read_document
-        write(self.product / "numeric.json", '{"ratio":NaN}')
-        with self.assertRaisesRegex(ValueError, "non-finite"):
-            read_document(self.product / "numeric.json")
-        try:
-            import yaml
-        except ImportError:
+        for literal in ("NaN", "Infinity", "1e999", "-1e999"):
+            with self.subTest(literal=literal):
+                write(self.product / "numeric.json", '{"ratio":' + literal + '}')
+                with self.assertRaisesRegex(ValueError, "non-finite"):
+                    read_document(self.product / "numeric.json")
+        write(self.product / "numeric.json", '{"ratio":1.25e3}')
+        self.assertEqual(read_document(self.product / "numeric.json"), {"ratio": 1250})
+        if find_spec("yaml") is None:
             return
         write(self.product / "numeric.yaml", "timestamp: 2026-12-10\n")
         with self.assertRaisesRegex(ValueError, "JSON-compatible"):

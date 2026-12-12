@@ -1,26 +1,26 @@
 """Command dispatcher for installed and checkout Host Engine clients."""
 import argparse
-import json
 from pathlib import Path
 import subprocess
 import sys
 
 from xplat_engine.catalog.inventory import component_inventory, hardware_inventory
 from xplat_engine.catalog.paths import platform_root
-from xplat_engine.infrastructure.files import publish
-from xplat_engine.model.manifest import ProjectError, read_document
+from xplat_engine.infrastructure.files import encoded, publish
+from xplat_engine.model.manifest import ProjectError, read_object
 from xplat_engine.resolver import PROFILES, resolve
 from xplat_engine.verification.images import inspect_output
+from xplat_engine.verification.process import ExecutionInterrupted
 from xplat_engine.workspace import find_project
 
 
 def _emit(data, output=None):
-    body = json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    body = encoded(data)
     if output is None:
-        print(body, end="")
+        print(body.decode("utf-8"), end="")
     else:
         output.parent.mkdir(parents=True, exist_ok=True)
-        publish(output, body.encode("utf-8"))
+        publish(output, body)
 
 
 def product_action(args, root):
@@ -36,7 +36,8 @@ def read_command(command, argv, root):
     if command in ("hardware", "component"):
         parser.add_argument("action", choices=("list",))
     parser.add_argument("--project", type=Path)
-    parser.add_argument("--target")
+    if command != "hardware":
+        parser.add_argument("--target")
     if command in ("graph", "resolve", "component"):
         parser.add_argument("--profile", choices=PROFILES)
     if command in ("resolve", "graph"):
@@ -123,8 +124,8 @@ def project_action(args, root):
         path = find_project(args.project)
         if path is None:
             raise ProjectError("no project manifest; run from the project directory or select one with --project")
-        project = read_document(path)
-        if isinstance(project, dict) and type(project.get("schema")) is int and project["schema"] == 1:
+        project = read_object(path)
+        if type(project.get("schema")) is int and project["schema"] == 1:
             raise ProjectError("schema 1 projects require the original XPlat v0.4 checkout or installation")
     except (OSError, ValueError):
         if args.command in {"test", "simulate"}:
@@ -176,6 +177,9 @@ def dispatch(argv, root):
 def main(argv=None):
     try:
         return dispatch(sys.argv[1:] if argv is None else argv, platform_root())
+    except ExecutionInterrupted as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 128 + error.signum
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

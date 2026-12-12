@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from xplat_engine.verification.process import model_program, program_identity
+from xplat_engine.verification.process import model_program, observer_output, program_identity, run_observer
 from xplat_engine.verification.fixture import model_access
 
 SPACES = {
@@ -135,7 +135,7 @@ def case_commands(case, config, link_map, buffers):
 def run_case(case, config, prepared, runner, image, env):
     commands, stops, expected = prepared
     try:
-        run = subprocess.run([runner, "-q", "-b", "-t", config["cpu"], "-c", "-", "app.ihx"],
+        run = run_observer([runner, "-q", "-b", "-t", config["cpu"], "-c", "-", "app.ihx"],
                              input="\n".join(commands) + "\n", text=True, cwd=image, env=env,
                              capture_output=True, timeout=10)
     except subprocess.TimeoutExpired as error:
@@ -173,7 +173,7 @@ def execute(plan, image, platform_root, env):
     cases = replay_cases(config, image.parent)
     prepared = [case_commands(case, config, link_map, buffers) for case in cases]
     cases = [run_case(case, config, script, runner, image, env) for case, script in zip(cases, prepared)]
-    version = subprocess.check_output([runner, "-v"], text=True, env=env, stderr=subprocess.STDOUT,
+    version = observer_output([runner, "-v"], text=True, env=env, stderr=subprocess.STDOUT,
                                       timeout=15).strip()
     return {"passed": True, "level": "model", "executor": "ucsim", "version": version.rsplit(": ", 1)[-1],
             "executable_sha256": hashlib.sha256(runner.read_bytes()).hexdigest(), "cpu": config["cpu"], "cases": cases}

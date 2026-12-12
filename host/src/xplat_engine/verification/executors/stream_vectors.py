@@ -10,7 +10,9 @@ import subprocess
 import tempfile
 import time
 
-from xplat_engine.verification.process import program_identity, test_process, wait_for_exit
+from xplat_engine.verification.process import (
+    observer_output, program_identity, run_observer, test_process, wait_for_exit,
+)
 from xplat_engine.verification.executors.link_avr import compile_probe, tool_identity as simavr_identity
 from xplat_engine.verification.executors.probes import probe_file
 from xplat_engine.verification.fixture import model_access
@@ -78,7 +80,7 @@ def model_capture(runner, steps, plan, image, env):
             for step in steps:
                 data = bytes.fromhex(step["input"])
                 records.extend(step["wait_ms"].to_bytes(2, "big") + len(data).to_bytes(2, "big") + data)
-            output = subprocess.check_output([executable, elf, "--timed-replay"], input=records, env=env,
+            output = observer_output([executable, elf, "--timed-replay"], input=records, env=env,
                                              timeout=60).decode()
             return [line[8:] for line in output.splitlines() if line.startswith("capture ")]
         board = probe_file(plan, image, "board", "platform/providers/bsp/stm32g474/model/nucleo-g474re.repl")
@@ -93,7 +95,7 @@ def model_capture(runner, steps, plan, image, env):
                 commands.extend([f"usart2 WriteChar {octet}", 'emulation RunFor "0.001"'])
             commands.extend([f'emulation RunFor "{step["wait_ms"] / 1000:.3f}"',
                              f"usart2 CloseFileBackend {capture}"])
-        run = subprocess.run(["renode", "--disable-gui", "--console", "-p"], cwd=work, env=env,
+        run = run_observer(["renode", "--disable-gui", "--console", "-p"], cwd=work, env=env,
                              input="\n".join([*commands, "quit", ""]), text=True,
                              capture_output=True, check=True, timeout=60)
         result = []

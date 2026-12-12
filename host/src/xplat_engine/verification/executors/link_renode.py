@@ -1,9 +1,8 @@
 """Observe link-v1 on the G474 USART2 with the static FreeRTOS task running."""
 import os
-import subprocess
 import sys
 
-from xplat_engine.verification.process import program_identity
+from xplat_engine.verification.process import observer_output, program_identity
 from xplat_engine.verification.executors.probes import probe_file
 
 
@@ -20,10 +19,10 @@ def execute(plan, image, platform_root, env):
     vectors = probe_file(plan, image, "vectors", "tests/vectors/link-v1.json")
     script = probe_file(plan, image, "probe", "platform/providers/bsp/stm32g474/model/g474_renode.py")
     renode = os.environ.get("RENODE", "renode")
-    result = subprocess.check_output([sys.executable, script, image / "app.elf", "--renode", renode,
+    result = observer_output([sys.executable, script, image / "app.elf", "--renode", renode,
                                       "--board", board, "--vectors", vectors],
                                      env=env, text=True, timeout=100)
     print(result, end="")
-    version = subprocess.check_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
+    version = observer_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
     return {"passed": True, "level": "model", "model": "renode-nucleo-g474re", "model_version": version,
             "vector_results": result.splitlines()}

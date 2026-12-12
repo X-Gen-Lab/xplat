@@ -1,9 +1,9 @@
 """Read an ATmega328P port's direction register and output latch after board initialization."""
 from pathlib import Path
 import re
-import subprocess
 import tempfile
 
+from xplat_engine.verification.process import observer_output
 from xplat_engine.verification.executors.link_avr import compile_probe
 from xplat_engine.verification.executors.link_avr import tool_identity as simavr_identity
 from xplat_engine.verification.executors.probes import probe_file
@@ -32,7 +32,7 @@ def execute(plan, image, platform_root, env):
     with tempfile.TemporaryDirectory(prefix="xplat-port-") as tmp:
         probe = Path(tmp) / "probe"
         compile_probe(source, probe, env)
-        output = subprocess.check_output([probe, image / "app.elf", port], env=env, text=True, timeout=10)
+        output = observer_output([probe, image / "app.elf", port], env=env, text=True, timeout=10)
     readings = re.findall(rf"^DDR{port}=([0-9a-f]{{2}}) PORT{port}=([0-9a-f]{{2}}) cycles=([0-9]+)$", output, re.M)
     if len(readings) != 1:
         raise ValueError(f"simavr returned no unique port {port} observation")

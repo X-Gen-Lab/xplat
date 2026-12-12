@@ -4,7 +4,7 @@ import shutil
 import subprocess
 
 
-from xplat_engine.verification.process import program_identity
+from xplat_engine.verification.process import observer_output, program_identity, run_observer
 from xplat_engine.verification.fixture import model_access
 
 def linked_ram_address(plan, link_map, name, width):
@@ -59,13 +59,13 @@ def execute(plan, image, platform_root, env):
     shutil.copyfile(stage / model, work / "board.repl")
     shutil.copyfile(image / "app.elf", work / "app.elf")
     (work / "test.resc").write_text("\n".join([*commands, "quit", ""]))
-    result = subprocess.run([renode, "--disable-gui", "--console", "-p", "test.resc"], cwd=work,
+    result = run_observer([renode, "--disable-gui", "--console", "-p", "test.resc"], cwd=work,
                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, timeout=45)
     actual = [int(v, 16) for v in re.findall(r"^0x([0-9a-fA-F]+)\s*$", result.stdout, re.M)]
     if result.returncode or actual != list(expected.values()):
         raise ValueError(f"RV32 model exit {result.returncode}, symbols {list(expected)}: "
                          f"expected {list(expected.values())}, observed {actual}\n{result.stdout[-1800:]}")
-    version = subprocess.check_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
+    version = observer_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
     return {"passed": True, "level": "model", "scope": "RV32IMAC CPU and memory", "executor": version,
             "exit_code": result.returncode, "symbols": dict(zip(expected, actual))}

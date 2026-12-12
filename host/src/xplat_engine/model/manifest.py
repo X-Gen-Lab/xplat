@@ -1,6 +1,7 @@
 """Read strict product manifests and track their portable, content-addressed inputs."""
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 
@@ -50,10 +51,18 @@ def _invalid_number(value):
     raise ProjectError(f"non-finite number {value} is not a manifest value")
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        _invalid_number(value)
+    return parsed
+
+
 def _parse_document(raw, suffix, owner):
     try:
         if suffix == ".json":
-            return json.loads(raw, object_pairs_hook=unique_keys, parse_constant=_invalid_number)
+            return json.loads(raw, object_pairs_hook=unique_keys, parse_constant=_invalid_number,
+                              parse_float=_finite_float)
         if suffix not in (".yaml", ".yml"):
             raise ProjectError("expected a .json, .yaml or .yml document")
         try:
@@ -93,6 +102,14 @@ def read_document(path):
     """Read a JSON or optional safe YAML manifest, rejecting duplicate keys."""
     path = Path(path)
     return _parse_document(path.read_bytes(), path.suffix.lower(), path)
+
+
+def read_object(path):
+    """Read a manifest whose root must be a mapping."""
+    data = read_document(path)
+    if not isinstance(data, dict):
+        raise ProjectError(f"{path}: expected an object")
+    return data
 
 
 def schema(document, expected, version, owner, optional=()):

@@ -1,5 +1,5 @@
 """Source target descriptions from the platform or a consumer declaration."""
-from xplat_engine.model.manifest import Inputs, ProjectError, identifier, read_document, schema, strings
+from xplat_engine.model.manifest import Inputs, ProjectError, identifier, read_object, schema, strings
 from xplat_engine.model.targets import abi_properties, declaration, hardware_claims, test_plan
 
 
@@ -72,7 +72,7 @@ class TargetCatalog:
 
 
 def list_targets(root, path):
-    data = read_document(path) if path else {}
+    data = read_object(path) if path else {}
     catalog = TargetCatalog(Inputs(path.parent if path else root, root), data)
     rows = []
     for name in catalog.names():

@@ -1,4 +1,5 @@
 """Read the descriptions exposed by the hardware and component inventory commands."""
+from xplat_engine.catalog.modules import validate_module
 from xplat_engine.catalog.targets import list_targets
 from xplat_engine.model.manifest import Inputs, read_document
 
@@ -27,8 +28,10 @@ def component_inventory(root):
             if (not isinstance(data, dict) or data.get("schema") != 2
                     or data.get("kind") not in ("component", "provider")):
                 continue
+            manifest = "platform/" + path.relative_to(root).as_posix()
+            validate_module(data, manifest)
             row = {key: data[key] for key in ("id", "kind", "version")}
-            row["manifest"] = "platform/" + path.relative_to(root).as_posix()
+            row["manifest"] = manifest
             for field in ("sources", "headers"):
                 row[field] = [inputs.reference(name, "platform", path.parent, row["manifest"])[1]
                               for name in data[field]]

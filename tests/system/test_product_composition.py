@@ -75,7 +75,14 @@ class ProductCompositionTests(unittest.TestCase):
         self.assertEqual(archive.read_bytes(), before)
         self.act("test", locked=True)
         detached = self.root / "no-build"
-        action("verify", self.product, ROOT, detached, archive=archive, expected_sha256=hashlib.sha256(before).hexdigest())
+        with patch.object(product, "validate_report", wraps=product.validate_report) as reports:
+            action("verify", self.product, ROOT, detached, archive=archive,
+                   expected_sha256=hashlib.sha256(before).hexdigest())
+        self.assertEqual(len(reports.call_args_list), len(self.spec["images"]))
+        for _, options in reports.call_args_list:
+            self.assertTrue(options["require_status"])
+            self.assertEqual(options["plan"]["format"], "xplat-build-ir-v2")
+            self.assertFalse(options.get("historical", False))
         with zipfile.ZipFile(archive) as built:
             embedded = self.root / "offline-product.json"
             embedded.write_bytes(built.read("product.json"))

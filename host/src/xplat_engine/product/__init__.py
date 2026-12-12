@@ -21,13 +21,14 @@ from xplat_engine.infrastructure.files import (
     require as _require,
     sha as _digest,
 )
-from xplat_engine.model.build import BuildRequest
+from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT
 from xplat_engine.product.manifest import _manifest_path, declared_product_id, load_product
 from xplat_engine.verification.receipts import validate_report
 from xplat_engine.verification.notices import validate_image_notices
 
 PRODUCT_LOCK = "xplat-product-lock-v2"
 LOCK_FORMATS = {"xplat-product-lock-v1", PRODUCT_LOCK}
+HISTORICAL_IMAGE_FORMATS = ("xplat-build-ir-v1", "xplat-build-lock-v2")
 
 PRODUCT_RECEIPT = "xplat-product-build-v2"
 PRODUCT_PROOF = ".xplat-product-test.json"
@@ -36,7 +37,8 @@ PRODUCT_LOCK_FILE = ".xplat-product.lock"
 
 def canonical_json(value):
     """Encode the stable product and inventory JSON used by delivery verification."""
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    body = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return (body + "\n").encode()
 
 
 def _run(row, project_file, root, image_dir, command, *, locked=True):
@@ -96,7 +98,7 @@ def _zip_file(archive, name, data):
 def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, *, read_notice=None, issuing=False):
     """Check the closed member set against the local build receipt and frozen IR."""
     receipt = json.loads(reference)
-    _require(receipt.get("format") in {"xplat-product-build-v1", PRODUCT_RECEIPT},
+    _require(isinstance(receipt, dict) and receipt.get("format") in {"xplat-product-build-v1", PRODUCT_RECEIPT},
              "unexpected product build inventory")
     current = receipt["format"] == PRODUCT_RECEIPT
     _require(receipt.get("lock_sha256") == _digest(raw_lock), "build inventory belongs to another product lock")
@@ -125,18 +127,23 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                 files = receipt["images"][key]
                 observation = receipt.get("verification", {}).get(key)
                 _require(isinstance(observation, dict), f"{key}: missing test evidence")
-                if not issuing:
-                    validate_report(observation.get("report"), require_status=current, historical=True)
-                _require(observation["inputs"] == _image_identity(files) and
-                         observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 _require(files.get("build-ir.json") == config["ir_sha256"] and
                          files.get("platform.lock") == config["lock_sha256"], f"{key}: image lock differs")
                 plan = json.loads(archive.read(f"images/{key}/build-ir.json"))
                 _identity(plan, row)
-                if issuing:
-                    validate_report(observation.get("report"), require_status=True, plan=plan)
                 image_lock = json.loads(archive.read(f"images/{key}/platform.lock"))
                 _require(image_lock.get("plan_sha256") == config["ir_sha256"], f"{key}: lock is not bound to this IR")
+                version = plan.get("format"), image_lock.get("format")
+                if not issuing and version == HISTORICAL_IMAGE_FORMATS:
+                    validate_report(observation.get("report"), require_status=current, historical=True)
+                else:
+                    _require(current and lock["format"] == PRODUCT_LOCK and version == (IR_FORMAT, LOCK_FORMAT),
+                             f"{key}: unsupported image and product evidence formats")
+                    _require(isinstance(plan.get("inputs"), dict) and image_lock.get("inputs") == plan["inputs"],
+                             f"{key}: inconsistent frozen inputs")
+                    validate_report(observation.get("report"), require_status=True, plan=plan)
+                _require(observation["inputs"] == _image_identity(files) and
+                         observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 if issuing or lock["format"] == PRODUCT_LOCK:
                     _require(read_notice is not None, "missing reviewed product notice source")
                     link_map = archive.read(f"images/{key}/link.map").decode() if "link.map" in files else ""

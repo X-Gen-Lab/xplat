@@ -3,9 +3,9 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 
+from xplat_engine.verification.process import run_observer, observer_output
 from xplat_engine.infrastructure.files import file_hash
 from xplat_engine.verification.fixture import model_access
 from xplat_engine.model.manifest import ProjectError
@@ -16,7 +16,7 @@ def model_tools(env):
     if not binary:
         return {}
     qemu = Path(binary).absolute()
-    directories = subprocess.check_output([qemu, "-L", "help"], env=env, text=True, timeout=10).splitlines()
+    directories = observer_output([qemu, "-L", "help"], env=env, text=True, timeout=10).splitlines()
     for directory in directories:
         rom = Path(directory.strip()) / "esp32s3_rev0_rom.bin"
         if rom.is_absolute() and rom.is_file():
@@ -42,7 +42,7 @@ def execute(plan, image, platform_root, env):
         raise ProjectError("ESP32-S3 fixture requires the native default UART0 boot console")
     vectors = stage / files["vectors"]
     observations = stage / "esp32s3-observations.json"
-    result = subprocess.run([sys.executable, "-I", stage / files["probe"], "--qemu", model["qemu"],
+    result = run_observer([sys.executable, "-I", stage / files["probe"], "--qemu", model["qemu"],
                              "--rom", model["rom"], "--evidence", image, "--vectors", vectors,
                              "--observations", observations], env=env, text=True,
                             capture_output=True, timeout=90)

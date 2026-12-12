@@ -1,11 +1,10 @@
 """Execute the two-port product probe against the sealed STM32G474 board model."""
 import hashlib
 import os
-import subprocess
 import sys
 
 
-from xplat_engine.verification.process import program_identity
+from xplat_engine.verification.process import observer_output, program_identity
 from xplat_engine.verification.fixture import model_access
 
 def tool_identity(plan, env):
@@ -39,8 +38,8 @@ def execute(plan, image, platform_root, env):
     renode = os.environ.get("RENODE", "renode")
     cmd = [sys.executable, files["probe"], image / "app.elf", "--board", files["board"], "--renode", renode,
            "--expected-bytes", *map(str, octets), "--expected-divisors", *map(str, divisors)]
-    result = subprocess.check_output(cmd, env=env, timeout=90, text=True)
-    version = subprocess.check_output([renode, "--version"], env=env, timeout=20, text=True).splitlines()[0]
+    result = observer_output(cmd, env=env, timeout=90, text=True)
+    version = observer_output([renode, "--version"], env=env, timeout=20, text=True).splitlines()[0]
     return {"passed": True, "level": "model", "model": "renode-nucleo-g474re", "model_version": version,
             "capture": result.strip(), "uart1": {"octet": octets[0], "divisor": divisors[0]},
             "uart2": {"octet": octets[1], "divisor": divisors[1]}}
