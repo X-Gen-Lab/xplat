@@ -35,11 +35,15 @@ typedef struct {
 static esp_err_t optional_host(nvs_handle_t store, const char* key, char* field,
                                size_t capacity, bool ipv4) {
     size_t length = capacity;
-    esp_err_t result = nvs_get_str(store, key, field, &length);
+    nvs_type_t type;
+    esp_err_t result = nvs_find_key(store, key, &type);
     if (result == ESP_ERR_NVS_NOT_FOUND) {
         field[0] = 0;
         return ESP_OK;
     }
+    if (result == ESP_OK)
+        result = type == NVS_TYPE_STR ? nvs_get_str(store, key, field, &length)
+                                      : ESP_ERR_NVS_TYPE_MISMATCH;
     if (result != ESP_OK)
         return result;
     return length == strlen(field) + 1 && xp_endpoint_valid(field, ipv4)
@@ -65,7 +69,10 @@ static esp_err_t load_config(gateway_task* task) {
         nvs_close(store);
         return result;
     }
-    result = nvs_get_blob(store, "config", record, &length);
+    /* A typed blob lookup can return NOT_FOUND for an existing string.
+     * Inspect the key itself before deciding whether initialization is safe. */
+    nvs_type_t type;
+    result = nvs_find_key(store, "config", &type);
     if (result == ESP_ERR_NVS_NOT_FOUND) {
         /* Initialize once, never replace a corrupt or unreadable record. */
         if (!robot_config_write(config, record))
@@ -74,11 +81,10 @@ static esp_err_t load_config(gateway_task* task) {
             result = nvs_set_blob(store, "config", record, sizeof record);
         if (result == ESP_OK)
             result = nvs_commit(store);
-        if (result == ESP_OK) {
-            length = sizeof record;
-            result = nvs_get_blob(store, "config", record, &length);
-        }
-    }
+    } else if (result == ESP_OK && type != NVS_TYPE_BLOB)
+        result = ESP_ERR_NVS_TYPE_MISMATCH;
+    if (result == ESP_OK)
+        result = nvs_get_blob(store, "config", record, &length);
     if (result == ESP_OK && length != sizeof record)
         result = ESP_ERR_INVALID_SIZE;
     if (result == ESP_OK && record[0] == 'G' && record[1] != 1)

@@ -55,11 +55,16 @@ esp_err_t robot_update_staged(void) {
     esp_err_t status = nvs_open("xplat-robot", NVS_READWRITE, &store);
     if (status != ESP_OK)
         return status;
-    status = nvs_get_blob(store, "release", record, &used);
+    nvs_type_t type;
+    status = nvs_find_key(store, "release", &type);
     if (status == ESP_ERR_NVS_NOT_FOUND) {
         nvs_close(store);
         return ESP_OK;
     }
+    if (status == ESP_OK)
+        status = type == NVS_TYPE_BLOB
+                     ? nvs_get_blob(store, "release", record, &used)
+                     : ESP_ERR_NVS_TYPE_MISMATCH;
     if (status == ESP_OK && used != sizeof record)
         status = ESP_ERR_INVALID_SIZE;
     if (status == ESP_OK && (record[0] != 'U' || record[1] != 1))

@@ -85,6 +85,7 @@ def run(args, folder):
             ("oversize", config(777) + b"a", "Gateway startup=4364 trial=0"),
             ("future-version", config(777, 2), "Gateway startup=266 trial=0"),
             ("wrong-type", "config,data,string,invalid\n", "Gateway startup=4355 trial=0"),
+            ("wrong-host-type", "broker,data,hex2bin,616263\n", "Gateway startup=4355 trial=0"),
             ("malformed-host", "broker,data,string,tcp://name\n", "Gateway startup=258 trial=0"),
             ("orphan-udp", "udp,data,string,127.0.0.1\n", "Gateway startup=258 trial=0"),
             ("malformed-udp", "broker,data,string,localhost\nudp,data,string,0.0.0.300\n",
