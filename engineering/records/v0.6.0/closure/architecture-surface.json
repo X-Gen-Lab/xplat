@@ -1,0 +1,330 @@
+{
+  "after": {
+    "groups": {
+      "docs": {
+        "files": 76,
+        "lines": 3719
+      },
+      "engineering": {
+        "files": 73,
+        "functions": 366,
+        "functions_at_least_80_lines": 6,
+        "lines": 9086
+      },
+      "host": {
+        "files": 93,
+        "functions": 441,
+        "functions_at_least_80_lines": 7,
+        "lines": 9207
+      },
+      "platform": {
+        "files": 80,
+        "functions": 9,
+        "lines": 5990
+      },
+      "products": {
+        "files": 35,
+        "functions": 65,
+        "functions_at_least_80_lines": 3,
+        "lines": 3522
+      },
+      "tests": {
+        "files": 106,
+        "lines": 12784
+      }
+    },
+    "identical_files_over_20_newlines": [],
+    "identical_python_bodies_at_least_12_lines": [],
+    "largest_modules": [
+      [
+        538,
+        "engineering/release/release_sbom.py"
+      ],
+      [
+        467,
+        "host/src/xplat_engine/backends/gnu.py"
+      ],
+      [
+        459,
+        "engineering/quality/audit/audit_repository.py"
+      ],
+      [
+        436,
+        "platform/providers/native/esp-idf/io/src/io.c"
+      ],
+      [
+        416,
+        "host/src/xplat_engine/backends/sdcc.py"
+      ],
+      [
+        410,
+        "engineering/quality/platform_dependencies.py"
+      ],
+      [
+        401,
+        "engineering/release/esp_delivery.py"
+      ],
+      [
+        393,
+        "engineering/governance/governance.py"
+      ],
+      [
+        358,
+        "host/src/xplat_engine/product/__init__.py"
+      ],
+      [
+        349,
+        "host/src/xplat_engine/catalog/registry.py"
+      ],
+      [
+        347,
+        "products/esp-robot-gateway/linux/main.c"
+      ],
+      [
+        347,
+        "platform/providers/service/esp-network/src/network.c"
+      ]
+    ],
+    "longest_python_functions": [
+      [
+        304,
+        "engineering/quality/audit/audit_repository.py",
+        "generate",
+        137
+      ],
+      [
+        149,
+        "engineering/release/rc_inventory.py",
+        "new_document",
+        67
+      ],
+      [
+        141,
+        "engineering/records/v0.4/independent-review/probe_governance.py",
+        "exercise",
+        12
+      ],
+      [
+        120,
+        "engineering/documentation/build_docs.py",
+        "build",
+        118
+      ],
+      [
+        115,
+        "host/src/xplat_engine/backends/gnu.py",
+        "inspect",
+        353
+      ],
+      [
+        109,
+        "host/src/xplat_engine/catalog/hardware.py",
+        "check_soc",
+        58
+      ],
+      [
+        104,
+        "host/src/xplat_engine/build/__init__.py",
+        "run",
+        25
+      ],
+      [
+        98,
+        "host/src/xplat_engine/product/__init__.py",
+        "action",
+        261
+      ],
+      [
+        93,
+        "products/esp-robot-gateway/tests/acceptance.py",
+        "main",
+        74
+      ],
+      [
+        91,
+        "host/src/xplat_engine/resolver/__init__.py",
+        "resolve",
+        134
+      ],
+      [
+        87,
+        "products/esp-robot-gateway/tests/ota.py",
+        "run",
+        56
+      ],
+      [
+        85,
+        "engineering/release/release_sbom.py",
+        "generate",
+        427
+      ]
+    ],
+    "revision": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+    "tracked": 1193,
+    "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+  },
+  "before": {
+    "groups": {
+      "docs": {
+        "files": 75,
+        "lines": 3617
+      },
+      "engineering": {
+        "files": 65,
+        "functions": 307,
+        "functions_at_least_80_lines": 6,
+        "lines": 7622
+      },
+      "host": {
+        "files": 93,
+        "functions": 419,
+        "functions_at_least_80_lines": 6,
+        "lines": 8709
+      },
+      "platform": {
+        "files": 80,
+        "functions": 9,
+        "lines": 5694
+      },
+      "products": {
+        "files": 22,
+        "functions": 17,
+        "lines": 1877
+      },
+      "tests": {
+        "files": 94,
+        "lines": 10685
+      }
+    },
+    "identical_files_over_20_newlines": [],
+    "identical_python_bodies_at_least_12_lines": [],
+    "largest_modules": [
+      [
+        538,
+        "engineering/release/release_sbom.py"
+      ],
+      [
+        467,
+        "host/src/xplat_engine/backends/gnu.py"
+      ],
+      [
+        459,
+        "engineering/quality/audit/audit_repository.py"
+      ],
+      [
+        420,
+        "platform/providers/native/esp-idf/io/src/io.c"
+      ],
+      [
+        416,
+        "host/src/xplat_engine/backends/sdcc.py"
+      ],
+      [
+        410,
+        "engineering/quality/platform_dependencies.py"
+      ],
+      [
+        393,
+        "engineering/governance/governance.py"
+      ],
+      [
+        349,
+        "host/src/xplat_engine/catalog/registry.py"
+      ],
+      [
+        336,
+        "products/esp-robot-gateway/linux/main.c"
+      ],
+      [
+        325,
+        "host/src/xplat_engine/product/__init__.py"
+      ],
+      [
+        308,
+        "platform/providers/native/esp-idf/peripherals/src/instrument.c"
+      ],
+      [
+        307,
+        "host/src/xplat_engine/resolver/devices.py"
+      ]
+    ],
+    "longest_python_functions": [
+      [
+        304,
+        "engineering/quality/audit/audit_repository.py",
+        "generate",
+        137
+      ],
+      [
+        149,
+        "engineering/release/rc_inventory.py",
+        "new_document",
+        67
+      ],
+      [
+        141,
+        "engineering/records/v0.4/independent-review/probe_governance.py",
+        "exercise",
+        12
+      ],
+      [
+        120,
+        "engineering/documentation/build_docs.py",
+        "build",
+        118
+      ],
+      [
+        115,
+        "host/src/xplat_engine/backends/gnu.py",
+        "inspect",
+        353
+      ],
+      [
+        106,
+        "host/src/xplat_engine/catalog/hardware.py",
+        "check_soc",
+        58
+      ],
+      [
+        104,
+        "host/src/xplat_engine/build/__init__.py",
+        "run",
+        25
+      ],
+      [
+        91,
+        "host/src/xplat_engine/product/__init__.py",
+        "action",
+        235
+      ],
+      [
+        90,
+        "host/src/xplat_engine/resolver/__init__.py",
+        "resolve",
+        134
+      ],
+      [
+        85,
+        "engineering/release/release_sbom.py",
+        "generate",
+        427
+      ],
+      [
+        84,
+        "host/src/xplat_engine/backends/sdcc.py",
+        "inspect",
+        333
+      ],
+      [
+        82,
+        "engineering/quality/check_esp_hardware.py",
+        "check_chip",
+        38
+      ]
+    ],
+    "revision": "da2df82d1af0fc002cc8933ee0169ecbc6c7d126",
+    "tracked": 1151,
+    "tree": "3f57adc255fe9a81c483d5ffbc0e25724117d788"
+  },
+  "method": "Count LF bytes in Git-tracked .py/.c/.h/.cpp/.md under host/src/xplat_engine, platform, products, engineering, tests and docs. Python function bodies compared by AST without location metadata. No generated files from builds."
+}
