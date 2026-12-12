@@ -1,0 +1,272 @@
+{
+  "requirements": [
+    {
+      "id": "D01",
+      "acceptance": "所有计划内内部工作包已经完成实际实现。",
+      "tasks": [
+        "V06-M0",
+        "V06-M1",
+        "V06-M2",
+        "V06-M3",
+        "V06-M4",
+        "V06-M5",
+        "V06-M6",
+        "V06-M7",
+        "V06-M8",
+        "V06-M9"
+      ]
+    },
+    {
+      "id": "D02",
+      "acceptance": "所有计划内芯片具有真实接入结果，或有经过核实的外部阻塞记录。",
+      "tasks": [
+        "V06-M2",
+        "V06-M3"
+      ]
+    },
+    {
+      "id": "D03",
+      "acceptance": "原有八目标有效回归全部保留并执行。",
+      "tasks": [
+        "V06-QA"
+      ]
+    },
+    {
+      "id": "D04",
+      "acceptance": "新增原生 SDK 架构具备正式消费者。",
+      "tasks": [
+        "V06-M1",
+        "V06-M4"
+      ]
+    },
+    {
+      "id": "D05",
+      "acceptance": "硬件资源模型具备实际装配和拒绝行为。",
+      "tasks": [
+        "V06-M2",
+        "V06-M5"
+      ]
+    },
+    {
+      "id": "D06",
+      "acceptance": "ESP32 目标使用真实工具链构建。",
+      "tasks": [
+        "V06-M1",
+        "V06-M3"
+      ]
+    },
+    {
+      "id": "D07",
+      "acceptance": "适用模型实际执行目标固件。",
+      "tasks": [
+        "V06-M3"
+      ]
+    },
+    {
+      "id": "D08",
+      "acceptance": "Native Component SDK 经独立消费者验证。",
+      "tasks": [
+        "V06-M4"
+      ]
+    },
+    {
+      "id": "D09",
+      "acceptance": "Runtime 和 Device Provider 通过正式契约测试。",
+      "tasks": [
+        "V06-M5"
+      ]
+    },
+    {
+      "id": "D10",
+      "acceptance": "连接、存储及 OTA 能力具有实际消费者。",
+      "tasks": [
+        "V06-M6",
+        "V06-M7"
+      ]
+    },
+    {
+      "id": "D11",
+      "acceptance": "所有新构建输入纳入冻结计划。",
+      "tasks": [
+        "V06-M1",
+        "V06-M2",
+        "V06-M3",
+        "V06-M4",
+        "V06-M7"
+      ]
+    },
+    {
+      "id": "D12",
+      "acceptance": "资源计量及工件身份能够核验。",
+      "tasks": [
+        "V06-M7"
+      ]
+    },
+    {
+      "id": "D13",
+      "acceptance": "旗舰参考产品完成实际工程闭环。",
+      "tasks": [
+        "V06-M9"
+      ]
+    },
+    {
+      "id": "D14",
+      "acceptance": "完整文档与真实实现一致。",
+      "tasks": [
+        "V06-M8",
+        "V06-QA"
+      ]
+    },
+    {
+      "id": "D15",
+      "acceptance": "所有内部可解决缺陷完成修复和复验。",
+      "tasks": [
+        "V06-QA"
+      ]
+    },
+    {
+      "id": "D16",
+      "acceptance": "至少两套独立冷构建完成。",
+      "tasks": [
+        "V06-QA"
+      ]
+    },
+    {
+      "id": "D17",
+      "acceptance": "交付工件及其内容完整性通过检查。",
+      "tasks": [
+        "V06-QA"
+      ]
+    },
+    {
+      "id": "D18",
+      "acceptance": "审查和资格矩阵真实、完整、可追溯。",
+      "tasks": [
+        "V06-QA",
+        "V06-Release"
+      ]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "1",
+      "asset": "完整 XPlat v0.6.0 源码。"
+    },
+    {
+      "id": "2",
+      "asset": "Native SDK Integration Framework。"
+    },
+    {
+      "id": "3",
+      "asset": "ESP-IDF Adapter。"
+    },
+    {
+      "id": "4",
+      "asset": "计划内 ESP32 SoC Hardware Catalog。"
+    },
+    {
+      "id": "5",
+      "asset": "正式参考开发板 Hardware Packages。"
+    },
+    {
+      "id": "6",
+      "asset": "多目标工具链和 SDK 环境管理。"
+    },
+    {
+      "id": "7",
+      "asset": "ESP-IDF Runtime 与 Device Providers。"
+    },
+    {
+      "id": "8",
+      "asset": "Native Component Ecosystem。"
+    },
+    {
+      "id": "9",
+      "asset": "独立 ESP-IDF Component SDK。"
+    },
+    {
+      "id": "10",
+      "asset": "XPlat Python Wheel。"
+    },
+    {
+      "id": "11",
+      "asset": "XPlat Source Distribution。"
+    },
+    {
+      "id": "12",
+      "asset": "独立 Platform Bundle。"
+    },
+    {
+      "id": "13",
+      "asset": "适用的独立 C SDK。"
+    },
+    {
+      "id": "14",
+      "asset": "SDK 和依赖恢复清单。"
+    },
+    {
+      "id": "15",
+      "asset": "ESP32 参考应用集合。"
+    },
+    {
+      "id": "16",
+      "asset": "ESP-Robot-Gateway 旗舰参考产品。"
+    },
+    {
+      "id": "17",
+      "asset": "原有 Robot Lab 回归交付。"
+    },
+    {
+      "id": "18",
+      "asset": "Firmware Artifact Sets。"
+    },
+    {
+      "id": "19",
+      "asset": "多目标资格验证包。"
+    },
+    {
+      "id": "20",
+      "asset": "完整自动化测试体系。"
+    },
+    {
+      "id": "21",
+      "asset": "HIL 工位及测试工程。"
+    },
+    {
+      "id": "22",
+      "asset": "SBOM。"
+    },
+    {
+      "id": "23",
+      "asset": "SHA256SUMS。"
+    },
+    {
+      "id": "24",
+      "asset": "完整开发者文档。"
+    },
+    {
+      "id": "25",
+      "asset": "最终架构审查报告。"
+    },
+    {
+      "id": "26",
+      "asset": "独立 Reviewer 报告。"
+    },
+    {
+      "id": "27",
+      "asset": "独立 QA 报告。"
+    },
+    {
+      "id": "28",
+      "asset": "缺陷与风险台账。"
+    },
+    {
+      "id": "29",
+      "asset": "发行准备及资格报告。"
+    },
+    {
+      "id": "30",
+      "asset": "最终工程交接清单。"
+    }
+  ]
+}

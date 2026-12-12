@@ -1,0 +1,31 @@
+{
+  "kconfig/positive": {
+    "accepted": true
+  },
+  "kconfig/changed": {
+    "accepted": false,
+    "reason": "native Kconfig CONFIG_BAUD: requested 115200, effective 9600"
+  },
+  "kconfig/unknown_disabled": {
+    "accepted": true
+  },
+  "kconfig/duplicate_conflicting": {
+    "accepted": true
+  },
+  "budget/unknown": {
+    "accepted": false,
+    "reason": "backend cannot measure required budget flash_bytes"
+  },
+  "flash/positive": {
+    "accepted": true
+  },
+  "flash/overlap": {
+    "accepted": true
+  },
+  "flash/oversize": {
+    "accepted": true
+  },
+  "native_build/generated": {
+    "accepted": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "revision": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+  "tree": "adeea56459acfcd9d7e8ab4f120b5f2f79f826d4",
+  "remote": "origin/main",
+  "clean": true,
+  "version": "0.5.0",
+  "published": false,
+  "source_inventory": {
+    "command": "git ls-files -z | xargs -0 sha256sum",
+    "files": 866,
+    "sha256": "658a25e96ed9a605e21eba7910dae857cf4111f0d272a0ce461a5614741cd547"
+  },
+  "input_documents": [
+    "e48db72fa6c63a86eefed58b2561ddb497e0ebf2da54904165471d90db95185b",
+    "e947a438f85a5d105a7a87df8699f98904e5c954a3187f4fbc7674b2163c67dc"
+  ],
+  "command": "bash engineering/ci/check.sh",
+  "exit": 0,
+  "log_sha256": "efbdfb78c7905f5c65209009f82e7d28fd4042c30b48703ffe6629a13a1d022c",
+  "suites": [
+    {
+      "scope": "current",
+      "tests": 330,
+      "passed": 312,
+      "skipped": 18,
+      "failed": 0
+    },
+    {
+      "scope": "update",
+      "tests": 7,
+      "passed": 7,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "scope": "history",
+      "tests": 62,
+      "passed": 62,
+      "skipped": 0,
+      "failed": 0
+    }
+  ],
+  "skips": [
+    "test_consumer_part_too_small_and_wrong_load_address (tests.device.test_gnu_physical_memory.PhysicalAddresses.test_consumer_part_too_small_and_wrong_load_address) ... skipped 'GNU Arm cross-compiler required'",
+    "test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks (tests.device.test_gnu_physical_memory.PhysicalAddresses.test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks) ... skipped 'GNU Arm cross-compiler required'",
+    "test_external_board_bytes_are_locked_before_rebuild (tests.device.test_hardware_composition.HardwareCLITests.test_external_board_bytes_are_locked_before_rebuild) ... skipped 'GNU Arm compiler is unavailable'",
+    "test_cmake_launchers_lock_the_real_program (tests.device.test_native_backend.NativeBackendTests.test_cmake_launchers_lock_the_real_program) ... skipped 'CMake is required for the launcher fixture'",
+    "test_linker_keeps_reserved_stack_outside_static_allocations (tests.device.test_rv32.Rv32Hardware.test_linker_keeps_reserved_stack_outside_static_allocations) ... skipped 'GNU RV32 cross-compiler required'",
+    "test_model_and_wrong_expected_value (tests.device.test_rv32.Rv32ModelTests.test_model_and_wrong_expected_value) ... skipped 'CH32 CPU/memory execution requires RV32 GCC and Renode'",
+    "test_absolute_and_paged_storage_in_their_own_address_spaces (tests.device.test_sdcc_backend.ConsumerTests.test_absolute_and_paged_storage_in_their_own_address_spaces) ... skipped 'requires the SDCC linker map, relocatable objects and final Intel HEX'",
+    "test_external_target_cannot_advertise_unsupported_compiler_features (tests.device.test_sdcc_backend.ConsumerTests.test_external_target_cannot_advertise_unsupported_compiler_features) ... skipped 'requires SDCC to compare manifest and compiler ABIs'",
+    "test_linked_allocator_obeys_nano_policy (tests.device.test_sdcc_backend.ConsumerTests.test_linked_allocator_obeys_nano_policy) ... skipped 'requires SDCC to inspect linked allocator definitions'",
+    "test_linker_must_only_search_the_staged_runtime_libraries (tests.device.test_sdcc_backend.ConsumerTests.test_linker_must_only_search_the_staged_runtime_libraries) ... skipped \"requires SDCC and uCsim's 8052 instruction engine\"",
+    "test_replay_relocation_and_last_good_image (tests.device.test_sdcc_backend.ConsumerTests.test_replay_relocation_and_last_good_image) ... skipped \"requires SDCC and uCsim's 8052 instruction engine\"",
+    "test_avr_elf_changes_two_portb_pins_and_rejects_stale_lock (tests.device.test_sdk_extensions.ExternalDeviceTests.test_avr_elf_changes_two_portb_pins_and_rejects_stale_lock) ... skipped 'requires avr-gcc and libsimavr-dev'",
+    "test_avr_serial_delivers_four_octets_across_two_wakeups (tests.device.test_sdk_extensions.StreamTransferTests.test_avr_serial_delivers_four_octets_across_two_wakeups) ... skipped 'requires avr-gcc and libsimavr-dev'",
+    "test_freertos_renode_delivers_the_same_records (tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records) ... skipped 'requires GNU Arm and Renode'",
+    "test_locked_checks_g474_startup_and_linker_before_preprocessing (tests.integration.test_composition_build.CompositionBuildTests.test_locked_checks_g474_startup_and_linker_before_preprocessing) ... skipped 'no G474 cross compiler installed'",
+    "test_registered_cross_toolchains_link_declared_application (tests.integration.test_composition_build.CompositionBuildTests.test_registered_cross_toolchains_link_declared_application) ... skipped 'no registered cross compiler installed'",
+    "test_avr_resource_budget_uses_copy_down_data_load_and_run_addresses (tests.integration.test_registered_backend.RegisteredBackendTests.test_avr_resource_budget_uses_copy_down_data_load_and_run_addresses) ... skipped 'AVR GNU toolchain not installed'",
+    "test_g474_flash_budget_counts_linker_alignment_holes (tests.integration.test_registered_backend.RegisteredBackendTests.test_g474_flash_budget_counts_linker_alignment_holes) ... skipped 'Arm GNU toolchain not installed'"
+  ],
+  "sdk": {
+    "version": "v5.5.6",
+    "commit": "880a203ae603d08a94d06aa01e0d6761958e5e9e",
+    "archive": "https://github.com/espressif/esp-idf/releases/download/v5.5.6/esp-idf-v5.5.6.zip",
+    "sha256": "d6c08f2bd7f0875c46c65cb5a34f83337bea092c9b0337405f62d1923ed73ddb",
+    "command": "idf.py --list-targets",
+    "targets": [
+      "esp32",
+      "esp32s2",
+      "esp32c3",
+      "esp32s3",
+      "esp32c2",
+      "esp32c6",
+      "esp32h2",
+      "esp32p4",
+      "esp32c5",
+      "esp32c61"
+    ]
+  }
+}

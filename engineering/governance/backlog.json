@@ -49,6 +49,11 @@
       "title": "v0.5.0 Architecture Consolidation",
       "description": "按 M0–M8 收敛工作区、边界、平台、构建、证据与交付。正式资格按同一 Git 修订审阅。",
       "id": "V05"
+    },
+    {
+      "id": "V06",
+      "title": "v0.6.0 Native SDK & Espressif Ecosystem",
+      "description": "九类 SoC 的原生构建、设备与服务、工具和可重放产品交付。按适用目标逐项验收。"
     }
   ],
   "tasks": [
@@ -1256,6 +1261,210 @@
         "engineering/records/v0.5.0/promotion-refusals.json"
       ],
       "role": "XPlat 维护角色",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "V06-M0",
+      "title": "冻结架构与真实回归基线",
+      "milestone": "V06",
+      "area": "architecture",
+      "depends_on": [],
+      "acceptance": [
+        "复核历史候选差异、工程入口、阻塞、需求映射和基线反例"
+      ],
+      "evidence": [
+        "docs/decisions/0012-native-sdk-integration.md",
+        "engineering/records/v0.6.0/baseline.json"
+      ],
+      "role": "architect",
+      "state": "REVIEW"
+    },
+    {
+      "id": "V06-M1",
+      "title": "隔离原生 SDK 管理、探测和构建审计",
+      "milestone": "V06",
+      "area": "sdk",
+      "depends_on": [
+        "V06-M0"
+      ],
+      "acceptance": [
+        "双版本 IDF、Zephyr、编译器、依赖的恢复和漂移拒绝"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "sdk",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M2",
+      "title": "连接九种芯片、模组、板修订与资源裁决",
+      "milestone": "V06",
+      "area": "hardware",
+      "depends_on": [
+        "V06-M0"
+      ],
+      "acceptance": [
+        "官方事实、仓外硬件、静态路由、预留、冲突反例"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "hardware",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M3",
+      "title": "验证双架构 IDF 固件与可用模型",
+      "milestone": "V06",
+      "area": "build",
+      "depends_on": [
+        "V06-M1",
+        "V06-M2"
+      ],
+      "acceptance": [
+        "九目标 C/C++ 真编译链接、共享单元和支持机器的业务观测"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "sdk",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M4",
+      "title": "双向消费 IDF 组件与冻结外部依赖",
+      "milestone": "V06",
+      "area": "component",
+      "depends_on": [
+        "V06-M3"
+      ],
+      "acceptance": [
+        "组件隔离、生成、仓外空目录构建、真实依赖及负向闭包"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "architect",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M5",
+      "title": "验证原生执行域与设备所有权",
+      "milestone": "V06",
+      "area": "device",
+      "depends_on": [
+        "V06-M4"
+      ],
+      "acceptance": [
+        "任务、超时、ISR、驱动生命周期、多实例及能力限制"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "device",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M6",
+      "title": "验证连接恢复和系统服务",
+      "milestone": "V06",
+      "area": "service",
+      "depends_on": [
+        "V06-M5"
+      ],
+      "acceptance": [
+        "按芯片选择网络服务，验证断线、持久化及配置失败"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "product",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M7",
+      "title": "约束配置、存储、工件和原生升级",
+      "milestone": "V06",
+      "area": "firmware",
+      "depends_on": [
+        "V06-M6"
+      ],
+      "acceptance": [
+        "核对分区和烧录布局、有效配置、内存、OTA 故障恢复"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "architect",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M8",
+      "title": "验证 Linux 开发入口和工位边界",
+      "milestone": "V06",
+      "area": "tools",
+      "depends_on": [
+        "V06-M7"
+      ],
+      "acceptance": [
+        "安装、创建、开发、模型、烧录计划、监控、调试、HIL 约束"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "architect",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-M9",
+      "title": "交付共享网关和多板系统验证",
+      "milestone": "V06",
+      "area": "product",
+      "depends_on": [
+        "V06-M8"
+      ],
+      "acceptance": [
+        "共享网关源码、成员失败、节点重启、封包、机器人实验室回归"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "product",
+      "state": "IMPLEMENTING"
+    },
+    {
+      "id": "V06-QA",
+      "title": "复验软件候选并对照完整交付清单",
+      "milestone": "V06",
+      "area": "qualification",
+      "depends_on": [
+        "V06-M9"
+      ],
+      "acceptance": [
+        "原八目标、供应链、文档、独立复核、双冷构建及交付身份"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "qa",
+      "state": "TODO"
+    },
+    {
+      "id": "V06-Release",
+      "title": "核对 v0.6.0 独立签收与外部权限",
+      "milestone": "V06",
+      "area": "release",
+      "depends_on": [
+        "V06-QA"
+      ],
+      "acceptance": [
+        "有权人确认许可、风险、主线保护、物理及生产条件"
+      ],
+      "evidence": [
+        "engineering/records/v0.6.0/qualification.json"
+      ],
+      "role": "release-manager-unassigned",
       "state": "BLOCKED"
     }
   ]

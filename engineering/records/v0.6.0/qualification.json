@@ -1,0 +1,99 @@
+{
+  "version": "0.6.0",
+  "scope": "基线缺口，尚无本版受审候选",
+  "revision": "c236e097775547b28e2a714ea5e181f91df1ecd7",
+  "tree": "adeea56459acfcd9d7e8ab4f120b5f2f79f826d4",
+  "target": null,
+  "board_revision": null,
+  "sdk": null,
+  "toolchain": null,
+  "configuration": null,
+  "artifact": null,
+  "evidence": "engineering/records/v0.6.0/baseline.json",
+  "qualification": [
+    {
+      "name": "Architecture",
+      "scope": "架构正确性",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Source",
+      "scope": "源码与静态门禁",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Build",
+      "scope": "实际编译链接",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Contract",
+      "scope": "公共行为契约",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Model",
+      "scope": "真实目标模型执行",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Native SDK",
+      "scope": "原生 SDK 集成",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Ecosystem",
+      "scope": "仓外组件和板包消费",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Product",
+      "scope": "产品级工程事务",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Reproducibility",
+      "scope": "独立可复现构建",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Distribution Integrity",
+      "scope": "交付内容完整性",
+      "status": "BLOCKED",
+      "reason": "尚无本版本同一内容的独立证据"
+    },
+    {
+      "name": "Distribution Authorization",
+      "scope": "分发许可与授权",
+      "status": "BLOCKED",
+      "reason": "缺批准或工位，见 iteration.json"
+    },
+    {
+      "name": "Physical HIL",
+      "scope": "实物及工位资格",
+      "status": "BLOCKED",
+      "reason": "缺批准或工位，见 iteration.json"
+    },
+    {
+      "name": "Production",
+      "scope": "真实生产资格",
+      "status": "BLOCKED",
+      "reason": "缺批准或工位，见 iteration.json"
+    },
+    {
+      "name": "Release",
+      "scope": "正式发行资格",
+      "status": "BLOCKED",
+      "reason": "缺批准或工位，见 iteration.json"
+    }
+  ]
+}
