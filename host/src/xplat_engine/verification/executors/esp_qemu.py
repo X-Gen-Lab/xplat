@@ -71,6 +71,7 @@ def run_model(plan, image, env, machine, expected):
     if has_vectors:
         vectors = stage / files["vectors"]
         report["vector_sha256"] = file_hash(vectors)
+        report["vector_source"] = vectors.read_bytes().decode("utf-8")
         command += ["--vectors", vectors]
     if expected:
         command += ["--expect", expected]

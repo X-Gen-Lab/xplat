@@ -2,13 +2,8 @@
 import os
 from pathlib import Path
 
+from xplat_engine.infrastructure.files import shipped_root
 from xplat_engine.model.manifest import ProjectError
-
-
-def shipped_root():
-    package = Path(__file__).resolve().parents[1]
-    bundled = package / "_platform"
-    return bundled if bundled.is_dir() else package.parents[2]
 
 
 def platform_root():

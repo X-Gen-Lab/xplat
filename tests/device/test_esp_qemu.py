@@ -1,10 +1,12 @@
 """Ensure model declarations, flash files and UART permissions remain explicit."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
 import tempfile
 import unittest
 
+from xplat_engine.verification.receipts import validate_report
 from xplat_engine.verification.executors.esp_qemu import execute, model_tools
 
 
@@ -12,6 +14,31 @@ PROBE = Path(__file__).resolve().parents[2] / "platform/providers/native/esp-idf
 
 
 class EspQemuTests(unittest.TestCase):
+    def test_receipts_bind_the_exact_machine_tools_console_and_every_vector(self):
+        key = "project/vectors.json"
+        source = json.dumps({"schema": 1, "vectors": [
+            {"id": "bad", "payload": None, "wire": "00"}, {"id": "good", "payload": "", "wire": "7e 00"}]})
+        digest = sha256(source.encode()).hexdigest()
+        plan = {"build": {"config": {"board": "esp32s3", "framework": "esp-idf"}}, "abi": {"soc_id": "esp32s3"},
+                "test": {"executor": "esp-qemu", "expect": "Gateway ready", "files": {"vectors": key}},
+                "inputs": {key: digest}}
+        tools = {"executor": {"machine": "esp32s3", "version": "QEMU", "rom": "a"*64, "qemu": "b"*64}}
+        events = [{"console": "Gateway ready nodes=3"}, {"case": "bad", "echo": "", "quiet_ms": 400},
+                  {"case": "good", "echo": "7e00"}]
+        report = {"level": "model", "model": "esp32s3", "exit_code": 0, "observations": events,
+                  "model_version": "QEMU", "rom_sha256": "a"*64, "qemu_sha256": "b"*64,
+                  "vector_source": source, "vector_sha256": digest}
+        validate_report(report, plan=plan, require_status=True, tools=tools)
+        for changed in ({"model": "esp32c3"}, {"rom_sha256": "c"*64}, {"qemu_sha256": None},
+                        {"model_version": "other"}, {"vector_source": source + " "}, {"vector_sha256": None},
+                        {"observations": events[:1]}, {"observations": [events[0], events[2], events[1]]},
+                        {"observations": [{"console": "boot"}, *events[1:]]},
+                        {"observations": [*events[:2], {"case": "good", "echo": "7e01"}]}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                validate_report({**report, **changed}, plan=plan, require_status=True, tools=tools)
+        with self.assertRaises(ValueError):
+            validate_report(report, plan=plan, require_status=True, tools={})
+
     def test_no_model_for_unlisted_chip(self):
         with self.assertRaisesRegex(ValueError, "no Espressif QEMU model"):
             model_tools("esp32c6", {"PATH": ""})

@@ -8,6 +8,12 @@ from pathlib import Path
 import tempfile
 
 
+def shipped_root():
+    package = Path(__file__).resolve().parents[1]
+    bundled = package / "_platform"
+    return bundled if bundled.is_dir() else package.parents[2]
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)

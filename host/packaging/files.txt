@@ -448,6 +448,9 @@ products/esp-robot-gateway/idf/main.c
 products/esp-robot-gateway/integrations.md
 products/esp-robot-gateway/linux/component.json
 products/esp-robot-gateway/linux/main.c
+products/esp-robot-gateway/node.json
+products/esp-robot-gateway/node/component.json
+products/esp-robot-gateway/node/main.c
 products/esp-robot-gateway/partitions.csv
 products/esp-robot-gateway/peer.json
 products/esp-robot-gateway/peer/component.json
@@ -470,6 +473,7 @@ products/esp-robot-gateway/tests/network/component.json
 products/esp-robot-gateway/tests/network/lifecycle.c
 products/esp-robot-gateway/tests/network/sdkconfig.defaults
 products/esp-robot-gateway/tests/nvs.py
+products/esp-robot-gateway/tests/product.py
 products/esp-robot-gateway/tests/shared.py
 products/esp-robot-gateway/tests/telemetry.json
 products/esp-robot-gateway/tests/uart.py

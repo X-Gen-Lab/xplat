@@ -29,8 +29,8 @@ def tested_image(out, owner=None):
             "tested image belongs to a different lock")
     require(file_hash(out / "build-ir.json") == verified["lock"]["plan_sha256"],
             "tested image belongs to a different build IR")
-    report = read_json(image / "test-result.json")
-    validate_report(report, plan=verified["ir"], require_status=True)
+    report = verified.get("test")
+    require(report is not None, "tested generation has no result")
     return image, report, entry["attempt"]
 
 
@@ -71,8 +71,9 @@ def inspect_members(read_member, *, inventory_files=None):
     usage = metadata["resources.json"]
     check_budget(ir, usage)
     if "test-result.json" in files:
-        validate_report(metadata["test-result.json"])
-    return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock}
+        validate_report(metadata["test-result.json"], plan=ir, tools=lock.get("tools"), require_status=True)
+    return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock,
+            "test": metadata.get("test-result.json")}
 
 
 def inspect_bundle(path):
