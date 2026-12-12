@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "esp-idf.ota",
+  "version": "1.0.0",
+  "sources": ["src/ota.c"],
+  "headers": ["include/xp_idf_ota.h"],
+  "dependencies": [],
+  "requires": {},
+  "provides": {"update.idf-ota": 1},
+  "uses": [],
+  "esp_idf": {"requires": ["app_update"], "priv_requires": ["mbedtls"]}
+}

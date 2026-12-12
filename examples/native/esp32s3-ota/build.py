@@ -23,10 +23,22 @@ def build(output):
     idf = Path(os.environ["IDF_PATH"]).resolve()
     cmd = [sys.executable, str(idf / "tools/idf.py")]
     version = subprocess.check_output(cmd + ["--version"], text=True).strip()
-    if version != "ESP-IDF v5.4.2":
-        raise ValueError(f"expected ESP-IDF v5.4.2, got {version}")
-    record = {"idf": version, "target": "esp32s3", "flash_bytes": 2 * 1024 * 1024,
+    supported = {"ESP-IDF v5.4.2": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+                 "ESP-IDF v5.5.6": "880a203ae603d08a94d06aa01e0d6761958e5e9e"}
+    revision = subprocess.check_output(["git", "-C", idf, "rev-parse", "HEAD"], text=True).strip()
+    if supported.get(version) != revision:
+        raise ValueError(f"unexpected ESP-IDF {version} {revision}")
+    record = {"idf": version, "sdk_commit": revision, "target": "esp32s3", "flash_bytes": 2 * 1024 * 1024,
               "rollback": True, "signed_update": "RSA-3072 engineering", "stages": {}}
+    provider = HERE.parents[2] / "platform/providers/native/esp-idf/ota"
+    def sources():
+        return {str(path.relative_to(HERE.parents[2])): digest(path)
+                for path in [provider / "src/ota.c", provider / "include/xp_idf_ota.h",
+                             provider / "provider.json", HERE / "partitions.csv", HERE / "build.py",
+                             HERE / "sdkconfig.defaults", HERE / "CMakeLists.txt", HERE / "main/main.c",
+                             HERE / "main/CMakeLists.txt"]}
+
+    record["source_sha256"] = sources()
     work = output / "build"
     with tempfile.TemporaryDirectory() as temporary:
         key = Path(temporary) / "test-key.pem"
@@ -45,8 +57,11 @@ def build(output):
                              f"SDKCONFIG={work / 'sdkconfig'}", "-D",
                              f"SDKCONFIG_DEFAULTS={HERE / 'sdkconfig.defaults'};{keys}",
                              "-D", f"XPLAT_STAGE={stage}", "-D", f"XPLAT_CANDIDATE={candidate}",
-                             "reconfigure", "build"]
+                             "reconfigure"]
             subprocess.run(command, cwd=HERE, check=True)
+            subprocess.run(["cmake", "--build", str(work)], cwd=HERE, check=True)
+            if sources() != record["source_sha256"]:
+                raise ValueError("OTA inputs changed during candidate construction")
             image = output / f"{stage}.bin"
             shutil.copyfile(work / "xplat_s3_ota.bin", image)
             if image.stat().st_size > 0xF0000:
@@ -59,6 +74,8 @@ def build(output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(work / relative, target)
     shutil.copyfile(work / "flasher_args.json", output / "factory/flasher_args.json")
+    record["factory_sha256"] = {name: digest(output / "factory" / name)
+                                for name in sorted([*flasher["flash_files"].values(), "flasher_args.json"])}
     partitions = output / "factory/partition_table/partition-table.bin"
     record["partition_table_sha256"] = digest(partitions)
     (output / "manifest.json").write_text(json.dumps(record, indent=2) + "\n")
