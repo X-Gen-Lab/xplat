@@ -61,7 +61,12 @@ def compiler_inputs(plan, stage, *, managed_exports=None):
 
     def allowed(name):
         shared = (published[other] for other in closures[name] if other != name)
-        return target_headers.union(module_headers[name], *shared)
+        visible = target_headers.union(module_headers[name], *shared)
+        if "source_sdk" in plan.get("build", {}) and packages[name]["kind"] != "provider":
+            visible = {p for p in visible if not p.is_relative_to(stage / "sdk")
+                       and not (p.is_relative_to(stage / "generated") and
+                                (p.name == "xplat_cube.h" or p.name.endswith("_hal_conf.h")))}
+        return visible
 
     result = {}
     for name in closures:

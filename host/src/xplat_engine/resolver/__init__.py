@@ -137,7 +137,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     inputs = Inputs(path.parent.resolve(), Path(platform_root).resolve())
     project_doc = declaration(inputs, path.name, "project", inputs.roots["project"], "project")
     project = project_doc.data
-    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf"})
+    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf", "layout"})
     if not isinstance(project["name"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", project["name"]):
         raise ProjectError(f"{project_doc.key}: invalid project name")
     registry = TargetCatalog(inputs, project)
@@ -165,7 +165,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
-    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] == "native")
+    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] in {"native", "gnu"})
     packages = {m.data["id"]: {"kind": m.data["kind"], "version": m.data["version"],
                                "manifest": m.key, **by_manifest[m.key]} for m in modules}
     support = {}
@@ -191,6 +191,12 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         files["headers" if key.endswith(".h") else "sources"].append(key)
         if key.endswith(".h"):
             search.add("generated")
+    if "layout" in project and "source_sdk" not in target_spec:
+        raise ProjectError("layout requires a source SDK target")
+    sdk = {}
+    if "source_sdk" in target_spec:
+        from xplat_engine.resolver.source_sdk import bind_sdk
+        sdk = bind_sdk(desc, project, product_hardware, inputs, files, search, support, packages)
     archives = []
     if target_spec.get("archives"):
         from xplat_engine.model.archive_inputs import resolve_archives
@@ -215,7 +221,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "board": target_spec["board"], "revision": target_spec.get("revision"), "domain": target_spec["domain"],
             "image": target_spec["image"], "test": test,
             "abi": abi, "budget": _budget(policy, target_spec, project), "checks": sorted(policy.get("checks", [])),
-            "build": {"backend": target_spec["backend"], "config": target_spec["config"], "files": support},
+            "build": {"backend": target_spec["backend"], "config": target_spec["config"], "files": support, **sdk},
             "modules": order, "module_graph": graph, "packages": packages, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}

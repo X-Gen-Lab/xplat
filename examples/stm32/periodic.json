@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "app.periodic",
+  "version": "1.0.0",
+  "sources": [
+    "periodic.c",
+    "constructor.cpp"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.output",
+    "contract.periodic"
+  ],
+  "requires": {
+    "device.output": 1,
+    "execution.periodic": 1
+  },
+  "provides": {},
+  "uses": []
+}

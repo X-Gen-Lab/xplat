@@ -77,11 +77,11 @@ def check_builtin(executor, report, plan, tools):
         return
     models = {"link_posix": "linux-posix", "zephyr_native": "zephyr-native-sim",
               "link_avr": "simavr-atmega328p", "avr_pins": "simavr-atmega328p",
-              "link_renode": "renode-nucleo-g474re", "dual_uart_renode": "renode-nucleo-g474re"}
+              "renode_cortex": "renode-nucleo-g474re", "link_renode": "renode-nucleo-g474re", "dual_uart_renode": "renode-nucleo-g474re"}
     if executor in models and report.get("model") != models[executor]:
         raise ValueError("executor model differs from the frozen test plan")
     if executor in ("ucsim", "avr_pins", "link_avr", "dual_uart_renode", "link_renode",
-                    "renode_rv32", "zephyr_native") and report["level"] != "model":
+                    "renode_cortex", "renode_rv32", "zephyr_native") and report["level"] != "model":
         raise ValueError("executor requires model evidence")
     if executor == "host":
         if report.get("observed") != {"kind": "process-exit"} or report.get("exit_code") != 0:
@@ -93,7 +93,9 @@ def check_builtin(executor, report, plan, tools):
         if (report["executor"] != "ucsim" or report["cpu"] != test["cpu"] or not report["cases"] or
                 report["executable_sha256"] != locked["sha256"]):
             raise ValueError("executor 8051 CPU, tool or observations differ")
-    elif executor == "renode_rv32":
+    elif executor in ("renode_rv32", "renode_cortex"):
+        if executor == "renode_cortex" and report["vector_base"] != plan["build"]["layout"]["origin"]:
+            raise ValueError("model vector base differs from selected partition")
         if report["symbols"] != {name: row[1] for name, row in test["probes"].items()}:
             raise ValueError("executor symbol observations differ")
     elif executor == "avr_pins":

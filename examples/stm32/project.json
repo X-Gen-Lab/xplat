@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "name": "mcu-instrument",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "app.cortex",
+  "manifests": [
+    "component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    }
+  }
+}

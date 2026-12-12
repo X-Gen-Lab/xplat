@@ -31,12 +31,12 @@ def stage_plan(plan, paths, roots, stage, epoch):
     if archives:
         stage_archives(plan, stage)
     for key, content in plan.get("generated", {}).items():
-        require(key in compile_files and isinstance(content, str), f"unused or invalid generated input: {key}")
+        require(key in needed and isinstance(content, str), f"unused or invalid generated input: {key}")
         dest = input_path(key, {"generated": stage / "generated"})
-        require(dest.suffix in {".c", ".h"} and not dest.exists(), f"invalid generated input: {key}")
+        require((dest.suffix in {".c", ".h"} or (dest.suffix == ".ld" and key == plan["build"]["files"].get("linker"))) and not dest.exists(), f"invalid generated input: {key}")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content.encode("utf-8"))
-    staged_roots = {name: stage / name for name in ("project", "platform", "generated", "archive")}
+    staged_roots = {name: stage / name for name in ("project", "platform", "generated", "archive", "sdk")}
     staged = {}
     for key in sorted(needed):
         dest = input_path(key, staged_roots)

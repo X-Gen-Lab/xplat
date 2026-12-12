@@ -8,7 +8,7 @@ import zipfile
 from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, inventory, require, sha
 from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
-    check_budget, read_json, verify_input_digests,
+    build_roots, check_budget, read_json, verify_input_digests,
 )
 from xplat_engine.model.manifest import ProjectError, identifier, read_object, unique_keys
 from xplat_engine.verification.attempts import read_test_proof
@@ -134,7 +134,7 @@ def _is_current(out, image, plan, project, platform_root):
             project = Path(proof["owner"])
         qualified, _, _ = tested_image(out, project)
         roots = {"project": project.parent.resolve(), "platform": platform_root.resolve()}
-        verify_input_digests(plan["inputs"], roots)
+        verify_input_digests(plan["inputs"], build_roots(plan, roots))
         if qualified == image:
             return True
         # A package adds an archive to an otherwise byte-identical tested generation.

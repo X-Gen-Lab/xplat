@@ -1,5 +1,7 @@
 #include <stdint.h>
 
+typedef void (*handler_t)(void);
+static const handler_t vectors[128];
 extern uint32_t _sdata, _edata, _ldata, _sbss, _ebss, _stack_top;
 extern int main(void);
 
@@ -14,7 +16,7 @@ void Reset_Handler(void) {
         *dst = *src++;
     for (dst = &_sbss; dst < &_ebss; ++dst)
         *dst = 0;
-    *(volatile uint32_t*)0xe000ed08U = 0x08000000U;
+    *(volatile uint32_t*)0xe000ed08U = (uint32_t)(uintptr_t)vectors;
     __asm volatile("dsb\n\tisb" ::: "memory");
     (void)main();
     halt();
@@ -35,7 +37,6 @@ extern void USART2_IRQHandler(void);
 #define TICK     halt
 #endif
 
-typedef void (*handler_t)(void);
 __attribute__((section(".vectors"), used,
                aligned(512))) static const handler_t vectors[128] = {
     [0] = (handler_t)&_stack_top,

@@ -21,7 +21,7 @@ from xplat_engine.infrastructure.files import (
     require as _require,
     sha as _digest,
 )
-from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT, verify_input_digests
+from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT, build_roots, verify_input_digests
 from xplat_engine.product.manifest import _manifest_path, declared_product_id, load_product
 from xplat_engine.verification.images import inspect_members
 from xplat_engine.verification.receipts import validate_report
@@ -68,7 +68,7 @@ def _verify_inputs(path, root, store, product, rows, lock):
         owner = _manifest_path(row["project"], path, root)
         plan = json.loads((directory / "build-ir.json").read_bytes())
         _require(plan["project_file"] == "project/" + owner.name, f"{row['id']}: project changed")
-        verify_input_digests(plan["inputs"], {"project": owner.parent, "platform": root})
+        verify_input_digests(plan["inputs"], build_roots(plan, {"project": owner.parent, "platform": root}))
     for name, ref in product.get("notices", {}).items():
         data = _manifest_path(ref, path, root).read_bytes()
         _require(_digest(data) == lock["notices"][name], f"product notice changed: {name}")

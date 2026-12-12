@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "f103-cube",
+  "board": "stm32f103rb-ref",
+  "revision": "contract-v1",
+  "domain": "bare",
+  "image": "app",
+  "backend": "gnu",
+  "config": {},
+  "test": {
+    "executor": null
+  },
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "id": "stm32cube-f1@1.8.7",
+    "hal": [],
+    "ll": [
+      "gpio"
+    ],
+    "ram": "sram1"
+  },
+  "sources": [
+    "@xplat/platform/providers/bsp/cortex-m/src/entry.c"
+  ],
+  "manifests": [
+    "@xplat/platform/contracts/device/output/component.json",
+    "@xplat/platform/providers/device/cube-output/provider.json",
+    "@xplat/platform/contracts/execution/periodic/component.json",
+    "@xplat/platform/providers/runtime/cortex-coop/provider.json"
+  ],
+  "providers": {
+    "device.output": "cube.output",
+    "execution.periodic": "runtime.cortex-coop"
+  },
+  "hardware_claims": [
+    {
+      "resource": "irq.SYSTICK"
+    },
+    {
+      "resource": "timer.SYSTICK"
+    }
+  ]
+}

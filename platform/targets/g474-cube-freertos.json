@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "target",
+  "id": "g474-cube-freertos",
+  "board": "nucleo-g474re",
+  "revision": "contract-v1",
+  "domain": "freertos",
+  "image": "app",
+  "backend": "gnu",
+  "config": {},
+  "test": {
+    "executor": null
+  },
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "id": "stm32cube-g4@1.6.3",
+    "hal": [],
+    "ll": [
+      "gpio"
+    ],
+    "ram": "sram1"
+  },
+  "sources": [
+    "@xplat/platform/providers/bsp/cortex-m/src/entry.c"
+  ],
+  "manifests": [
+    "@xplat/platform/contracts/device/output/component.json",
+    "@xplat/platform/providers/device/cube-output/provider.json",
+    "@xplat/platform/contracts/execution/periodic/component.json",
+    "@xplat/platform/providers/runtime/cortex-rtos/provider.json"
+  ],
+  "providers": {
+    "device.output": "cube.output",
+    "execution.periodic": "runtime.cortex-rtos"
+  }
+}

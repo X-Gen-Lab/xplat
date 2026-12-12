@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "name": "mcu-instrument",
+  "target": "g474-cube-freertos",
+  "profile": "standard",
+  "application": "app.periodic",
+  "manifests": [
+    "periodic.json"
+  ],
+  "providers": {},
+  "tests": {
+    "g474-cube-freertos": {
+      "executor": "renode-cortex",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          4
+        ]
+      }
+    }
+  }
+}

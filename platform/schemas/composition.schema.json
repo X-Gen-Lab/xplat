@@ -102,6 +102,22 @@
             "$ref": "#/$defs/id"
           }
         },
+        "layout": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "partitions": {
+              "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+              "additionalProperties": {
+                "type": "object", "required": ["offset", "size"], "additionalProperties": false,
+                "properties": {"offset": {"type": "integer", "minimum": 0}, "size": {"type": "integer", "minimum": 1}}
+              }
+            },
+            "stack": {"type": "integer", "minimum": 256, "multipleOf": 8},
+            "heap": {"type": "integer", "minimum": 0, "multipleOf": 8},
+            "dma_bank": {"$ref": "#/$defs/id"},
+            "dma_controller": {"$ref": "#/$defs/id"}
+          }
+        },
         "target_manifests": {
           "type": "array",
           "uniqueItems": true,
@@ -448,6 +464,17 @@
         },
         "image": {
           "$ref": "#/$defs/id"
+        },
+        "source_sdk": {
+          "type": "object", "required": ["adapter","id","hal","ll","ram"], "additionalProperties": false,
+          "properties": {
+            "adapter": {"const": "stm32cube"},
+            "id": {"type": "string", "minLength": 1},
+            "hal": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+            "ll": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+            "ram": {"$ref": "#/$defs/id"},
+            "revision": {"type": "string", "pattern": "^r[0-9]+p[0-9]+$"}
+          }
         },
         "backend": {
           "$ref": "#/$defs/id"
