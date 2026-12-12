@@ -1,0 +1,184 @@
+{
+  "archives": {
+    "xplat-platform-0.6.0.tar.gz": 406,
+    "xplat-sdk-0.6.0.tar.gz": 44,
+    "xplat_engine-0.6.0-py3-none-any.whl": 507,
+    "xplat_engine-0.6.0.tar.gz": 509
+  },
+  "asset_sha256": {
+    "SHA256SUMS": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9",
+    "qualification.json": "f0bfb7066b1da80c4b97106ba815999376effc3d94ec7415f430e965f9e596d6",
+    "release-notes.md": "2eba034843bd3854d895c7ad050ea77df3fce5e4e383f2dbe12c9fd995e187f5",
+    "robot-lab-0.3.1.zip": "b7f7c6bda7eb01c51fb9ac5229cdadb910d9a34231a0e5e39eb311e01a107827",
+    "support-matrix.json": "2bb99c6c0501f79941c238ec066bb0003a6f0e8eb17897222e7445c78d48ecfd",
+    "xplat-platform-0.6.0.tar.gz": "b2aaad40087bc102aa6e8c4e6400863e87e5549118f58d469fd4f95e90361988",
+    "xplat-sdk-0.6.0.tar.gz": "55235ade3a81869b325a8833a23a08de76f3085be713846a083006c0915b7c88",
+    "xplat-v0.6.0-verification.zip": "25bb5fa89b0e00337e08fd5bdb661faead8adf58a3716af9af6dfb3069eea6bb",
+    "xplat-v0.6.0.spdx.json": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95",
+    "xplat_engine-0.6.0-py3-none-any.whl": "72255f56b20ad3fe23a20f3fafa7efd868591a49a7e732dd81003c5dfeab6beb",
+    "xplat_engine-0.6.0.tar.gz": "2dc96b1ee9f788cf3f9e75f9a19004db5c5e0471e48d9facbc1bf0816a13361e"
+  },
+  "checked_inventory": 498,
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "preview": false,
+  "references": [
+    {
+      "bytes": 8289,
+      "location": "handoff",
+      "path": "checks/legacy/comparison8.json",
+      "sha256": "dafa59dfbd9c57139419106be43cf36c6ac4fcffb942f8e7123b5ae4c718b407"
+    },
+    {
+      "bytes": 902,
+      "location": "handoff",
+      "path": "general/SHA256SUMS",
+      "sha256": "8ce963a50a461dad7c345032b91035a4ec0674de75417e1f9bd01385f3027ab9"
+    },
+    {
+      "bytes": 1300,
+      "location": "handoff",
+      "path": "general/qualification.json",
+      "sha256": "f0bfb7066b1da80c4b97106ba815999376effc3d94ec7415f430e965f9e596d6"
+    },
+    {
+      "bytes": 1386694,
+      "location": "handoff",
+      "path": "general/xplat-v0.6.0.spdx.json",
+      "sha256": "964a79fa0fdea5d396134ff698a6ed50b3eeec1b5ab23732512cabe42a45ca95"
+    },
+    {
+      "bytes": 1547,
+      "location": "handoff",
+      "path": "checks/legacy/A8/observations.json",
+      "sha256": "2f95f8a4e10dca1070982cb9e5e9e237e55166aabcf87e877fc224feb77e02d7"
+    },
+    {
+      "bytes": 1547,
+      "location": "handoff",
+      "path": "checks/legacy/B8/observations.json",
+      "sha256": "2f95f8a4e10dca1070982cb9e5e9e237e55166aabcf87e877fc224feb77e02d7"
+    }
+  ],
+  "robot_entries": 47,
+  "runs": [
+    {
+      "builder": "A",
+      "identity": [
+        "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+        "A",
+        "/dev/shm/xfA-ef6304ac5b"
+      ],
+      "phases": [
+        {
+          "action": "init",
+          "end": "2026-12-12T09:25:01Z",
+          "exit": 0,
+          "file": "logs/init-20261212T092458672283763.log",
+          "sha256": "7e8f237df985d7d3db06132d27223f3f8b103fedb0978182852417e6d47b427c",
+          "start": "2026-12-12T09:24:58Z"
+        },
+        {
+          "action": "capture-zephyr",
+          "end": "2026-12-12T09:29:33Z",
+          "exit": 0,
+          "file": "logs/capture-zephyr-20261212T092538073966445.log",
+          "sha256": "ca897bbcb65bf4d6e24f9efa867906795b4b08aa31cce86f4fa34d3a9f5d9768",
+          "start": "2026-12-12T09:25:38Z"
+        },
+        {
+          "action": "capture-esp-idf",
+          "end": "2026-12-12T09:33:09Z",
+          "exit": 0,
+          "file": "logs/capture-esp-idf-20261212T092933539257667.log",
+          "sha256": "aed68172c389d8ac213de80545a35a9387d9bfbac4193053a575137f45e8a705",
+          "start": "2026-12-12T09:29:33Z"
+        },
+        {
+          "action": "assemble",
+          "end": "2026-12-12T09:38:36Z",
+          "exit": 0,
+          "file": "logs/assemble-20261212T093527919480104.log",
+          "sha256": "41021b0d8f3b34094589ac72ec52c4eeb742632a7ed5011c324801f476153644",
+          "start": "2026-12-12T09:35:27Z"
+        },
+        {
+          "action": "inspect",
+          "end": "2026-12-12T09:38:39Z",
+          "exit": 0,
+          "file": "logs/inspect-20261212T093836307666607.log",
+          "sha256": "132bfe37fffa5328eef8e0c31a777a427dfba2a5c6aadd54855f81d8cc4fc799",
+          "start": "2026-12-12T09:38:36Z"
+        }
+      ],
+      "scripts": "a5f0db75217cbd11cff5760f61aac6a164d06de49682479ed25ad4e5913d9ef5"
+    },
+    {
+      "builder": "B",
+      "identity": [
+        "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+        "B",
+        "/dev/shm/xfB-ef6304ac5b"
+      ],
+      "phases": [
+        {
+          "action": "init",
+          "end": "2026-12-12T09:25:18Z",
+          "exit": 0,
+          "file": "logs/init-20261212T092516111326468.log",
+          "sha256": "c8c2c818b30ffa7463ecb0186699e3c71b23b07f3cf056074fa6827354354a9d",
+          "start": "2026-12-12T09:25:16Z"
+        },
+        {
+          "action": "capture-zephyr",
+          "end": "2026-12-12T09:32:34Z",
+          "exit": 0,
+          "file": "logs/capture-zephyr-20261212T092913947884969.log",
+          "sha256": "aff211687d370873586898e7ffcdb2684c4f5178d17d8021524ebed1db98f42b",
+          "start": "2026-12-12T09:29:13Z"
+        },
+        {
+          "action": "capture-esp-idf",
+          "end": "2026-12-12T09:37:00Z",
+          "exit": 0,
+          "file": "logs/capture-esp-idf-20261212T093234903051413.log",
+          "sha256": "494141e20ae5d38dbce983313ef60b13e3430861aacb5cec710d4636dbca369d",
+          "start": "2026-12-12T09:32:34Z"
+        },
+        {
+          "action": "assemble",
+          "end": "2026-12-12T09:42:47Z",
+          "exit": 0,
+          "file": "logs/assemble-20261212T093945264420289.log",
+          "sha256": "930a6e9ac0a69d091334af864d5bb659c7d4669e6cb084da29d49f00d515256d",
+          "start": "2026-12-12T09:39:45Z"
+        },
+        {
+          "action": "inspect",
+          "end": "2026-12-12T09:42:51Z",
+          "exit": 0,
+          "file": "logs/inspect-20261212T094247528988803.log",
+          "sha256": "b63f1e3cd9cf90203ebc336c39818e612f17ace83b2081571b5158a3a7bb60da",
+          "start": "2026-12-12T09:42:47Z"
+        }
+      ],
+      "scripts": "a5f0db75217cbd11cff5760f61aac6a164d06de49682479ed25ad4e5913d9ef5"
+    }
+  ],
+  "scope": "原有通用八目标。两侧使用独立源码检出，先分别构建 Zephyr 和 S3 IDF 5.4.2，再组装并复算 SPDX。仓外六项消费均使用当侧正式 Wheel。",
+  "spdx_files": 1565,
+  "spdx_packages": 168,
+  "spdx_relations": 1862,
+  "targets": [
+    "at89s52",
+    "avr",
+    "ch32v203",
+    "esp32s3-idf",
+    "g474-bare",
+    "g474-freertos",
+    "host",
+    "zephyr-native"
+  ],
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "verification_entries": 52,
+  "version": "0.6.0"
+}

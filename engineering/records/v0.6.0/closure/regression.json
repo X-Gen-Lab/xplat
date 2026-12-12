@@ -1,0 +1,46 @@
+{
+  "affinity": "CPU 4 with an exclusive flock. Compilers from other builds limited to CPUs 0-3.",
+  "command": "XPLAT_REQUIRE_ALL_TESTS=1 XPLAT_STYLE_BASE=v0.4.0 bash engineering/ci/check.sh",
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "ended_at": "2026-12-12T09:51:35Z",
+  "log": {
+    "bytes": 113507,
+    "location": "handoff",
+    "path": "checks/scheduling/strict-isolated",
+    "sha256": "3b5923e6e07e5c74f54e0b7295f2355bb1bac8fd052116fc51911a269a6b832a"
+  },
+  "product_sha256": "1e2ae944b90105969f0102b59f572c39557b36aa09458856d4333a4799ba4039",
+  "returncode": 0,
+  "started_at": "2026-12-12T09:44:29Z",
+  "status": "PASS",
+  "suites": [
+    {
+      "failures": 0,
+      "name": "current",
+      "seconds": 378.498,
+      "skips": 0,
+      "tests": 452
+    },
+    {
+      "failures": 0,
+      "name": "update-model",
+      "seconds": 0.001,
+      "skips": 0,
+      "tests": 7
+    },
+    {
+      "failures": 0,
+      "name": "historical",
+      "seconds": 22.953,
+      "skips": 0,
+      "tests": 62
+    }
+  ],
+  "tests": 521,
+  "toolchain": [
+    "Python 3.12.14",
+    "x86_64-linux-gnu"
+  ],
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c",
+  "workspace": "isolated clean checkout"
+}
