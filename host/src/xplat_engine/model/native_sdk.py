@@ -6,6 +6,10 @@ from xplat_engine.infrastructure.files import encoded, require, sha
 from xplat_engine.model.manifest import read_object, schema
 
 
+IDF_TOOLS = ("xtensa-esp-elf", "riscv32-esp-elf", "qemu-xtensa", "qemu-riscv32", "openocd-esp32",
+             "xtensa-esp-elf-gdb", "riscv32-esp-elf-gdb", "esp-rom-elfs")
+
+
 RELEASES = {
     "esp-idf@5.4.2": {
         "commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
@@ -78,8 +82,7 @@ def activate(root, name, env):
     require(sdk.is_dir() and python.is_file(), f"{root}: missing {name} checkout or virtual environment")
     directories = [python.parent]
     if name.startswith("esp-idf@"):
-        for tool in ("xtensa-esp-elf", "riscv32-esp-elf", "qemu-xtensa", "qemu-riscv32",
-                     "openocd-esp32", "xtensa-esp-elf-gdb", "riscv32-esp-elf-gdb"):
+        for tool in IDF_TOOLS:
             binary = root / tool / "bin"
             if binary.is_dir():
                 directories.append(binary)

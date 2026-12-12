@@ -26,11 +26,15 @@ def sdk_identity(sdk, commit, env=None):
     return {"commit": head, "gitlinks": sorted(line.lstrip().split(" (", 1)[0] for line in refs.splitlines())}
 
 
-def python_identity(python, env):
+def python_layout(python, env):
     # Inspect the interpreter that CMake invokes; the CLI can live in a different environment.
     script = ("import json,sys,sysconfig; print(json.dumps([sys.path, "
               "sysconfig.get_config_var('LIBDIR'), sysconfig.get_config_var('LDLIBRARY')]))")
-    paths, libdir, library = json.loads(subprocess.check_output([python, "-I", "-c", script], env=env))
+    return json.loads(subprocess.check_output([python, "-I", "-B", "-c", script], env=env))
+
+
+def python_identity(python, env):
+    paths, libdir, library = python_layout(python, env)
     packages = sorted((distribution_identity(dist) for dist in metadata.distributions(path=paths)),
                       key=lambda item: (item["distribution"], item["version"], item["sha256"]))
     record = {"python_packages_sha256": sha(encoded([(pkg["distribution"], pkg["version"]) for pkg in packages])),

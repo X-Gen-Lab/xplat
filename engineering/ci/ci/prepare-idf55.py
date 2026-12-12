@@ -15,13 +15,11 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "host/src"))
 from xplat_engine.infrastructure.files import file_hash, require
-from xplat_engine.model.native_sdk import RELEASES
+from xplat_engine.model.native_sdk import IDF_TOOLS, RELEASES
 
 
 RELEASE = RELEASES["esp-idf@5.5.6"]
 SDK_DIR = Path(RELEASE["source"]).stem
-TOOLS = ("xtensa-esp-elf", "riscv32-esp-elf", "qemu-xtensa", "qemu-riscv32",
-         "xtensa-esp-elf-gdb", "riscv32-esp-elf-gdb", "openocd-esp32", "esp-rom-elfs")
 BUILDER = HERE / "wheel-build-python312-ubuntu24.txt"
 LOCKS = [HERE / "esp-idf-python312-ubuntu24.txt", HERE / "esp-idf55-extra-python312-linux.txt"]
 PYTHON_INPUTS = HERE / "native-python-inputs.py"
@@ -52,11 +50,11 @@ def cache_inputs(cache, online):
         manifest = json.loads(source.read(SDK_DIR + "/tools/tools.json"))
     tools = {}
     for tool in manifest["tools"]:
-        if tool["name"] in TOOLS:
+        if tool["name"] in IDF_TOOLS:
             release, = (item for item in tool["versions"] if item["status"] == "recommended")
             package = release["any"] if tool["name"] == "esp-rom-elfs" else release["linux-amd64"]
             tools[tool["name"]] = archive(cache, package["url"], package["sha256"], online)
-    require(set(tools) == set(TOOLS), "incomplete IDF tool manifest")
+    require(set(tools) == set(IDF_TOOLS), "incomplete IDF tool manifest")
     env = dict(os.environ)
     if not online:
         env.update(PIP_NO_INDEX="1", PIP_FIND_LINKS="")

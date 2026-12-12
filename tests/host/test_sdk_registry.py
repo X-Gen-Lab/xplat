@@ -6,6 +6,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from xplat_engine.workspace.native_sdk import idf_tools, python_licenses
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,3 +67,41 @@ class SdkRegistryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("missing or changed offline SDK input", result.stderr)
         self.assertFalse(runtime.exists())
+
+
+    def test_license_declarations_match_the_observed_python_inventory(self):
+        dist = self.work / "example-1.0.dist-info"
+        dist.mkdir()
+        (dist / "METADATA").write_text(
+            "Name: example\nVersion: 1.0\nLicense-Expression: MIT\nLicense-File: LICENSE\n"
+            "Classifier: License :: OSI Approved :: MIT License\n")
+        with patch("xplat_engine.workspace.native_sdk.python_layout", return_value=([str(self.work)], None, None)):
+            records = python_licenses(None, {}, [{"distribution": "example", "version": "1.0"}])
+            self.assertEqual(records[0]["expression"], "MIT")
+            self.assertEqual(records[0]["files"], ["LICENSE"])
+            self.assertEqual(records[0]["classifiers"], ["License :: OSI Approved :: MIT License"])
+            with self.assertRaisesRegex(ValueError, "changed while reading licenses"):
+                python_licenses(None, {}, [])
+
+    def test_installed_auxiliary_tools_reject_version_drift_and_identify_rom_bytes(self):
+        tools = self.work / "tools"
+        tools.mkdir()
+        qemu = self.work / "qemu-xtensa"
+        (qemu / "bin").mkdir(parents=True)
+        binary = qemu / "bin/qemu-system-xtensa"
+        binary.write_text("#!/bin/sh\necho test-release\n")
+        binary.chmod(0o755)
+        rom = qemu / "esp32s3_rev0_rom.bin"
+        rom.write_bytes(b"release-1")
+        package = {"name": "test-release", "status": "recommended", "linux-amd64": {"sha256": "a" * 64}}
+        definition = dict(name=qemu.name, license="GPL-2.0-only", versions=[package],
+                          version_cmd=[binary.name, "--version"], version_regex="(test-release)")
+        (tools / "tools.json").write_text(json.dumps({"tools": [definition]}))
+        before = idf_tools(self.work, self.work, os.environ)[qemu.name]
+        rom.write_bytes(b"release-2")
+        after = idf_tools(self.work, self.work, os.environ)[qemu.name]
+        self.assertEqual(before["program"], after["program"])
+        self.assertNotEqual(before["roms"], after["roms"])
+        binary.write_text("#!/bin/sh\necho old-release\n")
+        with self.assertRaisesRegex(ValueError, "differs from SDK recommendation"):
+            idf_tools(self.work, self.work, os.environ)
