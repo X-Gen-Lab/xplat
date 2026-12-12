@@ -4,6 +4,7 @@ import re
 
 from xplat_engine.resolver.device_binding import static_initializer, uart_initializer
 from xplat_engine.catalog.hardware import check_rule, load_hardware
+from xplat_engine.catalog.pinmux import peripheral
 from xplat_engine.model.hardware import fields, integer, name, obj, require, scalar, tokens
 from xplat_engine.resolver.resource_claims import reserve
 from xplat_engine.resolver.fixture import permissions
@@ -42,6 +43,30 @@ def uart_divisor(params, route, spec, hz, clock, owner):
     return divider
 
 
+def reserve_route(soc, route, owner, where, allocations, timers):
+    instance = route["instance"]
+    spec = peripheral(soc, instance, where)
+    # A direct GPIO has the same physical name as its only routed pin.
+    resources = (instance, *route["pins"].values(), *spec.get("claims", []))
+    for resource in dict.fromkeys(resources):
+        reserve(where, resource, owner, None, allocations, timers)
+
+
+def reserve_platform(model, target, where, allocations, timers):
+    for resource, owners in model.get("reserved", {}).items():
+        reserve(where, resource, "+".join(owners), None, allocations, timers)
+    soc, board = model["soc"], model["board"]
+    pools = soc.get("sdk_pools", {})
+    if pools:
+        require(target.get("domain") == "native-owned", f"{where}: SDK pools need a native owner")
+        for pool, capacity in pools.items():
+            reserve(where, pool, "sdk." + target["id"], None, allocations, timers)
+            allocations[pool].update(policy="dynamic", capacity=capacity)
+    if "console" in board:
+        reserve_route(soc, board["routes"][board["console"]], "target." + target["id"],
+                      where, allocations, timers)
+
+
 def resolve_devices(product, model, modules, where, allocations, timers):
     devices = {}
     soc, board = model["soc"], model["board"]
@@ -53,7 +78,7 @@ def resolve_devices(product, model, modules, where, allocations, timers):
         require(isinstance(route_id, str) and route_id in board["routes"], f"{owner}: unknown route {route_id!r}")
         route = board["routes"][route_id]
         instance = route["instance"]
-        spec = soc["peripherals"][instance]
+        spec = peripheral(soc, instance, owner)
         provider = spec.get("provider")
         contract = spec["contract"]
         capability, major = contract.rsplit("@", 1)
@@ -66,8 +91,9 @@ def resolve_devices(product, model, modules, where, allocations, timers):
         for key, value in params.items():
             require(key in spec["parameters"] and matches(value, spec["parameters"][key]),
                     f"{owner}: {instance} does not support {key}={value!r}")
-        for resource in (instance, *route["pins"].values()):
-            reserve(where, resource, logical, None, allocations, timers)
+        if instance in soc["pins"] and params.get("output"):
+            require(instance not in soc["gpio_matrix"]["input_only"], f"{owner}: {instance} is input-only")
+        reserve_route(soc, route, logical, where, allocations, timers)
         device = dict(contract=contract, provider=provider, instance=instance, route=route_id,
                       selector=spec["selector"], pins={k: soc["pins"][v] for k, v in route["pins"].items()},
                       function=route["function"], clock=clock, clock_hz=hz, params=params,
@@ -131,6 +157,8 @@ def allocate_claims(claims, model, where, allocations, bases):
         require(isinstance(resource, str), f"{at}: expected resource id")
         extra = {}
         frequency = None
+        if resource in soc.get("sdk_pools", {}):
+            raise ValueError(f"{where} {resource}: {allocations[resource]['owner']} manages this pool, conflicts with {owner}")
         if resource.startswith("clock."):
             fields(claim, ("owner", "resource", "frequency_hz"), (), at)
             clock = resource.removeprefix("clock.")
@@ -232,6 +260,7 @@ def resolve_hardware(product_hw, target, selected_modules, inputs, *, model=None
     board = model["board"]
     where = f"{board['id']}@{board['revision']}"
     allocations, timers = {}, {}
+    reserve_platform(model, target, where, allocations, timers)
     devices = resolve_devices(product_hw, model, selected_modules, where, allocations, timers)
     for logical, device in devices.items():
         clock = allocations.setdefault("clock." + device["clock"], {"owners": [], "frequency_hz": device["clock_hz"]})

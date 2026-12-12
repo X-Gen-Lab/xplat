@@ -21,7 +21,8 @@ STANDARD_HEADERS = set((
     "setjmp.h signal.h stdarg.h stdbool.h stddef.h stdint.h stdio.h stdlib.h string.h tgmath.h time.h wchar.h wctype.h"
 ).split())
 HARDWARE_LINKS = {
-    "board": {"part": "part", "soc": "soc"},
+    "board": {"part": "part", "soc": "soc", "module": "module"},
+    "module": {"part": "part"},
     "part": {"soc": "soc"},
     "soc": {"core": "core"},
     "core": {"architecture": "architecture"},
@@ -148,7 +149,7 @@ def declaration_schema(path, value):
             kind in {"component", "provider", "target"} or path.is_relative_to(PLATFORM / "profiles")):
         return "composition.schema.json"
     if any(path.is_relative_to(PLATFORM / "hardware" / layer) for layer in
-           ("architectures", "cores", "socs", "parts", "boards")):
+           ("architectures", "cores", "socs", "parts", "modules", "boards")):
         return "hardware.schema.json"
     if kind == "product" or path.is_relative_to("products") and path.name == "product.json":
         return "product.schema.json"
