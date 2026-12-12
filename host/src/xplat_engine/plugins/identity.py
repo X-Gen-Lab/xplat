@@ -1,6 +1,9 @@
 """Inventory installed wheel files and their resolved dependency identities."""
+import csv
 from importlib import metadata
+import io
 import json
+from pathlib import PurePosixPath
 
 from xplat_engine.infrastructure.files import encoded, file_hash, require, sha
 from xplat_engine.plugins.inputs import direct_origin_matches, module_name as import_name
@@ -12,7 +15,12 @@ def distribution_identity(dist, imports=None, members=None):
     if origin.get("dir_info", {}).get("editable"):
         raise ValueError(f"{name}: install a wheel to lock all plugin source files")
     files = {}
-    for member in dist.files or ():
+    # Native environments need the wheel's file identities, without importing its code.
+    # importlib.metadata may silently filter absent RECORD entries. Read these rows directly
+    # and check each required path once. Installed plugins retain their import mapping path.
+    record = dist.read_text("RECORD") if imports is None and members is None else None
+    entries = (PurePosixPath(row[0]) for row in csv.reader(io.StringIO(record)) if row) if record else dist.files
+    for member in entries or ():
         # pip regenerates these records with the source URI, local paths and installer details.
         installer_file = (len(member.parts) == 2 and member.parts[0].endswith(".dist-info")
                           and member.name in {"direct_url.json", "RECORD", "INSTALLER", "REQUESTED"})
@@ -23,8 +31,7 @@ def distribution_identity(dist, imports=None, members=None):
         digest = files[str(member)] = file_hash(path)
         if members is not None:
             members.add(path.resolve())
-        module = import_name(member)
-        if module and imports is not None:
+        if imports is not None and (module := import_name(member)):
             value = (path.resolve(), digest)
             require(module not in imports or imports[module] == value, f"conflicting plugin module: {module}")
             imports[module] = value

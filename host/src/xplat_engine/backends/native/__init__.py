@@ -43,7 +43,8 @@ def prepare(plan, stage, tools, env):
     inputs = configuration_inputs(build_dir, project, tools["sdk"], idf)
     if idf:
         require(inputs["sdk_target"] == config["board"], "effective ESP-IDF target differs from the frozen plan")
-    inputs.update(source_units=sorted(units.values()), source_commands_sha256=commands)
+    inputs.update(source_units=sorted(units.values()), source_commands_sha256=commands,
+                  source_date_epoch=native["SOURCE_DATE_EPOCH"])
     return NativeBuild(build_dir, native, units, inputs), inputs
 
 
