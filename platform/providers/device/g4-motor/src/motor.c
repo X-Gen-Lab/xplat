@@ -288,8 +288,8 @@ int xp_motor_recover(void) {
         return -1;
     __disable_irq();
     int result = -1;
-    if (released() && !motor_clear(&loop)) {
-        LL_TIM_ClearFlag_BRK(TIM1);
+    /* Do not acknowledge a fresh event between qualification and rearm. */
+    if (released() && !LL_TIM_IsActiveFlag_BRK(TIM1) && !motor_clear(&loop)) {
         LL_TIM_EnableIT_BRK(TIM1);
         result = 0;
     }

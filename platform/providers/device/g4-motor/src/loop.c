@@ -54,7 +54,8 @@ void motor_injected(volatile motor_loop* loop, uint16_t current,
     sample->cycle++;
     sample->current = current;
     sample->encoder = encoder;
-    if (!loop->awaiting)
+    int expected = loop->awaiting != 0;
+    if (!expected)
         motor_inhibit(loop, XP_MOTOR_TIMING);
     loop->awaiting = 0;
     if (!released)
@@ -65,6 +66,8 @@ void motor_injected(volatile motor_loop* loop, uint16_t current,
              current >= loop->trip)
         motor_inhibit(loop, XP_MOTOR_OVERCURRENT);
     else {
+        if (!expected)
+            return;
         if (loop->healthy < 4)
             loop->healthy++;
         if (!loop->remaining)

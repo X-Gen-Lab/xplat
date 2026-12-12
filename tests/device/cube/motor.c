@@ -16,6 +16,15 @@ static void qualify(motor_loop* axis) {
 
 int main(void) {
     motor_loop left = {0}, right = {0};
+    /* A duplicate injected sample is itself a timing fault. It must not
+     * count toward the four subsequent qualified periods. */
+    motor_loop duplicate = {0};
+    qualify(&duplicate);
+    motor_injected(&duplicate, 10, 0, 1);
+    assert(duplicate.sample.fault == XP_MOTOR_TIMING && !duplicate.healthy);
+    for (unsigned i = 0; i < 3; ++i)
+        assert(!cycle(&duplicate, 10, 1) && motor_clear(&duplicate));
+    assert(!cycle(&duplicate, 10, 1) && !motor_clear(&duplicate));
     left.sample.cycle = UINT32_MAX - 3;
     assert(motor_request(&left, 1000, 2000, 100));
     qualify(&left);
