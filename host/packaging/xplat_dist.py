@@ -17,6 +17,7 @@ SOURCE_ROOTS = (
     "examples/ecosystem", "examples/getting-started",
     "examples/hardware/dual-uart", "examples/hardware/pin-output",
     "examples/native/esp-family", "examples/native/managed-qr", "examples/native/esp-runtime",
+    "examples/native/esp-devices", "examples/native/esp-p4-capture", "examples/native/esp32s3-ota",
     "examples/native/zephyr", "examples/native/esp32s3", "examples/riscv", "examples/stream-transfer",
     "tests/vectors/link-v1.json",
 )
