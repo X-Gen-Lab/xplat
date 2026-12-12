@@ -149,6 +149,9 @@ def dispatch(argv, root):
     if argv and argv[0] in workspace_commands:
         from xplat_engine.cli import workspace
         return workspace.main(argv)
+    if argv[:1] == ["sdk"]:
+        from xplat_engine.cli import native_sdk
+        return native_sdk.main(argv[1:])
     if argv[:1] == ["registry"]:
         from xplat_engine.cli import registry
         return registry.main(argv[1:])
@@ -160,6 +163,7 @@ def dispatch(argv, root):
     for name in workspace_commands:
         commands.add_parser(name, help={"init": "create a project.json", "doctor": "check build tools",
                                         "target": "list build targets", "board": "list supported boards"}[name])
+    commands.add_parser("sdk", help="install or verify pinned SDK runtimes")
     commands.add_parser("registry", help="manage the offline component registry")
     for command in ("configure", "build", "test", "simulate", "package"):
         host = commands.add_parser(command)

@@ -132,10 +132,18 @@ def doctor(target, project=None):
                           sources=[], headers=[], provides={}, requires={}, uses=[], dependencies=[])
             (path.parent / "probe.json").write_bytes(encoded(module))
             path.write_bytes(encoded(dict(schema=2, name="doctor", target=target, profile="host",
-                                          application="doctor", manifests=["probe.json"], providers={})))
+                                          application="doctor", manifests=["probe.json"], providers={},
+                                          tests={target: {"executor": None}})))
         plan, _ = resolve(path, platform_root(), target=target)
         backend, _ = load_backend(plan["build"]["backend"])
-        tools, _ = backend.probe(plan, build_env())
+        tools, identity = backend.probe(plan, build_env())
+        print(f"TARGET {target} ({plan['board']}@{plan['revision'] or '-'}, {plan['build']['backend']})")
+        if plan["build"]["backend"] == "native":
+            config = plan["build"]["config"]
+            print(f"SDK {config['framework']} {identity['sdk']['commit']} for {config['board']}")
         for role, tool in sorted(tools.items()):
-            print(f"FOUND {role}: {tool}")
+            if isinstance(tool, (Path, str)):
+                version = identity.get(role, {})
+                detail = version.get("version") if isinstance(version, dict) else None
+                print(f"FOUND {role}: {tool}" + (f" ({detail})" if detail else ""))
     return 0

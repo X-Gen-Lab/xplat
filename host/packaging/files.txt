@@ -104,6 +104,7 @@ host/src/xplat_engine/catalog/registry.py
 host/src/xplat_engine/catalog/targets.py
 host/src/xplat_engine/cli/__init__.py
 host/src/xplat_engine/cli/idf.py
+host/src/xplat_engine/cli/native_sdk.py
 host/src/xplat_engine/cli/registry.py
 host/src/xplat_engine/cli/workspace.py
 host/src/xplat_engine/infrastructure/__init__.py
@@ -119,6 +120,7 @@ host/src/xplat_engine/model/flash.py
 host/src/xplat_engine/model/hardware.py
 host/src/xplat_engine/model/manifest.py
 host/src/xplat_engine/model/modules.py
+host/src/xplat_engine/model/native_sdk.py
 host/src/xplat_engine/model/targets.py
 host/src/xplat_engine/plugins/__init__.py
 host/src/xplat_engine/plugins/actions.py
@@ -158,6 +160,7 @@ host/src/xplat_engine/verification/notices.py
 host/src/xplat_engine/verification/process.py
 host/src/xplat_engine/verification/receipts.py
 host/src/xplat_engine/workspace/__init__.py
+host/src/xplat_engine/workspace/native_sdk.py
 licenses/Apache-2.0.txt
 licenses/BearSSL-MIT.txt
 licenses/FreeRTOS-Kernel-attribution.txt
