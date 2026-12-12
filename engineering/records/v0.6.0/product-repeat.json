@@ -1,0 +1,55 @@
+{
+  "archived_files": 70,
+  "image_files": {
+    "controller-app": 9,
+    "gateway-app": 15,
+    "io-app": 9,
+    "linux-observer": 8,
+    "remote-app": 9,
+    "sensor-check": 9
+  },
+  "input": [
+    "Git archive and source driver",
+    "installed wheel with embedded platform data moved away and relocated standalone platform bundle"
+  ],
+  "installed": {
+    "xplat-platform-0.6.0.tar.gz": "af49c9bfe0a9a16d234075e0160e95588b6251a8feac6e40b738edb2bddd6117",
+    "xplat_engine-0.6.0-py3-none-any.whl": "a56681d80365aa5d6ccf98db9d52775417915f4b883e7a7b738b3643f5d4a2b4"
+  },
+  "installed_log": "checks/wheel-product.zip",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "scope": "one Linux host, separate directories, fresh build, test, receipt and packaging transactions",
+  "separate_attempts": {
+    "controller-app": [
+      "2ed50a4e79b94703bd1239d1f51f5d07",
+      "c0344f15ebc0467694680ed16ace32b0"
+    ],
+    "gateway-app": [
+      "819f1d16fc22431ba9e37863a20a1fa0",
+      "4b06c8087a2841e58026f149cb438b73"
+    ],
+    "io-app": [
+      "d4f85c0f629b476ab3ca550360cd419b",
+      "d35b0f80155740b0bd33a7dcea087f83"
+    ],
+    "linux-observer": [
+      "bd7b4c8ec52c4b358f3717b111c98304",
+      "e9c7cd386b7340ffbc6a8c3813ecedff"
+    ],
+    "remote-app": [
+      "760cb4d5db3d40d3953a2160bd2c4555",
+      "440e49cf4f7c4b4787eecdca8c4234ac"
+    ],
+    "sensor-check": [
+      "efd70467fc0a4bcb9071493c036a34e6",
+      "0407024235ce4f46ab8238173b6a8e7a"
+    ]
+  },
+  "source_log": "checks/gateway-internal-evidence.zip",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "verified_artifacts": {
+    "esp-robot-gateway-0.6.0.zip": "651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+    "product-build.json": "6f842c0d07ba5537239bc106e79857db1ccf7ac4adc81aa3384086f2ead02661",
+    "product.lock": "17e9e0f418e2b391188dc54355afc6722367e8b67a3653dcbbe646f1ab518094"
+  }
+}

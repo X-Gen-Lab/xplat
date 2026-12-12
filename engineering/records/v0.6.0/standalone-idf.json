@@ -1,0 +1,35 @@
+{
+  "compiler": "riscv32-esp-elf-g++ 14.2.0",
+  "components": [
+    "contract.core",
+    "contract.execution",
+    "contract.io",
+    "contract.time",
+    "foundation.codec",
+    "foundation.crc16",
+    "link.codec",
+    "service.connectivity"
+  ],
+  "host": "one Linux x86_64 host",
+  "identical": {
+    "consumer/build/bootloader/bootloader.bin": "ea6558cbe25fd94d4d0ebccdd4eae96518f45e2981d1404d283737bc69fa251d",
+    "consumer/build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "consumer/build/xplat_consumer.bin": "7c5f49df04c850128787c3df216c520edf4654dbc3a499039ee90687028d1a49",
+    "consumer/build/xplat_consumer.elf": "135a38b00b5982796418d5ce4e7a0a8243b565bc9ad2a62ef1c4eb18f333c505",
+    "model.json": "70d1f25d8511e812cf8731a4e77024a0cf5a497ed4af47b28f5a7786311d9567",
+    "symbols": "b8b38a101d2c8a00f645328267d52655375ade0881c384a67d1fdfa9e79d983b",
+    "xplat-idf-sdk-0.6.0.zip": "bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2"
+  },
+  "independent_export": "bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2",
+  "logs": "checks/standalone-idf.zip",
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "scope": "Two extractions. Standalone CMake and Ninja. IDF component manager off. No Host CLI during native compilation. Fresh QEMU execution in both directories.",
+  "sdk": "v5.5.6",
+  "target": "esp32c3",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "verified_consumer": [
+    {
+      "console": "XPLAT PASS frame=9 payload=2"
+    }
+  ]
+}

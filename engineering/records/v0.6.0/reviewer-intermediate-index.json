@@ -1,0 +1,1390 @@
+{
+  "schema": 1,
+  "report": "分阶段独立技术复验索引",
+  "actor": "reviewer",
+  "agent": "/root/reviewer",
+  "role": "review",
+  "reviewed_utc": "2026-12-12T06:44:36+00:00",
+  "source_revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "source_tree": "21b79cc33d267e19197c03dd0291777a32a28175",
+  "iteration_path": "engineering/governance/iteration.json",
+  "iteration_sha256": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
+  "implementation_commits": [],
+  "risk_acceptance": false,
+  "release_signoff": false,
+  "stage_receipts": false,
+  "physical_runs": 0,
+  "scope": "同一宿主独立检出与独立 Reviewer 会话。复核专项原始工件和日志，并单独运行所列检查。PASS 仅表示所列技术边界内通过。BLOCKED 指当前索引尚缺证据或授权，PARTIAL 为有部分复验依据，OPEN 保留未解决问题。不改变冻结台账状态。",
+  "prior_revision": {
+    "source_revision": "35f6d027992c59ae4a943c3d5aa31095a620cc05",
+    "source_tree": "96d43eb1aa8fd80ba9f664d6220657c6efc65f3d",
+    "file": "35f6d02/independent-review.json",
+    "sha256": "bbe690f09b1431dae4a7f48dcc57099a4b057cc088102d458c14bfe2fb403273",
+    "tests": 167,
+    "skipped": 0,
+    "scope": "对照历史 35f 审查，7 个变动文件见 stage/delta.log。测试统计不跨修订合并。"
+  },
+  "unchanged_reports": {
+    "frozen-source-review.json": "2a39e5af50b661948251a35afb2f1613c38f3bf7606297183f941ebc35c182ee",
+    "independent-product-review.json": "c91a7b6797e4a244a7f264482e2d1e06affdddef5d86e11b360984a8f8e8eda4"
+  },
+  "current_tests": {
+    "unique_source_tests": 170,
+    "skipped": 0,
+    "renode_separate": 1,
+    "producer_ci_not_counted": [
+      404,
+      7,
+      62
+    ],
+    "other_legacy_checks": "另立历史缺陷专项索引，不合计。"
+  },
+  "observations": [
+    {
+      "task": "V06-M0",
+      "criterion": "architecture_review",
+      "condition": "独立核对实现和边界，复核历史候选差异、工程入口、阻塞、需求映射和基线反例",
+      "technical_status": "PASS",
+      "command_sets": [
+        "baseline",
+        "governance",
+        "source"
+      ],
+      "observed": "核对 v0.5.0 基线与历史 86f0634 的 25 个差异路径、独立 M0 的 8 个检查和 9 份正负输入记录、18 组需求与 30 项交付映射。基线到本轮改动 280 文件，35f 到本轮为 7 文件。架构检查 1094 个跟踪文件、93 个 Host 模块、256 条导入。",
+      "source_files": [
+        "engineering/records/v0.6.0/baseline.json",
+        "engineering/records/v0.6.0/m0-review.json",
+        "engineering/records/v0.6.0/m0-checks.json",
+        "engineering/records/v0.6.0/traceability.json",
+        "docs/decisions/0012-native-sdk-integration.md",
+        "engineering/quality/check_architecture.py"
+      ],
+      "evidence": [
+        "architecture.log",
+        "packaging.log",
+        "stage/governance-validation.json",
+        "stage/delta.log"
+      ],
+      "limitations": "旧版资格仅作为历史对照。早期 35f 的 167 个测试未计入本轮。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M1",
+      "criterion": "sdk_review",
+      "condition": "独立核对实现和边界，双版本 IDF、Zephyr、编译器、依赖的恢复和漂移拒绝",
+      "technical_status": "PASS",
+      "command_sets": [
+        "sdk",
+        "installed",
+        "earlier_tests"
+      ],
+      "observed": "独立 inspect 与离线注册的 Zephyr 4.2.0 和 ESP-IDF 5.4.2、5.5.6 一致。核对 SDK commit、子模块、Python 包与许可、目标和工具，5.5.6 另以真实九目标 C/C++ 驱动探测。离线校验 74 份缓存，变更负例遭拒，64 份 Python 依赖按冻结恢复代码重装并对齐清单。重核 4a 旧版 S3 和 Zephyr 原始 ELF、构建及模型记录。",
+      "source_files": [
+        "host/src/xplat_engine/workspace/native_sdk.py",
+        "host/src/xplat_engine/model/native_sdk.py",
+        "engineering/ci/ci/prepare-idf55.py",
+        "tests/host/test_sdk_registry.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "evidence": [
+        "stage/sdk-stage-current.json",
+        "stage/sdk-status.log",
+        "sdk-review.json",
+        "stage/installed.json",
+        "remainder-tests.log"
+      ],
+      "limitations": "完整 SDK 解包取自 24c495e 的早期记录，逐函数核对迁移后恢复逻辑和八项工具。复跑缓存检查、Python 恢复和 inspect，未重复安装三套完整 SDK，也未重启 Zephyr 模型。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M2",
+      "criterion": "hardware_review",
+      "condition": "独立核对实现和边界，官方事实、仓外硬件、静态路由、预留、冲突反例",
+      "technical_status": "PASS",
+      "command_sets": [
+        "hardware",
+        "sdk",
+        "earlier_tests"
+      ],
+      "observed": "对照 IDF 5.5.6 的目标、GPIO、IO MUX、IRQ 及九份目录，检查外部板、内存和设备映射、控制器预留、资源冲突以及缺失 SoC 时的 ABI 细化。核对 v1.1 S3 N8R8 原始订购表。",
+      "source_files": [
+        "engineering/quality/check_esp_hardware.py",
+        "host/src/xplat_engine/catalog/pinmux.py",
+        "host/src/xplat_engine/resolver/resource_claims.py",
+        "tests/device/test_esp_hardware.py",
+        "tests/device/test_hardware_composition.py",
+        "tests/device/test_esp_onboard.py",
+        "docs/guides/esp-hardware.md"
+      ],
+      "evidence": [
+        "hardware-facts.log",
+        "stage/hardware-origin.json",
+        "remainder-tests.log",
+        "sdk-review.json"
+      ],
+      "limitations": "限定所列模组与板修订，未核对实体丝印、布线、电平或功能。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M3",
+      "criterion": "build_review",
+      "condition": "独立核对实现和边界，九目标 C/C++ 真编译链接、共享单元和支持机器的业务观测",
+      "technical_status": "BLOCKED",
+      "command_sets": [
+        "matrix",
+        "sdk",
+        "earlier_tests"
+      ],
+      "observed": "双目录已独立重核共享应用及实际原始代 esp32-idf, esp32c3-idf, esp32c6-idf, esp32s2-idf, esp32s3-idf55, host。核对共同翻译单元、符号和链接图。Host 进程及 ESP32、S3、C3 有业务观测。C/C++ 仓外样例已查 esp32-idf, esp32s3-idf55，对应两个 C 源、frame.cpp、app_main 与三个 XLink ELF 符号。",
+      "source_files": [
+        "engineering/release/esp_matrix.py",
+        "products/esp-robot-gateway/tests/shared.py",
+        "examples/native/esp-family/main/frame.cpp",
+        "tests/device/test_esp_idf.py"
+      ],
+      "evidence": [
+        "stage/matrix-progress.json",
+        "stage/family-progress.json",
+        "stage/shared-qa-esp-final.json",
+        "stage/shared-second-final.json",
+        "sdk-review.json",
+        "remainder-tests.log"
+      ],
+      "limitations": "九目标编译器探针与网关 C 程序不能证明全部九款均完成 C/C++ 混合链接。六个非模型目标仅允许构建层声明。",
+      "missing": [
+        "网关双目录 esp32c2-idf",
+        "网关双目录 esp32c5-idf",
+        "网关双目录 esp32h2-idf",
+        "网关双目录 esp32p4-idf",
+        "C/C++ 链接 esp32c2-idf",
+        "C/C++ 链接 esp32c3-idf",
+        "C/C++ 链接 esp32c5-idf",
+        "C/C++ 链接 esp32c6-idf",
+        "C/C++ 链接 esp32h2-idf",
+        "C/C++ 链接 esp32p4-idf",
+        "C/C++ 链接 esp32s2-idf"
+      ],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M4",
+      "criterion": "component_review",
+      "condition": "独立核对实现和边界，组件隔离、生成、仓外空目录构建、真实依赖及负向闭包",
+      "technical_status": "BLOCKED",
+      "command_sets": [
+        "components",
+        "product",
+        "sdk",
+        "earlier_tests"
+      ],
+      "observed": "核对工程和模块可见性、生成边、vendor 锁、组件来源和离线语义。八组件独立 ZIP 共 36 文件，两个全新消费者的六份关键文件逐字节一致，复跑模型 frame=9 payload=2。仓外注册组件已核对 managed-qr。真实 FT5x06 与 LCD Touch 的离线配置及负向依赖检查通过。",
+      "source_files": [
+        "host/src/xplat_engine/model/idf.py",
+        "host/src/xplat_engine/build/idf.py",
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "host/src/xplat_engine/backends/native/components.py",
+        "tests/host/test_idf_components.py",
+        "examples/native/managed-qr/project.json",
+        "examples/native/managed-touch/project.json"
+      ],
+      "evidence": [
+        "stage/family-progress.json",
+        "stage/sdk-stage-current.json",
+        "stage/managed_review.json",
+        "stage/identity_current.json",
+        "manifest-shapes.json",
+        "managed-extra.json",
+        "transitive.json",
+        "actual-sdk-consumer.json",
+        "delivered-export-configure.json"
+      ],
+      "limitations": "消费者重新构建由专项团队执行，独立复核原始代、实际符号、输入和模型观测。触摸应用仅检查驱动在无效 IO 下的拒绝路径。",
+      "missing": [
+        "当前冻结仓外依赖应用 managed-touch"
+      ],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M5",
+      "criterion": "device_review",
+      "condition": "独立核对实现和边界，任务、超时、ISR、驱动生命周期、多实例及能力限制",
+      "technical_status": "PASS",
+      "command_sets": [
+        "devices",
+        "earlier_tests"
+      ],
+      "observed": "复核 40 份专项原始日志、6 个 ELF，其中 4 个平台生成代逐项同 4a 对齐，另两份为签名测试样本。新 QEMU 运行 C3 单核与 S3 双核，最小空闲栈 3776 与 3264 字节。检查任务、通知、超时与 ISR 路径，以及总线实例和冲突。S3 外设、P4 采集分别核对 21 与 11 个已链接函数。",
+      "source_files": [
+        "platform/providers/native/esp-idf/runtime/src/execution.c",
+        "platform/providers/native/esp-idf/io/src/io.c",
+        "platform/providers/native/esp-idf/peripherals/src/instrument.c",
+        "platform/providers/native/esp-idf/p4-av/src/video.c",
+        "tests/device/test_idf_instances.py"
+      ],
+      "evidence": [
+        "stage/device-stage.json",
+        "stage/device-stage.err",
+        "remainder-tests.log"
+      ],
+      "limitations": "S3 最小堆重放为 374976，原始记录 374992。差异 16 字节，仅作动态诊断。外设与采集限构建和静态判据，未验证硬件时序、中断电气行为、实际图像和总线。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M6",
+      "criterion": "service_review",
+      "condition": "独立核对实现和边界，按芯片选择网络服务，验证断线、持久化及配置失败",
+      "technical_status": "PASS",
+      "command_sets": [
+        "network",
+        "earlier_tests"
+      ],
+      "observed": "检查按芯片选择无线电与 PHY、重连上限和过期通知。验证封存的 76 个文件和对应 OpenETH 模型输入，日志包含非信任 CA 拒绝、代理断开恢复以及两轮 MQTT QoS1 和 UDP。另行启动 S3 六项 NVS 场景，重启配置稳定，写入值 777 生效，三项损坏配置拒绝启用服务。",
+      "source_files": [
+        "platform/providers/service/esp-network/src/network.c",
+        "platform/providers/service/esp-ethernet/src/ethernet.c",
+        "products/esp-robot-gateway/tests/nvs.py",
+        "tests/device/test_esp_services.py",
+        "tests/device/test_connectivity.py"
+      ],
+      "evidence": [
+        "stage/gateway-stage.json",
+        "stage/nvs.json",
+        "targeted-tests.log",
+        "remainder-tests.log"
+      ],
+      "limitations": "OpenETH 为原始日志和源输入复核，未自行启动该代理。仅 IPv4 单播模型，无 RF、BLE、Thread、物理以太网和生产 PKI 证明。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M7",
+      "criterion": "firmware_review",
+      "condition": "独立核对实现和边界，核对分区和烧录布局、有效配置、内存、OTA 故障恢复",
+      "technical_status": "PASS",
+      "command_sets": [
+        "firmware",
+        "devices",
+        "earlier_tests"
+      ],
+      "observed": "对照分区、flash 布局、有效配置和内存预算，重跑历史负例及 SPI 字节边界。对 5.4.2 与 5.5.6 的独立 S3 测试镜像各执行更新、冷启动、试运行和中断恢复，分别重现全部 23 条应用标记，均拒绝无签名截断重试并保留确认分区。",
+      "source_files": [
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "host/src/xplat_engine/backends/native/configuration.py",
+        "host/src/xplat_engine/model/flash.py",
+        "platform/providers/native/esp-idf/ota/src/ota.c",
+        "examples/native/esp32s3-ota/check.py",
+        "tests/host/test_flash_layout.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "evidence": [
+        "stage/firmware_review.json",
+        "stage/resource_current.json",
+        "firmware-spi.json",
+        "stage/device-stage.json",
+        "stage/ota-replay.json",
+        "stage/ota54.log",
+        "stage/ota55.log",
+        "targeted-tests.log"
+      ],
+      "limitations": "两轮 UART 全文随启动而变化，未宣称逐字节一致。只对发布端提供的测试镜像执行持久化模型重放。没有使用生产密钥、实体烧录、断电试验或板上测量。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M8",
+      "criterion": "tools_review",
+      "condition": "独立核对实现和边界，安装、创建、开发、模型、烧录计划、监控、调试、HIL 约束",
+      "technical_status": "PASS",
+      "command_sets": [
+        "installed",
+        "station",
+        "earlier_tests"
+      ],
+      "observed": "独立核对首批归档和 wheel、sdist 的 Git 内容，隔离安装 wheel 并在仓外生成 C3/S3/P4 工程，Host 走配置、锁定测试、查询和验包。核查旧原生模型记录及当前 QEMU 执行。实际 CLI 验证打包助手及调试配置漂移、缺失脚本，复跑 9 项 station 测试。",
+      "source_files": [
+        "host/src/xplat_engine/build/station.py",
+        "host/src/xplat_engine/cli/station.py",
+        "host/src/xplat_engine/verification/idf_device.py",
+        "tests/host/test_idf_station.py"
+      ],
+      "evidence": [
+        "stage/installed.json",
+        "frontdoor.json",
+        "station-tests.log",
+        "stage/identity_current.json",
+        "stage/device-stage.json"
+      ],
+      "limitations": "CLI 设备入口止于 PLAN_ONLY。GDB 使用本地失败对照。未连接串口、调试器或 HIL，未运行实际设备命令。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-M9",
+      "criterion": "product_review",
+      "condition": "独立核对实现和边界，共享网关源码、成员失败、节点重启、封包、机器人实验室回归",
+      "technical_status": "PASS",
+      "command_sets": [
+        "product",
+        "repeat",
+        "network",
+        "installed",
+        "earlier_tests"
+      ],
+      "observed": "封包、锁、清单、93 份引擎文件及六个成员分别回溯 4a。两个构建路径共比对 59 份文件，文件未共享 inode，12 个尝试标识互异。归档哈希一致，历史 f20c44b 因引擎失配拒绝。核对失败成员退出 23 及失败后保留旧包。独立重放 S3 UART 对 Linux UDP 对端的九项交互与节点重启。Robot Lab v0.3.1 四成员记录、摘要及反例通过。",
+      "source_files": [
+        "products/esp-robot-gateway/product.json",
+        "products/esp-robot-gateway/gateway/gateway.c",
+        "products/esp-robot-gateway/tests/uart.py",
+        "tests/system/test_esp_robot_gateway.py"
+      ],
+      "evidence": [
+        "independent-product-review.json",
+        "historical-rejected.json",
+        "stage/repeat.json",
+        "stage/gateway-stage.json",
+        "stage/uart.log",
+        "stage/installed.json",
+        "product-completion.json"
+      ],
+      "limitations": "两个冷构建来自同一台 Linux 主机的不同目录。五个模型与 Linux 成员各自验证，并对指定对端做软件联通。未证明六块物理设备同时运行。",
+      "missing": [],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-QA",
+      "criterion": "qualification_review",
+      "condition": "独立核对实现和边界，原八目标、供应链、文档、独立复核、双冷构建及交付身份",
+      "technical_status": "BLOCKED",
+      "command_sets": [
+        "source",
+        "product",
+        "installed",
+        "matrix",
+        "repeat",
+        "governance",
+        "renode"
+      ],
+      "observed": "核对架构、分发、补充 SBOM 检查器、首批安装包和原生档案。专项 CI 的 404、7、62 项均无跳过，未计入 Reviewer 的独立测试。单独重跑 Renode 触发用例。",
+      "source_files": [
+        "engineering/release/esp_delivery.py",
+        "tests/qualification/test_esp_delivery.py",
+        "tests/qualification/test_release_sbom.py"
+      ],
+      "evidence": [
+        "stage/governance-validation.json",
+        "stage/gateway-stage.json",
+        "delivery-checks.json",
+        "stage/renode.log",
+        "stage/repeat.json"
+      ],
+      "limitations": "本阶段没有独立确认所有历史资格和正式补充资产。不得用来源检查或本地 CI 代替 QA 与托管流水线。",
+      "missing": [
+        "完整双目录与混合链接矩阵",
+        "完整补充资产与 SPDX 正式验核",
+        "71 项历史独立索引",
+        "独立 QA 与治理回执",
+        "负载下 Renode 超时处置"
+      ],
+      "stage_receipt": false
+    },
+    {
+      "task": "V06-Release",
+      "criterion": "release_review",
+      "condition": "独立核对实现和边界，有权人确认许可、风险、主线保护、物理及生产条件",
+      "technical_status": "BLOCKED",
+      "command_sets": [
+        "governance"
+      ],
+      "observed": "冻结修订 validate 成功，已接受任务为空，公开分发 BLOCKED，Release 任务 BLOCKED。",
+      "source_files": [
+        "engineering/governance/governance.py",
+        "engineering/governance/iteration.json"
+      ],
+      "evidence": [
+        "stage/governance-validation.json"
+      ],
+      "limitations": "本会话仅提供独立技术观察，不能代表权利人、发行负责人或风险接受人。",
+      "missing": [
+        "许可和授权",
+        "风险处置",
+        "托管与主线保护事实",
+        "物理及生产条件"
+      ],
+      "stage_receipt": false
+    }
+  ],
+  "defects": [
+    {
+      "id": "V06-KCONFIG",
+      "task": "V06-M7",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "冲突重复项、未知禁用项和未生效项",
+      "original": "engineering/records/v0.6.0/m0-review.json",
+      "fix_commits": [
+        "1a2c1b56484a563601bf0e27fc9f7c2a8f1b9b5d",
+        "34ad9cc7d39ce859e9493b687e4815f19d000485"
+      ],
+      "command_sets": [
+        "earlier_tests",
+        "firmware"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/configuration.py",
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "tests/host/test_idf_components.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "retest": "重复项与未知关闭项被拒绝，有效 Kconfig 不一致也无法通过。",
+      "evidence": [
+        "targeted-tests.log",
+        "remainder-tests.log",
+        "stage/firmware_review.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-FLASH",
+      "task": "V06-M7",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "烧录区间重叠、越界、分区角色错误",
+      "original": "engineering/records/v0.6.0/m0-review.json",
+      "fix_commits": [
+        "242bdb30c1110fcd36d268644d412a8d0d26edaf",
+        "34ad9cc7d39ce859e9493b687e4815f19d000485"
+      ],
+      "command_sets": [
+        "earlier_tests",
+        "firmware"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/model/flash.py",
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "tests/host/test_flash_layout.py"
+      ],
+      "retest": "偏移、容量、回滚分区及二进制分区表对照通过，重叠镜像遭拒。",
+      "evidence": [
+        "targeted-tests.log",
+        "stage/firmware_review.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-ZEPHYR",
+      "task": "V06-M1",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "Zephyr 解析与已安装 SDK 所有权矛盾",
+      "original": "engineering/records/v0.6.0/m0-review.json",
+      "fix_commits": [
+        "5b85785052f023041e2672c667a9e741deb74a9a"
+      ],
+      "command_sets": [
+        "installed",
+        "sdk"
+      ],
+      "source_and_tests": [
+        "platform/targets/zephyr-native.json",
+        "tests/integration/test_installed_engine.py"
+      ],
+      "retest": "检查 target 和 4a 模型原始代所有权均为 native-owned，重算同一 IR 和输入。",
+      "evidence": [
+        "stage/installed.json",
+        "stage/sdk-stage-current.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "基于候选供应的原始模型执行，未在本轮重新启动 Zephyr。"
+    },
+    {
+      "id": "V06-IR-01",
+      "task": "V06-M4",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "请求清单漂移、组件版本或校验索引不一致",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "b85c2bcc4e0a342a787868ad3568d211c350c4c7",
+        "270c4a3289ef116f257a060ed51917c54af833b6"
+      ],
+      "command_sets": [
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "host/src/xplat_engine/model/idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "retest": "标准 0.2.0 解析成功，修改项目请求、副本版本、源码或校验条目均拒绝。",
+      "evidence": [
+        "stage/managed_review.json",
+        "managed-extra.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-IR-02",
+      "task": "V06-M4",
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "无字段 source 对象引发 KeyError",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "b85c2bcc4e0a342a787868ad3568d211c350c4c7"
+      ],
+      "command_sets": [
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "host/src/xplat_engine/model/idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "retest": "缺少 registry_url 与 type 时返回 1 和字段诊断，未泄露异常栈。",
+      "evidence": [
+        "stage/managed_review.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-IR-03",
+      "task": "V06-M4",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "无依赖模块可见 QR 头和符号",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "b85c2bcc4e0a342a787868ad3568d211c350c4c7"
+      ],
+      "command_sets": [
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/inputs.py",
+        "host/src/xplat_engine/model/manifest.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "retest": "无依赖探针看到零个 QR 头，引用 esp_qrcode_generate 被明确拒绝。",
+      "evidence": [
+        "stage/identity_current.json",
+        "remainder-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "在原 C3 图增加合成无关模块，未编译该虚拟模块。"
+    },
+    {
+      "id": "V06-IR-04",
+      "task": "V06-M4",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "关闭管理器后缺失 manifest 依赖边",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "b85c2bcc4e0a342a787868ad3568d211c350c4c7",
+        "270c4a3289ef116f257a060ed51917c54af833b6"
+      ],
+      "command_sets": [
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/components.py",
+        "host/src/xplat_engine/build/idf.py",
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "examples/native/managed-touch/project.json"
+      ],
+      "retest": "用真实注册组件 FT5x06 生成公共 LCD Touch 边，关闭管理器后实际 CMake 仍看到公共依赖。缺边、版本不符和公共变私有均拒绝。",
+      "evidence": [
+        "transitive.json",
+        "cmake-lcd-control.log",
+        "stage/family-progress.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "此项为依赖重放设计验证。本阶段未取得当前触摸应用的完整构建代。"
+    },
+    {
+      "id": "V06-IR-05",
+      "task": "V06-M7",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "混用 bootloader、损坏 BIN 和不匹配 ELF/模式",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "34ad9cc7d39ce859e9493b687e4815f19d000485"
+      ],
+      "command_sets": [
+        "firmware"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "host/src/xplat_engine/model/flash.py",
+        "tests/host/test_flash_layout.py"
+      ],
+      "retest": "合法基例通过，替代应用、错误芯片、截断、不同 ELF、错模式与重叠全部拒绝，变更已发布字节在 PLAN_ONLY 前失败。",
+      "evidence": [
+        "stage/firmware_review.json",
+        "targeted-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "242bdb3 历史 C3 二进制为固定负例载荷，本轮重新执行的是 4a 校验器。该载荷不计为当前构建。"
+    },
+    {
+      "id": "V06-IR-06",
+      "task": "V06-M7",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "基线和板默认配置同值时板约束丢失",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "34ad9cc7d39ce859e9493b687e4815f19d000485"
+      ],
+      "command_sets": [
+        "firmware",
+        "earlier_tests"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/configuration.py",
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "retest": "两组对照均拒绝产品覆盖板默认 CONFIG_A，包括基线同值情形。",
+      "evidence": [
+        "stage/firmware_review.json",
+        "targeted-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-IR-07",
+      "task": "V06-M7",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "N8R8 自动密度误放行 Quad 模式",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "07c6cc6fddc7fbd354651951628983303d285a67"
+      ],
+      "command_sets": [
+        "firmware",
+        "hardware",
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/configuration.py",
+        "platform/hardware/modules/esp32-s3-wroom-1-n8r8.json",
+        "tests/device/test_idf_console.py"
+      ],
+      "retest": "S3 N8R8 真实板计划加合成配置的 QUAD 被拒，明确要求 OCT。官方 v1.1 表含该 SKU。",
+      "evidence": [
+        "stage/identity_current.json",
+        "stage/hardware-origin.json",
+        "remainder-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "板总线约束经配置验证，无实体 PSRAM 读写。"
+    },
+    {
+      "id": "V06-IR-08",
+      "task": "V06-M7",
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "RTC 初始化内容漏计",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "34ad9cc7d39ce859e9493b687e4815f19d000485"
+      ],
+      "command_sets": [
+        "firmware"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "tests/device/test_native_backend.py"
+      ],
+      "retest": "旧值 5560 加上 .rtc.force_slow 的 32 字节后为 5592。加载代码 46670 分列，RAM 加载共 52262，物理内部占用仍为 55902。",
+      "evidence": [
+        "stage/resource_current.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "242bdb3 历史 C3 二进制为固定负例载荷，本轮重新执行的是 4a 校验器。该载荷不计为当前构建。"
+    },
+    {
+      "id": "V06-IR-09",
+      "task": "V06-M8",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "更换实际设备助手未改变操作摘要",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "242c6b4822bd51a7d11b118e09f9f0e2926d376c"
+      ],
+      "command_sets": [
+        "station"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/build/station.py",
+        "host/src/xplat_engine/verification/idf_device.py",
+        "tests/host/test_idf_station.py"
+      ],
+      "retest": "临时副本仅修改助手时操作令牌改变，OpenOCD 目标脚本变更也改变令牌，始终处于 PLAN_ONLY。",
+      "evidence": [
+        "stage/identity_current.json",
+        "frontdoor.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-IR-10",
+      "task": "V06-M8",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "GDB 连接失败后仍可返回 0",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "242c6b4822bd51a7d11b118e09f9f0e2926d376c"
+      ],
+      "command_sets": [
+        "station",
+        "earlier_tests"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/build/station.py",
+        "tests/host/test_idf_station.py"
+      ],
+      "retest": "当前 station 套件真实本地 GDB 失败管道不生成连接标记。模拟命令成功但无标记时仍拒绝。",
+      "evidence": [
+        "station-tests.log",
+        "targeted-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅本地 GDB 失败管道和模拟执行，不含探针连接。"
+    },
+    {
+      "id": "V06-IR-11",
+      "task": "V06-M8",
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "不存在的 OpenOCD 板脚本进入操作",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "242c6b4822bd51a7d11b118e09f9f0e2926d376c"
+      ],
+      "command_sets": [
+        "station"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/build/station.py",
+        "tests/host/test_idf_station.py"
+      ],
+      "retest": "底层参数拼接仍能构造五个缺失的板配置名。实际入口先解析路径，移走 C3 板脚本即返回 1，未创建操作回执。",
+      "evidence": [
+        "frontdoor.json",
+        "stage/identity_current.json",
+        "station-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "实际入口以 C3 builtin 为代表，未逐个连接调试器。"
+    },
+    {
+      "id": "V06-IR-13",
+      "task": "V06-M2",
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "十个上游目标与九个本版目标边界不明",
+      "original": "engineering/records/v0.6.0/interim-review.json",
+      "fix_commits": [
+        "01ddd5cbaf5d95df5f80ba72fa2be7ac6397ad09",
+        "d6e19e89cde5ba2263b0162604aef18137fde4f2"
+      ],
+      "command_sets": [
+        "hardware",
+        "sdk"
+      ],
+      "source_and_tests": [
+        "docs/releases/0.6.0.md",
+        "docs/guides/esp-hardware.md",
+        "host/src/xplat_engine/model/native_sdk.py"
+      ],
+      "retest": "读取冻结 IDF SUPPORTED_TARGETS，差集仅 esp32c61。发行文档第 28 行明示 C61 缺少经核对的板包，未登记为支持对象。",
+      "evidence": [
+        "sdk-review.json",
+        "stage/hardware-origin.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "确认披露与注册范围，无 C61 构建资格。"
+    },
+    {
+      "id": "V06-RR-01",
+      "task": "V06-M4",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "双请求同时变化仍沿用原厂锁，版本与图不匹配",
+      "original": "engineering/records/v0.6.0/interim-retest.json",
+      "fix_commits": [
+        "270c4a3289ef116f257a060ed51917c54af833b6",
+        "36d506c599b58045b94f6fa6e7d41441afd53a81"
+      ],
+      "command_sets": [
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/model/idf.py",
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "host/src/xplat_engine/backends/native/components.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "retest": "对照真实 ManifestManager。同步篡改请求、错误 manifest_hash、失去直接依赖、未知传递依赖、错误目标与联改版本分别遭拒，真实语义版本边界按生成阶段检查。",
+      "evidence": [
+        "managed-extra.json",
+        "transitive.json",
+        "manifest-shapes.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-RR-02",
+      "task": "V06-M4",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "仅改 metadata 或合并伪造需求引入 esp_timer",
+      "original": "engineering/records/v0.6.0/interim-retest.json",
+      "fix_commits": [
+        "270c4a3289ef116f257a060ed51917c54af833b6"
+      ],
+      "command_sets": [
+        "components"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/components.py",
+        "host/src/xplat_engine/build/idf.py",
+        "host/src/xplat_engine/resolver/esp_idf.py",
+        "tests/host/test_idf_components.py"
+      ],
+      "retest": "单独更改 requires 被拒，伪造联合声明在真实 CMake 观察与核对阶段也被拒。FT5x06 公私边界有正、反例。",
+      "evidence": [
+        "managed-extra.json",
+        "transitive.json",
+        "cmake-qr-spurious-combined-claim.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-RR-03",
+      "task": "V06-M7",
+      "severity": "P2",
+      "ledger_state": "FIXED",
+      "trigger": "修复末尾摘要后错误 SPI 头仍通过",
+      "original": "engineering/records/v0.6.0/interim-retest.json",
+      "fix_commits": [
+        "ff6b6e60f9fa08f333fa3100e0143ee9803cb393"
+      ],
+      "command_sets": [
+        "firmware"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/firmware.py",
+        "host/src/xplat_engine/model/flash.py",
+        "tests/host/test_flash_layout.py"
+      ],
+      "retest": "调用原生 Python 的 ROM 表。正确镜像通过，频率、容量、模式错配和非法 0xff 四例均拒绝。",
+      "evidence": [
+        "firmware-spi.json",
+        "stage/resource_current.json"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "242bdb3 历史 C3 二进制为固定负例载荷，本轮重新执行的是 4a 校验器。该载荷不计为当前构建。"
+    },
+    {
+      "id": "V06-OTA-RETRY",
+      "task": "V06-M7",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "错误摘要后截短重试可能保留旧签名扇区",
+      "original": "engineering/records/v0.6.0/engineering-checks.json",
+      "fix_commits": [
+        "ceab08fb01bc92de9150b6169043922ff05c41aa",
+        "7f1882e394c896e1363a1e926f31e202f67a9ab6"
+      ],
+      "command_sets": [
+        "devices",
+        "firmware"
+      ],
+      "source_and_tests": [
+        "platform/providers/native/esp-idf/ota/src/ota.c",
+        "examples/native/esp32s3-ota/main/main.c",
+        "examples/native/esp32s3-ota/check.py"
+      ],
+      "retest": "检查 OTA_SIZE_UNKNOWN 对整个目标槽的擦除路径。两份 SDK 分别通过四次启动，先错误摘要后无签名更新均出现 ESP_ERR_OTA_VALIDATE_FAILED，冷启动保留有效槽，未确认试用恢复为 aborted。",
+      "evidence": [
+        "stage/device-stage.json",
+        "stage/ota-replay.json",
+        "stage/ota54.log",
+        "stage/ota55.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限软件测试签名、持久化 QEMU 闪存及两套指定 SDK。"
+    },
+    {
+      "id": "V06-C2-NANO",
+      "task": "V06-M3",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "nano.specs 和 nano 运行库未绑定",
+      "original": "engineering/records/v0.6.0/engineering-checks.json",
+      "fix_commits": [
+        "08963b6f9cca1972568e0045d9375cb266b5a89d",
+        "eb7fcb955b2204a58fa62d06a9becabbce5c4a64"
+      ],
+      "command_sets": [
+        "sdk",
+        "matrix",
+        "earlier_tests"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/backends/native/input_audit.py",
+        "host/src/xplat_engine/backends/native/toolchain.py",
+        "tests/device/test_native_backend.py",
+        "tests/device/test_esp_idf.py"
+      ],
+      "retest": "复查当前生成规格锁及驱动多库测试。历史 C2 实际链接图包含 libc_nano.a、libm_nano.a，锁中含相应归档和规格。当前家族 C2 构建尚缺。",
+      "evidence": [
+        "stage/sdk-stage-current.json",
+        "remainder-tests.log",
+        "stage/family-progress.json"
+      ],
+      "independent_retest": "PARTIAL",
+      "limitations": "旧 C2 代与当前有 7 个引擎模块变化，未用来代替当前构建。"
+    },
+    {
+      "id": "V06-PARTIAL",
+      "task": "V06-M2",
+      "severity": "P1",
+      "ledger_state": "FIXED",
+      "trigger": "部分硬件清单、纯架构 ABI 细化回归",
+      "original": "engineering/records/v0.6.0/engineering-checks.json",
+      "fix_commits": [
+        "dffd5cf4de5799e479468990ce7a444edb69d2c1",
+        "566d53b3a2a210082dd8946007f60033450cce16"
+      ],
+      "command_sets": [
+        "earlier_tests"
+      ],
+      "source_and_tests": [
+        "host/src/xplat_engine/resolver/__init__.py",
+        "host/src/xplat_engine/catalog/hardware.py",
+        "tests/device/test_hardware_composition.py",
+        "tests/host/test_engine_ir.py",
+        "tests/device/test_esp_onboard.py"
+      ],
+      "retest": "复验空设备集、稀疏硬件、部分选择器、架构和 ABI 选择、运行时保留及 IDF 实例所有权，所选用例均通过。",
+      "evidence": [
+        "remainder-tests.log"
+      ],
+      "independent_retest": "PASS",
+      "limitations": "仅限上述触发条件、冻结源码与已核对的输入。"
+    },
+    {
+      "id": "V06-RENODE",
+      "task": "V06-QA",
+      "severity": "P2",
+      "ledger_state": "REPRODUCED",
+      "trigger": "并发构建负载下旧模型超时",
+      "original": "engineering/records/v0.6.0/engineering-checks.json",
+      "fix_commits": [],
+      "command_sets": [
+        "renode"
+      ],
+      "source_and_tests": [
+        "tests/device/test_sdk_extensions.py"
+      ],
+      "retest": "同一测试单独运行通过，生产端无跳过 CI 也通过。未改超时判据或测试源码，未独立重现原并发负载下的超时。",
+      "evidence": [
+        "stage/renode.log",
+        "stage/renode-env.log",
+        "stage/gateway-stage.json"
+      ],
+      "independent_retest": "OPEN",
+      "limitations": "REPRODUCED 保留，隔离运行不证明并发负载下已修复。"
+    }
+  ],
+  "additional_finding": {
+    "id": "CR-01",
+    "severity": "P2",
+    "task": "V06-M4",
+    "present_in_frozen_iteration": false,
+    "observed_at": "35f6d027992c59ae4a943c3d5aa31095a620cc05",
+    "fix_commit": "36d506c599b58045b94f6fa6e7d41441afd53a81",
+    "trigger": "官方可接受的依赖对象字段顺序或顶层 description 在 35f 被错误拒绝。",
+    "command_sets": [
+      "components"
+    ],
+    "evidence": [
+      "manifest-shapes.json",
+      "engineering/records/v0.6.0/manifest-shapes.json"
+    ],
+    "source_and_tests": [
+      "host/src/xplat_engine/model/idf.py",
+      "tests/host/test_idf_components.py"
+    ],
+    "retest": "按真实 ManifestManager 对照六种请求写法。原先失败的 public-first 和 described 均通过，public-first 与 public-last 厂商哈希一致。",
+    "independent_retest": "PASS",
+    "limitations": "范围限所列请求形态和 IDF 5.5.6 依赖模型。"
+  },
+  "historical_scope_question": {
+    "id": "IR-12",
+    "present_in_frozen_iteration": false,
+    "scope": "历史订购表疑问，不计作新台账缺陷。",
+    "observation": "esp-dev-kits 927ed7ee662606f8bcbc340998b3579629aa10d0 的 user_guide_v1.1.rst 第 116 行引用 ordering-info.inc，25 至 29 行含 S3-DevKitC-1-N8R8、WROOM-1-N8R8、8 MB + 8 MB。",
+    "evidence": "stage/hardware-origin.json"
+  },
+  "replay": {
+    "cwd": "冻结提交的独立干净检出。外部原始工件和先前交叉编译环境须另行提供。",
+    "environment": [
+      "source ../esp/environment",
+      "source ../qa-artifacts/environment",
+      "export PYTHONPATH=\"$PWD/host/src\" PYTHONDONTWRITEBYTECODE=1",
+      "d=\"<isolated writable copy of review scripts>\"",
+      "export TMPDIR=\"$d\"",
+      "s=\"$d/stage\""
+    ],
+    "prerequisites": "在独立副本运行，保留原始检查包。SDK 注册从 sdk/build/sdk-registry-v3 复制到 stage/registry。接入同一候选的受控 SDK、缓存、原始生成目录、专项日志和两套工具。执行命令只作定位，命令的标准输出、错误及证据文件分别留存。校验器中的相对路径按同级目录解析。",
+    "negative_control": "product_source_check.py 对 f20c44b 预期返回 1，对通过当前源码核查但未带矩阵的完整包返回 2。",
+    "command_sets": {
+      "source": [
+        "python3 engineering/quality/check_architecture.py",
+        "python3 host/packaging/xplat_dist.py",
+        "python3 engineering/governance/governance.py status",
+        "python3 engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\"",
+        "python3 \"$d/sdk_review.py\" ../managed-v2/current ../esp",
+        "python3 \"$d/manifest_shapes.py\" ../managed-proof",
+        "python3 \"$d/managed_extra.py\" ../managed-proof",
+        "python3 \"$d/transitive.py\" ../lcd-app ../managed-proof ../esp",
+        "python3 \"$d/firmware_spi.py\" ../managed-v2/current",
+        "python3 \"$d/frontdoor_review.py\" ../managed-v2/current ../esp 4a91357",
+        "python3 \"$d/export_configure.py\" ../esp",
+        "python3 \"$d/delivery_checks.py\" ../managed-proof/deps ../lcd-app/deps2 ../managed-v2/current",
+        "python3 \"$d/product_source_check.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --archive ../robot-six/esp-robot-gateway-0.6.0.zip --sha256 ac4db6b05e230a9de445e472c3264de32f6c8be4f72c25d2d595af42a009186e --control-revision f20c44be74792fb693747d2dd019da0b2148f856"
+      ],
+      "earlier_tests": [
+        "python3 -m unittest -v tests.qualification.test_esp_delivery tests.qualification.test_release_sbom tests.host.test_idf_components tests.host.test_flash_layout tests.host.test_idf_station tests.device.test_robot_gateway tests.device.test_esp_services tests.system.test_esp_robot_gateway tests.integration.test_composition_build.CompositionBuildTests.test_current_test_binds_project_attempt_and_live_inputs tests.integration.test_composition_build.CompositionBuildTests.test_concurrent_package_and_failed_execution_preserve_complete_generation",
+        "python3 -m unittest -v tests.host.test_sdk_registry tests.device.test_native_backend tests.device.test_esp_qemu tests.device.test_esp_idf tests.device.test_idf_console tests.device.test_matrix tests.host.test_engine_ir tests.device.test_hardware_composition tests.device.test_esp_hardware tests.device.test_idf_instances tests.device.test_connectivity tests.host.test_native_python_inputs tests.device.test_fixture_ownership tests.qualification.test_architecture_contract tests.qualification.test_docs tests.device.test_esp_onboard"
+      ],
+      "product": [
+        "python3 \"$d/product_source_check.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --archive ../robot-six/esp-robot-gateway-0.6.0.zip --sha256 ac4db6b05e230a9de445e472c3264de32f6c8be4f72c25d2d595af42a009186e --control-revision f20c44be74792fb693747d2dd019da0b2148f856",
+        "python3 \"$d/product_source_check.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --archive ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip --sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811",
+        "python3 \"$d/product_completion.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811 --product ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip --first ../qa-esp-final --second ../second-final --qr ../managed-proof/deps --touch ../lcd-app/deps2 --sdk ../v06-final-idf/xplat-idf-sdk-0.6.0.zip",
+        "python3 \"$d/export_configure.py\" ../esp ../v06-final-idf/xplat-idf-sdk-0.6.0.zip",
+        "python3 \"$d/check_native_consumer.py\" ../v06-final-idf/xplat-idf-sdk-0.6.0.zip bf1e64c91896e807acc395e51605c02c1285c006023508f0292ad59a67d7a9d2 4a913579b24ca08a1663abb23e5df4807a7373dd",
+        "python3 \"$d/spdx_sample_check.py\" ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip ../v06-final-idf/xplat-idf-sdk-0.6.0.zip ../managed-proof/deps ../lcd-app/deps2"
+      ],
+      "baseline": [
+        "git diff --stat 86f0634 c236e09",
+        "git diff --stat c236e09 HEAD",
+        "git diff --name-only 35f6d02 HEAD",
+        "python3 engineering/quality/check_architecture.py",
+        "python3 host/packaging/xplat_dist.py"
+      ],
+      "governance": [
+        "python3 engineering/governance/governance.py validate"
+      ],
+      "sdk": [
+        "for n in zephyr@4.2.0 esp-idf@5.4.2 esp-idf@5.5.6; do XPLAT_SDK_HOME=\"$s/registry\" PIP_NO_INDEX=1 python3 xplat.py sdk inspect \"$n\" > \"$s/$n.current.json\"; done",
+        "python3 \"$s/sdk_stage_current.py\" ..",
+        "python3 \"$d/sdk_review.py\" ../managed-v2/current ../esp"
+      ],
+      "hardware": [
+        "python3 engineering/quality/check_esp_hardware.py --idf \"$IDF_PATH\"",
+        "git -C ../hardware/build/research/devkits show 927ed7ee662606f8bcbc340998b3579629aa10d0:docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst",
+        "git -C ../hardware/build/research/devkits show 927ed7ee662606f8bcbc340998b3579629aa10d0:docs/en/esp32-s3-devkitc-1/ordering-info.inc"
+      ],
+      "matrix": [
+        "python3 \"$d/product_completion.py\" --revision 4a913579b24ca08a1663abb23e5df4807a7373dd --tree 21b79cc33d267e19197c03dd0291777a32a28175 --sha256 651037a245649d1ca0a5da775928fe81ea6cbc42798e8914578d683b2c445811 --product ../product-out/frozen-4a913579b24c/verified/esp-robot-gateway-0.6.0.zip --first ../qa-esp-final --second ../second-final --qr ../managed-proof/deps --touch ../lcd-app/deps2 --sdk ../v06-final-idf/xplat-idf-sdk-0.6.0.zip",
+        "for m in qa-esp-final second-final; do python3 products/esp-robot-gateway/tests/shared.py ../$m/*/current; done",
+        "python3 \"$s/family_managed.py\" .."
+      ],
+      "components": [
+        "python3 \"$s/managed_review.py\" ../managed-proof",
+        "python3 \"$s/identity_current.py\" ../managed-v2/current ../esp",
+        "python3 \"$d/manifest_shapes.py\" ../managed-proof",
+        "python3 \"$d/managed_extra.py\" ../managed-proof",
+        "python3 \"$d/transitive.py\" ../lcd-app ../managed-proof ../esp",
+        "python3 \"$s/family_managed.py\" .."
+      ],
+      "devices": [
+        "python3 \"$s/device_stage.py\" ../device-report.json"
+      ],
+      "network": [
+        "\"$XPLAT_NATIVE_PYTHON\" products/esp-robot-gateway/tests/nvs.py --evidence ../qa-esp-final/esp32s3-idf55/current --qemu qemu-system-xtensa --rom ../esp/qemu-xtensa/share/qemu/esp32s3_rev0_rom.bin --generator \"$IDF_PATH/components/nvs_flash/nvs_partition_generator/nvs_partition_gen.py\"",
+        "python3 products/esp-robot-gateway/tests/uart.py --machine esp32s3 --evidence ../qa-esp-final/esp32s3-idf55/current --peer ../product-out/frozen-4a913579b24c/host-checks/product/configurations/15a177b65da3fe01916b473fc29c71d8e9b1d4876b5812d4d7061bb61437efa4/peer/current --qemu qemu-system-xtensa --rom ../esp/qemu-xtensa/share/qemu/esp32s3_rev0_rom.bin",
+        "python3 \"$s/gateway_stage.py\" ../product-out/frozen-4a913579b24c/gateway-internal-evidence.zip 1b6b8197731b4d7ddf794984c1a4e8f675f330a00cef9043dc5a65554468536a"
+      ],
+      "firmware": [
+        "python3 \"$s/firmware_review.py\" ../managed-v2/current ../esp",
+        "python3 \"$s/resource_current.py\" ../managed-v2/current ../esp",
+        "python3 \"$d/firmware_spi.py\" ../managed-v2/current",
+        "for v in 55 54; do python3 examples/native/esp32s3-ota/check.py ../device/build/device-check/ota${v}final --qemu qemu-system-xtensa --records \"$s/ota$v\"; done",
+        "python3 \"$s/compare_ota.py\""
+      ],
+      "installed": [
+        "python3 \"$s/installed_review.py\" ../qa-artifacts/candidate/4a913579b24ca08a1663abb23e5df4807a7373dd/first e3afdd11fdbcffc7cb3d6b79d99f824da6d1be8d9fdcfe83069eaac23f82ced1"
+      ],
+      "station": [
+        "python3 \"$s/identity_current.py\" ../managed-v2/current ../esp",
+        "python3 \"$d/frontdoor_review.py\" ../managed-v2/current ../esp 4a91357"
+      ],
+      "repeat": [
+        "python3 \"$s/repeat_check.py\" .."
+      ],
+      "renode": [
+        "python3 -m unittest -v tests.device.test_sdk_extensions.StreamTransferTests.test_freertos_renode_delivers_the_same_records"
+      ]
+    },
+    "scripts_and_logs_root": "4a91357/",
+    "archive": "stage-replay.zip",
+    "archive_sha256": "d12d3b308b45143e295c05da46ee0c4f8afa3e4c7df50c7b616bec0e1898c7af",
+    "members_sha256": {
+      "35f6d02/architecture.log": "20a56b4c9ad5336bfd88db599ae08115832a81f226e6a4abc1b66374b6d74692",
+      "35f6d02/assemble.py": "98a891e7fbe33cbacf7a91dc971b8f492aae4ada4eae96fd101c0e931b0ae8e4",
+      "35f6d02/candidate.log": "e229543b457388f9041e1945d251ee727aa863a91c2d937635f93eb8fee9ff13",
+      "35f6d02/cmake-lcd-control.log": "baf374fb8df803a3464cad48ed86e7b32c099606b1e2d60966f3068764698723",
+      "35f6d02/cmake-lcd-public-edge-drift.log": "ed9dd91817bea9306943d729e06850f3bb393da7c9df3649d12b72fe82f61d38",
+      "35f6d02/cmake-qr-spurious-combined-claim.log": "7c3040065278abb67b039d0e93cab050a572615ee646c54b58ef257ee5a9c7ff",
+      "35f6d02/cmake_review.py": "d8cbac7c60420b1070ccc10203a6101e13986aff27390d18ba2311c469690d2b",
+      "35f6d02/compliance.log": "1587c5e849417ae0fe35adab65c83e306d0de843daf77c80f42935896b124d3b",
+      "35f6d02/consumer.json": "fc5d2dbd603ea1d350ff94962f61ad73197761b70cc4a8fdf5e4991e84adbcc5",
+      "35f6d02/consumer.py": "5f3f5655f30f06c959ea53417d6c6037c872f22213877d9b7f384af9b8d89d44",
+      "35f6d02/external-cmake.log": "11d914856cf4bc48bd061a9143efff3b091c391b28bb735aea55536913d1bcca",
+      "35f6d02/firmware_review.json": "5eccb31416149cc3da7be21e845fac10375a84663909cc3bfe875351d2a2002e",
+      "35f6d02/firmware_review.py": "c4a91278010cf2e54485f85b050e3873cba77f8dcd09cd5f528f2a3a0f7a54bc",
+      "35f6d02/firmware_spi.json": "b68398497b6e3343d78c0060cd873c2ac7863b31394dfc6d210c30ec0506b855",
+      "35f6d02/firmware_spi.py": "5a3da1e80301dd1f10f4326f82be1a4998f7095ea0c6fbfd07a3edb3a8d4defe",
+      "35f6d02/frontdoor_review.json": "c8ed4f3e49b1f024d2e7dbfb230f49ce3f924e04ea1bef9fce6b6410444031ac",
+      "35f6d02/frontdoor_review.py": "b51841f9797e22bc860f2b9102a9e157ab72844ab96b659619eb693a5c6067b9",
+      "35f6d02/gates.log": "d1557ce064c8a7aa666cadd69c6af1a6a4fc1cade740047fb9e85a50cf889518",
+      "35f6d02/governance.log": "f8f4cff8c403a505ea8955b3451fb86d408dbb1aa6958a98f46fb3d9bc7c52db",
+      "35f6d02/hardware-facts.log": "62b32ceddc5d24d1f98537f9b72edeefbcc2e2eec8f2df8b4615c1fc314a0b73",
+      "35f6d02/hardware.log": "8b66b9493d6e4f7fc0c21db05e3d849aad9df68d073119bd9b364cb523363215",
+      "35f6d02/identity_current.json": "04353891bbf14bb7c9dc3a1921419424fa9277d649c450e54d72bac40fa2afb5",
+      "35f6d02/identity_current.py": "16029e23530709d12a7ea94b327db9d9ec87e0f2b71e7d1702e180197d262840",
+      "35f6d02/independent-review.json": "bbe690f09b1431dae4a7f48dcc57099a4b057cc088102d458c14bfe2fb403273",
+      "35f6d02/managed_extra.json": "2db491fe5f1f05c61380f1a112e678fbf2bd4186aca7d892998557917f38af47",
+      "35f6d02/managed_extra.py": "b4ad57c67d869957f6bb9c177cf3e8bba399be2a3441368609bd96f5647cd7b6",
+      "35f6d02/managed_review.json": "999ed4fd389d98c601663d425e80080cb8afb70a8b470f54be1645919c483903",
+      "35f6d02/managed_review.py": "cf020ea2d279d9c01698644df5a35990c8c71ba0844a3fd8883f5824a07985c3",
+      "35f6d02/manifest-shapes.json": "71a01f599037a9c2e83d3c99c1116234fad9ed13347d71bb9d8ffaf5a4f10d96",
+      "35f6d02/manifest_shapes.py": "56fc6cc08f20b29781bdcad62fcd098e06f581d5d57064d6605ddc4e710d66d4",
+      "35f6d02/onboard.log": "97b3ef45915d0f32683b3540ac84fb50fc686b01435de375ee94af7573fb696a",
+      "35f6d02/production.log": "d1557ce064c8a7aa666cadd69c6af1a6a4fc1cade740047fb9e85a50cf889518",
+      "35f6d02/resource_current.json": "d1635b420f83fc3551cf34fcc7fdd0e773b3acfbc34b6a9e2df6136b6ddd0fc6",
+      "35f6d02/resource_current.py": "9f4cf68505f28bebc0b4c102d5a4e0eed3053f868b6ea6328a7f8224c5109b69",
+      "35f6d02/resource_review.json": "82342ab2e931aa0ae44f232347964e96182a2ac9f65a5125bd5fbf67dd63130b",
+      "35f6d02/resource_review.py": "b8094bed3e3ed9ab48e006b6874742e78d25ba28c2d1b08bad5b80b2c7bad214",
+      "35f6d02/review-commands.log": "b6d173bef6d1ccdab714be5135a841fedb1ce9d8dd5b6eb362cdbdc2c9292ce4",
+      "35f6d02/sdk-list.log": "99db6b107ea97bbb1c20457176b45fd1df697e450b6125dafea295aa64422872",
+      "35f6d02/sdk_review.json": "64e10ca373754f821cd7015602d3bd56250bc93e16f4b47954cefd7849ef82af",
+      "35f6d02/sdk_review.py": "bc902f5cd4b6b835482d11cf6282f27c66f64639ab30b3db6dd40909059ecb39",
+      "35f6d02/station-tests.log": "70e9271b67545cd3b00a833fb9cfad7dfa550d0bc3677123f7d039500451de0c",
+      "35f6d02/system-review.log": "2c5463762f574b4a563e7bc0cfb2790df959adbd0ede6530ea95b0b989e73628",
+      "35f6d02/targeted-tests.log": "99d884c762cd15c951a35b868e7ee16406bd8485f9e8110affcbd3d87ebd2f4c",
+      "35f6d02/targets.log": "cd3beed53f6ce6d33de4a0f66e6fb2e93a2e5c478a50542e84126d5dd234e010",
+      "35f6d02/transitive-progress.json": "ce8c0d6bf7bf639f8775df7a229a399c0d1967c4a3c11d981cddfc05f5a0e084",
+      "35f6d02/transitive.err": "31d94aeb7d6ddbfe2a4aa9bf45ed1a0d2eb582a8dca73be73a937f1cb8a0e717",
+      "35f6d02/transitive.json": "829dd6aee108cbe62b21c8d203591eb2a1fc68ec5dbb82ca5aff1c5b7dcb5f93",
+      "35f6d02/transitive.py": "3c9e4b976953aea30d500df028daf91ef029500bbac70a171ff68180d692292e",
+      "35f6d02/validation.log": "2990ace82a760ec408c7b3977f2214c034c06e46d68a0f866482b55e3b91623c",
+      "35f6d02/vendor_control.json": "2c01ac4704925ad80e916ae4e204145156a69fdb8366740ab42494fcc245ba0c",
+      "35f6d02/vendor_control.py": "93b95c32df12f82e823ffc5f02f59eeeae2bf1940d02af190c4b785c0a01290b",
+      "4a91357/actual-sdk-consumer.err": "54557a2fe73c170ce10cd01cb27ce9d42f6d150fb251e72003db0007de9fa0b2",
+      "4a91357/actual-sdk-consumer.json": "fe3110fdf381b3ad697e5a385b77da4f362e64b3281b9dc7c2f75e438a3d1799",
+      "4a91357/architecture.log": "5f11186504707bf344a724de2cddf5e304da9d07c352cb26094e0551ef9e00fe",
+      "4a91357/check_native_consumer.py": "cb3709f58ef6f6a0f7678a0745b666a69817d15d94f5715152c619b425cdf306",
+      "4a91357/cmake-lcd-control.log": "fba2909b7274a295fc156a02b6bdf0b3e8404f90c250d33f1cdfeec91bcdaa4a",
+      "4a91357/cmake-lcd-public-edge-drift.log": "fec1727a72baad4aae472b6a80487bc18004ddd7269f37479c4212c6a27bd7e5",
+      "4a91357/cmake-qr-spurious-combined-claim.log": "5a4530df5797c5da59742d38f3c7d6c1b96945ee9291647d60bc17d6b24e67a9",
+      "4a91357/collect_source_review.py": "340a64f88926a7f7ed4c0fa0cb5f6c0689ffa22222f218da7242c0e4bb25ab88",
+      "4a91357/delivered-export-configure.json": "25ba0c22241453f53967fa6e708bffe8f967b86358d3c1983bec5ae37d6795d5",
+      "4a91357/delivered-sdk-cmake.log": "96e78310b1742ad4421ecc44c5dbfd82ffbdd65742037ba79f6af3bfde7912b3",
+      "4a91357/delivery-checks.json": "fbdf7deb294da27b06df31b665abb765dc5bd5daae3f4ab6c3fd722bc1640028",
+      "4a91357/delivery_checks.py": "d963a47e5667d29ac260cb4a6a79afe88a3f86e180f1a7273472f73f14f37263",
+      "4a91357/export-configure.json": "5b0daeb4e69d23c37fad22b48cee37fcded420db0851720c2072809dbeeb52b1",
+      "4a91357/export_configure.py": "e6fae537bf39125bbfd03f353c489c83b64640544b87a7ba844bfccdca7ae320",
+      "4a91357/firmware-spi.json": "b68398497b6e3343d78c0060cd873c2ac7863b31394dfc6d210c30ec0506b855",
+      "4a91357/firmware_spi.py": "5a3da1e80301dd1f10f4326f82be1a4998f7095ea0c6fbfd07a3edb3a8d4defe",
+      "4a91357/frontdoor.json": "323fd45ee0fa492b36f3537359e68355fb7f91269c2a9952903e8b5c15a56806",
+      "4a91357/frontdoor_review.py": "b51841f9797e22bc860f2b9102a9e157ab72844ab96b659619eb693a5c6067b9",
+      "4a91357/frozen-source-review.json": "2a39e5af50b661948251a35afb2f1613c38f3bf7606297183f941ebc35c182ee",
+      "4a91357/governance.log": "315bdbebd98c5a753d94e134a089d785880b766a46f6534a18d22738501b4fea",
+      "4a91357/hardware-facts.log": "62b32ceddc5d24d1f98537f9b72edeefbcc2e2eec8f2df8b4615c1fc314a0b73",
+      "4a91357/historical-rejected.json": "110608ebad7098d7df63ceda7948093d33ff6ae63e1cfeb17f73f61a33033966",
+      "4a91357/independent-product-review.json": "c91a7b6797e4a244a7f264482e2d1e06affdddef5d86e11b360984a8f8e8eda4",
+      "4a91357/independent_delivery.py": "84e09d438a98e1c85dd1d4675a77966851ff565398b2b92d137d2290d1d94bdb",
+      "4a91357/interim_product.py": "65457dc4802c8a637e5efbc3bad1f9dca0e678e001e582e4bca447f74e80ab1a",
+      "4a91357/managed-extra.json": "2db491fe5f1f05c61380f1a112e678fbf2bd4186aca7d892998557917f38af47",
+      "4a91357/managed_extra.py": "b4ad57c67d869957f6bb9c177cf3e8bba399be2a3441368609bd96f5647cd7b6",
+      "4a91357/manifest-shapes.json": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1",
+      "4a91357/manifest_shapes.py": "56fc6cc08f20b29781bdcad62fcd098e06f581d5d57064d6605ddc4e710d66d4",
+      "4a91357/packaging.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "4a91357/product-check-1.json": "63cd446f64a152485b972620644156da2e65bb5d1ad0c36ccae4343000f737e0",
+      "4a91357/product-check-2.json": "9fe5315bf325806daa1e350a47d36b4f5fb03647ec740167ec60e1ef73c487f2",
+      "4a91357/product-completion.json": "2785131a1b651d4c2f8b7c0b88f87f3821cf2788c60085572109ea892320c206",
+      "4a91357/product-frozen-source-only.json": "95c41187bbfb308590768ec4cfaf5f2fbb92058de4494ac1ecbd5189e48a2f40",
+      "4a91357/product-report.py": "3b63306a0c0dbe07c5f997d8427965c71a1a71d0eb3b435ebe329cc13e3f5789",
+      "4a91357/product-validation.log": "e31ffa8072f8d24d220ba8a5aeea997d9857f3e13de9a1318f119f633d1d09d8",
+      "4a91357/product_completion.py": "8c198f4829b8daaac253b2b4b77485b8e8b07ada0d830c80e6a28b19f51b85be",
+      "4a91357/product_source_check.py": "6f98f806789e6e778a382cc034dd0f0a30d749d90576dadbc7e477b3827087ed",
+      "4a91357/remainder-tests.log": "3c6b8a7a82341a8880ce1646a6fc0f7e379123d38680e124ef4e1b4ae77623d0",
+      "4a91357/sdk-cmake.log": "7662198117e52d18b01748b502537bbd6ca001b55cf3a7aa3472d8c6f992eb12",
+      "4a91357/sdk-review.json": "64e10ca373754f821cd7015602d3bd56250bc93e16f4b47954cefd7849ef82af",
+      "4a91357/sdk_review.py": "bc902f5cd4b6b835482d11cf6282f27c66f64639ab30b3db6dd40909059ecb39",
+      "4a91357/spdx-sample.json": "3038db3f32465b374e72f424b553a48810637f94eeb3cefe45c7e52ad5864df9",
+      "4a91357/spdx_sample_check.py": "d8d9ccffbed3e75df014408d34fc6b905f1e427a8217c3732bec5e77b19dd51b",
+      "4a91357/stage/collect_stage.py": "00cdca23620d8cad9482cf32980e31ed157e7609638aed09d4671d06879978f6",
+      "4a91357/stage/compare_ota.py": "d1d21bfbcfc2712f02ab1a300f2ada8a2cf53122a27acc5b6001a09ccf0ad0cb",
+      "4a91357/stage/delta.log": "c9c733fb85dde36e2c0325e016099014bbac2a526d01f4f743319b6e2a78db7d",
+      "4a91357/stage/device-stage.err": "9ae44679651338451ad65c44675dda7be7273b1e2f0633b26abbd7bd68b7d016",
+      "4a91357/stage/device-stage.json": "c6f1e76651ce62ab19f34ed95497e97b0313fe8028535ae06333f299e7a911f8",
+      "4a91357/stage/device_stage.py": "79439cc80477282678326a7b66307142605539af8ca4ddc12ee18bd8f04645dc",
+      "4a91357/stage/esp-idf@5.4.2.current.json": "1ebc236f34251c6966d3c764085ddb06e258d7e3649dbc2b6ec894367720c546",
+      "4a91357/stage/esp-idf@5.5.6.current.json": "433c5101ac296f93b8314beac4b2637486ccbc4fb3b5d88e1762d6067b004c01",
+      "4a91357/stage/family-progress.json": "3bf8bf5cb63208ce1b4d05dc3861e26fe81608b0d3928a1f3603734ee51912df",
+      "4a91357/stage/family_managed.py": "f6076750641e3793329dbe27b3a17e42dd5a2b331bd53c0deaa8e4c6f0c1d2cb",
+      "4a91357/stage/firmware_review.json": "5eccb31416149cc3da7be21e845fac10375a84663909cc3bfe875351d2a2002e",
+      "4a91357/stage/firmware_review.py": "c4a91278010cf2e54485f85b050e3873cba77f8dcd09cd5f528f2a3a0f7a54bc",
+      "4a91357/stage/gateway-stage.json": "c4a9f00b24c6d2020bfb78e4672f4f08820ec140053dcdfbdee3f1c20f0696c4",
+      "4a91357/stage/gateway_stage.py": "e5b09803b5e256aa4b214f0d58f43bc9b02c00e31d125ea465af2340518a1438",
+      "4a91357/stage/governance-validation.json": "487564393a67a81b742871fd5aea4d433b09af68bf52f620bcad7dea2f45ad0d",
+      "4a91357/stage/hardware-origin.json": "d39f8cd127ed34e84a5b9de41db86d19cbd35dd6de76a644905765a924bf6497",
+      "4a91357/stage/identity_current.json": "b0ddd5309fa3f77aabff43f6bdab17d049dbe8482450605d5468872b3d2d4932",
+      "4a91357/stage/identity_current.py": "16029e23530709d12a7ea94b327db9d9ec87e0f2b71e7d1702e180197d262840",
+      "4a91357/stage/installed.json": "04eca425973dacf358da732bbbbaf4f3da4a8c6f7a2dd228da8bfe4a3767af13",
+      "4a91357/stage/installed_review.py": "62bb7bee61af8975310ca51e034efbd2421c13b9c065ab2065a67e401217f452",
+      "4a91357/stage/managed_review.json": "999ed4fd389d98c601663d425e80080cb8afb70a8b470f54be1645919c483903",
+      "4a91357/stage/managed_review.py": "cf020ea2d279d9c01698644df5a35990c8c71ba0844a3fd8883f5824a07985c3",
+      "4a91357/stage/matrix-progress.json": "571533cc646daaf3b64bac71d5d20cb32899ebd1b66819829a5b802b17eb5b8c",
+      "4a91357/stage/model-status.log": "a6e6677a435e2efa95e5430f0fdbae3b349b40a3b34eb480f87b10243de16815",
+      "4a91357/stage/nvs.json": "b6fc5d7e9e8cffab8571158314d07c2b1e2935ef03c8355b0a9e071312ca9718",
+      "4a91357/stage/ota-replay.json": "d5b28f39765dd2d13a0f4a522c7e203e56527e089335ebccad4ce90a856032c1",
+      "4a91357/stage/ota-status.log": "7fde39bb2fabf848d38eb5ec659411dbd4284479b2d08865883fec30154f94dd",
+      "4a91357/stage/ota54.log": "6ad8d13e149281f6a153574325b67220896bf29242f90a4b8440b05af8c43400",
+      "4a91357/stage/ota54/cold-uart0.log": "988546fb3c33ca81fc3b0cb7a5f499a08bfd50eefc93aa2f2d8e92c528b038e3",
+      "4a91357/stage/ota54/evidence.json": "ab55ea9dbc1e9d1bcb969a36ba41c3e568366c3d9e5b11b1c8b1143ffa2844bb",
+      "4a91357/stage/ota54/recovery-uart0.log": "03832fc53abc31cf3aca05408ae7ee1fa7698f0b5e2f66b90d2f3aa9ac6828c0",
+      "4a91357/stage/ota54/trial-uart0.log": "a1ec585bce16b046ce82efa8f7ddf800c63a4ad24defbf5f60540e721a46877d",
+      "4a91357/stage/ota54/update-uart0.log": "20d0649dee11cd4939cd7c75696e50fa3e835b9405b71df5ef0552186cd8e647",
+      "4a91357/stage/ota55.log": "5bbbd276a5cdf04ca87b55d3d021f983a25664522df72cc28c73fe528f2bf5ef",
+      "4a91357/stage/ota55/cold-uart0.log": "cce5e5bd07a76ed4a03da0d332034f8ff4690f8f9656413e2b49d233fc9fa9fa",
+      "4a91357/stage/ota55/evidence.json": "22a0852f6600c674d7f600dc541754f42c8054999a6c991ed9a3b5b2aad2961c",
+      "4a91357/stage/ota55/recovery-uart0.log": "f2b5a5e52af860889360956c0ee20737c98fbb7c1de81cf39028bc0c28834dea",
+      "4a91357/stage/ota55/trial-uart0.log": "f3f7878a3c385d65c96724bf9f53a76e4cf1f10f7385def4c1ce9aa0d9acad7a",
+      "4a91357/stage/ota55/update-uart0.log": "82a8d56323be6613dc0de224d0790e4662d3e6331b8ad933106b7f33081afc86",
+      "4a91357/stage/renode-env.log": "444f8a76bc68d764739e399ea4cbebfdcbd6d55938b1eb35d0184a10fd2bdda9",
+      "4a91357/stage/renode.log": "eaa4757bd8fb02f4b1987222bc3f13329e8957ca8d06a35c61dd268c528ff2bb",
+      "4a91357/stage/repeat.json": "9d643fd1c866074c795a42e2ee26d258cc4308f94b310af05bce306355fe37b8",
+      "4a91357/stage/repeat_check.py": "af1d8ef26bc62a6117953ed4c9bcded5b374d6e91b67e96e71324973a83f539e",
+      "4a91357/stage/resource_current.json": "d1635b420f83fc3551cf34fcc7fdd0e773b3acfbc34b6a9e2df6136b6ddd0fc6",
+      "4a91357/stage/resource_current.py": "9f4cf68505f28bebc0b4c102d5a4e0eed3053f868b6ea6328a7f8224c5109b69",
+      "4a91357/stage/sdk-stage-current.json": "7a3d4392dc2eb8f85ca1aa67ac275c668c24b4f6980612adbee22a239fe89bd4",
+      "4a91357/stage/sdk-stage-current.log": "2dc33355ca768a198d5850604ef90cf5b6dd242ddfa118ea3b089d299122887e",
+      "4a91357/stage/sdk-status.log": "28c38c9f72cf63cd3772850a38c8d65db07caa2935ba5b23bd6e2593bc193567",
+      "4a91357/stage/sdk_stage_current.py": "d529fc9d18ac9230bd50a1b8043bd26914ab2df8e8f1d47d8f850fdb332479a6",
+      "4a91357/stage/shared-qa-esp-final.json": "c278b706073fcf43f58cf33a192cdb76b1fcda4d3547c781cb692a6aed78e7fc",
+      "4a91357/stage/shared-second-final.json": "c278b706073fcf43f58cf33a192cdb76b1fcda4d3547c781cb692a6aed78e7fc",
+      "4a91357/stage/uart.log": "064dedca1b5003ac789971f5affbb6d3778b163ab359e99d931e7cd33ec4ff1e",
+      "4a91357/stage/zephyr@4.2.0.current.json": "bb2a47bf1fdbfc60acfaaf59608f8ab18fc0095b3d2e111a2d3e3cee40044c44",
+      "4a91357/station-tests.log": "e5efdbaebf293794c16809b9c1a663720ae47387848ea940068b110b40cfd275",
+      "4a91357/targeted-tests.log": "83717ea71c7d700439fe366be50639da49db386092ace1c234d29a5370045304",
+      "4a91357/transitive.err": "31d94aeb7d6ddbfe2a4aa9bf45ed1a0d2eb582a8dca73be73a937f1cb8a0e717",
+      "4a91357/transitive.json": "5225e467212556bf026cef6416d72f4f622ce68b4f9ae70290b3f64f05bbe131",
+      "4a91357/transitive.py": "3c9e4b976953aea30d500df028daf91ef029500bbac70a171ff68180d692292e",
+      "4a91357/validation.log": "e4fb5f989a072c16cbe72d4a2fc2bbc0e3ee4e7507780166ddafec37140b7d1b"
+    }
+  },
+  "source_sha256": {
+    "docs/decisions/0012-native-sdk-integration.md": "3c173e4edb60231ce9cf3cfb49b984f04d00956ddfd005c26d561789d9663adb",
+    "docs/guides/esp-hardware.md": "75bee2bdf7aa2295607a6e3aaac3f9314b802839e2db49a18326557eade77843",
+    "docs/releases/0.6.0.md": "5ba03368653ce87e923ed18d31de2c67ec2f2dc89c6c68bb573b9b7c383b214c",
+    "engineering/ci/ci/prepare-idf55.py": "b2071e0404ae7346400413a12992aba23a8d7c40fd8b3558f42c7ced51737d98",
+    "engineering/governance/governance.py": "2070066ce7692348d87e1e9c7225680a28a080c005fccdc46e62ad2a6dc62d7e",
+    "engineering/governance/iteration.json": "d8f5758f724b4c15b0cd9241d9658919e5932d70d9807cea64da74111c1b03b0",
+    "engineering/quality/check_architecture.py": "164af3bd8b4944cb89df6996471a900db48f1698cdc284624f6830dc6f940d6c",
+    "engineering/quality/check_esp_hardware.py": "a238153bc8a32a1dc720061124a37a0e849b71664c1312c9c2d08216ae09c645",
+    "engineering/records/v0.6.0/baseline.json": "a8df4040c50c5c73d775e99c90661131b5df52234c7c7b4e3c510382218c4c0f",
+    "engineering/records/v0.6.0/engineering-checks.json": "a5a3d280cd5b4c6b473137888b42e81050b0956cd87b728b9edc593ec6f55cce",
+    "engineering/records/v0.6.0/interim-retest.json": "12742234a15a706c6aa6191707c70355f4d93f902fc8cef740275b851158e024",
+    "engineering/records/v0.6.0/interim-review.json": "2b7f71727e1220df126e0bbc4a5a796546b961e52b482808d1a68802eddb47de",
+    "engineering/records/v0.6.0/m0-checks.json": "3259954f83edece32db2f080a0228c6daf44710bfdfdb2f0eb4577e6e63cc402",
+    "engineering/records/v0.6.0/m0-review.json": "243f44e909f185ccf98a5c2c3aa0168387fe4581556f349bbc0c43a153a12b8c",
+    "engineering/records/v0.6.0/manifest-shapes.json": "501e7c62cc688ab36271f7ec394669e49d2b7de48f9e29922189ab8e5c33f4f1",
+    "engineering/records/v0.6.0/traceability.json": "51b36a149d633e0ad4822391311ee36fa168a4841e26dc576af7b15018c6f9b1",
+    "engineering/release/esp_delivery.py": "061ef55eef2352d73a0692b07b210f305dee5380ecf3ebd1663a3216a4a4ae37",
+    "engineering/release/esp_matrix.py": "f58eaa933359627f23ec4230fedc136c51ab9b79b8370b78b13b14fe6ce971d5",
+    "examples/native/esp-family/main/frame.cpp": "34af524d65e6bad6cb1d27828f73efa9d7bc32bb285afc7e726ff7b42f91ab1d",
+    "examples/native/esp32s3-ota/check.py": "c02a5f298c2f42cce3faa5f894ac5d2935c4575f22ffef85b3b6f0e63299be64",
+    "examples/native/esp32s3-ota/main/main.c": "1ff7f02a199ce73f5e2419727679ba07d882e4dfdd11acf4bb7019ce83c714ae",
+    "examples/native/managed-qr/project.json": "61cac09596d5140bda22496f63acf284022598ccf2645bd9cba40d97afa09831",
+    "examples/native/managed-touch/project.json": "f42bb73aad63c974e39f226562b5d94c53fa6cb595795bae4b0df4096583cfa2",
+    "host/src/xplat_engine/backends/inputs.py": "6d0b2ebfe462c8b0cc223e01d497d1569dc5ac3dc4840c978e60c82f5f1c1cfc",
+    "host/src/xplat_engine/backends/native/components.py": "50c0a9153ec3f52ea7312e4ecab1bedfaff9926ca5e5e0473619888d434ab163",
+    "host/src/xplat_engine/backends/native/configuration.py": "c7d30aed17fdc7ccbf402ac730de0e7341bc4bcdb1370b48872ec003c14ec361",
+    "host/src/xplat_engine/backends/native/firmware.py": "6717ce9cc8becc880835fd614091f585de1198a096b002a7e7f8844e0b77e262",
+    "host/src/xplat_engine/backends/native/input_audit.py": "c4ce3335eac425bcdb4d55e91092ed2a794124c365ed71a604d912e0f3c2ce66",
+    "host/src/xplat_engine/backends/native/toolchain.py": "dec47de32ae8039d1a5e645425240bf14f46b4ef037581a523da2bf2204d97f2",
+    "host/src/xplat_engine/build/idf.py": "eeb42169c240b4c6d9b14896fb9cee8c233937f9f24370190027848d7f1d4779",
+    "host/src/xplat_engine/build/station.py": "870ebcbb08d464a146249e1ed6e7042e36f6364fec3c4897d7d300a6291e490d",
+    "host/src/xplat_engine/catalog/hardware.py": "db5ba761f135a999b9a9fe6441c9df1e0034061a5a6ed82e8f5d3fa7b621d45a",
+    "host/src/xplat_engine/catalog/pinmux.py": "01ecb303eaa011205db82332706362e450a5bf728c5f3c6f111a6c55e2c418d7",
+    "host/src/xplat_engine/cli/station.py": "00f92859ec653880d4598de4e1a85d2dc9fc9be09066e0547a63b44baf4ba8e0",
+    "host/src/xplat_engine/model/flash.py": "13bddd30bad635b3d05ce8a9710b92fc4e2fb07608596140f75e7211e0fd2eb6",
+    "host/src/xplat_engine/model/idf.py": "efed5f11fd3f03772e50cf5fb6817aa9fa1be346ddbf7fd48a8a898204426dd4",
+    "host/src/xplat_engine/model/manifest.py": "553ed8b11d000e74115dcd6db603d50d9fcc732d5c95ec4ed93098a2bacc343a",
+    "host/src/xplat_engine/model/native_sdk.py": "3513e5d25a5bac6ea516c03c5cb24ff31a1b000d2dcd89996c10d07568000c30",
+    "host/src/xplat_engine/resolver/__init__.py": "f45bc5b98e35f3f8d48eb6ac2b6a0c9acb3e7d6ad227fd521c43c55345ae0b31",
+    "host/src/xplat_engine/resolver/esp_idf.py": "518b1e96d6f0500c447eba47531dafd5f537c34febf0ec93564a0a1093b4022a",
+    "host/src/xplat_engine/resolver/resource_claims.py": "d5708ee1b090b0786e12c6d0a07aab3f76841718771dd1888626eebcf19d072e",
+    "host/src/xplat_engine/verification/idf_device.py": "012affd400e1be3f1cac11f1b5b2a15965bd30bffea1972186e1df1f0772c66a",
+    "host/src/xplat_engine/workspace/native_sdk.py": "e6f5d44b6df834bcec21f6a2b0c8a1857ac5da7296998bd693585bbe6a75b6f1",
+    "platform/hardware/modules/esp32-s3-wroom-1-n8r8.json": "db418110cf931b6ca69bf2b3a9fa3c9a23fcc530faeb0c86ea9d1c4fcce28dd5",
+    "platform/providers/native/esp-idf/io/src/io.c": "156a7f23e3e85010031ae3cfad8d054876c46e686448449aafeacaafe0440cea",
+    "platform/providers/native/esp-idf/ota/src/ota.c": "b9f3d680464bebbc54366816cf5cb8bab549d48455dbf3dffd86640a79583414",
+    "platform/providers/native/esp-idf/p4-av/src/video.c": "d52e31fc57ea18535afa573942f28b7a4e28e7f0bc498f1839169f5f369f6b42",
+    "platform/providers/native/esp-idf/peripherals/src/instrument.c": "d71fedfff0beffc9d207eaf2437d0d6641c7b5d488beb69fdb79f03401b04884",
+    "platform/providers/native/esp-idf/runtime/src/execution.c": "31d2d9ecef9b56e29b9bd5f6ac7aa9b18b78aaf9408f81615565065293e90e94",
+    "platform/providers/service/esp-ethernet/src/ethernet.c": "771c41489c122554ce64cdd7f91bd7cc5b3a421b2e851577af54ce5840eb178f",
+    "platform/providers/service/esp-network/src/network.c": "1a27a2ae98f419068ee4558d0b6157a2129f241a14a182ef0d18abb69546e09c",
+    "platform/targets/zephyr-native.json": "ae35547a8bf00c3ad2ff70dba92ccce72ee16994d3ba1a458bf86e26256f6192",
+    "products/esp-robot-gateway/gateway/gateway.c": "cfe03f8bc8ca160655fca0e61480deea79a39b1e5c94c88a2514cd571e04412c",
+    "products/esp-robot-gateway/product.json": "9cc53f84a44d5cdb77a6cd47f6afbc215a621b232e674c192acb2dc833bb55e1",
+    "products/esp-robot-gateway/tests/nvs.py": "8e29cde54d4360c849101c387bae789209915e5a8a795a916bff14f03f18f3ec",
+    "products/esp-robot-gateway/tests/shared.py": "8041623d57c73d249e6b80c2baa3890a97ca0c8f0905f722285d07647aa0fd86",
+    "products/esp-robot-gateway/tests/uart.py": "9758d043c0b1b1ac982ff736ebabecc247422b34a8e58214d13c77f13385d6e5",
+    "tests/device/test_connectivity.py": "3ebf442e1a11fa271d5026671326a87d70e0e80e6eea5adc381fc79a2cd6b255",
+    "tests/device/test_esp_hardware.py": "feac66d1e7763c493e5fc12bb27c4f1a5d91f693ffba2a8527fb80dc0b1b65c7",
+    "tests/device/test_esp_idf.py": "a4ae54d18ca1889cb9c3fd42e7c7b42696ff496871d2e7a41635781871363aa7",
+    "tests/device/test_esp_onboard.py": "a39345a9a8715d405ab4b75c3c073ea82239a8488c8795d6e1a9ffff9c112458",
+    "tests/device/test_esp_services.py": "0b5f902ded39a8d7bc2c4b3747928297fb00b0ac8f1df894ee02b70bfa12771d",
+    "tests/device/test_hardware_composition.py": "c3d3cc76ede0eb0fab6fb8a1dbc256ae9614a46c3ae9464f8c724a9e61c650b6",
+    "tests/device/test_idf_console.py": "3ccef92fe37e29dd2f70d0cdf6316b4cd46a388bde3231aeb82862aebd4e243c",
+    "tests/device/test_idf_instances.py": "e06aa55bb47445750bf4393c76303d3b5ad5f126a15f2cfcbc6dc09035219acd",
+    "tests/device/test_native_backend.py": "fea95dbacef77492783e8542624ebfd962e249145e9e1c3bf1a9aae55fb9f2d5",
+    "tests/device/test_sdk_extensions.py": "29e506afca6d000fc3ec9fb82d8371d042fe0318a1ad4ad32b250fd0e7a369d9",
+    "tests/host/test_engine_ir.py": "f4a91732a45c4daaa42a48113c6bfa5019f02caeb6789ed36d452ffe4b79c65d",
+    "tests/host/test_flash_layout.py": "b2dbc693e12766f679318cbaca6d446912f05844eff5a1c98abf019d53d05dcd",
+    "tests/host/test_idf_components.py": "c29c8e4f4b05d12235c19b98609b1510107c64f50f4a852b2dcab9cc8c485345",
+    "tests/host/test_idf_station.py": "fa276846cf29446c13d71cf916b738ec35d30603a924803858d33b8ad3e9e4bc",
+    "tests/host/test_sdk_registry.py": "9a8e6b18f27379b4e6b2d666d4fd70ed46efc9599ff9fe35d4de4dce8896e27f",
+    "tests/integration/test_installed_engine.py": "2e10aefdffea412b423bec0e9d6f5d29bded5c5e67b69151731458d6730c8f24",
+    "tests/qualification/test_esp_delivery.py": "820a1164874d37355bcb5775a41ca38ea7050d9373bd6dd822cfea8d926af81d",
+    "tests/qualification/test_release_sbom.py": "43c6bd66b8c5060ecaab0ee4a0679464b22b65c4f666a5d4975b1bd1f0ffc579",
+    "tests/system/test_esp_robot_gateway.py": "87219f377bcc5a8278d3d7d2aef7ad78ac0919970bfcf1cafb7059e7a1cb68aa"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "revision": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "rows": {
+    "device/esp32p4-capture": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 82228,
+      "data_bytes": 11120,
+      "reported_prefix_bytes": 93226,
+      "section_payload_bytes": 93348,
+      "spm": {
+        "code_bytes": 62,
+        "data_bytes": 60,
+        "padding": 2,
+        "segment_bytes": 124
+      },
+      "static_budget_bytes": null
+    },
+    "family/esp32-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 51751,
+      "data_bytes": 9796,
+      "reported_prefix_bytes": 61547,
+      "section_payload_bytes": 61547,
+      "static_budget_bytes": null
+    },
+    "family/esp32c2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 40196,
+      "data_bytes": 4636,
+      "reported_prefix_bytes": 44832,
+      "section_payload_bytes": 44832,
+      "static_budget_bytes": 48632
+    },
+    "family/esp32c3-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 46670,
+      "data_bytes": 5592,
+      "reported_prefix_bytes": 52262,
+      "section_payload_bytes": 52262,
+      "static_budget_bytes": null
+    },
+    "family/esp32c5-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 48134,
+      "data_bytes": 5996,
+      "reported_prefix_bytes": 54130,
+      "section_payload_bytes": 54130,
+      "static_budget_bytes": null
+    },
+    "family/esp32c6-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 42226,
+      "data_bytes": 5156,
+      "reported_prefix_bytes": 47382,
+      "section_payload_bytes": 47382,
+      "static_budget_bytes": null
+    },
+    "family/esp32h2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 41820,
+      "data_bytes": 5220,
+      "reported_prefix_bytes": 47040,
+      "section_payload_bytes": 47040,
+      "static_budget_bytes": null
+    },
+    "family/esp32p4-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 59752,
+      "data_bytes": 6700,
+      "reported_prefix_bytes": 66368,
+      "section_payload_bytes": 66452,
+      "spm": {
+        "code_bytes": 28,
+        "data_bytes": 56,
+        "padding": 0,
+        "segment_bytes": 84
+      },
+      "static_budget_bytes": null
+    },
+    "family/esp32s2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 47396,
+      "data_bytes": 7776,
+      "reported_prefix_bytes": 55172,
+      "section_payload_bytes": 55172,
+      "static_budget_bytes": null
+    },
+    "family/esp32s3-idf55": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 57059,
+      "data_bytes": 11488,
+      "reported_prefix_bytes": 68547,
+      "section_payload_bytes": 68547,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 93799,
+      "data_bytes": 16820,
+      "reported_prefix_bytes": 110619,
+      "section_payload_bytes": 110619,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32c2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 59972,
+      "data_bytes": 10176,
+      "reported_prefix_bytes": 70148,
+      "section_payload_bytes": 70148,
+      "static_budget_bytes": 89036
+    },
+    "gateway/esp32c3-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 80160,
+      "data_bytes": 12540,
+      "reported_prefix_bytes": 92700,
+      "section_payload_bytes": 92700,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32c5-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 92990,
+      "data_bytes": 15768,
+      "reported_prefix_bytes": 108758,
+      "section_payload_bytes": 108758,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32c6-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 107918,
+      "data_bytes": 13828,
+      "reported_prefix_bytes": 121746,
+      "section_payload_bytes": 121746,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32h2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 47504,
+      "data_bytes": 5944,
+      "reported_prefix_bytes": 53448,
+      "section_payload_bytes": 53448,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32p4-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 64274,
+      "data_bytes": 8296,
+      "reported_prefix_bytes": 72496,
+      "section_payload_bytes": 72570,
+      "spm": {
+        "code_bytes": 18,
+        "data_bytes": 56,
+        "padding": 2,
+        "segment_bytes": 76
+      },
+      "static_budget_bytes": null
+    },
+    "gateway/esp32s2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 87296,
+      "data_bytes": 15240,
+      "reported_prefix_bytes": 102536,
+      "section_payload_bytes": 102536,
+      "static_budget_bytes": null
+    },
+    "gateway/esp32s3-idf55": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 87679,
+      "data_bytes": 19576,
+      "reported_prefix_bytes": 107255,
+      "section_payload_bytes": 107255,
+      "static_budget_bytes": null
+    },
+    "managed-qr/esp32c3-idf": {
+      "basis": "resources only",
+      "code_bytes": 46670,
+      "data_bytes": 5592,
+      "reported_prefix_bytes": 52262,
+      "section_payload_bytes": 52262,
+      "static_budget_bytes": null
+    },
+    "managed-touch/esp32c3-idf": {
+      "basis": "resources only",
+      "code_bytes": 47132,
+      "data_bytes": 5632,
+      "reported_prefix_bytes": 52764,
+      "section_payload_bytes": 52764,
+      "static_budget_bytes": null
+    },
+    "original/esp32s3-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 61878,
+      "data_bytes": 10452,
+      "reported_prefix_bytes": 72330,
+      "section_payload_bytes": 72330,
+      "static_budget_bytes": null
+    },
+    "service-ethernet/esp32p4-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 66594,
+      "data_bytes": 8296,
+      "reported_prefix_bytes": 74738,
+      "section_payload_bytes": 74890,
+      "spm": {
+        "code_bytes": 92,
+        "data_bytes": 60,
+        "padding": 0,
+        "segment_bytes": 152
+      },
+      "static_budget_bytes": null
+    },
+    "service-network/esp32s3-idf55": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 83519,
+      "data_bytes": 19508,
+      "reported_prefix_bytes": 103027,
+      "section_payload_bytes": 103027,
+      "static_budget_bytes": null
+    },
+    "service-provision/esp32s3-idf55": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 106627,
+      "data_bytes": 20576,
+      "reported_prefix_bytes": 127203,
+      "section_payload_bytes": 127203,
+      "static_budget_bytes": null
+    },
+    "service-thread/esp32h2-idf": {
+      "basis": "ELF + BIN + resources",
+      "code_bytes": 52706,
+      "data_bytes": 8640,
+      "reported_prefix_bytes": 61346,
+      "section_payload_bytes": 61346,
+      "static_budget_bytes": null
+    }
+  },
+  "scope": "RAM section payload excludes alignment, BSS, flash mappings and physical budget approval.",
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+}

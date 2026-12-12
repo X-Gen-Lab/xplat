@@ -1,0 +1,73 @@
+{
+  "assumptions": "IPv4 unicast only. No physical RF or production identity. Model does not support multicast filters. Fresh ephemeral test CA, trusted test time and host ports vary by run.",
+  "controller": {
+    "observations": [
+      {
+        "mqtt": "round-1",
+        "qos": 1,
+        "topic": "robot/telemetry",
+        "udp": "round-1"
+      },
+      {
+        "mqtt": "round-2",
+        "qos": 1,
+        "topic": "robot/telemetry",
+        "udp": "round-2"
+      }
+    ],
+    "rejected_untrusted": true,
+    "scope": "model OpenETH via host loopback",
+    "sha256": "dba25277554447fef66f449cbc2097db9c4479da7f6a1a44b4f55a6eb1f711b2"
+  },
+  "exit": 0,
+  "finished": "2026-12-12T06:28:18.309850+00:00",
+  "fixture_files": {
+    "openeth/README.md": "9d24d626f0831f7b4fb39bca84f436c83d0ea46dfc89fc6dd2ab91d540049772",
+    "openeth/openeth.c": "ecd2886bdd2fc37e6a2cbb3bf1ea8dfe4a44d49ba55b042f238a86b1529ec342",
+    "openeth/openeth.py": "a83f723d093de532060a21354e1608befa08437215b61c628628eb25c95b77d4",
+    "openeth/prepare.py": "5d401119521503aabd222266597254b39a8208256f2beee92b3651350b8a324d",
+    "openeth/sdkconfig.defaults": "2cd7ef4ddbe69cab65e57d075018ab79764f01ad79c19396238b06a2e81d42f7"
+  },
+  "fixture_sha256": "61d3dc8e6e416e00f4924975bca5f11205182306e4d146cd1a8a5bb40e6e2bf9",
+  "full_log_sha256": "3959f8d43f28038bde0045ebabafac33c68a4dcf815c11016bed41494dd389a6",
+  "model_log_sha256": "389661396341ca9fc8db6d4b419bf21ed913c67786d71bdb49df801357772b85",
+  "platform_inputs": {
+    "platform/components/connectivity/include/xp_connection.h": "3669c9c99c8e74f3ec621aa4b4a6d096d6f1d8f5e924282ccee58116b5ef25bf",
+    "platform/components/connectivity/src/connection.c": "e3d29fa539edadc6fb71309afdad3c243b26d7454ee5f4ff274dd64bc711431c",
+    "platform/providers/native/esp-idf/tests/qemu_probe.py": "d878087b40d848224775fb1370d8c5600fa9373038d5efdec516c8da7f4b03a2",
+    "platform/providers/service/esp-network/include/xp_idf_network.h": "be9de09bea431378300c58a359701aabeeb9f33e4ec3ec29a635faa60be27bcb",
+    "platform/providers/service/esp-network/src/network.c": "1a27a2ae98f419068ee4558d0b6157a2129f241a14a182ef0d18abb69546e09c"
+  },
+  "run_seconds": 410.94,
+  "scope": "ESP32-S3 QEMU OpenETH to local AMQTT over TLS, QoS 1 subscriber and UDP",
+  "source": "4a913579b24ca08a1663abb23e5df4807a7373dd",
+  "started": "2026-12-12T06:21:04.803632+00:00",
+  "tools": {
+    "clients": {
+      "PyYAML": "6.0.2",
+      "Pygments": "2.21.0",
+      "amqtt": "0.11.3",
+      "click": "8.1.8",
+      "dacite": "1.9.3",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "paho-mqtt": "2.1.0",
+      "passlib": "1.7.4",
+      "psutil": "7.2.2",
+      "rich": "15.0.0",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "transitions": "0.9.2",
+      "typer": "0.15.4",
+      "typing_extensions": "4.16.0",
+      "websockets": "15.0.1"
+    },
+    "idf": "ESP-IDF v5.5.6",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+    "python": "Python 3.12.14",
+    "qemu": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+    "qemu_sha256": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+    "rom_sha256": "b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913"
+  },
+  "tree": "21b79cc33d267e19197c03dd0291777a32a28175"
+}
