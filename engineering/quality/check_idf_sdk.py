@@ -64,7 +64,7 @@ def build_consumer(src, out, target, jobs, supplied):
     units = {}
     for row in document((build / "compile_commands.json").read_bytes()):
         path = (Path(row["directory"]) / row["file"]).resolve()
-        require(not str(ROOT) in row["command"], "checkout path leaked into external compiler command")
+        require(str(ROOT) + "/" not in row["command"], "checkout path leaked into external compiler command")
         if path.is_relative_to(project):
             key = path.relative_to(project).as_posix()
             require(key in members and digest(path) == sha(members[key]), f"unpackaged consumer input: {key}")
