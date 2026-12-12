@@ -166,7 +166,7 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                     _require(isinstance(plan.get("inputs"), dict) and image_lock.get("inputs") == plan["inputs"],
                              f"{key}: inconsistent frozen inputs")
                     inspect_members(lambda name: archive.read(f"images/{key}/{name}"), inventory_files=files)
-                    validate_report(observation.get("report"), require_status=True, plan=plan)
+                    validate_report(observation.get("report"), require_status=True, plan=plan, tools=image_lock["tools"])
                 _require(observation["inputs"] == _image_identity(files) and
                          observation["level"] == observation["report"]["level"], f"{key}: invalid test image binding")
                 if issuing or lock["format"] == PRODUCT_LOCK:
