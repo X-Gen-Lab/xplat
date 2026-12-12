@@ -83,6 +83,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       jobs: ${{ steps.plan.outputs.jobs }}
+      robot: ${{ steps.plan.outputs.robot }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -123,6 +124,9 @@ jobs:
           key: arm-noble-amd64-${{ hashFiles('engineering/ci/ci/arm-tools.sha256') }}
       - name: Verify and install the pinned compiler and headers
         run: bash engineering/ci/ci/arm-tools.sh "$RUNNER_TEMP/arm" install
+      - name: Install the original Cube project build tools
+        if: matrix.cases.offset
+        run: sudo apt-get install -y --no-install-recommends cmake ninja-build
       - name: Install QEMU for the Cortex port suite
         if: matrix.qemu
         run: sudo apt-get install -y --no-install-recommends qemu-system-arm
@@ -162,15 +166,36 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  robot:
+    name: STM32 robot integration
+    needs: impact
+    if: needs.impact.outputs.robot == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install control, gateway and model prerequisites
+        run: |
+          bash engineering/ci/ci/arm-tools.sh "$RUNNER_TEMP/robot-arm" install
+          bash engineering/ci/ci/renode.sh "$RUNNER_TEMP/robot-renode.tar.gz"
+          sudo apt-get install -y --no-install-recommends python3-venv python3-pip python3-yaml libslirp0 libsdl2-2.0-0
+      - name: Resolve the product's SDKs and run the integrated robot checks
+        run: |
+          PATH="/usr/bin:$PATH" bash engineering/ci/ci/robot.sh "$RUNNER_TEMP/robot"
+
   gate:
     name: Host contracts and product package
-    needs: [impact, host, cortex]
+    needs: [impact, host, cortex, robot]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - name: Require the selected jobs and allow only explicit empty PR matrices
         env:
+          ROBOT: ${{ needs.robot.result }}
+          EXPECT_ROBOT: ${{ needs.impact.outputs.robot }}
           PLANNER: ${{ needs.impact.result }}
           HOST: ${{ needs.host.result }}
           CORTEX: ${{ needs.cortex.result }}
@@ -178,6 +203,11 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$PLANNER" == success && "$HOST" == success ]]
+          if [[ "$EXPECT_ROBOT" == true ]]; then
+            [[ "$ROBOT" == success ]]
+          else
+            [[ "$EXPECT_ROBOT" == false && "$ROBOT" == skipped && "$GITHUB_EVENT_NAME" == pull_request ]]
+          fi
           if [[ "$COUNT" == 0 ]]; then
             [[ "$GITHUB_EVENT_NAME" == pull_request && "$CORTEX" == skipped ]]
           else

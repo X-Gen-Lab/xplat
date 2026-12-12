@@ -199,6 +199,8 @@ def main():
         with args.github_output.open("a", encoding="utf-8") as stream:
             print("matrix=" + json.dumps(result["matrix"], separators=(",", ":")), file=stream)
             print(f"jobs={len(rows)}", file=stream)
+            selected = "stm32-robot-controller" in result["products"]
+            print("robot=" + json.dumps(selected), file=stream)
 
 
 if __name__ == "__main__":

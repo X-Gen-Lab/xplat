@@ -72,6 +72,9 @@ def execute(row, out, cache, offline):
         run("verify-" + case, "xplat.py", "verify", *args, *(["--require-test"] if model else []))
         if model:
             (reports / (case + ".json")).write_bytes((out / case / "current/test-result.json").read_bytes())
+    if "offset" in row["cases"]:
+        run("incremental", "engineering/ci/gnu_incremental.py", "--report", reports / "incremental.json")
+        run("cube-owned", "engineering/ci/ci/replay-cube-project.py")
     if row["qemu"]:
         run("cortex-ports", "tests/device/cortex/run.py")
     require(not git("status", "--porcelain") and git("rev-parse", "HEAD").decode().strip() == revision,

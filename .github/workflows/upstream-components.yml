@@ -21,14 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Restore upstream inputs by registry and consumer lock
-        id: upstream
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
-        with:
-          path: ${{ runner.temp }}/cache
-          key: upstream-${{ hashFiles('platform/dependencies/upstream.lock.json', 'examples/ecosystem/components.lock', 'engineering/scripts/ecosystem.py') }}
-      - name: Cache the exact upstream files
-        if: steps.upstream.outputs.cache-hit != 'true'
+      - name: Cache the exact upstream files only for this job
         run: python3 engineering/scripts/ecosystem.py cache --registry "$RUNNER_TEMP/cache"
       - name: Restore the locked consumer, execute the compiled code and verify UFI1
         run: python3 engineering/scripts/replay_ecosystem.py --registry "$RUNNER_TEMP/cache"

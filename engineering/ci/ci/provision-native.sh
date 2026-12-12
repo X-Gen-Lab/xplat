@@ -53,3 +53,14 @@ esac
 tar --exclude='*/python-archives' --exclude='*/__pycache__' -cf - -C / usr etc/ld.so.cache \
     opt/xplat-python312 opt/xplat-release-archives "opt/xplat-sdk-$1/environment" "opt/xplat-sdk-$1/venv" "${inputs[@]}"
 BOOTSTRAP
+
+if [[ "$framework" == zephyr ]]; then
+    # Use the same SDK catalog for local and hosted provisioning. Only archives enter the offline runner.
+    PYTHONPATH="$(realpath "$(dirname "$0")/../../../host/src")" python3 - "$runtime/opt/xplat-zephyr-modules" <<'PYTHON'
+from pathlib import Path
+import sys
+from xplat_engine.model.sdk_manifest import read_catalog
+from xplat_engine.workspace.sdk_sources import cache_sources
+cache_sources(read_catalog()["zephyr-stm32@4.2.0"], Path(sys.argv[1]), offline=False, repair=False)
+PYTHON
+fi
