@@ -1,0 +1,23 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "measurements": {
+    "bytes": 6902,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/architecture-surface.json",
+    "sha256": "4abff864eb48fa16fcf3d7a99f39d0f6d0712604368326acb7ffee0a9a69006f"
+  },
+  "report": {
+    "bytes": 5502,
+    "location": "repository",
+    "path": "docs/architecture/software-review.md",
+    "sha256": "c3d3b8585915b7457a036e3c35d1c4dfdcfa8dde50142b5e1cff23b8af596244"
+  },
+  "scheduling": {
+    "bytes": 5298,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/scheduling.json",
+    "sha256": "02d90d2d057ecbd183b146efaa999b5147d4a18413d96a0bdb27d5c0e3100e66"
+  },
+  "scope": "本轮架构审查正文随离线文档交付。技术测量、负载调度和对应程序树分别保留。",
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

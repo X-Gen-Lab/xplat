@@ -1277,7 +1277,7 @@
         "engineering/records/v0.6.0/baseline.json",
         "engineering/records/v0.6.0/m0-qa.json",
         "engineering/records/v0.6.0/m0-review.json",
-        "engineering/records/v0.6.0/closure/architecture.md",
+        "engineering/records/v0.6.0/closure/architecture.json",
         "engineering/records/v0.6.0/closure/architecture-surface.json",
         "engineering/records/v0.6.0/closure/regression.json",
         "engineering/records/v0.6.0/closure/reviewer.json"

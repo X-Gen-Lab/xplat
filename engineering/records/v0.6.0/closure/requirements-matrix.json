@@ -317,7 +317,7 @@
   },
   "milestone_evidence": {
     "M0": [
-      "architecture.md",
+      "architecture.json",
       "architecture-surface.json",
       "regression.json",
       "reviewer.json"
@@ -390,7 +390,7 @@
       "application": "Resolver 决定绑定，原生后端落实冻结计划，原生启动、调度及链接由 SDK 负责。",
       "check": "F17",
       "evidence": [
-        "architecture.md",
+        "architecture.json",
         "architecture-surface.json",
         "regression.json",
         "hardware.json",
@@ -431,7 +431,7 @@
       "check": "F0",
       "evidence": [
         "architecture-surface.json",
-        "architecture.md",
+        "architecture.json",
         "reviewer.json",
         "qa.json",
         "regression.json",
@@ -452,7 +452,7 @@
       "check": "F0",
       "evidence": [
         "architecture-surface.json",
-        "architecture.md",
+        "architecture.json",
         "reviewer.json",
         "qa.json",
         "gateway.json",
@@ -1171,7 +1171,7 @@
       "baseline_status": "IMPLEMENTED",
       "check": "F17",
       "evidence": [
-        "architecture.md",
+        "architecture.json",
         "architecture-surface.json",
         "regression.json",
         "reviewer.json"
@@ -1190,7 +1190,7 @@
       "baseline_status": "IMPLEMENTED",
       "check": "F17",
       "evidence": [
-        "architecture.md",
+        "architecture.json",
         "architecture-surface.json",
         "regression.json",
         "documentation.json"
@@ -1265,7 +1265,7 @@
       "check": "F0",
       "evidence": [
         "architecture-surface.json",
-        "architecture.md",
+        "architecture.json",
         "reviewer.json",
         "qa.json",
         "defects.json"

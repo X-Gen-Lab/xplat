@@ -13,10 +13,10 @@
       "acceptance": "原始软件需求逐项完成。",
       "evidence": [
         {
-          "bytes": 44707,
+          "bytes": 44721,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/requirements-matrix.json",
-          "sha256": "7975e8210c9340e6695d756bed75b3e6b82c910e445befd5a2a5559801bc5356"
+          "sha256": "4b802c14ebf2b3d742470ad6d74a2bc292d9cc91de06a5ce38e4a0b51329cdf5"
         },
         {
           "bytes": 21211,
@@ -38,10 +38,10 @@
       "acceptance": "M0～M9 的软件范围全部验收。",
       "evidence": [
         {
-          "bytes": 44707,
+          "bytes": 44721,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/requirements-matrix.json",
-          "sha256": "7975e8210c9340e6695d756bed75b3e6b82c910e445befd5a2a5559801bc5356"
+          "sha256": "4b802c14ebf2b3d742470ad6d74a2bc292d9cc91de06a5ce38e4a0b51329cdf5"
         },
         {
           "bytes": 21211,
@@ -396,10 +396,10 @@
       "acceptance": "全部适用软件资产实际生成。",
       "evidence": [
         {
-          "bytes": 45909,
+          "bytes": 46137,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/deliverables-matrix.json",
-          "sha256": "92e5d57f39d0a225bf715367e6ca671f2c8dc39410714817293ba1d452960036"
+          "sha256": "ea68a6031edd8c4f3901d6e606bd32d2fdda6df956498f3b5c206b463407a841"
         }
       ],
       "id": "S18",
@@ -491,10 +491,10 @@
       "acceptance": "软件资格矩阵完整。",
       "evidence": [
         {
-          "bytes": 13935,
+          "bytes": 13936,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/qualification.json",
-          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+          "sha256": "2c9af682b97a512704e7bf88b2d86b6dc32c1118a4169c90a565e659e79fc937"
         }
       ],
       "id": "S23",
@@ -510,10 +510,10 @@
           "sha256": "e652daad64f27750be78d3e149418856287fa64e54e229fdd9239488ba9d7170"
         },
         {
-          "bytes": 45909,
+          "bytes": 46137,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/deliverables-matrix.json",
-          "sha256": "92e5d57f39d0a225bf715367e6ca671f2c8dc39410714817293ba1d452960036"
+          "sha256": "ea68a6031edd8c4f3901d6e606bd32d2fdda6df956498f3b5c206b463407a841"
         }
       ],
       "id": "S24",
@@ -525,10 +525,10 @@
       "acceptance": "所有计划内内部工作包已经完成实际实现。",
       "evidence": [
         {
-          "bytes": 44707,
+          "bytes": 44721,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/requirements-matrix.json",
-          "sha256": "7975e8210c9340e6695d756bed75b3e6b82c910e445befd5a2a5559801bc5356"
+          "sha256": "4b802c14ebf2b3d742470ad6d74a2bc292d9cc91de06a5ce38e4a0b51329cdf5"
         },
         {
           "bytes": 21211,
@@ -853,10 +853,10 @@
       "acceptance": "交付工件及其内容完整性通过检查。",
       "evidence": [
         {
-          "bytes": 45909,
+          "bytes": 46137,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/deliverables-matrix.json",
-          "sha256": "92e5d57f39d0a225bf715367e6ca671f2c8dc39410714817293ba1d452960036"
+          "sha256": "ea68a6031edd8c4f3901d6e606bd32d2fdda6df956498f3b5c206b463407a841"
         },
         {
           "bytes": 8944,
@@ -872,10 +872,10 @@
       "acceptance": "审查和资格矩阵真实、完整、可追溯。",
       "evidence": [
         {
-          "bytes": 13935,
+          "bytes": 13936,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/qualification.json",
-          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+          "sha256": "2c9af682b97a512704e7bf88b2d86b6dc32c1118a4169c90a565e659e79fc937"
         },
         {
           "bytes": 21211,
@@ -907,10 +907,10 @@
           "sha256": "4abff864eb48fa16fcf3d7a99f39d0f6d0712604368326acb7ffee0a9a69006f"
         },
         {
-          "bytes": 5338,
+          "bytes": 887,
           "location": "repository",
-          "path": "engineering/records/v0.6.0/closure/architecture.md",
-          "sha256": "d43ae086922afb3acf92743de97ac2b6cb35fde56fe48d09da0afe6a8ae01153"
+          "path": "engineering/records/v0.6.0/closure/architecture.json",
+          "sha256": "4264e5c5248023756cfcfdd066a72193bfd6fbe3de9f6a403fd71cf8d99afc95"
         },
         {
           "bytes": 21211,
@@ -1344,10 +1344,10 @@
     {
       "evidence": [
         {
-          "bytes": 5338,
+          "bytes": 887,
           "location": "repository",
-          "path": "engineering/records/v0.6.0/closure/architecture.md",
-          "sha256": "d43ae086922afb3acf92743de97ac2b6cb35fde56fe48d09da0afe6a8ae01153"
+          "path": "engineering/records/v0.6.0/closure/architecture.json",
+          "sha256": "4264e5c5248023756cfcfdd066a72193bfd6fbe3de9f6a403fd71cf8d99afc95"
         },
         {
           "bytes": 6902,
@@ -1394,10 +1394,10 @@
     {
       "evidence": [
         {
-          "bytes": 13935,
+          "bytes": 13936,
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/qualification.json",
-          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+          "sha256": "2c9af682b97a512704e7bf88b2d86b6dc32c1118a4169c90a565e659e79fc937"
         },
         {
           "bytes": 21211,

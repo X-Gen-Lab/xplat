@@ -562,8 +562,8 @@
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/qualification.json",
-          "bytes": 13935,
-          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+          "bytes": 13936,
+          "sha256": "2c9af682b97a512704e7bf88b2d86b6dc32c1118a4169c90a565e659e79fc937"
         }
       ]
     },
@@ -574,8 +574,8 @@
         {
           "location": "repository",
           "path": "docs/releases/0.6.0-software.md",
-          "bytes": 27461,
-          "sha256": "359988e0e4a8b8f70b8afaf197e9d4904709f2f05fc9e83d3d0898aa94a9c868"
+          "bytes": 27439,
+          "sha256": "bbc202bbfb293e9de4eb4b8c5e5c3c06c943320f55ed0bf7c544a7cb1420baaf"
         }
       ]
     }
@@ -1283,9 +1283,15 @@
       "entries": [
         {
           "location": "repository",
-          "path": "engineering/records/v0.6.0/closure/architecture.md",
-          "bytes": 5338,
-          "sha256": "d43ae086922afb3acf92743de97ac2b6cb35fde56fe48d09da0afe6a8ae01153"
+          "path": "docs/architecture/software-review.md",
+          "bytes": 5502,
+          "sha256": "c3d3b8585915b7457a036e3c35d1c4dfdcfa8dde50142b5e1cff23b8af596244"
+        },
+        {
+          "location": "repository",
+          "path": "engineering/records/v0.6.0/closure/architecture.json",
+          "bytes": 887,
+          "sha256": "4264e5c5248023756cfcfdd066a72193bfd6fbe3de9f6a403fd71cf8d99afc95"
         },
         {
           "location": "repository",
@@ -1374,8 +1380,8 @@
         {
           "location": "repository",
           "path": "engineering/records/v0.6.0/closure/qualification.json",
-          "bytes": 13935,
-          "sha256": "a83c876782952af8eb7b5c7b9f4c2135ad547c26d856e9805f75d42c2636e3bd"
+          "bytes": 13936,
+          "sha256": "2c9af682b97a512704e7bf88b2d86b6dc32c1118a4169c90a565e659e79fc937"
         }
       ]
     },
@@ -1386,8 +1392,8 @@
         {
           "location": "repository",
           "path": "docs/releases/0.6.0-software.md",
-          "bytes": 27461,
-          "sha256": "359988e0e4a8b8f70b8afaf197e9d4904709f2f05fc9e83d3d0898aa94a9c868"
+          "bytes": 27439,
+          "sha256": "bbc202bbfb293e9de4eb4b8c5e5c3c06c943320f55ed0bf7c544a7cb1420baaf"
         }
       ]
     }

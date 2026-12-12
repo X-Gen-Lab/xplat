@@ -178,7 +178,7 @@
     {
       "evidence": [
         "architecture-surface.json",
-        "architecture.md",
+        "architecture.json",
         "reviewer.json",
         "qa.json"
       ],
@@ -384,7 +384,7 @@
     },
     {
       "evidence": [
-        "architecture.md",
+        "architecture.json",
         "architecture-surface.json",
         "regression.json"
       ],
