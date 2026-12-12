@@ -44,12 +44,12 @@ xplat idf export --project examples/native/esp-family/project.json \
 
 ## 在 XPlat 工程选用外部 IDF 组件
 
-在已激活的 SDK 环境中进行一次联网准备。外部包内可能有 CMake 代码，准备前应核对来源及使用权。例子使用官方注册中心的 espressif/qrcode 0.2.0。代码由上游下载，仓库只保存请求、应用和装配声明。
+在已激活或已注册的 SDK 环境中进行一次联网准备。若多个版本支持同一芯片，显式指定 `--sdk`。外部包内可能有 CMake 代码，准备前应核对来源及使用权。例子使用官方注册中心的 espressif/qrcode 0.2.0。代码由上游下载，仓库只保存请求、应用和装配声明。
 
 ```sh
 cp -r examples/native/managed-qr "$work/enroll"
 xplat idf prepare --manifest "$work/enroll/idf_component.yml" \
-  --target esp32c3 --out-dir "$work/enroll/deps"
+  --sdk esp-idf@5.5.6 --target esp32c3 --out-dir "$work/enroll/deps"
 xplat configure --project "$work/enroll/project.json" --out-dir "$work/qr"
 xplat test --project "$work/enroll/project.json" --out-dir "$work/qr" --locked
 ```
@@ -57,6 +57,28 @@ xplat test --project "$work/enroll/project.json" --out-dir "$work/qr" --locked
 观测到 `XPLAT PASS enrollment QR width=25` 才计为该输入的模型证据。离线转移需保存整个工程和 deps，包含隐藏文件及原生锁。注册中心内容按组件及相对路径核验。变更清单、删许可或改变下载文件都会阻止复用。升级时在新目录重新求解，检查版本差异、许可与依赖边，然后生成新锁。若 IDF 切换目标或 SDK 修订，重新执行准备。当前适用范围为带注册中心校验清单、许可文件和 2.0.0 原生锁的服务来源。请求清单的 dependencies 可以使用版本字符串或含 version、public、registry_url、require 的服务依赖对象。组件名称按声明顺序保留，依赖对象按官方字段顺序核对。根描述可带 version、targets、maintainers、description、license、tags、url、repository、documentation、issues 和 discussion。当前不支持 git、本地路径替换、overrides 及条件下载规则。局部开发组件可直接用 XPlat 公共模块声明。
 
 两级依赖可按相同步骤将 managed-qr 换为 [managed-touch](../../examples/native/managed-touch/)。FT5x06 驱动依赖 esp_lcd_touch，应用在 QEMU 中断言无效控制器句柄返回 ESP_ERR_INVALID_ARG，不会触发实际 I²C 传输。
+
+### 恢复并核验锁定的第三方组件
+
+保留可信的 `deps` 完整目录，在新项目使用 `--from-cache`。恢复阶段调用所选 SDK 的组件管理器核对请求和版本，跳过原生联网求解。清单摘要、芯片、SDK、文件集合、注册中心、许可、公开或私有传递边及版本范围必须全部吻合。只读锁测试时保留原始 `dependencies.lock`、`managed.json` 和 `platform.lock` 供比对。
+
+```sh
+cp -r examples/native/managed-qr "$work/recovered"
+xplat idf prepare --manifest "$work/recovered/idf_component.yml" \
+    --sdk esp-idf@5.5.6 --target esp32c3 --from-cache "$work/enroll/deps" \
+    --out-dir "$work/recovered/deps"
+```
+
+针对版本交付，在干净检出中以同版本 wheel 及其 PyYAML 依赖运行独立检查。`QR_CACHE` 与 `TOUCH_CACHE` 各自指向包含 `managed.json` 的目录。检查会先比对[评审锁](../../engineering/ci/ci/managed-components.json)，再从仓外还原、配置、锁定构建、运行 ESP32-C3 模型并核对链接映射和符号。评审锁只固定这两个交付用例，新增依赖需独立评审。交付包里的恢复清单与通知不包含上游完整源文件，离线复建需另备已核验的完整缓存。
+
+```sh
+python3 engineering/quality/check_managed_idf.py --revision HEAD --out "$work/managed" \
+    --qr "$QR_CACHE" --touch "$TOUCH_CACHE" --xplat "$(command -v xplat)"
+python3 engineering/quality/check_idf_sdk.py --revision HEAD --target esp32c3 \
+    --out "$work/sdk-consumer" --parallel 2
+```
+
+第二条命令重建独立组件 ZIP，在全新解包目录直接使用 IDF 和 Ninja，核对 C 与 C++ 编译单元、ELF 符号、应用、引导程序和分区表。可增加 `--archive` 指向交付 ZIP，先逐字节对比再构建。两项检查都在各自的输出目录保存 `result.json`。链接映射保留原始摘要，并另存只替换工具根目录和输出目录前缀的可比较摘要。
 
 ## 复核多目标网关
 
