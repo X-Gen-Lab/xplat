@@ -222,6 +222,56 @@ class ProductCompositionTests(unittest.TestCase):
                                   "--archive", str(archive), *options], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(cli.returncode, 0, cli.stderr)
 
+    def test_all_frozen_inputs_are_rechecked_before_publishing_product_state(self):
+        sensor = self.root / "sensor"
+        shutil.copytree(ROOT / "examples/composition", sensor)
+        self.spec["images"][1]["project"] = "sensor/project.json"
+        self.spec["notices"] = {"notice.txt": "notice.txt"}
+        notice = self.root / "notice.txt"
+        notice.write_text("Product notice\n")
+        self.write()
+        self.act("test")
+        archive = self.act("package", locked=True)
+        original = archive.read_bytes()
+        lock = self.out / "product.lock"
+        saved_lock = lock.read_bytes()
+        source = sensor / "app/main.c"
+        run_member = product._run
+
+        def change_during(command, file, error):
+            saved = file.read_bytes()
+
+            def run_then_edit(row, *args, **kwargs):
+                result = run_member(row, *args, **kwargs)
+                if row["id"] == "console":
+                    file.write_bytes(saved + b"\n")
+                return result
+
+            try:
+                with patch.object(product, "_run", run_then_edit), self.assertRaisesRegex(ValueError, error):
+                    self.act(command, locked=command != "configure")
+                self.assertEqual(lock.read_bytes(), saved_lock)
+                self.assertEqual(archive.read_bytes(), original)
+                if command == "test":
+                    self.assertFalse((self.out / product.PRODUCT_PROOF).exists())
+                    with self.assertRaisesRegex(ValueError, "lock input digest changed"):
+                        self.act("configure", locked=True)
+            finally:
+                file.write_bytes(saved)
+
+        self.spec["version"] = "1.0.1"
+        self.write()
+        change_during("configure", self.product, "descriptor changed")
+        self.spec["version"] = "1.0.0"
+        self.write()
+        change_during("package", notice, "notice changed")
+        change_during("test", source, "lock input digest changed")
+        with self.assertRaisesRegex(ValueError, "no successful current test"):
+            self.act("package", locked=True)
+        self.act("configure", locked=True)
+        self.act("test", locked=True)
+        self.assertEqual(self.act("package", locked=True).read_bytes(), original)
+
     def test_member_attempt_must_belong_to_the_complete_product_test(self):
         self.write()
         self.act("test")
