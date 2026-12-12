@@ -1,0 +1,889 @@
+{
+  "checks": {
+    "host": {
+      "commands": [
+        "host-tests",
+        "linux-configure",
+        "linux-test",
+        "linux-package",
+        "linux-independent",
+        "restored-consumer",
+        "compact",
+        "boot-model"
+      ],
+      "record": {
+        "bytes": 1927,
+        "location": "handoff",
+        "path": "checks/systems/gateway/host/acceptance.json",
+        "sha256": "549aea4645e21dc91dea621e92f5c7bc18095f8a38efa23b4000e7bee25b4085"
+      },
+      "suites": [
+        "ecosystem",
+        "host"
+      ]
+    },
+    "models": {
+      "commands": [
+        "joint",
+        "peer",
+        "uart",
+        "nvs",
+        "ota"
+      ],
+      "record": {
+        "bytes": 1299,
+        "location": "handoff",
+        "path": "checks/systems/gateway/models/acceptance.json",
+        "sha256": "538a2c73b7640e61cc5a6da9c8ce246fdaeb803908a23aee8d9ddc4d3ed81dca"
+      },
+      "suites": [
+        "models"
+      ]
+    },
+    "network": {
+      "commands": [
+        "network",
+        "network-soak"
+      ],
+      "record": {
+        "bytes": 584,
+        "location": "handoff",
+        "path": "checks/systems/gateway/network/acceptance.json",
+        "sha256": "89411b40bddff54151b95d8f41c4ad6ebe7340522909c1f8fc45a49c881b3c8b"
+      },
+      "suites": [
+        "network"
+      ]
+    },
+    "openeth": {
+      "commands": [
+        "openeth"
+      ],
+      "record": {
+        "bytes": 380,
+        "location": "handoff",
+        "path": "checks/systems/gateway/openeth/acceptance.json",
+        "sha256": "4a99a6e173d14feef6c25844d3df11daf5fa1ceffc778570b6716cca344d7d38"
+      },
+      "suites": [
+        "openeth"
+      ]
+    },
+    "services": {
+      "commands": [
+        "provision-esp32s3-idf55",
+        "provision-esp32s3-idf55-verify",
+        "ethernet-esp32p4-idf",
+        "ethernet-esp32p4-idf-verify",
+        "thread-esp32c5-idf",
+        "thread-esp32c5-idf-verify",
+        "thread-esp32c6-idf",
+        "thread-esp32c6-idf-verify",
+        "thread-esp32h2-idf",
+        "thread-esp32h2-idf-verify"
+      ],
+      "record": {
+        "bytes": 2455,
+        "location": "handoff",
+        "path": "checks/systems/gateway/services/acceptance.json",
+        "sha256": "bfbb9108239798b91f8081afbc0682f967b080269e3e88f8f4d96559e491c22d"
+      },
+      "suites": [
+        "services"
+      ]
+    }
+  },
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "entry": {
+    "bytes": 8815,
+    "location": "candidate",
+    "path": "products/esp-robot-gateway/tests/acceptance.py",
+    "sha256": "c61e9dd127934e3e70dcf438487d9c15699571ba8419cd65eed947518f4104b8"
+  },
+  "host": {
+    "archive": "9faa4d4b1573d5ac97df17284b4057a1b3d3773e13fc8bad4fbd90b402d22ef5",
+    "ecosystem": {
+      "bytes": 9308,
+      "location": "repository",
+      "path": "engineering/records/v0.6.0/closure/ecosystem.json",
+      "sha256": "0df9c1ffeb220e609eb9584ee23d67d32dc321f562370b7415410815c2734cdd"
+    },
+    "service_scope": "Linux 多进程、真实回环 TCP 与 UDP、连接恢复、节点和产品失败。",
+    "tests": 6
+  },
+  "matrix": {
+    "bytes": 129742,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/targets.json",
+    "sha256": "9137f4337e6451887b63e48bb22ebb9fb1c0aaed6f05008d6a0e3b0827157425"
+  },
+  "models": {
+    "joint": {
+      "boots": [
+        [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "ack": "7e0c47010100ffff000000017d5d7d5ea3ae7e",
+            "observer": {
+              "accepted": 1,
+              "coalesced": 0,
+              "collector": 1,
+              "connects": 1,
+              "error": 0,
+              "expired": 0,
+              "failures": 0,
+              "faults": 0,
+              "invalid": 0,
+              "online": 1,
+              "pending": 0,
+              "restarts": 0,
+              "stale": 0,
+              "timeout_ms": 30000,
+              "update_failures": 0
+            },
+            "request": "7e0853010100ffff7d5d7d5eaac17e",
+            "sample": {
+              "boot": 65535,
+              "flags": 0,
+              "node": 1,
+              "sequence": 1,
+              "value": 32126
+            },
+            "wire": "7e0c47010100ffff000000017d5d7d5ea3ae7e"
+          },
+          {
+            "ack": "7e0c47010203000700000001020180407e",
+            "observer": {
+              "accepted": 2,
+              "coalesced": 0,
+              "collector": 1,
+              "connects": 1,
+              "error": 0,
+              "expired": 0,
+              "failures": 0,
+              "faults": 2,
+              "invalid": 0,
+              "online": 3,
+              "pending": 0,
+              "restarts": 0,
+              "stale": 0,
+              "timeout_ms": 30000,
+              "update_failures": 1
+            },
+            "request": "7e0853010203000702011cbc7e",
+            "sample": {
+              "boot": 7,
+              "flags": 3,
+              "node": 2,
+              "sequence": 1,
+              "value": 513
+            },
+            "wire": "7e0c47010203000700000001020180407e"
+          },
+          {
+            "timeout_masks": [
+              1,
+              2
+            ]
+          },
+          {
+            "ack": "7e0c47010100000000000001007d5ddcf67e",
+            "observer": {
+              "accepted": 3,
+              "coalesced": 0,
+              "collector": 1,
+              "connects": 1,
+              "error": 0,
+              "expired": 0,
+              "failures": 0,
+              "faults": 2,
+              "invalid": 0,
+              "online": 3,
+              "pending": 0,
+              "restarts": 1,
+              "stale": 0,
+              "timeout_ms": 30000,
+              "update_failures": 1
+            },
+            "request": "7e08530101000000007d5d60677e",
+            "sample": {
+              "boot": 0,
+              "flags": 0,
+              "node": 1,
+              "sequence": 1,
+              "value": 125
+            },
+            "wire": "7e0c47010100000000000001007d5ddcf67e"
+          },
+          {
+            "ack": "7e0c470102000007000000020202c4377e",
+            "observer": {
+              "accepted": 4,
+              "coalesced": 0,
+              "collector": 1,
+              "connects": 1,
+              "error": 0,
+              "expired": 0,
+              "failures": 0,
+              "faults": 0,
+              "invalid": 0,
+              "online": 3,
+              "pending": 0,
+              "restarts": 1,
+              "stale": 0,
+              "timeout_ms": 30000,
+              "update_failures": 1
+            },
+            "request": "7e085301020000070202c20d7e",
+            "sample": {
+              "boot": 7,
+              "flags": 0,
+              "node": 2,
+              "sequence": 2,
+              "value": 514
+            },
+            "wire": "7e0c470102000007000000020202c4377e"
+          },
+          {
+            "rejected": [
+              "bad AVR CRC",
+              "boot change in session",
+              "duplicate",
+              "older boot"
+            ]
+          }
+        ],
+        [
+          {
+            "console": "Gateway ready nodes=3 timeout=3000"
+          },
+          {
+            "ack": "7e0c470102000007000000030203e3267e",
+            "observer": {
+              "accepted": 5,
+              "coalesced": 0,
+              "collector": 1,
+              "connects": 1,
+              "error": 0,
+              "expired": 0,
+              "failures": 0,
+              "faults": 0,
+              "invalid": 0,
+              "online": 3,
+              "pending": 0,
+              "restarts": 1,
+              "stale": 0,
+              "timeout_ms": 30000,
+              "update_failures": 1
+            },
+            "request": "7e085301020000070203d22c7e",
+            "sample": {
+              "boot": 7,
+              "flags": 0,
+              "node": 2,
+              "sequence": 3,
+              "value": 515
+            },
+            "wire": "7e0c470102000007000000030203e3267e"
+          }
+        ]
+      ],
+      "identities": {
+        "elf": {
+          "controller-app": "9045bc00fdf19cea2c363e58f8a56537b9a288b4e6a527fab3488ce2232c67cd",
+          "gateway-app": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+          "linux-observer": "d6fce37b2d18a6258dcd25896e876b95280a626b8d603a3d7a52ef080a314f2b",
+          "remote-app": "932612a7bcda7bb01b7aff791dcae4fca7c4d7aa39724c54f7c3ba2e97e7e106"
+        },
+        "gateway_source": "62244e727684af38b70f282e84cecf035cfc6933e9b6ac7291b229f11137abe5",
+        "node_source": "dafc5ff94c47aacdabafcef20eea93a53e394ed6abc541343b8539e289527b68"
+      },
+      "product_sha256": "e975dec5dd47fb281ff9ea075d2fab2d45732507ed7bdc291aa3b8b7c2a58361",
+      "scope": "live simavr, Renode, S3 QEMU and Linux, host-routed UART and sockets"
+    },
+    "nvs": {
+      "elf_sha256": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+      "observations": [
+        {
+          "case": "first",
+          "console": [
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "nvs_sha256": "6d4dfc1c1347740f7a1705af5179c4acda8127aa0c5ef25debefce35ca2e5ab1"
+        },
+        {
+          "case": "reboot",
+          "console": [
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "nvs_sha256": "6d4dfc1c1347740f7a1705af5179c4acda8127aa0c5ef25debefce35ca2e5ab1"
+        },
+        {
+          "case": "provisioned",
+          "console": [
+            "Gateway ready nodes=3 timeout=777",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "nvs_sha256": "3200682b202deb7b619a904b4f827d3b2d203ef232d909be67443a7c30d6413d"
+        },
+        {
+          "case": "bad-crc",
+          "console": [
+            "Gateway startup=265 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "c6a7d698ec6fba327fc82b64cc36f22143c001e6f87f4f1c6d8c156dd10eefec"
+        },
+        {
+          "case": "short",
+          "console": [
+            "Gateway startup=260 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "566b46b4c493c7252d3fa4f4fe10dda4ba0ad2bda8549b4c9abddc301a6d26e7"
+        },
+        {
+          "case": "oversize",
+          "console": [
+            "Gateway startup=4364 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "af3cd403bf3ca95e2c3305484118acd17cb8907071d14e8a9bab96f5faa9a7dc"
+        },
+        {
+          "case": "future-version",
+          "console": [
+            "Gateway startup=266 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "fb078535c70342094bdbb3eb6f5a47e4b2850511a259821a73046e048d2520ba"
+        },
+        {
+          "case": "wrong-type",
+          "console": [
+            "Gateway startup=4355 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "f10b6fd2b0fc9a6489b1afbae5b6305d39e242699a4e10e8f4792d861d27bd00"
+        },
+        {
+          "case": "wrong-host-type",
+          "console": [
+            "Gateway startup=4355 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "96a170988a8052aa728df4fe9078bfd55182aa7f460ce7ab4757ac7add4d7b97"
+        },
+        {
+          "case": "malformed-host",
+          "console": [
+            "Gateway startup=258 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "ba987f7ff1d7aeea49d007f13c04c6dc6069a560f8cc220eb4e78070f1cd311b"
+        },
+        {
+          "case": "orphan-udp",
+          "console": [
+            "Gateway startup=258 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "236638c863238a4af6039659d75c23f5590d5a4c5654804f46d66fb03b9dcacb"
+        },
+        {
+          "case": "malformed-udp",
+          "console": [
+            "Gateway startup=258 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "934c38c13a48cc9725a6ce7a40d08b8a317a1ba0a17309aed61f9c50d7a65fb7"
+        },
+        {
+          "case": "invalid-timeout",
+          "console": [
+            "Gateway startup=265 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "nvs_sha256": "428f992e2370f870f6fe58f3e2edbec2bc6e2b468410521a675b3e948e694f03"
+        }
+      ],
+      "scope": "S3 model flash only"
+    },
+    "ota": {
+      "app_sha256": "b91f313235b3af6631e4cb730f0ff080ade1bc2f797c4c5ee81948b5bb5f0b00",
+      "elf_sha256": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+      "observations": [
+        {
+          "case": "baseline-boot",
+          "console": [
+            "OTA running=ota_0 trial=0 healthy=1",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "flash_sha256": "8ec9dd4ea5e9fe69f3b0c16ee8da7e503c1a559721ad3fb13b9033630835e206",
+          "otadata": {
+            "ota_0": 2
+          }
+        },
+        {
+          "case": "no-approval",
+          "console": [
+            "OTA running=ota_0 trial=0 healthy=1",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "flash_sha256": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "otadata": {
+            "ota_0": 2
+          }
+        },
+        {
+          "case": "wrong-length",
+          "console": [
+            "OTA running=ota_0 trial=0 healthy=1",
+            "OTA rejected error=260",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=4828"
+          ],
+          "flash_sha256": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "otadata": {
+            "ota_0": 2
+          }
+        },
+        {
+          "case": "wrong-digest",
+          "console": [
+            "OTA running=ota_0 trial=0 healthy=1",
+            "OTA rejected error=5379",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321264 minimum=321116 stack_free=4828"
+          ],
+          "flash_sha256": "50e4e0551c2bd7a07e51419bbb8ac2b4cbe519ca8fc7e98afc7e92bff6eb2257",
+          "otadata": {
+            "ota_0": 2
+          }
+        },
+        {
+          "case": "truncated",
+          "console": [
+            "OTA running=ota_0 trial=0 healthy=1",
+            "OTA rejected error=5379",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321264 minimum=321008 stack_free=3740"
+          ],
+          "flash_sha256": "a6e7de961c76509d78a096b69a2331ed94e87dfc690491a6a20ef95860942a51",
+          "otadata": {
+            "ota_0": 2
+          }
+        },
+        {
+          "case": "prepare-transfer-verify-activate",
+          "console": [
+            "OTA running=ota_0 trial=0 healthy=1",
+            "OTA verified next=ota_1 bytes=907680",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321264 minimum=321008 stack_free=3708"
+          ],
+          "flash_sha256": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "otadata": {
+            "ota_0": 2,
+            "ota_1": 0
+          }
+        },
+        {
+          "case": "trial-confirm",
+          "console": [
+            "OTA running=ota_1 trial=1 healthy=1",
+            "OTA confirmed=ota_1",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "flash_sha256": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "otadata": {
+            "ota_0": 2,
+            "ota_1": 2
+          }
+        },
+        {
+          "case": "cold-boot-no-replay",
+          "console": [
+            "OTA running=ota_1 trial=0 healthy=1",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "flash_sha256": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "otadata": {
+            "ota_0": 2,
+            "ota_1": 2
+          }
+        },
+        {
+          "case": "second-update",
+          "console": [
+            "OTA running=ota_1 trial=0 healthy=1",
+            "OTA verified next=ota_0 bytes=907680",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321264 minimum=321008 stack_free=3708"
+          ],
+          "flash_sha256": "f6638df67a5da158fc8bfa523e23e0730397a0c54c79460b4f48014cc6b1a10f",
+          "otadata": {
+            "ota_0": 0,
+            "ota_1": 2
+          }
+        },
+        {
+          "case": "trial-rejected",
+          "console": [
+            "OTA running=ota_0 trial=1 healthy=0",
+            "OTA running=ota_1 trial=0 healthy=0",
+            "Gateway startup=265 trial=0",
+            "Gateway stopped network=0 io=0 loop=0 nvs=0"
+          ],
+          "flash_sha256": "0c90eb4af3e7a9cc3e69c0cbde796f1492f5bdea2a0d1c99ee85248587da3374",
+          "otadata": {
+            "ota_0": 3,
+            "ota_1": 2
+          }
+        },
+        {
+          "case": "recovered-after-config-repair",
+          "console": [
+            "OTA running=ota_1 trial=0 healthy=1",
+            "Gateway ready nodes=3 timeout=3000",
+            "Gateway heap=321652 minimum=321572 stack_free=5516"
+          ],
+          "flash_sha256": "c7d7f820103e524e8075755f86ed621d3b060ac25f884eaa70f5a4bd4ec18c25",
+          "otadata": {
+            "ota_0": 3,
+            "ota_1": 2
+          }
+        }
+      ],
+      "scope": "S3 model, same-image maintenance, local NVS approval, no distribution or signing"
+    },
+    "scope": "六镜像产品取出 S3 ELF 与 Flash 输入。主机 UDP 与模型 UART、NVS 持久化和拒绝不合约记录、同镜像 OTA 本地批准和回滚。独立签名 OTA 使用不同测试载荷，详见 device.json。",
+    "uart": {
+      "machine": "esp32s3",
+      "observations": [
+        {
+          "console": "Gateway ready nodes=3 timeout=3000"
+        },
+        {
+          "boot": 1,
+          "case": "power",
+          "flags": 0,
+          "node": 1,
+          "sequence": 4294967295,
+          "uart_to_peer": "7e0c470101000001ffffffff00676a0c7e"
+        },
+        {
+          "boot": 1,
+          "case": "wrap",
+          "flags": 0,
+          "node": 1,
+          "sequence": 0,
+          "uart_to_peer": "7e0c470101000001000000000066f0fd7e"
+        },
+        {
+          "case": "duplicate",
+          "quiet_ms": 400
+        },
+        {
+          "boot": 7,
+          "case": "chassis",
+          "flags": 1,
+          "node": 2,
+          "sequence": 19,
+          "uart_to_peer": "7e0c470102010007000000137d5e7d5d990b7e"
+        },
+        {
+          "boot": 42,
+          "case": "sensor",
+          "flags": 2,
+          "node": 3,
+          "sequence": 31,
+          "uart_to_peer": "7e0c47010302002a0000001f02bcaece7e"
+        },
+        {
+          "boot": 8,
+          "case": "restart",
+          "flags": 0,
+          "node": 2,
+          "sequence": 0,
+          "uart_to_peer": "7e0c47010200000800000000005b8d007e"
+        },
+        {
+          "case": "previous-boot",
+          "quiet_ms": 400
+        },
+        {
+          "boot": 8,
+          "case": "next",
+          "flags": 0,
+          "node": 2,
+          "sequence": 1,
+          "uart_to_peer": "7e0c47010200000800000001005ccad77e"
+        }
+      ],
+      "scope": "Linux UDP and model UART",
+      "sha256": {
+        "gateway": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+        "peer": "6b114735c58b817efa1a7e69b0c06f45af0a845d3b4ae32e1decc8e21fda8b2a",
+        "shared_source": "62244e727684af38b70f282e84cecf035cfc6933e9b6ac7291b229f11137abe5"
+      }
+    }
+  },
+  "network": {
+    "endpoint": {
+      "observations": [
+        {
+          "mqtt": "round-1",
+          "qos": 1,
+          "topic": "robot/telemetry",
+          "udp": "round-1"
+        },
+        {
+          "broker": false,
+          "mqtt": "rejected",
+          "udp": "offline"
+        },
+        {
+          "mqtt": "round-2",
+          "qos": 1,
+          "topic": "robot/telemetry",
+          "udp": "round-2"
+        },
+        {
+          "mqtt": "round-3",
+          "qos": 1,
+          "topic": "robot/telemetry",
+          "udp": "round-3"
+        }
+      ],
+      "rejected_untrusted": true,
+      "restarted": true,
+      "scope": "model OpenETH via host loopback",
+      "sha256": "ab793a92059d245e3974f6112f20c0c7de5dd9d0f0d7b87391d7f1fae4a7cf16"
+    },
+    "scope": "S3 QEMU 在断网状态重复创建、停止并释放 MQTT。OpenETH 在本机回环运行 IPv4 单播、独立 TLS 信任链、MQTT QoS 1 和 UDP，令代理中断后验证恢复。模型报告多播地址过滤不受支持，未验证多播、射频或物理链路。",
+    "soak": {
+      "app_elf": "d3fdb1365d554936b10e858e2c108232612178eb408984474941943b8411bb15",
+      "boots": [
+        {
+          "boot": 1,
+          "cycles": 6,
+          "heap_after": 321400,
+          "heap_before": 321400,
+          "uart": "Network lifecycle PASS cycles=6 before=321400 after=321400"
+        },
+        {
+          "boot": 2,
+          "cycles": 6,
+          "heap_after": 321400,
+          "heap_before": 321400,
+          "uart": "Network lifecycle PASS cycles=6 before=321400 after=321400"
+        }
+      ],
+      "cycles": 12,
+      "scope": "S3 model offline MQTT lifecycle, fresh flash per boot"
+    },
+    "tls_accepted": 3,
+    "tls_rejected": 2
+  },
+  "owner": {
+    "by_image": {
+      "enroll": {
+        "cases": 31,
+        "conditions": 30,
+        "source": {
+          "bytes": 5906,
+          "location": "candidate",
+          "path": "products/esp-robot-gateway/provision/enroll.c",
+          "sha256": "62926eab695b8545e1d13bdcdb548099ddfb1e3d8f7a9f0404500efb7338388c"
+        }
+      },
+      "join": {
+        "cases": 22,
+        "conditions": 21,
+        "source": {
+          "bytes": 4775,
+          "location": "candidate",
+          "path": "products/esp-robot-gateway/thread/join.c",
+          "sha256": "ae17b9f71e75fd9a7d211dd0af38108f44e6a09c8516bd1671701fb4ba52f929"
+        }
+      },
+      "observe": {
+        "cases": 14,
+        "conditions": 13,
+        "source": {
+          "bytes": 2183,
+          "location": "candidate",
+          "path": "products/esp-robot-gateway/ethernet/observe.c",
+          "sha256": "61c3a3d7a90016525f65448b0171e256a6de54cb89571a266decdb99fe653aa0"
+        }
+      }
+    },
+    "scope": "QA 在 Linux 以替身 API 编译原始 app_main。记录失败点、逆序释放及在途资源保留掩码。线程与驱动内部时序限于模型覆盖范围。",
+    "summary": {
+      "bytes": 27608,
+      "location": "handoff",
+      "path": "checks/systems/gateway/ownership/qa.json",
+      "sha256": "3eeacae19df441f3e8b22cfc71d783e8bfde7836f12fd90b950afa7b50a58675"
+    }
+  },
+  "physical_runs": 0,
+  "product": {
+    "bytes": 12965,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/product.json",
+    "sha256": "f628f702df3c0516df7f379d2097edacab912011a52e8af4c82c4155aa231cdd"
+  },
+  "replay": {
+    "bytes": 30837,
+    "location": "repository",
+    "path": "engineering/records/v0.6.0/closure/gateway-ota.json",
+    "sha256": "6b89913bf11e3da069c7073a18e15eb8dd078d9fb41a0d7c0ef5b707b28584e3"
+  },
+  "services": {
+    "outputs": {
+      "ethernet-esp32p4-idf": {
+        "files": {
+          "app.bin": "4eb06a046ef1287786be737928185b77a7ad6b163fdfd1e0d654dcef79c3a8b8",
+          "app.elf": "c74b0d505f090bbfd2bbc23075fb3ea5b27817b6e8a0a8de309b7dcdf46801e2",
+          "bootloader.bin": "377ee3c0bbf8693c4c36511c9ac7291114572f35ab886cb0e63486ef7ed2258b",
+          "build-ir.json": "b168a4f2c62a84c923390cf5f98c9428ce6ec2aee429313953320545119de8b8",
+          "composition.json": "b168a4f2c62a84c923390cf5f98c9428ce6ec2aee429313953320545119de8b8",
+          "flash-plan.json": "75439212b11e7f6ba17ed13433250435bd18f87232242b5829e0341e491d9762",
+          "flasher_args.json": "8cf90903c6dc4a0696df58b5454119b73c4d3de483a3e69a094b6070a3aa0eaf",
+          "link.map": "9c3979e02ea1a296a9911ff61b820b1441799e613d479c4b1c871ba8dd38d7ae",
+          "partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "platform.lock": "d81b4db3373fc89f0d470416cee44fb1cc711046a85764a3a02c955eb8658712",
+          "resources.json": "b4f6dff4df17ba730dea340c9c122d5e6edda363c5850e2a7081ba083b3769ad",
+          "sdkconfig": "7dedff4e7fabcc2f4dc3be35d46821380518dd0410c5ed6afe93a82ae4ae1fc7"
+        },
+        "level": "build",
+        "log": {
+          "bytes": 1156,
+          "location": "handoff",
+          "path": "checks/systems/gateway/services/logs/ethernet-esp32p4-idf-verify.log",
+          "sha256": "8bd712dfb05066dca400c873e07523fe92491900641059d02c9a6152612b0228"
+        }
+      },
+      "provision-esp32s3-idf55": {
+        "files": {
+          "app.bin": "758cbaa052814f76a693f5252fd1a5a03f3ddf6504e8b3678041dee67452e205",
+          "app.elf": "b561b1e2e068893690652a42a9594efd75453ef0b7259d8ab73ed42b895076fa",
+          "bootloader.bin": "e823b0e25cb796a4772ca4abf4e7f1806126a4c2b6f16cfdf420229ddcec930b",
+          "build-ir.json": "251745868295a3938d2bb2e3c1643f090134e2b9e1f4ae6ae0ce75d3b06aef86",
+          "composition.json": "251745868295a3938d2bb2e3c1643f090134e2b9e1f4ae6ae0ce75d3b06aef86",
+          "flash-plan.json": "97b808005a1fad4d09bca3da935afc0ccdc95d6f17a4c0951d228ff01ebbd346",
+          "flasher_args.json": "0321209e5411af442f33491f955931ecadb7e1d4adcdc91f01eb31cc90c76540",
+          "link.map": "02aa3b27409d2d030c9d6894b4016c8cd7f69fc67b5b738d53f96c5825e6a9db",
+          "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+          "platform.lock": "902df655e467f30e3ead3de4c88e9bf37b95f09794f6efc8e4cc9b5203445a37",
+          "resources.json": "3ae863ee9dccfe53647949b9b592b4398b34a2760fe675a81aff2f9f6d3c3f49",
+          "sdkconfig": "cc9f3c3cb4b8d6b6367a41a04414789b064d811fa2beec1071aac25750ee812f",
+          "test-result.json": "75b8e5f36b2b95e58d0a3d8e7bcc5067feece3ff4f0743ea97aede44331e81cb"
+        },
+        "level": "model",
+        "log": {
+          "bytes": 1336,
+          "location": "handoff",
+          "path": "checks/systems/gateway/services/logs/provision-esp32s3-idf55-verify.log",
+          "sha256": "f57a03fb9b13e3a1dd2fd41832a7ffc238fcd2400d573684fe5b9acd72ad1d37"
+        }
+      },
+      "thread-esp32c5-idf": {
+        "files": {
+          "app.bin": "4dc996f90bebc5dfa18df6191a5b5d0895484380d979c9fdd48e5bbb5ce65700",
+          "app.elf": "553ab9d4870751ceb8e05a4a7efdcf6771009cea281c366b1e2d7246e73eba78",
+          "bootloader.bin": "05f925fc6ca44cfd18a0204f809ae864885a8952465d7cd4c9c42f9dbacf27b7",
+          "build-ir.json": "d2e09717f98b321b4d36488c26c70a79c24a3b4d7f6c0060ced5c4dcdf6d4dd4",
+          "composition.json": "d2e09717f98b321b4d36488c26c70a79c24a3b4d7f6c0060ced5c4dcdf6d4dd4",
+          "flash-plan.json": "72bf24636bb614e1242876af265db5a2f7cf68a522df07284a6ea03eee1a868f",
+          "flasher_args.json": "f0737004d3591eba92861ef5f68685abbeb6dd42919cefb8196d4c584056bd55",
+          "link.map": "3858ba86353670b13fb01f38c678f27e398f1a89c533d0a7846093e11276165f",
+          "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+          "platform.lock": "c71d68856a76a6b01e8dd5a70f3124dc244c148f71149cfe8c13d6dd708299ed",
+          "resources.json": "645be6c3b84f1c2582a7b3cc3e200b38da3faa5978bc59c2a2e6aeffb02d3b81",
+          "sdkconfig": "94a1c414a6478ae3ec8b2578fc104378573892651513302b3ac577309a1a4be5"
+        },
+        "level": "build",
+        "log": {
+          "bytes": 1243,
+          "location": "handoff",
+          "path": "checks/systems/gateway/services/logs/thread-esp32c5-idf-verify.log",
+          "sha256": "3f1bfea0346ea8128cbf1863824a1e0bae680134b1c72a9c9031511d995a316b"
+        }
+      },
+      "thread-esp32c6-idf": {
+        "files": {
+          "app.bin": "3cef7063b8925e817ada9135626349e2979b63099a9d5d5acd76b01b82253b36",
+          "app.elf": "a22f3a5ae94a84463ba1ebe874cd5c4a21c297fa191edd594d2573a27c048b67",
+          "bootloader.bin": "a21f9b7e6158a0d9eb73fb1aae18f57d38e96274a519669ebb09203364efc0e1",
+          "build-ir.json": "6a8ff46165a8b472a476fd0145e93e89ba58abd1ace83ea0f7adce83ea29d801",
+          "composition.json": "6a8ff46165a8b472a476fd0145e93e89ba58abd1ace83ea0f7adce83ea29d801",
+          "flash-plan.json": "a8e34e55ae1e138a5da75c06ee7c048b756189819d7b9a5d69e0e29b8593f47c",
+          "flasher_args.json": "0321209e5411af442f33491f955931ecadb7e1d4adcdc91f01eb31cc90c76540",
+          "link.map": "a6ff202c3e26cbcf4bd6624803033f3dd21679ab7b4cd20b08b359b34db310ea",
+          "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+          "platform.lock": "6140e81ea7f50ac5ba66e20afbbe43f882f4d55dae18afae7ec8319520fa84ea",
+          "resources.json": "2142d8afb18c07c1f7464cdce9fa1fc647c1a65125f2644b2b2b2af43babb1f1",
+          "sdkconfig": "9f3ee776b714fea564660baf5453b4dfcd83a61d445b8da9f1b651eb5f5a5fd8"
+        },
+        "level": "build",
+        "log": {
+          "bytes": 1243,
+          "location": "handoff",
+          "path": "checks/systems/gateway/services/logs/thread-esp32c6-idf-verify.log",
+          "sha256": "1075fcec0a1080918ad6bfaa31eebf88c4e878b58041dafdeabb9b54b5460a6b"
+        }
+      },
+      "thread-esp32h2-idf": {
+        "files": {
+          "app.bin": "92cafe76ec657ace6fd8c746de26e06926c9db217cbd5eece1ae45afdb4603da",
+          "app.elf": "0be1975d3d08b198b6c791bca6492b1107c36170dfac614ab475c47cffd9a9f2",
+          "bootloader.bin": "93864992321c8d209d0759f3bf4943f91f152925c0da7c27cea766bddbed8047",
+          "build-ir.json": "2d1958f9951b0cd6f0d357f9d59a139628d49cc8cb055b85b19e571c2e461d1c",
+          "composition.json": "2d1958f9951b0cd6f0d357f9d59a139628d49cc8cb055b85b19e571c2e461d1c",
+          "flash-plan.json": "0248342906568ab3eb00f794697630ffd18d6a3eb61f8454edfaec66d1340bd4",
+          "flasher_args.json": "b9715abe37f3f14ecb5bf41026644b068c6e8ee6f8aa7837cceb1401bf061b35",
+          "link.map": "fecf675abb825ec5a949c1328c4837b24dbee1218fe7515c20b9ba5c4555b1d7",
+          "otadata.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "partition-table.bin": "6aad216ae92d6325f29eb9ae527f5f4413c2d4c46f1e60156db3f23215888a3f",
+          "platform.lock": "745ad0e13f0f0cb21aa8ddf01c53f2cd3cee3a54a1b4780f9adb65fdc89d16f5",
+          "resources.json": "b8819a38dfc3fb6461fc10ecde1eed7654fc2a7912a12d33ac743cfa710ee1c2",
+          "sdkconfig": "5484b8788aeecb72d6cf4c7e1650f4325b12f20f548f6a077f77a58d2a43df9c"
+        },
+        "level": "build",
+        "log": {
+          "bytes": 1243,
+          "location": "handoff",
+          "path": "checks/systems/gateway/services/logs/thread-esp32h2-idf-verify.log",
+          "sha256": "27e47f4c56b5bfb2c53d5b08a448e7823c633708ccca3eaf1c42d85fe176a6a7"
+        }
+      }
+    },
+    "scope": "S3 Provisioning 使用原生 IDF 栈进入模型，P4 Ethernet 和三个 Thread 目标执行编译、链接及文件验证。BLE 传输、无线入网及目标 PHY 行为未执行。"
+  },
+  "shared": {
+    "bytes": 5356,
+    "location": "candidate",
+    "path": "products/esp-robot-gateway/gateway/gateway.c",
+    "sha256": "62244e727684af38b70f282e84cecf035cfc6933e9b6ac7291b229f11137abe5"
+  },
+  "technical_index": {
+    "bytes": 366063,
+    "location": "handoff",
+    "path": "checks/systems/gateway/gateway-acceptance.zip",
+    "sha256": "c2078bdac762d1bd94471564eef6028ff73c8fc4215facb6928cf548b8110bbb"
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}

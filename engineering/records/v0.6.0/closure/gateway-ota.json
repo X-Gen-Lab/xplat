@@ -1,0 +1,898 @@
+{
+  "commit": "ef6304ac5bd33199793e8b5b94880a14ab264c74",
+  "compared": {
+    "bytes": 1299,
+    "location": "handoff",
+    "path": "checks/systems/gateway/models/acceptance.json",
+    "sha256": "538a2c73b7640e61cc5a6da9c8ce246fdaeb803908a23aee8d9ddc4d3ed81dca"
+  },
+  "decision": "完整软件验证在实测的双 CPU 配置完成。排除单 CPU 和单线程翻译作为此项的软件验收配置，其他负载仍须按各自实测配置执行。",
+  "diagnostics": {
+    "ota-diag1": {
+      "actual": [
+        {
+          "affinity": [
+            3
+          ],
+          "after": "8ec9dd4ea5e9fe69f3b0c16ee8da7e503c1a559721ad3fb13b9033630835e206",
+          "before": "9aba56c16fae7de97c9e609c2b7fe1cacef53817d4f240c477bd603dc9c9a919",
+          "changed": [
+            "nvs",
+            "otadata"
+          ],
+          "child_cpu": 3.781358,
+          "console": "7234c232c95ceaefa59ab4cfc166fd5df894c24c16cff0162968a10d068b29c5",
+          "index": 1,
+          "returncode": 0,
+          "wall": 4.808214021999447
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "before": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "changed": [],
+          "child_cpu": 4.144397000000001,
+          "console": "5a6b0044db02a8bceac7e7551cb449569267fd7561dc7cbbc2902b52f24ade36",
+          "index": 2,
+          "returncode": 0,
+          "wall": 5.004816882999876
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "before": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "changed": [],
+          "child_cpu": 4.562780999999999,
+          "console": "256a0f45e2c117ddb5cb0254c094e3402efe0b5a2b1bdc11c8fbbbce76fae134",
+          "index": 3,
+          "returncode": 0,
+          "wall": 4.73937561600178
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "50e4e0551c2bd7a07e51419bbb8ac2b4cbe519ca8fc7e98afc7e92bff6eb2257",
+          "before": "bfaf1117ff8ddb45f994f46d932906e512a3fa15d9dfec26c6280dcc81c5ca76",
+          "changed": [
+            "nvs"
+          ],
+          "child_cpu": 12.16021,
+          "console": "986d335ca1b5d2f97643dcd9cab342269fbe0ffd3a043c1258d868f7ebbba596",
+          "index": 4,
+          "returncode": 0,
+          "wall": 13.068933111997467
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "a6e7de961c76509d78a096b69a2331ed94e87dfc690491a6a20ef95860942a51",
+          "before": "29ad0aeb2c0670066bd7f84bcb546fc70b69daf577c4844e39b26a89b438c150",
+          "changed": [
+            "nvs",
+            "ota_1"
+          ],
+          "child_cpu": 29.388735999999998,
+          "console": "95375f4d25ce9bac066c727ce642d29eb904437cb87e78360111bc597b0c8703",
+          "index": 5,
+          "returncode": 0,
+          "wall": 32.41677763500047
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "before": "b8051a0ccff469d49acfbd2a4ed4460454e480634a3e482233dba6c8f21c90cb",
+          "changed": [
+            "nvs",
+            "otadata",
+            "ota_1"
+          ],
+          "child_cpu": 85.77182499999998,
+          "console": "7971158e78a724ff3464f56ab10cb95929137e8c8660735cf21d403b96ad81f7",
+          "index": 6,
+          "returncode": 0,
+          "wall": 89.53738617000272
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "before": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "changed": [
+            "otadata"
+          ],
+          "child_cpu": 3.808331000000038,
+          "console": "465cdd38e47e9bfe4b32be1ad9c5ec6804e12c6c21169bde02d0bef31e970eaf",
+          "index": 7,
+          "returncode": 0,
+          "wall": 3.8922164279974822
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "before": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "changed": [],
+          "child_cpu": 3.329297999999966,
+          "console": "1e690b85eaab927edf7da5fd470c67a7b1e3285a196157ebc703c3f31f1c6edc",
+          "index": 8,
+          "returncode": 0,
+          "wall": 3.3733930369999143
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "b75728017492de92f926b4157222e3228155304e8d9fa00c86c05ba69521a782",
+          "before": "e16acb199bdb66afee91de46ba23b756dac5433203024cdb2f9f9077c7e01a51",
+          "changed": [
+            "nvs",
+            "ota_0"
+          ],
+          "child_cpu": 11.89153300000001,
+          "console": "1653b504f6e804f7e98c21494e6e0076c5e9146ee1801f8b21daedafab5d687d",
+          "index": 9,
+          "returncode": -11,
+          "wall": 13.520259379998606
+        }
+      ],
+      "complete": false,
+      "log": {
+        "bytes": 3096,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-diag1/run.log",
+        "sha256": "20dc5320510dbea6e801804618e6577d298de0511eac9ab60162098af4ca4477"
+      },
+      "source": {
+        "bytes": 823,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-diag1/inputs.json",
+        "sha256": "1598d6644346a6dad6b8cd156827b6b24a090c60d164a471fa0d4c9dfaee150d"
+      }
+    },
+    "ota-diag2": {
+      "actual": [
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "8ec9dd4ea5e9fe69f3b0c16ee8da7e503c1a559721ad3fb13b9033630835e206",
+          "before": "9aba56c16fae7de97c9e609c2b7fe1cacef53817d4f240c477bd603dc9c9a919",
+          "changed": [
+            "nvs",
+            "otadata"
+          ],
+          "child_cpu": 0.838298,
+          "console": "dc7ccb905a7413b367effc661933c87524635324f7ae3ff6d6f44924248affdd",
+          "index": 1,
+          "returncode": 0,
+          "wall": 0.6132590250017529
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "before": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "changed": [],
+          "child_cpu": 0.881184,
+          "console": "27f87f73e72feb537fe69c0de9fe2f9b3e5b05db65bee0777d26d2c9b9bef143",
+          "index": 2,
+          "returncode": 0,
+          "wall": 0.6133095719997073
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "before": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "changed": [],
+          "child_cpu": 0.8348900000000001,
+          "console": "dcb4f384eb38358ed5310e3f7059462a3f2ddaa308f51c2eb48917aa52052789",
+          "index": 3,
+          "returncode": 0,
+          "wall": 0.6133221929994761
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "50e4e0551c2bd7a07e51419bbb8ac2b4cbe519ca8fc7e98afc7e92bff6eb2257",
+          "before": "bfaf1117ff8ddb45f994f46d932906e512a3fa15d9dfec26c6280dcc81c5ca76",
+          "changed": [
+            "nvs"
+          ],
+          "child_cpu": 1.25751,
+          "console": "30b9d629d80e760d65b0864daeb63593efd4d1e9603e5815b8e6d1b12446eb44",
+          "index": 4,
+          "returncode": 0,
+          "wall": 0.8139654549995612
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "a6e7de961c76509d78a096b69a2331ed94e87dfc690491a6a20ef95860942a51",
+          "before": "29ad0aeb2c0670066bd7f84bcb546fc70b69daf577c4844e39b26a89b438c150",
+          "changed": [
+            "nvs",
+            "ota_1"
+          ],
+          "child_cpu": 7.072813999999999,
+          "console": "405cca2ba3fca10e4cdf7c04882c26de2582d4bb081f5f87068fc18e4b8719a9",
+          "index": 5,
+          "returncode": 0,
+          "wall": 4.856881500996678
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "before": "b8051a0ccff469d49acfbd2a4ed4460454e480634a3e482233dba6c8f21c90cb",
+          "changed": [
+            "nvs",
+            "otadata",
+            "ota_1"
+          ],
+          "child_cpu": 8.662257000000002,
+          "console": "e45158b3932f85de1b6fa2bcf4a3bcc0ca020ca129b61a1eb55cf95c3a963e1c",
+          "index": 6,
+          "returncode": 0,
+          "wall": 5.7655140410024615
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "before": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "changed": [
+            "otadata"
+          ],
+          "child_cpu": 0.798926999999999,
+          "console": "95e91f54e3f1147f2d7d23a828282e78b811b1862080cfadcd5f955f9efa8f1f",
+          "index": 7,
+          "returncode": 0,
+          "wall": 0.611896236998291
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "before": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "changed": [],
+          "child_cpu": 0.8753439999999983,
+          "console": "1726b76ce694261542d79ce586240072c3594e01e2ee6c56a9ad8b5a546be12d",
+          "index": 8,
+          "returncode": 0,
+          "wall": 0.6104416819980543
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "f6638df67a5da158fc8bfa523e23e0730397a0c54c79460b4f48014cc6b1a10f",
+          "before": "e16acb199bdb66afee91de46ba23b756dac5433203024cdb2f9f9077c7e01a51",
+          "changed": [
+            "nvs",
+            "otadata"
+          ],
+          "child_cpu": 8.864837000000001,
+          "console": "b5abc70f8f59d39c6ea95898a94988c0944fe774385ce0bdf84c8169cf45543f",
+          "index": 9,
+          "returncode": 0,
+          "wall": 5.8980842379969545
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "0c90eb4af3e7a9cc3e69c0cbde796f1492f5bdea2a0d1c99ee85248587da3374",
+          "before": "e8d537c8e0672d3eee0ee76eb5f5ba99931e6313095af826fe89dab0024205f5",
+          "changed": [
+            "otadata"
+          ],
+          "child_cpu": 1.8225830000000016,
+          "console": "0fe3a043536db65538f3102504d3e05cf1d198cde10595d515809de8253c2b34",
+          "index": 10,
+          "returncode": 0,
+          "wall": 1.3112158840012853
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "c7d7f820103e524e8075755f86ed621d3b060ac25f884eaa70f5a4bd4ec18c25",
+          "before": "c7d7f820103e524e8075755f86ed621d3b060ac25f884eaa70f5a4bd4ec18c25",
+          "changed": [],
+          "child_cpu": 0.7871349999999993,
+          "console": "eb19e68521e9b881a3e343f1c723bef99f39b3eb9854ae897444907f43fda75b",
+          "index": 11,
+          "returncode": 0,
+          "wall": 0.5069762830025866
+        }
+      ],
+      "complete": true,
+      "log": {
+        "bytes": 5706,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-diag2/run.log",
+        "sha256": "ac563111a5a6824235f167d51f5e67674b2bf610cd5b15599870036ffd75df02"
+      },
+      "source": {
+        "bytes": 823,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-diag2/inputs.json",
+        "sha256": "dac96ea62c125f14f88a83b052befb9b5855f1db7bff54d3f7bdf20c84188ca8"
+      }
+    },
+    "ota-diag3": {
+      "actual": [
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "8ec9dd4ea5e9fe69f3b0c16ee8da7e503c1a559721ad3fb13b9033630835e206",
+          "before": "9aba56c16fae7de97c9e609c2b7fe1cacef53817d4f240c477bd603dc9c9a919",
+          "changed": [
+            "nvs",
+            "otadata"
+          ],
+          "child_cpu": 0.9765999999999999,
+          "console": "9ee5b979c00feca8a8445b6e0ca6cc58648dde6abb581799959c05d01df744b8",
+          "index": 1,
+          "returncode": 0,
+          "wall": 0.7491348740004469
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "before": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "changed": [],
+          "child_cpu": 0.8042589999999998,
+          "console": "a1fb7983ad6f3d8254e323013cf1fa1972b7dff69566619d58a3d24bc7c996fd",
+          "index": 2,
+          "returncode": 0,
+          "wall": 0.6125783179995778
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "before": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "changed": [],
+          "child_cpu": 1.0657799999999997,
+          "console": "08c9885ac6dd95fc2a5208f2fbe1c98f776c55eb2baea56123235b951dc89c20",
+          "index": 3,
+          "returncode": 0,
+          "wall": 0.7164593249981408
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "50e4e0551c2bd7a07e51419bbb8ac2b4cbe519ca8fc7e98afc7e92bff6eb2257",
+          "before": "bfaf1117ff8ddb45f994f46d932906e512a3fa15d9dfec26c6280dcc81c5ca76",
+          "changed": [
+            "nvs"
+          ],
+          "child_cpu": 1.4654739999999995,
+          "console": "6c0db0b1a291c7d2ac3c123a665920d8c60ee697004f4ad830a9db970b1a46f2",
+          "index": 4,
+          "returncode": 0,
+          "wall": 1.0330521969990514
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "a6e7de961c76509d78a096b69a2331ed94e87dfc690491a6a20ef95860942a51",
+          "before": "29ad0aeb2c0670066bd7f84bcb546fc70b69daf577c4844e39b26a89b438c150",
+          "changed": [
+            "nvs",
+            "ota_1"
+          ],
+          "child_cpu": 7.322415000000001,
+          "console": "0bcb4f79abd4cfe4682ae68c8593abe143ba528f0e836cbc020b05268ff46994",
+          "index": 5,
+          "returncode": 0,
+          "wall": 4.871745536001981
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "before": "b8051a0ccff469d49acfbd2a4ed4460454e480634a3e482233dba6c8f21c90cb",
+          "changed": [
+            "nvs",
+            "otadata",
+            "ota_1"
+          ],
+          "child_cpu": 8.968541,
+          "console": "9906ec942c378d5948eff0164462ed5a6fd1fd3cdb9bbe3e952f1f9326d97484",
+          "index": 6,
+          "returncode": 0,
+          "wall": 5.936438935998012
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "before": "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753",
+          "changed": [
+            "otadata"
+          ],
+          "child_cpu": 1.000471000000001,
+          "console": "4481e81fde1f3012e92905aca1d990edf4dc3bc891443548e790ed50aefd038e",
+          "index": 7,
+          "returncode": 0,
+          "wall": 0.7158835900008853
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "before": "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c",
+          "changed": [],
+          "child_cpu": 0.9090519999999991,
+          "console": "b64196645ae57bd53e03c5291a8bb51fba704e678e130055ac9aae0ffa9390da",
+          "index": 8,
+          "returncode": 0,
+          "wall": 0.6144021410000278
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "f6638df67a5da158fc8bfa523e23e0730397a0c54c79460b4f48014cc6b1a10f",
+          "before": "e16acb199bdb66afee91de46ba23b756dac5433203024cdb2f9f9077c7e01a51",
+          "changed": [
+            "nvs",
+            "otadata"
+          ],
+          "child_cpu": 8.554457000000003,
+          "console": "c13aca24db1d90d5744f3adf2ca4f8974c1ca7e9e24f30237e1cdb32d0a22298",
+          "index": 9,
+          "returncode": 0,
+          "wall": 5.766316879999067
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "0c90eb4af3e7a9cc3e69c0cbde796f1492f5bdea2a0d1c99ee85248587da3374",
+          "before": "e8d537c8e0672d3eee0ee76eb5f5ba99931e6313095af826fe89dab0024205f5",
+          "changed": [
+            "otadata"
+          ],
+          "child_cpu": 1.6717330000000032,
+          "console": "ac7e07dc2fc7248777e3c30aedf4743d18e1ee7f840fa173c7f8c449f17746b9",
+          "index": 10,
+          "returncode": 0,
+          "wall": 1.217512691000593
+        },
+        {
+          "affinity": [
+            3,
+            4
+          ],
+          "after": "c7d7f820103e524e8075755f86ed621d3b060ac25f884eaa70f5a4bd4ec18c25",
+          "before": "c7d7f820103e524e8075755f86ed621d3b060ac25f884eaa70f5a4bd4ec18c25",
+          "changed": [],
+          "child_cpu": 0.8050849999999983,
+          "console": "6ea273e03db33e1aadc3cb32dfeac83bb7ab088691b248187a74c997af62e9d1",
+          "index": 11,
+          "returncode": 0,
+          "wall": 0.6119721329996537
+        }
+      ],
+      "complete": true,
+      "log": {
+        "bytes": 5705,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-diag3/run.log",
+        "sha256": "17fc2692238380672a896084cb0571bc6f69a0ffcdb9ad6f2961b80ad643ed96"
+      },
+      "source": {
+        "bytes": 823,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-diag3/inputs.json",
+        "sha256": "0e28460a56f72a2084cbf5369762d63aec3dffd5c34518b19cc246aeac740404"
+      }
+    },
+    "ota-single1": {
+      "actual": [
+        {
+          "affinity": [
+            3
+          ],
+          "after": "8ec9dd4ea5e9fe69f3b0c16ee8da7e503c1a559721ad3fb13b9033630835e206",
+          "before": "9aba56c16fae7de97c9e609c2b7fe1cacef53817d4f240c477bd603dc9c9a919",
+          "changed": [
+            "nvs",
+            "otadata"
+          ],
+          "child_cpu": 7.334594,
+          "console": "689cdf7d914fa2803bf68625dc8b89a88cde9997b4cb70f06ec177d54d578c7c",
+          "index": 1,
+          "returncode": 0,
+          "wall": 7.628797984998528
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "before": "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4",
+          "changed": [],
+          "child_cpu": 8.222424,
+          "console": "bbabbf949bf796962d783e05c0aa881e4a017c8bdf3fba4cdb5cde05f9edbf81",
+          "index": 2,
+          "returncode": 0,
+          "wall": 8.362466484999459
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "before": "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba",
+          "changed": [],
+          "child_cpu": 9.185115000000003,
+          "console": "0d60e21f5bbedc1ab088ee349f1067e3dd68d763bb303a2c1bd35c9e48097637",
+          "index": 3,
+          "returncode": 0,
+          "wall": 9.346708389002742
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "50e4e0551c2bd7a07e51419bbb8ac2b4cbe519ca8fc7e98afc7e92bff6eb2257",
+          "before": "bfaf1117ff8ddb45f994f46d932906e512a3fa15d9dfec26c6280dcc81c5ca76",
+          "changed": [
+            "nvs"
+          ],
+          "child_cpu": 27.272581999999996,
+          "console": "8a1de4ca4353a45fac6ccbf568675e6b47a12707e6dd9554a96bf97be53a4514",
+          "index": 4,
+          "returncode": 0,
+          "wall": 27.71774750199984
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "a6e7de961c76509d78a096b69a2331ed94e87dfc690491a6a20ef95860942a51",
+          "before": "29ad0aeb2c0670066bd7f84bcb546fc70b69daf577c4844e39b26a89b438c150",
+          "changed": [
+            "nvs",
+            "ota_1"
+          ],
+          "child_cpu": 62.50156200000001,
+          "console": "e257ff0e34bad2c5527cfbfd78ae119a2e6611328a7ce2e80944d097e719a67c",
+          "index": 5,
+          "returncode": 0,
+          "wall": 67.66107954799736
+        },
+        {
+          "affinity": [
+            3
+          ],
+          "after": "8d62c8e3e6385512deb86d5a132721f4ebbe6e0eab4fbee7981d863c9384ca7e",
+          "before": "b8051a0ccff469d49acfbd2a4ed4460454e480634a3e482233dba6c8f21c90cb",
+          "changed": [
+            "nvs",
+            "ota_1"
+          ],
+          "child_cpu": 85.61376,
+          "console": "d3c496c54cba6a270cbe533273b3ecef31e905f4f46fb60395c3c13a64213fa3",
+          "index": 6,
+          "returncode": -9,
+          "wall": 90.10438051200254
+        }
+      ],
+      "complete": false,
+      "log": {
+        "bytes": 4740,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-single1/run.log",
+        "sha256": "24135fa7a1653d37cff832c1e961ef4bb1f463adb7069002ae1e1c038ebe88fe"
+      },
+      "source": {
+        "bytes": 837,
+        "location": "handoff",
+        "path": "checks/observations/gateway-ota/ota-single1/inputs.json",
+        "sha256": "bf2154dc0950befd8c02c136789da6eb291edfc43d01ebea52b41357aea84e9e"
+      }
+    }
+  },
+  "first": {
+    "case": "truncated",
+    "child_exit": null,
+    "driver": {
+      "bytes": 1767,
+      "location": "handoff",
+      "path": "checks/observations/gateway-first/models/logs/ota.log",
+      "sha256": "c0bec3dee85f83680f1c0880719c019b3fbb2b9a391d085b2a2e096ea6579910"
+    },
+    "observation": "第 5 次启动仅观察到 ota_0 健康。原始检查在 43.17 秒内因进程已退出失败。单轮限时 90 秒，首次没有收集 QEMU 退出码，不能倒推其信号或根因。",
+    "receipt": {
+      "bytes": 1300,
+      "location": "handoff",
+      "path": "checks/observations/gateway-first/models/acceptance.json",
+      "sha256": "394e71b51a74533428c315a592e34553d1f4ebee99f60eb80c6a0ba8a15df2a5"
+    }
+  },
+  "formal_elapsed": 23.85,
+  "media": {
+    "bytes": 608168,
+    "location": "handoff",
+    "path": "checks/observations/gateway-ota/media.tar.xz",
+    "sha256": "6422d98c7f92c6199dccd63e72ac38962ac2fda4ffefa38c45cd3ec739cad510"
+  },
+  "media_locations": {
+    "0c90eb4af3e7a9cc3e69c0cbde796f1492f5bdea2a0d1c99ee85248587da3374": [
+      "ota-diag2/10/after.bin",
+      "ota-diag3/10/after.bin"
+    ],
+    "29ad0aeb2c0670066bd7f84bcb546fc70b69daf577c4844e39b26a89b438c150": [
+      "ota-diag1/05/before.bin",
+      "ota-diag2/05/before.bin",
+      "ota-diag3/05/before.bin",
+      "ota-single1/05/before.bin"
+    ],
+    "50e4e0551c2bd7a07e51419bbb8ac2b4cbe519ca8fc7e98afc7e92bff6eb2257": [
+      "ota-diag1/04/after.bin",
+      "ota-diag2/04/after.bin",
+      "ota-diag3/04/after.bin",
+      "ota-single1/04/after.bin"
+    ],
+    "700a7acaa174ea059b9913e0a22f849fc2a6a8449ab034e65fc67b00d3e5ebd4": [
+      "ota-diag1/02/before.bin",
+      "ota-diag1/02/after.bin",
+      "ota-diag2/02/before.bin",
+      "ota-diag2/02/after.bin",
+      "ota-diag3/02/before.bin",
+      "ota-diag3/02/after.bin",
+      "ota-single1/02/before.bin",
+      "ota-single1/02/after.bin"
+    ],
+    "794d749565979066f5793a9b901652307017f526f59904b67d04feb3f252f753": [
+      "ota-diag1/06/after.bin",
+      "ota-diag1/07/before.bin",
+      "ota-diag2/06/after.bin",
+      "ota-diag2/07/before.bin",
+      "ota-diag3/06/after.bin",
+      "ota-diag3/07/before.bin"
+    ],
+    "8d62c8e3e6385512deb86d5a132721f4ebbe6e0eab4fbee7981d863c9384ca7e": [
+      "ota-single1/06/after.bin"
+    ],
+    "8ec9dd4ea5e9fe69f3b0c16ee8da7e503c1a559721ad3fb13b9033630835e206": [
+      "ota-diag1/01/after.bin",
+      "ota-diag2/01/after.bin",
+      "ota-diag3/01/after.bin",
+      "ota-single1/01/after.bin"
+    ],
+    "9aba56c16fae7de97c9e609c2b7fe1cacef53817d4f240c477bd603dc9c9a919": [
+      "ota-diag1/01/before.bin",
+      "ota-diag2/01/before.bin",
+      "ota-diag3/01/before.bin",
+      "ota-single1/01/before.bin"
+    ],
+    "a6e7de961c76509d78a096b69a2331ed94e87dfc690491a6a20ef95860942a51": [
+      "ota-diag1/05/after.bin",
+      "ota-diag2/05/after.bin",
+      "ota-diag3/05/after.bin",
+      "ota-single1/05/after.bin"
+    ],
+    "b75728017492de92f926b4157222e3228155304e8d9fa00c86c05ba69521a782": [
+      "ota-diag1/09/after.bin"
+    ],
+    "b8051a0ccff469d49acfbd2a4ed4460454e480634a3e482233dba6c8f21c90cb": [
+      "ota-diag1/06/before.bin",
+      "ota-diag2/06/before.bin",
+      "ota-diag3/06/before.bin",
+      "ota-single1/06/before.bin"
+    ],
+    "bfaf1117ff8ddb45f994f46d932906e512a3fa15d9dfec26c6280dcc81c5ca76": [
+      "ota-diag1/04/before.bin",
+      "ota-diag2/04/before.bin",
+      "ota-diag3/04/before.bin",
+      "ota-single1/04/before.bin"
+    ],
+    "c7d7f820103e524e8075755f86ed621d3b060ac25f884eaa70f5a4bd4ec18c25": [
+      "ota-diag2/11/before.bin",
+      "ota-diag2/11/after.bin",
+      "ota-diag3/11/before.bin",
+      "ota-diag3/11/after.bin"
+    ],
+    "d5bd961b694ec532adfae9880ed598c8faaea605b32198c42f42b57a9fb254ba": [
+      "ota-diag1/03/before.bin",
+      "ota-diag1/03/after.bin",
+      "ota-diag2/03/before.bin",
+      "ota-diag2/03/after.bin",
+      "ota-diag3/03/before.bin",
+      "ota-diag3/03/after.bin",
+      "ota-single1/03/before.bin",
+      "ota-single1/03/after.bin"
+    ],
+    "db0f820e9b9fbd1f68143a78799782dd93ad642f659e94ccd9ed973cc9a78e5c": [
+      "ota-diag1/07/after.bin",
+      "ota-diag1/08/before.bin",
+      "ota-diag1/08/after.bin",
+      "ota-diag2/07/after.bin",
+      "ota-diag2/08/before.bin",
+      "ota-diag2/08/after.bin",
+      "ota-diag3/07/after.bin",
+      "ota-diag3/08/before.bin",
+      "ota-diag3/08/after.bin"
+    ],
+    "e16acb199bdb66afee91de46ba23b756dac5433203024cdb2f9f9077c7e01a51": [
+      "ota-diag1/09/before.bin",
+      "ota-diag2/09/before.bin",
+      "ota-diag3/09/before.bin"
+    ],
+    "e8d537c8e0672d3eee0ee76eb5f5ba99931e6313095af826fe89dab0024205f5": [
+      "ota-diag2/10/before.bin",
+      "ota-diag3/10/before.bin"
+    ],
+    "f6638df67a5da158fc8bfa523e23e0730397a0c54c79460b4f48014cc6b1a10f": [
+      "ota-diag2/09/after.bin",
+      "ota-diag3/09/after.bin"
+    ]
+  },
+  "minimum_variance": [
+    {
+      "case": "truncated",
+      "minimum_A": 321008,
+      "minimum_B": 320992
+    },
+    {
+      "case": "cold-boot-no-replay",
+      "minimum_A": 321572,
+      "minimum_B": 321556
+    }
+  ],
+  "observer": {
+    "bytes": 3099,
+    "location": "handoff",
+    "path": "checks/observations/gateway-ota/time_boot.py",
+    "sha256": "6cd9df18fbdaf3f2720d431bd93587288b48d427e2c15a00e8b7bf02471f424d"
+  },
+  "observer_qa": {
+    "bytes": 4392,
+    "location": "handoff",
+    "path": "checks/observations/gateway-ota/qa/gateway-ota-uart.json",
+    "sha256": "e4a1e104280de96579a2877dc0bba826e46aa4531205f6ea9effce2a327f3768"
+  },
+  "process": [
+    "在原时限和原镜像下分开记录三种情况。初次中途退出未记录子进程状态。后续单 CPU 的第 9 次启动记录 QEMU 自身以 -11 退出。单线程 TCG 对照在第 6 次达到原 90 秒时限后测试程序终止模型。三者均不计通过。",
+    "对双核 S3 的升级负载预留两枚逻辑 CPU。保留原双核客体、QEMU 可执行文件与参数、两侧实际产品镜像和 90 秒时限。A 使用 CPU 3,4，B 使用 2,4。共享同一把排队锁。初次 A、单 CPU 与单线程 TCG 的失败均可从原件追溯。",
+    "两套正式执行中每轮完成 11 次启动，逐项一致的观测为槽位、完整 Flash、OTA 消息及错误码。两份最低空闲堆样本差 16 字节。A 再完成两轮原条件计时，每个模型进程均正常结束。",
+    "74 个前后介质状态按 SHA-256 去重为 18 个 8 MiB 文件，保留全部对应关系。每组状态的 before 和 after 均可直接查找。未定位宿主模拟器内部信号成因，无法推断首轮退出信号或保证其他 CPU 分配稳定。"
+  ],
+  "qa": {
+    "affinity": {
+      "bytes": 8984,
+      "location": "handoff",
+      "path": "checks/observations/gateway-ota/qa/model-affinity.json",
+      "sha256": "e89513eabab8099857e13e975cc7b370e5cca74d02a3f38db15aa33bd7a6a945"
+    },
+    "boot_states": [
+      {
+        "ota_0": 2
+      },
+      {
+        "ota_0": 2
+      },
+      {
+        "ota_0": 2
+      },
+      {
+        "ota_0": 2
+      },
+      {
+        "ota_0": 2
+      },
+      {
+        "ota_0": 2,
+        "ota_1": 0
+      },
+      {
+        "ota_0": 2,
+        "ota_1": 2
+      },
+      {
+        "ota_0": 2,
+        "ota_1": 2
+      },
+      {
+        "ota_0": 0,
+        "ota_1": 2
+      },
+      {
+        "ota_0": 3,
+        "ota_1": 2
+      },
+      {
+        "ota_0": 3,
+        "ota_1": 2
+      }
+    ],
+    "case": {
+      "bytes": 18407,
+      "location": "handoff",
+      "path": "checks/observations/gateway-ota/qa/checked-gateway-models.json",
+      "sha256": "d59741f0279e52bbf21eab4ab0eaa60b1ef0771b676d70b0974b75aa59775743"
+    },
+    "elapsed": 32.7,
+    "events": {
+      "bytes": 3226,
+      "location": "handoff",
+      "path": "checks/observations/gateway-ota/qa/uart/events.json",
+      "sha256": "e9bd59306a1973c1bafc2aff5f29a45d05ec794281374a244fe225e6518c53f3"
+    },
+    "receipt": {
+      "bytes": 1298,
+      "location": "handoff",
+      "path": "checks/observations/gateway-ota/qa/acceptance.json",
+      "sha256": "2a571019840e6485f2a5cdb619e880077c5b2b2c50b5c777219735ea215362d3"
+    }
+  },
+  "qemu": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+  "scheduling": {
+    "bytes": 2427,
+    "location": "handoff",
+    "path": "checks/observations/gateway-ota/models-queue.log",
+    "sha256": "fae8536a89f842f0a581fdbf59f86b6e924c19946ffc67ace6d0b465acba04ef"
+  },
+  "scope": "S3 gateway staging and recovery only",
+  "script": {
+    "bytes": 8026,
+    "location": "candidate",
+    "path": "products/esp-robot-gateway/tests/ota.py",
+    "sha256": "fc868780669a5e5d4c2dfe5a81562de5001079962d0a417bd9d5c51506d37c4b"
+  },
+  "tree": "965368b2c49179f2916dbcfb95d293710572dd6c"
+}
