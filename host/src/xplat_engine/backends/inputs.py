@@ -45,18 +45,30 @@ def compiler_inputs(plan, stage):
     # Board, source-archive and generated headers are target inputs. Component and
     # Provider headers are available only through their frozen dependency edges.
     target_headers = headers.difference(*module_headers.values())
+    spec = plan.get("esp_idf", {})
+    published = {}
+    for name, owned in module_headers.items():
+        key = "main" if name == plan.get("application") else component_name(name)
+        part = spec.get("components", {}).get(key, {})
+        private = tuple(stage / path for path in part.get("priv_include_dirs", ()))
+        # Even a relative include can cross the component boundary. Exclude every
+        # nested private header from direct and transitive consumers.
+        published[name] = {header for header in owned if not any(root in header.parents for root in private)}
+    closures = module_closures(plan)
+
+    def allowed(name):
+        shared = (published[other] for other in closures[name] if other != name)
+        return target_headers.union(module_headers[name], *shared)
+
     result = {}
-    for name, reachable in module_closures(plan).items():
-        visible = target_headers.union(*(module_headers[other] for other in reachable))
+    for name in closures:
+        visible = allowed(name)
         for key in packages[name]["sources"]:
             result[key] = visible | {stage / key}
     for key in plan["sources"]:
         if key not in result:
-            visible = headers
-            managed = plan.get("esp_idf", {}).get("managed", {})
-            if managed:
-                visible = target_headers.union(*(module_headers[other] for other in
-                                                 module_closures(plan)[plan["application"]]))
+            # On IDF generated bindings and board translation units belong to main.
+            visible = allowed(plan["application"]) if spec else headers
             result[key] = visible | {stage / key}
     return result
 

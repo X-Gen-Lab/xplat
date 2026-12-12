@@ -8,6 +8,7 @@ import subprocess
 from xplat_engine.backends.native.configuration import check_idf_config, merged_defaults
 from xplat_engine.backends.native.contract import cmake_string
 from xplat_engine.infrastructure.files import require
+from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.model.build import read_json
 
 
@@ -79,6 +80,15 @@ for name, constraint in constraints:
 """
 
 
+def check_solution(python, cache):
+    """Recheck the official Manager manifest hash and semantic version constraints offline."""
+    env = dict(build_env(), PIP_NO_INDEX="1", GIT_ALLOW_PROTOCOL="", IDF_COMPONENT_MANAGER="0")
+    check = subprocess.run([python, "-I", "-B", "-c", _CHECK_SOLUTION, cache.resolve()], cwd=cache, env=env,
+                           text=True, capture_output=True)
+    last = (check.stderr.strip() or "missing output").splitlines()[-1]
+    require(check.returncode == 0, "Component Manager rejected the prepared solution: " + last)
+
+
 def write_project(plan, stage, tools, args):
     project = stage / "native-project"
     config = plan["build"]["config"]
@@ -99,7 +109,7 @@ def write_project(plan, stage, tools, args):
                  "-DSDKCONFIG_DEFAULTS=" + str(project / "sdkconfig.defaults")])
     if spec["managed"]:
         cache = (stage / next(iter(spec["managed"].values()))["root"]).parent
-        subprocess.run([tools["python"], "-I", "-c", _CHECK_SOLUTION, cache], check=True)
+        check_solution(tools["python"], cache)
     for name, part in spec["managed"].items():
         _managed_project(project, stage, name, part)
     (project / "CMakeLists.txt").write_text(

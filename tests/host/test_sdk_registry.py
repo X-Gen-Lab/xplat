@@ -1,5 +1,6 @@
 """Exercise the public SDK registry and its refusal paths from outside the checkout."""
 import json
+import runpy
 import os
 from pathlib import Path
 import subprocess
@@ -8,6 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from xplat_engine.model.native_sdk import RELEASES, registration
 from xplat_engine.workspace.native_sdk import idf_tools, python_licenses
 
 
@@ -59,6 +61,34 @@ class SdkRegistryTests(unittest.TestCase):
         for args in (("sdk", "inspect", "esp-idf@5.4.2"), ("doctor", "--target", "esp32s3-idf")):
             self.assertIn("digest or release changed", self.invoke(*args, success=False).stderr)
 
+    def test_catalog_rejects_broken_records_and_location_drift_before_running_tools(self):
+        self.home.mkdir()
+        name = "esp-idf@5.4.2"
+        record = self.home / (name + ".json")
+
+        def entry():
+            return next(row for row in json.loads(self.invoke("sdk", "list").stdout) if row["name"] == name)
+
+        record.write_text("[]")
+        self.assertEqual(entry()["status"], "invalid")
+        self.assertFalse(entry()["installed"])
+        source = self.work / "runtime"
+        (source / "esp-idf-v5.4.2").mkdir(parents=True)
+        (source / "venv/bin").mkdir(parents=True)
+        for tool in ("cmake", "ninja", "python"):
+            (source / "venv/bin" / tool).touch()
+        identity = {"release": RELEASES[name], "toolchains": {"esp32s3": "a" * 64}}
+        initial = registration(source, identity)
+        record.write_text(json.dumps(initial))
+        self.assertTrue(entry()["installed"])
+        moved = registration(self.work, identity)
+        self.assertEqual(initial["sha256"], moved["sha256"])
+        self.assertNotEqual(initial["location_sha256"], moved["location_sha256"])
+        record.write_text(json.dumps(dict(initial, root=str(self.work))))
+        self.assertIn("location changed", entry()["error"])
+        self.assertIn("location changed", self.invoke("sdk", "inspect", name, success=False).stderr)
+        self.assertIn("location changed", self.invoke("doctor", "--target", "esp32s3-idf", success=False).stderr)
+
     def test_missing_cache_stops_before_extracting_the_runtime(self):
         runtime = self.work / "runtime"
         result = subprocess.run([sys.executable, ROOT / "engineering/ci/ci/prepare-idf55.py", "restore",
@@ -68,6 +98,21 @@ class SdkRegistryTests(unittest.TestCase):
         self.assertIn("missing or changed offline SDK input", result.stderr)
         self.assertFalse(runtime.exists())
 
+
+    def test_interrupted_restore_releases_only_the_new_destination(self):
+        runtime = self.work / "fresh"
+        restore = runpy.run_path(str(ROOT / "engineering/ci/ci/prepare-idf55.py"))["restore"]
+        with patch("platform.system", return_value="Linux"), patch("platform.machine", return_value="x86_64"), \
+                patch("sys.version_info", (3, 12)), patch("subprocess.run", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                restore(self.work, runtime, self.work / "sdk.zip", None, {})
+            self.assertFalse(runtime.exists())
+            runtime.mkdir()
+            marker = runtime / "existing"
+            marker.touch()
+            with self.assertRaises(FileExistsError):
+                restore(self.work, runtime, self.work / "sdk.zip", None, {})
+            self.assertTrue(marker.is_file())
 
     def test_license_declarations_match_the_observed_python_inventory(self):
         dist = self.work / "example-1.0.dist-info"

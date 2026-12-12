@@ -1,6 +1,5 @@
 """Export installed components or materialize a verified Component Manager solution."""
 from contextlib import contextmanager
-import json
 import os
 from pathlib import Path
 import re
@@ -8,10 +7,15 @@ import shutil
 import subprocess
 import tempfile
 
-from xplat_engine.backends.native.components import component_file
+from xplat_engine.backends.native.components import check_solution, component_file
+from xplat_engine.backends.native.environment import native_env
+from xplat_engine.backends.native.toolchain import probe
+from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.infrastructure.files import encoded, file_hash, require
 from xplat_engine.model.build import read_json, verify_input_digests
-from xplat_engine.model.idf import component_name, vendor_solution, verify_metadata, verify_registry
+from xplat_engine.model.idf import component_name, project_manifest, vendor_solution, verify_metadata, verify_registry
+from xplat_engine.model.manifest import fields, read_document, schema
+from xplat_engine.model.native_sdk import RELEASES, registry_root
 from xplat_engine.resolver import resolve
 
 
@@ -83,50 +87,112 @@ def _component_record(folder, dep, row):
             "priv_requires": sorted(set(row["managed_priv_reqs"] + row["priv_reqs"]))}
 
 
-def prepare_components(manifest, target, output):
-    """Network phase only. Let the installed SDK solve versions and produce dependencies.lock."""
-    require(re.fullmatch("esp[a-z0-9]+", target), "invalid IDF target")
-    sdk = os.getenv("IDF_PATH")
-    python = os.getenv("XPLAT_NATIVE_PYTHON")
-    require(sdk and python, "activate the selected ESP-IDF environment first")
+def _select(target, name):
+    """Select exactly one supported release before executing any SDK code."""
+    supported = {key: value for key, value in RELEASES.items()
+                 if key.startswith("esp-idf@") and target in value["targets"]}
+    require(supported, f"unsupported ESP-IDF target: {target}")
+    if name is None:
+        available = [key for key in supported if os.path.lexists(registry_root() / (key + ".json"))]
+        if len(supported) == 1:
+            name = next(iter(supported))
+        elif len(available) == 1:
+            name = available[0]
+        elif not available and not os.getenv("XPLAT_SDK_HOME") and os.getenv("IDF_PATH"):
+            commit = subprocess.check_output(["git", "-C", os.environ["IDF_PATH"], "rev-parse", "HEAD"],
+                                             env=build_env(), text=True).strip()
+            name = next((key for key, row in supported.items() if row["commit"] == commit), None)
+        require(name, f"{target}: use --sdk to select one of {sorted(supported)}")
+    require(name in supported, f"{name} does not support target {target}")
+    return dict(board=target, framework="esp-idf", sdk_commit=supported[name]["commit"], requires=[])
+
+
+def _restore(cache, tree):
+    """Copy a complete, sealed recovery set. Only regular files may enter the stage."""
+    require(cache.is_dir() and not cache.is_symlink(), "choose an existing managed cache directory")
+    for path in sorted(cache.rglob("*")):
+        dest = tree / path.relative_to(cache)
+        require(not path.is_symlink() and (path.is_dir() or path.is_file()), f"invalid cache input: {path}")
+        if path.is_file():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, dest)
+
+
+def _validate(tree, manifest, config):
+    record = read_json(tree / "managed.json")
+    schema(record, {"schema", "target", "sdk_commit", "metadata", "components"}, 2, tree)
+    require(record["target"] == config["board"] and record["sdk_commit"] == config["sdk_commit"],
+            "managed cache targets a different chip or SDK")
+    fields(record["metadata"], {"dependencies.lock", "idf_component.yml"}, tree)
+    expected = dict(record["metadata"])
+    require(file_hash(manifest) == expected["idf_component.yml"], "managed cache manifest differs from request")
+    rows = record["components"]
+    require(isinstance(rows, dict) and rows, "empty managed cache")
+    solution, edges = vendor_solution(tree / "dependencies.lock", config, rows)
+    for name, row in rows.items():
+        verify_metadata(name, row, solution[name], edges[name])
+        expected.update({f"{name}/{file}": digest for file, digest in row["files"].items()})
+        verify_registry(tree / name, row)
+    actual = {p.relative_to(tree).as_posix(): file_hash(p) for p in tree.rglob("*") if p.is_file()}
+    del actual["managed.json"]
+    require(actual == expected, "managed cache file inventory or digest changed")
+
+
+def _solve(manifest, tree, project, config, tools, env):
+    """Run IDF Component Manager only during explicit online preparation."""
+    main = project / "main"
+    main.mkdir()
+    shutil.copyfile(manifest, main / "idf_component.yml")
+    project_manifest(main / "idf_component.yml")
+    (main / "CMakeLists.txt").write_text('idf_component_register()\n')
+    (project / "CMakeLists.txt").write_text(
+        'cmake_minimum_required(VERSION 3.20)\nset(COMPONENTS main)\n'
+        'include("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_dependencies)\n')
+    build = project / "build"
+    env["IDF_COMPONENT_MANAGER"] = "1"
+    for key in ("HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "REQUESTS_CA_BUNDLE", "SSL_CERT_FILE"):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    subprocess.run([tools["cmake"], "-S", project, "-B", build, "-GNinja", f"-DPYTHON={tools['python']}",
+                    f"-DCMAKE_MAKE_PROGRAM={tools['ninja']}", "-DIDF_TARGET=" + config["board"],
+                    "-DPROJECT_VER=1.0.0"], env=env, check=True)
+    lock = project / "dependencies.lock"
+    parsed = read_document(lock, format_suffix=".yml")
+    description = read_json(build / "project_description.json")
+    require(parsed["target"] == config["board"] == description["target"] and
+            Path(description["idf_path"]).resolve() == tools["sdk"], "wrong Component Manager target or SDK")
+    records = {}
+    for key, dep in parsed["dependencies"].items():
+        if key == "idf":
+            continue
+        require(re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+", key), "invalid component name")
+        name = key.replace("/", "__")
+        folder = project / "managed_components" / name
+        require(name in description["build_component_info"], f"unused component in locked solution: {name}")
+        records[name] = _component_record(folder, dep, description["build_component_info"][name])
+        shutil.copytree(folder, tree / name)
+    require(records, "no external components were selected")
+    shutil.copyfile(lock, tree / "dependencies.lock")
+    shutil.copyfile(main / "idf_component.yml", tree / "idf_component.yml")
+    (tree / "managed.json").write_bytes(encoded({
+        "schema": 2, "target": config["board"], "sdk_commit": config["sdk_commit"], "components": records,
+        "metadata": {key: file_hash(tree / key) for key in ("dependencies.lock", "idf_component.yml")}}))
+
+
+def prepare_components(manifest, target, output, *, sdk=None, cache=None):
+    """Resolve online or restore an existing lock without running CMake or the solver."""
+    project_manifest(manifest)
+    config = _select(target, sdk)
+    if cache is not None:
+        require(not output.resolve().is_relative_to(cache.resolve()), "choose an output outside the managed cache")
     with _destination(output) as tree, tempfile.TemporaryDirectory() as tmp:
-        project = Path(tmp)
-        main = project / "main"
-        main.mkdir()
-        shutil.copyfile(manifest, main / "idf_component.yml")
-        (main / "CMakeLists.txt").write_text('idf_component_register()\n')
-        (project / "CMakeLists.txt").write_text(
-            'cmake_minimum_required(VERSION 3.20)\nset(COMPONENTS main)\n'
-            'include("$ENV{IDF_PATH}/tools/cmake/project.cmake")\nproject(xplat_dependencies)\n')
-        build = project / "build"
-        subprocess.run(["cmake", "-S", project, "-B", build, "-GNinja", "-DPYTHON=" + python,
-                        "-DIDF_TARGET=" + target, "-DPROJECT_VER=1.0.0"],
-                       env=dict(os.environ, IDF_COMPONENT_MANAGER="1"), check=True)
-        # PyYAML is supplied by the selected SDK, independent of the Host interpreter.
-        lock = project / "dependencies.lock"
-        parsed = json.loads(subprocess.check_output([python, "-I", "-c",
-            "import yaml,json,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1]))))", lock]))
-        description = read_json(build / "project_description.json")
-        require(parsed["target"] == target == description["target"], "wrong Component Manager target")
-        sdk_revision = subprocess.check_output(["git", "-C", sdk, "rev-parse", "HEAD"], text=True).strip()
-        records = {}
-        for key, dep in parsed["dependencies"].items():
-            if dep["source"]["type"] == "idf":
-                continue
-            require(re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+", key), "invalid component name")
-            name = key.replace("/", "__")
-            folder = project / "managed_components" / name
-            require(name in description["build_component_info"], f"unused component in locked solution: {name}")
-            records[name] = _component_record(folder, dep, description["build_component_info"][name])
-            verify_registry(folder, records[name])
-            shutil.copytree(folder, tree / name)
-        require(records, "no external components were selected")
-        shutil.copyfile(lock, tree / "dependencies.lock")
-        shutil.copyfile(main / "idf_component.yml", tree / "idf_component.yml")
-        config = dict(board=target, framework="esp-idf", sdk_commit=sdk_revision)
-        solution, edges = vendor_solution(tree / "dependencies.lock", config, records)
-        for name, record in records.items():
-            verify_metadata(name, record, solution[name], edges[name])
-        (tree / "managed.json").write_bytes(encoded({
-            "schema": 2, "target": target, "sdk_commit": sdk_revision, "components": records,
-            "metadata": {key: file_hash(tree / key) for key in ("dependencies.lock", "idf_component.yml")}}))
+        if cache is not None:
+            _restore(cache, tree)
+            _validate(tree, manifest, config)
+        env = build_env()
+        tools, _ = probe({"build": {"config": config, "files": {}}}, env)
+        if cache is None:
+            _solve(manifest, tree, Path(tmp), config, tools, native_env(config, Path(tmp), tools, env))
+            _validate(tree, manifest, config)
+        check_solution(tools["python"], tree)
+        tools["observed"].verify()

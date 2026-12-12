@@ -11,7 +11,7 @@ def main(argv):
     parser = argparse.ArgumentParser(prog="xplat sdk", description=__doc__,
                                      epilog="Set XPLAT_SDK_HOME to choose an isolated SDK registry.")
     actions = parser.add_subparsers(dest="action", required=True)
-    actions.add_parser("list", help="list available release pins and local installation status")
+    actions.add_parser("list", help="check local registration records without executing SDK tools")
     add = actions.add_parser("install", help="install a verified local runtime, without downloading")
     add.add_argument("name", choices=sorted(RELEASES))
     add.add_argument("--from", dest="source", required=True, type=Path, help="prepared SDK runtime directory")

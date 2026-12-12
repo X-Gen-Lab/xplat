@@ -152,7 +152,7 @@ def probe(plan, env):
     return probe_runtime(plan, env, sdk, python, idf_tools)
 
 
-def probe_runtime(plan, env, sdk, python, idf_tools):
+def probe_runtime(plan, env, sdk, python, idf_tools, *, observed=None):
     config = plan["build"]["config"]
     idf = config["framework"] == "esp-idf"
     record = {"sdk": sdk_identity(sdk, config["sdk_commit"], env)}
@@ -166,7 +166,8 @@ def probe_runtime(plan, env, sdk, python, idf_tools):
              "git": "git"}
     if not idf:
         names["make"] = "make"  # Zephyr builds its native simulator runner with Make.
-    observed = ToolFiles(env)
+    if observed is None:
+        observed = ToolFiles(env)
     tools = {"sdk": sdk, "sdk_record": record["sdk"], "observed": observed}
     if idf:
         tools["idf_tools_path"] = idf_tools

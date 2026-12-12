@@ -95,6 +95,16 @@ def restore(cache, runtime, sdk_zip, constraints, tools):
     require(sys.version_info[:2] == (3, 12) and platform.system() == "Linux" and platform.machine() == "x86_64",
             "use CPython 3.12 on Linux x86-64 to restore these archives")
     runtime.mkdir(parents=True)
+    try:
+        _extract(cache, runtime, sdk_zip, constraints, tools)
+    except BaseException:
+        # Installed Python entry points embed the final path. Clean up only the
+        # directory we created so a retry never selects a half-restored runtime.
+        shutil.rmtree(runtime)
+        raise
+
+
+def _extract(cache, runtime, sdk_zip, constraints, tools):
     sdk = runtime / SDK_DIR
     subprocess.run(["unzip", "-q", sdk_zip, "-d", runtime], check=True)
     revision = subprocess.check_output(["git", "-C", sdk, "rev-parse", "HEAD"], text=True).strip()

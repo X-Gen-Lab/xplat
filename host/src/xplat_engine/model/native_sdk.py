@@ -48,21 +48,40 @@ def release_name(config):
     return None
 
 
+def registration(root, identity):
+    # Build locks use only the portable identity hash. A separate digest binds
+    # the host-local location before any registered Python or compiler runs.
+    digest = sha(encoded(identity))
+    location = {"root": str(root), "sha256": digest}
+    return {"schema": 2, **location, "identity": identity, "location_sha256": sha(encoded(location))}
+
+
 def installation(name):
     require(name in RELEASES, f"unregistered SDK release {name}")
-    record = read_object(registry_root() / (name + ".json"))
-    schema(record, {"schema", "root", "identity", "sha256"}, 1, name)
-    identity = record["identity"]
+    path = registry_root() / (name + ".json")
+    require(path.is_file() and not path.is_symlink(), f"{name}: missing or linked SDK registration: {path}")
+    record = read_object(path)
+    identity = record.get("identity")
     require(isinstance(identity, dict) and identity.get("release") == RELEASES[name] and
-            record["sha256"] == sha(encoded(identity)), f"{name}: SDK installation digest or release changed")
-    require(isinstance(record["root"], str) and Path(record["root"]).is_absolute(),
-            f"{name}: invalid SDK location")
+            record.get("sha256") == sha(encoded(identity)), f"{name}: SDK installation digest or release changed")
+    require(record.get("schema") != 1, f"{name}: legacy registration, reinstall under a new XPLAT_SDK_HOME")
+    schema(record, {"schema", "root", "identity", "sha256", "location_sha256"}, 2, name)
+    require(isinstance(record["root"], str) and Path(record["root"]).is_absolute() and
+            record == registration(record["root"], identity), f"{name}: SDK registration location changed")
+    root = Path(record["root"])
+    require(root.is_dir() and root.resolve() == root, f"{name}: missing or relocated SDK runtime: {root}")
+    sdk, python = runtime_layout(root, name)
+    require(sdk.is_dir() and python.is_file() and all((python.parent / tool).is_file()
+            for tool in ("cmake", "ninja")), f"{name}: incomplete registered runtime at {root}")
+    require(isinstance(identity.get("toolchains"), dict) and
+            identity["toolchains"].keys() == set(RELEASES[name]["targets"]),
+            f"{name}: incomplete registered toolchains")
     return record
 
 
 def installation_for(config):
     name = release_name(config)
-    if not os.environ.get("XPLAT_SDK_HOME") and not (name and (registry_root() / (name + ".json")).exists()):
+    if not os.environ.get("XPLAT_SDK_HOME") and not (name and os.path.lexists(registry_root() / (name + ".json"))):
         return None  # An explicitly activated vendor environment can be used without a registry.
     require(name and (registry_root() / (name + ".json")).is_file(),
             f"missing registered {config['framework']} SDK commit {config['sdk_commit']} in {registry_root()}")

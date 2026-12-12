@@ -3,8 +3,9 @@ import hashlib
 import json
 from pathlib import PurePosixPath
 import re
+from urllib.parse import urlsplit
 
-from xplat_engine.infrastructure.files import require
+from xplat_engine.infrastructure.files import file_hash, require
 from xplat_engine.model.manifest import fields, read_document, strings
 from xplat_engine.model.native_sdk import release_name
 
@@ -25,56 +26,102 @@ def _hash_object(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def _project_requirements(path, lock, rows):
+DEFAULT_REGISTRY = "https://components.espressif.com"
+
+
+def _registry(url):
+    require(isinstance(url, str) and url.startswith("https://"), "expected an HTTPS component registry")
+    parsed = urlsplit(url)
+    require(parsed.hostname and parsed.username is None and not parsed.query and not parsed.fragment
+            and not any(ch.isspace() for ch in url), "invalid component registry URL")
+    return url.rstrip("/")
+
+
+def _requirements(request, owner):
+    require(isinstance(request, dict), f"{owner}: expected a dependency table")
+    resolved = {}
+    for name, value in request.items():
+        require(re.fullmatch(r"[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)?", name) and "__" not in name,
+                f"{owner}: invalid component name {name!r}")
+        full = name if "/" in name or name == "idf" else "espressif/" + name
+        require(full not in resolved, f"{owner}: duplicate dependency: {full}")
+        options = value if isinstance(value, dict) else {"version": value}
+        fields(options, {"version"}, full, {"public", "require", "registry_url"})
+        require(isinstance(options["version"], str) and options["version"].strip(), f"invalid version for {full}")
+        require(type(options.get("public", False)) is bool and
+                options.get("require", "private") in ("public", "private") and
+                not {"public", "require"} <= options.keys(), f"invalid visibility for {full}")
+        visibility = "public" if options.get("public", False) else options.get("require", "private")
+        require(full != "idf" or "registry_url" not in options, "idf is supplied by the selected SDK")
+        source = None if full == "idf" else _registry(options.get("registry_url", DEFAULT_REGISTRY))
+        resolved[full] = options["version"], visibility, source
+    return resolved
+
+
+def project_manifest(path):
+    """Validate the supported service subset before running the networked solver."""
     request = read_document(path)
     metadata = ("version", "targets", "maintainers", "description", "license", "tags", "url",
                 "repository", "documentation", "issues", "discussion")
     fields(request, {"dependencies"}, path, metadata)
-    require(isinstance(request["dependencies"], dict), "expected a dependency table")
-    # IDF serializes declared model fields in definition order and keeps
-    # dependency map keys in declaration order. Never sort component names.
+    required = _requirements(request["dependencies"], path)
+    # IDF serializes declared model fields in definition order and keeps dependency
+    # map keys in declaration order. Never sort component names.
     ordered = {"name": "main", **{key: request[key] for key in metadata[:6] if key in request}}
     deps = ordered["dependencies"] = {}
     for key, value in request["dependencies"].items():
         if isinstance(value, dict):
             options = ("version", "public", "registry_url", "require")
-            fields(value, {"version"}, key, options[1:])
             value = {field: value[field] for field in options if field in value}
         deps[key] = value
     ordered.update({key: request[key] for key in metadata[6:] if key in request})
-    # ManifestManager(path, "main") adds the component name. ProjectRequirements
-    # hashes the sorted list of manifest digests. This adapter has one requester.
+    return ordered, required
+
+
+def _project_requirements(path, lock, rows):
+    ordered, required = project_manifest(path)
     manifest = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
     require(_hash_object([_hash_object(manifest)]) == lock["manifest_hash"],
             "Component Manager manifest hash mismatch")
-    direct = set()
-    for name, constraint in request["dependencies"].items():
-        full = name if "/" in name or name == "idf" else "espressif/" + name
-        require(full in rows and full not in direct and isinstance(rows[full], dict),
-                f"unresolved or duplicate direct dependency: {full}")
-        direct.add(full)
-        if isinstance(constraint, dict):
-            fields(constraint, {"version"}, full, {"public", "require", "registry_url"})
-            constraint = constraint["version"]
-        require(isinstance(constraint, str) and constraint, f"invalid version for {full}")
+    if "targets" in ordered:
+        require(lock["target"] in strings(ordered["targets"], path), "unsupported project manifest target")
+    for name, (constraint, _, registry) in required.items():
+        require(name in rows and isinstance(rows[name], dict), f"unresolved direct dependency: {name}")
+        if registry is not None and "source" in rows[name]:
+            _check_source(name, rows[name]["source"], registry)
         if re.fullmatch(r"(?:==|=)?[0-9]+[.][0-9]+[.][0-9]+", constraint):
-            require(rows[full].get("version") == constraint.lstrip("="), f"version mismatch for {full}")
-    require(strings(lock["direct_dependencies"], path) == direct, "Component Manager direct edges differ")
+            require(rows[name].get("version") == constraint.lstrip("="), f"version mismatch for {name}")
+    require(strings(lock["direct_dependencies"], path) == required.keys(), "Component Manager direct edges differ")
 
 
-def _vendor_edges(name, owner, rows):
+def _check_source(name, source, registry):
+    fields(source, {"registry_url", "type"}, name)
+    require(source["type"] == "service" and _registry(source["registry_url"]) == registry,
+            f"registry differs from component manifest: {name}")
+
+
+def _vendor_edges(name, owner, rows, manifest):
     require(isinstance(owner, dict) and isinstance(owner.get("dependencies", []), list),
             f"invalid dependency list: {name}")
+    require(isinstance(manifest, dict), f"invalid registry manifest: {name}")
+    require("overrides" not in manifest, f"unsupported managed overrides: {name}")
+    declarations = _requirements(manifest.get("dependencies", {}), name)
     edges = {"requires": [], "priv_requires": []}
     for dep in owner.get("dependencies", []):
-        fields(dep, {"name", "version", "require"}, name, {"registry_url", "rules", "matches"})
+        fields(dep, {"name", "version", "require"}, name, {"registry_url"})
         child = dep["name"]
-        require(isinstance(child, str) and child in rows and child != name and
-                dep["require"] in ("public", "private") and isinstance(dep["version"], str),
-                f"invalid locked dependency for {name}")
+        require(isinstance(child, str) and child in declarations and child in rows and child != name,
+                f"invalid, missing or duplicate locked dependency for {name}")
+        declared = declarations.pop(child)
+        registry = _registry(dep.get("registry_url", DEFAULT_REGISTRY)) if child != "idf" else None
+        require((dep["version"], dep["require"], registry) == declared and
+                (child != "idf" or "registry_url" not in dep),
+                f"locked dependency differs from component manifest: {name} -> {child}")
         if child != "idf":
+            _check_source(child, rows[child].get("source"), registry)
             field = "requires" if dep["require"] == "public" else "priv_requires"
             edges[field].append(child.replace("/", "__"))
+    require(not declarations, f"missing locked dependencies for {name}: {sorted(declarations)}")
     return edges
 
 
@@ -85,21 +132,33 @@ def vendor_solution(path, config, names):
             isinstance(lock["manifest_hash"], str) and re.fullmatch("[a-f0-9]{64}", lock["manifest_hash"]),
             "inconsistent Component Manager lock target or schema")
     rows = lock["dependencies"]
-    require(isinstance(rows, dict) and "idf" in rows and
-            strings(lock["direct_dependencies"], path) <= rows.keys(), "incomplete Component Manager lock")
+    require(isinstance(rows, dict) and "idf" in rows and all(isinstance(row, dict) for row in rows.values())
+            and strings(lock["direct_dependencies"], path) <= rows.keys(), "incomplete Component Manager lock")
     _project_requirements(path.parent / "idf_component.yml", lock, rows)
-    edges = {key.replace("/", "__"): _vendor_edges(key, dep, rows) for key, dep in rows.items() if key != "idf"}
-    idf = rows.pop("idf")
+    idf = rows["idf"]
     fields(idf, {"source", "version"}, "idf dependency")
     require(idf["source"] == {"type": "idf"} and f'esp-idf@{idf["version"]}' == release_name(config),
             "SDK version differs from Component Manager lock")
-    require(all(re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+", key) for key in rows),
-            "only registry dependencies are supported")
-    solution = {key.replace("/", "__"): row for key, row in rows.items()}
-    require(solution.keys() == names.keys() and len(rows) == len(names), "component lock name mismatch")
+    require(all(re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+", key) and "__" not in key
+                for key in rows if key != "idf"), "only registry dependencies are supported")
+    solution = {key.replace("/", "__"): row for key, row in rows.items() if key != "idf"}
+    require(solution.keys() == names.keys(), "component lock name mismatch")
+    edges = {}
     for name, row in solution.items():
         if "targets" in row:
             require(config["board"] in strings(row["targets"], name), f"unsupported vendor target for {name}")
+        # A solver lock alone cannot establish that its transitive requirements came
+        # from this package. Compare them with the checksum-bound vendor manifest.
+        file = path.parent / name / "idf_component.yml"
+        require(file.resolve() == file.absolute() and file.is_file(), f"missing registry manifest: {name}")
+        record = names[name]
+        require(isinstance(record, dict) and isinstance(record.get("files"), dict) and
+                record["files"].get("idf_component.yml") == file_hash(file),
+                f"unbound registry manifest: {name}")
+        manifest = read_document(file)
+        edges[name] = _vendor_edges(name.replace("__", "/"), row, rows, manifest)
+        if "targets" in manifest:
+            require(config["board"] in strings(manifest["targets"], name), f"unsupported component target for {name}")
     return solution, edges
 
 
