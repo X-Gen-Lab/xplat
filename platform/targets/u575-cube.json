@@ -21,7 +21,8 @@
     "ram": "sram1"
   },
   "sources": [
-    "@xplat/platform/providers/bsp/cortex-m/src/entry.c"
+    "@xplat/platform/providers/bsp/cortex-m/src/entry.c",
+    "@xplat/platform/providers/runtime/freestanding/src/memory.c"
   ],
   "manifests": [
     "@xplat/platform/contracts/device/output/component.json",

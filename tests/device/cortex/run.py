@@ -45,7 +45,7 @@ def probe(work, machine, cpu, fpu, clock):
         "-I.", "-I" + str(PERIODIC / "include"), "-I" + str(ROOT / "platform/contracts/execution/periodic"),
         "-I" + str(HERE), *["-I" + path for path in include],
         *plan["sources"], PERIODIC / "src/periodic.c", PERIODIC / "src/tick.c",
-        RUNTIME / "freertos/src/freestanding.c", HERE / "worker.c", "-lgcc",
+        RUNTIME / "freestanding/src/memory.c", HERE / "worker.c", "-lgcc",
         f"-Wl,--gc-sections,--defsym=rom_base={rom},--defsym=ram_base={ram}",
         "-T", HERE / "kernel.ld", "-o", "kernel.elf"
     ], cwd=work, check=True)

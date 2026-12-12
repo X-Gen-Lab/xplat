@@ -55,7 +55,7 @@
   },
   "sources": [
     "../providers/bsp/stm32g474/src/startup.c",
-    "@xplat/platform/providers/runtime/freertos/src/freestanding.c",
+    "@xplat/platform/providers/runtime/freestanding/src/memory.c",
     "@xplat/platform/providers/runtime/freertos/src/default_irq.c"
   ],
   "files": {

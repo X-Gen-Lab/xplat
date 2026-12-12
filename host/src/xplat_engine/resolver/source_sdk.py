@@ -111,8 +111,8 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
     require(not data["config"], "source SDK target derives its GNU configuration from hardware")
     data["config"] = dict(tools={key: "arm-none-eabi-" + key for key in ("gcc", "objdump", "objcopy")},
                           tool_prefix_env="CROSS", triple="arm-none-eabi", abi=abi, cflags=flags,
-                          ldflags=["-nostdlib"], libs=["c", "gcc"], newlib_headers=True,
-                          runtime_files=["libc.a", "libgcc.a"],
+                          ldflags=["-nostdlib"], libs=["gcc"], newlib_headers=True,
+                          runtime_files=["libgcc.a"],
                           outputs={"app.bin": ["-O", "binary"], "app.hex": ["-O", "ihex"]},
                           memory_regions={"flash": ["FLASH"], "stack": ["STACK"],
                                           "ram": ["RAM"] + (["DMA"] if layout["ram"] != layout["dma_bank"] else [])})

@@ -84,6 +84,9 @@ examples/native/managed-touch/component.json
 examples/native/managed-touch/idf_component.yml
 examples/native/managed-touch/project.json
 examples/native/managed-touch/touch.c
+examples/native/zephyr-stm32/application.c
+examples/native/zephyr-stm32/component.json
+examples/native/zephyr-stm32/project.json
 examples/native/zephyr/application.c
 examples/native/zephyr/component.json
 examples/native/zephyr/project.json
@@ -173,6 +176,7 @@ host/src/xplat_engine/resolver/esp_idf.py
 host/src/xplat_engine/resolver/fixture.py
 host/src/xplat_engine/resolver/resource_claims.py
 host/src/xplat_engine/resolver/source_sdk.py
+host/src/xplat_engine/resolver/zephyr.py
 host/src/xplat_engine/verification/__init__.py
 host/src/xplat_engine/verification/attempts.py
 host/src/xplat_engine/verification/execution.py
@@ -446,7 +450,7 @@ platform/providers/runtime/freertos/include/FreeRTOSConfig.h
 platform/providers/runtime/freertos/provider.json
 platform/providers/runtime/freertos/src/default_irq.c
 platform/providers/runtime/freertos/src/executor.c
-platform/providers/runtime/freertos/src/freestanding.c
+platform/providers/runtime/freestanding/src/memory.c
 platform/providers/runtime/posix/include/port.h
 platform/providers/runtime/posix/provider.json
 platform/providers/runtime/posix/src/executor.c
@@ -494,12 +498,14 @@ platform/targets/g474-bare.json
 platform/targets/g474-cube-freertos.json
 platform/targets/g474-cube.json
 platform/targets/g474-freertos.json
+platform/targets/g474-zephyr.json
 platform/targets/h743-cube-freertos.json
 platform/targets/h743-cube.json
 platform/targets/host.json
 platform/targets/u575-cube-freertos.json
 platform/targets/u575-cube.json
 platform/targets/zephyr-native.json
+platform/targets/zephyr/stm32.conf
 products/esp-robot-gateway/README.md
 products/esp-robot-gateway/compact.json
 products/esp-robot-gateway/compact/component.json
