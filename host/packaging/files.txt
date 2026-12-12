@@ -467,6 +467,8 @@ products/esp-robot-gateway/provision/sdkconfig.defaults
 products/esp-robot-gateway/sdkconfig.defaults
 products/esp-robot-gateway/tests/boot_host.py
 products/esp-robot-gateway/tests/compact.py
+products/esp-robot-gateway/tests/joint.py
+products/esp-robot-gateway/tests/model_nodes.py
 products/esp-robot-gateway/tests/model_support.py
 products/esp-robot-gateway/tests/network.json
 products/esp-robot-gateway/tests/network/component.json
