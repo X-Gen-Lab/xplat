@@ -101,14 +101,26 @@ matrix.json 记录 Linux 和九个交叉编译目标的构建身份、失败与�
 
 ## 内部交付与复验
 
-常规 software_release.py 继续限定八目标和 Robot Lab。新九目标、Linux 网关、六镜像产品、Component SDK 与第三方依赖锁由以下独立补充步骤核验。两个矩阵目录分别运行上一节的完整 gateway 批次。GATEWAY_SHA256 必须来自独立核对过的产品输出。二维码与触控目录来自各自的 idf prepare。核验和生成时均使用同一干净候选源码。
+先按 [SDK 恢复指南](sdk-install.md) 准备两个隔离的 Linux 检出，检查两处 HEAD、完整 Git Tree 和工作区状态。使用 IDF 5.5.6、两套编译器、成对的 QEMU 和 ROM、普通八目标重建环境及匹配的 PyYAML wheel。每个检出独立执行通用软件重建，保留由各自 sdist 生成的 wheel。准备前述 QR 和 Touch 缓存。普通构建和 IDF 5.5.6 构建由不同入口负责。
+
+在每侧以相同的完整 REVISION 和独立空目录 SIDE 执行下列命令。WHEEL 是本侧构建的 wheel，YAML_WHEEL 对应 engineering/ci/ci/esp-idf-python312-ubuntu24.txt，S3_ROM 来自锁定的 Espressif QEMU。构建阶段禁用索引与编译缓存。
 
 ```sh
-python3 engineering/release/esp_delivery.py --revision "$REVISION" \
-  --first "$COLD_A" --second "$COLD_B" --gateway "$GATEWAY_ZIP" --sha256 "$GATEWAY_SHA256" \
-  --qr "$QR_DEPS" --touch "$TOUCH_DEPS" --out "$NATIVE_ASSETS"
-python3 engineering/release/esp_delivery.py --revision "$REVISION" \
-  --verify "$NATIVE_ASSETS" --sha256 "$APPROVED_SUMS_DIGEST"
+python3 engineering/ci/flagship.py build --revision "$REVISION" --out "$SIDE" \
+  --wheel "$WHEEL" --pyyaml "$YAML_WHEEL" --rom "$S3_ROM" --qr "$QR_DEPS" --touch "$TOUCH_DEPS"
 ```
 
-第一条命令输出 SHA256SUMS 本身的摘要。第二条命令需要从可信记录独立取得这个值，重新推导 SPDX、检查实际成员和固件明细。证明包中的 attempt 标识随独立运行变化，矩阵中的全部载荷、编译身份和模型观测逐项比较。准备归档只含上游元数据、锁和许可。离线重建仍需已核对内容的原始缓存。材料仅供内部技术验收。
+按需使用 --steps 调度 setup、gateway、family、component、managed、runtime、product、joint。每一步都保留独立记录。Renode 和有时序约束的 QEMU 测试使用独立 CPU 时段。中断后仅在同一检出重验已有目标，从未完成的步骤继续。两个不同版本禁止共享中间目录。旧版仅含 Gateway 的目录不能直接用于新流程。
+
+专项流水线还须运行 engineering/quality/check_idf_devices.py 的 devices 组、分别在 IDF 5.4.2 和 5.5.6 环境运行 ota 组，按[产品说明](../../products/esp-robot-gateway/README.md)运行全部 acceptance.py 组。各组记录必须匹配本候选。使用归档中对应的 S3 固件执行 NVS 和产品更新模型。[工位命令](esp-station.md)只做软件计划与失败控制。保持两个原生版本的签名试验目录隔离。
+
+以两侧目录 COLD_A 和 COLD_B 为输入，在任一同版检出中执行组装和复核。复核需要同版 IDF Python 环境中的 esptool 和 esp-idf-size、GNU nm 以及洁净候选源码。APPROVED_SUMS_DIGEST 从独立交接记录取得。
+
+```sh
+python3 engineering/ci/flagship.py pair --revision "$REVISION" --out "$PAIR" \
+  --first "$COLD_A" --second "$COLD_B" --qr "$QR_DEPS" --touch "$TOUCH_DEPS"
+python3 engineering/release/esp_delivery.py --revision "$REVISION" \
+  --verify "$PAIR/A" --sha256 "$APPROVED_SUMS_DIGEST"
+```
+
+两侧分别组装自己的原生资产。核对 comparison.json、原始日志、两份 SHA256SUMS 和全部归档。重建时保留各侧的执行尝试、栈与堆观测以及原始 CMake MAP 摘要。[ADR-0013](../decisions/0013-software-qualification.md)解释允许差异及验证方式。第三方源归档单独恢复，交接包仅携带固定依赖、元数据和许可。工程验证不会授予分发、生产或公开发行许可。

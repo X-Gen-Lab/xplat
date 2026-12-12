@@ -13,6 +13,7 @@ ADR 说明两个以上合理选择之间的长期取舍。API、数据模型或�
 | ADR-0010 | Proposed | 收敛工作区、历史入口隔离和构建身份变更。[决策](0010-consolidated-workspace.md) |
 | ADR-0011 | Proposed | 实施依赖门和版本化证据边界。[决策](0011-architecture-gates-and-evidence.md) |
 | ADR-0012 | Proposed | 原生 SDK、板级装配与固件身份。[决策](0012-native-sdk-integration.md) |
+| ADR-0013 | Proposed | 软件验收、双侧重建和模型证据的适用范围。[决策](0013-software-qualification.md) |
 
 每项决策使用 `NNNN-kebab-case.md`。标题给出 ID 和主题，正文依次写状态、日期、关联 Issue/PR、背景、候选选择、决定、收益与代价、验证和后续条件。提案状态为 Proposed，合并的独立评审确认后为 Accepted，放弃为 Rejected。替代旧决定时，写新 ADR，将旧条目标为 Superseded 并双向链接。已发布版本的原始理由由相应标签保留。
 
