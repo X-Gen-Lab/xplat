@@ -1,0 +1,100 @@
+[
+  {
+    "criterion": "architecture_qa",
+    "command": "R5 metrics.py && R5 metrics-negative.py",
+    "observed": "RC5 cac4665f8495436a6bd479d6dd97ec4f7a94f20e。主线 1221，当前 1485 条、53824 行源码。Windows 与 Linux 清单一致，重复、缺失、等长替换和错误旧值拒绝。",
+    "evidence": "rc5-review/cut/logs/metrics.py.log",
+    "sha256": "4ab052d80f6f6e4c50e62e366a406a9ed5335e1e3ba9dfa39b01eb554add7fc0"
+  },
+  {
+    "criterion": "sdk_qa",
+    "command": "R5 install cube && R5 install esp-idf@5.5.6",
+    "observed": "六个 Cube 离线安装且验证通过。IDF 5.5.6 原站与 D 恢复站独立比对身份相同。",
+    "evidence": "rc5-review/cut/idf-comparison.json",
+    "sha256": "7993ecddbeb475db1502ef2c6772efe3e0e41e7749e7868b9bd1cf019cbeb988"
+  },
+  {
+    "criterion": "cube_qa",
+    "command": "R5 matrix",
+    "observed": "六个系列 14 个应用的真实测试回执和报告一致。逐个核实报告中所有列出的文件摘要。",
+    "evidence": "rc5-review/cut/matrix.json",
+    "sha256": "cfc2ca412d3ce05ffaeb56cbf14c8ed5ccfb450e1f95c73807fa20285827fa9b"
+  },
+  {
+    "criterion": "hardware_qa",
+    "command": "R5 targeted-noble && R5 physical-current.py",
+    "observed": "G474 旧区间预算与 ABI 两项定向回归通过，新增芯片资源冲突在解析、配置阶段拒绝。",
+    "evidence": "rc5-review/cut/logs/physical-current.py.log",
+    "sha256": "7113563c78371aabc1d2b8f3cfd3960475de897be86e0a8bba2b05d8ebfa127e"
+  },
+  {
+    "criterion": "memory_qa",
+    "command": "R5 make-old.py && R5 boot.py",
+    "observed": "两个 G474 Make 入口三种产物均实编，非空装载段、栈、复位向量、MAP 和 BIN 实测一致。另核对 Universal Boot 的三种 ELF 及两个 UFI。",
+    "evidence": "rc5-review/cut/logs/make-old.py.log",
+    "sha256": "a826699796e392e3041864cbf90fc07cf1a8440a9d57e3d10f3b31a8b02efe9a"
+  },
+  {
+    "criterion": "runtime_qa",
+    "command": "R5 rt-failure.py",
+    "observed": "五个 QEMU CPU 各注入三种调度故障，共 15 次按预期拒绝。",
+    "evidence": "rc5-review/cut/logs/rt-failure.py.log",
+    "sha256": "cd06daef08b63fba76c72c762708fb2247fd32c9770eb6c2536fc59791ed883a"
+  },
+  {
+    "criterion": "device_qa",
+    "command": "R5 specific && R5 negative-current.py",
+    "observed": "设备身份及候选规则共 16 个测试，3 路寄存器对端模型实测。无效探针失败，恢复后通过。",
+    "evidence": "rc5-review/cut/logs/specific.log",
+    "sha256": "80c78c8630e46e84cd197e9cf489084024bb18144d453b9d720c37574e37c9c8"
+  },
+  {
+    "criterion": "control_qa",
+    "command": "R5 motor.sh && R5 specific",
+    "observed": "验证首次保护值 1024 的锁存和清除。另实测 G474 电机模型，未接实物。",
+    "evidence": "rc5-review/cut/logs/motor.sh.log",
+    "sha256": "68671e3dd2e570c9d1515c79e4c38132617dddc8252d1ce879725b33a7f1c992"
+  },
+  {
+    "criterion": "family_qa",
+    "command": "R5 matrix",
+    "observed": "14/14 均为 MODEL_VERIFIED，包含新增 F103、F407 与 U575 各两种运行时。",
+    "evidence": "rc5-review/cut/matrix.json",
+    "sha256": "cfc2ca412d3ce05ffaeb56cbf14c8ed5ccfb450e1f95c73807fa20285827fa9b"
+  },
+  {
+    "criterion": "tools_qa",
+    "command": "R5 legacy-impact.py && R5 ci-cases.py",
+    "observed": "链接脚本、启动源与两个 Makefile 的单文件影响范围分别命中 G4 offset。9 个单元测试和资格失败传播独立复验。",
+    "evidence": "rc5-review/cut/logs/legacy-impact.py.log",
+    "sha256": "95c6c2be2b61681885fc739a9dc65ada4cf406c970e111f622f7ceef4f07b7fc"
+  },
+  {
+    "criterion": "product_qa",
+    "command": "R5 stop-current.sh",
+    "observed": "复核左右控制节点会话切换、需求路由与确认等待。联合运行和完整资产另在最终软件轮核验。",
+    "evidence": "rc5-review/cut/logs/stop-current.sh.log",
+    "sha256": "d77e96ff710c105d2ef3aa7bef4c412bb845467e3f560e1c65becb5d69c13749"
+  },
+  {
+    "criterion": "review_qa",
+    "command": "R5 probe-abort esp32c3 && R5 probe-abort esp32s3",
+    "observed": "真实 C3 与 S3 成功行之后 abort，两次探针和 test 均非零。嵌套探针回溯触发额外诊断断言，另验三入口。",
+    "evidence": "rc5-review/cut/logs/esp32c3-abort-test.log",
+    "sha256": "ec35ee639191a6bfb77e3aed15986f7aefc300e8e7c981d9e8d29bf9f7d66030"
+  },
+  {
+    "criterion": "qualification_qa",
+    "command": "R5 packaging prepare && R5 docs-graph.py",
+    "observed": "原站生成 409 个离线文件，ADR 0015 实际 SVG 的 N→U、U→I 和 N→O 边完整。",
+    "evidence": "rc5-review/cut/logs/docs-graph.py.log",
+    "sha256": "20bfcad28dcb4769aa2498899f259362302516d8ade7c6423ade47524c4adfd3"
+  },
+  {
+    "criterion": "candidate_qa",
+    "command": "R5 station-compare.py \"$D\" \"$D/rc5\" layout",
+    "observed": "独立核对原始清单、布局增量 58 项及分离的 6 个包归属文件。13 项资产稍后逐字节交叉核对。本记录仅供缺陷收口。",
+    "evidence": "rc5-review/cut/logs/station-compare.py-owners.log",
+    "sha256": "46ac8e79f8eaf3ad593e33db640ad0c6f15538a6b8e0af0c6f0e3a3c03655f46"
+  }
+]

@@ -352,7 +352,7 @@
       "severity": "P0",
       "task": "V07-M10",
       "problem": "命令可无条件执行的语义被带入响应匹配。桥仅看 OFFLINE/TRIPPED，Host 对 STOP 跳过会话和序号匹配，控制端没有独立的停止事务标识。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -360,7 +360,7 @@
       "severity": "P0",
       "task": "V07-M3",
       "problem": "身份只投影部分字段，检查覆盖了结构、冲突和频率上限。链接和验收均相信外部物理表。驱动绑定与启动时钟另有固定值，探针阶段才另外核对 Part。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -368,7 +368,7 @@
       "severity": "P0",
       "task": "V07-M4",
       "problem": "脚本只在 RAM 输出节内部对齐 VMA，AT> FLASH 的 LMA 未显式保证。构建后检查没有核对启动搬运的访问宽度。该 Renode 模型没有暴露此异常。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -376,7 +376,7 @@
       "severity": "P1",
       "task": "V07-M4",
       "problem": "链接脚本指定节和区域，未约束所有程序头。旧 ld 把头部与对齐填充并入可装载段。节级验收与 Renode 实际按段装载的范围不一致。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -384,7 +384,7 @@
       "severity": "P1",
       "task": "V07-M7",
       "problem": "首次过流检查先于成功路径保存 trip。故障恢复将零阈值解释为无须比较，且采样仍累积 healthy。外层 break 检查无法补上这个条件。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -392,7 +392,7 @@
       "severity": "P1",
       "task": "V07-M8",
       "problem": "入口保存 return_code 后等待。执行器在固定时刻只读配置符号和向量，把模拟器进程的退出码放入结果。验收层无应用终态可核对。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -400,7 +400,7 @@
       "severity": "P1",
       "task": "V07-M11",
       "problem": "组装配方从注册表和显式清单列包，未将每个 ELF 的保留链接成员关联到产品。仓内另有部分 SDK 输入处理，内包没有连通这条证据链。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -408,7 +408,7 @@
       "severity": "P2",
       "task": "V07-M11",
       "problem": "内包选择托管配方文件，记录了部分指纹，却缺少与实际宿主编译器、解释器、动态库、链接器对应的可恢复来源。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -416,13 +416,13 @@
       "severity": "P3",
       "task": "V07-M0",
       "problem": "摘要数字与机器清单没有一致性检查。无法从现有证据还原多记两项的具体录入过程。",
-      "state": "FIXED",
+      "state": "CLOSED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
       "id": "C01-BOOT",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M4",
       "problem": "Universal Boot app and recovery PT_LOAD start 512 bytes before the payload",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -430,7 +430,7 @@
     {
       "id": "G474-MODEL",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "Boot probe still depended on obsolete flipflop RCC overlay",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -438,7 +438,7 @@
     {
       "id": "B02-ALIAS",
       "severity": "P0",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M2",
       "problem": "旧 g474-bare 板级覆写可重命名或省略 part，规避片上与板载资源检查。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -446,7 +446,7 @@
     {
       "id": "C01-NATIVE",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M4",
       "problem": "自有 Cube 工程偏移 32 KiB 后 ELF 仍将文件头装到引导区。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -454,7 +454,7 @@
     {
       "id": "C02-NATIVE",
       "severity": "P0",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M4",
       "problem": "自有 Cube 启动搬运符号可错位 1 或 4 字节，原检查只比对复位入口。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -462,7 +462,7 @@
     {
       "id": "A01-LEGACY",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "双串口、RV32、AVR 能在返回 23 后仅凭已完成的外设观测通过。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -470,7 +470,7 @@
     {
       "id": "A01-OBSERVER",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "Renode 控制台与 INFO 日志交错造成同一镜像间歇性缺失读数。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -478,7 +478,7 @@
     {
       "id": "M6-PEERS",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M6",
       "problem": "部分总线与电机控制仅测模型缺设备的拒绝，缺少正式驱动成功路径。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -486,7 +486,7 @@
     {
       "id": "D01-CRT",
       "severity": "P2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M11",
       "problem": "Linux 启动对象和禁用 RTTI 的运行库条目需补齐来源及缺项拒绝。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -494,7 +494,7 @@
     {
       "id": "SIL-RECEIPT",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M10",
       "problem": "打包仅检查联合回执字段非空，未与冻结产品执行结果逐项核对。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -502,7 +502,7 @@
     {
       "id": "A01-ESP",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "ESP-IDF 诊断成功行后 abort 或重启仍可通过。区分常驻和返回，增加结束前全窗口检查。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -510,7 +510,7 @@
     {
       "id": "ZEPHYR-OBSERVER",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "Zephyr 时钟和 R0 输出易与诊断日志交错。分离监视器、返回寄存器与 UART 证据。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -518,7 +518,7 @@
     {
       "id": "LEGACY-RAM",
       "severity": "P2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M4",
       "problem": "旧示例预算断言未计入两个启动状态字。保留原预算拒绝并验证应用与额外 8 B。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -526,7 +526,7 @@
     {
       "id": "ABI-ORDER",
       "severity": "P2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M2",
       "problem": "先检查注册板导致跨架构输入报错丢失 ABI 诊断。恢复原顺序并保留封装验证。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -534,7 +534,7 @@
     {
       "id": "MODEL-SIX",
       "severity": "P2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "F103、F407 和 U575 各两个构建场景此前缺少对实际镜像的模型观测。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -542,7 +542,7 @@
     {
       "id": "D01-BOOT",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M11",
       "problem": "ESP 启动镜像仅检查链接输入，未作为独立交付物归因。分开核对 ELF、MAP、BIN、启动和应用组件。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -550,7 +550,7 @@
     {
       "id": "D02-LAYOUT",
       "severity": "P2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M11",
       "problem": "独立恢复站少了空系统头目录与字体配置，第二版仅 7/13 一致。锁定 GCC 搜索顺序与字形和配置。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -558,7 +558,7 @@
     {
       "id": "G474-MAKE",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "两个旧 Makefile 引用已迁移源码。复用 freestanding/src/memory.c，以同一加载检查验收三条原始命令。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -566,7 +566,7 @@
     {
       "id": "DOC-GRAPH",
       "severity": "P1",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M11",
       "problem": "RC4 离线文档拒绝带标签的边，中断两处打包。改用带标签的节点，保留原生 Cube 边界。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
@@ -574,7 +574,7 @@
     {
       "id": "G474-IMPACT",
       "severity": "P2",
-      "state": "FIXED",
+      "state": "CLOSED",
       "task": "V07-M8",
       "problem": "仅修改旧 G474 链接脚本或启动文件未触发 Make 复验。将输入映射至已有偏移作业。",
       "evidence": "engineering/records/v0.7.0/recovery.json"

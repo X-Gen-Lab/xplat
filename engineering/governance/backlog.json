@@ -1550,7 +1550,10 @@
       ],
       "evidence": [
         "docs/decisions/0014-source-sdk.md",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "architecture",
       "state": "REVIEW"
@@ -1568,7 +1571,10 @@
       ],
       "evidence": [
         "platform/dependencies/sdk/releases.json",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "sdk",
       "state": "REVIEW"
@@ -1587,7 +1593,10 @@
       ],
       "evidence": [
         "docs/guides/sdk-install.md",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "cube",
       "state": "REVIEW"
@@ -1605,7 +1614,10 @@
       ],
       "evidence": [
         "host/src/xplat_engine/resolver/devices.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "hardware",
       "state": "REVIEW"
@@ -1623,7 +1635,10 @@
       ],
       "evidence": [
         "host/src/xplat_engine/backends/cortex_image.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "memory",
       "state": "REVIEW"
@@ -1641,7 +1656,10 @@
       ],
       "evidence": [
         "tests/device/cortex/run.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "runtime",
       "state": "REVIEW"
@@ -1660,7 +1678,10 @@
       ],
       "evidence": [
         "docs/guides/stm32-runtime-devices.md",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "device",
       "state": "REVIEW"
@@ -1679,7 +1700,10 @@
       ],
       "evidence": [
         "tests/device/test_cube_devices.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "control",
       "state": "REVIEW"
@@ -1699,7 +1723,10 @@
       ],
       "evidence": [
         "engineering/ci/stm32_matrix.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "family",
       "state": "REVIEW"
@@ -1717,7 +1744,10 @@
       ],
       "evidence": [
         "engineering/ci/gnu_incremental.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "tools",
       "state": "REVIEW"
@@ -1737,7 +1767,10 @@
       ],
       "evidence": [
         "engineering/ci/ci/replay-stm32-robot.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "product",
       "state": "REVIEW"
@@ -1754,7 +1787,10 @@
         "审查全部架构、行为和声明，逐项复现和独立复验，关闭 P0/P1、处置 P2"
       ],
       "evidence": [
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "review",
       "state": "REVIEW"
@@ -1771,7 +1807,10 @@
         "干净安装、仓外消费、分离平台包、离线恢复、全矩阵及双侧工件逐字节核验"
       ],
       "evidence": [
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "qualification",
       "state": "REVIEW"
@@ -1789,7 +1828,10 @@
       ],
       "evidence": [
         "engineering/governance/governance.py",
-        "engineering/records/v0.7.0/recovery.json"
+        "engineering/records/v0.7.0/recovery.json",
+        "engineering/records/v0.7.0/recovery-review.json",
+        "engineering/records/v0.7.0/recovery-qa.json",
+        "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "candidate",
       "state": "REVIEW"

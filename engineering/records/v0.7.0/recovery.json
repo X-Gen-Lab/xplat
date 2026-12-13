@@ -189,14 +189,16 @@
       "severity": "P1",
       "finding": "Universal Boot app and recovery PT_LOAD start 512 bytes before the payload",
       "owner": "FX-04",
-      "regression": "engineering/ci/stm32_job.py boot and boot-handoff"
+      "regression": "engineering/ci/stm32_job.py boot and boot-handoff",
+      "commit": "a9fbd0ab"
     },
     {
       "id": "G474-MODEL",
       "severity": "P1",
       "finding": "Boot probe still depended on obsolete flipflop RCC overlay",
       "owner": "FX-06",
-      "regression": "examples/hardware/g474-boot/check_renode.py"
+      "regression": "examples/hardware/g474-boot/check_renode.py",
+      "commit": "a9fbd0ab"
     },
     {
       "id": "B02-ALIAS",
@@ -343,5 +345,165 @@
       "regression": "tests/qualification/test_ci_impact.py"
     }
   ],
-  "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets."
+  "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets.",
+  "independent_verification": {
+    "qa_supplement": {
+      "path": "qa/rc5-review/asset-check/report.json",
+      "sha256": "b9e35879439e053e579f1a762e9af8cce7e4095c6be38bbbab5742f11fd2aa0b"
+    },
+    "candidate": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+    "scope": "修复收口。按下列 ID 联查 recovery-review.json 的 defects 命令与观测。QA 和发行审计在各自记录中注明范围。日志相对外部证据目录 review，保留每次实测的真实修订。旧资产 9/13 的差异保留。软件签收另需冻结后的同修订复验。",
+    "reports": {
+      "engineering/records/v0.7.0/recovery-review.json": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2",
+      "engineering/records/v0.7.0/recovery-qa.json": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea",
+      "engineering/records/v0.7.0/recovery-release.json": "e8352955c94c1bfb6ce7f616b0e938c50710052355d22ec0f3d4011d993cd697"
+    },
+    "results": {
+      "B01": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/product.log",
+        "sha256": "fb9ba97dca440449569ba15cddbd5c397477cabcf7ab122300dc386871ea720a"
+      },
+      "B02": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/physical.log",
+        "sha256": "b397018fa6866005240ca4323a12bbf8b7d3942ab931a0f71f61929db99ee897"
+      },
+      "C02": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/arm13-read.json",
+        "sha256": "8f553ad784aeebc1ecaf5cfc767f7495fc71ac22cd60b4d7c7dafbf0a9af4aec"
+      },
+      "C01": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/arm13-read.log",
+        "sha256": "4c1f7c9b552b4b927bae3a7e47dc3447bb83ea9734d9ca600a144fff9e23b369"
+      },
+      "B03": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/product.log",
+        "sha256": "fb9ba97dca440449569ba15cddbd5c397477cabcf7ab122300dc386871ea720a"
+      },
+      "A01": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/return23b.log",
+        "sha256": "169694a949f74e74d402110aed7ba2efd6b2a14396375f3a3b6003650f6e9d61"
+      },
+      "D01": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/linked-vendor.log",
+        "sha256": "993e01360e6c5a4aae4caae1a0193ebae01feb4e55831f6e842ee52dffd6525a"
+      },
+      "D02": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/linked-vendor.log",
+        "sha256": "993e01360e6c5a4aae4caae1a0193ebae01feb4e55831f6e842ee52dffd6525a"
+      },
+      "A02": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/a02.log",
+        "sha256": "861204c9cd79c7d1e9f51fea9137562fe5fa36da610affba814931b6d9ecafea"
+      },
+      "C01-BOOT": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/boot-extra.log",
+        "sha256": "7637474f1f4f1233798584dc381dbcffeddb0b5d16662ab1c2544279266f2c2e"
+      },
+      "G474-MODEL": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/boot-handoff.log",
+        "sha256": "0d293714e5841bc2861cf62ce328de97c92772da82e0ab6e277095861f14edc3"
+      },
+      "B02-ALIAS": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/part_alias.log",
+        "sha256": "c296a22bc64749132b00cf0e44274331c2f60a89577353b33030d40d263e59cf"
+      },
+      "C01-NATIVE": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/native-offset.log",
+        "sha256": "4bb2ad2c2641bf25748795a344f82a48c331a7e8e2d6f588b46e66a742a7162e"
+      },
+      "C02-NATIVE": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/native-cases.log",
+        "sha256": "d045cc390fac2c1673fd37fd623b6c441f6079ddb6c4a94dff42c05fc1aa1cc4"
+      },
+      "A01-LEGACY": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/a01-noble.log",
+        "sha256": "8ce635a845135679eb7e32efba23fc077d290c06608cc469da0ecb680051d743"
+      },
+      "A01-OBSERVER": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/verify-product2.log",
+        "sha256": "5466b095d1567e74e0e7cf34a282b67876c34dc89842cdcff23468b1972d42c9"
+      },
+      "M6-PEERS": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/peer-negative.log",
+        "sha256": "c3b38fb9bdb375f441a4fadfe899fa4ffdfbfcf089844532c6f4549267f60d89"
+      },
+      "D01-CRT": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/linked-vendor.log",
+        "sha256": "993e01360e6c5a4aae4caae1a0193ebae01feb4e55831f6e842ee52dffd6525a"
+      },
+      "SIL-RECEIPT": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/joint-neg.log",
+        "sha256": "affe7632ce157e1c3403f851030a8388a75a7d951749fc3ad074f4d324e69a01"
+      },
+      "A01-ESP": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/esp-recover2.log",
+        "sha256": "b3f1f63d97644d395ce4e9fbd918ed93101a37b4e438f2c2260430d380ace53a"
+      },
+      "ZEPHYR-OBSERVER": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/z4-stm32.log",
+        "sha256": "329553dfbf6f22bed7b27fcf5f790962dad4e21d704c59628339e78f500d3a67"
+      },
+      "LEGACY-RAM": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/quick.log",
+        "sha256": "d91a2bba2c0e034f5865e1a17206c2153887f6b160c9e805a8f1938a00ba29c9"
+      },
+      "ABI-ORDER": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/quick.log",
+        "sha256": "d91a2bba2c0e034f5865e1a17206c2153887f6b160c9e805a8f1938a00ba29c9"
+      },
+      "MODEL-SIX": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/arm13.json",
+        "sha256": "87b43bd57519d8448244f6c329ba69bfa57a4788d13917b5b1783b4974e175c5"
+      },
+      "D01-BOOT": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/gateway2.log",
+        "sha256": "ab0abe2fe53144510dbce8a755c565eb60fff9a095b36e185b92b675b54a1dfe"
+      },
+      "D02-LAYOUT": {
+        "revision": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+        "log": "RC4/linked-vendor.log",
+        "sha256": "993e01360e6c5a4aae4caae1a0193ebae01feb4e55831f6e842ee52dffd6525a"
+      },
+      "G474-MAKE": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/quick.log",
+        "sha256": "d91a2bba2c0e034f5865e1a17206c2153887f6b160c9e805a8f1938a00ba29c9"
+      },
+      "DOC-GRAPH": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/doc-check.log",
+        "sha256": "35919e72fd321113e25f7f883c1e146faa1272394dad15be0481df7e08e06482"
+      },
+      "G474-IMPACT": {
+        "revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+        "log": "RC5/impact20.log",
+        "sha256": "2669c3490d22f192c855ad4c06787533ad10cbc131963f0baa0f03e04b8d479b"
+      }
+    }
+  }
 }
