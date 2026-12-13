@@ -1556,7 +1556,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "architecture",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M1",
@@ -1577,7 +1577,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "sdk",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M2",
@@ -1599,7 +1599,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "cube",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M3",
@@ -1620,7 +1620,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "hardware",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M4",
@@ -1641,7 +1641,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "memory",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M5",
@@ -1662,7 +1662,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "runtime",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M6",
@@ -1684,7 +1684,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "device",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M7",
@@ -1706,7 +1706,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "control",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M8",
@@ -1729,7 +1729,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "family",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M9",
@@ -1750,7 +1750,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "tools",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M10",
@@ -1773,7 +1773,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "product",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M11",
@@ -1793,7 +1793,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "review",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-QA",
@@ -1813,7 +1813,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "qualification",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-RC",
@@ -1834,7 +1834,7 @@
         "engineering/records/v0.7.0/recovery-release.json"
       ],
       "role": "candidate",
-      "state": "DONE"
+      "state": "REVIEW"
     }
   ]
 }

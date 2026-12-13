@@ -73,20 +73,25 @@ def image_inventory(current):
     return {**manifest["files"], "manifest.json": digest(current / "manifest.json")}
 
 
+def validate_native_inventory(target, files, *, legacy=False):
+    """Bind the complete native output set to the manifest, including the ESP bootloader."""
+    required = {*RECORDS, "app.elf", "link.map", "composition.json", "manifest.json"}
+    if target == "esp32s3-idf":
+        required.update(("app.bin", "partition-table.bin", "bootloader.bin", "flasher_args.json"))
+        if not legacy:
+            required.update(("flash-plan.json", "sdkconfig", "bootloader.elf", "bootloader.map"))
+    require(files.keys() == required, f"{target}: incomplete native image inventory")
+    validate_tested_inventory(target, files, NATIVE[target][1])
+
+
 def validate_native_records(target, row, records, revision, source, *, legacy=False):
     """Check target, model observations, and portable image hashes against the reviewed source."""
     require(target in NATIVE and row.get("source_revision") == revision and row.get("execution") == "model",
             f"{target}: incorrect native target, source revision or execution level")
     files = row["artifact_sha256"]
-    required = {*RECORDS, "app.elf", "link.map", "composition.json", "manifest.json"}
-    if target == "esp32s3-idf":
-        required.update(("app.bin", "partition-table.bin", "bootloader.bin", "flasher_args.json"))
-        if not legacy:
-            required.update(("flash-plan.json", "sdkconfig"))
-    require(files.keys() == required, f"{target}: incomplete native image inventory")
+    validate_native_inventory(target, files, legacy=legacy)
     require(set(records) == set(RECORDS) and all(sha256(raw).hexdigest() == files[k] for k, raw in records.items()),
             f"{target}: native record digest mismatch")
-    validate_tested_inventory(target, files, NATIVE[target][1])
     plan = document(records["build-ir.json"])
     lock = document(records["platform.lock"])
     registered = document(source(f"platform/targets/{target}.json"))

@@ -18,6 +18,7 @@ PYTHON_MODULES = tuple("host/src/xplat_engine/" + name + ".py" for name in (
     "resolver/__init__", "resolver/capabilities", "resolver/device_binding", "resolver/devices",
     "resolver/resource_claims"))
 PYTHON_TESTS = ("tests/host/test_composition.py", "tests/host/test_engine_ir.py",
+                "tests/device/test_mcu_resources.py", "tests/host/test_provider_sdk_modules.py",
                 "tests/device/test_hardware_composition.py", "tests/qualification/test_v03_coverage_cases.py",
                 "tests/device/test_sdk_extensions.py", "tests/device/test_matrix.py", "tests/device/test_idf_console.py",
                 "tests/device/test_esp_onboard.py", "tests/device/test_esp_services.py")

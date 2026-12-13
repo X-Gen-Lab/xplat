@@ -19,7 +19,7 @@ jobs:
   host:
     name: Host regression and product package
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Check out the tested revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,7 +27,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Select the committed style comparison
-        id: baseline
         shell: bash
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -54,25 +53,18 @@ jobs:
             fi
           fi
           echo "XPLAT_STYLE_BASE=$base" >> "$GITHUB_ENV"
-          if git diff --quiet --diff-filter=ACMRT "$base" HEAD -- '*.c' '*.h' \
-              ':(exclude)engineering/records/**' ':(exclude)platform/dependencies/**' ':(exclude)licenses/**' ':(exclude)vendors/**'; then
-            echo 'format=false' >> "$GITHUB_OUTPUT"
-          else
-            status=$?
-            [[ "$status" == 1 ]] || exit "$status"
-            echo 'format=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Install clang-format 14 for changed C sources
-        if: steps.baseline.outputs.format == 'true'
+      - name: Install the complete host regression toolchain
         run: |
-          if ! command -v clang-format-14 >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends clang-format-14
-          fi
-      - name: Check style, plan, SDK, model and packages
-        run: |
+          set -euo pipefail
+          bash engineering/ci/ci/ubuntu-snapshot.sh rebuild-first --print-packages > "$RUNNER_TEMP/host-packages"
+          mapfile -t packages < "$RUNNER_TEMP/host-packages"
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends python3-jsonschema
+          sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          bash engineering/ci/ci/renode.sh "$RUNNER_TEMP/renode.tar.gz"
+      - name: Check style, plan, SDK, model and packages
+        env:
+          XPLAT_REQUIRE_ALL_TESTS: '1'
+        run: |
           /usr/bin/python3 -c 'from jsonschema import Draft202012Validator'
           PATH="/usr/bin:$PATH" bash engineering/ci/check.sh
 
@@ -126,7 +118,10 @@ jobs:
         run: bash engineering/ci/ci/arm-tools.sh "$RUNNER_TEMP/arm" install
       - name: Install the original Cube project build tools
         if: matrix.cases.offset
-        run: sudo apt-get install -y --no-install-recommends cmake ninja-build
+        run: |
+          newlib=$(dpkg-query -W -f='${Version}' libnewlib-dev)
+          sudo apt-get install -y --no-install-recommends cmake ninja-build "libnewlib-arm-none-eabi=$newlib"
+          test -f "$(arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -print-file-name=libc.a)"
       - name: Install QEMU for the Cortex port suite
         if: matrix.qemu
         run: sudo apt-get install -y --no-install-recommends qemu-system-arm

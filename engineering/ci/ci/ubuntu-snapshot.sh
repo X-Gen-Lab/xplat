@@ -30,6 +30,12 @@ case "$profile" in
   *) printf 'unknown Ubuntu toolchain profile %s\n' "$profile" >&2; exit 2 ;;
 esac
 
+# Share the package selection with hosted runners without changing their APT sources.
+if [[ "${2:-}" == --print-packages ]]; then
+  printf '%s\n' "${packages[@]}"
+  exit 0
+fi
+
 export DEBIAN_FRONTEND=noninteractive
 
 cat > /etc/apt/sources.list.d/ubuntu.sources <<'SOURCES'

@@ -24,7 +24,10 @@ python3 engineering/release/release_matrix.py --capture-native "$target" \
 if [[ "$1" == zephyr ]]; then
     (
         export XPLAT_SDK_HOME="$work/registry"
-        python3 xplat.py sdk install zephyr-stm32@4.2.0 --offline --cache /opt/xplat-zephyr-modules --from /opt/xplat-sdk-zephyr
+        # /opt is read-only. Keep installer locks private and verify the pinned archives offline.
+        mkdir "$work/modules"
+        cp /opt/xplat-zephyr-modules/*.tar.gz "$work/modules/"
+        python3 xplat.py sdk install zephyr-stm32@4.2.0 --offline --cache "$work/modules" --from /opt/xplat-sdk-zephyr
         python3 xplat.py sdk verify zephyr-stm32@4.2.0 > "$work/installed-board.json"
         cp -R examples/native/zephyr-stm32 "$work/consumer"
         args=(--project "$work/consumer/project.json" --out-dir "$work/board")
