@@ -1,0 +1,13 @@
+{
+  "revision": "b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54",
+  "tree": "3ea5cdd2e5982016da06f890c86a31b38ffd477e",
+  "tracked": 1221,
+  "inventory_sha256": "e7520e135f79d160ed8d58ed4dce003e5efe5051d9834bb5713180fd24f56143",
+  "source_lines": 43182,
+  "host_modules": 93,
+  "host_lines": 9207,
+  "import_edges": 266,
+  "providers": 16,
+  "targets": 17,
+  "python_test_definitions": 459
+}

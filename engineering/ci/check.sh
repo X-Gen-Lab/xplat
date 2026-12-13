@@ -26,6 +26,8 @@ python3 host/packaging/xplat_dist.py
 python3 engineering/quality/check_architecture.py
 if [[ -e .git ]]; then
     python3 engineering/governance/governance.py validate
+    python3 engineering/quality/tree_metrics.py b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54 \
+        --verify engineering/records/v0.7.0/baseline-tree.json
 fi
 python3 engineering/governance/update_layouts.py --profile s3-idf-ota-v1 --verify-idf examples/native/esp32s3-ota/partitions.csv
 

@@ -4,7 +4,7 @@ Proposed，2026-12-13，V07-M0 至 V07-RC。远端 main 及本地起点均为 `b
 
 ## 基线与问题
 
-扫描该提交 Git 索引的 1,223 个文件，逐文件读取字节、计算 SHA-256 并解码 JSON。历史资格以该提交的 [交付报告](../releases/0.6.0-delivery.md)为界。治理 status 和 validate 通过，V06-M0 至 M9 和 QA 已签收。SUP-04、SUP-07、SUP-05 尚未获得权利、原生依赖风险和远端治理决定。实物与生产资格另行取证。
+扫描该提交 Git 树，逐文件读取字节、计算 SHA-256 并解码 JSON。原稿多计两项，精确数量、树标识与清单摘要见[基线复算](../../engineering/records/v0.7.0/baseline-tree.json)。在仓库根目录运行 `python3 engineering/quality/tree_metrics.py b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54 --verify engineering/records/v0.7.0/baseline-tree.json`。历史资格以该提交的 [交付报告](../releases/0.6.0-delivery.md)为界。治理 status 和 validate 通过，V06-M0 至 M9 和 QA 已签收。SUP-04、SUP-07、SUP-05 尚未获得权利、原生依赖风险和远端治理决定。实物与生产资格另行取证。
 
 | 原实现与观察 | 迁移验收 |
 |---|---|
