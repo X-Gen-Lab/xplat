@@ -103,6 +103,17 @@ def idf_tools(root, sdk, env):
     return records
 
 
+def check_python_dependencies(python, env, sdk, constraints=None):
+    # pip resolves user directories even in offline mode. A numeric container UID may have no home.
+    with tempfile.TemporaryDirectory(prefix="xplat-sdk-check-") as home:
+        probe = dict(env, HOME=home, PIP_CONFIG_FILE=os.devnull, PIP_NO_CACHE_DIR="1")
+        if constraints is not None:
+            subprocess.run([python, "-B", sdk / "tools/check_python_dependencies.py", "-c", constraints,
+                            "-r", sdk / "tools/requirements/requirements.core.txt"],
+                           check=True, env=probe, stdout=subprocess.DEVNULL)
+        subprocess.run([python, "-I", "-m", "pip", "check"], env=probe, check=True, stdout=subprocess.DEVNULL)
+
+
 def observe(name, root):
     release = RELEASES[name]
     framework, version = read_catalog()[name]["adapter"], name.partition("@")[2]
@@ -129,12 +140,8 @@ def observe(name, root):
                         f"{name}: initialize IDF submodules before installing")
             profiles[profile] = record
         fingerprints[board] = sha(encoded(profiles[profile]))
-    if framework == "esp-idf":
-        subprocess.run([python, "-B", sdk / "tools/check_python_dependencies.py",
-                        "-c", root / "tools" / release["constraints"],
-                        "-r", sdk / "tools/requirements/requirements.core.txt"],
-                       check=True, env=env, stdout=subprocess.DEVNULL)
-    subprocess.run([python, "-I", "-m", "pip", "check"], env=env, check=True, stdout=subprocess.DEVNULL)
+    constraints = root / "tools" / release["constraints"] if framework == "esp-idf" else None
+    check_python_dependencies(python, env, sdk, constraints)
     base = next(iter(profiles.values()))
     compilers = {key: {name: record[name] for name in ("cc", "cxx", "ld", "compiler_programs", "sdk_toolchain")
                        if name in record} for key, record in profiles.items()}
