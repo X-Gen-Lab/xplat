@@ -86,14 +86,19 @@ class PhysicalAddresses(unittest.TestCase):
             second = "    .second (NOLOAD) : { KEEP(*(.second)) } >SRAM2"
             limited = build(fast, {"static_ram_bytes": 0})
             self.assertNotEqual(limited.returncode, 0)
-            self.assertIn("measured 96 bytes exceeds budget 0", limited.stderr)
+            # The two startup words (application state and result) also consume SRAM1.
+            self.assertIn("measured 104 bytes exceeds budget 0", limited.stderr)
 
-            linked = build(second + "\n" + mirror, {"static_ram_bytes": 4192})
+            original = build(second + "\n" + mirror, {"static_ram_bytes": 4192})
+            self.assertNotEqual(original.returncode, 0)
+            self.assertIn("measured 4200 bytes exceeds budget 4192", original.stderr)
+            linked = build(second + "\n" + mirror, {"static_ram_bytes": 4200})
             self.assertEqual(linked.returncode, 0, linked.stderr)
             current = work / "build/memory-g474/current"
             saved = current.resolve()
             report = json.loads((current / "resources.json").read_bytes())
-            self.assertEqual(report["static_ram_bytes"], 4192)
+            self.assertEqual(report["static_ram_bytes"], 4200)
+            self.assertEqual(next(row for row in report["sections"] if row["name"] == ".bss")["size"], 8)
             sections = {row["name"]: row for row in report["sections"]}
             self.assertEqual(sections[".second"]["placements"], [
                 dict(kind="VMA", address=0x20014000, size=4096, space="unified",

@@ -1,0 +1,30 @@
+// Contract-v1 startup and scheduler. CMSIS reset clock, no I/O timing or external peers.
+flash: Memory.MappedMemory @ sysbus 0x8000000
+    size: 0x20000
+
+sram1: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x5000
+
+nvic0: IRQControllers.NVIC @ {
+    sysbus new Bus.BusPointRegistration { address: 0xe000e000; cpu: cpu0 }
+}
+    -> cpu0@0
+    systickFrequency: 8000000
+
+cpu0: CPU.CortexM @ sysbus
+    cpuType: "cortex-m3"
+    nvic: nvic0
+
+rcc: Memory.ArrayMemory @ sysbus 0x40021000
+    size: 0x400
+
+flashControl: Memory.ArrayMemory @ sysbus 0x40022000
+    size: 0x400
+
+gpioa: GPIOPort.STM32F1GPIOPort @ sysbus <0x40010800, +0x400>
+
+afio: Memory.ArrayMemory @ sysbus 0x40010000
+    size: 0x400
+
+exti: Memory.ArrayMemory @ sysbus 0x40010400
+    size: 0x400

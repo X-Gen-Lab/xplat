@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -35,23 +36,33 @@ def observe(image, work):
     if len(sites) != 1:
         raise ValueError("missing or ambiguous Zephyr main call")
     uart = work / "lpuart.bin"
-    hook = "cpu.InfoLog('XPlat main R0 ' + str(cpu.GetRegister(0)))"
+    output, returns_file = work / "registers.txt", work / "main.txt"
+    hook = ("System.IO.File.AppendAllText(System.Environment.GetEnvironmentVariable('ZEPHYR_MAIN'), "
+            "str(cpu.GetRegister(0)) + System.Environment.NewLine)")
+
+    def sample(value):
+        return f'python "System.IO.File.AppendAllText(path, str({value}) + System.Environment.NewLine)"'
+
+    frequency = sample("self.Machine['sysbus.nvic0'].Frequency")
     commands = [
         "mach create", "machine LoadPlatformDescription @board.repl", "sysbus LoadELF @app.elf",
+        'python "path = System.Environment.GetEnvironmentVariable(\'ZEPHYR_SAMPLES\')"',
+        'python "bus = self.Machine[\'sysbus\']"',
         f'cpu0 AddHook 0x{sites[0]} "{hook}"',
-        f"lpuart1 CreateFileBackend @{uart} true", "nvic0 Frequency", 'emulation RunFor "0.030"',
-        f"lpuart1 CloseFileBackend @{uart}", "nvic0 Frequency",
-        f"sysbus ReadDoubleWord {values['SystemCoreClock']:#x}",
-        "sysbus ReadDoubleWord 0x40021008", "sysbus ReadDoubleWord 0x4000800c", "quit",
+        f"lpuart1 CreateFileBackend @{uart} true", frequency, 'emulation RunFor "0.030"',
+        f"lpuart1 CloseFileBackend @{uart}", frequency,
+        sample(f"bus.ReadDoubleWord({values['SystemCoreClock']})"),
+        sample("bus.ReadDoubleWord(0x40021008)"), sample("bus.ReadDoubleWord(0x4000800c)"), "quit",
     ]
     (work / "run.resc").write_text("\n".join(commands) + "\n")
     result = subprocess.run(["renode", "--disable-gui", "--console", "-p", "run.resc"],
+                            env=dict(os.environ, ZEPHYR_SAMPLES=str(output), ZEPHYR_MAIN=str(returns_file)),
                             cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True, timeout=45, check=True)
-    returns = [int(s, 16) for s in re.findall(r"XPlat main R0 (0x[0-9a-fA-F]+)", result.stdout)]
+    returns = [int(s, 0) for s in returns_file.read_text().splitlines()] if returns_file.exists() else []
     if returns != [0]:
         raise ValueError(f"expected one successful Zephyr main return, observed {returns}")
-    reset, tick, core, cfgr, brr = (int(s, 16) for s in re.findall(r"^0x([0-9A-Fa-f]+)\s*$", result.stdout, re.M))
+    reset, tick, core, cfgr, brr = map(int, output.read_text().splitlines())
     if (reset != plan["hardware"]["clocks"]["cpu"] or not tick == core == hz or
             cfgr & 0x3fff != 0xf or brr != (hz * 256 + 57600) // 115200):
         raise ValueError(f"inconsistent G474 clock setup: {reset}, {tick}, {core}, {cfgr:#x}, {brr}")

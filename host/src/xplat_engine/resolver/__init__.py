@@ -101,6 +101,8 @@ def _hardware(project, target, inputs):
         data["hardware"] = ("@xplat/" if origin == "platform" else "") + rel
     if "hardware" in project or "hardware" in data or default_board.is_file():
         available = load_hardware(project.get("hardware", {}), data, inputs)
+    abi = effective_abi(data.get("abi", {}), available, target.key)
+    if available:
         if default_board.is_file() and ("board" in project.get("hardware", {}) or "hardware" in data):
             # A relocated board may select other routes. Its registered revision
             # cannot acquire a different package by renaming or omitting a layer.
@@ -109,7 +111,7 @@ def _hardware(project, target, inputs):
             if part and "cmsis_device" in reference["soc"].get("capabilities", {}):
                 if available.get("part", {}).get("id") != part:
                     raise ProjectError(f"{target.key}: registered board requires reviewed package {part}")
-    return effective_abi(data.get("abi", {}), available, target.key), available
+    return abi, available
 
 
 def effective_abi(declared, hardware, owner):

@@ -56,6 +56,54 @@
           42
         ]
       }
+    },
+    "f103-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32f103rb-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "f407-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32f407vg-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "u575-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32u575zi-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
     }
   }
 }
