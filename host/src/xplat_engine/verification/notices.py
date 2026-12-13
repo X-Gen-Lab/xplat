@@ -4,6 +4,89 @@ from pathlib import PurePosixPath
 import re
 
 from xplat_engine.infrastructure.files import require, sha
+from xplat_engine.infrastructure.toolchain import elf_allocated
+
+
+_CONTRIBUTION = re.compile(
+    r"\s+(?:\S+\s+)?(0x[\da-fA-F]+)\s+(0x[\da-fA-F]+)\s+"
+    r"(?:(\S+\.a)\(([^()]+)\)|(\S+\.o))\s*$")
+
+
+def linked_inputs(link_map, elf):
+    """One retained contribution per input member, cross-checked against its ELF section."""
+    sections = elf_allocated(elf)
+    result = {}
+    section = None
+    active = False
+    for line_number, line in enumerate(link_map.splitlines(), 1):
+        if line == "Linker script and memory map":
+            active = True
+        elif active and line and not line[0].isspace():
+            section = line.split()[0]
+        elif active and section in sections:
+            match = _CONTRIBUTION.fullmatch(line)
+            if not match:
+                continue
+            address, size = int(match[1], 16), int(match[2], 16)
+            if not size:
+                continue
+            output = sections[section]
+            start = output["vma"]
+            # GNU ld can list an entirely merged string at the exclusive output end.
+            if address == start + output["size"]:
+                continue
+            require(start <= address and address + size <= start + output["size"],
+                    f"link map line {line_number} outside allocated ELF section {section}")
+            members = result.setdefault(match[3] or match[5], {})
+            members.setdefault(match[4] or match[5], dict(line=line_number, section=section,
+                                                          address=hex(address), size=size))
+    require(result, "no retained linker inputs match the allocated ELF sections")
+    return result
+
+
+def _idf_origin(path, plan, tools):
+    name = PurePosixPath(path).name
+    if path.startswith("/XPLAT_TOOLCHAIN/"):
+        files = tools["compiler_runtime_files"]
+        matches = [key for key in files if path.endswith("/" + key)]
+        key = max(matches, key=len) if matches else "default/" + name
+        require(key in files, f"unlocked compiler runtime: {path}")
+        terms = []
+        if re.fullmatch(r"lib[cmg](_nano)?\.a", name):
+            terms = ["share/licenses/newlib/COPYING.NEWLIB"]
+        elif name == "libgcc.a":
+            terms = ["share/licenses/gcc/COPYING3", "share/licenses/gcc/COPYING.RUNTIME"]
+        return dict(origin="toolchain", runtime=key, sha256=files[key], terms=terms)
+    if path.startswith("/XPLAT_SDK/"):
+        return dict(origin="esp-idf", source=path.removeprefix("/XPLAT_SDK/"), terms=["LICENSE"])
+    require(path.startswith("esp-idf/"), f"unclassified ESP-IDF link input: {path}")
+    component = path.split("/")[1]
+    project = plan["esp_idf"]["components"]
+    if component in project:
+        return dict(origin="project", component=component, sources=project[component]["sources"])
+    source = "components/" + component
+    terms = ["LICENSE"]
+    if component == "newlib":
+        terms.append("components/newlib/COPYING.NEWLIB")
+    return dict(origin="esp-idf", source=source, terms=terms)
+
+
+def idf_link_notice(plan, lock, link_map, elf):
+    """Document observed inputs independently of whether redistribution is permitted."""
+    tools = lock["tools"]
+    require(plan["build"]["config"]["sdk_commit"] == tools["sdk"]["commit"], "ESP-IDF SDK identity mismatch")
+    inputs = {path: dict(_idf_origin(path, plan, tools), members=members)
+              for path, members in linked_inputs(link_map, elf).items()}
+    return dict(format="xplat-idf-linked-inputs-v1", sdk=tools["sdk"], compiler=tools["sdk_toolchain"],
+                elf_sha256=sha(elf), map_sha256=sha(link_map.encode()), inputs=inputs,
+                license_concluded="NOASSERTION", public_distribution="BLOCKED",
+                attribution="Term paths refer to the selected SDK or compiler tree. Review per-file rights before distribution.")
+
+
+def linked_notices(image, plan, read):
+    if plan["build"].get("config", {}).get("framework") == "esp-idf":
+        record = idf_link_notice(plan, json.loads(read("platform.lock")), read("link.map").decode(), read("app.elf"))
+        yield f"notices/{image}.linked.json", record
 
 
 def gnu_linked_files(tools, link_map):

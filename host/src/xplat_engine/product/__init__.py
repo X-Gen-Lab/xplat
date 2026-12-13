@@ -25,7 +25,7 @@ from xplat_engine.model.build import BuildRequest, IR_FORMAT, LOCK_FORMAT, build
 from xplat_engine.product.manifest import _manifest_path, declared_product_id, load_product
 from xplat_engine.verification.images import inspect_members
 from xplat_engine.verification.receipts import validate_report
-from xplat_engine.verification.notices import validate_image_notices
+from xplat_engine.verification.notices import linked_notices, validate_image_notices
 
 PRODUCT_LOCK = "xplat-product-lock-v2"
 LOCK_FORMATS = {"xplat-product-lock-v1", PRODUCT_LOCK}
@@ -163,6 +163,10 @@ def verify_snapshot(archive_path, raw_lock, canonical_product, rows, reference, 
                 else:
                     _require(current and lock["format"] == PRODUCT_LOCK and version == (IR_FORMAT, LOCK_FORMAT),
                              f"{key}: unsupported image and product evidence formats")
+                    for entry, data in linked_notices(key, plan, lambda name: archive.read(f"images/{key}/{name}")):
+                        _require(entry not in expected and archive.read(entry) == canonical_json(data),
+                                 f"{key}: linked notice mismatch")
+                        expected.add(entry)
                     _require(isinstance(plan.get("inputs"), dict) and image_lock.get("inputs") == plan["inputs"],
                              f"{key}: inconsistent frozen inputs")
                     inspect_members(lambda name: archive.read(f"images/{key}/{name}"), inventory_files=files)
@@ -345,6 +349,9 @@ def action(command, product_path, platform_root, out_dir=None, locked=False, arc
                     for notice, data in sorted(notices.items()):
                         _zip_file(bundle, "notices/" + notice, data)
                     for key, files in sorted(images.items()):
+                        plan = json.loads((snapshots[key] / "build-ir.json").read_bytes())
+                        for entry, data in linked_notices(key, plan, lambda name: (snapshots[key] / name).read_bytes()):
+                            _zip_file(bundle, entry, canonical_json(data))
                         for filename in sorted(files):
                             _zip_file(bundle, f"images/{key}/{filename}", (snapshots[key] / filename).read_bytes())
                 verify_snapshot(draft, raw, canonical, rows, receipt, read_notice=read_notice, issuing=True)
