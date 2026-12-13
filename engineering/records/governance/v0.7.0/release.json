@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "role": "release",
+  "actor": "release-manager",
+  "source_revision": "059fb58124862183336e33041f528fc4fce6db6f",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "review",
+      "command": "python3 -B engineering/governance/governance.py internal-candidate --revision 059fb58124862183336e33041f528fc4fce6db6f && git show 059fb58124862183336e33041f528fc4fce6db6f:engineering/records/governance/v0.7.0/review.json | sha256sum",
+      "observed": "独立审查 14/14 项绑定 a1f68831cc70c824cf6dc999bb97f32dee81740b，358/358 项原始材料验哈希通过。R 仅新增两份同版收据。20 项不同反例均拒绝，5 次恢复通过。工位稳定性 P2 保留首次字体反例后的环境复核拒绝，原因未定位。未改工位，三轮隔离复验、整组重跑和 93187 项复算均一致。再现则暂停该工位签收，出现误放行或资产漂移按 P1 阻断。",
+      "evidence": "engineering/records/governance/v0.7.0/review.json",
+      "sha256": "0ffd0470eb42275238bdd776f4b5a973197000f5a8646f0bb1e198e0ef9404e5"
+    },
+    {
+      "criterion": "qa",
+      "command": "python3 -B engineering/governance/governance.py internal-candidate --revision 059fb58124862183336e33041f528fc4fce6db6f && git show 059fb58124862183336e33041f528fc4fce6db6f:engineering/records/governance/v0.7.0/qa.json | sha256sum",
+      "observed": "独立 QA 14/14 项及 1313/1313 项原始材料校验通过。恢复站与原站各双冷，四份共 13 种工件逐字节一致，SHA256SUMS 摘要 c51310b2aafdabe0446c6d207864411ab602cc86986771536d3a506e413e041c。历史 ESP32 模型看门狗 P2 本轮未复现，保留根目录说明链接 P3。仅接收内部软件，实物、生产未评估，公开分发仍阻塞。",
+      "evidence": "engineering/records/governance/v0.7.0/qa.json",
+      "sha256": "d2bd5e6df6e7076ba008d496fb1179c53cae1937e66ed4b9586281ca565739d5"
+    }
+  ]
+}
