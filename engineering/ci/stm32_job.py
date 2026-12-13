@@ -75,6 +75,7 @@ def execute(row, out, cache, offline):
         if model:
             (reports / (case + ".json")).write_bytes((out / case / "current/test-result.json").read_bytes())
     if "offset" in row["cases"]:
+        run("legacy-make", "engineering/ci/cortex_contracts.py", "--legacy-make")
         run("register-peers", "tests/device/peers/run.py", "--out", out / "peers")
         run("outcomes", "engineering/ci/cortex_contracts.py")
         boot = ROOT / "examples/hardware/g474-boot"

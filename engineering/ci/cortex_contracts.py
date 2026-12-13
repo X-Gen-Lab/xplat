@@ -23,6 +23,10 @@ def check_image(image):
     base = start + part.get("reserved_prefix", 0)
     if base != layout["origin"] or base + len(binary) > start + part["size"]:
         raise ValueError("wrong image role, prefix or payload size")
+    return check_segments(elf, binary, base)
+
+
+def check_segments(elf, binary, base, load="_sidata", top="_estack"):
     data = elf.read_bytes()
     cursor = base
     segments = []
@@ -47,14 +51,29 @@ def check_image(image):
         row = line.split()
         if len(row) == 3:
             symbols[row[2]] = int(row[0], 16)
-    if any(symbols[k] % 4 for k in ("_sidata", "_sdata", "_edata", "_sbss", "_ebss")):
+    if any(symbols[k] % 4 for k in (load, "_sdata", "_edata", "_sbss", "_ebss")):
         raise ValueError("startup copies an unaligned word")
-    if struct.unpack_from("<II", binary) != (symbols["_estack"], symbols["Reset_Handler"] | 1):
+    if struct.unpack_from("<II", binary) != (symbols[top], symbols["Reset_Handler"] | 1):
         raise ValueError("incorrect reset or stack pointer")
     size = symbols["_edata"] - symbols["_sdata"]
-    if size and (symbols["_sdata"], symbols["_sidata"], size) not in segments:
+    if size and (symbols["_sdata"], symbols[load], size) not in segments:
         raise ValueError("startup copy does not match the data load segment")
     return segments
+
+
+def legacy(work):
+    """Build both published Make entry points, outside the working tree."""
+    project = ROOT / "examples/hardware/g474-link"
+    subprocess.run(["sh", project / "restore-kernel.sh", work], check=True)
+    for mode in ("bare", "freertos", "g474"):
+        out = work / mode
+        runtime = mode == "g474"
+        args = ["g474"] if runtime else ["MODE=" + mode]
+        subprocess.run(["make", "-C", ROOT / "tests/device/runtime" if runtime else project,
+                        "KERNEL=" + str(work / "FreeRTOS-Kernel"), "BUILD=" + str(out), *args], check=True)
+        image = out / ("g474" if runtime else "app")
+        print(mode, check_segments(image.with_suffix(".elf"), image.with_suffix(".bin").read_bytes(),
+                                    0x08000000, "_ldata", "_stack_top"))
 
 
 def invalid_images(source, output):
@@ -130,8 +149,12 @@ def exercise(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--image", type=Path)
+    parser.add_argument("--legacy-make", action="store_true")
     args = parser.parse_args()
-    if args.image:
+    if args.legacy_make:
+        with tempfile.TemporaryDirectory() as directory:
+            legacy(Path(directory).resolve())
+    elif args.image:
         print(check_image(args.image))
     else:
         with tempfile.TemporaryDirectory() as directory:
