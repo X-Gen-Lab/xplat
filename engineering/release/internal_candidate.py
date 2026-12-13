@@ -56,6 +56,9 @@ def tested_product(src, fleet, out, frozen, env):
             and report["physical_hardware"] == "NOT_EVALUATED", "invalid product receipt")
     require(set(report["images"]) == {"chassis", "left", "right", "power", "linux", "gateway"},
             "incomplete fleet")
+    joint = report.get("joint", {})
+    require(joint.get("level") == "host-sil" and joint.get("observations") and joint.get("replaced"),
+            "missing joint software execution")
     run([sys.executable, "xplat.py", "verify", "--product", fleet / "consumer/product.json",
          "--out-dir", fleet / "build", "--archive", archive, "--sha256", report["archive"]], ROOT, env)
     files = read_zip(archive.read_bytes())
@@ -76,7 +79,10 @@ def tested_product(src, fleet, out, frozen, env):
             require(proof["authenticated"] is True and proof["damaged_payload"] == "rejected"
                     and proof["manifest"]["payload_digest"] == sha(files[prefix + "app.bin"]),
                     "invalid development update trial: " + node)
-    return archive, files
+    return archive, files, dict(archive=report["archive"], images=report["images"], joint=joint,
+                                development_update={key: dict(authenticated=True, damaged_payload="rejected",
+                                                              payload_digest=report["development_update"][key]["manifest"]["payload_digest"])
+                                                    for key in ("left", "right")})
 
 
 def declarations(src, inv, main):
@@ -157,8 +163,9 @@ def assemble(src, out, work, args, frozen):
     label = f"xplat-v{layout.version}"
     out.mkdir()
     require(src.commit in (args.docs / "index.html").read_text(), "documentation revision mismatch")
-    archive, files = tested_product(src, args.fleet, out, frozen, env)
+    archive, files, receipt = tested_product(src, args.fleet, out, frozen, env)
     consumers = distributions(src, out, work, args.pack_python, env)
+    consumers["product"] = receipt
     with (out / f"{label}-source.tar.gz").open("wb") as target:
         subprocess.run(["git", "archive", "--format=tar.gz", f"--prefix={label}-source/", src.commit],
                        cwd=ROOT, stdout=target, env=env, check=True)

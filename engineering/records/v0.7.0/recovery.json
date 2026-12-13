@@ -13,7 +13,12 @@
       "Acceptance Tests": "两侧延迟、重复、乱序、丢失、序号回绕及节点重启都不能误确认。本次确认必须能通过，失联仍由租期禁能。新旧节点混合也不能伪报成功。",
       "Regression Scope": "桥、Host、所有节点、XLink/Link 编解码、机器人整包、重新连接及端到端模型",
       "Dependencies": "独立于其他修复，可先确定协议迁移方案",
-      "Closure Evidence": "帧与会话时间线、节点和 Host 同步快照、两组夹具修复前后退出码、新产品摘要"
+      "Closure Evidence": "帧与会话时间线、节点和 Host 同步快照、两组夹具修复前后退出码、新产品摘要",
+      "domain": "Recovery-03",
+      "requirement": "V07-M10",
+      "implementation": "protocol/drive.c, gateway/bridge/bridge.c, endpoint/endpoint.c",
+      "first_change": "1bae4a0a",
+      "regression": "tests/device/cube/robot_joint.c"
     },
     {
       "Task ID": "FX-02",
@@ -26,7 +31,12 @@
       "Acceptance Tests": "所有反例须在 resolve/configure 给出精确字段错误，旧产物不变。合法新增板无需改 Host。对允许时钟核对初始化、系统变量、定时器和模型，对不支持项明确拒绝。",
       "Regression Scope": "全系列 Part/SoC、仓外板、FreeRTOS 时基、DMA/DMAMUX、GPIO、硬件导入、分区、原生模式、探针、双电机",
       "Dependencies": "先议定芯片事实和板级可变字段，供 FX-03、FX-04 共用",
-      "Closure Evidence": "官方源摘要与差异、允许表、冲突诊断、IR 与 ELF 并列、六个正例和仓外板日志"
+      "Closure Evidence": "官方源摘要与差异、允许表、冲突诊断、IR 与 ELF 并列、六个正例和仓外板日志",
+      "domain": "Recovery-01",
+      "requirement": "V07-M3",
+      "implementation": "catalog/stm32.py, resolver/source_sdk.py, entry.c",
+      "first_change": "cdcbd84a",
+      "regression": "tests/host/test_cortex_identity.py"
     },
     {
       "Task ID": "FX-03",
@@ -39,7 +49,12 @@
       "Acceptance Tests": "两种工具链及刻意制造四种余数的布局全部正确启动或在交付前被精确拒绝。原坏 ELF 在 verify 必须失败。C++ 静态构造和 RTOS 任务均有独立观察。",
       "Regression Scope": "六款裸机和 RTOS、G071 Power、各分区、C 与 C++、两套 GNU Arm 及 CPU 模型",
       "Dependencies": "可先复现。与 FX-02 约定字段后定版镜像契约，和 FX-04 同一次迁移",
-      "Closure Evidence": "逐镜像搬运表、反汇编、两套工具指纹、负向验收与模型复验"
+      "Closure Evidence": "逐镜像搬运表、反汇编、两套工具指纹、负向验收与模型复验",
+      "domain": "Recovery-02",
+      "requirement": "V07-M4",
+      "implementation": "resolver/cortex_layout.py, model/cortex_image.py",
+      "first_change": "a9fbd0ab",
+      "regression": "engineering/ci/stm32_matrix.py"
     },
     {
       "Task ID": "FX-04",
@@ -52,7 +67,12 @@
       "Acceptance Tests": "两套工具链上默认和偏移程序均能启动。boot、两电机前缀和相邻区域哨兵逐字节保持。对原越界 ELF 在装载前明确拒绝，合法 RAM 与 NOLOAD 继续通过。",
       "Regression Scope": "offset、UFI1、Universal Boot、两电机、H7 split、C++、GDB、Renode、探针计划及原生工程",
       "Dependencies": "与 FX-03 并行设计，复用 FX-02 的分区权威",
-      "Closure Evidence": "逐镜像 PT_LOAD/节/HEX 三方区间表、哨兵前后值、拒绝旧样本和恢复明细"
+      "Closure Evidence": "逐镜像 PT_LOAD/节/HEX 三方区间表、哨兵前后值、拒绝旧样本和恢复明细",
+      "domain": "Recovery-02",
+      "requirement": "V07-M4",
+      "implementation": "model/cortex_image.py, verification/images.py, examples/hardware/g474-boot",
+      "first_change": "a9fbd0ab",
+      "regression": "engineering/ci/cortex_contracts.py"
     },
     {
       "Task ID": "FX-05",
@@ -65,7 +85,12 @@
       "Acceptance Tests": "首命令和换阈值路径结果一致。四个越限、等值及三个低值后一个高值均不能清。连续四个低值且 break 释放可清，ADC/DMA 故障仍按契约拒绝。",
       "Regression Scope": "电机公开接口、ISR 和任务交接、租期、break、双节点、数值和故障注入",
       "Dependencies": "可独立执行，整机复验等待 FX-01",
-      "Closure Evidence": "四类样本序列、fault 与 duty 时间线、生产入口和两节点回归记录"
+      "Closure Evidence": "四类样本序列、fault 与 duty 时间线、生产入口和两节点回归记录",
+      "domain": "Recovery-03",
+      "requirement": "V07-M7",
+      "implementation": "g4-motor/src/loop.c",
+      "first_change": "1bae4a0a",
+      "regression": "tests/device/cube/motor.c"
     },
     {
       "Task ID": "FX-06",
@@ -78,7 +103,12 @@
       "Acceptance Tests": "覆盖 42/23、43/23、42/0、无进展、晚故障、初始化失败和正常常驻任务。失败时三条 CLI 都拒绝，恢复须重新测试。执行器进程失败也必须拒绝。",
       "Regression Scope": "三个模型板、裸机/RTOS、其他 Renode 共享路径、原有 Host 和 SDK 执行器、验收及 package",
       "Dependencies": "先定义报告兼容规则，可与 FX-03/04 并行",
-      "Closure Evidence": "各阶段状态表、RAM 与报告对照、旧收据失效及恢复日志、三目标交叉结果"
+      "Closure Evidence": "各阶段状态表、RAM 与报告对照、旧收据失效及恢复日志、三目标交叉结果",
+      "domain": "Recovery-04",
+      "requirement": "V07-M8",
+      "implementation": "entry.c, verification/receipts.py, verification/executors/renode_memory.py",
+      "first_change": "a9fbd0ab",
+      "regression": "engineering/ci/cortex_contracts.py"
     },
     {
       "Task ID": "FX-07",
@@ -91,7 +121,12 @@
       "Acceptance Tests": "六镜像反查覆盖上述两成员与 libxt_hal.a 中实际保留内容。漏库、错源、错摘要或缺许可依据不得判为完整。未链接组件不能误列为已用。",
       "Regression Scope": "两版 ESP-IDF、STM32、两代机器人、原生导出、SPDX、库存、通知、双冷重建",
       "Dependencies": "可独立开发。最终输入使用 FX-08 的身份和全部修复后的产品",
-      "Closure Evidence": "逐镜像成员表、符号与来源摘要、缺项负例、两套独立清单"
+      "Closure Evidence": "逐镜像成员表、符号与来源摘要、缺项负例、两套独立清单",
+      "domain": "Recovery-05",
+      "requirement": "V07-M11",
+      "implementation": "verification/notices.py, release/linked_inventory.py",
+      "first_change": "2c70bb4c",
+      "regression": "tests/qualification/test_internal_candidate.py"
     },
     {
       "Task ID": "FX-08",
@@ -104,7 +139,12 @@
       "Acceptance Tests": "两套新目录恢复后与签收包逐件一致。宿主 GCC 修订或运行库变化需产生差异诊断并阻止沿用旧签收。不得要求重新分发受限工具。",
       "Regression Scope": "Host、GNU Arm、ESP-IDF、内包、托管配方、归因与历史还原",
       "Dependencies": "与 FX-07 并行。须在新候选选取前完成或正式处置",
-      "Closure Evidence": "可恢复清单、两轮工位指纹、差异拒绝、签收摘要。若延期须附处置人和退出日期"
+      "Closure Evidence": "可恢复清单、两轮工位指纹、差异拒绝、签收摘要。若延期须附处置人和退出日期",
+      "domain": "Recovery-05",
+      "requirement": "V07-RC",
+      "implementation": "release/internal_environment.py, release/rebuild-internal.sh",
+      "first_change": "2c70bb4c",
+      "regression": "tests/qualification/test_internal_candidate.py"
     },
     {
       "Task ID": "FX-09",
@@ -117,7 +157,12 @@
       "Acceptance Tests": "基线计数、唯一数和摘要一致，重名或缺项夹具失败。",
       "Regression Scope": "ADR、发行说明、基线盘点",
       "Dependencies": "独立文档任务",
-      "Closure Evidence": "生成命令、勘误链接与集合比较结果"
+      "Closure Evidence": "生成命令、勘误链接与集合比较结果",
+      "domain": "Recovery-05",
+      "requirement": "V07-M0",
+      "implementation": "engineering/quality/tree_metrics.py",
+      "first_change": "a4cc2983",
+      "regression": "tests/host/test_software_recovery.py"
     },
     {
       "Task ID": "FX-10",
@@ -130,7 +175,29 @@
       "Acceptance Tests": "B 核查源码与原缺陷，C 在两个空目录按主报告矩阵完成正反向测试、六芯片、三种所有权、既有平台、端到端和仓外安装，D 逐件重算并拒绝错包。各自保存失败和恢复记录。",
       "Regression Scope": "完整 check.sh、选择与全量 CI、独立 ELF 检查、模型、探针计划、产品与发行包。硬件和生产单列。",
       "Dependencies": "P0/P1 均复验关闭。P2 修复或正式限期处置，P3 有处置记录。缺证据的正式软件要求补齐。",
-      "Closure Evidence": "完整提交与树、审查及 QA 原始结果、双侧环境和所有摘要、资格和台账差异、单独的发行决定。公开分发仍需项目授权和相应远端证据。"
+      "Closure Evidence": "完整提交与树、审查及 QA 原始结果、双侧环境和所有摘要、资格和台账差异、单独的发行决定。公开分发仍需项目授权和相应远端证据。",
+      "domain": "Recovery-05",
+      "requirement": "V07-QA",
+      "implementation": "engineering/governance/iteration.json",
+      "first_change": "4a73128a",
+      "regression": "engineering/ci/check.sh"
     }
-  ]
+  ],
+  "related": [
+    {
+      "id": "C01-BOOT",
+      "severity": "P1",
+      "finding": "Universal Boot app and recovery PT_LOAD start 512 bytes before the payload",
+      "owner": "FX-04",
+      "regression": "engineering/ci/stm32_job.py boot and boot-handoff"
+    },
+    {
+      "id": "G474-MODEL",
+      "severity": "P1",
+      "finding": "Boot probe still depended on obsolete flipflop RCC overlay",
+      "owner": "FX-06",
+      "regression": "examples/hardware/g474-boot/check_renode.py"
+    }
+  ],
+  "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets."
 }

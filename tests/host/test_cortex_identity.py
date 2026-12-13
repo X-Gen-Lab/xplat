@@ -42,8 +42,10 @@ class PackageTests(unittest.TestCase):
                 for key in keys:
                     node = node[key]
                 node[last] = value
-                with self.assertRaisesRegex(ValueError, "reviewed package"):
+                with self.assertRaisesRegex(ValueError, "reviewed package") as error:
                     check_package(hw, Inputs(ROOT, ROOT))
+                self.assertIn(path.replace("/", "."), str(error.exception))
+                self.assertIn(f"got {value!r}", str(error.exception))
 
     def test_board_must_match_each_reset_clock(self):
         for board in ("nucleo-g474re", "stm32g071rb-ref", "stm32f103rb-ref",
@@ -105,7 +107,7 @@ class PackageTests(unittest.TestCase):
             chip["memory"]["sram1"]["size"] = 262144
             (root / "chip.json").write_text(json.dumps(chip))
             inputs = Inputs(root, ROOT)
-            with self.assertRaisesRegex(ValueError, "reviewed package"):
+            with self.assertRaisesRegex(ValueError, "sram1.size: expected 36864, got 262144"):
                 check_package(load_hardware({"board": "board.json"}, target, inputs), inputs)
 
     def test_all_owners_reject_shifted_stack_before_tool_selection(self):

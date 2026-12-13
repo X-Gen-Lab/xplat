@@ -352,7 +352,7 @@
       "severity": "P0",
       "task": "V07-M10",
       "problem": "命令可无条件执行的语义被带入响应匹配。桥仅看 OFFLINE/TRIPPED，Host 对 STOP 跳过会话和序号匹配，控制端没有独立的停止事务标识。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -360,7 +360,7 @@
       "severity": "P0",
       "task": "V07-M3",
       "problem": "身份只投影部分字段，检查覆盖了结构、冲突和频率上限。链接和验收均相信外部物理表。驱动绑定与启动时钟另有固定值，探针阶段才另外核对 Part。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -368,7 +368,7 @@
       "severity": "P0",
       "task": "V07-M4",
       "problem": "脚本只在 RAM 输出节内部对齐 VMA，AT> FLASH 的 LMA 未显式保证。构建后检查没有核对启动搬运的访问宽度。该 Renode 模型没有暴露此异常。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -376,7 +376,7 @@
       "severity": "P1",
       "task": "V07-M4",
       "problem": "链接脚本指定节和区域，未约束所有程序头。旧 ld 把头部与对齐填充并入可装载段。节级验收与 Renode 实际按段装载的范围不一致。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -384,7 +384,7 @@
       "severity": "P1",
       "task": "V07-M7",
       "problem": "首次过流检查先于成功路径保存 trip。故障恢复将零阈值解释为无须比较，且采样仍累积 healthy。外层 break 检查无法补上这个条件。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -392,7 +392,7 @@
       "severity": "P1",
       "task": "V07-M8",
       "problem": "入口保存 return_code 后等待。执行器在固定时刻只读配置符号和向量，把模拟器进程的退出码放入结果。验收层无应用终态可核对。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -400,7 +400,7 @@
       "severity": "P1",
       "task": "V07-M11",
       "problem": "组装配方从注册表和显式清单列包，未将每个 ELF 的保留链接成员关联到产品。仓内另有部分 SDK 输入处理，内包没有连通这条证据链。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -408,7 +408,7 @@
       "severity": "P2",
       "task": "V07-M11",
       "problem": "内包选择托管配方文件，记录了部分指纹，却缺少与实际宿主编译器、解释器、动态库、链接器对应的可恢复来源。",
-      "state": "OPEN",
+      "state": "FIXED",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     },
     {
@@ -416,7 +416,23 @@
       "severity": "P3",
       "task": "V07-M0",
       "problem": "摘要数字与机器清单没有一致性检查。无法从现有证据还原多记两项的具体录入过程。",
-      "state": "OPEN",
+      "state": "FIXED",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "C01-BOOT",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M4",
+      "problem": "Universal Boot app and recovery PT_LOAD start 512 bytes before the payload",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "G474-MODEL",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "Boot probe still depended on obsolete flipflop RCC overlay",
       "evidence": "engineering/records/v0.7.0/recovery.json"
     }
   ],

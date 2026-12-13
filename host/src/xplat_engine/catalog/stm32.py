@@ -6,7 +6,7 @@ PACKS = "platform/hardware/stm32-packs.json"
 PROBES = "platform/hardware/stm32-probes.json"
 
 
-def package_identity(hw):
+def _silicon(hw):
     """Bind effective silicon facts, independent of the path used to import each layer."""
     silicon = {"architecture": hw["architecture"]}
     for layer, parent in (("part", "soc"), ("soc", "core"), ("core", "architecture")):
@@ -14,7 +14,38 @@ def package_identity(hw):
     for selection in ("pins", "peripherals"):
         if selection in silicon["part"]:
             silicon["part"][selection] = sorted(silicon["part"][selection])
-    return sha(encoded(silicon))
+    return silicon
+
+
+def package_identity(hw):
+    return sha(encoded(_silicon(hw)))
+
+
+def _difference(expected, actual, path):
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        for key in sorted(expected.keys() | actual.keys()):
+            field = f"{path}.{key}" if path else key
+            if key not in expected:
+                return f"unexpected {field}"
+            if key not in actual:
+                return f"missing {field}, expected {expected[key]!r}"
+            if encoded(expected[key]) != encoded(actual[key]):
+                return _difference(expected[key], actual[key], field)
+    return f"{path}: expected {expected!r}, got {actual!r}"
+
+
+def _review_difference(hw, inputs, digest):
+    """Diagnose a rejection only against an installed chain that still matches the review."""
+    part = hw["part"]["id"]
+    canonical = {}
+    folder = inputs.roots["platform"]
+    doc = {"part": f"platform/hardware/parts/{part}.json"}
+    for layer in ("part", "soc", "core", "architecture"):
+        _, key, path = inputs.reference(doc[layer], "platform", folder, "STM32 hardware")
+        doc = canonical[layer] = inputs.document(key, path)
+        folder = path.parent
+    require(package_identity(canonical) == digest, f"{part}: installed catalog differs from reviewed package")
+    return _difference(_silicon(canonical), _silicon(hw), "")
 
 
 def check_package(hw, inputs):
@@ -34,8 +65,9 @@ def check_package(hw, inputs):
     require(isinstance(expected, dict) and isinstance(probes["parts"][part], dict) and
             all(isinstance(expected.get(k), str) for k in ("abi_sha256", "probe_sha256")),
             f"{part}: missing ABI or probe review digest")
-    require(expected["abi_sha256"] == package_identity(hw),
-            f"{part}: part, memory, SoC resources, core or architecture differs from reviewed package")
+    if expected["abi_sha256"] != package_identity(hw):
+        reason = _review_difference(hw, inputs, expected["abi_sha256"])
+        raise ValueError(f"{part}: differs from reviewed package at {reason}")
     silicon = hw["soc"]["memory"] | hw["part"]["memory"]
     assembly = hw["board"].get("memory", {})
     for bank, region in assembly.items():
