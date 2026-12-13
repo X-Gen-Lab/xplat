@@ -325,6 +325,22 @@
       "owner": "FX-10",
       "commit": "b2d4d038",
       "regression": "engineering/ci/cortex_contracts.py --legacy-make"
+    },
+    {
+      "id": "DOC-GRAPH",
+      "severity": "P1",
+      "finding": "RC4 离线文档拒绝带标签的边，中断两处打包。改用带标签的节点，保留原生 Cube 边界。",
+      "owner": "FX-08",
+      "commit": "e9e01243",
+      "regression": "engineering/documentation/build_docs.py; engineering/release/rebuild-internal.sh"
+    },
+    {
+      "id": "G474-IMPACT",
+      "severity": "P2",
+      "finding": "仅修改旧 G474 链接脚本或启动文件未触发 Make 复验。将输入映射至已有偏移作业。",
+      "owner": "FX-10",
+      "commit": "e9e01243",
+      "regression": "tests/qualification/test_ci_impact.py"
     }
   ],
   "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets."

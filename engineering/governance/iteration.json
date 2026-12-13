@@ -562,6 +562,22 @@
       "task": "V07-M8",
       "problem": "两个旧 Makefile 引用已迁移源码。复用 freestanding/src/memory.c，以同一加载检查验收三条原始命令。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "DOC-GRAPH",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M11",
+      "problem": "RC4 离线文档拒绝带标签的边，中断两处打包。改用带标签的节点，保留原生 Cube 边界。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "G474-IMPACT",
+      "severity": "P2",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "仅修改旧 G474 链接脚本或启动文件未触发 Make 复验。将输入映射至已有偏移作业。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
     }
   ],
   "qualification_scope": {
