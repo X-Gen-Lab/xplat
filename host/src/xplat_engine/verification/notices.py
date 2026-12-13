@@ -49,6 +49,7 @@ def _idf_origin(path, plan, tools):
     if path.startswith("/XPLAT_TOOLCHAIN/"):
         files = tools["compiler_runtime_files"]
         matches = [key for key in files if path.endswith("/" + key)]
+        require(matches or not path.endswith("/no-rtti/" + name), f"unlocked compiler runtime: {path}")
         key = max(matches, key=len) if matches else "default/" + name
         require(key in files, f"unlocked compiler runtime: {path}")
         terms = []

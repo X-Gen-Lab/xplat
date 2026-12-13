@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
+from engineering.ci.robot_joint import joint_trial
 from engineering.release.internal_environment import environment, verify_environment, verify_tools
 from engineering.release.linked_inventory import image_inventory
 from engineering.release.rc_inventory import KERNEL, KERNEL_COMMIT, UNKNOWN, identifier, json_data, require
@@ -46,6 +47,23 @@ def distributions(src, out, work, interpreter, env):
     return dict(sdk=sdk, platform=platform)
 
 
+def verify_joint(src, consumer, joint):
+    """Bind the trial to the selected product and execute the same workers again."""
+    prefix = Path(PRODUCT).parent.as_posix() + "/"
+    expected = {p.removeprefix(prefix): sha(src.blob(p)) for p in
+                src.git("ls-tree", "-r", "--name-only", src.commit, "--", prefix).decode().splitlines()}
+    sources = {p.relative_to(consumer).as_posix(): file_hash(p) for p in consumer.rglob("*")
+               if p.is_file() and p.relative_to(consumer).parts[0] != "vendor"}
+    require(sources == expected, "joint consumer differs from selected source")
+    packages = json_data(src.blob("platform/dependencies/upstream.lock.json"))["packages"]
+    for package in ("xlink.compact", "nexus.algorithms.crc"):
+        for relative, item in packages[package]["files"].items():
+            require(file_hash(consumer / "vendor" / package / relative) == item["sha256"],
+                    "joint component differs from locked source")
+    observed = joint_trial(consumer)
+    require(observed["observations"] and observed == joint, "joint software execution differs")
+
+
 def tested_product(src, fleet, out, frozen, env):
     product = json_data(src.blob(PRODUCT))
     name = product["id"] + "-" + product["version"] + ".zip"
@@ -57,8 +75,7 @@ def tested_product(src, fleet, out, frozen, env):
     require(set(report["images"]) == {"chassis", "left", "right", "power", "linux", "gateway"},
             "incomplete fleet")
     joint = report.get("joint", {})
-    require(joint.get("level") == "host-sil" and joint.get("observations") and joint.get("replaced"),
-            "missing joint software execution")
+    verify_joint(src, fleet / "consumer", joint)
     run([sys.executable, "xplat.py", "verify", "--product", fleet / "consumer/product.json",
          "--out-dir", fleet / "build", "--archive", archive, "--sha256", report["archive"]], ROOT, env)
     files = read_zip(archive.read_bytes())

@@ -10,7 +10,7 @@ import unittest
 from engineering.release.internal_candidate import compare
 from engineering.release.internal_environment import inventory, verify_environment, verify_tools
 from engineering.release.linked_inventory import (
-    archive_members, attach_inputs, checked, compiler_archive, elf_dependencies,
+    archive_members, attach_inputs, checked, compiler_archive, elf_dependencies, system_input,
 )
 from engineering.release.release_sbom import Inventory, sha
 from xplat_engine.verification.notices import linked_inputs, linked_notices
@@ -67,7 +67,7 @@ class InternalCandidateTests(unittest.TestCase):
             archive_members(tc, ["wrong.o"])
         with self.assertRaisesRegex(ValueError, "no retained"):
             linked_inputs(link_map.split("Linker script and memory map")[0], elf)
-        tools["compiler_runtime_files"].clear()
+        del tools["compiler_runtime_files"]["no-rtti/libc.a"]
         files["platform.lock"] = json.dumps(dict(tools=tools)).encode()
         with self.assertRaisesRegex(ValueError, "unlocked compiler runtime"):
             list(linked_notices("gateway-app", plan, files.__getitem__))
@@ -107,6 +107,10 @@ class InternalCandidateTests(unittest.TestCase):
         deps = elf_dependencies(path.read_bytes())
         self.assertEqual(deps["libc.so.6"], "DT_NEEDED")
         self.assertIn("PT_INTERP", deps.values())
+
+    def test_unknown_host_runtime_cannot_be_attributed_to_glibc(self):
+        with self.assertRaisesRegex(ValueError, "unclassified Host runtime"):
+            system_input(self.root / "unclassified.so", "unclassified.so", {})
 
     def test_different_compiler_runtime_and_docs_environment_are_refused(self):
         binary = self.root / "gcc"

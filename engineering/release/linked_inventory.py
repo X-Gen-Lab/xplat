@@ -122,9 +122,17 @@ def gnu_records(src, plan, tools, elf, link_map, terms):
 
 
 def system_input(path, name, terms):
-    provider = "gcc-11-base" if name.startswith(("crtbegin", "crtend", "libgcc")) else "libc6"
+    # Ubuntu shares the copyright files between runtime and development packages.
+    if name.startswith(("crtbegin", "crtend")):
+        provider, notice_owner = "libgcc-11-dev", "gcc-11-base"
+    elif name in {"crt1.o", "Scrt1.o", "crti.o", "crtn.o"}:
+        provider, notice_owner = "libc6-dev", "libc6"
+    elif name in {"libc.so.6", "ld-linux-x86-64.so.2"}:
+        provider = notice_owner = "libc6"
+    else:
+        raise ValueError("unclassified Host runtime: " + name)
     version = subprocess.check_output(["dpkg-query", "-W", "-f=${Version}", provider], text=True)
-    notice = f"usr/share/doc/{provider}/copyright"
+    notice = f"usr/share/doc/{notice_owner}/copyright"
     terms[notice] = Path("/" + notice).read_bytes()
     return dict(version=version, source=provider + " " + path.resolve().as_posix(),
                 location="https://packages.ubuntu.com/" + provider, terms=[notice])
