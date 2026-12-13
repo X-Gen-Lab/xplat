@@ -65,6 +65,15 @@ class ImpactTests(unittest.TestCase):
         self.assertIn("tests/device/motor/project.json", result["matrix"]["include"][0]["devices"])
         self.assertIn("g474-cube", result["targets"])
 
+    def test_legacy_g474_inputs_select_the_make_replay(self):
+        for path in ("platform/providers/bsp/stm32g474/linker/g474.ld",
+                     "platform/providers/bsp/stm32g474/src/startup.c",
+                     "examples/hardware/g474-link/Makefile", "tests/device/runtime/Makefile"):
+            with self.subTest(path=path):
+                result = select([path])
+                self.assertFalse(result["full"])
+                self.assertIn("offset", result["matrix"]["include"][0]["cases"])
+
     def test_docs_cannot_mask_missing_inputs_or_unknown_paths(self):
         self.assertFalse(select(["README.md"])["matrix"]["include"])
         for path in ("missing/project.json", "host/src/xplat_engine/build/station.py",

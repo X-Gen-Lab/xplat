@@ -99,6 +99,13 @@ def graph(targets, products):
             for case, project in scenarios(name, folder):
                 consumers[folder / project].add(name)
 
+    # The offset worker also builds both historical G474 Make projects.
+    for relative in ("platform/providers/bsp/stm32g474/linker/g474.ld",
+                     "platform/providers/bsp/stm32g474/src/startup.c",
+                     "examples/hardware/g474-link/Makefile", "examples/hardware/g474-link/restore-kernel.sh",
+                     "tests/device/runtime/Makefile"):
+        reverse[ROOT / relative].add("g474-cube")
+
     for project, names in compatibility().items():
         consumers[ROOT / project].update(names)
 
