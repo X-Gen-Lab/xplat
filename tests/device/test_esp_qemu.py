@@ -26,10 +26,11 @@ class EspQemuTests(unittest.TestCase):
         events = [{"console": "Gateway ready nodes=3"}, {"case": "bad", "echo": "", "quiet_ms": 400},
                   {"case": "good", "echo": "7e00"}]
         report = {"level": "model", "model": "esp32s3", "exit_code": 0, "observations": events,
+                  "application": {"state": "running", "post_observation_ms": 500, "fault_or_restart": False},
                   "model_version": "QEMU", "rom_sha256": "a"*64, "qemu_sha256": "b"*64,
                   "vector_source": source, "vector_sha256": digest}
         validate_report(report, plan=plan, require_status=True, tools=tools)
-        for changed in ({"model": "esp32c3"}, {"rom_sha256": "c"*64}, {"qemu_sha256": None},
+        for changed in ({"application": {}}, {"model": "esp32c3"}, {"rom_sha256": "c"*64}, {"qemu_sha256": None},
                         {"model_version": "other"}, {"vector_source": source + " "}, {"vector_sha256": None},
                         {"observations": events[:1]}, {"observations": [events[0], events[2], events[1]]},
                         {"observations": [{"console": "boot"}, *events[1:]]},
@@ -56,6 +57,20 @@ class EspQemuTests(unittest.TestCase):
         plan["test"]["files"]["vectors"] = "vectors"
         with self.assertRaisesRegex(ValueError, "uart-peer"):
             execute(plan, Path("image"), None, {})
+
+    def test_early_success_cannot_hide_fault_reboot_or_wrong_termination(self):
+        state = runpy.run_path(str(PROBE))["application_state"]
+        ready = "Calling app_main()\nXPLAT PASS fixture\n"
+        done = ready + "Returned from app_main()\n"
+        self.assertIsNone(state(ready, "returned"))
+        self.assertIn("XPLAT PASS", state(ready, "running"))
+        self.assertIn("Returned from app_main()", state(done, "returned"))
+        with self.assertRaisesRegex(RuntimeError, "resident"):
+            state(done, "running")
+        for suffix in ("abort() was called at PC", "Guru Meditation Error: Core 0", "rst:0x3", ready):
+            for prefix in (ready, done):
+                with self.assertRaisesRegex(RuntimeError, "fault or restart"):
+                    state(prefix + suffix, "returned")
 
     def test_flash_image_honors_capacity_nested_paths_and_offsets(self):
         flash_image = runpy.run_path(str(PROBE))["flash_image"]

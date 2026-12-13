@@ -51,6 +51,13 @@ def contains_observation(value, metadata=frozenset()):
     return value is not None
 
 
+def qemu_outcome(test):
+    mode = test.get("completion", "running" if "vectors" in test["files"] else "returned")
+    if mode not in ("returned", "running"):
+        raise ValueError("unknown ESP completion contract")
+    return {"state": mode, "post_observation_ms": 500, "fault_or_restart": False}
+
+
 def check_qemu(report, plan, locked, legacy):
     test = plan["test"]
     config = plan["build"]["config"]
@@ -63,6 +70,9 @@ def check_qemu(report, plan, locked, legacy):
     for tool in ("qemu", "rom", "app_rom") if machine == "esp32" else ("qemu", "rom"):
         if not re.fullmatch("[0-9a-f]{64}", locked[tool]) or report[tool + "_sha256"] != locked[tool]:
             raise ValueError(f"executor {tool} differs from the frozen toolchain")
+    if (report.get("application") != qemu_outcome(test)
+            or report["application"]["fault_or_restart"] is not False):
+        raise ValueError("incomplete ESP application outcome")
     observed = report["observations"]
     if not isinstance(observed, list) or not observed:
         raise ValueError("executor supplied no QEMU observations")

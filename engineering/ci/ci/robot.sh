@@ -35,3 +35,4 @@ while read -r sdk; do
 done < "$work/sdks.txt"
 python3 engineering/scripts/ecosystem.py cache --registry "$work/upstream"
 python3 engineering/ci/ci/replay-stm32-robot.py --registry "$work/upstream" --out "$work/robot"
+python3 engineering/ci/ci/replay-esp-outcome.py

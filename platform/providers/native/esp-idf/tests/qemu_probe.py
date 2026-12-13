@@ -77,7 +77,24 @@ def replay(uart, vectors, observations):
             raise RuntimeError(f"unexpected trailing data or EOF {extra!r}")
 
 
-def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expected=None, *, exchange=replay):
+def application_state(log, mode):
+    """Evaluate all console output since the first SDK dispatch, including model shutdown."""
+    _, started, app = log.partition("Calling app_main()")
+    if not started:
+        return None
+    failures = ("Guru Meditation Error", "abort() was called", "assert failed:", "Rebooting...",
+                "ESP_ERROR_CHECK failed:", "Task watchdog got triggered", "Calling app_main()", "rst:0x")
+    if any(reason in app for reason in failures):
+        raise RuntimeError(f"ESP application fault or restart after dispatch: {app[-1200:]}")
+    returned = "Returned from app_main()" in app
+    if mode == "running" and returned:
+        raise RuntimeError("resident ESP application returned")
+    if mode == "returned" and not returned:
+        return None
+    return app
+
+
+def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expected=None, *, exchange=replay, completion=None, outcome=None):
     good = bytes.fromhex("7e 03 61 62 63 82 ca 7e")
     bad = bytes.fromhex("7e 03 61 62 63 82 cb 7e")
     vectors = [{"id": "bad-abc-crc", "wire": bad.hex(), "payload": None},
@@ -93,6 +110,9 @@ def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expecte
             raise ValueError("UART peer requires a nonempty positive echo")
     elif expected:
         vectors = []
+    mode = completion or ("running" if vectors else "returned")
+    if mode not in ("running", "returned"):
+        raise ValueError("unknown ESP completion contract")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         flash, console, uart = (folder / name for name in ("flash.bin", "uart0.log", "uart1.sock"))
@@ -110,8 +130,8 @@ def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expecte
                 deadline = time.monotonic() + 30
                 while True:
                     log = console.read_text(errors="replace") if console.exists() else ""
-                    _, booted, app = log.partition("Calling app_main()")
-                    if booted:
+                    app = application_state(log, mode)
+                    if app is not None:
                         if not expected:
                             break
                         # Match only complete application lines after the bootloader and runtime.
@@ -124,7 +144,16 @@ def probe(qemu, evidence, vector_file=None, rom=None, machine="esp32s3", expecte
                     time.sleep(0.1)
                 if vectors:
                     exchange(uart, vectors, observations)
+                # Keep observing beyond the first success marker. Bound the claim
+                # to this window and the complete UART trace, including teardown.
+                time.sleep(0.5)
                 finish_model(process)
+                final = application_state(console.read_text(errors="replace"), mode)
+                if final is None:
+                    raise RuntimeError("incomplete ESP execution trace")
+                if outcome is not None:
+                    state = "returned" if "Returned from app_main()" in final else "running"
+                    outcome.write_text(json.dumps(dict(state=state, post_observation_ms=500, fault_or_restart=False)))
                 print(f"{machine} QEMU reached app_main, observed {len(observations)} cases")
             finally:
                 if process.poll() is None:
@@ -143,7 +172,10 @@ if __name__ == "__main__":
     parser.add_argument("--vectors", type=Path, help="replay an external protocol vector set v1")
     parser.add_argument("--rom", type=Path, help="select the boot ROM bound by the native tool lock")
     parser.add_argument("--observations", type=Path, help="write the completed UART observations")
+    parser.add_argument("--outcome", type=Path, help="write application outcome after final console checks")
+    parser.add_argument("--completion", choices=("running", "returned"))
     options = parser.parse_args()
-    results = probe(options.qemu, options.evidence, options.vectors, options.rom, options.machine, options.expect)
+    results = probe(options.qemu, options.evidence, options.vectors, options.rom, options.machine, options.expect,
+                    completion=options.completion, outcome=options.outcome)
     if options.observations:
         options.observations.write_text(json.dumps(results) + "\n")
