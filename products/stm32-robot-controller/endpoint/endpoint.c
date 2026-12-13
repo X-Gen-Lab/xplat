@@ -14,6 +14,7 @@ static struct {
 } boot __attribute__((section(".noinit")));
 volatile uint32_t node_observation;
 volatile uint32_t node_heartbeat;
+volatile uint32_t node_cycles;
 
 static int work(void* unused, uint32_t now) {
     (void)unused;
@@ -25,7 +26,7 @@ static int work(void* unused, uint32_t now) {
     }
     controller* state = &bus.control;
     controller_tick(state, now, bus.failed != 0);
-    bool reply = false, reconnect = false;
+    uint8_t accepted = 0;
     for (unsigned i = 0; i < 8; i++) {
         uint8_t octet;
         int status = xp_serial_try_read(&octet);
@@ -41,26 +42,29 @@ static int work(void* unused, uint32_t now) {
         if (event == XPLAT_LINK_FRAME) {
             drive_message message;
             if (drive_decode(bus.body, bytes, &message) &&
-                message.node == state->node && message.type != REPORT) {
-                if (controller_accept(state, &message, now) &&
-                    message.type == CONNECT)
-                    reconnect = true;
-                reply = true;
-            }
+                controller_accept(state, &message, now))
+                accepted = message.type;
+            break;
         }
     }
     uint16_t current = 0;
     /* Never recover in response to a duplicate, a STOP or a stale ticket.
      * Recovery is a separate disabled transition before the next ARM. */
-    if (reconnect && state->fsm.state == READY && bus.failed)
+    bool reconnect = accepted == CONNECT && state->fsm.state == READY;
+    if (reconnect && bus.failed)
         bus.failed = node_open() != 0;
-    if (bus.failed ||
-        node_apply(state, &current, reconnect && state->fsm.state == READY)) {
-        node_disable();
-        controller_tick(state, now, true);
+    /* A STOP requires fresh device confirmation, even on an idle axis.
+     * A failed read cannot supply a valid observation of a latched fault. */
+    bool disabled = accepted == STOP && !bus.failed && !node_disable();
+    int applied = bus.failed ? -1 : node_apply(state, &current, reconnect);
+    if (applied < 0) {
+        (void)node_disable();
+        disabled = false;
     }
-    if (reply && bus.next == bus.count) {
-        drive_message report = controller_status(state, current);
+    if (applied || (accepted == STOP && !disabled))
+        controller_tick(state, now, true);
+    if (accepted && bus.next == bus.count) {
+        drive_message report = controller_reply(state, current, disabled);
         bus.count = drive_encode(&report, bus.tx);
         bus.next = 0;
     }
@@ -76,6 +80,7 @@ static int work(void* unused, uint32_t now) {
     node_observation = 256U * state->node + state->fsm.state;
     if (node_heartbeat < 3)
         ++node_heartbeat;
+    ++node_cycles;
     return 0;
 }
 

@@ -53,8 +53,10 @@ int xp_motor_read(xp_motor_sample* out);
  */
 int xp_motor_aux(uint16_t* out);
 /** \brief Clear a latched, recoverable fault after fresh healthy samples.
- * Requires hardware break released and a current below the last trip
- * threshold. Leaves outputs disabled. A separate drive is mandatory.
+ * Requires four consecutive valid periods with break released and current
+ * strictly below the latched trip, including a trip on the first request.
+ * Other requests cannot relax that limit. ADC/DMA faults require reopening.
+ * Leaves outputs disabled. A separate drive is mandatory.
  */
 int xp_motor_recover(void);
 /** \brief Disable, stop sampling and release resources. Requires open. */

@@ -14,10 +14,11 @@ int node_open(void) {
     return 0;
 }
 
-void node_disable(void) {
-    if (opened && running)
-        (void)xp_motor_stop();
+int node_disable(void) {
+    if (!opened || xp_motor_stop())
+        return -1;
     running = false;
+    return 0;
 }
 
 int node_apply(const controller* s, uint16_t* current, bool reconnect) {
@@ -28,9 +29,10 @@ int node_apply(const controller* s, uint16_t* current, bool reconnect) {
         return -1;
     *current = sample.current;
     if (sample.fault) {
-        node_disable();
-        if (!reconnect || s->fsm.state != READY)
+        if (running && node_disable())
             return -1;
+        if (!reconnect || s->fsm.state != READY)
+            return NODE_INHIBITED;
         if (sample.fault & (XP_MOTOR_ADC | XP_MOTOR_DMA)) {
             if (xp_motor_close())
                 return -1;
@@ -39,10 +41,8 @@ int node_apply(const controller* s, uint16_t* current, bool reconnect) {
         }
         return xp_motor_recover();
     }
-    if (s->fsm.state != RUNNING || !s->demand) {
-        node_disable();
-        return 0;
-    }
+    if (s->fsm.state != RUNNING || !s->demand)
+        return running ? node_disable() : 0;
     /* Reference calibration only. Renew a short, sample-counted lease. */
     if (xp_motor_drive(s->demand, 1024, 80)) {
         node_disable();

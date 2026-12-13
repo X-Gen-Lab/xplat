@@ -20,22 +20,6 @@ bool bridge_expire(robot_bridge* bridge, uint32_t now) {
     return true;
 }
 
-static bool matches(const drive_message* command, const drive_message* report) {
-    int state = report->velocity.angular;
-    if (report->type != REPORT || command->node != report->node ||
-        !report->ticket || report->velocity.linear < 0 ||
-        report->velocity.linear > 4095 || state < OFFLINE || state > TRIPPED)
-        return false;
-    /* STOP is unconditional and does not advance the endpoint ticket. */
-    if (command->type == STOP)
-        return state == OFFLINE || state == TRIPPED;
-    if (command->session != report->session ||
-        command->velocity.sequence != report->velocity.sequence)
-        return false;
-    uint32_t next = command->ticket + 1u;
-    return command->type == CONNECT || report->ticket == (next ? next : 1u);
-}
-
 bool bridge_feed(robot_bridge* bridge, unsigned source, uint8_t byte,
                  uint32_t now, bridge_output* out) {
     if (!bridge || !out || source > MCU_SIDE)
@@ -63,7 +47,7 @@ bool bridge_feed(robot_bridge* bridge, unsigned source, uint8_t byte,
     if (!drive_decode(input->body, size, &message))
         goto reject;
     if (source == LINUX_SIDE) {
-        if (message.type == REPORT ||
+        if (message.type >= REPORT ||
             (bridge->waiting && message.type != STOP) ||
             (message.type != STOP && !message.session) ||
             (message.type == CONNECT && message.ticket) ||
@@ -74,7 +58,7 @@ bool bridge_feed(robot_bridge* bridge, unsigned source, uint8_t byte,
         bridge->waiting = true;
         out->destination = MCU_SIDE;
     } else {
-        if (!bridge->waiting || !matches(&bridge->request, &message))
+        if (!bridge->waiting || !drive_matches(&bridge->request, &message))
             goto reject;
         bridge->waiting = false;
         out->destination = LINUX_SIDE;

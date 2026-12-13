@@ -5,6 +5,7 @@
   "version": "0.7.0",
   "sources": [
     "endpoint/endpoint.c",
+    "endpoint/output.c",
     "power/main.c"
   ],
   "headers": [

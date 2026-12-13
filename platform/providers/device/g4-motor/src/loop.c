@@ -15,19 +15,23 @@ int motor_request(volatile motor_loop* loop, uint16_t demand, uint16_t trip,
         motor_inhibit(loop, 0);
         return -1;
     }
+    /* Latch the accepted limit even when the very first request trips.
+     * Faulted requests above cannot replace it with a more permissive one. */
+    loop->trip = trip;
     if (loop->sample.current >= trip) {
         motor_inhibit(loop, XP_MOTOR_OVERCURRENT);
         return -1;
     }
     loop->demand = demand;
-    loop->trip = trip;
     /* The lease covers complete periods starting at the next update. */
     loop->remaining = lease + 1u;
     return 0;
 }
 
 int motor_clear(volatile motor_loop* loop) {
-    if (!loop->sample.fault || loop->healthy < 4 ||
+    if (!loop->sample.fault || loop->healthy < 4 || loop->remaining ||
+        loop->sample.duty ||
+        ((loop->sample.fault & XP_MOTOR_OVERCURRENT) && !loop->trip) ||
         (loop->sample.fault & (XP_MOTOR_DMA | XP_MOTOR_ADC)) ||
         (loop->trip && loop->sample.current >= loop->trip))
         return -1;

@@ -14,7 +14,48 @@ static void qualify(motor_loop* axis) {
     assert(!axis->sample.duty);
 }
 
+/* First request or a new, lower limit after a previous stopped run.
+ * The limit triggering the fault must survive all subsequent requests. */
+static void first_trip(uint16_t prior_limit) {
+    motor_loop axis = {0};
+    qualify(&axis);
+    if (prior_limit) {
+        assert(!motor_request(&axis, 100, prior_limit, 80));
+        motor_inhibit(&axis, 0);
+    }
+    for (unsigned i = 0; i < 4; ++i)
+        assert(!cycle(&axis, 1200, 1));
+    assert(motor_request(&axis, 100, 1024, 80) < 0);
+    assert(axis.sample.fault == XP_MOTOR_OVERCURRENT);
+    for (unsigned i = 0; i < 4; ++i)
+        assert(!cycle(&axis, 1200, 1));
+    assert(motor_clear(&axis) < 0 && axis.trip == 1024 && !axis.healthy);
+    assert(motor_request(&axis, 100, 4095, 80) < 0 && axis.trip == 1024);
+    for (unsigned i = 0; i < 3; ++i)
+        assert(!cycle(&axis, 100, 1) && motor_clear(&axis) < 0);
+    for (unsigned n = 0; n < 4; ++n) {
+        assert(!cycle(&axis, 1024, 1) && motor_clear(&axis) < 0 &&
+               !axis.healthy);
+        for (unsigned j = 0; j < 3; ++j)
+            assert(!cycle(&axis, 1023, 1) && motor_clear(&axis) < 0);
+        assert(!axis.remaining && !axis.sample.duty);
+    }
+    assert(!cycle(&axis, 1023, 0) && motor_clear(&axis) < 0 && !axis.healthy);
+    assert(axis.sample.fault == (XP_MOTOR_OVERCURRENT | XP_MOTOR_BREAK));
+    for (unsigned i = 0; i < 3; ++i)
+        assert(!cycle(&axis, 1023, 1) && motor_clear(&axis) < 0);
+    assert(!cycle(&axis, 1023, 1));
+    assert(!motor_clear(&axis) && !axis.remaining && !axis.sample.duty);
+    assert(!motor_request(&axis, 100, 1024, 80));
+    assert(!cycle(&axis, 1025, 1) && axis.sample.fault == XP_MOTOR_OVERCURRENT);
+    axis.trip = 0;
+    qualify(&axis);
+    assert(motor_clear(&axis) < 0 && !axis.remaining);
+}
+
 int main(void) {
+    first_trip(0);
+    first_trip(2048);
     motor_loop left = {0}, right = {0};
     /* A duplicate injected sample is itself a timing fault. It must not
      * count toward the four subsequent qualified periods. */

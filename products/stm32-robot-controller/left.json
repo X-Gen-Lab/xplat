@@ -34,6 +34,8 @@
   "tests": {
     "g474-cube": {
       "executor": "renode-cortex",
+      "completion": "running",
+      "progress": "node_cycles",
       "fixture": {
         "scope": "model"
       },

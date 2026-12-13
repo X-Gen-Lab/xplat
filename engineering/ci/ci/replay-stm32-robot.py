@@ -67,6 +67,40 @@ def update_trial(archive, vendor, destination):
     return reports
 
 
+def joint_trial(project):
+    """Run the four firmware workers with separate static storage and a simulated device bus."""
+    device = ROOT / "tests/device/cube"
+    platform = ROOT / "platform"
+    nexus = project / "vendor/nexus.algorithms.crc"
+    xlink = project / "vendor/xlink.compact"
+    includes = [project, project / "protocol", project / "endpoint", project / "gateway/bridge",
+                nexus / "include", xlink / "include", platform / "components/adapters/link-v1/include",
+                platform / "components/foundation.crc16/include", platform / "components/foundation.fsm/include",
+                platform / "providers/service/xlink-velocity/include", platform / "providers/device/g4-motor/include"]
+    includes.extend(platform / "contracts" / p for p in
+                    ("device/motor", "device/output", "device/staging", "device/serial", "execution/periodic", "service/crc16"))
+    sources = [nexus / "src/crc.c", xlink / "src/codec/compact/sample.c",
+               platform / "components/adapters/link-v1/src/xplat_link.c",
+               platform / "providers/service/checksum/nexus-crc/src/crc16.c",
+               platform / "providers/service/xlink-velocity/src/velocity.c",
+               platform / "providers/device/g4-motor/src/loop.c",
+               project / "protocol/drive.c", project / "gateway/bridge/bridge.c"]
+    cc = ["gcc", "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", *["-I" + str(p) for p in includes]]
+    with tempfile.TemporaryDirectory() as work:
+        for node in ("power", "chassis", "left", "right"):
+            axis = node in ("left", "right")
+            entry = f"motor/{node}.c" if axis else f"{node}/main.c"
+            obj = Path(work) / (node + ".o")
+            options = ["-DAXIS"] if axis else []
+            subprocess.run([*cc, f"-DIMAGE={node}", f'-DENTRY="{entry}"', *options,
+                            "-c", device / "robot_node.c", "-o", obj], check=True)
+            sources.append(obj)
+        image = Path(work) / "joint"
+        subprocess.run([*cc, device / "robot_joint.c", *sources, "-o", image], check=True)
+        run = subprocess.run([image], check=True, timeout=10, text=True, stdout=subprocess.PIPE)
+    return dict(level="host-sil", replaced=["scheduler", "UART", "registers"], observations=run.stdout.splitlines())
+
+
 def replay(registry, out):
     if out.is_relative_to(ROOT):
         raise ValueError("use a fresh destination outside the repository")
@@ -76,6 +110,7 @@ def replay(registry, out):
     vendor = project / "vendor"
     subprocess.run([*CLI, "registry", "restore", "--registry", registry, "--lock",
                     ROOT / "examples/ecosystem/components.lock", "--dest", vendor], check=True, cwd=project)
+    joint = joint_trial(project)
     build = out / "build"
     args = ["--product", project / "product.json", "--out-dir", build]
     for command in ("configure", "test", "package"):
@@ -95,7 +130,7 @@ def replay(registry, out):
         if len(images) != 6 or images["left"]["elf"] == images["right"]["elf"]:
             raise ValueError("incomplete fleet or duplicate controller identity")
         trials = update_trial(package, vendor, out / "development-update")
-    summary = dict(archive=digest(archive.read_bytes()), images=images, development_update=trials,
+    summary = dict(archive=digest(archive.read_bytes()), images=images, development_update=trials, joint=joint,
                    public_distribution="BLOCKED", physical_hardware="NOT_EVALUATED")
     (out / "report.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(summary["archive"])

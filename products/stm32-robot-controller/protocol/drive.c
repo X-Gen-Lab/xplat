@@ -9,7 +9,7 @@ static uint32_t field(const uint8_t* p) {
 size_t drive_encode(const drive_message* m, uint8_t* wire) {
     uint16_t crc = XPLAT_CHECKSUM_CRC16_INIT;
     if (!m || !wire || m->node < POWER || m->node > RIGHT ||
-        m->type < CONNECT || m->type > REPORT)
+        m->type < CONNECT || m->type > STOPPED)
         return 0;
     uint8_t body[BODY_SIZE] = {'R',
                                1,
@@ -32,7 +32,7 @@ bool drive_decode(const uint8_t* data, size_t size, drive_message* result) {
     uint16_t crc = XPLAT_CHECKSUM_CRC16_INIT;
     if (!data || !result || size != BODY_SIZE || data[0] != 'R' ||
         data[1] != 1 || data[2] < POWER || data[2] > RIGHT ||
-        data[3] < CONNECT || data[3] > REPORT ||
+        data[3] < CONNECT || data[3] > STOPPED ||
         !xplat_checksum_crc16_update(&crc, data, 18) ||
         data[18] != (uint8_t)crc || data[19] != (uint8_t)(crc >> 8) ||
         !xplat_velocity_decode(data + 10, 8, &m.velocity))
@@ -43,6 +43,33 @@ bool drive_decode(const uint8_t* data, size_t size, drive_message* result) {
     m.ticket = field(data + 6);
     *result = m;
     return true;
+}
+
+static uint32_t advance(uint32_t ticket) {
+    return ticket == UINT32_MAX ? 1u : ticket + 1u;
+}
+
+bool drive_matches(const drive_message* command, const drive_message* report) {
+    if (!command || !report || command->node != report->node ||
+        command->node < POWER || command->node > RIGHT || !command->session ||
+        command->session != report->session ||
+        command->velocity.sequence != report->velocity.sequence ||
+        !report->ticket || report->velocity.linear < 0 ||
+        report->velocity.linear > 4095)
+        return false;
+    int state = report->velocity.angular;
+    if (command->type == CONNECT)
+        return report->type == REPORT && !command->ticket &&
+               (state == READY || state == TRIPPED);
+    if (!command->ticket || report->ticket != advance(command->ticket))
+        return false;
+    if (command->type == STOP)
+        return report->type == STOPPED && !command->velocity.linear &&
+               !command->velocity.angular &&
+               (state == OFFLINE || state == TRIPPED);
+    return report->type == REPORT &&
+           ((command->type == ARM && (state == ARMED || state == TRIPPED)) ||
+            (command->type == DRIVE && (state == RUNNING || state == TRIPPED)));
 }
 
 enum { HELLO, ENABLE, SETPOINT, HALT, FAULT, EVENT_COUNT };
@@ -75,7 +102,7 @@ void controller_tick(controller* s, uint32_t now, bool fault) {
 
 bool controller_accept(controller* s, const drive_message* m, uint32_t now) {
     controller_tick(s, now, false);
-    if (!m || m->node != s->node || m->type == REPORT)
+    if (!m || m->node != s->node || m->type >= REPORT)
         return false;
     uint32_t distance = m->velocity.sequence - s->sequence;
     uint16_t sessions = (uint16_t)(m->session - s->session);
@@ -85,7 +112,6 @@ bool controller_accept(controller* s, const drive_message* m, uint32_t now) {
     if (m->type == STOP) {
         xplat_fsm_step(&s->fsm, HALT);
         s->demand = 0;
-        return true;
     }
     if (!m->session || (m->type != DRIVE && (speed || turn)))
         goto rejected;
@@ -97,8 +123,10 @@ bool controller_accept(controller* s, const drive_message* m, uint32_t now) {
         s->demand = 0;
     } else {
         if (sessions || s->ticket != m->ticket || !distance ||
-            distance > INT32_MAX || (m->type != ARM && m->type != DRIVE))
+            distance > INT32_MAX || m->type < ARM || m->type > STOP)
             goto rejected;
+        if (m->type == STOP)
+            goto accepted;
         if (speed < 0 || speed > 500 || turn < -400 || turn > 400 ||
             wheel < 0 || wheel > 600) {
             controller_tick(s, now, true);
@@ -108,11 +136,10 @@ bool controller_accept(controller* s, const drive_message* m, uint32_t now) {
             goto rejected;
         s->demand = (uint16_t)wheel;
     }
+accepted:
     s->last = now;
     s->sequence = m->velocity.sequence;
-    s->ticket += 1;
-    if (!s->ticket)
-        ++s->ticket;
+    s->ticket = advance(s->ticket);
     return true;
 rejected:
     ++s->rejected;
@@ -126,4 +153,13 @@ drive_message controller_status(const controller* s, uint16_t current) {
         s->session,
         s->ticket,
         {s->sequence, (int16_t)(current & 0x0fff), s->fsm.state}};
+}
+
+drive_message controller_reply(const controller* s, uint16_t current,
+                               bool stop_applied) {
+    drive_message reply = controller_status(s, current);
+    if (stop_applied && !s->demand &&
+        (s->fsm.state == OFFLINE || s->fsm.state == TRIPPED))
+        reply.type = STOPPED;
+    return reply;
 }
