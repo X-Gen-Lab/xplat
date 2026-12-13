@@ -434,6 +434,70 @@
       "task": "V07-M8",
       "problem": "Boot probe still depended on obsolete flipflop RCC overlay",
       "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "B02-ALIAS",
+      "severity": "P0",
+      "state": "FIXED",
+      "task": "V07-M2",
+      "problem": "旧 g474-bare 板级覆写可重命名或省略 part，规避片上与板载资源检查。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "C01-NATIVE",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M4",
+      "problem": "自有 Cube 工程偏移 32 KiB 后 ELF 仍将文件头装到引导区。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "C02-NATIVE",
+      "severity": "P0",
+      "state": "FIXED",
+      "task": "V07-M4",
+      "problem": "自有 Cube 启动搬运符号可错位 1 或 4 字节，原检查只比对复位入口。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "A01-LEGACY",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "双串口、RV32、AVR 能在返回 23 后仅凭已完成的外设观测通过。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "A01-OBSERVER",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "Renode 控制台与 INFO 日志交错造成同一镜像间歇性缺失读数。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "M6-PEERS",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M6",
+      "problem": "部分总线与电机控制仅测模型缺设备的拒绝，缺少正式驱动成功路径。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "D01-CRT",
+      "severity": "P2",
+      "state": "FIXED",
+      "task": "V07-M11",
+      "problem": "Linux 启动对象和禁用 RTTI 的运行库条目需补齐来源及缺项拒绝。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "SIL-RECEIPT",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M10",
+      "problem": "打包仅检查联合回执字段非空，未与冻结产品执行结果逐项核对。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
     }
   ],
   "qualification_scope": {

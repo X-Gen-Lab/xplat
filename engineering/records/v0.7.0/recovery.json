@@ -197,6 +197,70 @@
       "finding": "Boot probe still depended on obsolete flipflop RCC overlay",
       "owner": "FX-06",
       "regression": "examples/hardware/g474-boot/check_renode.py"
+    },
+    {
+      "id": "B02-ALIAS",
+      "severity": "P0",
+      "finding": "旧 g474-bare 板级覆写可重命名或省略 part，规避片上与板载资源检查。",
+      "owner": "FX-02",
+      "commit": "c81d574f",
+      "regression": "tests/host/test_cortex_identity.py"
+    },
+    {
+      "id": "C01-NATIVE",
+      "severity": "P1",
+      "finding": "自有 Cube 工程偏移 32 KiB 后 ELF 仍将文件头装到引导区。",
+      "owner": "FX-04",
+      "commit": "c81d574f",
+      "regression": "engineering/ci/ci/replay-cube-project.py shifted/load-prefix"
+    },
+    {
+      "id": "C02-NATIVE",
+      "severity": "P0",
+      "finding": "自有 Cube 启动搬运符号可错位 1 或 4 字节，原检查只比对复位入口。",
+      "owner": "FX-03",
+      "commit": "c81d574f",
+      "regression": "engineering/ci/ci/replay-cube-project.py wrong-load/odd-copy/restored"
+    },
+    {
+      "id": "A01-LEGACY",
+      "severity": "P1",
+      "finding": "双串口、RV32、AVR 能在返回 23 后仅凭已完成的外设观测通过。",
+      "owner": "FX-06",
+      "commit": "4f6d9346",
+      "regression": "tests/device/test_application_outcomes.py"
+    },
+    {
+      "id": "A01-OBSERVER",
+      "severity": "P1",
+      "finding": "Renode 控制台与 INFO 日志交错造成同一镜像间歇性缺失读数。",
+      "owner": "FX-06",
+      "commit": "4f6d9346",
+      "regression": "engineering/ci/stm32_job.py matrix/register-peers；机器人六镜像"
+    },
+    {
+      "id": "M6-PEERS",
+      "severity": "P1",
+      "finding": "部分总线与电机控制仅测模型缺设备的拒绝，缺少正式驱动成功路径。",
+      "owner": "FX-10",
+      "commit": "4f6d9346",
+      "regression": "tests/device/peers/run.py"
+    },
+    {
+      "id": "D01-CRT",
+      "severity": "P2",
+      "finding": "Linux 启动对象和禁用 RTTI 的运行库条目需补齐来源及缺项拒绝。",
+      "owner": "FX-07",
+      "commit": "434ac489",
+      "regression": "tests/qualification/test_internal_candidate.py"
+    },
+    {
+      "id": "SIL-RECEIPT",
+      "severity": "P1",
+      "finding": "打包仅检查联合回执字段非空，未与冻结产品执行结果逐项核对。",
+      "owner": "FX-01",
+      "commit": "434ac489",
+      "regression": "engineering/release/internal_candidate.py verify_joint"
     }
   ],
   "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets."
