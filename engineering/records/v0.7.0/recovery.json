@@ -317,6 +317,14 @@
       "owner": "FX-08",
       "commit": "1cdde7fe",
       "regression": "engineering/release/internal_environment.py; engineering/release/rebuild-internal.sh"
+    },
+    {
+      "id": "G474-MAKE",
+      "severity": "P1",
+      "finding": "两个旧 Makefile 引用已迁移源码。复用 freestanding/src/memory.c，以同一加载检查验收三条原始命令。",
+      "owner": "FX-10",
+      "commit": "b2d4d038",
+      "regression": "engineering/ci/cortex_contracts.py --legacy-make"
     }
   ],
   "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets."

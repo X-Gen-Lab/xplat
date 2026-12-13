@@ -554,6 +554,14 @@
       "task": "V07-M11",
       "problem": "独立恢复站少了空系统头目录与字体配置，第二版仅 7/13 一致。锁定 GCC 搜索顺序与字形和配置。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "G474-MAKE",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "两个旧 Makefile 引用已迁移源码。复用 freestanding/src/memory.c，以同一加载检查验收三条原始命令。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
     }
   ],
   "qualification_scope": {
