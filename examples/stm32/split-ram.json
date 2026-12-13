@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "name": "bank-placement",
+  "target": "h743-cube",
+  "profile": "standard",
+  "application": "app.cortex",
+  "manifests": [
+    "component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "h743-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    }
+  },
+  "layout": {
+    "dma_bank": "sram1",
+    "dma_controller": "dma1"
+  },
+  "hardware": {
+    "claims": [
+      {
+        "owner": "console",
+        "resource": "uart.USART2"
+      },
+      {
+        "owner": "console",
+        "resource": "dma.DMA1_STREAM0",
+        "request": "uart.USART2.rx"
+      }
+    ]
+  }
+}

@@ -264,31 +264,8 @@ def verify_inputs(plan, stage, prepared, tools, env):
 
 
 def ihex_image(path):
-    image = {}
-    base = 0
-    complete = False
-    for line in path.read_text(encoding="ascii").splitlines():
-        if not line.startswith(":") or complete:
-            raise ValueError("invalid Intel HEX framing")
-        record = bytes.fromhex(line[1:])
-        if len(record) < 5 or len(record) != record[0] + 5 or sum(record) % 256:
-            raise ValueError("invalid Intel HEX length or checksum")
-        address = int.from_bytes(record[1:3], "big")
-        kind, payload = record[3], record[4:-1]
-        if kind == 0:
-            for offset, value in enumerate(payload, base + address):
-                if offset in image:
-                    raise ValueError(f"overlapping Intel HEX load at 0x{offset:x}")
-                image[offset] = value
-        elif kind in (2, 4) and address == 0 and len(payload) == 2:
-            base = int.from_bytes(payload, "big") << (4 if kind == 2 else 16)
-        elif kind == 1 and not address and not payload:
-            complete = True
-        else:
-            raise ValueError(f"unsupported 8051 Intel HEX record {kind}")
-    if not complete or not image:
-        raise ValueError("incomplete 8051 Intel HEX image")
-    return image
+    from xplat_engine.infrastructure.toolchain import intel_hex
+    return intel_hex(path.read_bytes())
 
 
 def absolute_ram_definitions(assembly):

@@ -8,11 +8,12 @@ import zipfile
 from xplat_engine.infrastructure.files import encoded, file_hash, file_lock, inventory, require, sha
 from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
-    check_budget, read_json, verify_input_digests,
+    build_roots, check_budget, read_json, verify_input_digests,
 )
+from xplat_engine.model.cortex_image import load_image
 from xplat_engine.model.manifest import ProjectError, identifier, read_object, unique_keys
 from xplat_engine.verification.attempts import read_test_proof
-from xplat_engine.verification.receipts import validate_report
+from xplat_engine.verification.receipts import execution_identity, validate_report
 
 
 def tested_image(out, owner=None):
@@ -70,8 +71,15 @@ def inspect_members(read_member, *, inventory_files=None):
             lock.get("inputs") == ir.get("inputs"), "image lock or IR digest mismatch")
     usage = metadata["resources.json"]
     check_budget(ir, usage)
+    if "layout" in ir.get("build", {}) or "cube" in ir:
+        require({"app.elf", "app.bin", "app.hex"} <= files.keys(), "missing Cortex-M payload")
+        observed = load_image(ir, read_member("app.elf"), read_member("app.bin"),
+                              read_member("app.hex"), usage["sections"])
+        require(all(usage.get(k) == v for k, v in observed.items()), "Cortex-M load report differs from ELF")
     if "test-result.json" in files:
         validate_report(metadata["test-result.json"], plan=ir, tools=lock.get("tools"), require_status=True)
+        require(metadata["test-result.json"].get("execution") ==
+                execution_identity(ir, files, lock["tools"].get("executor")), "test receipt does not match image")
     return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock,
             "test": metadata.get("test-result.json")}
 
@@ -134,7 +142,7 @@ def _is_current(out, image, plan, project, platform_root):
             project = Path(proof["owner"])
         qualified, _, _ = tested_image(out, project)
         roots = {"project": project.parent.resolve(), "platform": platform_root.resolve()}
-        verify_input_digests(plan["inputs"], roots)
+        verify_input_digests(plan["inputs"], build_roots(plan, roots))
         if qualified == image:
             return True
         # A package adds an archive to an otherwise byte-identical tested generation.

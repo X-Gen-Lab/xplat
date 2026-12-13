@@ -193,7 +193,7 @@ class WorkspaceTests(unittest.TestCase):
         while time.monotonic() < until:
             try:
                 state = state_file.read_text().rsplit(") ", 1)[1].split()[0]
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
                 return
             if state == "Z":
                 return

@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 
 from xplat_engine.infrastructure.files import file_hash, require, sha
@@ -70,6 +71,71 @@ def fingerprint(tools, env):
         location = shutil.which(name, path=env["PATH"])
         require(location, f"missing compiler helper: {key} ({name})")
         result[key] = {"sha256": file_hash(Path(location))}
+    return result
+
+
+def intel_hex(data, *, entry=None):
+    """Decode the complete load set, rejecting duplicate bytes and unclaimed entry records."""
+    image = {}
+    base = 0
+    complete = False
+    for line in data.decode("ascii").splitlines():
+        if not line.startswith(":") or complete:
+            raise ValueError("invalid Intel HEX framing")
+        record = bytes.fromhex(line[1:])
+        if len(record) < 5 or len(record) != record[0] + 5 or sum(record) % 256:
+            raise ValueError("invalid Intel HEX length or checksum")
+        address = int.from_bytes(record[1:3], "big")
+        kind, payload = record[3], record[4:-1]
+        if kind == 0:
+            for offset, value in enumerate(payload, base + address):
+                if offset in image:
+                    raise ValueError(f"overlapping Intel HEX load at 0x{offset:x}")
+                image[offset] = value
+        elif kind in (2, 4) and address == 0 and len(payload) == 2:
+            base = int.from_bytes(payload, "big") << (4 if kind == 2 else 16)
+        elif kind == 5 and address == 0 and len(payload) == 4 and int.from_bytes(payload, "big") == entry:
+            entry = None
+        elif kind == 1 and not address and not payload:
+            complete = True
+        else:
+            raise ValueError(f"unsupported Intel HEX record {kind}")
+    if not complete or not image or entry is not None:
+        raise ValueError("incomplete Intel HEX image")
+    return image
+
+
+def elf_allocated_rows(data):
+    """Read nonempty SHF_ALLOC entries of a linked, little-endian ELF32/64 file."""
+    require(len(data) >= 64 and data[:4] == b"\x7fELF" and data[4] in (1, 2)
+            and data[5:7] == b"\x01\x01", "unsupported ELF encoding")
+    if data[4] == 1:
+        offset, stride, count, names = struct.unpack_from("<I10xHHH", data, 32)
+        entry = struct.Struct("<10I")
+    else:
+        offset, stride, count, names = struct.unpack_from("<Q10xHHH", data, 40)
+        entry = struct.Struct("<IIQQQQIIQQ")
+    require(stride == entry.size and 0 < names < count and offset + stride * count <= len(data),
+            "invalid ELF section table")
+    _, kind, _, _, base, size, *_ = entry.unpack_from(data, offset + names * stride)
+    require(kind == 3 and base + size <= len(data), "invalid ELF section names")
+    for pos in range(offset, offset + stride * count, stride):
+        key, kind, flags, vma, start, length, *_ = entry.unpack_from(data, pos)
+        if not flags & 2 or not length:
+            continue
+        end = data.find(b"\x00", base + key, base + size)
+        require(end > base + key and (kind == 8 or start + length <= len(data)), "invalid allocated ELF section")
+        name = data[base + key:end].decode("utf-8")
+        yield name, dict(vma=vma, size=length, flags=flags, offset=start, type=kind)
+
+
+def elf_allocated(data):
+    """Named-section contracts require unique entries. MAP matching also uses addresses."""
+    result = {}
+    for name, row in elf_allocated_rows(data):
+        require(name not in result, f"duplicate ELF section {name}")
+        result[name] = row
+    require(result, "no allocated ELF sections")
     return result
 
 

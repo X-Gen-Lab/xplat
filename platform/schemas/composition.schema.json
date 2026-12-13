@@ -102,6 +102,45 @@
             "$ref": "#/$defs/id"
           }
         },
+        "cube": {
+          "type": "object", "additionalProperties": false,
+          "required": ["files", "sdk_sources", "symbols", "memory_regions"],
+          "properties": {
+            "files": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"$ref": "#/$defs/path"}},
+            "sdk_sources": {"type": "array", "uniqueItems": true, "minItems": 2, "items": {"$ref": "#/$defs/path"}},
+            "symbols": {
+              "type": "array", "uniqueItems": true, "minItems": 1,
+              "items": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z_0-9]*$"}
+            },
+            "memory_regions": {
+              "type": "object", "required": ["ram", "flash"],
+              "propertyNames": {"enum": ["ram", "flash", "stack"]},
+              "additionalProperties": {
+                "type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        },
+        "layout": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "partitions": {
+              "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+              "additionalProperties": {
+                "type": "object", "required": ["offset", "size"], "additionalProperties": false,
+                "properties": {
+                  "offset": {"type": "integer", "minimum": 0},
+                  "size": {"type": "integer", "minimum": 1},
+                  "reserved_prefix": {"type": "integer", "minimum": 0, "multipleOf": 512}
+                }
+              }
+            },
+            "stack": {"type": "integer", "minimum": 256, "multipleOf": 8},
+            "heap": {"type": "integer", "minimum": 0, "multipleOf": 8},
+            "dma_bank": {"$ref": "#/$defs/id"},
+            "dma_controller": {"$ref": "#/$defs/id"}
+          }
+        },
         "target_manifests": {
           "type": "array",
           "uniqueItems": true,
@@ -145,6 +184,8 @@
     },
     "module": {
       "type": "object",
+      "if": {"required": ["source_sdk"]},
+      "then": {"properties": {"kind": {"const": "provider"}}, "not": {"required": ["esp_idf"]}},
       "additionalProperties": false,
       "required": [
         "schema",
@@ -174,6 +215,21 @@
         "version": {
           "type": "string",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "source_sdk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adapter", "modules"],
+          "properties": {
+            "adapter": {"$ref": "#/$defs/id"},
+            "modules": {
+              "type": "object", "minProperties": 1,
+              "propertyNames": {"$ref": "#/$defs/id"},
+              "additionalProperties": {
+                "type": "array", "uniqueItems": true, "minItems": 1, "items": {"$ref": "#/$defs/id"}
+              }
+            }
+          }
         },
         "esp_idf": {
           "type": "object", "additionalProperties": false,
@@ -448,6 +504,17 @@
         },
         "image": {
           "$ref": "#/$defs/id"
+        },
+        "source_sdk": {
+          "type": "object", "required": ["adapter","id","hal","ll","ram"], "additionalProperties": false,
+          "properties": {
+            "adapter": {"const": "stm32cube"},
+            "id": {"type": "string", "minLength": 1},
+            "hal": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+            "ll": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+            "ram": {"$ref": "#/$defs/id"},
+            "revision": {"type": "string", "pattern": "^r[0-9]+p[0-9]+$"}
+          }
         },
         "backend": {
           "$ref": "#/$defs/id"

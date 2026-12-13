@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.i2c",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "xp_i2c.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

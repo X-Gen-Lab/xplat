@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "app.cortex",
+  "version": "1.0.0",
+  "sources": ["main.c", "constructor.cpp"],
+  "headers": [],
+  "dependencies": ["contract.output"],
+  "requires": {"device.output": 1},
+  "provides": {},
+  "uses": []
+}

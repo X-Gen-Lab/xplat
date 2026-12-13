@@ -1,5 +1,4 @@
 """Export installed components or materialize a verified Component Manager solution."""
-from contextlib import contextmanager
 import os
 from pathlib import Path
 import re
@@ -10,6 +9,7 @@ import tempfile
 from xplat_engine.backends.native.components import check_solution, component_file
 from xplat_engine.backends.native.environment import native_env
 from xplat_engine.backends.native.toolchain import probe
+from xplat_engine.build.components import destination as _destination
 from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.infrastructure.files import encoded, file_hash, require
 from xplat_engine.model.build import read_json, verify_input_digests
@@ -17,18 +17,6 @@ from xplat_engine.model.idf import component_name, project_manifest, vendor_solu
 from xplat_engine.model.manifest import fields, read_document, schema
 from xplat_engine.model.native_sdk import RELEASES, registry_root
 from xplat_engine.resolver import resolve
-
-
-@contextmanager
-def _destination(output):
-    output = output.absolute()
-    output.parent.mkdir(parents=True, exist_ok=True)
-    require(not os.path.lexists(output), f"choose a new destination: {output}")
-    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        tree = Path(tmp) / "export"
-        tree.mkdir()
-        yield tree
-        tree.rename(output)
 
 
 def export_components(project, root, requested, output):

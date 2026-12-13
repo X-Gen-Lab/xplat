@@ -1,0 +1,440 @@
+{
+  "reviewer": "Codex /root/review",
+  "scope": "XPlat v0.7.0 独立架构审查，阶段观察，不代表 QA 或发布授权",
+  "baseline": "b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54",
+  "checkout": "git clone -q --no-local $LAB/main $LAB/review-1",
+  "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+  "revisions": [
+    "a0df086d241d04cdc4142a5b812fb2416ead19ee",
+    "a546c6f10e363e753c858113c71252e79e710cb6",
+    "932e445eefebae32487ae00e215d15f270646587",
+    "1d884c06e08bda97dec4e398ae7a94b25e57dc85",
+    "b87376720981b608c675c088ca0defe3e6f7f186",
+    "172b80f0e0567e73002094a294a9f240175c7c0d",
+    "9d45d243727bf6f5d664a2e92a3405c1bbc878ce"
+  ],
+  "environment": {
+    "linux": "WSL Ubuntu 22.04",
+    "env": "export PATH=$LAB/renode_1.17.1-portable:$LAB/python/clang_format/data/bin:/opt/gcc-arm-none-eabi-10.3-2021.10/bin:$PATH PYTHONPATH=$PWD/host/src:$LAB/python PYTHONDONTWRITEBYTECODE=1 XPLAT_SDK_HOME=$LAB/sdks; ",
+    "cold_check": "Ubuntu 24.04 隔离根文件系统，Python 3.12.3，GCC 13.3.0",
+    "arm": "GNU Arm Embedded Toolchain 10.3-2021.10, 10.3.1",
+    "renode": "1.17.1-portable",
+    "workdir": "$LAB/review-1",
+    "evidence_dir": "$LAB"
+  },
+  "governance": "git status -sb，git log -1，python3 engineering/governance/governance.py status 观察，M0 TESTING，M1 至 RC TODO，公开发布/实物/生产 BLOCKED。GitHub 只读搜索 V07 无匹配工作包。",
+  "observations": [
+    {
+      "revision": "a0df086",
+      "command": "../noble.sh bash -ec 'git clone -q --no-local . /tmp/review-a0df086; cd /tmp/review-a0df086; git checkout -q --detach a0df086; bash engineering/ci/check.sh'",
+      "expected": "0",
+      "actual": "1，分发清单缺十个文件",
+      "log": "review-cold-a0df086.log"
+    },
+    {
+      "revision": "a0df086",
+      "command": "python3 engineering/ci/stm32_matrix.py --out ../review-matrix-a0df086 --models",
+      "expected": "0",
+      "actual": "1，H743 configure 后工具锁在 test 阶段被拒。python3 ../review-toolmatch.py ../review-matrix-a0df086/h743-cube 观察 cc1 的 host_runtime 摘要 358e4f8... 与重复观测 d18ba4c... 不同，拒绝生效。未确定首次差异来源。",
+      "log": "review-matrix-a0df086.log"
+    },
+    {
+      "revision": "a0df086",
+      "command": "python3 engineering/ci/stm32_matrix.py --out ../review-matrix2-a0df086 --models",
+      "expected": "0，12 个主配置和一个偏移配置",
+      "actual": "0，G071/G474/H743 裸机与 FreeRTOS 及 G474 偏移镜像实际 Renode，F103/F407/U575 裸机与 FreeRTOS 仅编译链接。",
+      "log": "review-matrix2-a0df086/matrix.json"
+    },
+    {
+      "revision": "a546c6f",
+      "command": "../noble.sh bash -ec 'git clone -q --no-local . /tmp/review-a546c6f; cd /tmp/review-a546c6f; git checkout -q --detach a546c6f; bash engineering/ci/check.sh'",
+      "expected": "0",
+      "actual": "0，主套件 502 测试，另有 7 项和 62 项回归，总命令成功",
+      "log": "review-cold-a546c6f.log"
+    },
+    {
+      "revision": "932e445",
+      "command": "python3 -m unittest -v tests.device.test_cube_devices tests.host.test_staging_header tests.device.test_mcu_resources tests.host.test_cortex_layout tests.host.test_provider_sdk_modules && python3 xplat.py test --project tests/device/staging/project.json --out-dir ../review-staging-932e445",
+      "expected": "0",
+      "actual": "0，23 项单元与标准暂存区 Renode 拒绝路径通过",
+      "log": "review-staging-932e445.log"
+    },
+    {
+      "revision": "932e445",
+      "command": "../noble.sh bash -ec 'git clone -q --no-local . /tmp/review-932e445; cd /tmp/review-932e445; git checkout -q --detach 932e445; bash engineering/ci/check.sh'",
+      "expected": "0",
+      "actual": "退出 0，Ubuntu 24.04 隔离冷检主套件 504 项、其余 7 项和 62 项通过。",
+      "log": "review-cold-932e445.log"
+    },
+    {
+      "revision": "932e445",
+      "command": "python3 ../review-serial.py",
+      "expected": "六端构建链接并找到 xp_serial_open 与 HAL_UART_Init",
+      "actual": "六端均通过，未据此推断实际串口收发",
+      "log": "review-serial-932e445.log"
+    },
+    {
+      "revision": "1d884c0",
+      "command": "export XPLAT_SDK_HOME=$LAB/review-registry-1d884c0; python3 xplat.py sdk install stm32cube-g4@1.6.3 --offline --cache ../cache && python3 xplat.py sdk verify stm32cube-g4@1.6.3 && python3 engineering/ci/ci/replay-cube-project.py",
+      "expected": "0，仓外 Cube 原生项目与冻结构建匹配，错误芯片宏和文件漂移被拒",
+      "actual": "0，Cube project-owned replay passed，ELF、编译命令、MAP、主文件变更以及错误芯片宏均拒绝",
+      "log": "review-cube-1d884c0.log"
+    },
+    {
+      "revision": "1d884c0",
+      "command": "python3 engineering/governance/governance.py candidate --revision HEAD",
+      "expected": "无公开发布授权时阻断",
+      "actual": "Rejected: public software distribution authorization BLOCKED",
+      "log": "review-gate-1d884c0.log"
+    },
+    {
+      "revision": "b873767",
+      "command": "../run-tools python3 tests/device/cortex/run.py",
+      "expected": "五种指令集均能进入调度态",
+      "actual": "退出 0，microbit cortex-m0plus、mps2-an385 cortex-m3、mps2-an386 cortex-m4、mps2-an500 cortex-m7、mps2-an505 cortex-m33 均 SCHEDULED。microbit 执行 M0 兼容指令，M33 仅覆盖安全地址别名。",
+      "log": "review-qemu-b873767.log"
+    },
+    {
+      "revision": "172b80f",
+      "command": "python3 ../review-halownership.py",
+      "expected": "基准允许，禁止跨所有者覆盖 IRQ 和 HAL 钩子",
+      "actual": "基准 ARM 链接退出 0，覆盖 USART2_IRQHandler 和 HAL_IncTick 均退出 1。",
+      "log": "review-halownership-172b80f.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 host/packaging/xplat_dist.py && python3 engineering/quality/check_architecture.py",
+      "expected": "分发及架构校验通过",
+      "actual": "均退出 0。架构检查覆盖 1449 个跟踪文件、108 个 Host 模块和 335 条导入边。",
+      "log": "review-architecture-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 ../review-owners.py",
+      "expected": "跨所有者或无外设组合失败，内核 IRQ 优先级 5 合法、4 非法",
+      "actual": "异主 ADC 触发、异主串口 DMA、无 ADC 都退出 1。优先级 5 退出 0，4 退出 1。",
+      "log": "review-owners-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 ../review-h7.py",
+      "expected": "校验实际 DMA 可达性，SRAM1 布局和 Renode 启动成功",
+      "actual": "拒绝 DMA1 使用 DTCM。DMA1 与 SRAM1 构建及 Renode 测试通过，含 DATA_IN_D2_SRAM，.dma 位于 0x30000000。",
+      "log": "review-h7-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 ../review-product-stage.py",
+      "expected": "G474 左右电机节点暂存区应可用",
+      "actual": "对真实解析器生成的头与生产 xp_staging_capacity 在 Host 寄存器模型下查询，标准用例返回 131072 字节，左、右电机活动区均截至 262144 字节，各返回 212992 字节。没有物理写入。",
+      "log": "review-product-stage-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 ../review-bridge.py",
+      "expected": "两端波特率匹配，真实报告往返、过期拒绝和重连成功",
+      "actual": "Host 产品逻辑与仓外独立报文联合测试退出 0。网关下行 9600 baud，底盘 REPORT 经桥接保持一致。",
+      "log": "review-bridge-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 ../review-halownership.py",
+      "expected": "拒绝覆盖异主 USART2_IRQHandler 和 HAL_IncTick",
+      "actual": "正常 ARM 构建退出 0，两个异主覆盖均退出 1，诊断点名对应符号。",
+      "log": "review-halownership-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "PYTHONPATH=$PWD:$PYTHONPATH python3 ../review-impact.py",
+      "expected": "FreeRTOS 内核归档改动选中所有相关 Cube 目标和机器人",
+      "actual": "内核影响覆盖 6 个 Cube FreeRTOS 目标和既有 G474、机器人。串口影响覆盖 6 个系列。",
+      "log": "review-impact-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 ../review-endpoint.py",
+      "expected": "BREAK 和 DMA 故障锁停，显式重连、重新 ARM 与 DRIVE 后才能恢复，超时停止",
+      "actual": "仓外 Host 联合 endpoint、motor、g4-motor 的 loop、网关桥与协议，用仿真接口替代硬件、滴答和串口。两种故障均锁停，STOP 不清锁，重连后各观察到一次 xp_motor_recover。DMA 恢复路径累计打开两次并关闭一次。重连后重新 ARM 和 DRIVE 可恢复，断线超时禁能。",
+      "log": "review-endpoint-9d45d24.log"
+    },
+    {
+      "revision": "9d45d24",
+      "command": "python3 -m unittest -v tests.device.test_cube_devices tests.host.test_staging_header tests.device.test_mcu_resources tests.host.test_cortex_layout tests.host.test_provider_sdk_modules tests.qualification.test_ci_impact && python3 xplat.py test --project tests/device/staging/project.json --out-dir ../review-staging-9d45d24 && python3 xplat.py test --project examples/stm32/rtos-project.json --out-dir ../review-rtos-9d45d24",
+      "expected": "32 项专项测试及 G474 的两个 Renode 测试通过",
+      "actual": "32 项全部通过，G474 暂存区与 G474 FreeRTOS Renode 均退出 0。",
+      "log": "review-tests-9d45d24.log"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R01",
+      "revision": "a0df086",
+      "severity": "P1",
+      "location": "host/packaging/xplat_dist.py 及正式发布清单",
+      "cause": "Cube 和 CAN 新文件未纳入分发",
+      "impact": "冷检中断，独立 wheel 缺少模块",
+      "command": "bash engineering/ci/check.sh",
+      "expected": "索引和分发清单完全一致",
+      "actual": "十项缺失",
+      "fix": "补清单、重新打包和复核仓外 wheel",
+      "log": "review-cold-a0df086.log",
+      "retest": "a546c6f 隔离 cold check 通过分发核验及安装测试，待最终同修订复核。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-architecture-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "revision": "a0df086",
+      "severity": "P1",
+      "location": "host/src/xplat_engine/resolver/devices.py::allocate_claims",
+      "cause": "触发只验证来源是否存在，DMA 只限制重复请求，没有约束所用外设的所有者",
+      "impact": "允许其他所有者为电机独占 ADC 改触发，允许 DMA 与轮询串口同用接收端",
+      "command": "python3 ../review-owners.py",
+      "expected": "前三项均拒绝且诊断指明冲突端点或缺失 ADC",
+      "actual": "三项 resolve 均成功",
+      "fix": "绑定触发目标与 DMA 请求的外设所有者，校验路由完整性",
+      "log": "review-owners-a0df086.log",
+      "retest": "932e445 独立运行 ../review-owners.py，三项 CLI 如预期拒绝，见 review-owners-932e445.log。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-owners-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "revision": "a0df086",
+      "severity": "P1",
+      "location": "host/src/xplat_engine/resolver/resource_claims.py::irq_options / check_interrupts 和 platform/providers/runtime/cortex-rtos/provider.json",
+      "cause": "正式运行时未提供内核优先级下界，逻辑仅允许目标提供，目标又不能二次申请内核时基",
+      "impact": "正式 G474 FreeRTOS 即使使用合法 FromISR 优先级也无法注册",
+      "command": "python3 ../review-owners.py",
+      "expected": "末两项合法优先级 5 成功，优先级 4 拒绝",
+      "actual": "5 和 4 都拒绝",
+      "fix": "以执行域的真实内核优先级边界统一判定",
+      "log": "review-owners-a0df086.log",
+      "retest": "932e445 独立运行 ../review-owners.py，5 允许且 4 拒绝，见 review-owners-932e445.log。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-owners-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "revision": "a0df086",
+      "severity": "P1",
+      "location": "host/src/xplat_engine/resolver/cortex_layout.py::partition_layout 与 resolver/source_sdk.py::_cube",
+      "cause": "显式 DMA 控制器未与实际资源声明交叉检查",
+      "impact": "H743 的 DMA1_STREAM0 与仅允许 MDMA 的 DTCM 可同时通过构建",
+      "command": "python3 ../review-h7.py",
+      "expected": "第一项构建前拒绝",
+      "actual": "0，.dma 地址 0x20000000，资源表实际使用 DMA1",
+      "fix": "根据分配到的控制器逐个验证物理窗口可达性",
+      "log": "review-h7-a0df086.log",
+      "retest": "932e445 实测第一项拒绝，诊断 dma1 cannot access the linked DMA bank dtcm，见 review-h7-932e445.log。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-h7-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "revision": "a0df086",
+      "severity": "P1",
+      "location": "platform/providers/device/ 及 host/src/xplat_engine/resolver/cortex_layout.py::staging_header",
+      "cause": "仅生成暂存区常量，没有 Flash 驱动或消费者",
+      "impact": "未交付 M7 的可用 Flash 操作",
+      "command": "git grep -nE 'XPLAT_STAGING|HAL_FLASH_|xp_flash' -- platform host examples tests",
+      "expected": "有边界受限的读写实现、消费者和负例",
+      "actual": "仅有生成和头文件测试",
+      "fix": "接入 Flash Provider 与受控内存模型，拒绝越界",
+      "retest": "932e445 共 23 项设备、暂存区、布局、资源与模块测试通过。另 G474 staging Renode 拒绝路径独立执行通过。产品布局见 R09。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-tests-9d45d24.log",
+          "review-product-stage-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "revision": "a0df086",
+      "severity": "P1",
+      "location": "platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl 和 resolver/source_sdk.py::_cube",
+      "cause": "模型仅映射 AXI，编译未启用上游 D2 SRAM 时钟宏",
+      "impact": "H743 合法 D2 SRAM1 访问丢失",
+      "command": "python3 ../review-h7.py",
+      "expected": "后两项 build/test 成功，.dma 0x30000000，xp_result=42",
+      "actual": "build 0，test 1，Renode 0x30000000 未映射，观察值为 0",
+      "fix": "补映射和对应实际初始化配置，加跨内存域模型用例",
+      "log": "review-h7-a0df086.log",
+      "retest": "932e445 实测后两项成功，已加入 DATA_IN_D2_SRAM，.dma 位于 0x30000000，Renode 期望值达成。未模拟实际 DMA 或缓存。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-h7-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R07",
+      "revision": "a546c6f",
+      "severity": "P1",
+      "location": "products/stm32-robot-controller/{product.json,endpoint/endpoint.c,simulation/main.c} 和 products/esp-robot-gateway/{project.json,gateway/gateway.c}",
+      "cause": "S3 接收 115200 baud G/1 12 字节，底盘发送 9600 baud R/1 20 字节。Host 测试自行构造了另一帧，没有消费端点 REPORT",
+      "impact": "实际网关与底盘不能直接传递状态，分离的固件测试未覆盖端到端兼容性",
+      "command": "python3 ../review-gateway.py",
+      "expected": "实际底盘状态帧经正式路径送至 S3 网关，接受并产生相符业务状态",
+      "actual": "chassis.tag=R payload=20 gateway.payload=12 accepted=0，退出 5",
+      "fix": "统一实际链路和转换协议，联测两端同一串行字节与失联、恢复行为",
+      "log": "review-gateway-a546c6f.log",
+      "retest": "b873767 在正式双串口桥及仓外 Host 运行 python3 ../review-bridge.py，核对所选网关配置与端点波特率一致，真实底盘 REPORT 经双向桥接原样送达，过期响应被拒、重连与 STOP 通过。记录 review-bridge-b873767.log。仅涵盖共享 C 逻辑，不涵盖实际 S3 桥两端物理 UART。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-bridge-9d45d24.log",
+          "review-endpoint-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "revision": "932e445",
+      "severity": "P1",
+      "location": "engineering/ci/impact.py::graph 和 host/src/xplat_engine/model/freertos.py::cortex_kernel",
+      "cause": "影响图只跟随 Target 声明 archives，未跟随运行时注入的 FreeRTOS 内核归档",
+      "impact": "内核单文件变更导致六系列 FreeRTOS 与机器人模型任务漏跑",
+      "command": "python3 -c \"from engineering.ci.impact import select; print(select(['platform/dependencies/cache/FreeRTOS-Kernel-V11.1.0.tar.gz']))\"",
+      "expected": "包括六系列 Cube FreeRTOS、QEMU 与新机器人，或退回全量",
+      "actual": "full=False，targets=['g474-freertos']，sdks=[]，矩阵为空",
+      "fix": "以实际选中归档为依赖边，并补针对归档路径的反例",
+      "log": "review-impact-932e445.log",
+      "retest": "1d884c0 执行 PYTHONPATH=$PWD:$PYTHONPATH python3 ../review-impact.py，内核变更现选六系列 FreeRTOS、机器人和既有目标，串口亦覆盖六系列。见 review-impact-1d884c0.log。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-impact-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R09",
+      "revision": "932e445",
+      "severity": "P1",
+      "location": "products/stm32-robot-controller/{left,right}.json 和 platform/providers/device/g4-staging/src/staging.c::xp_staging_capacity",
+      "cause": "活动分区结束于偏移 278528，超出驱动要求的 Bank1 末尾偏移 262144",
+      "impact": "两块电机板实际暂存服务均不可用",
+      "command": "python3 ../review-product-stage.py",
+      "expected": "标准分区返回 131072，左右电机返回各自声明的合法暂存区大小",
+      "actual": "标准分区 131072，左右电机均返回 0，当前配置期望 212992",
+      "fix": "产品分区布局、封套、暂存、日志与升级模型一起对齐并确认适用的中断恢复",
+      "log": "review-product-stage-932e445.log",
+      "retest": "对真实解析器生成的头与生产 xp_staging_capacity 在 Host 寄存器模型下查询，标准用例返回 131072 字节，左、右电机活动区均截至 262144 字节，各返回 212992 字节。没有物理写入。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-product-stage-9d45d24.log"
+        ]
+      }
+    },
+    {
+      "id": "R10",
+      "revision": "932e445",
+      "severity": "P1",
+      "location": "host/src/xplat_engine/backends/inputs.py::check_symbol_dependencies",
+      "cause": "未校验普通业务模块提供的强符号覆盖了 SDK 弱时基钩子和异主 IRQ",
+      "impact": "即使已明确 irq.SYSTICK 与 irq.USART2 所有者，业务模块仍能在 ARM 镜像替代 HAL_IncTick 或 USART2_IRQHandler",
+      "command": "python3 ../review-halownership.py",
+      "expected": "基准成功，异主 ISR 和 HAL 时基覆盖均拒绝",
+      "actual": "三个构建均成功，nm 实见 W 变为 T，资源所有者未变",
+      "fix": "在真实对象符号审计中约束 HAL、IRQ 和 BSP 钩子的所有者",
+      "log": "review-halownership-932e445.log",
+      "retest": "正常 ARM 构建退出 0，两个异主覆盖均退出 1，诊断点名对应符号。",
+      "stage_retest": {
+        "revision": "9d45d243727bf6f5d664a2e92a3405c1bbc878ce",
+        "status": "PASS",
+        "logs": [
+          "review-halownership-9d45d24.log"
+        ]
+      }
+    }
+  ],
+  "unverified": [
+    "受控物理台架与探针操作",
+    "实际时序、ADC 精度、PWM 波形、Flash 耐久性",
+    "生产身份、授权、公开发布与托管 CI",
+    "最终候选、独立 QA 及最终资产复建",
+    "同一正式冻结 SHA 的全量冷检、六系列矩阵、产品六镜像、正式 SBOM 与资产闭包",
+    "S3 和底盘双端物理串口、台架故障反馈和执行器实际状态"
+  ],
+  "decision": "FAIL",
+  "qualification_notes": [
+    "工程候选与正式分发必须独立。审查期间 engineering/release/release_matrix.py 与 release_sbom.py 仍限定此前 8 个验证目标，最终候选须另行核对完整 STM32 矩阵、产品及上游归属。",
+    "9d45d24 仓外 Host 已使用实际 endpoint 与 motor 进行重连与恢复联合复验。硬件层使用替身，未覆盖实际寄存器、功率级与串口时序。"
+  ],
+  "stage_decision": "PASS",
+  "stage_scope": "9d45d24 仅判定 R01 至 R10 的原始问题已通过独立复验。",
+  "decision_scope": "正式候选尚未冻结，整版独立签收的必要证据不齐。未作发布决定。",
+  "evidence_sha256": {
+    "review-architecture-9d45d24.log": "de1a4f56c262fa0c3a414bb6713f514b6d0bdd4932ae64206a667d13d3f587eb",
+    "review-bridge-9d45d24.log": "d40238c26ec84cfbd3fc32c89bd3158ad3f67c60dd8b61e3ef8667449801c8b8",
+    "review-bridge-b873767.log": "fc4ba3b525cd82da61165a9e8ef321880c5c50e155c9ca50d47110723d889b0d",
+    "review-bridge.py": "17cb027ed279353fae7de6d817ba6ad7c614558920371ebc6a64013b3bc7299d",
+    "review-cold-932e445.log": "b8ab34d921c6b0c4d753fff1f9357abdb54412e8da7e410bc97c4f3639978dc2",
+    "review-cold-a0df086.log": "062a202b3a19d2f88f1cb1c921b52bc631cec8cfd5d395c59393f18d33e3c925",
+    "review-cold-a546c6f.log": "7fa68e111ecd9b2675303c3b1a63d27df5517024ab34bd927d01c5b2a29e2b6f",
+    "review-cube-1d884c0.log": "6fd9c7ca2f607693b03b9ac8dec2e6ac3431e385bda6cc53bc24b4168734caa4",
+    "review-endpoint-9d45d24.log": "0d09478f07183efb38a65e39cb8de56b9dd05540bc383b37b8e36d4614561261",
+    "review-endpoint.py": "5d583ddc706fd848418544af94a4e9941214091c795ec59df016ad88ff92754a",
+    "review-gate-1d884c0.log": "e229543b457388f9041e1945d251ee727aa863a91c2d937635f93eb8fee9ff13",
+    "review-gateway-a546c6f.log": "d418e82864c9342529e9caf0b653b4b910afe63fb9b095f9c09f9f6f1e2d66a5",
+    "review-gateway.py": "15bacc7e989ea8fd60cc21ce37f13e3d10958ee29e52bc0411160d2bd7104708",
+    "review-h7-932e445.log": "7934b5c73da5756ca20cc746f349e85ed8915c2858b68db721db9f685cd70633",
+    "review-h7-9d45d24.log": "7934b5c73da5756ca20cc746f349e85ed8915c2858b68db721db9f685cd70633",
+    "review-h7-a0df086.log": "888cba04d9ae9aa8ea3797eed72fbca352408a1a132f3e853b7490d495486d12",
+    "review-h7.py": "7f2679cd715e518fec87424dd0df8aaf4131fa48f19841eb9b125355cd149c1e",
+    "review-halownership-172b80f.log": "3fc33fe1b287f2ce347fd6b1c6bf82eabc6ea8417ff6bb8c3c18c5d42d7bafab",
+    "review-halownership-932e445.log": "48264c7012d27fee07677479b9fc55dc5ccd9ac8b18b872cebfe303b0203ac16",
+    "review-halownership-9d45d24.log": "3fc33fe1b287f2ce347fd6b1c6bf82eabc6ea8417ff6bb8c3c18c5d42d7bafab",
+    "review-halownership.py": "21a95b8ab23a1c36442eeab1a6070edaa88bca0042b9db043969d6de44d41133",
+    "review-impact-1d884c0.log": "32b2aee981ea6de57a147f19adb8cced1788d41abcce3dca51afad46839968ae",
+    "review-impact-932e445.log": "b0bed291fc1e81d0de830985108f606e204d53cfa16798a9b2417e7c56b3dd46",
+    "review-impact-9d45d24.log": "32b2aee981ea6de57a147f19adb8cced1788d41abcce3dca51afad46839968ae",
+    "review-impact.py": "99dcd263362bb6879c7dbab87cce705d2d211d6fe6faed1521e230bef1e08c8f",
+    "review-matrix-a0df086.log": "915b2c7c27b4a702e7c3cdae75d78438592831625c19b22eda732a6c8bb71b89",
+    "review-matrix2-a0df086.log": "8c590b4393fff9d09a23561c0d760eed81af6d838e0078c9f6dfdea59b54781b",
+    "review-matrix2-a0df086/matrix.json": "5193d5e7b56d304c1a01f8d2496d80d36c6906c343293b5d020cf6f37486072e",
+    "review-owners-932e445.log": "a2eb156c9e21ca5b6ddd298335e9531bddcc89c5884e9205766103d7414c7734",
+    "review-owners-9d45d24.log": "a2eb156c9e21ca5b6ddd298335e9531bddcc89c5884e9205766103d7414c7734",
+    "review-owners-a0df086.log": "da192631e71315126be9d761ccbe4e594215bffb7c5f60290165985423aa556f",
+    "review-owners.py": "5c5063e695214052f1a801fefbe29682df74a6a4d1b2df2a796ed93bb41d46c9",
+    "review-product-stage-932e445.log": "82f8da481b024cad333e99c51073c1afb95199dc03f5064be033e07bca330dde",
+    "review-product-stage-9d45d24.log": "484ee1e6dc3402aa8e5a37a485bfcf083f3630516f14dc8970566a2f77215329",
+    "review-product-stage.py": "19276fc4081b08a511c05aba79c658db3aa2a5d6bbd65cf11cb74e6856a923b3",
+    "review-qemu-b873767.log": "5424fb93824042ae944641aefd4f0cfc2373b13fe4b99ca4c6ac3ed8524a232f",
+    "review-serial-932e445.log": "3b86a1f0a973e18bb195d7803941522d7f445b03a8b815ce2cef8a6d1ecf8d53",
+    "review-serial.py": "a75f52a0162392f5556a4b12a7ce2735246fb07d664635c290037ef1e63358b9",
+    "review-staging-932e445.log": "6a1da8bf28f5905a2904de0514c8acadbbcaa78aa55c24aab8f430fb09e52836",
+    "review-tests-9d45d24.log": "f7b412dc02d851745b9896df9f2c8efe9725bff3ed83cffac3046e6620596d05",
+    "review-toolmatch.py": "882f6533495ebb8923bac8fc20a9dbd169c77f1458546b57d0695b35315403fa"
+  }
+}

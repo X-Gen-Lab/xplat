@@ -26,5 +26,11 @@
       "function": 7
     }
   },
-  "part": "../../parts/stm32g474ret6.json"
+  "part": "../../parts/stm32g474ret6.json",
+  "reserved": {
+    "swd": [
+      "gpio.PA13",
+      "gpio.PA14"
+    ]
+  }
 }

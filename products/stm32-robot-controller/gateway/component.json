@@ -1,0 +1,11 @@
+{
+  "schema": 2, "kind": "component", "id": "robot.esp", "version": "0.7.0",
+  "sources": ["main.c"], "headers": [],
+  "dependencies": ["robot.bridge", "contract.core"],
+  "requires": {}, "provides": {}, "uses": ["threads", "heap"],
+  "device_requires": {
+    "down": {"contract": "device.idf-uart@1", "params": {"baudrate": 9600}},
+    "up": {"contract": "device.idf-uart@1", "params": {"baudrate": 115200}}
+  },
+  "esp_idf": {"priv_requires": ["freertos", "esp_timer"]}
+}

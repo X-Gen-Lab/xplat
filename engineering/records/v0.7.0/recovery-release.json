@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "role": "release-auditor",
+  "scope": "internal-software-regression",
+  "source_revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+  "source_tree": "2a602abb9b2abca9763e9818d42a6ada1f6a301a",
+  "asset_manifest_sha256": "51b75b9e97a554288a11f9293e7ab49a1358ef3ea0d4f138d88a63720c4ddb31",
+  "sha256sums_sha256": "4098dd0b977f5c70041410ccf92646b462bc63b049f3c0686b7cf90b27ab4dd3",
+  "environment_sha256": "5d35b78bddb713345e1fe2881e97228eb95c8166cd1e7b9d5df979e4bcac3539",
+  "idf_identity_sha256": "f3e43894257163fd7511f6619e78c8ed6a34b9ab09cee876d5831b5d573d351d",
+  "private_kit_sha256": "be2f23ffd210b7b9ede5d55cea8da29042370cac17a8398893e02ca0aa8cbaea",
+  "reproduction": [
+    "git clone --no-local \"$BUNDLE\" \"$SRC\" && cd \"$SRC\" && git checkout --detach cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+    "bash \"$TOOLS/restore-v2.sh\" \"$PRIVATE\" \"$NEW_STATION\" \"$SRC\"",
+    "unshare -Ur -m -n bash \"$TOOLS/restore-v2.sh\" \"$PRIVATE\" \"$NEW_STATION\" \"$SRC\" bash engineering/release/rebuild-internal.sh \"$WORK\" /home/vector/xp07 /home/vector/xp07/qf-7c97744c/pinned-cache",
+    "diff -qr \"$WORK/rc\" \"$QA_RC\" && (cd \"$WORK/rc\" && sha256sum -c SHA256SUMS)"
+  ],
+  "checks": {
+    "D01": "从 6 个应用和 1 个引导 ELF、MAP 反查 153 条静态链接、371 个保留成员及 2 条动态链接。SPDX 340 包、118 文件、686 关系。Xtensa libc.a、libnewlib.a、libxt_hal.a 的实际成员与来源已复核。新修订实际来源与归档逐一吻合。",
+    "D01-CRT": "独立验 owners.tar 6 个成员，Linux 7 个文件与 Ubuntu 包清单和恢复包内容一致。crt1、crti、crtn 来自 libc6-dev，crtbegin、crtend 来自 libgcc-11-dev，解释器和 libc.so.6 来自 libc6。",
+    "D01-BOOT": "单独核对引导 ELF、MAP、BIN、通知、许可和 SPDX。7 库、31 个保留成员，17 个仅引导使用。BIN 与 ELF 的 20319 个有效载荷字节一致。该 BIN 与 97499407 缺陷诊断样本完全相同。",
+    "D02": "私有快照离线重建 SDK，独立恢复站 1 次冷建与 QA 原站 13/13 件原始字节一致。旧 7c97744c 保留 9/13 差异，原签收工位未还原。",
+    "D02-LAYOUT": "97499407 恢复站与原站 7/13。补空系统头目录及字体配置后，定点复建 Host 8/8、文档 407/407 一致。增量 58 项逐件验证，实际 GCC 搜索顺序和字体输入逐项一致。",
+    "SIL-RECEIPT": "97499407 的正式入口已分别拒绝 stopped late、非 vendor 及 vendor 源漂移。本修订重新生成与核验联合执行记录和六份应用目录。",
+    "DOC-GRAPH": "3cf763de 在 ADR 0015 第 23 行的带标签边退出 1。本修订生成 409 件，解开两侧文档 ZIP，XML 逐项核对 SVG 的 17 个节点和 19 条边，包含 N→U→I。HTML 摘要 0d35a81cc98dcecb1387fb0d70ed057145b73ca58a1a073ff68e0d7c7f5a138e。"
+  },
+  "prior_regression": {
+    "revision": "974994076db1c2f8ca670959a00b6b2169c50cb1",
+    "sha256": "b0ecda390042ec2d8f0b9ac9bc1a5647272be7c27fd2e52d7d6d0dc179121f2b",
+    "rejected": [
+      "drop-terms",
+      "drop-xtensa",
+      "gcc-entry",
+      "historical-versions",
+      "library-bytes",
+      "omit-libc",
+      "sil-consumer",
+      "sil-observation",
+      "sil-vendor",
+      "spdx-source",
+      "wrong-origin",
+      "wrong-sha"
+    ],
+    "restored": [
+      "restore-full",
+      "restore-product"
+    ]
+  },
+  "evidence_sha256": {
+    "candidate-audit.json": "19b83a8773a781f548b2ee5dd816623085aa975a54c53626779b5ad8e9dbe357",
+    "linked-members.json": "b16d5bb84c3626801693f0babd33d07d69901b8c239092781ebb175f0ba6d355",
+    "qa-compare.json": "d4883b23326b02fb904057151ed675419040c6d61a45e1d57cd187fa50205a3e",
+    "local-bindings.json": "4bbe7243e82735cc8491b892bb9f97e16dcbadd4c87f2a6cadc5ab47e41d734e",
+    "provenance.log": "725cff9717e1fefa29443a420c76f78cbf05e75d56e728645209556eb8dd17db",
+    "graph.json": "a37154c07730b77f3a9d359e3dc1a3a2c7576fd89a869f4d05fe8798ef99f0fb",
+    "owners.json": "1a0dade1393b1b804a8b682672c3b14313c5a9824e6615dd1b63264c5e5a5b23"
+  },
+  "limitations": "同一 Linux 内核和处理器，工具与目录独立恢复。280 个 SPDX 包未声明许可证结论。旧签收工位未恢复，本记录限于当前修订的缺陷复验。无组织风险接受、授权或软件签收。",
+  "public_distribution": "BLOCKED",
+  "hardware": "NOT_EVALUATED",
+  "production": "NOT_EVALUATED"
+}

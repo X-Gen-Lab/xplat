@@ -12,7 +12,7 @@ from xplat_engine.infrastructure.files import encoded, inventory, require, sha
 from xplat_engine.infrastructure.toolchain import build_env
 from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
-    BuildRequest, check_budget, verify_input_digests,
+    BuildRequest, build_roots, check_budget, verify_input_digests,
 )
 from xplat_engine.model.manifest import read_object
 from xplat_engine.resolver import resolve
@@ -70,6 +70,7 @@ def run(args: BuildRequest, project_path, platform_root):
         if prior is not None:
             for key, value in header.items():
                 require(prior.get(key) == value, f"composition lock mismatch: {key}")
+        roots = build_roots(plan, roots)
         staged, staged_roots = stage_plan(plan, paths, roots, stage, int(env["SOURCE_DATE_EPOCH"]))
         tools, header["tools"] = backend.probe(plan, env)
         if test_tool_identity is not None:
@@ -92,6 +93,8 @@ def run(args: BuildRequest, project_path, platform_root):
             package(image, plan["name"])
             inspect_bundle(image)
         elif command != "configure":
+            if plan["build"]["backend"] == "gnu" and plan["build"].get("source_sdk"):
+                tools["cache_identity"] = sha(encoded({k: header[k] for k in ("engine", "plugins", "tools")}))
             image = backend.build(plan, stage, prepared, tools, env)
             require(image == stage / "image" and image.is_dir() and not image.is_symlink() and
                     all(p.is_file() and not p.is_symlink() for p in image.iterdir()),

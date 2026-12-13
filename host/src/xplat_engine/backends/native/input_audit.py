@@ -46,6 +46,8 @@ def project_units(stage, build, sources, compiler=None, commands=None, cxx=None)
 def normalize_paths(contents, stage, tools):
     roots = [(stage, b"/XPLAT"), (tools["sdk"], b"/XPLAT_SDK"),
              (tools["cc"].resolve().parent.parent, b"/XPLAT_TOOLCHAIN")]
+    if "zephyr_modules" in tools:
+        roots.append((tools["zephyr_modules"], b"/XPLAT_MODULES"))
     for root, label in sorted(roots, key=lambda entry: len(str(entry[0])), reverse=True):
         path = os.fsencode(root)
         contents = contents.replace(path + b"/", label + b"/").replace(path + b"=", label + b"=")
@@ -57,10 +59,16 @@ def configured_units(plan, stage, tools, build_dir):
     units = project_units(stage, build_dir, plan["sources"], tools["cc"], commands, tools.get("cxx"))
     for invocation in commands.values():
         validate_isa(plan.get("abi", {}), tools.get("machine"), invocation[1:], build_dir)
+        if "zephyr_board" in tools:
+            board = tools["zephyr_board"]
+            required = {"-mcpu=" + board["cpu"], "-mthumb", "-mabi=aapcs", "-D" + board["macro"]}
+            forbidden = [a for a in invocation if a.startswith(("-mcpu=", "-mabi=", "-mfloat-abi=", "-marm"))
+                         and a not in required and a != "-mfloat-abi=soft"]
+            require(required <= set(invocation) and not forbidden, "Zephyr CPU, device or ABI flags differ")
     return units, sha(normalize_paths(encoded(commands), stage, tools))
 
 
-def cmake_inputs(build_dir, project, sdk):
+def cmake_inputs(build_dir, project, sdk, modules=None):
     """Fingerprint the SDK and CMake installation files consumed by this specific configure."""
     reply = build_dir / ".cmake/api/v1/reply"
     index_file, = reply.glob("index-*.json")
@@ -78,6 +86,8 @@ def cmake_inputs(build_dir, project, sdk):
             if ".git" in relative.parts:
                 continue  # sdk_identity binds commits and submodules independently of checkout layout.
             key = "sdk/" + relative.as_posix()
+        elif modules and source.is_relative_to(modules):
+            key = "modules/" + source.relative_to(modules).as_posix()
         elif source.is_relative_to(cmake_root):
             key = "cmake/" + source.relative_to(cmake_root).as_posix()
         else:
@@ -88,10 +98,15 @@ def cmake_inputs(build_dir, project, sdk):
     return sha(encoded(files))
 
 
-def configuration_inputs(build_dir, project, sdk, idf):
+def configuration_inputs(build_dir, project, sdk, idf, modules=None):
     config_file = project / "sdkconfig" if idf else build_dir / "zephyr/.config"
     inputs = {"configuration": file_hash(config_file),
-              "cmake_inputs_sha256": cmake_inputs(build_dir, project, sdk)}
+              "cmake_inputs_sha256": cmake_inputs(build_dir, project, sdk, modules)}
+    if modules:
+        # Zephyr includes absolute module roots in generated Kconfig section comments.
+        raw = config_file.read_bytes().replace(os.fsencode(modules) + b"/", b"/XPLAT_MODULES/")
+        inputs["configuration"] = sha(raw)
+        inputs["devicetree_sha256"] = file_hash(build_dir / "zephyr/zephyr.dts")
     if idf:
         # IDF embeds its Git description and the selected application version.
         manifest = json.loads((build_dir / "project_description.json").read_bytes())
@@ -147,7 +162,8 @@ def audit_includes(plan, stage, tools, build_dir, units, env):
             if line.startswith("    "):
                 path = (build_dir / line.strip()).resolve()
                 require(path in allowed[source] or path in tools["system_headers"] or
-                        path.is_relative_to(tools["sdk"]) or path.is_relative_to(build_dir),
+                        path.is_relative_to(tools["sdk"]) or path.is_relative_to(build_dir) or
+                        ("zephyr_modules" in tools and path.is_relative_to(tools["zephyr_modules"])),
                         f"undeclared native compiler input: {path} for {source}; check module dependencies")
 
 
@@ -160,6 +176,9 @@ def audit_linker_inputs(map_file, directory, stage, tools):
               if line.startswith("LOAD ")]
     require(inputs, f"no native linker input records in {map_file.name}")
     for path in inputs:
+        # GNU Arm ld emits this synthetic row for linker-generated veneers.
+        if "zephyr_board" in tools and path == directory / "linker stubs" and not path.exists():
+            continue
         require(path.is_file() and (path.is_relative_to(stage) or path.is_relative_to(tools["sdk"]) or
                                    path in tools["runtime_paths"]),
                 f"undeclared native linker input: {path}")

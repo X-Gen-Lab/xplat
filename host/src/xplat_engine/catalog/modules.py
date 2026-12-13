@@ -16,7 +16,8 @@ MODULE_FIELDS = {"schema", "kind", "id", "version", "sources", "headers", "depen
 def validate_module(data, key):
     """Check the shared component and provider declaration fields."""
     schema(data, MODULE_FIELDS, 2, key,
-           {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims", "fixture_inputs", "esp_idf"})
+           {"include_dirs", "abi", "device_requires", "device_bindings", "hardware_claims", "fixture_inputs",
+            "esp_idf", "source_sdk"})
     name = data["id"]
     identifier(name, key)
     where = f"{key} ({name})"
@@ -30,6 +31,20 @@ def validate_module(data, key):
     for field in ("requires", "provides"):
         contracts(data[field], f"{where} {field}")
     hardware_claims(data, where)
+    if "source_sdk" in data:
+        request = data["source_sdk"]
+        if data["kind"] != "provider" or "esp_idf" in data:
+            raise ProjectError(f"{where}: source SDK modules require a source-only provider")
+        fields(request, {"adapter", "modules"}, where + " source SDK")
+        identifier(request["adapter"], where)
+        choices = request["modules"]
+        if not isinstance(choices, dict) or not choices:
+            raise ProjectError(f"{where}: source SDK requires module groups")
+        for group, selection in choices.items():
+            identifier(group, where)
+            if not selection:
+                raise ProjectError(f"{where}: empty source SDK module group")
+            identifiers(selection, where)
     fixture_inputs = data.get("fixture_inputs", {})
     if not isinstance(fixture_inputs, dict):
         raise ProjectError(f"{where}: fixture_inputs must name firmware buffers")

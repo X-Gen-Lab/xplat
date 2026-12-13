@@ -112,3 +112,17 @@ XPLAT_PACKAGING_PYTHON="$work/release-python/bin/python" \
 五项签收键为 architect、reviewer、qa、release_manager、project_owner。每项含 candidate_commit、candidate_tree、asset_manifest_digest、review_scope、qualification_scope、approver、decision、decision_date 和 evidence。证据含相对 Git 路径 path 和实际 sha256。日期为 ISO 日历日期。仅 software 范围适用。分发、正式发行和角色决定须为 APPROVED，供应链及例外须为 ACCEPTED。实施方不得代签。签收证据须能查回实际有权人和原始决定。机器验证字段、版本、内容和摘要，审批真伪仍由项目核验。
 
 [晋级校验器](../../engineering/governance/governance.py)中的 `asset_manifest` 将 SHA256SUMS 以外的文件按名称排序，生成含 name、sha256、size 的紧凑 JSON 数组，键排序，末尾一个 LF。签收绑定该数组完整字节的 SHA-256。正式上传只接收受控 main 读出的后继证据及同一 SHA 的托管双构建。审批变更后重验，禁止用旧回执放行新资产。
+
+## 0.7.0 内部候选
+
+任务目标、依赖、验收、证据与状态以 backlog 为准，iteration 的 work_packages 用同一 ID 引用主要实现提交。关联的后续修复见 defects 及其证据。独立角色的阶段记录中，$LAB 表示各自的工作根目录。阶段结论只适用于记录中指定的修订。最终 review 和 qa 收据按冻结源码重新验证每项准则，发布经理另行核对两个收据。收据路径和角色见本页的治理说明。
+
+在干净检出运行以下命令。内部候选门验证缺陷、任务、独立角色、证据摘要和冻结后允许的改动。即使内部验收通过，公开发布仍须额外验证权利、受控工件和授权。
+
+```sh
+python3 engineering/governance/governance.py status
+python3 engineering/governance/governance.py internal-candidate
+python3 engineering/governance/governance.py public-distribution
+```
+
+冻结修订的源代码、安装包、文档和产品归档与验证日志分开保存。最终签收只允许添加治理收据以及把已验收任务从 REVIEW 改为 DONE。实物与生产的先决条件不因内部软件验收而改变。

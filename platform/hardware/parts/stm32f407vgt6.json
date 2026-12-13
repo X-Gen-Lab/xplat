@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "part",
+  "id": "stm32f407vgt6",
+  "package": "LQFP100",
+  "soc": "../socs/stm32f407.json",
+  "memory": {
+    "flash": {
+      "space": "unified",
+      "origin": 134217728,
+      "size": 1048576,
+      "usage": "flash",
+      "erase": [
+        {
+          "bank": 1,
+          "blocks": 4,
+          "bytes": 16384
+        },
+        {
+          "bank": 1,
+          "blocks": 1,
+          "bytes": 65536
+        },
+        {
+          "bank": 1,
+          "blocks": 7,
+          "bytes": 131072
+        }
+      ]
+    },
+    "sram1": {
+      "space": "unified",
+      "origin": 536870912,
+      "size": 114688,
+      "usage": "sram",
+      "dma": [
+        "dma1",
+        "dma2"
+      ],
+      "executable": true
+    },
+    "sram2": {
+      "space": "unified",
+      "origin": 536985600,
+      "size": 16384,
+      "usage": "sram",
+      "dma": [
+        "dma1",
+        "dma2"
+      ],
+      "executable": true
+    },
+    "ccm": {
+      "space": "unified",
+      "origin": 268435456,
+      "size": 65536,
+      "usage": "sram",
+      "dma": [],
+      "executable": false
+    }
+  },
+  "pins": [
+    "gpio.PA10",
+    "gpio.PA13",
+    "gpio.PA14",
+    "gpio.PA2",
+    "gpio.PA3",
+    "gpio.PA5",
+    "gpio.PA9",
+    "gpio.PB8",
+    "gpio.PB9"
+  ]
+}

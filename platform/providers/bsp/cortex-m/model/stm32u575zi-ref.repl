@@ -1,0 +1,39 @@
+// Contract-v1 startup and scheduler. CMSIS reset clock, no I/O timing or external peers.
+flash: Memory.MappedMemory @ sysbus 0x8000000
+    size: 0x200000
+
+sram1: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x30000
+
+sram2: Memory.MappedMemory @ sysbus 0x20030000
+    size: 0x10000
+
+sram3: Memory.MappedMemory @ sysbus 0x20040000
+    size: 0x80000
+
+sram4: Memory.MappedMemory @ sysbus 0x28000000
+    size: 0x4000
+
+nvic0: IRQControllers.NVIC @ {
+    sysbus new Bus.BusPointRegistration { address: 0xe000e000; cpu: cpu0 }
+}
+    -> cpu0@0
+    systickFrequency: 4000000
+
+cpu0: CPU.CortexM @ sysbus
+    cpuType: "cortex-m33"
+    nvic: nvic0
+
+rcc: Memory.ArrayMemory @ sysbus 0x46020c00
+    size: 0x400
+    init:
+        // RCC_CSR.MSISSRANGE = 4 selects the 4 MHz reset clock.
+        WriteDoubleWord 0xf4 0x4000
+
+flashControl: Memory.ArrayMemory @ sysbus 0x40022000
+    size: 0x400
+
+gpioa: GPIOPort.STM32_GPIOPort @ sysbus <0x42020000, +0x400>
+
+exti: Memory.ArrayMemory @ sysbus 0x46022000
+    size: 0x400

@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "cube.capture",
+  "version": "1.0.0",
+  "sources": [
+    "src/capture.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.capture"
+  ],
+  "requires": {},
+  "provides": {
+    "device.capture": 1
+  },
+  "uses": [],
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "modules": {
+      "hal": [
+        "tim"
+      ]
+    }
+  },
+  "hardware_claims": [
+    {
+      "resource": "timer.TIM3"
+    },
+    {
+      "resource": "gpio.PB4"
+    },
+    {
+      "resource": "clock.apb1",
+      "frequency_hz": 16000000
+    }
+  ]
+}

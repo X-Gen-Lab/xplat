@@ -1,0 +1,109 @@
+{
+  "schema": 2,
+  "name": "mcu-instrument",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "app.cortex",
+  "manifests": [
+    "component.json"
+  ],
+  "providers": {},
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "g071-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32g071rb-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "h743-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "f103-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32f103rb-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "f407-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32f407vg-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    },
+    "u575-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/cortex-m/model/stm32u575zi-ref.repl"
+      },
+      "probes": {
+        "xp_result": [
+          32,
+          42
+        ]
+      }
+    }
+  }
+}

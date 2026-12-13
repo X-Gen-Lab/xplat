@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.rtc",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "xp_rtc.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

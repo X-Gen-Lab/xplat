@@ -3,7 +3,7 @@ import shutil
 import subprocess
 
 from xplat_engine.backends.inputs import check_symbol_dependencies
-from xplat_engine.backends.native import components, firmware, zephyr
+from xplat_engine.backends.native import components, cube, firmware, zephyr
 from xplat_engine.backends.native.configuration import check_kconfig, native_config
 from xplat_engine.backends.native.contract import NativeBuild, cmake_string
 from xplat_engine.backends.native.environment import native_env, python_identity, sdk_identity
@@ -13,13 +13,19 @@ from xplat_engine.backends.native.input_audit import (
     copy_link_map, project_units,
 )
 from xplat_engine.backends.native.toolchain import (
-    cmake_program, compiler_include_roots, compiler_programs, compiler_runtime_inputs, include_inputs, probe,
+    cmake_program, compiler_include_roots, compiler_programs, compiler_runtime_inputs, include_inputs, probe as probe_runtime,
 )
 from xplat_engine.infrastructure.files import require
 from xplat_engine.infrastructure.toolchain import allocated_elf_sections, object_symbols
 
 
+def probe(plan, env):
+    return cube.probe(plan, env) if "cube" in plan else probe_runtime(plan, env)
+
+
 def prepare(plan, stage, tools, env):
+    if "cube" in plan:
+        return cube.prepare(plan, stage, tools, env)
     config = native_config(plan)
     idf = config["framework"] == "esp-idf"
     project = stage / "native-project"
@@ -40,7 +46,9 @@ def prepare(plan, stage, tools, env):
         components.check_project(plan, stage)
     elif conf:
         check_kconfig(stage / conf, build_dir / "zephyr/.config")
-    inputs = configuration_inputs(build_dir, project, tools["sdk"], idf)
+    inputs = configuration_inputs(build_dir, project, tools["sdk"], idf, tools.get("zephyr_modules"))
+    if "zephyr_board" in tools:
+        zephyr.check_board(plan, build_dir, tools)
     if idf:
         require(inputs["sdk_target"] == config["board"], "effective ESP-IDF target differs from the frozen plan")
     inputs.update(source_units=sorted(units.values()), source_commands_sha256=commands,
@@ -49,12 +57,16 @@ def prepare(plan, stage, tools, env):
 
 
 def verify_inputs(plan, stage, prepared, tools, env):
+    if "cube" in plan:
+        return cube.verify_inputs(plan, stage, prepared, tools, env)
     require(configured_units(plan, stage, tools, prepared.directory) ==
             (prepared.units, prepared.inputs["source_commands_sha256"]),
             "native compiler commands changed during build")
     config = native_config(plan)
     current = configuration_inputs(prepared.directory, stage / "native-project", tools["sdk"],
-                                   config["framework"] == "esp-idf")
+                                   config["framework"] == "esp-idf", tools.get("zephyr_modules"))
+    if "zephyr_board" in tools:
+        zephyr.check_board(plan, prepared.directory, tools)
     if config["framework"] == "esp-idf":
         components.check_project(plan, stage)
     configured = prepared.inputs.keys() - {"source_units", "source_commands_sha256", "source_date_epoch"}
@@ -75,6 +87,8 @@ def verify_inputs(plan, stage, prepared, tools, env):
 
 
 def build(plan, stage, prepared, tools, env):
+    if "cube" in plan:
+        return cube.build(plan, stage, prepared, tools, env)
     build_dir, native, units = prepared.directory, prepared.env, prepared.units
     subprocess.run([tools["cmake"], "--build", build_dir, "--parallel", "4"], env=native, check=True)
     audit_includes(plan, stage, tools, build_dir, units, native)
@@ -88,8 +102,13 @@ def build(plan, stage, prepared, tools, env):
         map_file = build_dir / "xplat_native.map"
         bootloader = build_dir / "bootloader"
         audit_linker_inputs(bootloader / "bootloader.map", bootloader, stage, tools)
+        shutil.copyfile(bootloader / "bootloader.elf", image / "bootloader.elf")
+        copy_link_map(bootloader / "bootloader.map", image / "bootloader.map", stage, tools)
     else:
-        shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
+        if "zephyr_board" in tools:
+            zephyr.board_images(build_dir, image, tools, native)
+        else:
+            shutil.copy2(build_dir / "zephyr/zephyr.exe", image / "app.elf")
         map_file = build_dir / "zephyr/zephyr.map"
     audit_linker_inputs(map_file, build_dir, stage, tools)
     copy_link_map(map_file, image / "link.map", stage, tools)
@@ -97,6 +116,10 @@ def build(plan, stage, prepared, tools, env):
 
 
 def inspect(plan, image, tools, env):
+    if "cube" in plan:
+        return cube.inspect(plan, image, tools, env)
+    if "zephyr_board" in tools:
+        return zephyr.inspect_board(plan, image, tools, env)
     elf = image / "app.elf"
     sections = list(allocated_elf_sections(tools["objdump"], elf, env))
     require(sections, "native ELF has no observable allocated sections")

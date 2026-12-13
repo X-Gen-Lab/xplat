@@ -26,16 +26,23 @@ from xplat_engine.verification.images import inspect_bundle
 from xplat_engine.verification.process import run_observer
 
 
-def _firmware(out, target):
+def selected_firmware(out, target):
+    """Bind a workstation plan to the immutable successful image and current configuration."""
     image = (out / "current").resolve(strict=True)
     require(image.parent == out / "generations" and image.name == "image-" + sha(encoded(inventory(image))),
             "selected generation has changed")
     bundle = inspect_bundle(image)
     plan = bundle["ir"]
     require(plan["target"] == target, "workstation target does not match the selected image")
-    require(plan["build"]["config"].get("framework") == "esp-idf", "expected an ESP-IDF firmware image")
     for name in ("platform.lock", "build-ir.json"):
         require(file_hash(out / name) == file_hash(image / name), f"stale firmware after configure: {name}")
+    return image, bundle
+
+
+def _firmware(out, target):
+    image, bundle = selected_firmware(out, target)
+    plan = bundle["ir"]
+    require(plan["build"]["config"].get("framework") == "esp-idf", "expected an ESP-IDF firmware image")
     require(file_hash(image / "sdkconfig") == bundle["lock"]["compiler_headers"]["configuration"],
             "effective configuration does not match the lock")
     flash = read_json(image / "flash-plan.json")

@@ -25,7 +25,7 @@ LINUX_SOURCES := $(POSIX)/src/executor.c $(POSIX)/src/port.c
 LINUX := $(LINUX_SOURCES) $(SERVICE)
 HEADERS := $(wildcard $(LINK)/include/*.h $(CRC)/include/*.h $(SESSION)/include/*.h \
     $(addsuffix /*.h,$(CONTRACTS)))
-G4DEPS := $(KERNEL)/tasks.c $(KERNEL)/list.c $(ARM_PORT)/port.c $(BSP)/src/startup.c $(FREERTOS)/src/freestanding.c
+G4DEPS := $(KERNEL)/tasks.c $(KERNEL)/list.c $(ARM_PORT)/port.c $(BSP)/src/startup.c $(PLATFORM)/providers/runtime/freestanding/src/memory.c
 NO_HEAP := -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free
 ARM_FLAGS := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=softfp -ffreestanding \
     -std=gnu99 -DUSE_FREERTOS -I$(KERNEL)/include -I$(ARM_PORT) -I$(FREERTOS)/include

@@ -33,7 +33,12 @@ def product_action(args, root):
 
 def read_command(command, argv, root):
     parser = argparse.ArgumentParser(prog="xplat " + command)
-    if command in ("hardware", "component"):
+    if command == "component":
+        parser.add_argument("action", choices=("list", "export", "verify"))
+        parser.add_argument("--out-dir", type=Path, help="Cube component export directory")
+        parser.add_argument("--native-build", type=Path, help="independent Cube CMake build to verify")
+        parser.add_argument("--image-dir", type=Path, help="XPlat build of the same native project")
+    if command == "hardware":
         parser.add_argument("action", choices=("list",))
     parser.add_argument("--project", type=Path)
     if command != "hardware":
@@ -67,7 +72,23 @@ def read_command(command, argv, root):
             path = None
         else:
             path = find_project(args.project)
-        if command == "hardware":
+        if command == "component" and (args.native_build or args.image_dir):
+            if args.action != "verify" or not (args.native_build and args.image_dir):
+                raise ProjectError("component verify needs both --native-build and --image-dir for image comparison")
+        if command == "component" and args.action != "list":
+            from xplat_engine.build.components import export_cube, verify_consumer, verify_export
+            if path is None or args.out_dir is None:
+                raise ProjectError("component export or verify requires a project and --out-dir")
+            plan, inputs = resolve(path, root, target=args.target, profile=args.profile)
+            contract = (export_cube(plan, inputs, path, root, args.out_dir) if args.action == "export"
+                        else verify_export(plan, args.out_dir))
+            report = {"action": args.action, "components": contract["components"], "plan_sha256": contract["plan_sha256"]}
+            if args.native_build:
+                report["elf_sha256"] = verify_consumer(plan, path, args.out_dir, args.native_build, args.image_dir)
+            _emit(report)
+        elif command == "component" and args.out_dir is not None:
+            raise ProjectError("component list does not accept --out-dir")
+        elif command == "hardware":
             _emit(hardware_inventory(root, path))
         elif command == "component" and path is None:
             if args.target or args.profile:
@@ -167,11 +188,11 @@ def dispatch(argv, root=None):
     parser = argparse.ArgumentParser(prog="xplat", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for operation in ("flash", "monitor", "debug"):
-        commands.add_parser(operation, help=f"plan or run an ESP-IDF {operation} operation")
+        commands.add_parser(operation, help=f"plan {operation} or run an authorized ESP-IDF operation")
     commands.add_parser("idf", help="export or prepare ESP-IDF components")
     descriptions = {"resolve": "resolve a project into a frozen build plan", "graph": "show component dependencies",
                     "inspect": "inspect a built image or its memory use", "hardware": "list hardware descriptions",
-                    "component": "list available components", "verify": "verify a built image or product archive",
+                    "component": "list, export or verify components", "verify": "verify a built image or product archive",
                     "configure": "resolve and record the platform lock", "build": "compile and link a project",
                     "test": "build and run the declared executor", "simulate": "execute a supported software model",
                     "package": "package a verified project or product"}

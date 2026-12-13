@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "cube.spi",
+  "version": "1.0.0",
+  "sources": [
+    "src/spi.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.spi"
+  ],
+  "requires": {},
+  "provides": {
+    "device.spi": 1
+  },
+  "uses": [],
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "modules": {
+      "hal": [
+        "spi"
+      ]
+    }
+  },
+  "hardware_claims": [
+    {
+      "resource": "spi.SPI1"
+    },
+    {
+      "resource": "gpio.PA5"
+    },
+    {
+      "resource": "gpio.PA6"
+    },
+    {
+      "resource": "gpio.PA7"
+    },
+    {
+      "resource": "clock.apb2",
+      "frequency_hz": 16000000
+    }
+  ]
+}

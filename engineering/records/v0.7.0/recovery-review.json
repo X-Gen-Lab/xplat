@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e",
+  "outcome": "BLOCKED",
+  "checks": [
+    {
+      "criterion": "architecture_review",
+      "command": "python3 graph.py && python3 engineering/quality/check_architecture.py",
+      "observed": "第五轮逐 Git 对象统计1485项、109模块、11546行和345条去重静态边，无静态环或长源码完全重复。",
+      "decision": "PASS",
+      "evidence": "RC5/graph.log"
+    },
+    {
+      "criterion": "sdk_review",
+      "command": "bash setup.sh && python3 xplat.py sdk verify <sdk>",
+      "observed": "第四轮离线核验六套 Cube。旧 IDF 和 Zephyr 注册不匹配时拒绝，私有登记后对应实际消费者通过。",
+      "decision": "PASS",
+      "evidence": "RC4/cube-register.log"
+    },
+    {
+      "criterion": "cube_review",
+      "command": "python3 native-cases.py && python3 engineering/ci/ci/replay-zephyr-stm32.py <current>",
+      "observed": "第四轮原生自持项目正负例与第三方 Zephyr 时钟、串口、主函数实测均通过。",
+      "decision": "PASS",
+      "evidence": "RC4/z4-stm32.log"
+    },
+    {
+      "criterion": "hardware_review",
+      "command": "python3 physical.py && python3 part_alias.py",
+      "observed": "第五轮九个硬件反例和两种已登记板改写均拒绝，合法项目测试和打包成功。",
+      "decision": "PASS",
+      "evidence": "RC5/physical.log"
+    },
+    {
+      "criterion": "memory_review",
+      "command": "python3 legacy-public.py && python3 boot-extra.py",
+      "observed": "第五轮旧 GNU CLI 三镜像和 Universal Boot 三镜像逐段检查通过，偏移应用和恢复保留前缀。",
+      "decision": "PASS",
+      "evidence": "RC5/boot-extra.log"
+    },
+    {
+      "criterion": "runtime_review",
+      "command": "python3 rt-failure.py",
+      "observed": "第四轮 M0+、M3、M4、M7、M33 分别注入任务、定时器和调度错误，15项都被拒绝。",
+      "decision": "PASS",
+      "evidence": "RC4/rt-failure.log"
+    },
+    {
+      "criterion": "device_review",
+      "command": "python3 tests/device/peers/run.py --out <peers> && python3 peer-negative.py",
+      "observed": "第四轮总线、FDCAN、电机控制寄存器对端实测，单点更改后同一固件报错，恢复后成功。",
+      "decision": "PASS",
+      "evidence": "RC4/peer-negative.log"
+    },
+    {
+      "criterion": "control_review",
+      "command": "bash product.sh",
+      "observed": "第五轮两端跨会话旧回执均拒绝，过流高值无法清除，四次健康值后恢复禁能状态。",
+      "decision": "PASS",
+      "evidence": "RC5/product.log"
+    },
+    {
+      "criterion": "family_review",
+      "command": "python3 engineering/ci/stm32_matrix.py --models --out /tmp/by13",
+      "observed": "第四轮 Arm GNU 13.2 对六款14组合实编与模型执行，独立解析14套ELF及配套文件。",
+      "decision": "PASS",
+      "evidence": "RC4/arm13.json"
+    },
+    {
+      "criterion": "tools_review",
+      "command": "python3 return23.py && python3 engineering/ci/ci/replay-esp-outcome.py",
+      "observed": "第四轮 ESP 成功标志后异常拒绝并恢复，第五轮三种 Cube 返回23均拒绝测试、复验与包。",
+      "decision": "PASS",
+      "evidence": "RC4/esp-recover2.log"
+    },
+    {
+      "criterion": "product_review",
+      "command": "python3 verify-product.py && python3 joint-neg.py",
+      "observed": "第四轮独立六节点包76项，多环境执行与开发更新通过。第五轮联合结果、输入和源变更拒绝，恢复通过。",
+      "decision": "PASS",
+      "evidence": "RC4/verify-product2.log"
+    },
+    {
+      "criterion": "review_review",
+      "command": "python3 impact20.py && python3 -m unittest tests.qualification.test_ci_impact",
+      "observed": "第五轮完成20路径、8个聚合门和9项单测，四个旧入口均选择包含 offset 的一组任务。",
+      "decision": "PASS",
+      "evidence": "RC5/impact20.log"
+    },
+    {
+      "criterion": "qualification_review",
+      "command": "python3 linked-vendor.py && python3 engineering/documentation/build_docs.py --out /tmp/review/site",
+      "observed": "第四轮工具与运行库缺失反例有效。第五轮离线资料重新生成通过。正式双冷与逐字节一致性待最终修订。",
+      "decision": "BLOCKED",
+      "evidence": "RC5/doc-check.log"
+    },
+    {
+      "criterion": "candidate_review",
+      "command": "python3 engineering/governance/governance.py status",
+      "observed": "独立缺陷复核阶段。无最终候选的同修订双签收与资产，不能用于关单签发。",
+      "decision": "BLOCKED",
+      "evidence": "RC5/frozen.log"
+    }
+  ],
+  "scope": "独立缺陷复验。PASS 只表示列明软件回归的实际结果。最终同修订复验、双冷、QA 和发行资产另作决定。",
+  "revisions": {
+    "RC4": "3cf763de998a20e90849200ca8ff4b5fb39adeca",
+    "RC5": "cac4665f8495436a6bd479d6dd97ec4f7a94f20e"
+  },
+  "defects": [
+    {
+      "id": "B01",
+      "revision": "RC5",
+      "command": "bash product.sh",
+      "observed": "会话20→21、31→32旧停止回执均不确认，实际停止后确认且占空为零。",
+      "evidence": "RC5/product.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "B02",
+      "revision": "RC5",
+      "command": "python3 physical.py",
+      "observed": "原九个非法输入均拒绝，涵盖伪造容量、频率、PA0/PA13、ADC、IRQ、DMA与定时器。",
+      "evidence": "RC5/physical.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "C02",
+      "revision": "RC4",
+      "command": "python3 arm13-read.py",
+      "observed": "逐项解析14个ELF、HEX、BIN、MAP，检查向量和 DATA 搬运，含 M0+。",
+      "evidence": "RC4/arm13-read.json",
+      "decision": "PASS"
+    },
+    {
+      "id": "C01",
+      "revision": "RC4",
+      "command": "python3 arm13-read.py",
+      "observed": "14项非空装载均在预定窗口内，G474 偏移场景 DATA LMA 为 0x08008960。",
+      "evidence": "RC4/arm13-read.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "B03",
+      "revision": "RC5",
+      "command": "bash product.sh",
+      "observed": "首次电流1200高于1024时不能解锁，四次低值后可清除且占空为零。另以57344次独立数值对照验算限幅。",
+      "evidence": "RC5/product.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "A01",
+      "revision": "RC5",
+      "command": "python3 return23.py",
+      "observed": "G071、G474、H743 输出完成但返回23时，test、verify --require-test、package --locked 都拒绝。",
+      "evidence": "RC5/return23b.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "D01",
+      "revision": "RC4",
+      "command": "python3 linked-vendor.py && python3 gateway.py",
+      "observed": "分别核对 Host 链接来源与 S3 应用/引导输入，去掉实际使用的启动对象或库锁均拒绝。最终发行资产另验。",
+      "evidence": "RC4/linked-vendor.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "D02",
+      "revision": "RC4",
+      "command": "python3 linked-vendor.py && python3 -m unittest tests.qualification.test_internal_candidate",
+      "observed": "不同编译器、头文件目录和文档配置被拒，原先无法恢复的历史字节未追认。双站生成结果需对最终候选另验。",
+      "evidence": "RC4/linked-vendor.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "A02",
+      "revision": "RC5",
+      "command": "python3 engineering/quality/tree_metrics.py b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54 --verify engineering/records/v0.7.0/baseline-tree.json",
+      "observed": "主干1221条路径，库存摘要e7520e135f79d160ed8d58ed4dce003e5efe5051d9834bb5713180fd24f56143。",
+      "evidence": "RC5/a02.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "C01-BOOT",
+      "revision": "RC5",
+      "command": "python3 examples/hardware/g474-boot/build.py --out <boot> && python3 boot-extra.py",
+      "observed": "boot、app、recovery 逐段对BIN，app和recovery各22464 B，从0x08010200开始。加载后512 B前区两端哨兵不变。",
+      "evidence": "RC5/boot-extra.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "G474-MODEL",
+      "revision": "RC5",
+      "command": "python3 examples/hardware/g474-boot/package.py --products <products> --output <zip>",
+      "observed": "按当前 G474 模型验证引导交接，单独确认旧控制台覆盖层已移除。",
+      "evidence": "RC5/boot-handoff.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "B02-ALIAS",
+      "revision": "RC5",
+      "command": "python3 part_alias.py",
+      "observed": "原目标走完测试到打包，登记板改名料号和省略料号直接指向 SoC 均拒绝。",
+      "evidence": "RC5/part_alias.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "C01-NATIVE",
+      "revision": "RC4",
+      "command": "python3 native-legacy.py && bash native-offset.sh",
+      "observed": "原脚本偏移32 KiB被拒。新模板实际加载不改变0x08000000和0x08007ffc处哨兵。",
+      "evidence": "RC4/native-offset.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "C02-NATIVE",
+      "revision": "RC4",
+      "command": "python3 native-cases.py",
+      "observed": "旧工程迁移后基址及偏移正例接受，_sidata+1和+4分别因对齐、搬运范围被拒，恢复接受。",
+      "evidence": "RC4/native-cases.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "A01-LEGACY",
+      "revision": "RC4",
+      "command": "bash noble.sh <tree> a01others.py",
+      "observed": "RV32、双串口、AVR 同一消费者主函数0→23→0，正式测试、复验、打包均通过→拒绝→恢复。",
+      "evidence": "RC4/a01-noble.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "A01-OBSERVER",
+      "revision": "RC4",
+      "command": "python3 verify-product.py",
+      "observed": "左右执行器均在20/41 ms处观测进度19→41，状态为运行中。与原始串口日志交错的读值已分离。",
+      "evidence": "RC4/verify-product2.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "M6-PEERS",
+      "revision": "RC4",
+      "command": "python3 tests/device/peers/run.py --out <peers> && python3 peer-negative.py",
+      "observed": "同一ELF改变 SPI、FDCAN 或电流输入，主函数分别0→2→0、0→4→0、0→5→0。",
+      "evidence": "RC4/peer-negative.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "D01-CRT",
+      "revision": "RC4",
+      "command": "python3 linked-vendor.py",
+      "observed": "逐项核对5个 Host CRT 和两个动态项的归属，IDF 5.4.2 的no-rtti/crti.o 与 libc.a 31个成员有锁。7个缺锁反例均拒。",
+      "evidence": "RC4/linked-vendor.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "SIL-RECEIPT",
+      "revision": "RC5",
+      "command": "python3 joint-neg.py",
+      "observed": "变更联合观测、替代声明、正式源码与 Nexus 组件逐项拒绝，原样恢复通过。",
+      "evidence": "RC5/joint-neg.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "A01-ESP",
+      "revision": "RC4",
+      "command": "python3 engineering/ci/ci/replay-esp-outcome.py",
+      "observed": "S3 IDF 5.5.6 成功标志后 abort，三入口返回1。恢复后重建、测试、复验、打包均返回0。",
+      "evidence": "RC4/esp-recover2.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "ZEPHYR-OBSERVER",
+      "revision": "RC4",
+      "command": "python3 engineering/ci/ci/replay-zephyr-stm32.py <current>",
+      "observed": "30 ms 内 R0=0，16→170 MHz，BRR=377778，LPUART1收发abc。",
+      "evidence": "RC4/z4-stm32.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "LEGACY-RAM",
+      "revision": "RC5",
+      "command": "python3 -m unittest tests.device.test_gnu_physical_memory.PhysicalAddresses.test_g474_sram2_and_ccm_primary_and_alias_charge_physical_banks",
+      "observed": "104 B 与4200 B 已含8 B状态，预算4192拒绝，物理银行覆盖拒绝。",
+      "evidence": "RC5/quick.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "ABI-ORDER",
+      "revision": "RC5",
+      "command": "python3 -m unittest tests.device.test_hardware_composition.HardwareCLITests.test_compiler_tuple_rejects_a_board_of_another_architecture",
+      "observed": "G474 裸机和 FreeRTOS 均先提示 architecture_id，同架构板级封装核验仍有效。",
+      "evidence": "RC5/quick.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "MODEL-SIX",
+      "revision": "RC4",
+      "command": "python3 engineering/ci/stm32_matrix.py --models --out /tmp/by13",
+      "observed": "真实 GNU Arm 13.2 六芯片14例均为模型验证。F103、F407、U575 的裸机与 RTOS 正式ELF各运行两种组合。",
+      "evidence": "RC4/arm13.json",
+      "decision": "PASS"
+    },
+    {
+      "id": "D01-BOOT",
+      "revision": "RC4",
+      "command": "python3 gateway.py",
+      "observed": "六节点产品包76项。应用与引导程序分别36和7个输入，逐项核对ELF、MAP、BIN和bootloader_start.c.obj，无应用库错误归属。",
+      "evidence": "RC4/gateway2.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "D02-LAYOUT",
+      "revision": "RC4",
+      "command": "python3 linked-vendor.py",
+      "observed": "读取 GCC 四个搜索目录，含/usr/local/include。移除目录、字体配置漂移均拒绝。",
+      "evidence": "RC4/linked-vendor.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "G474-MAKE",
+      "revision": "RC5",
+      "command": "python3 engineering/ci/cortex_contracts.py --legacy-make",
+      "observed": "GNU Arm 13三条正式 Make 入口和三项仓外CLI均通过。另在第四轮用Windows Arm 15独立检查相同输出载入约束。",
+      "evidence": "RC5/quick.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "DOC-GRAPH",
+      "revision": "RC5",
+      "command": "python3 engineering/documentation/build_docs.py --out /tmp/review/site",
+      "observed": "第四轮因带标签边报错。第五轮120篇文档、286个源码引用，ADR 0015 页面包含1幅 SVG。",
+      "evidence": "RC5/doc-check.log",
+      "decision": "PASS"
+    },
+    {
+      "id": "G474-IMPACT",
+      "revision": "RC5",
+      "command": "python3 impact20.py && python3 -m unittest tests.qualification.test_ci_impact",
+      "observed": "旧脚本、启动源和两个 Makefile 单项变更均恰选一个 G4 任务且含 offset。旧观测分别为0、0、6、6。另验8种聚合门结果和9项测试。",
+      "evidence": "RC5/impact20.log",
+      "decision": "PASS"
+    }
+  ]
+}

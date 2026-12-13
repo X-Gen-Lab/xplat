@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "38c38575a889204ca540d8b5ede2cc67cc2ae07e",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_qa",
+      "command": "M metrics.py && M metrics-negative.py && L noble",
+      "observed": "主线 1221 条，重复、缺失、等长替换和旧 1223 均拒绝。当前 1488 个路径，53824 行源码，Host 109 模块、345 条内部依赖。独立全检 [531, 7, 62] 通过。 本轮执行记录位于 qa/final/M/logs/metrics.py.log，SHA-256 f0a67e8e1b1f306dc920aad4dc0da889b9e0b4b9b8ae2ac8196435ee1436d8fd。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "sdk_qa",
+      "command": "M extension && M sdk-paired.py \"$D/evidence\" && M official-idf && M ota54-supported && M ota-cross.py && M runtime",
+      "observed": "两端重新注册 SDK，外部板实编，损坏与缺包拒绝，离线恢复后 ELF 同一。ESP-IDF 5.4.2 和 5.5.6 的双槽 OTA 分别完成升级、冷启、试启动中断及自动恢复。8 份 UART 事件一致，C3/S3 和 Zephyr 原生运行通过。两种 ESP 成功行后 abort 的测试、验证、打包均拒绝。 本轮执行记录位于 qa/final/M/logs/extension.log，SHA-256 a882c80b1dd64e14d560ad69d7e48d195a7498df669d654e7f302221cf0a7b2f。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "cube_qa",
+      "command": "M matrix && M owned && M native-models && M zephyr-case",
+      "observed": "六组 Cube 官方源实编。外部 CMake 与消费端 ELF 相同，错误装载起点、搬运错位和越权头拒绝。Zephyr G474 5 次重复观测，时钟、串口和返回值符合预期，23 反例拒绝。 本轮执行记录位于 qa/final/M/logs/owned.log，SHA-256 c2858fcfd8835451c94563e7195655aba7bf53a3ab5c7898b94236eaa5555a03。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "hardware_qa",
+      "command": "M physical-current.py && R specific && M negative-current.py",
+      "observed": "六款 DFP 对照无差异。RAM、ADC 和时钟等 9 条外部反例分别在解析和配置拒绝。另验证改名、移除芯片信息及总线、复用、IRQ、DMA、触发冲突。 本轮执行记录位于 qa/final/M/logs/physical-current.py.log，SHA-256 f6cbbf0f2c1c124305db545dcc803d52e446ed65b71f43b70a1967f4a7d55b51。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "memory_qa",
+      "command": "M all-elf \"$NEG/L\" && M align-current && M offset && M boot.py",
+      "observed": "两侧各 30 份独立解析，旧 4 份和 12 个结构变异被拒，8 个当前及恢复对照通过。复核 Boot、别名、C++ 构造、栈堆、分区、DMA 可达性和 Armv6-M 非对齐故障。 本轮执行记录位于 qa/final/M/logs/all-elf.log，SHA-256 a0dbb96f1e0a073dbcaa7fbe5807af2f461ddd551aabc5889767073cc511db92。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "runtime_qa",
+      "command": "L rt-failure.py && M matrix && M return-current.py",
+      "observed": "M0+、M3、M4、M7、M33 各注入创建任务、创建定时器和启动调度失败。15 次均拒绝且不重复调用。三款原有 STM32 模型直读 42 与返回 23 时三条 CLI 均拒绝。 本轮执行记录位于 qa/final/L/logs/rt-failure.py.log，SHA-256 5e84707847f6e30c8b72b82af1877f0e9f182f99b5075f0630fe5634991c697c。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "device_qa",
+      "command": "M matrix && R specific && R legacy-noble && R make-old.py && R legacy-impact.py",
+      "observed": "12 个设备工程，G474 总线模型 [6,2,0]。复核串口、外部中断、时钟、定时器及故障恢复。RV32、双 UART、AVR 逐个 0→23→0，三个错误入口共 9 次拒绝，恢复 ELF 一致。另核对两处旧 Make 的三个实编产物与 CI 路由。 本轮执行记录位于 qa/final/R/logs/specific.log，SHA-256 e1fdbdb77495f10986db9498955b25d86491085a9fbc8fd4ad92d7d1c7851142。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "control_qa",
+      "command": "L motor.sh && R specific && M boot.py",
+      "observed": "首过流持续高电流时不可清除，低电流恢复。G474 真实固件对寄存器模型，PWM 32→0，主输出位由 1 转 0，13 步结束。FDCAN 两步通过，Boot 与升级镜像边界通过。 本轮执行记录位于 qa/final/L/logs/motor.sh.log，SHA-256 79bb48b484313a6b2977f9bacdbe0d5a1dcad5a0d37bf03d51d484359cdffe62。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "family_qa",
+      "command": "M matrix && R matrix && M firmware-compare.py && M rollup.py 14",
+      "observed": "六种芯片、14 个场景，GNU Arm 10.3.1 与 13.2.1 各有 14/14 个模型观测，ELF、MAP、BIN、HEX 均独立核查。六个新增模型回执另行逐字节比对。 本轮执行记录位于 qa/final/M/logs/target-matrix.json，SHA-256 8e42cf14287b642d9cc6e0093975d97f599ffc41dc06b5be15ec9da686589a0f。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "tools_qa",
+      "command": "M plans.py && M extension && M host-try.py",
+      "observed": "84 项只读烧录和调试计划，原始双电机裸烧被拒。核验 G474 冷热缓存、损坏后重编、错目标、陈旧结果、退出 23、信号、超时与旧回执回填。 本轮执行记录位于 qa/final/M/logs/plans.py.log，SHA-256 7a92f80f2de76d53fb76ecad997b588fbccfe5863e2f7a2e5a3261d476d27e74。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "product_qa",
+      "command": "R robot && R joint-negative.py && R multi-observe.py && M live-current.py && L ci-cases.py && R esp-matrix-retry gateway && R gateway-boot.py && R gateway-trace.py && R gateway-final.py \"$B\"",
+      "observed": "Linux、S3、H743、G071 与双 G474 均有实际软件执行。联合软件执行 8 条观测，10 项回执与源身份变异拒绝，恢复通过。四份 MCU ELF 各 3 次重放，桥路收发和失联行为复核。 首次 ESP32 网关 IDLE0 看门狗使测试正确失败，未生成有效镜像。全新目录 Host 和九款 ESP 复跑通过。重建 ESP32 同镜像 10 次原生和 3 次独立 UART 运行通过，与审查工位 17 文件一致。首轮触发条件未能稳定重现，按 ESP32-WDT P2 由 ESP 维护者与 QA 跟踪，不放宽看门狗。重现、波及 S3、与源码或配置关联、结果不一致或误绿时撤回并定位。 本轮执行记录位于 qa/final/R/logs/gateway-summary.json，SHA-256 b67a38b29536a1923da8f443d89b1f20d17d8a9c8e0a59867632a03aa4ed0773。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "review_qa",
+      "command": "L noble && M zephyr-case && M probe-abort esp32c3 && R probe-abort esp32s3",
+      "observed": "对 9 个初始缺陷和 20 个追加问题逐条关联同一提交的原始实测。C3 和 S3 在成功字样后异常终止，测试、验证、打包各返回 1。测试错误包含嵌套探针回溯。 本轮执行记录位于 qa/final/L/logs/noble.log，SHA-256 00479948de6bbc521ac4ce910e9b37b6fc3488f372877ff9ee61d35d10a2b9e3。 29 项证据映射 qa/final-review/findings.json，SHA-256 0fd1eba665320a335377f770737c08f73f04d2f54fbd60657702ee445c4000fd。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "qualification_qa",
+      "command": "M compare.py cold && M compare.py install",
+      "observed": "双冷 254 件一致，原 248 件与新增 6 件分开核验。两侧 wheel、sdist、分离平台共六个离线消费目录，各自 14 场景，与源码的 140 件逐字节相同。 本轮执行记录位于 qa/final/M/logs/install.json，SHA-256 0155cc691321d1c34a3a51459e87df61ff4d0d91d1f649778461326b4e54491d。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "candidate_qa",
+      "command": "R asset-check.py && R docs-graph.py && R env-case.py && M compare.py assets \"$D/A/rc\" \"$D/B/rc\"",
+      "observed": "13 件候选，SPDX 340 包、118 文件、686 关系，复核 371 个 MAP 保留成员和两个动态依赖。QA 双侧与独立还原站双侧一致，发行授权另判。 独立复核同修订审查主体 13 项、404 份原始日志与 56 处引用，见 qa/final/Windows/review-cross.json。NOTES-LINKS P3 的 8 个根说明链接由文档与发行维护者跟踪，当前使用离线手册。 本轮执行记录位于 qa/final/M/logs/assets.json，SHA-256 3f1186e1e9e42ee4d74a732e333c541f290ee4f910c8a87ea85333bdf5dd112b。 本轮独立日志总索引 qa/final/evidence.sha256，SHA-256 7c7c32ee156b69ffd8b6a592bd91b13a2120381c9dc026eb03bfc16d42301187。原站和还原站各两侧 SHA256SUMS 摘要 feb056d4be025aa38611d876edb9ad7a57691d637a73b336b4667a47b3008157。物理实物与生产条件未评估，公开分发仍阻断。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    }
+  ]
+}

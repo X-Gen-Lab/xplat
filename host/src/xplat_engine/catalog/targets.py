@@ -8,7 +8,7 @@ def target_declaration(inputs, name, origin, directory):
     data, owner = doc.data, doc.key
     schema(data, {"schema", "kind", "id", "board", "domain", "image", "backend", "config", "test"},
            1, owner, {"abi", "revision", "hardware", "manifests", "providers", "sources", "headers",
-                      "files", "archives", "include_dirs", "budget", "owner", "hardware_claims"})
+                      "files", "archives", "include_dirs", "budget", "owner", "hardware_claims", "source_sdk"})
     if data["kind"] != "target":
         raise ProjectError(f"{owner}: expected kind target")
     for key in ("id", "board", "domain", "image", "backend"):

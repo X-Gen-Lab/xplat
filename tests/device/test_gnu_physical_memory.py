@@ -86,14 +86,19 @@ class PhysicalAddresses(unittest.TestCase):
             second = "    .second (NOLOAD) : { KEEP(*(.second)) } >SRAM2"
             limited = build(fast, {"static_ram_bytes": 0})
             self.assertNotEqual(limited.returncode, 0)
-            self.assertIn("measured 96 bytes exceeds budget 0", limited.stderr)
+            # The two startup words (application state and result) also consume SRAM1.
+            self.assertIn("measured 104 bytes exceeds budget 0", limited.stderr)
 
-            linked = build(second + "\n" + mirror, {"static_ram_bytes": 4192})
+            original = build(second + "\n" + mirror, {"static_ram_bytes": 4192})
+            self.assertNotEqual(original.returncode, 0)
+            self.assertIn("measured 4200 bytes exceeds budget 4192", original.stderr)
+            linked = build(second + "\n" + mirror, {"static_ram_bytes": 4200})
             self.assertEqual(linked.returncode, 0, linked.stderr)
             current = work / "build/memory-g474/current"
             saved = current.resolve()
             report = json.loads((current / "resources.json").read_bytes())
-            self.assertEqual(report["static_ram_bytes"], 4192)
+            self.assertEqual(report["static_ram_bytes"], 4200)
+            self.assertEqual(next(row for row in report["sections"] if row["name"] == ".bss")["size"], 8)
             sections = {row["name"]: row for row in report["sections"]}
             self.assertEqual(sections[".second"]["placements"], [
                 dict(kind="VMA", address=0x20014000, size=4096, space="unified",
@@ -165,7 +170,9 @@ class PhysicalAddresses(unittest.TestCase):
     def test_physical_aliases_padding_and_reserved_storage(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            source = "volatile unsigned data = 7; volatile unsigned char scratch[13];\nvoid _start(void) {}\n"
+            # Explicit read-only NOBITS avoids ld 2.38's writable synthetic output section.
+            source = ('__asm__(".pushsection .future,\\"a\\",@nobits\\n.space 16\\n.popsection");\n'
+                      "volatile unsigned data = 7; volatile unsigned char scratch[13];\nvoid _start(void) {}\n")
             (work / "main.c").write_text(source)
             script = """MEMORY {
               FLASH (rx) : ORIGIN = 0x100000, LENGTH = 16K
@@ -179,7 +186,7 @@ class PhysicalAddresses(unittest.TestCase):
               .text : { *(.text*) } >FLASH
               .data : { *(.data*) } >DTCM AT>FLASH
               .bss : { *(.bss*) } >DTCM
-              .future 0x100400 (READONLY) : { . += 16; } >FLASH
+              .future 0x100400 : { *(.future) } >FLASH
               .arena 0x300020 (NOLOAD) : { . += 32; } >FAST
               .extension 0x400080 (NOLOAD) : { . += 8; } >MIRROR
             }"""
@@ -306,10 +313,10 @@ class PhysicalAddresses(unittest.TestCase):
                 physical = dict(part, memory=dict(part["memory"], flash=dict(part["memory"]["flash"], **change)))
                 (product / "part.json").write_text(json.dumps(physical))
                 ready = cli("configure")
-                self.assertEqual(ready.returncode, 0, ready.stderr)
-                built = cli("build", "--locked")
                 current = product / "build/g474-bare/current"
                 if error is None:
+                    self.assertEqual(ready.returncode, 0, ready.stderr)
+                    built = cli("build", "--locked")
                     self.assertEqual(built.returncode, 0, built.stderr)
                     image = (current / "app.elf").read_bytes()
                     report = read(current / "resources.json")
@@ -318,7 +325,11 @@ class PhysicalAddresses(unittest.TestCase):
                     self.assertNotEqual(data["lma"], data["vma"])
                     loader_limit["size"] = data["lma"] + data["size"] - part["memory"]["flash"]["origin"] - 1
                 else:
-                    self.assertNotEqual(built.returncode, 0, built.stdout)
-                    self.assertRegex(built.stderr, rf"ELF section .* {error} .* outside physical memory")
-                    if current.exists():
-                        self.assertEqual((current / "app.elf").read_bytes(), image)
+                    self.assertNotEqual(ready.returncode, 0, ready.stdout)
+                    self.assertIn("reviewed package", ready.stderr)
+                    self.assertEqual((current / "app.elf").read_bytes(), image)
+                    # Test post-link enforcement independently of the earlier catalog check.
+                    resolved = read(current / "build-ir.json")
+                    resolved["hardware"]["memory"]["flash"].update(change)
+                    with self.assertRaisesRegex(ValueError, rf"ELF section .* {error} .* outside physical memory"):
+                        gnu.inspect(resolved, current, {"objdump": "arm-none-eabi-objdump"}, build_env())

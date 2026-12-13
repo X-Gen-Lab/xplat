@@ -1,0 +1,1079 @@
+{
+  "artifact_root": "$LAB",
+  "checks": [
+    {
+      "command": "cd $LAB/qa-v07-1 && bash ../qa-0e74/cold.sh",
+      "criterion": "architecture_qa",
+      "evidence": "qa-0e74/check.log",
+      "observed": "Ubuntu 24.04 文件系统内再次冷检出指定 SHA，完整 check.sh 退出 0。架构门 1438 个文件、107 个 Host 模块、329 条导入边。502 项测试、7 项升级模型和 62 项历史回归通过，未见 skipped。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "90655665d826dbdd00b1ffde77160c55fa44c17b55762e08f33595348ce2eb1b",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/bootstrap.sh",
+      "criterion": "sdk_qa",
+      "evidence": "qa-0e74/bootstrap.log",
+      "observed": "独立网络命名空间仅有回环接口。将六套官方 SDK 本地归档复制到专用缓存后，已安装 CLI 离线安装并 verify 六系列 G0、F1、F4、G4、H7、U5。移除 wheel 内置目录并取消 XPLAT_ROOT 后 sdk list 如预期失败，显式指向平台包后恢复。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "99a0db69c82eedace642b0a4e45f51226ddd69a9d7202f09ddb5d8ad55c5a700",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/bootstrap.sh",
+      "criterion": "family_qa",
+      "evidence": "qa-0e74/matrix-bundle/matrix.json",
+      "observed": "源码、安装 wheel、离线从 sdist 重建安装、移除 wheel 内置数据并绑定外置平台包各 13 例。全部真实 GNU C/C++ 链接。G071、G474、H743 的裸机和 FreeRTOS 共六例，加 G474 偏移 0x08008000，共七例 Renode 实测。F103、F407、U575 的六例仅跨编译和链接。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "5562c2138fe188846833a5325311bd12ed8a245d8f621a569f9d6d8bdb437be0",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/native.sh",
+      "criterion": "cube_qa",
+      "evidence": "qa-0e74/cube.log",
+      "observed": "外置平台包和仓外 Cube CMake 用户工程独立构建，校验导出及产物同一性，拒绝编译数据库、链接图、ELF、源输入漂移和错误芯片宏。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "30ff8ae21954e641428c79dad1997a2a57904b23041e23e145e61fa1f06b631c",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/native.sh",
+      "criterion": "cube_qa",
+      "evidence": "qa-0e74/z.log",
+      "observed": "从可信 Zephyr 4.2.0 预备运行时复制到隔离 SDK 家目录，以离线缓存恢复 STM32 模块。g474-zephyr 真实交叉链接和 verify 成功，仅构建证据。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "dd4bb24d878714db24e1187e8a3d9785abd1ceb0899b9185aaee176a7c4a54a5",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/native.sh",
+      "criterion": "product_qa",
+      "evidence": "qa-0e74/e.log",
+      "observed": "使用 ESP-IDF 5.5.6 预备运行时独立登记，离线还原 Nexus、XLink 与 Universal Boot 锁定缓存。六节点独立测试及 package、verify 通过。Linux 为 Host 进程，ESP32-S3 为 QEMU，四个 STM32 节点为 Renode。各节点独立运行加 Host 场景，未据此推断 MCU 实际互联或电气行为。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "3c9d097a5b78c26831b389ffcd9ae8ddb1673d483458d980e786ff5d91344b85",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/second.sh",
+      "criterion": "qualification_qa",
+      "evidence": "qa-0e74/second.log",
+      "observed": "独立第二个 Git 克隆和新输出，六个 stm32_job.py 离线执行全部返回 0。每个系列独立登记 SDK、比对头文件和触发相应设备检查。两轮 wheel、sdist 和外置平台包使用相同宿主环境时均 cmp 通过。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "9272efd6af71b036807dc17f941693d915bf981421639ac93d374c44945fe68c",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/second.sh",
+      "criterion": "runtime_qa",
+      "evidence": "qa-0e74/ci-stm32cube-f1@1.8.7/reports/cortex-ports.log",
+      "observed": "QEMU 的 microbit、mps2-an385、mps2-an386、mps2-an500、mps2-an505 上分别观测 SCHEDULED。核型调度覆盖不替代 STM32 外设。M33 使用 AN505 安全域场景，不据此声明 U5 非安全模式实际启动。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "5424fb93824042ae944641aefd4f0cfc2373b13fe4b99ca4c6ac3ed8524a232f",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n bash ../qa-0e74/second.sh",
+      "criterion": "tools_qa",
+      "evidence": "qa-0e74/ci-stm32cube-g4@1.6.3/reports/incremental.json",
+      "observed": "G474 冷编译 17 个单元，2.137 秒。热构建全部命中，1.246 秒。损坏单个缓存仅重编该翻译单元，恢复后的 ELF 与冷构建相同。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "4e8e1192c9a9cff4f21f6af2f156c9e2d7036b5104b94dd59bdd0dadd338d73d",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine bash ../qa-0e74/locked.sh",
+      "criterion": "qualification_qa",
+      "evidence": "qa-0e74/locked.log",
+      "observed": "额外使用 release-python.txt 锁定依赖及文件摘要，联网预备工具后断网在两个独立检出目录构建。锁定版本下的 wheel 和 sdist 分别逐字节一致。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "207cbddacc107dec7f7a13aac900be8c6af9eacc9cb2cc492de6c89fe2fbee60",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n python3 -u ../qa-0e74/audit.py audit3",
+      "criterion": "qualification_qa",
+      "evidence": "qa-0e74/audit3/summary.json",
+      "observed": "五套构建输出的 124 个文件逐字节匹配。独立校验 ELF32 ARM、栈顶、复位及向量、MAP 关键符号、Intel HEX 行校验和及地址、与 ELF 导出原始二进制的一致性。两套打包器各自构建一致，659 个 wheel 代码数据项与仓库相同。549 项外置平台包闭包与清单一致。产品 ZIP 73 项，清点六成员和互异测试尝试。改动一项 app.bin 或传入不匹配整包摘要均被拒，原包复验成功。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "277f04ac604a13c5473066173f2d967a1dc2f0faff1a0c190f8a9a15883e489f",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n python3 ../qa-0e74/neg.py neg1",
+      "criterion": "tools_qa",
+      "evidence": "qa-0e74/neg1/result.json",
+      "observed": "自写 57 步，包括 SDK 破坏、缓存漂移和失败恢复、AI 生成的工程冲突、证据陈旧、构建失败后的代际保护、错误模型观察、固件改动、探针只读计划及恢复均符合预期。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "d84f8a7469bb4e8c479239e36b3c7b20039fc1b1fd0f87adaaa2de9a26ded064",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n python3 ../qa-0e74/differential.py diff1",
+      "criterion": "review_qa",
+      "evidence": "qa-0e74/differential.log",
+      "observed": "对平台包和工程的独立副本注入差异，发现 QA-01、QA-02、QA-03 与 QA-04。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "f96ca159f62fb545b796f97b67e6930a036c1fab85d32d3703e1ab253e79696f",
+      "verdict": "FAIL"
+    },
+    {
+      "command": "cd $LAB/qa-v07-1 && ../run-engine unshare -n python3 ../qa-0e74/misbind.py extra1",
+      "criterion": "review_qa",
+      "evidence": "qa-0e74/misbind.log",
+      "observed": "错误的 Renode 目标文件仍可调试导出。非安全目标三种安全域越权均获得构建。H743 仅在独立模型副本补映射 SRAM2 后，同一 ELF 观测由 0 恢复为 42。",
+      "revision": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "sha256": "16cecb2c0ae0790868f5b899c6badc95040591baa0e74a7f1462868f93a1b5de",
+      "verdict": "FAIL"
+    },
+    {
+      "command": "cd $LAB/qa-v07-2 && ../run-engine unshare -n bash ../qa-172b/setup.sh",
+      "criterion": "review_qa",
+      "evidence": "qa-172b/differential.log",
+      "observed": "从修复提交重新构建锁定依赖 wheel，移除内置平台数据，单独安装平台包。完全相同的差异脚本复验。错误宏、ABI、探针配置及安全域全部拒绝，H743 SRAM2 真实执行 xp_result=42。",
+      "revision": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "sha256": "eb311d1958a49c289781bda0b7586020059078d3dd59af7cca244335ca1fc6dc",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-2 && ../run-engine unshare -n python3 ../qa-172b/misbind.py extra1",
+      "criterion": "tools_qa",
+      "evidence": "qa-172b/misbind.log",
+      "observed": "修复版拒绝将 G071 模型导出为 G474 调试环境。U575 的 Flash、SRAM1、SRAM2 安全域错误在 configure 拒绝。",
+      "revision": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "sha256": "0c89028c3f5a49c1366cae5776408e993da21a43a4e945f5ca8f3e9b4aaebe90",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-2 && ../run-engine unshare -n python3 ../qa-172b/neg.py neg1",
+      "criterion": "tools_qa",
+      "evidence": "qa-172b/neg1/result.json",
+      "observed": "原样重放 57 步，所有退出码与诊断符合预期。",
+      "revision": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "sha256": "15f7aa4d5158a87ce66d531934c9463d736b7693fa482f27f3cf17e268622699",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-2 && ../run-engine unshare -n python3 ../qa-172b/identity2.py identity2",
+      "criterion": "memory_qa",
+      "evidence": "qa-172b/identity2.log",
+      "observed": "IR 中六项身份摘要核对通过。packs、probes、Renode 模型尾部增量或同时替换探针与摘要均拒绝旧镜像。恢复原文件后原工程校验通过。H743 在 SRAM1 至 SRAM4 逐一实编实跑，AXI 52 字节、所选 DMA 区 32 字节、xp_result=42。额外一个错误诊断用例触发 QA-05。",
+      "revision": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "sha256": "54cad3a8f04a0979eeef8a8642b423d07ed889a1432ef8da75fc7e694714ed26",
+      "verdict": "PASS"
+    },
+    {
+      "command": "cd $LAB/qa-v07-2 && ../run-engine unshare -n python3 ../qa-172b/identity2.py identity2",
+      "criterion": "tools_qa",
+      "evidence": "qa-172b/identity2/missing-abi-digest.json",
+      "observed": "移除 ABI 摘要后命令非零退出，诊断含 Python KeyError 栈。",
+      "revision": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "sha256": "8cdb00263e359ec456ebe706a10386d6a3aeb2f9bc5e948bd6cbea1af1cf1cda",
+      "verdict": "FAIL"
+    }
+  ],
+  "commands": {
+    "followup": "cd $LAB && git clone --no-local main qa-v07-2 && cd qa-v07-2 && git checkout --detach 172b80f0e0567e73002094a294a9f240175c7c0d",
+    "initial": "cd $LAB && git clone --no-local main qa-v07-1 && cd qa-v07-1 && git checkout --detach 0e74dac15d28328b04688eb8237dbf7559fc3b27",
+    "ordering": "按记录顺序复跑。脚本自身含精确参数，使用空的同构输出目录。bootstrap 启动 matrix。setup 启动修复版 differential、misbind 和 neg，单项复跑时传入新的输出目录名。"
+  },
+  "commits": {
+    "0e74dac15d28328b04688eb8237dbf7559fc3b27": "独立冷检出和完整阶段验收。QA-01 至 QA-04 失败。",
+    "172b80f0e0567e73002094a294a9f240175c7c0d": "更换检出和包后仅做定向复验。QA-01 至 QA-04 原始用例均通过，新增 QA-05。"
+  },
+  "corrected_packages": {
+    "xplat-platform-0.7.0.tar.gz": "a5361c682179d0fbbf003f48f6b865d93259eae7c60972bffe79452fbdbb0fda",
+    "xplat_engine-0.7.0-py3-none-any.whl": "47bc4d713ea2731a0b90ab48825a58631c30f88b3b8672f0469b98697d38d43d",
+    "xplat_engine-0.7.0.tar.gz": "c58d585863bf0eaa97f18e8bb3afea6c9d6b3947acd51ad8caae424f44b4184f"
+  },
+  "device_model_observations": {
+    "device-buses-project": {
+      "executor": "Renode v1.17.1",
+      "exit_code": 0,
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "passed": true,
+      "scope": "nucleo-g474re reset clock, CPU and RAM",
+      "symbols": {
+        "steps": 8
+      },
+      "vector_base": 134217728
+    },
+    "device-clock-project": {
+      "executor": "Renode v1.17.1",
+      "exit_code": 0,
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "passed": true,
+      "scope": "nucleo-g474re reset clock, CPU and RAM",
+      "symbols": {
+        "steps": 5
+      },
+      "vector_base": 134217728
+    },
+    "device-fdcan-project": {
+      "executor": "Renode v1.17.1",
+      "exit_code": 0,
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "passed": true,
+      "scope": "nucleo-g474re reset clock, CPU and RAM",
+      "symbols": {
+        "steps": 3
+      },
+      "vector_base": 134217728
+    },
+    "device-motor-project": {
+      "executor": "Renode v1.17.1",
+      "exit_code": 0,
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "passed": true,
+      "scope": "nucleo-g474re reset clock, CPU and RAM",
+      "symbols": {
+        "rejections": 63
+      },
+      "vector_base": 134217728
+    },
+    "device-serial-project": {
+      "executor": "Renode v1.17.1",
+      "exit_code": 0,
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "passed": true,
+      "scope": "nucleo-g474re reset clock, CPU and RAM",
+      "symbols": {
+        "steps": 6
+      },
+      "vector_base": 134217728
+    },
+    "device-staging-project": {
+      "executor": "Renode v1.17.1",
+      "exit_code": 0,
+      "level": "model",
+      "model": "renode-nucleo-g474re",
+      "passed": true,
+      "scope": "nucleo-g474re reset clock, CPU and RAM",
+      "symbols": {
+        "steps": 3
+      },
+      "vector_base": 134217728
+    }
+  },
+  "diagnostics": [
+    "WSL 新会话两度 WSAETIMEDOUT，重开后完成。",
+    "审计脚本首轮 objcopy 无法自动识别 Intel HEX，改为独立读取记录、地址与校验和并逐字节比对。第二轮发现 wheel 多三项明确声明的打包元数据，按源库存逐项核对并额外确认这三项直接来自仓库。",
+    "首次验证将等内容工程副本作为原工程的测试属主，因属主路径不同被拒。identity2 同时核验原属主成功和副本拒绝。"
+  ],
+  "environment": {
+    "arm_gcc_sha256": "382b783c8a396e103dd3034e49c5036119388c5eba4f71f7266798fb18219e7a",
+    "arm_gnu": "10.3.1 20210824 (GNU Arm Embedded 10.3-2021.10)",
+    "cold_check": "Ubuntu 24.04 sysroot, Python 3.12.3, GCC 13.3.0",
+    "distribution": "WSL Ubuntu-22.04 x86_64",
+    "host": "CPython 3.12.12",
+    "host_limits": "与开发者共享系统及预备 SDK 工具，不复用其项目构建目录。非独立物理构建机，未使用托管双重建或 CPython 3.12.16 发行宿主。",
+    "idf": "ESP-IDF 5.5.6, GNU Xtensa 14.2.0, QEMU 9.2.2 esp_develop_9.2.2_20260417",
+    "network": "首次预备锁定工具使用 PyPI 归档。SDK、消费、构建和模型以 unshare -n 运行。基础 check.sh 单独在 sysroot 内运行。",
+    "packaging_lock": "engineering/ci/ci/release-python.txt",
+    "renode": "1.17.1",
+    "zephyr": "4.2.0"
+  },
+  "hardware": "HARDWARE_NOT_EVALUATED",
+  "independent_qa": "BLOCKED",
+  "issued_utc": "2026-12-12T18:41:11.997216+00:00",
+  "issues": [
+    {
+      "artifacts": [
+        {
+          "evidence": "qa-0e74/diff1/macro-verify.json",
+          "sha256": "866ae698529e9215be5ad1de4742821a9db161f9314773b1687d580d45bc18ef"
+        },
+        {
+          "evidence": "qa-0e74/diff1/cpu-verify.json",
+          "sha256": "fe2cd212009fd3239cffe283aa3aa79eb5b52d2deb3704f796bcd312920822a6"
+        },
+        {
+          "evidence": "qa-172b/diff1/macro-config.json",
+          "sha256": "786d09d269ebd4fac975a093366b5334471e269aa57fdebaa9542e5c6926edd0"
+        },
+        {
+          "evidence": "qa-172b/diff1/cpu-config.json",
+          "sha256": "74a53c4e11585ac61b3f4286ec59fc52c3372f98097a7bf7b889121035b91e95"
+        }
+      ],
+      "first_seen": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "id": "QA-01",
+      "location": "host/src/xplat_engine/resolver/source_sdk.py, host/src/xplat_engine/catalog/stm32.py",
+      "observed": "G474 工程接受 G471xx 宏及启动汇编，另一次接受 M7+fpv5-d16 ABI 并通过实际链接。",
+      "repair_and_acceptance": "绑定受审芯片、SoC、架构与核型，错误输入在配置前拒绝。",
+      "retested": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "severity": "P1",
+      "state": "RETEST_PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "evidence": "qa-0e74/diff1/wrong-jlink-profile.json",
+          "sha256": "5d64a5b7f306281e4a1b7c88ca2efedbefdecf58759eae24f297f30918e35214"
+        },
+        {
+          "evidence": "qa-0e74/extra1/model-debug.json",
+          "sha256": "fa0fb62b82605552c25643cc3bc88fec3c0de9a6c9ec7635b2d4054c2da451ce"
+        },
+        {
+          "evidence": "qa-172b/diff1/wrong-jlink-profile.json",
+          "sha256": "b8a46efdb8f16dcb5c9468482d277dd68babe15b4d60410c872ebf0746a1f077"
+        },
+        {
+          "evidence": "qa-172b/extra1/model-debug.json",
+          "sha256": "850a2bd645f093976b6cb527485e0264d5975e7ca91bce18105dfbaeda7da396"
+        },
+        {
+          "evidence": "qa-172b/identity2/changed-both.json",
+          "sha256": "4f5787838af0049f7dce5b584b0852964d8e90c00863802d6e676ac43e26e536"
+        }
+      ],
+      "first_seen": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "id": "QA-02",
+      "location": "host/src/xplat_engine/build/stm32_probe.py, host/src/xplat_engine/verification/executors/renode_cortex.py",
+      "observed": "G474 计划使用 F103 探针配置。仅变更用户工程模型引用也能导出 G071 board.repl。",
+      "repair_and_acceptance": "冻结探针和受审清单摘要，测试与调试共用模型身份和时钟验证。",
+      "retested": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "severity": "P1",
+      "state": "RETEST_PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "evidence": "qa-0e74/extra1/flash-verify.json",
+          "sha256": "2aa8b9c33ea344c877db3d4c2e71c6d2e365f7969aa0780c5b9d3e0a0c2be64a"
+        },
+        {
+          "evidence": "qa-0e74/extra1/sram1-verify.json",
+          "sha256": "05654e9aab009f47f67ad3476c6fafd1a4718eb5bf37e6ac2b065cbce3b04055"
+        },
+        {
+          "evidence": "qa-0e74/extra1/sram2-verify.json",
+          "sha256": "0e32009127031de3b19c2cbd23f8b60333cf0f4b7486ab060fc1a3bacfaf782f"
+        },
+        {
+          "evidence": "qa-172b/extra1/flash-config.json",
+          "sha256": "086198022642214b92fe63d53b9f831d0be94ba0bba96279746345492be27241"
+        },
+        {
+          "evidence": "qa-172b/extra1/sram1-config.json",
+          "sha256": "c8c1426c32556598b2b5b83a8e7b2fe0d2dfab1a1f5d87182090fb2cd57f4044"
+        },
+        {
+          "evidence": "qa-172b/extra1/sram2-config.json",
+          "sha256": "f5777215eb84d0b50b57aa9a8173b3794153dabe756c7a0d9d04bb8c9a976fa3"
+        }
+      ],
+      "first_seen": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "id": "QA-03",
+      "location": "host/src/xplat_engine/resolver/cortex_layout.py",
+      "observed": "U575 默认非安全域工程接受设为 secure 的装载区、主存和 DMA 区。",
+      "repair_and_acceptance": "配置阶段检查 Flash、应用 RAM、DMA RAM 的域。",
+      "retested": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "severity": "P1",
+      "state": "RETEST_PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "evidence": "qa-0e74/diff1/h7-mixed-test.json",
+          "sha256": "744951e6e0682649fb5706a3f72e5e39e790607440afdec93fa31230e2ad8fa8"
+        },
+        {
+          "evidence": "qa-0e74/extra1/h7-model-control-verify.json",
+          "sha256": "0827f02dd80c69ae6d0b1ee22ee4ac4885314fa446a94114e28e2b07a684bc4b"
+        },
+        {
+          "evidence": "qa-172b/diff1/h7-mixed-test.json",
+          "sha256": "aa34d5cc7c863114c1a761ac0a8d622f24f8c1d457012f7997b4925ac4b750d4"
+        },
+        {
+          "evidence": "qa-172b/identity2.log",
+          "sha256": "54cad3a8f04a0979eeef8a8642b423d07ed889a1432ef8da75fc7e694714ed26"
+        }
+      ],
+      "first_seen": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+      "id": "QA-04",
+      "location": "platform/providers/bsp/cortex-m/model/stm32h743zi-ref.repl",
+      "observed": "H743 合法 SRAM2 DMA 段的读写地址 0x30020000 未映射，测试读取 0。",
+      "repair_and_acceptance": "在模型中补齐存储窗口，真实固件逐区检查 .dma 和 xp_result。",
+      "retested": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "severity": "P1",
+      "state": "RETEST_PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "evidence": "qa-172b/identity2/missing-abi-digest.json",
+          "sha256": "8cdb00263e359ec456ebe706a10386d6a3aeb2f9bc5e948bd6cbea1af1cf1cda"
+        }
+      ],
+      "first_seen": "172b80f0e0567e73002094a294a9f240175c7c0d",
+      "id": "QA-05",
+      "location": "host/src/xplat_engine/catalog/stm32.py:29",
+      "observed": "删去 parts.stm32g474ret6.abi_sha256 后 resolve 非零退出并抛出 KeyError。未生成有效构建，功能拒绝成立。",
+      "repair_and_acceptance": "显式校验清单键及字段类型并输出错误输入定位，命令应非零且无 Traceback。",
+      "retested": null,
+      "severity": "P3",
+      "state": "OPEN"
+    }
+  ],
+  "job_receipts": [
+    {
+      "evidence": "qa-0e74/ci-stm32cube-f1@1.8.7/reports/metrics.json",
+      "sha256": "44f93adfadd4d2b46f27ba93361640cfaa5b2f8f99d60f2dd8318fad5a9752e3"
+    },
+    {
+      "evidence": "qa-0e74/ci-stm32cube-f4@1.29.0/reports/metrics.json",
+      "sha256": "a3119d755ea20dccb52392b8297a6a9f2351f789808cb6a8184a0b6a1df729b8"
+    },
+    {
+      "evidence": "qa-0e74/ci-stm32cube-g0@1.6.3/reports/metrics.json",
+      "sha256": "97380ec929764206b4c40bbf6786c165754d3ddb6a4bfb692079e7adbc0edf9e"
+    },
+    {
+      "evidence": "qa-0e74/ci-stm32cube-g4@1.6.3/reports/metrics.json",
+      "sha256": "0db49035b408c3908fafceba8c347fa88b6e695201f332db9e6784e474438d61"
+    },
+    {
+      "evidence": "qa-0e74/ci-stm32cube-h7@1.13.1/reports/metrics.json",
+      "sha256": "9dde4a25ecf5a8aba2f12097be56a760b79aec8d7fcd619edd713f1b90768319"
+    },
+    {
+      "evidence": "qa-0e74/ci-stm32cube-u5@1.9.0/reports/metrics.json",
+      "sha256": "744d178ce20923b11f1856587c9374d753e127782c8794db21a6a0eb4fb9b661"
+    }
+  ],
+  "main_issue_query": "repo:X-Gen-Lab/xplat is:issue \"V07\" 结果 0 条",
+  "paired_stage": {
+    "artifacts": {
+      "locked-A/xplat_engine-0.7.0-py3-none-any.whl": "c8650424172e2a7fec7c8fb5e6375e1ae37f1bcf0a91619192b63afffb1be51d",
+      "locked-A/xplat_engine-0.7.0.tar.gz": "50ea9c0b30cc4a18dbcbc8b94a5207e6484228678cf288d058b0b33670b91d2d",
+      "packA/xplat-platform-0.7.0.tar.gz": "5dcf6f5c50dc500ea89441af0dde1e8404c1ee5d399b592f6a15220a9ce7cd6b",
+      "packA/xplat_engine-0.7.0-py3-none-any.whl": "c7ce50c4cea76716ff8a02ceb8f75e524d05afca105baafab78b1a53eea78849",
+      "packA/xplat_engine-0.7.0.tar.gz": "e929c29b856578a9facf9dda97b62964b32f9d5b1949c9d3c13858053c5052e8"
+    },
+    "cases": {
+      "f103-cube": {
+        "board": "stm32f103rb-ref",
+        "files": {
+          "app.bin": "7b4e7503dac057a112b7b9119aaccc4ef2b24813ff693cf39951adcf27c16a55",
+          "app.elf": "fe9b0a1f427eddc088af359fbd4b54943972ed405f1cf32dcec0e29feb319817",
+          "app.hex": "cdcaef87d9f827ac2b5a9f06c89f76518383b47268c5888b8431ff4901742722",
+          "link.map": "d1355477a7b24477a32449964f4ad00e7bbd0af8937a1e81529c1bdfaad22a9a",
+          "platform.lock": "f24a54321695913c9da30b00e7bae0bc5625dce41ec7dcf510630d6b4e187e29",
+          "resources.json": "82d31b65c4a028dcb688f0f4617cb50704acf509e280a03d035530c7b7db15fc"
+        },
+        "identical_members": 9,
+        "level": "BUILD_VERIFIED",
+        "observation": null,
+        "part": "stm32f103rbt6",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-f1@1.8.7",
+        "sdk_sha256": "df9de2c9a20f723634359ec506549263cc4ad37ecfa0f29685f213dca7fd095a",
+        "usage": {
+          "flash_bytes": 1936,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 80,
+          "vector_base": 134217728
+        }
+      },
+      "f103-cube-freertos": {
+        "board": "stm32f103rb-ref",
+        "files": {
+          "app.bin": "12eaeb189a8297719a67356780b220ca9e4c71c9573ca0ce8397151a309a41ea",
+          "app.elf": "bc24ef3f1a4765284cd27f6f0727eb2787fc8ea6f5f32c47887fb2f54ce62861",
+          "app.hex": "3348e1d633968da10b3ad17b4fab27f08c7c2a69dbdb61a30de4de6712c1e588",
+          "link.map": "7b5de34f9f16bcb79970c82b4ec2f1f96719ee6379d0d18d7523c9caa2870e07",
+          "platform.lock": "1807813966b558e3b847b0c5b3c2df3326c860324d301099b176c97e32215173",
+          "resources.json": "8fd6dc4dbd60e456b781242197278c95664f4e169565ef74652ac2b5d84f9dc3"
+        },
+        "identical_members": 9,
+        "level": "BUILD_VERIFIED",
+        "observation": null,
+        "part": "stm32f103rbt6",
+        "revision": "contract-v1",
+        "runtime": "freertos",
+        "sdk": "stm32cube-f1@1.8.7",
+        "sdk_sha256": "df9de2c9a20f723634359ec506549263cc4ad37ecfa0f29685f213dca7fd095a",
+        "usage": {
+          "flash_bytes": 7074,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 3768,
+          "vector_base": 134217728
+        }
+      },
+      "f407-cube": {
+        "board": "stm32f407vg-ref",
+        "files": {
+          "app.bin": "19392eb572557545f2f894cb09e7b9ef9295a503b5a10cad2398cf9f42e17250",
+          "app.elf": "03fe56cd3f48339b81d8e7013aa8265c8c5196a608ae8b32a1f2aa1f8d0018e6",
+          "app.hex": "6a3182b7befa2e1e2df984c6623e2427049eb7e2b1635b04df16de2118bd0ec1",
+          "link.map": "3c0fb7dec0f67f9d4696c4fada1aa7b2102e60f00023d2ca20a05231cd972542",
+          "platform.lock": "c21b9c98928714a0abdf190c616ca140a403aad50e2a9dbe424c43b540702dbe",
+          "resources.json": "1abc7869583c132fdd9f8cfcc8db57daa85fc9f6b81cfef1511ed2b20b05b852"
+        },
+        "identical_members": 9,
+        "level": "BUILD_VERIFIED",
+        "observation": null,
+        "part": "stm32f407vgt6",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-f4@1.29.0",
+        "sdk_sha256": "d806554e75b705ca6925010d957179362b2a1fa212ee5c98bc22f1718f08b54a",
+        "usage": {
+          "flash_bytes": 2208,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 80,
+          "vector_base": 134217728
+        }
+      },
+      "f407-cube-freertos": {
+        "board": "stm32f407vg-ref",
+        "files": {
+          "app.bin": "a44a4a967da0e38ff70b11159a1943cc4e3059256a2b30b86a192e22579451dc",
+          "app.elf": "ac51ba15952ae134e561ff616c44f595e248715e01c41b23c2a5ed6d27671d74",
+          "app.hex": "7b42462ce4e8aacdbf7fb68ddcb229c0142b8052f35cc96891e38db9ffcc897d",
+          "link.map": "c6fdf70453069e25ad357f0bbd0c9d1e62d0b37d3b3e222609f6bbf2590173f5",
+          "platform.lock": "e5bfefbd80f619b31f9147d140e442201770e45ec4d088840120b6d094fdc192",
+          "resources.json": "77ae781da23c40747ae5e5586157b204b3a7b96d5194fb19cb839973e5f53908"
+        },
+        "identical_members": 9,
+        "level": "BUILD_VERIFIED",
+        "observation": null,
+        "part": "stm32f407vgt6",
+        "revision": "contract-v1",
+        "runtime": "freertos",
+        "sdk": "stm32cube-f4@1.29.0",
+        "sdk_sha256": "d806554e75b705ca6925010d957179362b2a1fa212ee5c98bc22f1718f08b54a",
+        "usage": {
+          "flash_bytes": 7370,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 3768,
+          "vector_base": 134217728
+        }
+      },
+      "g071-cube": {
+        "board": "stm32g071rb-ref",
+        "files": {
+          "app.bin": "4d681d81b694a8fb1d6c9b2f570bf11759a48c7d58ab6832da8af7d12b4bf2f7",
+          "app.elf": "a3487f1212b74d0cce045b04365826bc22d128af3cdfc85120b0605b5b5ce67b",
+          "app.hex": "4d6c44cadf82c9d84a75e322b9e039b9d22751ec662bb3639f95e1ebc802d14c",
+          "link.map": "436051076d2a784890ec8ff410ef7d60a885f1389c46dec38c68b6b82d833fa2",
+          "platform.lock": "817dcd7aaed49ec8b529462e6cbd60aacb76ce3fed376f5f4fdad25ec46ecdf4",
+          "resources.json": "965e19708a72252e5ceff8fbf0ba39a5508b2933972a387624bc4616a23a92db"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-stm32g071rb-ref",
+          "passed": true,
+          "scope": "stm32g071rb-ref reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 42
+          },
+          "vector_base": 134217728
+        },
+        "part": "stm32g071rbt6",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-g0@1.6.3",
+        "sdk_sha256": "67c02310794f636eb9613a7878163037011ccc4103ccf71b8f3e69f6984fb962",
+        "usage": {
+          "flash_bytes": 2144,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 80,
+          "vector_base": 134217728
+        }
+      },
+      "g071-cube-freertos": {
+        "board": "stm32g071rb-ref",
+        "files": {
+          "app.bin": "4715a5cb9a7579696a141e44ba696177900b8f0ffb8aed6e56378541c790f5a5",
+          "app.elf": "9731d3a6727a7fecad306d74da334de430a25ad49f97b482c77e77e2391283c8",
+          "app.hex": "ff844ee663a9a60f4da99d868e9935972e9df2e84d579c79d7d2941fdd91f5b4",
+          "link.map": "6b623e32dad96a51a4ccceff92925d29e9dfff80441c5d3a55a9ed6f806e3695",
+          "platform.lock": "be4443e7bf083928886a1d8ac1fc1b11274fe01e762dd8a02c353e4b578a3e61",
+          "resources.json": "1ac3f7fa5396b521044c2c77304d78136d4979d3ba74adc97391026d66d5da4a"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-stm32g071rb-ref",
+          "passed": true,
+          "scope": "stm32g071rb-ref reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 4
+          },
+          "vector_base": 134217728
+        },
+        "part": "stm32g071rbt6",
+        "revision": "contract-v1",
+        "runtime": "freertos",
+        "sdk": "stm32cube-g0@1.6.3",
+        "sdk_sha256": "67c02310794f636eb9613a7878163037011ccc4103ccf71b8f3e69f6984fb962",
+        "usage": {
+          "flash_bytes": 7133,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 3760,
+          "vector_base": 134217728
+        }
+      },
+      "g474-cube": {
+        "board": "nucleo-g474re",
+        "files": {
+          "app.bin": "386766db2d62b3b913cfe525d7c69b02d8bab15ca8b62223c7a1d4d5668ce071",
+          "app.elf": "de0f34c7133e10b1ca1cb2544101380f271a5c4d103a70d52f54709374cc3e54",
+          "app.hex": "454cdd675f9c7d6ca22a146cf0b7114c818854ff4d444cc7d34a9ced841cd08d",
+          "link.map": "fc5e6d71d8df08cd745fe13d3a5438f96bb66cc5130d7fabae320850469e6833",
+          "platform.lock": "fa9721345f77fb0edf0396d3011b233b2ab92d0e1572093ae718ffa3894054c3",
+          "resources.json": "4a72ffd86a74fe580860640cd1f5b2b6917bf136e6b10025a104f85671999aa1"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-nucleo-g474re",
+          "passed": true,
+          "scope": "nucleo-g474re reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 42
+          },
+          "vector_base": 134217728
+        },
+        "part": "stm32g474ret6",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-g4@1.6.3",
+        "sdk_sha256": "39aa57c1dc0242bd24feaa508ecaf012f4216ceb5b8c746bc0544b9798681ac6",
+        "usage": {
+          "flash_bytes": 2200,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 80,
+          "vector_base": 134217728
+        }
+      },
+      "g474-cube-freertos": {
+        "board": "nucleo-g474re",
+        "files": {
+          "app.bin": "5728a17ef9dc1e1856b63050e08d6bfd2247df5310d90b8947246764ca33931f",
+          "app.elf": "32af475b66062d3181b516e470888f7a5b06cbd25618f49f27cd50e28efebf1a",
+          "app.hex": "c84e21858801f9a1df84980d4f38dfc194255669306157544b195fe1b92f257d",
+          "link.map": "80bc81962538ca62473a8c39f87f6c6ee491249f8ab6e0c2829b1dba46a661f4",
+          "platform.lock": "73d54b0a15bd1b15f9e99852b341dd8b3819f34466d0d5aa64a630f9b9b0c64b",
+          "resources.json": "ef8f8b40879fa000f7808ee4835ddad4cee4f363941ef0d74a22be10874e461d"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-nucleo-g474re",
+          "passed": true,
+          "scope": "nucleo-g474re reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 4
+          },
+          "vector_base": 134217728
+        },
+        "part": "stm32g474ret6",
+        "revision": "contract-v1",
+        "runtime": "freertos",
+        "sdk": "stm32cube-g4@1.6.3",
+        "sdk_sha256": "39aa57c1dc0242bd24feaa508ecaf012f4216ceb5b8c746bc0544b9798681ac6",
+        "usage": {
+          "flash_bytes": 7434,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 3768,
+          "vector_base": 134217728
+        }
+      },
+      "h743-cube": {
+        "board": "stm32h743zi-ref",
+        "files": {
+          "app.bin": "b09158035e90767ac820f793017cc97f5b8ab749b40dc493f8e03697f532a3db",
+          "app.elf": "502e915ce86de77b0a5cb3e4af7eaf2258082695e3f2714a62be634c55fde6a9",
+          "app.hex": "c62ad384d99e60a8b5d0c41939027a798b51747de927fa0a607d5b033ce35a58",
+          "link.map": "714757b21a2a305ba3fac40b9179770d2295b2bf4d314441a46fc9a31d759959",
+          "platform.lock": "d09e4fbcbe3b2dd71216a521ba04d07021c7f64ac07dff5b41eff00aeaff095d",
+          "resources.json": "e45d49f4c810c76b7f9986f5d553d23de13580f7f086e5755f5a0b3e074b0570"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-stm32h743zi-ref",
+          "passed": true,
+          "scope": "stm32h743zi-ref reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 42
+          },
+          "vector_base": 134217728
+        },
+        "part": "stm32h743zit6",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-h7@1.13.1",
+        "sdk_sha256": "0b1adc05f9d03dcc8017a48baaad225f156eebc9f6f944205ad650e2b5e87d14",
+        "usage": {
+          "flash_bytes": 3340,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 96,
+          "vector_base": 134217728
+        }
+      },
+      "h743-cube-freertos": {
+        "board": "stm32h743zi-ref",
+        "files": {
+          "app.bin": "9c0706c9d0ef47302dfc13c997a238897858854724a485cf88953d4a6e4d0719",
+          "app.elf": "6082b27ff9f9b1caf7eb198272172218f6d635d64367c33beff3065857940106",
+          "app.hex": "52b3dd0689861b9b475725f812ab3f214c48bf3ee82f1f7d5694368573ce8f2a",
+          "link.map": "27c7bbcfc31b4367bece1a3c9c56bc474d471e76e3bd0b75715c564ea742fe0e",
+          "platform.lock": "26054bbee7063a0b090ac8d4aa9067acd48f6c53a329d1110f2d8c23c173ed3f",
+          "resources.json": "1649d1d06825804af0b0e276263a5aa67f7906c1f26d6bd675ccca3e1684180a"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-stm32h743zi-ref",
+          "passed": true,
+          "scope": "stm32h743zi-ref reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 4
+          },
+          "vector_base": 134217728
+        },
+        "part": "stm32h743zit6",
+        "revision": "contract-v1",
+        "runtime": "freertos",
+        "sdk": "stm32cube-h7@1.13.1",
+        "sdk_sha256": "0b1adc05f9d03dcc8017a48baaad225f156eebc9f6f944205ad650e2b5e87d14",
+        "usage": {
+          "flash_bytes": 8114,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 3772,
+          "vector_base": 134217728
+        }
+      },
+      "offset": {
+        "board": "nucleo-g474re",
+        "files": {
+          "app.bin": "2fbb0036400089f0d2757318df4b5d53ba5d5e7461c950ed3710aad0f45db46d",
+          "app.elf": "cd184b9dc88a91dc2c528e46342370a0566e93bd8518cf1362bacdfb5b544d39",
+          "app.hex": "9321b46d72a92c0b413e3dba185e80926c4d6a9ebb933505e04783533c2c4282",
+          "link.map": "b82c9ac9f59eee7067fccb981c0a27acf62d568f8cacd9e59c2f0583d7d3417c",
+          "platform.lock": "48018e1d184e5c6b61f090d3696b2b890a952609f8fe2dbb0451a7bb17ce027c",
+          "resources.json": "f94503a17a5da7544fbf128a671166dd00b79809bd82214bf5fefa99f25b11ac"
+        },
+        "identical_members": 10,
+        "level": "MODEL_VERIFIED",
+        "observation": {
+          "executor": "Renode v1.17.1",
+          "exit_code": 0,
+          "level": "model",
+          "model": "renode-nucleo-g474re",
+          "passed": true,
+          "scope": "nucleo-g474re reset clock, CPU and RAM",
+          "symbols": {
+            "xp_result": 42
+          },
+          "vector_base": 134250496
+        },
+        "part": "stm32g474ret6",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-g4@1.6.3",
+        "sdk_sha256": "39aa57c1dc0242bd24feaa508ecaf012f4216ceb5b8c746bc0544b9798681ac6",
+        "usage": {
+          "flash_bytes": 2200,
+          "heap_reservation_bytes": 256,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 336,
+          "vector_base": 134250496
+        }
+      },
+      "u575-cube": {
+        "board": "stm32u575zi-ref",
+        "files": {
+          "app.bin": "05809d41521376e9273bdf66fae08dc06fd9b63b3a77dbe7b4dc40d811bb817e",
+          "app.elf": "6b6b39cb7af10da770dcc65212916db9764dbd3dfa0ad2e6f1a663bd853ad55b",
+          "app.hex": "36e059a7f9f8499078f6565125c8553bd221b225865a05010759ca5bf3b42d98",
+          "link.map": "2bea69ce75882663102d8bcb831e56b2713ee4be519db0614bde51ad1747a978",
+          "platform.lock": "6390ec803348910622f132bb495313b71a896ea03fe9309972c5ff75a71c6436",
+          "resources.json": "ada8209b22422c4b4f3ad329a75a7f0141310eadaa5cb3915c3a8085060f24a7"
+        },
+        "identical_members": 9,
+        "level": "BUILD_VERIFIED",
+        "observation": null,
+        "part": "stm32u575zit6q",
+        "revision": "contract-v1",
+        "runtime": "bare",
+        "sdk": "stm32cube-u5@1.9.0",
+        "sdk_sha256": "0ebb6215d0ebacad7637a726eb9ef5825f3413c57acce92642f2a4308e5d050d",
+        "usage": {
+          "flash_bytes": 3336,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 80,
+          "vector_base": 134217728
+        }
+      },
+      "u575-cube-freertos": {
+        "board": "stm32u575zi-ref",
+        "files": {
+          "app.bin": "7965f3185762e19fa6b2236f3b1faa1efb5dd92057c787d462cf57755b083cc5",
+          "app.elf": "5ef084e204015c6e820004250f30ed1b63f27d1690c06b630ce4f398a525e24a",
+          "app.hex": "9c4615e8251d7f2c3dc24dfe0a34fd2478082f2b0409423b8af1bf823d4ef382",
+          "link.map": "75c6f06abc1b41b459ae0cccaa4406e332f787327d47ed49d40b95b17a609d29",
+          "platform.lock": "161311fbcad1d9bf58a43c9bf04b3e0b4ed0407679386c7c1d9b1a1604e94cd2",
+          "resources.json": "11f69036adc0be4f5a09f48c99234d9fe5654ba6a27c66002d82c8f7f5a8a042"
+        },
+        "identical_members": 9,
+        "level": "BUILD_VERIFIED",
+        "observation": null,
+        "part": "stm32u575zit6q",
+        "revision": "contract-v1",
+        "runtime": "freertos",
+        "sdk": "stm32cube-u5@1.9.0",
+        "sdk_sha256": "0ebb6215d0ebacad7637a726eb9ef5825f3413c57acce92642f2a4308e5d050d",
+        "usage": {
+          "flash_bytes": 7889,
+          "heap_reservation_bytes": 0,
+          "stack_reservation_bytes": 2048,
+          "static_ram_bytes": 3768,
+          "vector_base": 134217728
+        }
+      }
+    },
+    "commit": "0e74dac15d28328b04688eb8237dbf7559fc3b27",
+    "matrix_members": 124,
+    "platform_files": 549,
+    "robot": {
+      "baddigest": {
+        "status": 1,
+        "stderr": "ERROR: archive digest mismatch\n"
+      },
+      "badpayload": {
+        "status": 1,
+        "stderr": "ERROR: image member digest mismatch: app.bin\n"
+      },
+      "images": {
+        "chassis-app": {
+          "elf": "406a8190af7c306e254f37368822c4c64a810d2b029389754d585edd2c65cb9a",
+          "level": "model",
+          "model": "renode-stm32h743zi-ref",
+          "observations": {
+            "node_heartbeat": 3,
+            "node_observation": 512
+          },
+          "scope": "stm32h743zi-ref reset clock, CPU and RAM",
+          "test_sha256": "7f229d6caa7c83b0a82dc8cea3a377bd6bb4e8f4d681af008f190a766ad1fab3"
+        },
+        "gateway-app": {
+          "elf": "820694b840d45a03cc745938fcb4aa2c6a890fa08401c75773dcee3ec6e0d061",
+          "level": "model",
+          "model": "esp32s3",
+          "observations": [
+            {
+              "console": "Gateway ready nodes=3 timeout=3000"
+            },
+            {
+              "case": "bad-empty-crc",
+              "echo": "",
+              "quiet_ms": 400
+            },
+            {
+              "case": "empty",
+              "echo": "7e00e1f07e"
+            },
+            {
+              "case": "escaped",
+              "echo": "7e027d5d7d5e43a07e"
+            },
+            {
+              "case": "bad-abc-crc",
+              "echo": "",
+              "quiet_ms": 400
+            },
+            {
+              "case": "abc",
+              "echo": "7e0361626382ca7e"
+            }
+          ],
+          "scope": "QEMU boot, flash and UART only. No RF, pin routing or physical board evidence.",
+          "test_sha256": "a2b03d71c4d7909fead5bebab790430be4b3c029e27f7e5542f3d5a33919ac98"
+        },
+        "left-app": {
+          "elf": "c4d0b9bf3c59dca5f4f5741c8b78b5e331e0f588966923cb48f22b77e176c460",
+          "level": "model",
+          "model": "renode-nucleo-g474re",
+          "observations": {
+            "node_heartbeat": 3,
+            "node_observation": 772
+          },
+          "scope": "nucleo-g474re reset clock, CPU and RAM",
+          "test_sha256": "ddb98579056b31270855bd90ff5f76f5d79a8befcba1c7043b63f043ae402ded"
+        },
+        "linux-app": {
+          "elf": "3bcc4eac5656857fd6fa16bc7d15f1bb743afa813dedd1a87952eacf48753e75",
+          "level": "host",
+          "model": null,
+          "observations": {
+            "kind": "process-exit"
+          },
+          "scope": null,
+          "test_sha256": "4f59cc2a549d10f64b2750eb92974e90ca48ac16119d0cc3bb94e7d20932b737"
+        },
+        "power-app": {
+          "elf": "09cfbbaf4bef8ced2e55b8602cc001a2de60555424e7f481f5c14dffc30efc1d",
+          "level": "model",
+          "model": "renode-stm32g071rb-ref",
+          "observations": {
+            "node_heartbeat": 3,
+            "node_observation": 256
+          },
+          "scope": "stm32g071rb-ref reset clock, CPU and RAM",
+          "test_sha256": "3c862e392463bff6be26e6688a9d5bafc652decfb53f44b17124b29fa688f0a7"
+        },
+        "right-app": {
+          "elf": "4218522d3c3e3bca4957bbdd225c6af5dd91dfc5b4f6e6d52e3f429614f557a3",
+          "level": "model",
+          "model": "renode-nucleo-g474re",
+          "observations": {
+            "node_heartbeat": 3,
+            "node_observation": 1028
+          },
+          "scope": "nucleo-g474re reset clock, CPU and RAM",
+          "test_sha256": "15c681e52796becf8e7cc03561a110c62d205f30b9ef7f6fc49bf6d0a7c1dda2"
+        }
+      },
+      "members": 73,
+      "restored": {
+        "status": 0,
+        "stderr": ""
+      },
+      "sha256": "1ef6eae69752361168911accedab2a9bca1506e49167083047f56d52eaf1359b"
+    },
+    "tree": "54aca5482d96342c4e62ef086964102ebbe157bb",
+    "wheel_code_data_files": 659,
+    "wheel_metadata_only": [
+      "host/packaging/README.md",
+      "host/packaging/files.txt",
+      "host/packaging/sdk-README.md"
+    ]
+  },
+  "production": "NOT_EVALUATED",
+  "public_distribution": "BLOCKED",
+  "role": "Independent QA",
+  "schema": 1,
+  "scope": "阶段预验与差异复验，尚无冻结版全套 QA 结论。与实现、独立审查和发行决定分离。",
+  "scripts": [
+    {
+      "evidence": "qa-0e74/audit.py",
+      "sha256": "31bf792e6cd6797beba50afd07412cfb671294e812d2248471c34ddd6ebb7fd9"
+    },
+    {
+      "evidence": "qa-0e74/bootstrap.sh",
+      "sha256": "c81a0039e6e6edb8f2cd84d30f530acde2425fb406452ecc8aaf7549f1c3680f"
+    },
+    {
+      "evidence": "qa-0e74/cold.sh",
+      "sha256": "8c3a0fed1b07d4253a33d74e6f73b57ed553fc8f0e795bd63d71aff550d5a85b"
+    },
+    {
+      "evidence": "qa-0e74/differential.py",
+      "sha256": "cfc26e8f558065aa96db09bd9f5a2c519e67cc052b45248b163fabab82647a2a"
+    },
+    {
+      "evidence": "qa-0e74/locked.sh",
+      "sha256": "03a5ad661691a140155f388e1121193ed34334e45216637cce69fe15dc47b0e1"
+    },
+    {
+      "evidence": "qa-0e74/matrix.sh",
+      "sha256": "fe6503b329e8977413768cd4f030168b551f7f52ebd8566e94dfbf57d1203e15"
+    },
+    {
+      "evidence": "qa-0e74/misbind.py",
+      "sha256": "3f215bb48f92c2fdfb2cc1c723c0b605899d78b1638450c4feba25c5061d71a4"
+    },
+    {
+      "evidence": "qa-0e74/native.sh",
+      "sha256": "6e05bcc5a6a78710f6e300e569cd7e5029bf156b544f66f96c17479d5a931685"
+    },
+    {
+      "evidence": "qa-0e74/neg.py",
+      "sha256": "34ef46dfc78f2d84c1ed3ee471f31f9afb866687a0706510dbf16bb5cd0147b3"
+    },
+    {
+      "evidence": "qa-0e74/report.py",
+      "sha256": "1d46088debe7d19cf584cabc329717ce9eeccf24acad3603d526f6f50e72036e"
+    },
+    {
+      "evidence": "qa-0e74/second.sh",
+      "sha256": "1468f4ddd60fcd76325bc4cda663cde5ec8260db9d7bdbd611c4f2b9a27ed12d"
+    },
+    {
+      "evidence": "qa-172b/differential.py",
+      "sha256": "cfc26e8f558065aa96db09bd9f5a2c519e67cc052b45248b163fabab82647a2a"
+    },
+    {
+      "evidence": "qa-172b/identity.py",
+      "sha256": "960b9cd3c4a1b8e5b5cc496c9d3076b48762b0de0dd08a1889f829959b47e098"
+    },
+    {
+      "evidence": "qa-172b/identity2.py",
+      "sha256": "acc10bfab28c88bca9cc86260cd40e46ab353292202d571a1848c6327f03c489"
+    },
+    {
+      "evidence": "qa-172b/misbind.py",
+      "sha256": "3f215bb48f92c2fdfb2cc1c723c0b605899d78b1638450c4feba25c5061d71a4"
+    },
+    {
+      "evidence": "qa-172b/neg.py",
+      "sha256": "34ef46dfc78f2d84c1ed3ee471f31f9afb866687a0706510dbf16bb5cd0147b3"
+    },
+    {
+      "evidence": "qa-172b/setup.sh",
+      "sha256": "2b846e4801c263b4114dce0bc084ec2422786766cd9c4cb8731fa78b519d1562"
+    }
+  ],
+  "session": "/root/qa",
+  "stage_verdict": "首次验收失败，后续定向复验通过 4 项 P1，开放一项 P3 诊断问题。",
+  "unverified": [
+    "正式冻结修订全量复跑、资产清单、SBOM、托管发行环境及两次完整产品重构尚未在本轮执行。",
+    "未评价硬件、链路电气时序、Cache 一致性、DMA 控制器真实传输、物理关断、实板升级、生产资格、外部分发权利或功能安全。",
+    "探针命令只产生软件计划，未读取调试器或物理硬件。"
+  ],
+  "version": "0.7.0"
+}

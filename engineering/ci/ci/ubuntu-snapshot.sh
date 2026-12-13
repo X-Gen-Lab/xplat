@@ -16,15 +16,25 @@ case "$profile" in
       packages+=(g++ cmake gdb pandoc graphviz clang-format-14 openssl python3-jsonschema)
     fi
     ;;
-  native)
+  native|native-zephyr)
     packages=(
       git ca-certificates curl gcc g++ libc6-dev make unzip xz-utils
       libbz2-1.0 libexpat1 libffi8 liblzma5 libreadline8t64 libsqlite3-0 libssl3t64 zlib1g
       libslirp0 libsdl2-2.0-0
     )
+    if [[ "$profile" == native-zephyr ]]; then
+        packages+=(gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev device-tree-compiler
+                   libicu74 libglib2.0-0t64 libfontconfig1)
+    fi
     ;;
   *) printf 'unknown Ubuntu toolchain profile %s\n' "$profile" >&2; exit 2 ;;
 esac
+
+# Share the package selection with hosted runners without changing their APT sources.
+if [[ "${2:-}" == --print-packages ]]; then
+  printf '%s\n' "${packages[@]}"
+  exit 0
+fi
 
 export DEBIAN_FRONTEND=noninteractive
 

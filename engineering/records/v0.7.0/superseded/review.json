@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "7c97744c3159b8302c019c47343f32ca486c8c2f",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_review",
+      "command": "git diff --stat b0ef8a2 HEAD && python3 engineering/governance/governance.py status && bash engineering/ci/check.sh",
+      "observed": "独立冷检出对照基线 306 个变更文件，复核主机解析、启动、SDK、调度及产品边界。Ubuntu 24.04 独立全检 511、7、62 项均通过，架构检查覆盖 1455 个跟踪文件和 108 个 Host 模块，检出保持干净。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "sdk_review",
+      "command": "XPLAT_SDK_HOME=$LAB/review-registry-7c97744 python3 xplat.py sdk install stm32cube-g4@1.6.3 --offline --cache ../cache && bash ../review-repair-7c97744.sh && ../run-tools python3 xplat.py sdk verify esp-idf@5.5.6 && ../run-tools python3 xplat.py sdk verify esp-idf@5.4.2",
+      "observed": "独立引入 G4 SDK，修改私有 GPIO 源后 verify 退出非零，离线 repair 恢复。核对归档来源与版本，实测 ESP-IDF 5.5.6 和 5.4.2 的环境校验，另实建 Zephyr 4.2.0 STM32 并运行 native。S3 执行证据来自两侧成品。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "cube_review",
+      "command": "python3 engineering/ci/ci/replay-cube-project.py && python3 ../review-halownership.py && python3 xplat.py build --project examples/native/zephyr-stm32/project.json --out-dir ../review-zephyr-7c97744",
+      "observed": "独立编译官方启动、HAL、LL 与 C++。Cube 外部 CMake 消费通过，ELF、编译清单、MAP、锁输入和芯片变更均拒绝。异主 IRQ 和 HAL 时基强符号拒绝。独立 Zephyr STM32 构建与 verify 成功。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "hardware_review",
+      "command": "python3 ../review-owners.py && python3 ../review-cross-7c97744.py && bash engineering/ci/check.sh",
+      "observed": "独立负向测试拒绝异主 ADC 触发、串口 DMA 和无 ADC 触发。全检覆盖引脚、IRQ、时钟、定时器及域冲突。核对主侧 6 个离线工作组，硬件导入差异均为空，设备和 SDK 身份与独立矩阵一致。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "memory_review",
+      "command": "python3 ../review-h7.py && python3 ../review-cross-7c97744.py && bash engineering/ci/check.sh",
+      "observed": "H743 实际 DMA1 访问 DTCM 被拒，SRAM1 0x30000000 构建与模型执行通过。G474 偏移向量 0x08008000 与 H743 分离 RAM 模型通过。全检覆盖物理别名、镜像重叠、栈堆、缓存和构造。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "runtime_review",
+      "command": "../run-tools python3 tests/device/cortex/run.py && python3 ../review-owners.py && python3 ../review-halownership.py && ../run-tools python3 ../review-kernel-7c97744.py",
+      "observed": "QEMU 观察五组 SCHEDULED。M0+ 仅使用 microbit 的 M0 兼容指令，M33 仅验证安全地址别名。G4 内核 IRQ 优先级 5 接受、4 拒绝，异主 HAL 时基拒绝。六系列裸机与 FreeRTOS 链接、协作执行和静态失败路径回归通过。另在 M4 注入静态任务与定时器创建失败，各自返回 -1，不复用半初始化调度器。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "device_review",
+      "command": "python3 ../review-serial.py && python3 ../review-cross-7c97744.py && bash engineering/ci/check.sh",
+      "observed": "独立链接六系列 USART2，复核通用设备生命周期和失败分支。主侧 G4 设备模型独立核验串口 6 步、总线 8 步、时钟与电源等 5 步，涵盖 RTC 和看门狗的参数与状态。物理外设电气行为不在此结论内。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "control_review",
+      "command": "python3 ../review-product-stage.py && python3 ../review-endpoint.py && python3 ../review-cross-7c97744.py",
+      "observed": "独立联合生产 motor、endpoint、loop、桥及协议，BREAK 和 DMA 故障锁停，经重连并重新 ARM 和 DRIVE 恢复，失联禁能。左右暂存各 212992 字节。G4 模型核对电机拒绝位图 63、FDCAN 与 Flash 各 3 步，另有 Host 双轴与 Flash 回归。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "family_review",
+      "command": "python3 engineering/ci/stm32_matrix.py --models --out ../review-matrix-7c97744 && python3 ../review-cross-7c97744.py",
+      "observed": "独立 14 组真实 GNU Arm 构建。G071、G474、H743 含偏移与分离 RAM 共 8 组模型运行，F103、F407、U575 共 6 组仅构建。核验每组 ELF、MAP、BIN、HEX、锁和资源摘要，14 组 ELF、BIN、HEX 与主侧逐字节相同。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "tools_review",
+      "command": "python3 engineering/ci/gnu_incremental.py --report ../review-incremental-7c97744.json && python3 ../review-station-7c97744.py",
+      "observed": "独立冷编 17 单元，热编命中 17，损坏与单文件变更分别重编 1，恢复后 ELF 匹配。全检拒绝陈旧输入和探针错配。独立核对主侧 35 份操作计划及绑定文件、6 份 OpenOCD 脚本解析日志和 GDB 命中 main 日志，未操作探针。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "product_review",
+      "command": "python3 ../review-bridge.py && python3 ../review-endpoint.py && PYTHONPATH=$PWD:$PYTHONPATH python3 ../review-impact.py && python3 ../review-assets-7c97744.py",
+      "observed": "主侧与 QA 分别实建六节点。我独立比对两个归档、6 个节点的 ELF 与测试结果，Linux 为 Host，S3 和 4 个 STM32 为模型。独立回放四份 UFI 验签及损坏拒绝。另实测上下行、重连与故障隔离，核验全量 6 组与 F407 变更 1 组。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "review_review",
+      "command": "python3 ../review-owners.py && python3 ../review-h7.py && python3 ../review-product-stage.py && python3 ../review-halownership.py && python3 ../review-endpoint.py && bash engineering/ci/check.sh",
+      "observed": "复核前序独立记录 R01 至 R10，并在本次冻结重新检查分发、资源、内存、HAL、设备、影响选择及产品，均通过。核对任务缺陷表 15 项关闭，未发现未处置的 P0、P1 或 P2。前序审查记录只用作历史索引。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "qualification_review",
+      "command": "bash ../review-consumer-7c97744.sh && python3 ../review-cross-7c97744.py && python3 ../review-assets-7c97744.py",
+      "observed": "独立离线安装 wheel 与外移平台包，仓外执行 Host 和源码工程，独立 C SDK 测试与安装库消费通过。核对六系列、两个产品、两侧 13 个文件完全相同。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    },
+    {
+      "criterion": "candidate_review",
+      "command": "python3 ../review-assets-7c97744.py && sha256sum ../rc-A/SHA256SUMS ../rc-B/SHA256SUMS",
+      "observed": "同一冻结修订，QA 已直接确认前 13 项通过。源码归档与 git archive 一致，双侧 13 文件逐字节相同。独立核验 wheel、sdist、平台、SDK、文档、发行说明、产品、归因、清单和 SPDX 68 包及 88 关系。两侧 SHA256SUMS 哈希均 fe7f8dc13aaacebf59426e52f1bb41d9c87303537d0a221a6efbd869f146eac8。限内部工程候选。",
+      "evidence": "engineering/records/v0.7.0/review.json",
+      "sha256": "40110f0a51b6aeb8708c8403cab246d79de2ddc5c7911ad097a5553b0d4375fe"
+    }
+  ]
+}

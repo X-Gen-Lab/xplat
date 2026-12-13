@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "runtime.cortex-rtos",
+  "version": "1.0.0",
+  "sources": ["src/periodic.c", "src/tick.c"],
+  "headers": ["include/xp_cortex_config.h"],
+  "dependencies": ["contract.periodic"],
+  "requires": {},
+  "provides": {"execution.periodic": 1},
+  "hardware_claims": [
+    {"resource": "irq.SVCALL"},
+    {"resource": "irq.PENDSV"},
+    {"resource": "irq.SYSTICK"},
+    {"resource": "timer.SYSTICK"}
+  ],
+  "uses": ["threads"]
+}

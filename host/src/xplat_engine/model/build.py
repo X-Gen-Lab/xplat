@@ -45,6 +45,17 @@ def input_path(key, roots):
     return resolved
 
 
+def build_roots(plan, roots):
+    """Rebind a source SDK by its signed-off installation identity, never an absolute IR path."""
+    spec = plan["build"].get("source_sdk")
+    if spec is None:
+        return roots
+    from xplat_engine.model.native_sdk import source_sdk
+    directory, identity = source_sdk(spec["id"], roots["platform"])
+    require(spec["schema"] == 1 and spec["identity"] == identity, "source SDK installation drift")
+    return dict(roots, sdk=directory.resolve())
+
+
 def verify_input_digests(inputs, roots, *, staged=False):
     scope = "staged lock input" if staged else "lock input"
     for key, expected in inputs.items():

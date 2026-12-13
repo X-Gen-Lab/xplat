@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "role": "release",
+  "actor": "release-manager",
+  "source_revision": "de42a1116df64e55df4c4a42145bc800c9f34788",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "review",
+      "command": "python3 -B engineering/governance/governance.py internal-candidate --revision de42a1116df64e55df4c4a42145bc800c9f34788 && git show de42a1116df64e55df4c4a42145bc800c9f34788:engineering/records/governance/v0.7.0/review.json | sha256sum",
+      "observed": "审查 14/14 项均绑定软件提交 38c38575a889204ca540d8b5ede2cc67cc2ae07e，独立索引 404/404 项摘要一致。R 仅新增两份原始收据，受审树未漂移。独立恢复站验证 20 次错误输入被拒及 5 次恢复。内部软件候选通过，保留根目录说明链接的 P3 限制。",
+      "evidence": "engineering/records/governance/v0.7.0/review.json",
+      "sha256": "97331eaa87f018963952e42129fad32904e533cac07870c20b528101846452b2"
+    },
+    {
+      "criterion": "qa",
+      "command": "python3 -B engineering/governance/governance.py internal-candidate --revision de42a1116df64e55df4c4a42145bc800c9f34788 && git show de42a1116df64e55df4c4a42145bc800c9f34788:engineering/records/governance/v0.7.0/qa.json | sha256sum",
+      "observed": "QA 14/14 项绑定同一软件提交，独立索引 1096/1096 项摘要一致。原站和离线恢复站各双冷，四组 13 件逐字节一致，SHA256SUMS 摘要 feb056d4be025aa38611d876edb9ad7a57691d637a73b336b4667a47b3008157。保留 ESP32 首轮看门狗失败及 P2 复验条件，干净重跑 10/10 通过。仅接收内部软件，实物 HIL、生产及公开分发仍阻塞。",
+      "evidence": "engineering/records/governance/v0.7.0/qa.json",
+      "sha256": "dd55cd2d9a6ffe58df603e252303dd0159e7e5f35a3eeaf5ab30a9e5260c6d34"
+    }
+  ]
+}

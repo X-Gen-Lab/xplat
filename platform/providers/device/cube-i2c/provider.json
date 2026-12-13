@@ -1,0 +1,41 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "cube.i2c",
+  "version": "1.0.0",
+  "sources": [
+    "src/i2c.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.i2c"
+  ],
+  "requires": {},
+  "provides": {
+    "device.i2c": 1
+  },
+  "uses": [],
+  "source_sdk": {
+    "adapter": "stm32cube",
+    "modules": {
+      "hal": [
+        "i2c"
+      ]
+    }
+  },
+  "hardware_claims": [
+    {
+      "resource": "i2c.I2C1"
+    },
+    {
+      "resource": "gpio.PB8"
+    },
+    {
+      "resource": "gpio.PB9"
+    },
+    {
+      "resource": "clock.apb1",
+      "frequency_hz": 16000000
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "issue": "QA-05",
+  "role": "qa",
+  "session": "/root/qa",
+  "source_revision": "e1293d76fc93045ab1427da426e3a8fffebdd4da",
+  "prior_revision": "172b80f0e0567e73002094a294a9f240175c7c0d",
+  "criterion": "tools_qa",
+  "command": "cd $LAB/qa-v07-3 && ../run-engine unshare -n bash ../qa-e129/setup.sh",
+  "environment": "WSL Ubuntu 22.04 x86_64, Python 3.12.12, release-python.txt, arm-none-eabi-gcc 10.3.1, stm32cube-g4@1.6.3",
+  "scope": "离线安装新 wheel、移除内置资料、外置平台包及独立仓外消费，仅读验证。",
+  "baseline": {
+    "evidence": "qa-172b/identity2/missing-abi-digest.json",
+    "sha256": "8cdb00263e359ec456ebe706a10386d6a3aeb2f9bc5e948bd6cbea1af1cf1cda"
+  },
+  "artifacts": [
+    {
+      "evidence": "qa-e129/pack/xplat-platform-0.7.0.tar.gz",
+      "sha256": "7bfc1e689c8c91e889caeaebb9b28b720379c100edc04c10cbed2babb2a387bb"
+    },
+    {
+      "evidence": "qa-e129/pack/xplat_engine-0.7.0-py3-none-any.whl",
+      "sha256": "e0d51496f6132f79908f37260607530858b5c1d133cc8b6af405d8008c6eb8eb"
+    },
+    {
+      "evidence": "qa-e129/pack/xplat_engine-0.7.0.tar.gz",
+      "sha256": "d05301c0cb553ba99fbe59081c62cd782a7d0afbeefefef75dfae0be5201eae9"
+    }
+  ],
+  "scripts": [
+    {
+      "evidence": "qa-e129/setup.sh",
+      "sha256": "8014732f316c590539da49689b7d8ae1bf1dff50e685856ff3c9571d516527a9"
+    },
+    {
+      "evidence": "qa-e129/qa05.py",
+      "sha256": "6cb9a888764c5e600743054344421019c4dcce1d8aad914354d6e3986010aa20"
+    }
+  ],
+  "cases": [
+    {
+      "input": "valid",
+      "command": "xplat resolve --project project.json",
+      "catalog_sha256": "27e523091ea5b97df7f378d0e508fcaa89fc030cf046c1b64883ecdec45a74b9",
+      "status": 0,
+      "diagnostic": "",
+      "stdout_sha256": "7b1196efd107fb23aff680a838754fb8c42fb21f9c9c839230e7cea7160f06b6"
+    },
+    {
+      "input": "missing-abi",
+      "command": "xplat resolve --project project.json",
+      "catalog_sha256": "911b269acc91e56898672620e75d71c02e694ca9078fb95c8aa60550b804a8cd",
+      "status": 1,
+      "diagnostic": "ERROR: stm32g474ret6: missing ABI or probe review digest",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "missing-probe",
+      "command": "xplat resolve --project project.json",
+      "catalog_sha256": "f278fabfe4aa0ca22ac31cc84bd50abec8303641d0b47195d022de1ae80e5041",
+      "status": 1,
+      "diagnostic": "ERROR: stm32g474ret6: missing ABI or probe review digest",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "invalid-type",
+      "command": "xplat resolve --project project.json",
+      "catalog_sha256": "a5598a88695a2e92aa04d15612fe60f1f212e629969fb6ee3beacb9274eeb857",
+      "status": 1,
+      "diagnostic": "ERROR: stm32g474ret6: missing ABI or probe review digest",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "bad-schema",
+      "command": "xplat resolve --project project.json",
+      "catalog_sha256": "49e884e1a48f0d660fecfa2560f46d2682425ae7fe5eb38425bce17adc646dd2",
+      "status": 1,
+      "diagnostic": "ERROR: platform/hardware/stm32-packs.json: invalid package review schema",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "restored",
+      "command": "xplat resolve --project project.json",
+      "catalog_sha256": "27e523091ea5b97df7f378d0e508fcaa89fc030cf046c1b64883ecdec45a74b9",
+      "status": 0,
+      "diagnostic": "",
+      "stdout_sha256": "7b1196efd107fb23aff680a838754fb8c42fb21f9c9c839230e7cea7160f06b6"
+    }
+  ],
+  "outcome": "PASS",
+  "observed": "删除 abi_sha256、probe_sha256、写入错误类型或布尔 schema 均返回 1 且输出清晰诊断，无 Python 堆栈。恢复原始字节后 g474-cube 再解析与基线逐字节相同。"
+}

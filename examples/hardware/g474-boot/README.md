@@ -1,5 +1,16 @@
 # STM32G474 独立 Boot/App 开发交付
 
+## 当前开发交接
+
+本目录的历史表格记录原始测试批次。旧版应用 ELF 的首个装载段覆盖 512 字节 UFI 头，仅供历史回放。当前入口为每次开发构建生成独立的测试材料，保留包内 UFI 与 ELF 的同批校验。分区由 update-layouts.json 决定，加载器只写明示的初始化字节，保留 mailbox。运行下列命令生成并核实同批交接包。
+
+```sh
+python3 examples/hardware/g474-boot/build.py --out build/g474-current
+python3 examples/hardware/g474-boot/package.py --products build/g474-current/products --output build/g474-current/kit.zip
+```
+
+省略 `--products` 时会重新构建。不同开发密钥批次不能混用。软件模型只覆盖启动、协议和更新状态机，未核实实板写入。
+
 本工程为 **NUCLEO-G474RE / STM32G474RET6 / g474-copy-v1** 构建独立 Boot、应用和恢复应用。交付的两个 UFI1 均使用本次生成的测试身份；用开发板参考料号和工程修订号 1 选择目标。Boot 使用单槽执行加暂存复制，支持 UART 维护。实体板修订、现场参数和生产签名公钥另行冻结。当前物理 HIL 状态为 `not_executed`。
 
 ## 交付文件与进入条件

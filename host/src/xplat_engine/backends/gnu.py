@@ -11,6 +11,7 @@ import tempfile
 from xplat_engine.backends.inputs import check_symbol_dependencies, compiler_inputs
 from xplat_engine.infrastructure.files import file_hash, require, sha
 from xplat_engine.backends.gnu_driver import trace_driver
+from xplat_engine.backends.gnu_cache import ObjectCache
 from xplat_engine.infrastructure.tool_inputs import ToolFiles
 from xplat_engine.infrastructure.toolchain import (
     allocated_elf_sections,
@@ -162,8 +163,20 @@ def dependency_names(file):
             for token in re.findall(r"(?:\\.|[^\s\\])+", body)]
 
 
-def compile_command(gcc, flags, index):
-    return [gcc, *flags, "-save-temps=obj", f"-Wa,--MD,obj/{index}.as.d", "-c", f"obj/{index}.i", "-o", f"obj/{index}.o"]
+def unit_options(source, flags, index, abi):
+    """Use the same language, intermediate and driver phases at freeze and execution."""
+    suffix = Path(source).suffix
+    if suffix == ".s":
+        return list(abi), source, [("as",)]
+    if suffix in {".cpp", ".cc", ".cxx"}:
+        cpp = [flag for flag in flags if not flag.startswith("-std=")]
+        return [*cpp, "-std=c++17", "-fno-exceptions", "-fno-rtti"], f"obj/{index}.ii", [("cc1plus",), ("as",)]
+    require(suffix == ".c", f"unsupported GNU translation unit: {source}")
+    return flags, f"obj/{index}.i", [("cc1",), ("as",)]
+
+
+def compile_command(gcc, flags, index, intermediate):
+    return [gcc, *flags, "-save-temps=obj", f"-Wa,--MD,obj/{index}.as.d", "-c", intermediate, "-o", f"obj/{index}.o"]
 
 
 def board_link_flags(plan):
@@ -171,6 +184,8 @@ def board_link_flags(plan):
     flags = ["-Wl,-Map,image/link.map"]
     if linker is not None:
         flags.extend(["-L" + str(Path(linker).parent), "-T" + linker])
+    if "layout" in plan["build"]:
+        flags.append("-Wl,--wrap=SystemInit,--wrap=main")
     return flags
 
 
@@ -195,10 +210,24 @@ def prepare(plan, stage, tools, env):
     macros = subprocess.check_output([gcc, *flags, "-dM", "-E", "-x", "c", "-"],
                                      input=b"", env=env, cwd=stage)
     headers["decisions/gnu-macros"] = sha(b"\n".join(sorted(macros.splitlines())))
+    systems = {"c": system}
     for index, source in enumerate(sources):
+        options, intermediate, phases = unit_options(source, flags, index, config["abi"])
+        if not source.endswith(".s"):
+            (stage / intermediate).touch()
+        command = compile_command(gcc, options, index, intermediate)
+        decision, _ = trace_driver(command, stage, env, tools["observed"], phases)
+        headers["driver/" + source] = decision
+        if source.endswith(".s"):
+            headers["translation/" + source] = file_hash(stage / source)
+            continue
+        language = "c++" if intermediate.endswith(".ii") else "c"
+        if language not in systems:
+            systems[language] = system_includes(gcc, options, env, stage, language=language)
+        system = systems[language]
         dep = Path("obj") / f"{index}.d"
-        argv = [gcc, *flags, *includes, "-E", "-fno-canonical-system-headers", "-MD", "-MT", "unit", "-MF", dep,
-                source, "-o", f"obj/{index}.i"]
+        argv = [gcc, *options, *includes, "-E", "-fno-canonical-system-headers", "-MD", "-MT", "unit", "-MF", dep,
+                source, "-o", intermediate]
         subprocess.run(argv, cwd=stage, env=env, check=True)
         for name in dependency_names(stage / dep):
             # Keep the system-exported spelling for sysroots that symlink individual headers.
@@ -208,16 +237,13 @@ def prepare(plan, stage, tools, env):
                 continue
             for number, base in enumerate(system):
                 if exported.is_relative_to(base):
-                    key = f"system/{number}/{exported.relative_to(base).as_posix()}"
+                    key = f"system/{language}/{number}/{exported.relative_to(base).as_posix()}"
                     if key not in headers:
                         headers[key] = file_hash(path)
                     break
             else:
                 raise ValueError(f"undeclared compiler input: {name} for {source}; check module dependencies")
-        headers["translation/" + source] = freeze_preprocessed(stage / f"obj/{index}.i", system)
-        command = compile_command(gcc, flags, index)
-        decision, _ = trace_driver(command, stage, env, tools["observed"], [("cc1",), ("as",)])
-        headers["driver/" + source] = decision
+        headers["translation/" + source] = freeze_preprocessed(stage / intermediate, system)
     objects = [f"obj/{index}.o" for index in range(len(sources))]
     # Older GCC drivers check that linker arguments exist even in print-only mode.
     for obj in objects:
@@ -235,15 +261,20 @@ def build(plan, stage, prepared, tools, env):
     output.mkdir()
     objects = {}
     support = {stage / key for key in plan["build"]["files"].values()}
+    cache = ObjectCache(plan, stage, decisions, tools["cache_identity"]) if "cache_identity" in tools else None
     for index, source in enumerate(plan["sources"]):
         obj = f"obj/{index}.o"
         dep = f"obj/{index}.as.d"
-        require(file_hash(stage / f"obj/{index}.i") == decisions["translation/" + source],
+        options, intermediate, phases = unit_options(source, flags, index, plan["build"]["config"]["abi"])
+        require(file_hash(stage / intermediate) == decisions["translation/" + source],
                 f"GNU preprocessed input changed: {source}")
-        command = compile_command(gcc, flags, index)
-        actual, _ = trace_driver(command, stage, env, tools["observed"], [("cc1",), ("as",)], execute=True)
+        command = compile_command(gcc, options, index, intermediate)
+        if cache and cache.restore(source, stage / obj):
+            objects[obj] = source
+            continue
+        actual, _ = trace_driver(command, stage, env, tools["observed"], phases, execute=True)
         require(actual == decisions["driver/" + source], f"GNU compiler driver command changed for {source}")
-        assembly = f"obj/{index}.s"
+        assembly = source if source.endswith(".s") else f"obj/{index}.s"
         names = dependency_names(stage / dep)
         require(assembly in names, f"missing GNU assembler input trace for {source}")
         for name in names:
@@ -251,8 +282,12 @@ def build(plan, stage, prepared, tools, env):
             if name in (assembly, Path(source).name):
                 continue
             require((stage / name).resolve() in support, f"undeclared GNU assembler input: {name}")
+        if cache:
+            cache.remember(source, stage / obj)
         objects[obj] = source
     check_symbol_dependencies(plan, object_symbols(tools["nm"], objects, stage, env))
+    if cache:
+        cache.check(objects, stage)
     used = link_inputs(gcc, config, stage, objects, board_link_flags(plan), "image/app.elf", env,
                        observed=tools["observed"], expected=decisions["decisions/gnu-link"])
     staged = {stage / name for name in (*objects, *plan["build"]["files"].values())}
@@ -266,9 +301,10 @@ def build(plan, stage, prepared, tools, env):
 
 
 def verify_inputs(plan, stage, prepared, tools, env):
-    _, decisions = prepared
+    flags, decisions = prepared
     for index, source in enumerate(plan["sources"]):
-        require(file_hash(stage / f"obj/{index}.i") == decisions["translation/" + source],
+        options, intermediate, phases = unit_options(source, flags, index, plan["build"]["config"]["abi"])
+        require(file_hash(stage / intermediate) == decisions["translation/" + source],
                 f"GNU preprocessed input changed: {source}")
     tools["observed"].verify()
 
@@ -461,7 +497,10 @@ def inspect(plan, image, tools, env):
             symbol = line.split()[-1].split("@")[0].removeprefix("__wrap_")
             if symbol in heap:
                 linked.add(symbol)
+    if "layout" in plan["build"]:
+        from xplat_engine.backends.cortex_image import check_image
+        totals.update(check_image(plan, image, sections, tools, env))
     return {"stack_reservation_bytes": None, **totals,
             "sections": sections, "accounting_ranges": accounting, "bank_charges": charges,
-            "heap_symbols": sorted(linked), "heap_reservation_bytes": None,
+            "heap_symbols": sorted(linked), "heap_reservation_bytes": totals.get("heap_reservation_bytes"),
             "stack_peak_bytes": None, "heap_peak_bytes": None}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "parts": {
+    "stm32f103rbt6": {
+      "device": "STM32F103RB",
+      "url": "https://www.keil.com/pack/Keil.STM32F1xx_DFP.2.4.1.pack",
+      "sha256": "807ea15da5b172b916bbc47b2b87f1e621240ad208d38e82a417a2ef8191e9d1",
+      "abi_sha256": "7bbf497b5e8a46587526f9414c145060ede23cda83a93c6bb1a3821fd6990f42",
+      "probe_sha256": "2f10111c7473ed19f2da89ea8e8003ae2bce683e9eb64205d63943d55315049a"
+    },
+    "stm32f407vgt6": {
+      "device": "STM32F407VG",
+      "url": "https://www.keil.com/pack/Keil.STM32F4xx_DFP.3.1.1.pack",
+      "sha256": "345231106fe697df24bbe9133aeeec1b0383d7891c4adf4f47bbb8b478e9f2f0",
+      "abi_sha256": "707e2e517c1c3d184ae311e3ab37e72f301e40c49107ab9c45333bfb5da76824",
+      "probe_sha256": "4458f13c5bc0c7edf14c7ca492ae7432a737cb57ba3a072a31989fb27e8bc48a"
+    },
+    "stm32g071rbt6": {
+      "device": "STM32G071RBTx",
+      "url": "https://www.keil.com/pack/Keil.STM32G0xx_DFP.2.1.0.pack",
+      "sha256": "3076c0f9a6a9a99f7a2325a2e519bed0ac3a3c1db3553748ceeb5b0676645889",
+      "reviewed_difference": {
+        "field": "nvic_priority_bits",
+        "imported": 4,
+        "catalog": 2,
+        "reason": "STM32G071 的 ST CMSIS Device 头文件将 __NVIC_PRIO_BITS 定义为 2，优先级按 0–3 限制。DFP 2.1.0 中 SVD 2.8 报 4，升级包后须复审。"
+      },
+      "abi_sha256": "748621c19af675db4b1377e20526c9633823133633310914ee967792100fde63",
+      "probe_sha256": "ac95b3b43b7cb616259cbac739dddacc970be774ce92948d35917f35c5c9e765"
+    },
+    "stm32g474ret6": {
+      "device": "STM32G474RETx",
+      "url": "https://www.keil.com/pack/Keil.STM32G4xx_DFP.2.2.0.pack",
+      "sha256": "092a8700e79d65fd0d7ffe50e6140ce71e3162cecc0cbcf14db5714a086fcc00",
+      "abi_sha256": "fdb93f7c90c12395309d52b6ad762cd5a0e7cb42eaa3ea78afdf87054151c4de",
+      "probe_sha256": "9fd3d27bc6641d9a020b0e5fb983eb9a57f910e9c1303877927aba471019a5df"
+    },
+    "stm32h743zit6": {
+      "device": "STM32H743ZITx",
+      "url": "https://www.keil.com/pack/Keil.STM32H7xx_DFP.4.1.3.pack",
+      "sha256": "42a2358e0cb7344a9a54ee14c95eb17af20ccbe44bd2b0a08b24fefbfb67b8c8",
+      "abi_sha256": "2b41ab294ba46968dd738661d8a9ae8f323daaf530821c7462ae6d3448a73e3f",
+      "probe_sha256": "03801025440971fd377266fbe92ae942866fe74fe5e305df7f4c6ffd24bc60d4"
+    },
+    "stm32u575zit6q": {
+      "device": "STM32U575ZITxQ",
+      "url": "https://www.keil.com/pack/Keil.STM32U5xx_DFP.3.2.0.pack",
+      "sha256": "e320687fe534f2fe6902e9bcdee981315abea26c4ca547142af9b9439e958be6",
+      "abi_sha256": "cadbc2948882378fdd897dc978fa4cd6286856bdf338fad859e7296f3edb9de1",
+      "probe_sha256": "95f2b7a586dbc6b0b93e9d498352e78a3f7d7938b8153173aca229964d778ec3"
+    }
+  }
+}

@@ -13,7 +13,7 @@ ifeq ($(MODE),freertos)
 KERNEL ?= build/FreeRTOS-Kernel
 PORT := $(KERNEL)/portable/GCC/ARM_CM4F
 CFLAGS += -DUSE_FREERTOS -I$(KERNEL)/include -I$(PORT) -I$(FREERTOS)/include
-SRC += $(KERNEL)/tasks.c $(KERNEL)/list.c $(PORT)/port.c $(FREERTOS)/src/freestanding.c
+SRC += $(KERNEL)/tasks.c $(KERNEL)/list.c $(PORT)/port.c $(ROOT)/platform/providers/runtime/freestanding/src/memory.c
 else ifneq ($(MODE),bare)
 $(error Unsupported MODE '$(MODE)')
 endif

@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "app.buses",
+  "version": "1.0.0",
+  "sources": [
+    "app.c"
+  ],
+  "headers": [],
+  "dependencies": [
+    "contract.spi",
+    "contract.i2c",
+    "contract.edge",
+    "contract.capture"
+  ],
+  "requires": {
+    "device.spi": 1,
+    "device.i2c": 1,
+    "device.edge": 1,
+    "device.capture": 1
+  },
+  "provides": {},
+  "uses": []
+}

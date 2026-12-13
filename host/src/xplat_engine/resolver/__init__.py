@@ -101,7 +101,17 @@ def _hardware(project, target, inputs):
         data["hardware"] = ("@xplat/" if origin == "platform" else "") + rel
     if "hardware" in project or "hardware" in data or default_board.is_file():
         available = load_hardware(project.get("hardware", {}), data, inputs)
-    return effective_abi(data.get("abi", {}), available, target.key), available
+    abi = effective_abi(data.get("abi", {}), available, target.key)
+    if available:
+        if default_board.is_file() and ("board" in project.get("hardware", {}) or "hardware" in data):
+            # A relocated board may select other routes. Its registered revision
+            # cannot acquire a different package by renaming or omitting a layer.
+            reference = load_hardware({}, {"board": data["board"], "revision": data["revision"]}, inputs)
+            part = reference.get("part", {}).get("id")
+            if part and "cmsis_device" in reference["soc"].get("capabilities", {}):
+                if available.get("part", {}).get("id") != part:
+                    raise ProjectError(f"{target.key}: registered board requires reviewed package {part}")
+    return abi, available
 
 
 def effective_abi(declared, hardware, owner):
@@ -137,7 +147,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     inputs = Inputs(path.parent.resolve(), Path(platform_root).resolve())
     project_doc = declaration(inputs, path.name, "project", inputs.roots["project"], "project")
     project = project_doc.data
-    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf"})
+    schema(project, PROJECT_FIELDS, 2, project_doc.key, {"target_manifests", "hardware", "tests", "budget", "esp_idf", "layout", "cube"})
     if not isinstance(project["name"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", project["name"]):
         raise ProjectError(f"{project_doc.key}: invalid project name")
     registry = TargetCatalog(inputs, project)
@@ -165,7 +175,7 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
-    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] == "native")
+    files, search, by_manifest = _file_inputs([*modules, desc], inputs, native=target_spec["backend"] == "native" or "source_sdk" in target_spec)
     packages = {m.data["id"]: {"kind": m.data["kind"], "version": m.data["version"],
                                "manifest": m.key, **by_manifest[m.key]} for m in modules}
     support = {}
@@ -182,6 +192,11 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         product_hardware = resolve_hardware(project.get("hardware", {}), target_spec,
                                             {m.data["id"]: m.data for m in modules}, inputs, model=hardware,
                                             fixture=fixture, providers=bindings)
+        if (target_spec.get("source_sdk", {}).get("adapter") == "stm32cube" or
+                "cmsis_device" in abi or abi.get("soc_id", "").startswith("stm32") or
+                abi.get("part_id", "").startswith("stm32")):
+            from xplat_engine.catalog.stm32 import check_package
+            check_package(hardware, inputs)
     elif fixture or target_spec.get("hardware_claims") or any(
             m.data.get("device_requires") or m.data.get("hardware_claims") for m in modules):
         raise ProjectError(f"{project_doc.key}: device requirements and resource claims need a hardware package")
@@ -191,6 +206,15 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         files["headers" if key.endswith(".h") else "sources"].append(key)
         if key.endswith(".h"):
             search.add("generated")
+    if "layout" in project and "source_sdk" not in target_spec:
+        raise ProjectError("layout requires a source SDK target")
+    sdk = {}
+    sdk_requests = {m.data["id"]: m.data["source_sdk"] for m in modules if "source_sdk" in m.data}
+    if sdk_requests and "source_sdk" not in target_spec:
+        raise ProjectError(f"{sorted(sdk_requests)} require a source SDK target")
+    if "source_sdk" in target_spec:
+        from xplat_engine.resolver.source_sdk import bind_sdk
+        sdk = bind_sdk(desc, project, product_hardware, inputs, files, search, support, packages, sdk_requests)
     archives = []
     if target_spec.get("archives"):
         from xplat_engine.model.archive_inputs import resolve_archives
@@ -215,10 +239,14 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
             "board": target_spec["board"], "revision": target_spec.get("revision"), "domain": target_spec["domain"],
             "image": target_spec["image"], "test": test,
             "abi": abi, "budget": _budget(policy, target_spec, project), "checks": sorted(policy.get("checks", [])),
-            "build": {"backend": target_spec["backend"], "config": target_spec["config"], "files": support},
+            "build": {"backend": target_spec["backend"], "config": target_spec["config"], "files": support, **sdk},
             "modules": order, "module_graph": graph, "packages": packages, "providers": bindings, "archives": archives,
             **files, "include_dirs": sorted(search), **product_hardware,
             "inputs": dict(sorted(inputs.digests.items()))}
+    from xplat_engine.resolver.cube import resolve_cube
     from xplat_engine.resolver.esp_idf import resolve_idf
+    from xplat_engine.resolver.zephyr import resolve_zephyr
     resolve_idf(plan, project_doc, modules, inputs)
+    resolve_zephyr(plan, inputs)
+    resolve_cube(plan, project_doc, inputs)
     return plan, inputs.paths

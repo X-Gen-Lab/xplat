@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "g4.motor",
+  "version": "1.0.0",
+  "sources": ["src/loop.c", "src/motor.c"],
+  "headers": ["include/motor_loop.h"],
+  "dependencies": ["contract.motor"],
+  "requires": {},
+  "provides": {"device.motor": 1},
+  "abi": {"adc_timer_ip": "g4-v1"},
+  "hardware_claims": [
+    {"resource": "clock.cpu", "frequency_hz": 16000000},
+    {"resource": "clock.apb1", "frequency_hz": 16000000},
+    {"resource": "clock.apb2", "frequency_hz": 16000000},
+    {"resource": "timer.TIM1", "requires": {"deadtime": true, "width_bits": 16}},
+    {"resource": "timer.TIM3", "requires": {"width_bits": 16}},
+    {"resource": "adc.ADC1", "requires": {"channel": 1}},
+    {"resource": "adc.ADC2"},
+    {"resource": "trigger.ADC1_INJECTED", "source": "timer.TIM1.TRGO"},
+    {"resource": "dma.DMA1_CH1", "request": "adc.ADC1.regular"},
+    {"resource": "irq.ADC1_2", "requires": {"priority": 2}},
+    {"resource": "irq.TIM1_BRK_TIM15", "requires": {"priority": 2}},
+    {"resource": "irq.TIM1_UP_TIM16", "requires": {"priority": 2}},
+    {"resource": "gpio.PA1"},
+    {"resource": "gpio.PA8"},
+    {"resource": "gpio.PB4"},
+    {"resource": "gpio.PB5"},
+    {"resource": "gpio.PB12"},
+    {"resource": "gpio.PB13"}
+  ],
+  "uses": []
+}

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "38c38575a889204ca540d8b5ede2cc67cc2ae07e",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_review",
+      "command": "git status -sb && git log -1 && python3 engineering/governance/governance.py status && python3 engineering/quality/tree_metrics.py b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54 --verify engineering/records/v0.7.0/baseline-tree.json && bash engineering/ci/check.sh",
+      "observed": "S 三份检出干净，主干 1221 路径，S 1488 路径。Host 109 模块 345 条静态边无环，五项公共职责仍各归一。Ubuntu 24.04 的 check.sh 531+7+62 无跳过。 复核文件见 review/S/frozen.log、review/S/a02.log、review/S/current-stats.json、review/S/check.log、review/S/reconcile-level.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "sdk_review",
+      "command": "bash setup.sh && python3 external.py && bash zn/scripts/fresh esp-idf@5.4.2 local && bash zn/scripts/fresh esp-idf@5.5.6 local && bash zn/scripts/fresh zephyr@4.2.0 local && bash ota-both.sh 5.4.2 && bash ota-both.sh 5.5.6 && python3 ota-cross.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e",
+      "observed": "六组 Cube 空目录离线安装，HAL 损坏和锁漂移拒绝，修复恢复。5.4.2/5.5.6 与 Zephyr 4.2.0 均有原生消费者，两版双槽 OTA 8 份 UART 按 12/2/9/2 事件核对。5.4.2 可选 ROM GDB 符号未验。 复核文件见 review/S/setup.log、review/S/external.log、review/S/idf54.log、review/S/idf55.log、review/S/zephyr.log、review/S/ota-cross.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "cube_review",
+      "command": "python3 paired.py && bash zn/scripts/owned && bash zn/scripts/native-models && python3 engineering/ci/ci/replay-zephyr-stm32.py $Q/out-zephyr-stm32/current",
+      "observed": "平台自持 GNU 实编 CMSIS、HAL、LL。Cube 原生与 CLI 的 ELF 逐字节一致，模型 30 ms 见 uwTick=30。Zephyr 保留启动和内核，LPUART1 abc、BRR 377778，错误返回 23 被拒。 复核文件见 review/S/paired-full.json、review/S/owned-cube.log、review/S/owned-native.log、review/S/z4-stm32.log、review/S/z4-negative.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "hardware_review",
+      "command": "python3 vendor-svd.py && python3 physical.py && python3 part_alias.py && python3 external.py && python3 h7-and-identity.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e",
+      "observed": "六套 DFP、SVD 与 CMSIS 头复核，G0 位宽按 CMSIS 2 位。9 个非法资源输入及两种板级料号替换拒绝，外部 rev-b 对时钟、DMA、预算越界拒绝。独立安装版换探针和缺 ABI 摘要均拒绝，修复后恢复。 复核文件见 review/S/vendor-svd.log、review/S/physical.log、review/S/part_alias.log、review/S/external.log、review/S/h7-and-identity.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "memory_review",
+      "command": "python3 arm13-read.py && python3 startup-stride.py && python3 native-cases.py && python3 native-legacy.py && python3 boot-extra.py && python3 layers.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e && python3 supplement.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e",
+      "observed": "独立解码 44 份 ELF，不合规装载与 DATA 对齐各 0。G4 向量 0x08008000，H7 AXI 56 B、SRAM1 32 B。启动与构造顺序复核，旧脚本和错误 _sidata 被拒。引导 app/recovery 22464 B、512 B 前区两哨兵保持。附验 H7 三个 D2 域 xp_result 均 42，异主时基和 IRQ 覆盖拒绝。 复核文件见 review/S/layers.log、review/S/startup.json、review/S/native-cases.log、review/S/native-legacy.log、review/S/boot-extra.log、review/S/quick.log、review/S/h7-and-identity.log、review/S/supplement.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "runtime_review",
+      "command": "python3 rt-failure.py && python3 rt-queue.py && python3 startup-stride.py && bash engineering/ci/check.sh",
+      "observed": "M0+/M3/M4/M7/M33 五端口通过。创建任务、创建定时器、入队、启动调度四故障共 20 次拒绝，裸机、协作和静态调度回归通过。常驻以进度判断。 复核文件见 review/S/cortex-ports.log、review/S/rt-failure.log、review/S/rt-queue.log、review/S/startup-stride.log、review/S/check.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "device_review",
+      "command": "python3 paired.py && bash capture-devices.sh && python3 peer-negative.py",
+      "observed": "12 个设备单元，G4 的 6 组有模型，其余串口 5 和 F4 bxCAN 仅构建。固定总线 ELF 改 SPI 输入返回 2，恢复返回 0。GPIO、外部中断、UART、I2C、计时、RTC 与看门狗另有生命周期及错误回归。 复核文件见 review/S/capture-devices.log、review/S/devices.json、review/S/register-peers.log、review/S/peer-negative.log、review/S/check.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "control_review",
+      "command": "bash product.sh && python3 peer-negative.py && python3 paired.py",
+      "observed": "控制限幅 57344 个对照，电流 1200 高于 1024 时不能清故障。四个连续健康样本后复位仍禁能。固定 ELF 改 FDCAN 和电流输入分别返回 4、5，恢复为 0。DMA、Flash、低功耗按各设备证据分层。两侧生产暂存查询各 212992 B。 复核文件见 review/S/product.log、review/S/peer-negative.log、review/S/devices.json、review/S/check.log、review/S/supplement.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "family_review",
+      "command": "python3 paired.py && python3 engineering/ci/stm32_matrix.py --models --out /tmp/by13 && python3 layers.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e",
+      "observed": "G071RB、F103RB、F407VG、G474RE、H743ZI、U575ZI，GNU Arm 10.3 与 13.2 各 14 个 C/C++ 镜像模型。每项 ELF、MAP、BIN、HEX 与独立测量一致，另验安装版 6 项。 复核文件见 review/S/paired-full.json、review/S/arm13.json、review/S/arm13-read.json、review/S/inspect-30.json、review/S/layers.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "tools_review",
+      "command": "python3 external.py && bash robot-images.sh && python3 installed-six.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e $M && python3 impact21.py",
+      "observed": "17 单元冷全编、热全中，输入变更、损坏、恢复各只重编 1。84 个探针和调试计划含恢复偏移。21 个变更样例与 8 个聚合情景均按约束裁决。未接实物。 复核文件见 review/S/incremental.json、review/S/plans-84.json、review/S/installed-six.log、review/S/impact21.log、review/S/impact-unit.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "product_review",
+      "command": "python3 engineering/ci/ci/replay-stm32-robot.py --registry $Q/robot-cache --out $Q/robot && python3 verify-product.py && python3 joint-neg.py && python3 paired.py",
+      "observed": "Linux、S3、H743、G071、双 G474 的 76 项包 SHA256 550f08082f3424e9372249c2c7fb992c763d418507269ebb0a063f94ab3d44ae。两轴进度 19→41。联合 SIL 拒旧确认及篡改，明示调度、UART、寄存器替代。选跑 115.219 秒，全量 613.252 秒。 复核文件见 review/S/verify-product.log、review/S/joint-neg.log、review/S/product.log、review/S/paired.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "review_review",
+      "command": "bash final-review.sh S /home/vector/xprec1213/rootdev/soft.bundle 38c38575a889204ca540d8b5ede2cc67cc2ae07e\npython3 c3-check.py\npython3 engineering/ci/ci/replay-esp-outcome.py\npython3 adjudicate.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e\nbash gateway-extra.sh\npython3 gateway-cross.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e $QA/R",
+      "observed": "原九项与扩展二十项逐一重测，P0/P1/P2 均无待修。首批 B 汇总退出 1，U5 前导零解析和 BSS 指令判读两处审查脚本修正后均重跑成功。原始记录保留。P3 根说明相对链接另列，离线站可用。另处置 P2 模型风险 ESP32-WDT，首轮拒绝保持，B 冷建及 12 次重播通过、60 项向量验证。 复核文件见 review/DefectClosure.csv、review/S/adjudicate.log、review/S/return23.log、review/S/a01-noble.log、review/S/c3-check.log、review/S/esp-recover.log、review/S/notes-links.log、review/S/gateway-extra.log、review/S/gateway-cross.log、review/S/qa-R-esp32-first.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "qualification_review",
+      "command": "python3 -I consumer.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e $M && bash sdist.sh $WHEEL_CACHE $M && python3 installed-six.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e $M && python3 release-compare.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e $A $B $M $R",
+      "observed": "D 的 A/B、QA 的 M/R 独立构建，直接读四站每套 13 件完全一致，SHA256SUMS 自身摘要 feb056d4be025aa38611d876edb9ad7a57691d637a73b336b4667a47b3008157。仓外 wheel、拆分平台及 C SDK 消费通过，sdist 重建 wheel 字节相同。 复核文件见 review/S/assets-ABMR.log、review/S/assets-MR-consumer.log、review/S/assets-R-consumer.log、review/S/sdist.log、review/S/installed-six.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "candidate_review",
+      "command": "python3 release-compare.py 38c38575a889204ca540d8b5ede2cc67cc2ae07e $A $B $M $R && python3 linked-review4.py && python3 notes-links.py $A 38c38575a889204ca540d8b5ede2cc67cc2ae07e\npython tools/qa-cross.py $QA\npython tools/verify-trials.py\npython tools/measure.py --verify",
+      "observed": "同修订 B 与 C 的 13 项主体通过，QA 14 项原始引用逐一重算一致。C 初次 68 步中的 ESP32 网关失败，干净重建 10/10，原可比 9 行一致，B/C 17 文件相同。4 站 13 件比对无差，SPDX 340 包、118 文件、686 关系、29 份条款。404 份独立原始证据清单 review/S-raw.sha256 的 SHA256 0fc392e0f5085f969f5e0acfe144f42a97e9c8a9ae49f6765144ef014672ad79，review/qa-cross.json 的 SHA256 acdc2058255f579a0dbc59a1b3ff34f61324ff486b6d1a1dcb81de97208e61ca。软件范围通过，实物与生产未评，公开仍受阻。 复核文件见 review/S/assets-ABMR.log、review/S/linked-review4.log、review/S/notes-links.log、review/S/gateway-cross.log、review/qa-cross.json、review/S-raw.sha256。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    }
+  ]
+}

@@ -16,8 +16,9 @@ from sources import unpack
 
 PORT = Path(__file__).resolve().parent
 ROOT = PORT.parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 from engineering.governance import update_layouts
+from xplat_engine.model.cortex_image import load_segments
 
 
 def load_module(name, path):
@@ -50,6 +51,21 @@ def board(material, public):
     path = material / "generated"
     path.mkdir(exist_ok=True)
     for name, text in generator.render(profile, dev, key, 1, None, None).items():
+        if name.endswith(".ld"):
+            # This port owns the file layout. Keep the pinned upstream geometry
+            # and separate both RAM copies from flash and the retained mailbox.
+            text = text.replace("SECTIONS {", """PHDRS {
+    rom PT_LOAD FLAGS(5);
+    init PT_LOAD;
+    root PT_LOAD;
+}
+SECTIONS {""")
+            text = text.replace("> FLASH\n", "> FLASH :rom\n")
+            text = text.replace("RAM AT > FLASH :rom", "RAM AT > FLASH :init")
+            text = text.replace("ROOTRAM AT > FLASH :init", "ROOTRAM AT > FLASH :root")
+            text = text.replace("> RAM\n", "> RAM :NONE\n").replace("> MAIL\n", "> MAIL :NONE\n")
+            text = text.replace("_estack = ORIGIN", """ASSERT((_sidata | _sdata | _edata | _sbss | _ebss | _siroot) % 4 == 0, "word copy")
+    _estack = ORIGIN""")
         (path / name).write_text(text)
     return profile
 
@@ -94,6 +110,9 @@ def run(out, public):
         profile = board(material, test_pub)
         arm = cmake(material, True)
         for name in ("boot", "app", "recovery"):
+            address = (profile["addresses"]["primary"] if name != "boot"
+                       else profile["flash_base"] + profile["partitions"]["boot"][0])
+            load_segments((arm / f"{name}.elf").read_bytes(), address, (arm / f"{name}.bin").read_bytes())
             for ext in ("map", "elf"):
                 raw = (arm / f"{name}.{ext}").read_bytes()
                 (products / f"{name}.{ext}.gz").write_bytes(gzip.compress(raw, mtime=0))

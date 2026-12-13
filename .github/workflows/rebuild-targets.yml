@@ -97,13 +97,7 @@ jobs:
           cat "$RUNNER_TEMP/composed/inventory.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Provision the checksum-pinned Renode model runner
         shell: bash
-        run: |
-          set -euo pipefail
-          archive="$RUNNER_TEMP/renode.tar.gz"
-          curl -fsSL --retry 3 --output "$archive" https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
-          echo "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c  $archive" | sha256sum -c -
-          tar -xzf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/renode_1.17.1-portable" >> "$GITHUB_PATH"
+        run: bash engineering/ci/ci/renode.sh "$RUNNER_TEMP/renode.tar.gz"
       - name: Download this builder's independent native model receipts
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:

@@ -6,27 +6,77 @@
   "memory": {},
   "clocks": {
     "cpu": {
+      "reset_hz": 16000000,
       "max_hz": 170000000
     },
     "apb1": {
+      "reset_hz": 16000000,
       "max_hz": 170000000
     },
     "apb2": {
+      "reset_hz": 16000000,
       "max_hz": 170000000
     }
   },
   "pins": {
+    "gpio.PA0": 0,
+    "gpio.PA1": 1,
+    "gpio.PA10": 10,
+    "gpio.PA11": 11,
+    "gpio.PA12": 12,
+    "gpio.PA13": 13,
+    "gpio.PA14": 14,
     "gpio.PA2": 2,
     "gpio.PA3": 3,
     "gpio.PA5": 5,
+    "gpio.PA6": 6,
+    "gpio.PA7": 7,
+    "gpio.PA8": 8,
     "gpio.PA9": 9,
-    "gpio.PA10": 10,
+    "gpio.PB12": 28,
+    "gpio.PB13": 29,
+    "gpio.PB4": 20,
+    "gpio.PB5": 21,
+    "gpio.PB8": 24,
+    "gpio.PB9": 25,
     "gpio.PC13": 45
   },
-  "interrupts": {"irq.SVCALL": 11, "irq.PENDSV": 14, "irq.SYSTICK": 15, "irq.USART2": 54},
+  "interrupts": {
+    "irq.SVCALL": 11,
+    "irq.PENDSV": 14,
+    "irq.SYSTICK": 15,
+    "irq.RTC_WKUP": 19,
+    "irq.EXTI0": 22,
+    "irq.DMA1_Channel1": 27,
+    "irq.DMA1_Channel2": 28,
+    "irq.ADC1_2": 34,
+    "irq.FDCAN1_IT0": 37,
+    "irq.FDCAN1_IT1": 38,
+    "irq.EXTI9_5": 39,
+    "irq.TIM1_BRK_TIM15": 40,
+    "irq.TIM1_UP_TIM16": 41,
+    "irq.TIM1_CC": 43,
+    "irq.TIM2": 44,
+    "irq.TIM3": 45,
+    "irq.I2C1_EV": 47,
+    "irq.I2C1_ER": 48,
+    "irq.SPI1": 51,
+    "irq.USART1": 53,
+    "irq.USART2": 54,
+    "irq.EXTI15_10": 56,
+    "irq.TIM8_BRK": 59,
+    "irq.TIM8_UP": 60,
+    "irq.TIM8_CC": 62,
+    "irq.ADC3": 63,
+    "irq.TIM6_DAC": 70,
+    "irq.TIM7_DAC": 71
+  },
   "dma": {
     "dma.DMA1_CH1": {
+      "controller": "dma1",
+      "mux": "dmamux1",
       "requests": [
+        "adc.ADC1.regular",
         "uart.USART1.rx",
         "uart.USART1.tx",
         "uart.USART2.rx",
@@ -34,7 +84,10 @@
       ]
     },
     "dma.DMA1_CH2": {
+      "controller": "dma1",
+      "mux": "dmamux1",
       "requests": [
+        "adc.ADC1.regular",
         "uart.USART1.rx",
         "uart.USART1.tx",
         "uart.USART2.rx",
@@ -46,8 +99,14 @@
     "SYSTICK": {
       "channels": [],
       "clock": "cpu",
-      "parameters": {"width_bits": 24},
-      "prescalers": [1, 8]
+      "parameters": {
+        "width_bits": 24
+      },
+      "prescalers": [
+        1,
+        8
+      ],
+      "interrupt": "irq.SYSTICK"
     },
     "TIM1": {
       "channels": [
@@ -67,6 +126,19 @@
         "CH2",
         "CH3"
       ]
+    },
+    "TIM3": {
+      "channels": [
+        "CH1",
+        "CH2",
+        "CH3",
+        "CH4"
+      ],
+      "clock": "apb1",
+      "parameters": {
+        "width_bits": 16
+      },
+      "prescalers": 65536
     }
   },
   "peripherals": {
@@ -151,9 +223,47 @@
   },
   "triggers": {
     "trigger.ADC1_REGULAR": {
+      "sink": "adc.ADC1",
       "sources": [
         "timer.TIM1.TRGO"
       ]
+    },
+    "trigger.ADC1_INJECTED": {
+      "sink": "adc.ADC1",
+      "sources": [
+        "timer.TIM1.TRGO"
+      ]
+    }
+  },
+  "controllers": [
+    "adc.ADC1",
+    "adc.ADC2",
+    "spi.SPI1",
+    "i2c.I2C1",
+    "rtc.RTC",
+    "watchdog.IWDG",
+    "flash.FLASH",
+    "power.PWR",
+    "fdcan.FDCAN1"
+  ],
+  "capabilities": {
+    "nvic_priority_bits": 4,
+    "cmsis_device": "STM32G474xx",
+    "adc_timer_ip": "g4-v1"
+  },
+  "dma_mux": {
+    "dmamux1": {
+      "adc.ADC1.regular": 5,
+      "uart.USART1.rx": 24,
+      "uart.USART1.tx": 25,
+      "uart.USART2.rx": 26,
+      "uart.USART2.tx": 27
+    }
+  },
+  "adc_channels": {
+    "adc.ADC1": {
+      "1": "gpio.PA0",
+      "2": "gpio.PA1"
     }
   }
 }

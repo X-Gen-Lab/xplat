@@ -3,6 +3,7 @@
 | 读者的问题 | 从哪里开始 |
 |---|---|
 | 第一次使用，怎样得到工作镜像？ | [九条开发路径](guides/developer.md)，每条给出前提、入口、操作与可观察结果。 |
+| 怎样接入 STM32 和机器人？ | [芯片移植与调试](guides/stm32.md) · [运行时与驱动](guides/stm32-runtime-devices.md) · [产品验证](../products/stm32-robot-controller/README.md) · [版本矩阵](releases/0.7.0.md) |
 | 项目最终要解决什么问题？ | [愿景](vision.md)说明产品和用户，[原则](principles.md)给出遇到取舍时的判据。 |
 | 在哪一处实现一个变化？ | [总体架构](architecture/overview.md)标出四个平面与六个子系统的输入输出和代码位置，[决策记录](decisions/README.md)解释理由。 |
 | API、Schema、命令、支持声明以什么为准？ | [技术规范](specifications/README.md)链接到发布的公共头、输入模型、命令及资格记录。 |

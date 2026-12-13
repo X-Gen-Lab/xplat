@@ -12,7 +12,19 @@ docker run -i --rm --tmpfs /opt:rw,exec,nosuid,nodev,size=6g \
     "$image" bash -seu -o pipefail -- "$framework" <<'BOOTSTRAP' | tar -C "$runtime" --no-same-owner -xf -
 {
     cd /provision/engineering/ci/ci
-    bash ubuntu-snapshot.sh native
+    if [[ "$1" == zephyr ]]; then
+        bash ubuntu-snapshot.sh native-zephyr
+        # The read-only offline mount contains /usr, not Debian's /etc/alternatives.
+        for link in /usr/lib/arm-none-eabi/{include,lib}; do
+            if [[ -L "$link" ]]; then
+                real=$(realpath -e "$link")
+                [[ "$real" == /usr/* ]]
+                ln -sfn "$real" "$link"
+            fi
+        done
+    else
+        bash ubuntu-snapshot.sh native
+    fi
     export CURL_CA_BUNDLE=/tmp/xplat-bootstrap-ca.pem GIT_SSL_CAINFO=/tmp/xplat-bootstrap-ca.pem
     python=/opt/xplat-python312
     mkdir "$python"
@@ -41,3 +53,16 @@ esac
 tar --exclude='*/python-archives' --exclude='*/__pycache__' -cf - -C / usr etc/ld.so.cache \
     opt/xplat-python312 opt/xplat-release-archives "opt/xplat-sdk-$1/environment" "opt/xplat-sdk-$1/venv" "${inputs[@]}"
 BOOTSTRAP
+
+if [[ "$framework" == zephyr ]]; then
+    # Install the same pinned model runner inside the offline tool mount.
+    RUNNER_TEMP="$runtime/opt" GITHUB_PATH=/dev/null bash "$(dirname "$0")/renode.sh" "$runtime/renode.tar.gz"
+    # Use the same SDK catalog for local and hosted provisioning. Only archives enter the offline runner.
+    PYTHONPATH="$(realpath "$(dirname "$0")/../../../host/src")" python3 - "$runtime/opt/xplat-zephyr-modules" <<'PYTHON'
+from pathlib import Path
+import sys
+from xplat_engine.model.sdk_manifest import read_catalog
+from xplat_engine.workspace.sdk_sources import cache_sources
+cache_sources(read_catalog()["zephyr-stm32@4.2.0"], Path(sys.argv[1]), offline=False, repair=False)
+PYTHON
+fi

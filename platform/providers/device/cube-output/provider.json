@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "cube.output",
+  "version": "1.0.0",
+  "sources": ["src/output.c"],
+  "headers": [],
+  "dependencies": ["contract.output"],
+  "requires": {},
+  "provides": {"device.output": 1},
+  "hardware_claims": [{"resource": "gpio.PA5"}],
+  "uses": []
+}

@@ -1,0 +1,52 @@
+// Contract-v1 startup and scheduler model. Reset clock only.
+// CMSIS device addresses. No PLL, IO timing, caches, or electrical model.
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x200000
+
+sram: Memory.MappedMemory @ sysbus 0x24000000
+    size: 0x80000
+
+nvic0: IRQControllers.NVIC @ {
+    sysbus new Bus.BusPointRegistration { address: 0xe000e000; cpu: cpu0 }
+}
+    -> cpu0@0
+    systickFrequency: 64000000
+
+cpu0: CPU.CortexM @ sysbus
+    cpuType: "cortex-m7"
+    nvic: nvic0
+
+rcc: Memory.ArrayMemory @ sysbus 0x58024400
+    size: 0x400
+
+gpioa: GPIOPort.STM32_GPIOPort @ sysbus <0x58020000, +0x400>
+
+usart2: UART.STM32F7_USART @ sysbus 0x40004400
+    frequency: 64000000
+    IRQ->nvic0@38
+
+power: Memory.ArrayMemory @ sysbus 0x58024800
+    size: 0x400
+    init:
+        WriteDoubleWord 0x4 0x2000
+
+flashControl: Memory.ArrayMemory @ sysbus 0x52002000
+    size: 0x400
+
+itcm: Memory.MappedMemory @ sysbus 0x00000000
+    size: 0x10000
+
+dtcm: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+sram1: Memory.MappedMemory @ sysbus 0x30000000
+    size: 0x20000
+
+sram2: Memory.MappedMemory @ sysbus 0x30020000
+    size: 0x20000
+
+sram3: Memory.MappedMemory @ sysbus 0x30040000
+    size: 0x8000
+
+sram4: Memory.MappedMemory @ sysbus 0x38000000
+    size: 0x10000

@@ -38,3 +38,24 @@ def definition(doc, kind, keys, optional, where):
     require(type(doc["schema"]) is int and doc["schema"] == 1 and doc["kind"] == kind,
             f"{where}: expected {kind} schema 1")
     name(doc["id"], where)
+
+
+def erase_boundaries(region):
+    """Return byte offsets including the exclusive end. Never round out of a partition."""
+    geometry = region.get("erase")
+    require(region.get("usage") == "flash" and isinstance(geometry, list) and geometry,
+            "expected flash erase geometry")
+    capacity = integer(region["size"], 1, 2**64, "flash capacity")
+    bank = offset = 0
+    limits = {0}
+    for group in geometry:
+        fields(group, ("bank", "blocks", "bytes"), (), "erase group")
+        bank = integer(group["bank"], max(1, bank), bank + 1, "erase bank")
+        count = integer(group["blocks"], 1, 65536, "erase blocks")
+        size = integer(group["bytes"], 1, capacity, "erase unit")
+        end = offset + count * size
+        require(end <= capacity and len(limits) + count <= 65537, "erase geometry exceeds flash or block limit")
+        limits.update(range(offset + size, end + 1, size))
+        offset = end
+    require(offset == capacity, "erase geometry must cover the entire flash")
+    return limits

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "id": "cortex-m7",
+  "architecture": "../architectures/armv7e-m.json",
+  "capabilities": {
+    "cpu": "cortex-m7",
+    "fpu": true,
+    "mpu": true,
+    "vtor": true,
+    "trustzone": false,
+    "icache": true,
+    "dcache": true,
+    "fpu_type": "fpv5-d16",
+    "cache_line_bytes": 32
+  }
+}

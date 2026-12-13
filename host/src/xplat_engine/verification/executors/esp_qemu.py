@@ -8,6 +8,7 @@ import sys
 from xplat_engine.infrastructure.files import file_hash, require
 from xplat_engine.verification.executors.probes import probe_file
 from xplat_engine.verification.fixture import model_access
+from xplat_engine.verification.receipts import qemu_outcome
 from xplat_engine.verification.process import observer_output, run_observer
 
 
@@ -75,15 +76,19 @@ def run_model(plan, image, env, machine, expected):
         command += ["--vectors", vectors]
     if expected:
         command += ["--expect", expected]
+    outcome = stage / f"{machine}-outcome.json"
+    command += ["--completion", qemu_outcome(plan["test"])["state"], "--outcome", outcome]
     result = run_observer(command, env=env, text=True, capture_output=True, timeout=90)
     require(not result.returncode, f"{machine}: UART replay failed (exit {result.returncode}): "
-            f"{result.stdout[-500:]} {result.stderr[-1200:]}")
+            f"{result.stdout[-500:]} {result.stderr[-2400:]}")
     observed = json.loads(observations.read_bytes())
     require(observed and (not expected or observed[0].get("console", "").startswith(expected)),
             f"{machine}: missing business output")
     identity = model_identity(machine, env)
     report.update({key + "_sha256": identity[key] for key in model})
-    return dict(report, model_version=identity["version"], observations=observed, exit_code=result.returncode)
+    return dict(report, model_version=identity["version"], observations=observed,
+                application=json.loads(outcome.read_bytes()),
+                exit_code=result.returncode)
 
 
 def execute(plan, image, platform_root, env):

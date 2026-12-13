@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "kind": "provider",
+  "id": "runtime.cortex-coop",
+  "version": "1.0.0",
+  "sources": ["src/periodic.c"],
+  "headers": [],
+  "dependencies": ["contract.periodic"],
+  "requires": {},
+  "provides": {"execution.periodic": 1},
+  "uses": []
+}

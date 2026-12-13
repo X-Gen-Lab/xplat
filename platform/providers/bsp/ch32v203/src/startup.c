@@ -14,6 +14,8 @@ extern unsigned char __data_end[];
 extern unsigned char __bss_start[];
 extern unsigned char __bss_end[];
 extern int main(void);
+volatile unsigned xp_app_state;
+volatile int return_code;
 
 void xplat_ch32_start(void) {
     unsigned char* out;
@@ -24,7 +26,9 @@ void xplat_ch32_start(void) {
     for (out = __bss_start; out < __bss_end; ++out) {
         *out = 0;
     }
-    (void)main();
+    xp_app_state = 1;
+    return_code = main();
+    xp_app_state = 2;
     for (;;) {
         __asm__ volatile("wfi");
     }

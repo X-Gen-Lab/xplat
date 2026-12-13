@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "kind": "component",
+  "id": "contract.spi",
+  "version": "1.0.0",
+  "sources": [],
+  "headers": [
+    "xp_spi.h"
+  ],
+  "dependencies": [],
+  "requires": {},
+  "provides": {},
+  "uses": []
+}

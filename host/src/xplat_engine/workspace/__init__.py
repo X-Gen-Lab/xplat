@@ -43,8 +43,9 @@ def show_catalog(kind, project=None):
 
 
 COMPOSITION_TEMPLATES = {
+    "cube-project": "native/cube-project", "zephyr-stm32": "native/zephyr-stm32",
     "host": "getting-started", "component": "composition", "link": "communication",
-    "esp-idf": "native/esp-family",
+    "esp-idf": "native/esp-family", "stm32": "stm32",
 }
 
 
@@ -67,6 +68,11 @@ def init_component(directory, name, template):
                 dest = stage / path.resolve().relative_to(example)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, dest)
+        for key in project.get("cube", {}).get("files", []):
+            path = (example / key).resolve()
+            dest = stage / path.relative_to(example)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, dest)
         (stage / "project.json").write_bytes(encoded(project))
         resolve(stage / "project.json", platform_root())
         directory.mkdir(exist_ok=True)
@@ -124,6 +130,11 @@ def doctor(target, project=None):
         target = "host"
     if target is not None and target not in {row["id"] for row in list_targets(platform_root(), selected)}:
         raise ValueError(f"unregistered target: {target}")
+    if selected is None:
+        # A project-owned CMake target cannot be represented by an empty probe module.
+        example = platform_root() / "examples" / COMPOSITION_TEMPLATES["cube-project"] / "project.json"
+        if example.is_file() and read_document(example)["target"] == target:
+            selected = example
     from xplat_engine.backends.registry import load_backend
     from xplat_engine.resolver import resolve
     with tempfile.TemporaryDirectory() as work:
@@ -143,7 +154,9 @@ def doctor(target, project=None):
         backend, _ = load_backend(plan["build"]["backend"])
         tools, identity = backend.probe(plan, build_env())
         print(f"TARGET {target} ({plan['board']}@{plan['revision'] or '-'}, {plan['build']['backend']})")
-        if plan["build"]["backend"] == "native":
+        if "cube" in plan:
+            print(f"SDK {plan['cube']['sdk']['name']} {identity['cube_sdk']} for {plan['abi']['part_id']}")
+        elif plan["build"]["backend"] == "native":
             config = plan["build"]["config"]
             print(f"SDK {config['framework']} {identity['sdk']['commit']} for {config['board']}")
         for role, tool in sorted(tools.items()):

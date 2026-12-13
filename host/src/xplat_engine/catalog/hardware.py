@@ -10,7 +10,19 @@ def memory_map(soc, board, arch, where, part=None):
     for table in (soc["memory"], (part or {}).get("memory", {}), board.get("memory", {})):
         for key, region in obj(table, where + " memory").items():
             name(key, where)
-            fields(region, ("space", "origin", "size"), ("usage", "alias_of"), where + " memory " + key)
+            fields(region, ("space", "origin", "size"), ("usage", "alias_of", "dma", "cacheable", "executable", "erase",
+                                                             "security", "power_domain"), where + " memory " + key)
+            if "power_domain" in region:
+                name(region["power_domain"], where + " power domain")
+            for attribute in ("cacheable", "executable"):
+                require(type(region.get(attribute, False)) is bool, f"{where}: invalid {attribute} on {key}")
+            for controller in tokens(region.get("dma", []), where + " DMA controllers"):
+                name(controller, where)
+            require(region.get("security", "shared") in ("shared", "secure", "nonsecure"),
+                    f"{where}: invalid security domain on {key}")
+            if "erase" in region:
+                require(region.get("usage") == "flash" and isinstance(region["erase"], list) and region["erase"],
+                        f"{where}: expected flash erase geometry on {key}")
             require(key not in regions and region["space"] in arch["address_spaces"],
                     f"{where}: duplicate region or unknown address space for {key}")
             require(region.get("usage", "other") in ("flash", "sram", "other"), f"{where}: invalid usage on {key}")
@@ -30,6 +42,8 @@ def memory_map(soc, board, arch, where, part=None):
             require("alias_of" not in primary and primary["size"] == region["size"] and
                     "usage" in region and primary.get("usage") == region["usage"],
                     f"{where}: memory alias {key} needs an equally sized primary bank of the same usage")
+    for region in regions.values():
+        region.setdefault("usage", "other")
     return regions
 
 
@@ -59,8 +73,10 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
     clocks = obj(soc["clocks"], where + " clocks")
     for clock, limits in clocks.items():
         name(clock, where)
-        fields(limits, ("max_hz",), (), where + " " + clock)
+        fields(limits, ("max_hz",), ("reset_hz",), where + " " + clock)
         integer(limits["max_hz"], 1, 2**32 - 1, where + " " + clock)
+        if "reset_hz" in limits:
+            integer(limits["reset_hz"], 1, limits["max_hz"], where + " " + clock + " reset_hz")
     for clock, hz in obj(board["clocks"], where + " board clocks").items():
         require(clock in clocks, f"{where}: unknown clock {clock}")
         integer(hz, 1, clocks[clock]["max_hz"], where + " " + clock)
@@ -72,21 +88,46 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
         integer(vector, 0, 65535, where + " " + key)
     require(len(set(interrupts.values())) == len(interrupts), f"{where}: duplicate interrupt selector")
     timer_ids = {"timer." + key for key in obj(soc["timers"], where + " timers")}
+    controllers = set(tokens(soc.get("controllers", []), where + " controllers"))
+    for adc, channels in indexed(soc.get("adc_channels", {}), "adc", where).items():
+        require(adc in controllers and obj(channels, where), f"{where}: unknown ADC or empty channel list")
+        for number, pin in channels.items():
+            require(re.fullmatch(r"0|[1-9][0-9]*", number) and isinstance(pin, str) and pin in die_pins,
+                    f"{where}: invalid {adc} channel {number} or pin")
+    muxes = obj(soc.get("dma_mux", {}), where + " DMA selectors")
+    for mux, signals in muxes.items():
+        name(mux, where)
+        require(obj(signals, where), f"{where}: empty DMA mux {mux}")
+        for request, selector in signals.items():
+            integer(selector, 0, 65535, f"{where} {mux} {request} selector")
+        require(len(set(signals.values())) == len(signals), f"{where}: duplicate selector on {mux}")
     for channel, route in indexed(soc["dma"], "dma", where).items():
-        fields(route, ("requests",), (), where + " " + channel)
+        fields(route, ("requests",), ("controller", "mux", "selector"), where + " " + channel)
+        if "controller" in route:
+            name(route["controller"], where)
+        if "selector" in route:
+            integer(route["selector"], 0, 65535, where + " DMA selector")
+        if "mux" in route:
+            require(name(route["mux"], where) in muxes and "selector" not in route,
+                    f"{where}: unknown or conflicting DMA mux on {channel}")
         requests = tokens(route["requests"], where + " " + channel)
         active = []
         for request in requests:
             endpoint, dot, signal = request.rpartition(".")
-            require(dot and re.fullmatch(r"[A-Za-z0-9_]+", signal) and endpoint in die_peripherals | timer_ids,
+            require(dot and re.fullmatch(r"[A-Za-z0-9_]+", signal) and endpoint in die_peripherals | timer_ids | controllers,
                     f"{where} {channel}: unknown DMA request {request}")
-            if endpoint in soc["peripherals"] or endpoint in timer_ids:
+            if "mux" in route:
+                require(request in muxes[route["mux"]], f"{where}: no DMA selector for {request}")
+            if endpoint in soc["peripherals"] or endpoint in timer_ids | controllers:
                 active.append(request)
         route["requests"] = active
     for timer, spec in obj(soc["timers"], where).items():
         require(re.fullmatch(r"[A-Za-z0-9_]+", timer), f"{where}: invalid timer {timer}")
-        fields(spec, ("channels", "clock", "parameters"), ("prescalers", "divider_owner", "complementary"),
+        fields(spec, ("channels", "clock", "parameters"), ("prescalers", "divider_owner", "complementary", "interrupt"),
                where + " " + timer)
+        if "interrupt" in spec:
+            require(isinstance(spec["interrupt"], str) and spec["interrupt"] in interrupts,
+                    f"{where}: unknown timer interrupt for {timer}")
         channels = tokens(spec["channels"], where + " " + timer)
         require(all(re.fullmatch(r"[A-Za-z0-9_]+", c) for c in channels)
                 and isinstance(spec["clock"], str) and spec["clock"] in clocks, f"{where}: invalid channels or clock for {timer}")
@@ -157,7 +198,8 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
             name(key, where)
             check_rule(rule, where + " " + key)
     for sink, spec in indexed(soc["triggers"], "trigger", where).items():
-        fields(spec, ("sources",), (), where + " " + sink)
+        fields(spec, ("sources", "sink"), (), where + " " + sink)
+        require(spec["sink"] in soc.get("controllers", []), f"{where}: invalid trigger sink {sink}")
         sources = tokens(spec["sources"], where)
         require(sources and all(isinstance(s, str) and re.fullmatch(r"timer\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+", s)
                                 and s.split(".")[1] in soc["timers"] for s in sources), f"{where}: invalid trigger source")
@@ -241,7 +283,8 @@ def load_hardware(product_hw, target, inputs):
         part = read("part", (module or board)["part"], ("package", "soc", "memory"), ("pins", "peripherals"))
         require(isinstance(part["package"], str) and part["package"], f"{where}: missing part package")
     soc = read("soc", (part or board)["soc"],
-               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools", "capabilities", "controllers"))
+               ("core", "memory", "clocks", "pins", "dma", "timers", "peripherals", "triggers"), ("interrupts", "gpio_matrix", "sdk_pools",
+               "capabilities", "controllers", "dma_mux", "adc_channels"))
     core = read("core", soc["core"], ("architecture", "capabilities"))
     arch = read("architecture", core["architecture"],
                 ("c_byte_bits", "endianness", "address_spaces", "capabilities"))

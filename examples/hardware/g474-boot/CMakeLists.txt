@@ -34,7 +34,7 @@ if(CMAKE_CROSSCOMPILING)
             set(entry app.c)
             set(script app.ld)
         endif()
-        add_executable(${name} ${entry} ${shared} g474_port.c libc.c ../../../platform/providers/runtime/freertos/src/freestanding.c
+        add_executable(${name} ${entry} ${shared} g474_port.c libc.c ../../../platform/providers/runtime/freestanding/src/memory.c
                        "${APP}/startup.S" "${ARCH}/transfer.S")
         configure_image(${name})
         target_compile_definitions(${name} PRIVATE UFF_EXTERNAL_IRQS=102)

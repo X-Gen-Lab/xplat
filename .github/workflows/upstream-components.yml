@@ -3,7 +3,14 @@ on:
   pull_request:
   push:
     branches: [main, 'release/**', 'recovery/**', 'refactor/v0.5-architecture-consolidation']
+  schedule:
+    - cron: '17 19 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:
@@ -14,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Cache the exact upstream files
+      - name: Cache the exact upstream files only for this job
         run: python3 engineering/scripts/ecosystem.py cache --registry "$RUNNER_TEMP/cache"
       - name: Restore the locked consumer, execute the compiled code and verify UFI1
         run: python3 engineering/scripts/replay_ecosystem.py --registry "$RUNNER_TEMP/cache"

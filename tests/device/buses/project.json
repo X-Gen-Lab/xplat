@@ -1,0 +1,42 @@
+{
+  "schema": 2,
+  "name": "buses-check",
+  "target": "g474-cube",
+  "profile": "standard",
+  "application": "app.buses",
+  "manifests": [
+    "component.json",
+    "@xplat/platform/contracts/device/spi/component.json",
+    "@xplat/platform/providers/device/cube-spi/provider.json",
+    "@xplat/platform/contracts/device/i2c/component.json",
+    "@xplat/platform/providers/device/cube-i2c/provider.json",
+    "@xplat/platform/contracts/device/edge/component.json",
+    "@xplat/platform/providers/device/cube-edge/provider.json",
+    "@xplat/platform/contracts/device/capture/component.json",
+    "@xplat/platform/providers/device/cube-capture/provider.json"
+  ],
+  "providers": {
+    "device.spi": "cube.spi",
+    "device.i2c": "cube.i2c",
+    "device.edge": "cube.edge",
+    "device.capture": "cube.capture"
+  },
+  "tests": {
+    "g474-cube": {
+      "executor": "renode-cortex",
+      "completion": "returned",
+      "fixture": {
+        "scope": "model"
+      },
+      "files": {
+        "model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
+      },
+      "probes": {
+        "steps": [
+          32,
+          8
+        ]
+      }
+    }
+  }
+}

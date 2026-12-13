@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from xplat_engine.model.native_sdk import RELEASES, registration
-from xplat_engine.workspace.native_sdk import idf_tools, python_licenses
+from xplat_engine.workspace.native_sdk import check_python_dependencies, idf_tools, python_licenses
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,9 +34,21 @@ class SdkRegistryTests(unittest.TestCase):
     def test_catalog_lists_exact_pins_and_missing_install_never_falls_back(self):
         items = json.loads(self.invoke("sdk", "list").stdout)
         releases = {item["name"]: item for item in items}
-        self.assertEqual(set(releases), {"esp-idf@5.4.2", "esp-idf@5.5.6", "zephyr@4.2.0"})
+        native = {"esp-idf@5.4.2", "esp-idf@5.5.6", "zephyr@4.2.0", "zephyr-stm32@4.2.0"}
+        cubes = {"stm32cube-g4@1.6.3", "stm32cube-f1@1.8.7", "stm32cube-g0@1.6.3",
+                 "stm32cube-f4@1.29.0", "stm32cube-h7@1.13.1", "stm32cube-u5@1.9.0"}
+        self.assertEqual(set(RELEASES), native)
+        self.assertEqual(set(releases), native | cubes)
+        for name in cubes:
+            self.assertEqual(releases[name]["adapter"], "source")
+            packages = releases[name]["components"]
+            self.assertEqual(set(packages), {"core", "device", "hal"})
+            self.assertEqual(packages["device"]["depends"], ["core"])
+            self.assertEqual(packages["hal"]["depends"], ["device"])
+            self.assertEqual(packages["hal"]["license"]["spdx"], "BSD-3-Clause")
         self.assertFalse(any(item["installed"] for item in items))
-        for name, target in (("esp-idf@5.4.2", "esp32s3-idf"), ("zephyr@4.2.0", "zephyr-native")):
+        for name, target in (("esp-idf@5.4.2", "esp32s3-idf"), ("zephyr@4.2.0", "zephyr-native"),
+                             ("zephyr-stm32@4.2.0", "g474-zephyr")):
             config = json.loads((ROOT / "platform/targets" / (target + ".json")).read_text())["config"]
             self.assertEqual(releases[name]["commit"], config["sdk_commit"])
             error = self.invoke("doctor", "--target", target, success=False)
@@ -128,6 +140,32 @@ class SdkRegistryTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 restore(self.work, runtime, self.work / "sdk.zip", None, {})
             self.assertTrue(marker.is_file())
+
+    def test_dependency_checks_use_a_private_home_and_propagate_failure(self):
+        # An offline worker can have a numeric UID with no passwd entry.
+        homes = []
+
+        def run(command, *, check, env, stdout):
+            self.assertTrue(check)
+            self.assertEqual(stdout, subprocess.DEVNULL)
+            home = Path(env["HOME"])
+            self.assertTrue(home.is_absolute() and home.is_dir())
+            self.assertNotEqual(home, self.home)
+            self.assertEqual(env["PIP_CONFIG_FILE"], os.devnull)
+            self.assertEqual(env["PIP_NO_INDEX"], "1")
+            homes.append(home)
+            if command[-2:] == ["pip", "check"]:
+                raise subprocess.CalledProcessError(1, command)
+
+        clean = {"PIP_NO_INDEX": "1"}
+        with patch.dict(os.environ, HOME=str(self.home)), \
+                patch("xplat_engine.workspace.native_sdk.subprocess.run", side_effect=run) as probe:
+            with self.assertRaises(subprocess.CalledProcessError):
+                check_python_dependencies(Path("python"), clean, self.work, self.work / "constraints.txt")
+        self.assertEqual(probe.call_count, 2)
+        self.assertEqual(homes[0], homes[1])
+        self.assertFalse(homes[0].exists())
+        self.assertEqual(clean, {"PIP_NO_INDEX": "1"})
 
     def test_license_declarations_match_the_observed_python_inventory(self):
         dist = self.work / "example-1.0.dist-info"
