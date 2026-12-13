@@ -261,6 +261,62 @@
       "owner": "FX-01",
       "commit": "434ac489",
       "regression": "engineering/release/internal_candidate.py verify_joint"
+    },
+    {
+      "id": "A01-ESP",
+      "severity": "P1",
+      "finding": "ESP-IDF 诊断成功行后 abort 或重启仍可通过。区分常驻和返回，增加结束前全窗口检查。",
+      "owner": "FX-06",
+      "commit": "52fd44fd",
+      "regression": "engineering/ci/ci/replay-esp-outcome.py"
+    },
+    {
+      "id": "ZEPHYR-OBSERVER",
+      "severity": "P1",
+      "finding": "Zephyr 时钟和 R0 输出易与诊断日志交错。分离监视器、返回寄存器与 UART 证据。",
+      "owner": "FX-06",
+      "commit": "4fd8e167",
+      "regression": "engineering/ci/ci/replay-zephyr-stm32.py"
+    },
+    {
+      "id": "LEGACY-RAM",
+      "severity": "P2",
+      "finding": "旧示例预算断言未计入两个启动状态字。保留原预算拒绝并验证应用与额外 8 B。",
+      "owner": "FX-06",
+      "commit": "4fd8e167",
+      "regression": "tests/device/test_gnu_physical_memory.py"
+    },
+    {
+      "id": "ABI-ORDER",
+      "severity": "P2",
+      "finding": "先检查注册板导致跨架构输入报错丢失 ABI 诊断。恢复原顺序并保留封装验证。",
+      "owner": "FX-02",
+      "commit": "4fd8e167",
+      "regression": "tests/device/test_hardware_composition.py"
+    },
+    {
+      "id": "MODEL-SIX",
+      "severity": "P2",
+      "finding": "F103、F407 和 U575 各两个构建场景此前缺少对实际镜像的模型观测。",
+      "owner": "FX-10",
+      "commit": "4fd8e167",
+      "regression": "engineering/ci/stm32_matrix.py --models"
+    },
+    {
+      "id": "D01-BOOT",
+      "severity": "P1",
+      "finding": "ESP 启动镜像仅检查链接输入，未作为独立交付物归因。分开核对 ELF、MAP、BIN、启动和应用组件。",
+      "owner": "FX-07",
+      "commit": "1cdde7fe",
+      "regression": "tests/qualification/test_internal_candidate.py; engineering/release/rebuild-internal.sh"
+    },
+    {
+      "id": "D02-LAYOUT",
+      "severity": "P2",
+      "finding": "独立恢复站少了空系统头目录与字体配置，第二版仅 7/13 一致。锁定 GCC 搜索顺序与字形和配置。",
+      "owner": "FX-08",
+      "commit": "1cdde7fe",
+      "regression": "engineering/release/internal_environment.py; engineering/release/rebuild-internal.sh"
     }
   ],
   "verification": "Independent review and QA checks are keyed to the measured revision. The release gate compares both receipts before selecting assets."

@@ -498,6 +498,62 @@
       "task": "V07-M10",
       "problem": "打包仅检查联合回执字段非空，未与冻结产品执行结果逐项核对。",
       "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "A01-ESP",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "ESP-IDF 诊断成功行后 abort 或重启仍可通过。区分常驻和返回，增加结束前全窗口检查。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "ZEPHYR-OBSERVER",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "Zephyr 时钟和 R0 输出易与诊断日志交错。分离监视器、返回寄存器与 UART 证据。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "LEGACY-RAM",
+      "severity": "P2",
+      "state": "FIXED",
+      "task": "V07-M4",
+      "problem": "旧示例预算断言未计入两个启动状态字。保留原预算拒绝并验证应用与额外 8 B。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "ABI-ORDER",
+      "severity": "P2",
+      "state": "FIXED",
+      "task": "V07-M2",
+      "problem": "先检查注册板导致跨架构输入报错丢失 ABI 诊断。恢复原顺序并保留封装验证。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "MODEL-SIX",
+      "severity": "P2",
+      "state": "FIXED",
+      "task": "V07-M8",
+      "problem": "F103、F407 和 U575 各两个构建场景此前缺少对实际镜像的模型观测。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "D01-BOOT",
+      "severity": "P1",
+      "state": "FIXED",
+      "task": "V07-M11",
+      "problem": "ESP 启动镜像仅检查链接输入，未作为独立交付物归因。分开核对 ELF、MAP、BIN、启动和应用组件。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
+    },
+    {
+      "id": "D02-LAYOUT",
+      "severity": "P2",
+      "state": "FIXED",
+      "task": "V07-M11",
+      "problem": "独立恢复站少了空系统头目录与字体配置，第二版仅 7/13 一致。锁定 GCC 搜索顺序与字形和配置。",
+      "evidence": "engineering/records/v0.7.0/recovery.json"
     }
   ],
   "qualification_scope": {
