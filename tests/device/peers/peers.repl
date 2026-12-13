@@ -1,0 +1,137 @@
+// Functional, immediate register peers for the selected G474 HAL transactions.
+// The drivers, startup, vectors, peripheral accesses and NVIC execute in firmware.
+spi1: Python.PythonPeripheral @ sysbus 0x40013000
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {8: 2}
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+    if request.Offset == 12:
+        regs[8] = 2
+else:
+    regs[request.Offset] = request.Value
+    if request.Offset == 12 and regs[0] & 64:
+        regs[12] = request.Value ^ 0x5a
+        regs[8] = 3
+'''
+
+i2c1: Python.PythonPeripheral @ sysbus 0x40005400
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {24: 1}
+    data = []
+    left = 0
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+    if request.Offset == 36 and left and data:
+        request.Value = data.pop(0)
+        left -= 1
+        regs[24] = 4 if left else 33
+else:
+    key = request.Offset
+    value = request.Value
+    regs[key] = value
+    if key == 4 and value & 0x2000 and regs[0] & 1:
+        left = (value >> 16) & 255
+        if not value & 1024:
+            data = [regs[40] & 255]
+            left -= 1
+        regs[4] &= ~0x2000
+        regs[24] = (4 if value & 1024 else 3) if value & 1023 == 0x90 else 49
+    if key == 40 and left:
+        data.append(value & 255)
+        left -= 1
+        regs[24] = 3 if left else 33
+    if key == 28:
+        regs[24] &= ~value
+'''
+
+messageRAM: Memory.ArrayMemory @ sysbus 0x4000a400
+    size: 0x9f0
+
+fdcan1: Python.PythonPeripheral @ sysbus 0x40006400
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {0x18: 1, 0xc4: 3}
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+else:
+    key = request.Offset
+    regs[key] = request.Value
+    if key == 0x50:
+        regs[key] = 0
+    if key == 0x94:
+        regs[0x90] = 0
+    if key == 0xcc and request.Value == 1 and regs[0x18] & 0x81 == 0x80 and regs.get(0x10, 0) & 16:
+        bus = self.GetMachine().SystemBus
+        for offset in range(0, 72, 4):
+            bus.WriteDoubleWord(0x4000a4b0 + offset, bus.ReadDoubleWord(0x4000a678 + offset))
+        regs[0x90] = 1
+'''
+
+dma1: Memory.ArrayMemory @ sysbus 0x40020000
+    size: 0x400
+dmamux1: Memory.ArrayMemory @ sysbus 0x40020800
+    size: 0x400
+common: Memory.ArrayMemory @ sysbus 0x50000300
+    size: 0x100
+
+timers1: Python.PythonPeripheral @ sysbus 0x40012c00
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {}
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+elif request.Offset == 16:
+    # The monitor supplies an update event, firmware clears individual flags.
+    regs[16] = 1 if request.Value == 1 and regs.get(0, 0) & 1 else regs.get(16, 0) & request.Value
+else:
+    regs[request.Offset] = request.Value
+'''
+
+adc1: Python.PythonPeripheral @ sysbus 0x50000000
+    size: 0x100
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {0: 0, 8: 0}
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+else:
+    k = request.Offset
+    v = request.Value
+    if k == 8:
+        # ADEN and JADSTART are set by command and survive unrelated writes.
+        v |= regs[k] & 9
+        if v & 2:
+            v &= ~3
+        if v & 32:
+            v &= ~40
+    regs[k] = regs[0] & ~v if k == 0 else v
+    if k == 8:
+        regs[k] &= ~0x80000000
+        if v & 1:
+            regs[0] |= 1
+        if v & 4:
+            bus = self.GetMachine().SystemBus
+            destination = bus.ReadDoubleWord(0x40020014)
+            if (bus.ReadDoubleWord(0x40020008) & 0x3fff == 0x501 and
+                    bus.ReadDoubleWord(0x4002000c) == 1 and
+                    bus.ReadDoubleWord(0x40020010) == 0x50000040 and
+                    bus.ReadDoubleWord(0x40020800) & 127 == 5 and
+                    0x20000000 <= destination < 0x20014000):
+                bus.WriteWord(destination, 731)
+                bus.WriteDoubleWord(0x4002000c, 0)
+                bus.WriteDoubleWord(0x40020000, 3)
+            regs[k] &= ~4
+    if k == 128 and regs[8] & 9 == 9:
+        regs[0] |= 64
+'''

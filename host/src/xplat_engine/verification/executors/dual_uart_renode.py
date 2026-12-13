@@ -1,11 +1,13 @@
 """Execute the two-port product probe against the sealed STM32G474 board model."""
 import hashlib
+import json
 import os
 import sys
 
 
 from xplat_engine.verification.process import observer_output, program_identity
 from xplat_engine.verification.fixture import model_access
+from xplat_engine.verification.executors.renode_memory import application_result, linked_ram_address
 
 def tool_identity(plan, env):
     return program_identity(env, os.environ.get("RENODE", "renode"))
@@ -38,8 +40,13 @@ def execute(plan, image, platform_root, env):
     renode = os.environ.get("RENODE", "renode")
     cmd = [sys.executable, files["probe"], image / "app.elf", "--board", files["board"], "--renode", renode,
            "--expected-bytes", *map(str, octets), "--expected-divisors", *map(str, divisors)]
-    result = observer_output(cmd, env=env, timeout=90, text=True)
+    link_map = (image / "link.map").read_text()
+    cmd.extend(["--outcome", *(str(linked_ram_address(plan, link_map, name, 32))
+                              for name in ("xp_app_state", "return_code"))])
+    result = json.loads(observer_output(cmd, env=env, timeout=90, text=True))
     version = observer_output([renode, "--version"], env=env, timeout=20, text=True).splitlines()[0]
     return {"passed": True, "level": "model", "model": "renode-nucleo-g474re", "model_version": version,
-            "capture": result.strip(), "uart1": {"octet": octets[0], "divisor": divisors[0]},
+            "capture": result["uart"], "exit_code": 0,
+            "application": application_result(result["state"], result["status"], [], 5),
+            "uart1": {"octet": octets[0], "divisor": divisors[0]},
             "uart2": {"octet": octets[1], "divisor": divisors[1]}}

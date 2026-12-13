@@ -37,9 +37,14 @@ def execute(plan, image, platform_root, env):
     if len(readings) != 1:
         raise ValueError(f"simavr returned no unique port {port} observation")
     direction, latch, cycles = readings[0]
+    statuses = re.findall(r"^application_exit=(-?\d+)$", output, re.M)
+    if len(statuses) != 1:
+        raise ValueError("missing application exit at avr-libc termination")
     ddr, value = int(direction, 16) & mask, int(latch, 16) & mask
     if (ddr, value) != (spec["ddr"], spec["value"]):
         raise ValueError(f"observed DDR{port}={ddr:#04x}, PORT{port}={value:#04x}, "
                          f"expected {spec['ddr']:#04x}, {spec['value']:#04x}")
     return {"passed": True, "level": "model", "model": "simavr-atmega328p", "cycles": int(cycles),
+            "exit_code": 0, "application": {"state": "returned", "exit_code": int(statuses[0]),
+                                            "progress": [], "window_cycles": 10000},
             "observed": {"port": port, "ddr": ddr, "value": value}}

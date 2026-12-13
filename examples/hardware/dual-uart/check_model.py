@@ -1,5 +1,6 @@
 """Check software-configured divisors and separately capture both G474 UARTs in Renode."""
 import argparse
+import json
 import os
 from pathlib import Path
 import shutil
@@ -14,6 +15,7 @@ def main():
     parser.add_argument("--renode", default="renode")
     parser.add_argument("--expected-bytes", nargs=2, type=int, default=[0x4d, 0x44])
     parser.add_argument("--expected-divisors", nargs=2, type=int, default=[278, 139])
+    parser.add_argument("--outcome", nargs=2, type=int, required=True, help="linked state and exit status addresses")
     args = parser.parse_args()
     program = shutil.which(args.renode)
     if not program:
@@ -28,7 +30,7 @@ def main():
                   'emulation RunFor "0.005"']
         # Console logs can interleave within a monitor value. Record each BRR on a separate channel.
         registers = []
-        for port, address in enumerate((0x4001380c, 0x4000440c), start=1):
+        for port, address in enumerate((0x4001380c, 0x4000440c, *args.outcome), start=1):
             reading = root / f"uart{port}.brr"
             registers.append(reading)
             script.extend([
@@ -47,11 +49,12 @@ def main():
         missing = [path.name for path in captures + registers if not path.is_file()]
         if result.returncode or missing:
             raise SystemExit(f"Renode capture failure (exit {result.returncode}, missing {missing})\n" + result.stdout)
-        divisors = [int(path.read_text(encoding="ascii"), 10) for path in registers]
+        first, second, state, status = [int(path.read_text(encoding="ascii"), 10) for path in registers]
+        divisors = [first, second]
         payloads = [path.read_bytes() for path in captures]
         if (divisors, payloads) != expected:
             raise SystemExit(f"unexpected {divisors=} {payloads=}\n" + result.stdout)
-        print("USART1/USART2", [v.hex() for v in payloads], "BRR", divisors)
+        print(json.dumps(dict(uart=[v.hex() for v in payloads], divisors=divisors, state=state, status=status)))
 
 
 if __name__ == "__main__":

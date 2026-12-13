@@ -20,13 +20,13 @@ def execution_identity(plan, files, executor):
             "artifacts_sha256": sha(encoded({k: v for k, v in files.items() if k not in late}))}
 
 
-def check_application(test, report):
+def check_application(test, report, window, unit="ms"):
     outcome = report["application"]
     mode = test.get("completion", "returned")
     samples = outcome["progress"]
     code = outcome["exit_code"]
     if (type(report.get("exit_code")) is not int or report["exit_code"] or outcome["state"] != mode
-            or outcome["window_ms"] != 41):
+            or outcome["window_" + unit] != window):
         raise ValueError(f"application did not reach {mode}: {outcome}")
     if mode == "returned":
         if type(code) is not int or code != 0 or samples != [] or "progress" in test:
@@ -121,16 +121,19 @@ def check_builtin(executor, report, plan, tools):
                 report["executable_sha256"] != locked["sha256"]):
             raise ValueError("executor 8051 CPU, tool or observations differ")
     elif executor in ("renode_rv32", "renode_cortex"):
-        if executor == "renode_cortex":
-            check_application(test, report)
+        check_application(test, report, 41 if executor == "renode_cortex" else 2)
         if executor == "renode_cortex" and report["vector_base"] != plan["build"]["layout"]["origin"]:
             raise ValueError("model vector base differs from selected partition")
         if report["symbols"] != {name: row[1] for name, row in test["probes"].items()}:
             raise ValueError("executor symbol observations differ")
     elif executor == "avr_pins":
+        check_application(test, report, 10000, "cycles")
+        if type(report["cycles"]) is not int or not 0 < report["cycles"] <= 10000:
+            raise ValueError("AVR application did not exit within its cycle budget")
         if report["observed"] != {key: test[key] for key in ("port", "value", "ddr")}:
             raise ValueError("executor pin observation differs")
     elif executor == "dual_uart_renode":
+        check_application(test, report, 5)
         bindings = plan["device_bindings"]
         for alias, octet in (("debug", 0x44), ("motor", 0x4d)):
             device = bindings["instances"][bindings["ports"]["product.diagnostics"][alias]]
