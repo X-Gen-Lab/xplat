@@ -13,6 +13,7 @@
   "tests": {
     "g474-cube": {
       "executor": "renode-cortex",
+      "completion": "returned",
       "fixture": {"scope": "model"},
       "files": {"model": "@xplat/platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"},
       "probes": {"steps": [32, 6]}

@@ -1,6 +1,6 @@
 """Run a selected observer and reject changes to the frozen image and test inputs."""
 from xplat_engine.infrastructure.files import encoded, file_hash, inventory, require
-from xplat_engine.verification.receipts import validate_report
+from xplat_engine.verification.receipts import execution_identity, validate_report
 
 
 def execute_test(executor, plan, ir_bytes, image, platform_root, env, tool_identity):
@@ -18,4 +18,4 @@ def execute_test(executor, plan, ir_bytes, image, platform_root, env, tool_ident
         path = stage / key
         require(path.is_file() and not path.is_symlink() and file_hash(path) == plan["inputs"][key],
                 f"executor changed a staged test input: {key}")
-    return result
+    return {**result, "execution": execution_identity(plan, before, tool_identity)}

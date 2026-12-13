@@ -21,6 +21,5 @@ int main(void) {
     if (xp_output_open() || xp_output_write(1) || xp_output_close())
         return -2;
     xp_result = samples[0];
-    for (;;) {
-    }
+    return 0;
 }

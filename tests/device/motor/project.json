@@ -15,6 +15,7 @@
   "tests": {
     "g474-cube": {
       "executor": "renode-cortex",
+      "completion": "returned",
       "fixture": {
         "scope": "model"
       },

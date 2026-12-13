@@ -39,14 +39,47 @@ int xp_cube_poll_ready(void) {
     return (SysTick->CTRL & enabled) == enabled;
 }
 
-static volatile int return_code;
+/* A zeroed BSS is not a completed application. Publish the outcome last. */
+enum { XP_RUNNING = 1, XP_RETURNED, XP_FAULT };
+volatile uint32_t xp_app_state;
+volatile int return_code;
 
-static void stop(int status) {
+static void stop(int status, uint32_t state) {
     __disable_irq();
     return_code = status;
+    __DMB();
+    xp_app_state = state;
     for (;;)
         __WFI();
 }
+
+void HardFault_Handler(void) {
+    stop(-2, XP_FAULT);
+}
+
+#ifdef USE_FREERTOS
+void xp_app_kernel_fault(void) {
+    stop(-10, XP_FAULT);
+}
+#endif
+
+void NMI_Handler(void) {
+    stop(-3, XP_FAULT);
+}
+
+#if !defined(__ARM_ARCH_6M__)
+void BusFault_Handler(void) {
+    stop(-4, XP_FAULT);
+}
+
+void UsageFault_Handler(void) {
+    stop(-5, XP_FAULT);
+}
+
+void MemManage_Handler(void) {
+    stop(-6, XP_FAULT);
+}
+#endif
 
 /* The selected CMSIS startup calls this hook after data and BSS. */
 void __libc_init_array(void) {
@@ -55,7 +88,17 @@ void __libc_init_array(void) {
     SystemCoreClockUpdate();
 #ifndef USE_FREERTOS
     if (HAL_Init() != HAL_OK)
-        stop(-1);
+        stop(-1, XP_FAULT);
+#endif
+    if (SystemCoreClock != XPLAT_CPU_HZ)
+        stop(-7, XP_FAULT);
+#ifdef XPLAT_APB1_HZ
+    if (HAL_RCC_GetPCLK1Freq() != XPLAT_APB1_HZ)
+        stop(-8, XP_FAULT);
+#endif
+#ifdef XPLAT_APB2_HZ
+    if (HAL_RCC_GetPCLK2Freq() != XPLAT_APB2_HZ)
+        stop(-9, XP_FAULT);
 #endif
     for (entry = __preinit_array_start; entry != __preinit_array_end; ++entry)
         (*entry)();
@@ -64,5 +107,6 @@ void __libc_init_array(void) {
 }
 
 void __wrap_main(void) {
-    stop(__real_main());
+    xp_app_state = XP_RUNNING;
+    stop(__real_main(), XP_RETURNED);
 }

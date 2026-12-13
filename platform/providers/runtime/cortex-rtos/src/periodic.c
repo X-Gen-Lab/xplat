@@ -15,10 +15,15 @@ static struct {
     TickType_t period;
 } job;
 
+/* Standalone scheduler ports can also run without the Cube entry point. */
+extern void xp_app_kernel_fault(void) __attribute__((weak));
+
 void xp_kernel_fault(void) {
     /* Halt application work and let a product watchdog expire. A separate
      * hardware break circuit is required where a latched PWM is hazardous. */
     __asm volatile("cpsid i" ::: "memory");
+    if (xp_app_kernel_fault)
+        xp_app_kernel_fault();
     for (;;)
         __asm volatile("wfi");
 }

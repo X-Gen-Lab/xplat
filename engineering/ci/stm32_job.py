@@ -71,9 +71,15 @@ def execute(row, out, cache, offline):
         args = ["--project", file, "--target", name, "--out-dir", out / case]
         run(case, "xplat.py", "test" if model else "build", *args)
         run("verify-" + case, "xplat.py", "verify", *args, *(["--require-test"] if model else []))
+        run("load-" + case, "engineering/ci/cortex_contracts.py", "--image", out / case / "current")
         if model:
             (reports / (case + ".json")).write_bytes((out / case / "current/test-result.json").read_bytes())
     if "offset" in row["cases"]:
+        run("outcomes", "engineering/ci/cortex_contracts.py")
+        boot = ROOT / "examples/hardware/g474-boot"
+        run("boot", boot / "build.py", "--out", out / "boot")
+        run("boot-handoff", boot / "package.py", "--products", out / "boot/products",
+            "--output", out / "boot/development.zip")
         run("incremental", "engineering/ci/gnu_incremental.py", "--report", reports / "incremental.json")
         run("cube-owned", "engineering/ci/ci/replay-cube-project.py")
     if row["qemu"]:

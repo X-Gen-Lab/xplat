@@ -80,26 +80,31 @@ MEMORY {{
   STACK (rw) : ORIGIN = {top - stack}, LENGTH = {stack}
   {extra}
 }}
+PHDRS {{
+  rom PT_LOAD FLAGS(5);
+  init PT_LOAD;
+}}
 _estack = ORIGIN(STACK) + LENGTH(STACK);
 SECTIONS {{
-  .isr_vector : {{ KEEP(*(.isr_vector)) }} > FLASH
-  .text : {{ *(.text*) *(.rodata*) KEEP(*(.init)) KEEP(*(.fini)) }} > FLASH
-  .ARM.extab : {{ *(.ARM.extab*) }} > FLASH
-  .ARM.exidx : {{ __exidx_start = .; *(.ARM.exidx*) __exidx_end = .; }} > FLASH
-  .data : {{
+  .isr_vector : {{ KEEP(*(.isr_vector)) }} > FLASH :rom
+  .text : {{ *(.text*) *(.rodata*) KEEP(*(.init)) KEEP(*(.fini)) . = ALIGN(4); }} > FLASH :rom
+  .ARM.extab : {{ *(.ARM.extab*) }} > FLASH :rom
+  .ARM.exidx : {{ __exidx_start = .; *(.ARM.exidx*) __exidx_end = .; }} > FLASH :rom
+  .data : ALIGN(4) {{
     . = ALIGN(4); _sdata = .;
     PROVIDE_HIDDEN (__preinit_array_start = .); KEEP(*(.preinit_array*))
     PROVIDE_HIDDEN (__preinit_array_end = .);
     PROVIDE_HIDDEN (__init_array_start = .); KEEP(*(SORT_BY_INIT_PRIORITY(.init_array.*))) KEEP(*(.init_array))
     PROVIDE_HIDDEN (__init_array_end = .);
     *(.data*) *(.RamFunc*) *(.ramfunc*) . = ALIGN(4); _edata = .;
-  }} > RAM AT> FLASH
+  }} > RAM AT> FLASH :init
   _sidata = LOADADDR(.data);
-  .bss (NOLOAD) : {{ . = ALIGN(4); _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; }} > RAM
-  .noinit (NOLOAD) : {{ *(.noinit*) }} > RAM
-  .dma (NOLOAD) : ALIGN({align}) {{ *(.dma*) . = ALIGN({align}); }} > {'DMA' if other else 'RAM'}
-  .heap (NOLOAD) : ALIGN(8) {{ _end = .; . += {layout['heap']}; }} > RAM
-  .stack (NOLOAD) : {{ . += LENGTH(STACK); }} > STACK
+  .bss (NOLOAD) : ALIGN(4) {{ . = ALIGN(4); _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; }} > RAM :NONE
+  .noinit (NOLOAD) : {{ *(.noinit*) }} > RAM :NONE
+  .dma (NOLOAD) : ALIGN({align}) {{ *(.dma*) . = ALIGN({align}); }} > {'DMA' if other else 'RAM'} :NONE
+  .heap (NOLOAD) : ALIGN(8) {{ _end = .; . += {layout['heap']}; }} > RAM :NONE
+  .stack (NOLOAD) : {{ . += LENGTH(STACK); }} > STACK :NONE
+  ASSERT((_sidata | _sdata | _edata | _sbss | _ebss) % 4 == 0, "unaligned startup word transfer")
   ASSERT(ADDR(.isr_vector) == ORIGIN(FLASH), "vector base moved")
 }}
 """

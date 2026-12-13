@@ -19,7 +19,7 @@ import zlib
 
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "host/src")]
 
 from xplat_engine.resolver.devices import resolve_hardware
 from xplat_engine.model.fixture import declaration
@@ -30,17 +30,7 @@ FIXTURE = Path(__file__).with_name("renode-fixture.json")
 BOARD = ROOT / "platform/providers/bsp/stm32g474/model/nucleo-g474re.repl"
 BOOT = ROOT / "engineering/records/g474boot/boot.elf.gz"
 HEADER = struct.Struct("<4sBBHI")
-RCC_MODEL = '''rcc: Python.PythonPeripheral @ sysbus 0x40021000
-    size: 0x400
-    initable: true
-    filename: "scripts/pydev/flipflop.py"'''
-REGISTERS = '''rcc: Memory.ArrayMemory @ sysbus 0x40021000
-    size: 0x400
-flashControl: Memory.ArrayMemory @ sysbus 0x40022000
-    size: 0x400
-syscfg: Memory.ArrayMemory @ sysbus 0x40010000
-    size: 0x100
-debugId: Memory.ArrayMemory @ sysbus 0xe0042000
+REGISTERS = '''syscfg: Memory.ArrayMemory @ sysbus 0x40010000
     size: 0x100
 flashSize: Memory.ArrayMemory @ sysbus 0x1fff75e0
     size: 0x4'''
@@ -107,13 +97,11 @@ def run(elf, renode):
     fixture = FIXTURE.read_bytes()
     permissions, flash, reset = model_setup(fixture)
     template = BOARD.read_text()
-    if template.count(RCC_MODEL) != 1:
-        raise ValueError("unexpected base board RCC model")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         boot = folder / "boot.elf"
         boot.write_bytes(firmware)
-        (folder / "board.repl").write_text(template.replace(RCC_MODEL, REGISTERS))
+        (folder / "board.repl").write_text(template + "\n" + REGISTERS + "\n")
         (folder / "erased.bin").write_bytes(b"\xff" * flash["size"])
         capture = folder / "uart.bin"
         commands = [

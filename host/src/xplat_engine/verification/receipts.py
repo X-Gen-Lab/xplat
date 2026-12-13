@@ -3,14 +3,41 @@ from hashlib import sha256
 import json
 import re
 
-from xplat_engine.infrastructure.files import shipped_root
+from xplat_engine.infrastructure.files import encoded, sha, shipped_root
 
 
 REPORT_METADATA = {"level", "passed", "executor", "model", "model_version", "runner", "scope", "version", "command"}
 IDENTITY_FIELDS = {"target", "board", "revision", "profile", "image"}
 OBSERVATION_METADATA = REPORT_METADATA | IDENTITY_FIELDS | {
-    "exit_code", "sha256", "cpu", "id", "case", "kind", "type", "sample_count",
+    "exit_code", "sha256", "cpu", "id", "case", "kind", "type", "sample_count", "execution",
 }
+
+
+def execution_identity(plan, files, executor):
+    """Bind the observer to exactly the inputs and bytes available at execution."""
+    late = {"manifest.json", "test-result.json", "platform.lock", "composition.json", "build-ir.json"}
+    return {"plan_sha256": sha(encoded(plan)), "executor_sha256": sha(encoded(executor)),
+            "artifacts_sha256": sha(encoded({k: v for k, v in files.items() if k not in late}))}
+
+
+def check_application(test, report):
+    outcome = report["application"]
+    mode = test.get("completion", "returned")
+    samples = outcome["progress"]
+    code = outcome["exit_code"]
+    if (type(report.get("exit_code")) is not int or report["exit_code"] or outcome["state"] != mode
+            or outcome["window_ms"] != 41):
+        raise ValueError(f"application did not reach {mode}: {outcome}")
+    if mode == "returned":
+        if type(code) is not int or code != 0 or samples != [] or "progress" in test:
+            raise ValueError(f"unsuccessful application exit: {code}")
+    elif mode == "running":
+        if (not test.get("progress") or code is not None or not isinstance(samples, list) or len(samples) != 2
+                or not all(type(n) is int and 0 <= n < 2**32 for n in samples)
+                or not 0 < (samples[1] - samples[0]) % 2**32 < 2**31):
+            raise ValueError("no application progress within the observation window")
+    else:
+        raise ValueError("unknown application completion contract")
 
 
 def contains_observation(value, metadata=frozenset()):
@@ -87,13 +114,15 @@ def check_builtin(executor, report, plan, tools):
         if report.get("observed") != {"kind": "process-exit"} or report.get("exit_code") != 0:
             raise ValueError("executor missing successful host exit")
     elif executor == "zephyr_native":
-        if report["observed"] != test["success_line"]:
+        if report["observed"] != test["success_line"] or report["exit_code"] != 0:
             raise ValueError("executor missing native_sim observation for the expected success marker")
     elif executor == "ucsim":
         if (report["executor"] != "ucsim" or report["cpu"] != test["cpu"] or not report["cases"] or
                 report["executable_sha256"] != locked["sha256"]):
             raise ValueError("executor 8051 CPU, tool or observations differ")
     elif executor in ("renode_rv32", "renode_cortex"):
+        if executor == "renode_cortex":
+            check_application(test, report)
         if executor == "renode_cortex" and report["vector_base"] != plan["build"]["layout"]["origin"]:
             raise ValueError("model vector base differs from selected partition")
         if report["symbols"] != {name: row[1] for name, row in test["probes"].items()}:
@@ -110,7 +139,13 @@ def check_builtin(executor, report, plan, tools):
     elif executor in ("link_avr", "link_renode"):
         vector = plan["inputs"][test["files"]["vectors"]]
         label = "vectors " if executor == "link_renode" else "vector_set_sha256 "
-        if label + vector not in report["vector_results"] or not any("PASS" in line for line in report["vector_results"]):
+        terminal = ("PASS FreeRTOS IRQ/notification session, fragment timeout and recovery"
+                    if executor == "link_renode" else "continuous_session PASS")
+        lines = report["vector_results"]
+        if (not isinstance(lines, list) or not lines or label + vector not in lines or lines[-1] != terminal
+                or any("FAIL" in line for line in lines)
+                or (executor == "link_avr" and report["activity_result"] !=
+                    "PASS Timer0 150 ms stale prefix rejected, PB5 output 1/1/1/0, echo recovered")):
             raise ValueError("executor missing locked link vector results")
     elif executor in ("link_posix", "stream_vectors"):
         if report["vectors_sha256"] != plan["inputs"][test["files"]["vectors"]]:
@@ -123,6 +158,8 @@ def validate_report(report, *, require_status=False, plan=None, historical=False
         raise ValueError("executor must return test evidence with an execution level")
     if "passed" in report and report["passed"] is not True:
         raise ValueError("executor reported an unsuccessful test")
+    if any(report.get(key, False) is not False for key in ("timed_out", "timeout", "aborted")):
+        raise ValueError("executor reported a timeout or interruption")
     if "exit_code" in report and (type(report["exit_code"]) is not int or report["exit_code"] != 0):
         raise ValueError(f"executor reported an unsuccessful exit_code: {report['exit_code']!r}")
     if require_status and not report.keys() & {"passed", "exit_code"}:

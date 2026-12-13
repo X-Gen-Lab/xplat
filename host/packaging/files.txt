@@ -160,6 +160,7 @@ host/src/xplat_engine/infrastructure/toolchain.py
 host/src/xplat_engine/model/__init__.py
 host/src/xplat_engine/model/archive_inputs.py
 host/src/xplat_engine/model/build.py
+host/src/xplat_engine/model/cortex_image.py
 host/src/xplat_engine/model/device_binding.py
 host/src/xplat_engine/model/fixture.py
 host/src/xplat_engine/model/flash.py
@@ -639,6 +640,7 @@ products/stm32-robot-controller/chassis.json
 products/stm32-robot-controller/chassis/main.c
 products/stm32-robot-controller/endpoint/endpoint.c
 products/stm32-robot-controller/endpoint/endpoint.h
+products/stm32-robot-controller/endpoint/output.c
 products/stm32-robot-controller/gateway.json
 products/stm32-robot-controller/gateway/bridge/bridge.c
 products/stm32-robot-controller/gateway/bridge/bridge.h

@@ -9,6 +9,10 @@ import subprocess
 import sys
 import tempfile
 
+if __package__:
+    from .cortex_contracts import check_image
+else:
+    from cortex_contracts import check_image
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = {path.stem: json.loads(path.read_text()) for path in sorted((ROOT / 'platform/targets').glob('*.json'))
@@ -38,6 +42,7 @@ def exercise(cli, source, name, case, project, out, models):
         command.append("--require-test")
     verified = json.loads(run(*command))
     image = destination / "current"
+    check_image(image)
     plan, resources = read(image / "build-ir.json"), read(image / "resources.json")
     lock = read(image / "platform.lock")
     sdk = plan["build"]["source_sdk"]

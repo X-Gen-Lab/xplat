@@ -11,6 +11,7 @@
   "tests": {
     "h743-cube": {
       "executor": "renode-cortex",
+      "completion": "returned",
       "fixture": {
         "scope": "model"
       },

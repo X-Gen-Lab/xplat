@@ -11,6 +11,7 @@
   "tests": {
     "g474-cube": {
       "executor": "renode-cortex",
+      "completion": "returned",
       "fixture": {
         "scope": "model"
       },
@@ -26,6 +27,7 @@
     },
     "g071-cube": {
       "executor": "renode-cortex",
+      "completion": "returned",
       "fixture": {
         "scope": "model"
       },
@@ -41,6 +43,7 @@
     },
     "h743-cube": {
       "executor": "renode-cortex",
+      "completion": "returned",
       "fixture": {
         "scope": "model"
       },

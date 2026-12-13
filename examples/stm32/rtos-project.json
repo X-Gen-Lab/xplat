@@ -11,6 +11,8 @@
   "tests": {
     "g474-cube-freertos": {
       "executor": "renode-cortex",
+      "completion": "running",
+      "progress": "xp_result",
       "fixture": {
         "scope": "model"
       },
@@ -26,6 +28,8 @@
     },
     "g071-cube-freertos": {
       "executor": "renode-cortex",
+      "completion": "running",
+      "progress": "xp_result",
       "fixture": {
         "scope": "model"
       },
@@ -41,6 +45,8 @@
     },
     "h743-cube-freertos": {
       "executor": "renode-cortex",
+      "completion": "running",
+      "progress": "xp_result",
       "fixture": {
         "scope": "model"
       },

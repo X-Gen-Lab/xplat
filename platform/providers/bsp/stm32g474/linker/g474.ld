@@ -6,10 +6,10 @@ MEMORY {
 _stack_top = ORIGIN(RAM) + LENGTH(RAM);
 SECTIONS {
     .vectors : { KEEP(*(.vectors)) } >FLASH
-    .text : { *(.text*) *(.rodata*) } >FLASH
+    .text : { *(.text*) *(.rodata*) . = ALIGN(4); } >FLASH
     .ARM.exidx : { *(.ARM.exidx*) } >FLASH
-    .data : { . = ALIGN(4); _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } >RAM AT>FLASH
+    .data : ALIGN(4) { . = ALIGN(4); _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } >RAM AT>FLASH
     _ldata = LOADADDR(.data);
-    .bss (NOLOAD) : { . = ALIGN(4); _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; } >RAM
-    ASSERT(_ebss + 1024 <= _stack_top, "RAM budget: reserve 1 KiB MSP")
+    .bss (NOLOAD) : ALIGN(4) { . = ALIGN(4); _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; } >RAM
+    ASSERT(((_ldata | _sdata | _edata | _sbss | _ebss) % 4 == 0) && _ebss + 1024 <= _stack_top, "RAM budget: reserve 1 KiB MSP")
 }

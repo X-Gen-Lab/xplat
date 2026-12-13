@@ -10,9 +10,10 @@ from xplat_engine.model.build import (
     GENERATED_METADATA, IMAGE_FORMAT, IR_FORMAT, LOCK_FORMAT, OUTPUT_LOCK, TEST_PROOF,
     build_roots, check_budget, read_json, verify_input_digests,
 )
+from xplat_engine.model.cortex_image import load_image
 from xplat_engine.model.manifest import ProjectError, identifier, read_object, unique_keys
 from xplat_engine.verification.attempts import read_test_proof
-from xplat_engine.verification.receipts import validate_report
+from xplat_engine.verification.receipts import execution_identity, validate_report
 
 
 def tested_image(out, owner=None):
@@ -70,8 +71,15 @@ def inspect_members(read_member, *, inventory_files=None):
             lock.get("inputs") == ir.get("inputs"), "image lock or IR digest mismatch")
     usage = metadata["resources.json"]
     check_budget(ir, usage)
+    if "layout" in ir.get("build", {}):
+        require({"app.elf", "app.bin", "app.hex"} <= files.keys(), "missing Cortex-M payload")
+        observed = load_image(ir, read_member("app.elf"), read_member("app.bin"),
+                              read_member("app.hex"), usage["sections"])
+        require(all(usage.get(k) == v for k, v in observed.items()), "Cortex-M load report differs from ELF")
     if "test-result.json" in files:
         validate_report(metadata["test-result.json"], plan=ir, tools=lock.get("tools"), require_status=True)
+        require(metadata["test-result.json"].get("execution") ==
+                execution_identity(ir, files, lock["tools"].get("executor")), "test receipt does not match image")
     return {"ir": ir, "resources": usage, "manifest": manifest, "lock": lock,
             "test": metadata.get("test-result.json")}
 

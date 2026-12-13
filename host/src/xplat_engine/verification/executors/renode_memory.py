@@ -27,9 +27,24 @@ def observe(plan, image, env, model, scope, *, vector=None):
     probes = test.get("probes")
     if not isinstance(probes, dict) or not 1 <= len(probes) <= 16:
         raise ValueError("expected between one and sixteen symbol probes")
-    commands = ["mach create", "machine LoadPlatformDescription @board.repl",
-                "sysbus LoadELF @app.elf", 'emulation RunFor "0.041"' if vector is not None else 'emulation RunFor "0.002"']
+    commands = ["mach create", "machine LoadPlatformDescription @board.repl", "sysbus LoadELF @app.elf"]
     link_map = (image / "link.map").read_text()
+    outcome = {}
+    if vector is not None:
+        def read_word(name):
+            if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_]\w*", name):
+                raise ValueError("invalid application progress symbol")
+            return f"sysbus ReadDoubleWord 0x{linked_ram_address(plan, link_map, name, 32):x}"
+
+        running = test.get("completion", "returned") == "running"
+        if running:
+            sample = read_word(test.get("progress"))
+            commands.extend(['emulation RunFor "0.020"', sample, 'emulation RunFor "0.021"', sample])
+        else:
+            commands.append('emulation RunFor "0.041"')
+        commands.extend([read_word("xp_app_state"), read_word("return_code")])
+    else:
+        commands.append('emulation RunFor "0.002"')
     expected = {}
     for name, constraint in sorted(probes.items()):
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) or not isinstance(constraint, list) or len(constraint) != 2:
@@ -58,9 +73,20 @@ def observe(plan, image, env, model, scope, *, vector=None):
     actual = [int(v, 16) for v in re.findall(r"^0x([0-9a-fA-F]+)\s*$", result.stdout, re.M)]
     if vector is not None and (not actual or actual.pop() != vector):
         raise ValueError("Cortex-M VTOR differs from linked vector base")
+    if vector is not None:
+        if len(actual) != len(expected) + (4 if running else 2):
+            raise ValueError("missing application outcome or progress sample")
+        progress = actual[:2] if running else []
+        state, status, *actual = actual[len(progress):]
+        status = status - (1 << 32) if status & (1 << 31) else status
+        outcome["application"] = {
+            "state": {0: "unstarted", 1: "running", 2: "returned", 3: "fault"}.get(state, "unknown"),
+            "exit_code": None if state == 1 and status == 0 else status,
+            "progress": progress, "window_ms": 41,
+        }
     if result.returncode or actual != list(expected.values()):
         raise ValueError(f"Renode model exit {result.returncode}, symbols {list(expected)}: "
                          f"expected {list(expected.values())}, observed {actual}\n{result.stdout[-1800:]}")
     version = observer_output([renode, "--version"], env=env, text=True, timeout=15).splitlines()[0]
     return {"passed": True, "level": "model", "scope": scope, "executor": version,
-            "exit_code": result.returncode, "symbols": dict(zip(expected, actual))}
+            "exit_code": result.returncode, "symbols": dict(zip(expected, actual)), **outcome}
