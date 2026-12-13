@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "role": "qa",
+  "actor": "qa",
+  "source_revision": "a1f68831cc70c824cf6dc999bb97f32dee81740b",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_qa",
+      "command": "M metrics.py && M metrics-negative.py && L noble && XPLAT_STYLE_BASE=b0ef8a23e7c1f065dd5cad66f29ed3aeddc1af54 XPLAT_REQUIRE_ALL_TESTS=1 bash engineering/ci/check.sh",
+      "observed": "主线 1221 条，重复、缺失、等长替换和旧 1223 均拒绝。当前 1492 个路径，53895 行源码，Host 109 模块、345 条内部依赖。独立全检 [533, 7, 62] 通过。 独立 Noble 环境三套共 602 项，无跳过。Windows 与 Linux 当前树计量逐项一致。 本轮执行记录位于 XPlat-PR68/qa/final/L/logs/noble.log，SHA-256 cb5398a52c7447dcd915dae7fb4bab986341e01c1f9bf48105f705ee02faf108。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "sdk_qa",
+      "command": "M extension && M sdk-paired.py \"$D/evidence\" && M official-idf && M ota54-supported && M ota-cross.py && M runtime && bash uid-sysfs.sh s2net && bash offline2-libs.sh esp-idf s2libs second",
+      "observed": "两端重新注册 SDK，外部板实编，损坏与缺包拒绝，离线恢复后 ELF 同一。ESP-IDF 5.4.2 和 5.5.6 的双槽 OTA 分别完成升级、冷启、试启动中断及自动恢复。8 份 UART 事件一致，C3/S3 和 Zephyr 原生运行通过。两种 ESP 成功行后 abort 的测试、验证、打包均拒绝。 无系统账户的 UID 1001 在断网环境安装并验证 Zephyr 和两版 IDF，身份与独立离线恢复结果一致。ESP32-S3 原生重定位后两次 QEMU 运行的 16 件清单一致，缺失、增加或更换引导文件均拒绝。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/extension.log，SHA-256 1b8bcc8ba9bd3b615dc0d1aadad094160a4564aee409482ad42cf6777fa05565。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "cube_qa",
+      "command": "M matrix && M owned && M native-models && M zephyr-case && bash noble-b.sh && bash offline2.sh zephyr s2 second",
+      "observed": "六组 Cube 官方源实编。外部 CMake 与消费端 ELF 相同，错误装载起点、搬运错位和越权头拒绝。Zephyr G474 5 次重复观测，时钟、串口和返回值符合预期，23 反例拒绝。 在隔离的 Noble 根目录重现缺失 libc.a，补装同版本 Arm newlib 后外部工程通过，8 个反例拒绝且可恢复。独立数字用户使用只读 SDK、私有缓存和重定位目录，完成 Zephyr 模型和返回 23 拒绝。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/owned.log，SHA-256 6f8098d722613e134af80df23439b51b41480e7872f256e680a3f58d46f954c1。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "hardware_qa",
+      "command": "M physical-current.py && R specific && M negative-current.py",
+      "observed": "六款 DFP 对照无差异。RAM、ADC 和时钟等 9 条外部反例分别在解析和配置拒绝。另验证改名、移除芯片信息及总线、复用、IRQ、DMA、触发冲突。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/physical-current.py.log，SHA-256 8ca5d84dd99d42653a0064745b50a70ce9e95b19a4cd80f06954e0d62dc676e9。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "memory_qa",
+      "command": "M all-elf \"$NEG/L\" && M align-current && M offset && M boot.py",
+      "observed": "两侧各 30 份独立解析，旧 4 份和 12 个结构变异被拒，8 个当前及恢复对照通过。复核 Boot、别名、C++ 构造、栈堆、分区、DMA 可达性和 Armv6-M 非对齐故障。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/all-elf.log，SHA-256 de1b4c5285d8fa28477e5714a16bf9c2ead34aebf25e2dc35edee32cf0e4a474。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "runtime_qa",
+      "command": "L rt-failure.py && M matrix && M return-current.py && python -B tests/device/cortex/run.py && python -B rt-failure.py",
+      "observed": "M0+、M3、M4、M7、M33 各注入创建任务、创建定时器和启动调度失败。15 次均拒绝且不重复调用。三款原有 STM32 模型直读 42 与返回 23 时三条 CLI 均拒绝。 Windows 同样覆盖五个 CPU 与 15 个失败入口。 本轮执行记录位于 XPlat-PR68/qa/final/L/logs/rt-failure.py.log，SHA-256 a2a57cb8e3f906ce12ea36e5fac0f8a3e9891a2aabfab4566aa81efdd3032108。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "device_qa",
+      "command": "M matrix && R specific && R legacy-noble && R make-old.py && R legacy-impact.py",
+      "observed": "12 个设备工程，G474 总线模型 [6,2,0]。复核串口、外部中断、时钟、定时器及故障恢复。RV32、双 UART、AVR 逐个 0→23→0，三个错误入口共 9 次拒绝，恢复 ELF 一致。另核对两处旧 Make 的三个实编产物与 CI 路由。 本轮执行记录位于 XPlat-PR68/qa/final/R/logs/specific.log，SHA-256 62c1e52ed695a02d35c150ba48bfefe7f550f18adbb7938ca36cf4ccb5d48d55。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "control_qa",
+      "command": "L motor.sh && R specific && M boot.py",
+      "observed": "首过流持续高电流时不可清除，低电流恢复。G474 真实固件对寄存器模型，PWM 32→0，主输出位由 1 转 0，13 步结束。FDCAN 两步通过，Boot 与升级镜像边界通过。 本轮执行记录位于 XPlat-PR68/qa/final/L/logs/motor.sh.log，SHA-256 7e2c97c9fb7669f4af80e6926d08a6c9b987fbaac57e1d8c11d65fa6bf52ad4d。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "family_qa",
+      "command": "M matrix && R matrix && M firmware-compare.py && M rollup.py 14",
+      "observed": "六种芯片、14 个场景，GNU Arm 10.3.1 与 13.2.1 各有 14/14 个模型观测，ELF、MAP、BIN、HEX 均独立核查。六个新增模型回执另行逐字节比对。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/target-matrix.json，SHA-256 8e42cf14287b642d9cc6e0093975d97f599ffc41dc06b5be15ec9da686589a0f。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "tools_qa",
+      "command": "M plans.py && M extension && M host-try.py",
+      "observed": "84 项只读烧录和调试计划，原始双电机裸烧被拒。核验 G474 冷热缓存、损坏后重编、错目标、陈旧结果、退出 23、信号、超时与旧回执回填。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/plans.py.log，SHA-256 0cc3e9f8724ef81a1c9b9ad79a97cbc3c2ee48bec9b21f85b2733616db299ecc。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "product_qa",
+      "command": "R robot && R joint-negative.py && R multi-observe.py && M live-current.py && L ci-cases.py && R esp-matrix family && R esp-matrix gateway",
+      "observed": "Linux、S3、H743、G071 与双 G474 均有实际软件执行。联合软件执行 8 条观测，10 项回执与源身份变异拒绝，恢复通过。四份 MCU ELF 各 3 次重放，桥路收发和失联行为复核。 家族 9 个 ESP 目标，网关 Host 与 9 个 ESP 目标，均首次通过。上一轮软件的 ESP32-WDT P2 未在此次同配置重现，保留再现、波及 S3、配置或源码相关、输出漂移或误绿即重开的条件。 本轮执行记录位于 XPlat-PR68/qa/final/R/logs/joint-negative.py.log，SHA-256 6210e9a2944777e6b99a45d8eab5d4e7967de7481d61ab8e3fd7e0f40224d898。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "review_qa",
+      "command": "L noble && M zephyr-case && M probe-abort esp32c3 && R probe-abort esp32s3 && python -m unittest -v tests.host.test_sdk_registry tests.qualification.test_release_matrix && python3 engineering/release/release_coverage.py --output coverage.json",
+      "observed": "对 9 个初始缺陷和 20 个追加问题逐条关联同一提交的原始实测。C3 和 S3 在成功字样后异常终止，测试、验证、打包各返回 1。测试错误包含嵌套探针回溯。 本轮 PR 68 的 6 项托管问题及恢复逐项关联实测。SDK 与原生清单 12 测试通过，覆盖率逐文件门槛为 90%，16 项通过。最初隔离工位缺少 libslirp 和未刷新 sysfs 的中断已保留，补齐环境后均在新目录全程复验。 本轮执行记录位于 XPlat-PR68/qa/final/Windows/pr68-observed.json，SHA-256 2bdfddc177c194d7d7fcad667f3259f3ef001c02e2018a0ed53bf31e2152815d。 29 项证据映射 XPlat-PR68/qa/final-review/findings.json，SHA-256 257dfed558b00c65acbc59b2e1e5887171e0b8f6cf7fb2e4428dfc531965f348。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "qualification_qa",
+      "command": "M compare.py cold && M compare.py install",
+      "observed": "双冷 254 件一致，原 248 件与新增 6 件分开核验。两侧 wheel、sdist、分离平台共六个离线消费目录，各自 14 场景，与源码的 140 件逐字节相同。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/install.json，SHA-256 11186fc765be7f911fce087a9e7aead8167424623649150c87c260c1ac46292c。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    },
+    {
+      "criterion": "candidate_qa",
+      "command": "R asset-check.py && R docs-graph.py && R env-case.py && M compare.py assets \"$D/A/rc\" \"$D/B/rc\" && python -B cross-review.py \"$SRC\" \"$NOBLE_LOG\"",
+      "observed": "13 件候选，SPDX 340 包、118 文件、686 关系，复核 371 个 MAP 保留成员和两个动态依赖。QA 双侧与独立还原站双侧一致，发行授权另判。 独立复核同修订审查主体 13 项、358 份原始材料和 67 处引用。每侧 8 个发行说明相对链接在独立资产根目录外，对应离线页面均可达，保留 NOTES-LINKS P3。原生清单 23+15 项变异均拒绝并恢复，前一次工具锁漂移在 12 份双侧 G474 锁上未复发。 本轮执行记录位于 XPlat-PR68/qa/final/M/logs/assets.json，SHA-256 94f442e7f5cdf3664ab962ade485745c0c63492a7befa5cffa2eb9c1934157ba。 本轮独立日志总索引 XPlat-PR68/qa/final/evidence.sha256，SHA-256 5cae2346ca71fe5a5ef55dd9bc2cf8e454333c17b5686232e31d9e73fb3a7c0c。原站和还原站各两侧 SHA256SUMS 摘要 c51310b2aafdabe0446c6d207864411ab602cc86986771536d3a506e413e041c。物理实物与生产条件未评估，公开分发仍阻断。",
+      "evidence": "engineering/records/v0.7.0/recovery-qa.json",
+      "sha256": "36dcae5bb42a0a8a7d752cff1e7e3312667c99808a2718def2e17cd5290592ea"
+    }
+  ]
+}

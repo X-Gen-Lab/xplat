@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "role": "review",
+  "actor": "reviewer",
+  "source_revision": "a1f68831cc70c824cf6dc999bb97f32dee81740b",
+  "outcome": "PASS",
+  "checks": [
+    {
+      "criterion": "architecture_review",
+      "command": "git status -sb && git log -1 && python3 engineering/governance/governance.py status && python3 \"$LAB/scope.py\" && python3 \"$LAB/graph.py\" && XPLAT_REQUIRE_ALL_TESTS=1 bash engineering/ci/check.sh",
+      "observed": "独立 bundle 的检出均为 a1f68831，树 fb1dd896。主干 1221 路径，本修订 1492 路径。Host 109 个模块、345 条去重静态依赖边无环。相对 38c38575 有 1480 条路径逐项一致，8 改 4 增。Noble 24.04 上 533+7+62 个不同测试均通过，定义与发现日志复核无跳过。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/frozen.log raw/scope.json raw/graph.log raw/current-stats.json raw/strict/full.log raw/reconcile-level.log raw/strict/pr-style.log raw/ownership2.log raw/consumers.json。 风格检查成功无输出，其退出记录见 raw/strict/pr-style.rc 和 raw/strict.log。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "sdk_review",
+      "command": "bash \"$LAB/setup.sh\" && python3 \"$LAB/vendor-svd.py\" && python3 \"$LAB/external.py\" && bash \"$LAB/idf-anon2.sh\" esp-idf idf-rerun",
+      "observed": "从空登记站离线恢复六套 Cube 并核对 DFP、SVD、组件。仓外工程的 HAL 内容漂移和缺离线输入被拒，恢复后验收成功。无账户条目的 UID1000 仅获临时 HOME，ESP-IDF 5.4.2 两次 verify 的 JSON 摘要均为 72c76086…，首轮审查脚本读错名称字段，纠正并重跑。只读 Zephyr 4.2.0 私有缓存安装和验证通过。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/setup.log raw/vendor.log raw/external.log raw/idf-user.log raw/idf-rerun.log raw/idf-same.log raw/z.log raw/real-zephyr.log。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "cube_review",
+      "command": "bash \"$LAB/cube-prep.sh\" && bash engineering/ci/ci/replay-native.sh zephyr first && python3 \"$LAB/recheck-native.py\" zephyr-native",
+      "observed": "Arm 13.2.1 仅装头文件时 libc.a 未解析，补同版 newlib 4.4.0.20231231-2 后实际仓外 Cube CMake 通过，八种错误与漂移均拒且恢复。官方 HAL、CMSIS、LL 参与实编。Zephyr native 8 件逐项变更及身份错误共 24 次拒绝，原件恢复成功。G474 Zephyr 正常返回 0，重编 main 返回 23 和外来头均拒。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/strict/arm-check.log raw/cube.log raw/cube/verify.json raw/vendor.log raw/z.log raw/z/zephyr-stm32-model.json raw/real-zephyr.log。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "hardware_review",
+      "command": "python3 \"$LAB/vendor-svd.py\" && python3 \"$LAB/physical.py\" && python3 \"$LAB/part_alias.py\" && python3 \"$LAB/external.py\"",
+      "observed": "六个封装事实与供应商资料独立比对。物理资源九个负例覆盖 GPIO、DMA、ADC、IRQ、定时器、调试引脚和触发源约束，仓外补验时钟与 DMA 域不可达。两种旧目标绕开注册封装的描述均失败，原目标能 test 和 package。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/vendor.log raw/physical.log raw/alias.log raw/external.log raw/strict/full.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "memory_review",
+      "command": "bash \"$LAB/gnu-review.sh\" && bash \"$LAB/offset\" && python3 \"$LAB/external.py\"",
+      "observed": "GNU 13.2.1 的 14 个 ELF、MAP、BIN、HEX 逐件解码并核对搬运边界。偏移镜像 0x08008000 复位向量为 0x08008435，前段双哨兵未变。H743 分离 RAM 的 AXI 与 SRAM1 受独立计量。重新验证 C++ 构造、ABI、物理别名、栈堆、缓存及 DMA，分区重叠和不可达均拒。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/arm13.json raw/arm13-read.log raw/startup-stride.log raw/offset.log raw/memory.json raw/external.log raw/strict/full.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "runtime_review",
+      "command": "python3 \"$LAB/rt-failure.py\" && python3 \"$LAB/rt-queue.py\" && python3 tests/device/cortex/run.py && bash \"$LAB/gnu-review.sh\"",
+      "observed": "M0+、M3、M4、M7、M33 均调度成功。逐核注入静态任务、静态定时器、调度返回、定时器命令队列故障，20 次全部拒绝。14 个正式镜像的裸机返回及 FreeRTOS 计数真实读取，时基、协作执行与独占条件由全检交叉核对。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/scheduling.log raw/queue.log raw/cortex.log raw/startup-stride.log raw/strict/full.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "device_review",
+      "command": "QA_STATION=/home/vector/xqa68-1213/final2/M bash \"$LAB/capture-devices.sh\" && python3 \"$LAB/peer-negative.py\"",
+      "observed": "核对同一修订六系列 12 个仓外设备工程的 build、verify、load。6 项有模型运行，6 项仅有构建和装载核验。独立改变 SPI 回采值，原 ELF 从错误码 2 恢复至 0。GPIO、EXTI、串口、I2C、定时器、RTC、看门狗、单调时钟与错误路径由 CPU 模型和 Host 套件交叉验证。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/devices.log raw/devices.json raw/peer-negative.log raw/strict/full.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "control_review",
+      "command": "python3 \"$LAB/peer-negative.py\" && bash \"$LAB/product.sh\" && python3 \"$LAB/joint-neg.py\"",
+      "observed": "保持 ELF 不变，FDCAN 与电流采样变更各触发返回码 4 和 5，恢复均为 0。高电流 1200 超过阈值 1024 时不能清故障，降流后可恢复并再次锁存。双轴旧回执无效，新回执才确认停机。ADC、PWM、DMA、Flash 暂存与电源路径按设备和产品分层核验。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/peer-negative.log raw/product.log raw/joint-neg.log raw/devices.json raw/verify-product.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "family_review",
+      "command": "bash \"$LAB/gnu-review.sh\" && python3 \"$LAB/qa-elf.py\" /home/vector/xqa68-1213/final2",
+      "observed": "B 以 Ubuntu 24.04 GNU 13.2.1 独立实编实跑 G071、F103、F407、G474、H743、U575 两种运行方式及两个布局，14/14 MODEL_VERIFIED。再解码 C 的 M、R 双侧 28 套 ELF、BIN、HEX、MAP，逐对内容一致，未见加载地址错位或越界。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/arm13.log raw/arm13-matrix.json raw/arm13.json raw/startup-stride.log raw/qa-elf.log raw/elf-M.json raw/elf-R.json。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "tools_review",
+      "command": "python3 \"$LAB/external.py\" && python3 \"$LAB/plans.py\" && python3 \"$LAB/impact21.py\" && python3 \"$LAB/aggregate.py\"",
+      "observed": "冷建 17 单元，热建命中 17。损坏缓存、改变 constructor.cpp、恢复各只重编 1 单元，最终 ELF 一致。84 个工具计划及错误目标、序列号、旧代际、固件摘要和升级分区拒绝符合预期。影响分析 21 种输入，实际聚合脚本 33 种状态中 7 放行、26 拒绝。仅模拟探针。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/incremental.json raw/external.log raw/plans.log raw/zn/plans.json raw/impact.json raw/aggregate.log。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "product_review",
+      "command": "bash \"$LAB/product.sh\" && bash \"$LAB/product-check.sh\" && python3 \"$LAB/linked-review4.py\"",
+      "observed": "独立重演会话、超时、断线与故障重入。取 C-R 同修订六节点实物料逐件解包，Linux 为 Host，S3、H743、G071 及双 G474 为模型。76 个成员通过核验，4 项观测或来源变更被拒，恢复后整包通过。联合执行为 Host SIL，未将其写成六板联调。另核对 5.4.2 与 5.5.6 的八份 OTA UART，50 条观测完全对应，中断试运行后回到 ota_1。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/joint-neg.log raw/product.log raw/package.log raw/verify-product.log raw/zn/report.json raw/linked.log raw/impact.log raw/paired-ota.log。",
+      "evidence": "engineering/records/v0.7.0/recovery-review.json",
+      "sha256": "b25b370fbfee166542d9d69c7e9246e7e479f14a279cdc91c20eae295f256cc2"
+    },
+    {
+      "criterion": "review_review",
+      "command": "python3 \"$LAB/ownership2.py\" && python3 \"$LAB/recheck-native.py\" esp32s3-idf && python3 \"$LAB/recheck-native.py\" zephyr-native && PYTHONPATH=host/src python3 engineering/release/release_coverage.py --output /tmp/review/coverage.json",
+      "observed": "旧原始 404 份重算，结合未变树与新回归复核 29 项。六个新增 P1 在本修订完成负例和恢复，未发现未闭合 P0/P1。实际 16+8 件原生收据 41+24 次负向均拒，覆盖率 16 文件最低 94.69%。旧 ESP32 模型超时作为 P2 追踪，本轮同 ELF 五向量和后观察窗通过。P3 根说明相对链接须在源树或离线站阅读。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/prior-raw.json raw/scope.json raw/consumers.json raw/strict/coverage.json raw/real-esp.log raw/real-zephyr.log raw/gateway-compare.log raw/notes-links.log raw/hosted.json。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "qualification_review",
+      "command": "bash \"$LAB/cross-run.sh\" && python3 \"$LAB/native-cross.py\" && python3 \"$LAB/legacy-index.py\"",
+      "observed": "C M/R 与 D A/B 四份候选各 13 件逐字节相同。以 M 的 sdist 离线生成同字节 wheel，六系列仓外工程序列通过。B first 与 C second 原生 10 份记录一致。历史兼容 11 件另行核对 2092 个 SPDX 文件和八个目标，纯 wheel 及分离平台包各六个固件消费通过。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/assets.log raw/consumer.log raw/sdist.log raw/installed-six.log raw/native-cross.log raw/historical.log raw/legacy-index.log raw/historical/installed.log raw/historical/relocated.log。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    },
+    {
+      "criterion": "candidate_review",
+      "command": "python3 -B \"$LAB/release-compare.py\" a1f68831cc70c824cf6dc999bb97f32dee81740b /home/vector/xpd07-pr68/s2/{A,B}/rc /home/vector/xqa68-1213/final2/{M,R}/rc && python3 -B tools/index.py && python3 -B tools/qa-cross.py /home/vector/xqa68-1213/rig2/evidence",
+      "observed": "B 和 C 的 13 条主体观测均绑定 a1f68831。独立复读 C 的 1313 个原始文件及 68 阶段，非零 0。四站各 13 件完整且相同，SHA256SUMS 摘要 c51310b2aafdabe0446c6d207864411ab602cc86986771536d3a506e413e041c。源码、wheel、平台、C SDK、离线文档、机器人、发行说明、许可及 SPDX 118 项文件均核对。B 358 份原始记录清单 SHA256 78895618b805f22a87ad79b1f4c5cb461b7b25b96cb7154903f5a84b5376ee2f，QA 交叉对照 SHA256 b79bb85f46d258d7eb1443817a3b83050c0306e02f97c45c6075d1c78c2c1f97。实物、生产未评估，公开分发阻断。 独立原始记录位于 XPlat-PR68/review/S68b/，对应 raw/assets.log raw/linked.log raw/notes-links.log raw/clean-check.log raw/legacy-index.log raw/native-cross.log raw/hosted.json qa-cross.json raw.sha256。 正式 QA 14 项同修订 PASS，XPlat-PR68/qa/final-review/qa.json 摘要 d2bd5e6df6e7076ba008d496fb1179c53cae1937e66ed4b9586281ca565739d5。",
+      "evidence": "engineering/records/v0.7.0/pr68.md",
+      "sha256": "65f21d4ba221a5fbcf26106b92744b8b1ac92b757a05b1509350d4a22ec9a768"
+    }
+  ]
+}
