@@ -61,6 +61,23 @@ def replay(work, client):
     invoke("build", "--out-dir", work / "wrong-part", reject="Cube CPU, part or floating-point ABI differs")
     cmake.write_text(valid)
     invoke(*compare)
+    linker = consumer / "app.ld"
+    contract = linker.read_text()
+    offset = contract.replace("0x08000000, LENGTH = 512K", "0x08008000, LENGTH = 480K")
+    for label, source, error in (
+            ("shifted", offset, None),
+            ("load-prefix", offset.replace("rom PT_LOAD", "rom PT_LOAD FILEHDR PHDRS"), "PT_LOAD outside"),
+            ("wrong-load", contract.replace("LOADADDR(.data);", "LOADADDR(.data) + 4;"), "startup symbols disagree"),
+            ("odd-copy", contract.replace("LOADADDR(.data);", "LOADADDR(.data) + 1;").replace("_sidata | ", ""),
+             "unaligned startup word transfer"),
+            ("restored", contract, None)):
+        linker.write_text(source)
+        dest = work / label
+        invoke("configure", "--out-dir", dest)
+        invoke("build", "--locked", "--out-dir", dest, reject=error)
+        if not error:
+            invoke("verify", "--out-dir", dest)
+    invoke(*compare)
     print("Cube project-owned replay passed")
 
 

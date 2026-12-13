@@ -39,18 +39,61 @@ def load_segments(elf, origin, binary):
     return result
 
 
+def _startup(elf, sections, reset, native):
+    """Check CMSIS copy / zero symbols in the delivered ELF, also during offline verification."""
+    offset, stride, count = struct.unpack_from("<I10xHH", elf, 32)
+    fields = {"_sidata", "_sdata", "_edata", "_sbss", "_ebss"}
+    required = fields | {"Reset_Handler"}
+    values = {}
+    for i in range(count):
+        _, kind, _, _, start, size, names, _, _, width = struct.unpack_from("<10I", elf, offset + stride * i)
+        if kind != 2:
+            continue
+        require(width == 16 and size % width == 0 and start + size <= len(elf) and names < count,
+                "invalid ELF32 symbol table")
+        _, kind, _, _, base, length = struct.unpack_from("<6I", elf, offset + stride * names)
+        require(kind == 3 and base + length <= len(elf), "invalid symbol names")
+        for pos in range(start, start + size, width):
+            name, value, _, info, _, index = struct.unpack_from("<IIIBBH", elf, pos)
+            if not index or info >> 4 not in (1, 2):
+                continue
+            end = elf.find(b"\0", base + name, base + length)
+            require(end >= base + name, "invalid symbol name")
+            label = elf[base + name:end].decode("utf-8")
+            if label in required:
+                require(label not in values, f"duplicate startup symbol: {label}")
+                values[label] = value
+    require("Reset_Handler" in values and reset == (values["Reset_Handler"] | 1), "incorrect reset vector")
+    if native and not fields.intersection(values):
+        return  # A project with its own startup ABI owns its private symbols.
+    require(values.keys() == required, "incomplete CMSIS startup symbols")
+    require(all(values[name] % 4 == 0 for name in fields), "unaligned startup word transfer")
+    for name in ("data", "bss"):
+        section = sections.get("." + name)
+        start, end = values["_s" + name], values["_e" + name]
+        require((section is None and start == end) or (section and section["vma"] == start
+                and section["size"] == end - start and (name != "data" or section["lma"] == values["_sidata"])),
+                f"startup symbols disagree with .{name}")
+
+
 def load_image(plan, elf, binary, transport, sections):
     """Reconcile file offsets, section load/run coordinates, startup and partition ownership."""
-    layout = plan["build"]["layout"]
-    origin = layout["origin"]
+    layout = plan["build"].get("layout")
     memory = plan["hardware"]["memory"]
-    ram = memory[layout["ram"]]
-    top = ram["origin"] + ram["size"]
-    owner = layout["partitions"][plan["image"]]
-    prefix = owner.get("reserved_prefix", 0)
-    require(origin == memory["flash"]["origin"] + owner["offset"] + prefix
-            and layout["size"] == owner["size"] - prefix and 64 <= len(binary) <= layout["size"],
-            "invalid flash image extent or owner")
+    flash = memory["flash"]
+    if layout:
+        origin = layout["origin"]
+        ram = memory[layout["ram"]]
+        top = ram["origin"] + ram["size"]
+        owner = layout["partitions"][plan["image"]]
+        prefix = owner.get("reserved_prefix", 0)
+        require(origin == flash["origin"] + owner["offset"] + prefix
+                and layout["size"] == owner["size"] - prefix and 64 <= len(binary) <= layout["size"],
+                "invalid flash image extent or owner")
+    else:
+        origin = next((s["lma"] for s in sections if s["name"] == ".isr_vector"), -1)
+        require("cube" in plan and 64 <= len(binary) and flash["origin"] <= origin
+                and origin + len(binary) <= flash["origin"] + flash["size"], "invalid Cube firmware extent")
     by_name = {s["name"]: s for s in sections}
     allocated = elf_allocated(elf)
     require(len(by_name) == len(sections) and by_name.keys() == allocated.keys(), "ELF section set differs")
@@ -65,7 +108,9 @@ def load_image(plan, elf, binary, transport, sections):
             require(raw["type"] == 8, f"unexpected loaded section {name}")
         if name in {".data", ".bss"}:
             require((vma | size | (lma if name == ".data" else 0)) % 4 == 0
-                    and ram["origin"] <= vma < vma + size <= top - layout["stack"],
+                    and (not layout or ram["origin"] <= vma < vma + size <= top - layout["stack"])
+                    and any(b["usage"] == "sram" and b["origin"] <= vma < vma + size <= b["origin"] + b["size"]
+                            for b in memory.values()),
                     f"{name}: invalid startup word range")
         if raw["type"] == 8:
             continue
@@ -92,9 +137,16 @@ def load_image(plan, elf, binary, transport, sections):
             and all(encoded.get(addr) == binary[addr - origin]
                     for start, end, _ in loaded for addr in range(start, end)),
             "Intel HEX differs from ELF load bytes")
-    require(msp == top and msp % 8 == 0, "incorrect initial stack pointer")
+    _startup(elf, by_name, reset, not layout)
+    require(msp % 8 == 0 and (msp == top if layout else any(
+        b["usage"] == "sram" and b["origin"] < msp <= b["origin"] + b["size"] for b in memory.values())),
+        "incorrect initial stack pointer")
     require(reset & 1 and any(raw["flags"] & 4 and raw["vma"] <= (reset & ~1) < raw["vma"] + raw["size"]
                               for raw in allocated.values()), "reset vector outside executable code")
+    result = dict(vector_base=origin, initial_msp=msp, reset_vector=reset, load_segments=segments,
+                  binary_extent_bytes=len(binary))
+    if not layout:
+        return result
     stack = by_name.get(".stack", {})
     require(stack.get("size") == layout["stack"] and stack["vma"] + stack["size"] == top,
             "ELF main stack reservation disagrees with layout")
@@ -104,5 +156,4 @@ def load_image(plan, elf, binary, transport, sections):
         require(all(p["window"] == layout["dma_bank"] for p in dma["placements"])
                 and dma["vma"] % layout["alignment"] == dma["size"] % layout["alignment"] == 0,
                 "misplaced or misaligned DMA section")
-    return dict(vector_base=origin, initial_msp=msp, reset_vector=reset, load_segments=segments,
-                heap_reservation_bytes=layout["heap"], binary_extent_bytes=len(binary))
+    return dict(result, heap_reservation_bytes=layout["heap"])

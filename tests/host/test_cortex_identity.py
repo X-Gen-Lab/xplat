@@ -128,6 +128,35 @@ class PackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "stm32g474ret6.*reviewed package"):
                     resolve(project, ROOT)
 
+    def test_legacy_board_cannot_drop_or_rename_the_part_to_move_a_pin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "external"
+            shutil.copytree(ROOT / "examples/hardware/dual-uart", root)
+            project = root / "project.json"
+            spec = json.loads(project.read_bytes())
+            spec["hardware"].update(board="board.json", claims=[{"owner": "second-owner", "resource": "gpio.PA0"}])
+            project.write_text(json.dumps(spec))
+            hw = hardware("nucleo-g474re")
+            board, chip, soc = hw["board"], hw["part"], hw["soc"]
+            board["part"], chip["soc"] = "part.json", "soc.json"
+            soc["core"] = "@xplat/platform/hardware/cores/cortex-m4f.json"
+            pins = soc["pins"]
+            pins["gpio.PA9"], pins["gpio.PA0"] = pins["gpio.PA0"], pins["gpio.PA9"]
+            for variant in ("alias", "direct", "unlabelled"):
+                if variant == "alias":
+                    chip["id"] = "g474ret6"
+                elif variant == "direct":
+                    del board["part"]
+                    board["soc"] = "soc.json"
+                    soc["memory"] = chip["memory"]
+                else:
+                    soc["id"] = "carrier"
+                    del soc["capabilities"]["cmsis_device"]
+                for name, doc in (("board", board), ("part", chip), ("soc", soc)):
+                    (root / (name + ".json")).write_text(json.dumps(doc))
+                with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "reviewed package"):
+                    resolve(project, ROOT)
+
     def test_macro_core_and_fp_substitutions(self):
         good = hardware("nucleo-g474re")
         self.assertEqual(check_package(good, Inputs(ROOT, ROOT))["jlink"], "STM32G474RE")

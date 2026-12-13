@@ -101,6 +101,14 @@ def _hardware(project, target, inputs):
         data["hardware"] = ("@xplat/" if origin == "platform" else "") + rel
     if "hardware" in project or "hardware" in data or default_board.is_file():
         available = load_hardware(project.get("hardware", {}), data, inputs)
+        if default_board.is_file() and ("board" in project.get("hardware", {}) or "hardware" in data):
+            # A relocated board may select other routes. Its registered revision
+            # cannot acquire a different package by renaming or omitting a layer.
+            reference = load_hardware({}, {"board": data["board"], "revision": data["revision"]}, inputs)
+            part = reference.get("part", {}).get("id")
+            if part and "cmsis_device" in reference["soc"].get("capabilities", {}):
+                if available.get("part", {}).get("id") != part:
+                    raise ProjectError(f"{target.key}: registered board requires reviewed package {part}")
     return effective_abi(data.get("abi", {}), available, target.key), available
 
 
@@ -183,8 +191,8 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
                                             {m.data["id"]: m.data for m in modules}, inputs, model=hardware,
                                             fixture=fixture, providers=bindings)
         if (target_spec.get("source_sdk", {}).get("adapter") == "stm32cube" or
-                hardware.get("part", {}).get("id", "").startswith("stm32") or
-                target_spec["backend"] == "native" and "cmsis_device" in abi):
+                "cmsis_device" in abi or abi.get("soc_id", "").startswith("stm32") or
+                abi.get("part_id", "").startswith("stm32")):
             from xplat_engine.catalog.stm32 import check_package
             check_package(hardware, inputs)
     elif fixture or target_spec.get("hardware_claims") or any(

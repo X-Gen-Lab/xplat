@@ -71,7 +71,7 @@ def inspect_members(read_member, *, inventory_files=None):
             lock.get("inputs") == ir.get("inputs"), "image lock or IR digest mismatch")
     usage = metadata["resources.json"]
     check_budget(ir, usage)
-    if "layout" in ir.get("build", {}):
+    if "layout" in ir.get("build", {}) or "cube" in ir:
         require({"app.elf", "app.bin", "app.hex"} <= files.keys(), "missing Cortex-M payload")
         observed = load_image(ir, read_member("app.elf"), read_member("app.bin"),
                               read_member("app.hex"), usage["sections"])

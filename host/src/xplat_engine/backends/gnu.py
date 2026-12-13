@@ -499,7 +499,7 @@ def inspect(plan, image, tools, env):
                 linked.add(symbol)
     if "layout" in plan["build"]:
         from xplat_engine.backends.cortex_image import check_image
-        totals.update(check_image(plan, image, sections, symbols, tools, env))
+        totals.update(check_image(plan, image, sections, tools, env))
     return {"stack_reservation_bytes": None, **totals,
             "sections": sections, "accounting_ranges": accounting, "bank_charges": charges,
             "heap_symbols": sorted(linked), "heap_reservation_bytes": totals.get("heap_reservation_bytes"),

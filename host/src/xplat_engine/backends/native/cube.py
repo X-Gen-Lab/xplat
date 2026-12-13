@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 import re
 import shutil
-import struct
 import subprocess
 
 from xplat_engine.backends import gnu
@@ -12,6 +11,7 @@ from xplat_engine.backends.native.contract import NativeBuild
 from xplat_engine.backends.native.input_audit import cmake_inputs, copy_link_map, normalize_paths, project_units
 from xplat_engine.backends.native.toolchain import cmake_program, include_inputs
 from xplat_engine.infrastructure.files import encoded, file_hash, require, sha
+from xplat_engine.model.cortex_image import load_image
 from xplat_engine.infrastructure.toolchain import object_symbols, system_includes
 from xplat_engine.model.native_sdk import source_sdk
 
@@ -195,22 +195,10 @@ def inspect(plan, image, tools, env):
     report = gnu.inspect(_gnu_view(plan), image, tools, env)
     binary = (image / "app.bin").read_bytes()
     require(64 <= len(binary) == report.get("flash_bytes"), "Cube BIN extent differs from ELF")
-    with (image / "app.elf").open("rb") as stream:
-        header = stream.read(20)
-    require(header[:6] == b"\x7fELF\x01\x01" and header[18:20] == b"\x28\x00", "Cube needs 32-bit ARM ELF")
+    report.update(load_image(plan, (image / "app.elf").read_bytes(), binary,
+                             (image / "app.hex").read_bytes(), report["sections"]))
     listing = subprocess.check_output([tools["nm"], "--defined-only", "app.elf"], cwd=image, env=env, text=True)
     symbols = {row[2]: int(row[0], 16) for row in map(str.split, listing.splitlines()) if len(row) == 3}
     require({"Reset_Handler", "main", "SystemInit", *plan["cube"]["symbols"]} <= symbols.keys(),
             "Cube ELF missing startup or selected component symbols")
-    msp, reset = struct.unpack_from("<II", binary)
-    memory = plan["hardware"]["memory"].values()
-    require(msp % 8 == 0 and any(bank["usage"] == "sram" and bank["origin"] < msp <= bank["origin"] + bank["size"]
-                                 for bank in memory), "Cube MSP is outside physical SRAM")
-    vector = next((s for s in report["sections"] if s["name"] == ".isr_vector"), {})
-    require(vector and vector["lma"] == vector["vma"] and vector["size"] >= 64 and "LOAD" in vector["flags"]
-            and vector["lma"] == min(s["lma"] for s in report["sections"] if "LOAD" in s["flags"])
-            and reset == (symbols["Reset_Handler"] | 1) and vector["lma"] < reset < vector["lma"] + len(binary)
-            and any("CODE" in s["flags"] and s["vma"] <= (reset & ~1) < s["vma"] + s["size"]
-                    for s in report["sections"]), "Cube vector table or reset address differs from ELF")
-    return dict(report, scope="Cube project-owned firmware", initial_msp=msp, reset_vector=reset,
-                vector_base=vector["lma"], consumed_symbols=plan["cube"]["symbols"])
+    return dict(report, scope="Cube project-owned firmware", consumed_symbols=plan["cube"]["symbols"])
