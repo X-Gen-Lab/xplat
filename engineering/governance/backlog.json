@@ -1550,11 +1550,10 @@
       ],
       "evidence": [
         "docs/decisions/0014-source-sdk.md",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "architecture",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M1",
@@ -1569,11 +1568,10 @@
       ],
       "evidence": [
         "platform/dependencies/sdk/releases.json",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "sdk",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M2",
@@ -1589,11 +1587,10 @@
       ],
       "evidence": [
         "docs/guides/sdk-install.md",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "cube",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M3",
@@ -1608,11 +1605,10 @@
       ],
       "evidence": [
         "host/src/xplat_engine/resolver/devices.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "hardware",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M4",
@@ -1627,11 +1623,10 @@
       ],
       "evidence": [
         "host/src/xplat_engine/backends/cortex_image.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "memory",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M5",
@@ -1646,11 +1641,10 @@
       ],
       "evidence": [
         "tests/device/cortex/run.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "runtime",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M6",
@@ -1666,11 +1660,10 @@
       ],
       "evidence": [
         "docs/guides/stm32-runtime-devices.md",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "device",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M7",
@@ -1686,11 +1679,10 @@
       ],
       "evidence": [
         "tests/device/test_cube_devices.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "control",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M8",
@@ -1707,11 +1699,10 @@
       ],
       "evidence": [
         "engineering/ci/stm32_matrix.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "family",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M9",
@@ -1726,11 +1717,10 @@
       ],
       "evidence": [
         "engineering/ci/gnu_incremental.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "tools",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M10",
@@ -1747,11 +1737,10 @@
       ],
       "evidence": [
         "engineering/ci/ci/replay-stm32-robot.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "product",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-M11",
@@ -1765,11 +1754,10 @@
         "审查全部架构、行为和声明，逐项复现和独立复验，关闭 P0/P1、处置 P2"
       ],
       "evidence": [
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "review",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-QA",
@@ -1783,11 +1771,10 @@
         "干净安装、仓外消费、分离平台包、离线恢复、全矩阵及双侧工件逐字节核验"
       ],
       "evidence": [
-        "engineering/records/v0.7.0/qa.json",
-        "engineering/records/v0.7.0/review.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "qualification",
-      "state": "DONE"
+      "state": "REVIEW"
     },
     {
       "id": "V07-RC",
@@ -1802,11 +1789,10 @@
       ],
       "evidence": [
         "engineering/governance/governance.py",
-        "engineering/records/v0.7.0/review.json",
-        "engineering/records/v0.7.0/qa.json"
+        "engineering/records/v0.7.0/recovery.json"
       ],
       "role": "candidate",
-      "state": "DONE"
+      "state": "REVIEW"
     }
   ]
 }
