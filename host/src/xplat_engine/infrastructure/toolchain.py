@@ -105,7 +105,7 @@ def intel_hex(data, *, entry=None):
     return image
 
 
-def elf_allocated(data):
+def elf_allocated_rows(data):
     """Read nonempty SHF_ALLOC entries of a linked, little-endian ELF32/64 file."""
     require(len(data) >= 64 and data[:4] == b"\x7fELF" and data[4] in (1, 2)
             and data[5:7] == b"\x01\x01", "unsupported ELF encoding")
@@ -119,7 +119,6 @@ def elf_allocated(data):
             "invalid ELF section table")
     _, kind, _, _, base, size, *_ = entry.unpack_from(data, offset + names * stride)
     require(kind == 3 and base + size <= len(data), "invalid ELF section names")
-    result = {}
     for pos in range(offset, offset + stride * count, stride):
         key, kind, flags, vma, start, length, *_ = entry.unpack_from(data, pos)
         if not flags & 2 or not length:
@@ -127,8 +126,15 @@ def elf_allocated(data):
         end = data.find(b"\x00", base + key, base + size)
         require(end > base + key and (kind == 8 or start + length <= len(data)), "invalid allocated ELF section")
         name = data[base + key:end].decode("utf-8")
+        yield name, dict(vma=vma, size=length, flags=flags, offset=start, type=kind)
+
+
+def elf_allocated(data):
+    """Named-section contracts require unique entries. MAP matching also uses addresses."""
+    result = {}
+    for name, row in elf_allocated_rows(data):
         require(name not in result, f"duplicate ELF section {name}")
-        result[name] = dict(vma=vma, size=length, flags=flags, offset=start, type=kind)
+        result[name] = row
     require(result, "no allocated ELF sections")
     return result
 

@@ -4,7 +4,8 @@ from pathlib import PurePosixPath
 import re
 
 from xplat_engine.infrastructure.files import require, sha
-from xplat_engine.infrastructure.toolchain import elf_allocated
+from xplat_engine.infrastructure.toolchain import elf_allocated_rows
+from xplat_engine.model.flash import validate_image
 
 
 _CONTRIBUTION = re.compile(
@@ -14,8 +15,11 @@ _CONTRIBUTION = re.compile(
 
 def linked_inputs(link_map, elf):
     """One retained contribution per input member, cross-checked against its ELF section."""
-    sections = elf_allocated(elf)
+    sections = {}
+    for name, row in elf_allocated_rows(elf):
+        sections.setdefault(name, []).append((row["vma"], row["vma"] + row["size"]))
     result = {}
+    merged, label = set(), ""
     section = None
     active = False
     for line_number, line in enumerate(link_map.splitlines(), 1):
@@ -24,27 +28,38 @@ def linked_inputs(link_map, elf):
         elif active and line and not line[0].isspace():
             section = line.split()[0]
         elif active and section in sections:
+            if line.startswith(" ."):
+                label = line.split()[0]
+            elif not line.lstrip().startswith("0x"):
+                label = ""
             match = _CONTRIBUTION.fullmatch(line)
             if not match:
                 continue
             address, size = int(match[1], 16), int(match[2], 16)
             if not size:
                 continue
-            output = sections[section]
-            start = output["vma"]
-            # GNU ld can list an entirely merged string at the exclusive output end.
-            if address == start + output["size"]:
+            ranges = sections[section]
+            owners = sum(start <= address and address + size <= end for start, end in ranges)
+            # GNU ld prints pre-merge lengths for pooled strings. These rows alone
+            # cannot prove a retained member, even if the start is in the section.
+            pooled = re.search(r"\.str\d+\.\d+$", label)
+            label = ""
+            if not owners and pooled and any(
+                    start <= address <= end for start, end in ranges):
+                merged.add((match[3] or match[5], match[4] or match[5]))
                 continue
-            require(start <= address and address + size <= start + output["size"],
+            require(owners == 1,
                     f"link map line {line_number} outside allocated ELF section {section}")
             members = result.setdefault(match[3] or match[5], {})
             members.setdefault(match[4] or match[5], dict(line=line_number, section=section,
                                                           address=hex(address), size=size))
+    require(all(member in result.get(path, {}) for path, member in merged),
+            "pooled string without independent retained contribution")
     require(result, "no retained linker inputs match the allocated ELF sections")
     return result
 
 
-def _idf_origin(path, plan, tools):
+def _idf_origin(path, plan, tools, boot):
     name = PurePosixPath(path).name
     if path.startswith("/XPLAT_TOOLCHAIN/"):
         files = tools["compiler_runtime_files"]
@@ -63,7 +78,10 @@ def _idf_origin(path, plan, tools):
     require(path.startswith("esp-idf/"), f"unclassified ESP-IDF link input: {path}")
     component = path.split("/")[1]
     project = plan["esp_idf"]["components"]
-    if component in project:
+    if boot and component in ("main", "micro-ecc"):
+        source = "components/bootloader/subproject/" + ("main" if component == "main" else "components/micro-ecc")
+        return dict(origin="esp-idf", source=source, terms=["LICENSE"])
+    if not boot and component in project:
         return dict(origin="project", component=component, sources=project[component]["sources"])
     source = "components/" + component
     terms = ["LICENSE"]
@@ -72,11 +90,11 @@ def _idf_origin(path, plan, tools):
     return dict(origin="esp-idf", source=source, terms=terms)
 
 
-def idf_link_notice(plan, lock, link_map, elf):
+def idf_link_notice(plan, lock, link_map, elf, *, boot=False):
     """Document observed inputs independently of whether redistribution is permitted."""
     tools = lock["tools"]
     require(plan["build"]["config"]["sdk_commit"] == tools["sdk"]["commit"], "ESP-IDF SDK identity mismatch")
-    inputs = {path: dict(_idf_origin(path, plan, tools), members=members)
+    inputs = {path: dict(_idf_origin(path, plan, tools, boot), members=members)
               for path, members in linked_inputs(link_map, elf).items()}
     return dict(format="xplat-idf-linked-inputs-v1", sdk=tools["sdk"], compiler=tools["sdk_toolchain"],
                 elf_sha256=sha(elf), map_sha256=sha(link_map.encode()), inputs=inputs,
@@ -86,8 +104,16 @@ def idf_link_notice(plan, lock, link_map, elf):
 
 def linked_notices(image, plan, read):
     if plan["build"].get("config", {}).get("framework") == "esp-idf":
-        record = idf_link_notice(plan, json.loads(read("platform.lock")), read("link.map").decode(), read("app.elf"))
-        yield f"notices/{image}.linked.json", record
+        lock = json.loads(read("platform.lock"))
+        for role, name in (("app", "link.map"), ("bootloader", "bootloader.map")):
+            boot = role == "bootloader"
+            elf, binary = read(role + ".elf"), read(role + ".bin")
+            require(len(binary) >= 24, f"missing {role} image header")
+            validate_image(binary, int.from_bytes(binary[12:14], "little"), spi_header=binary[2:4],
+                           app_elf_sha256=None if boot else sha(elf), boot_elf=elf if boot else None)
+            record = idf_link_notice(plan, lock, read(name).decode(), elf, boot=boot)
+            key = image + (".bootloader" if boot else "")
+            yield f"notices/{key}.linked.json", dict(record, role=role, binary_sha256=sha(binary))
 
 
 def gnu_linked_files(tools, link_map):

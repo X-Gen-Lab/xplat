@@ -13,7 +13,7 @@ from engineering.release.linked_inventory import (
     archive_members, attach_inputs, checked, compiler_archive, elf_dependencies, system_input,
 )
 from engineering.release.release_sbom import Inventory, sha
-from xplat_engine.verification.notices import linked_inputs, linked_notices
+from xplat_engine.verification.notices import idf_link_notice, linked_inputs, linked_notices
 
 
 class InternalCandidateTests(unittest.TestCase):
@@ -51,9 +51,15 @@ class InternalCandidateTests(unittest.TestCase):
         tools = dict(sdk=dict(commit="a" * 40), sdk_toolchain=dict(machine="fixture"),
                      compiler_runtime_files={"default/libc.a": "1" * 64, "no-rtti/libc.a": sha(tc.read_bytes())})
         files["platform.lock"] = json.dumps(dict(tools=tools)).encode()
-        [(name, notice)] = linked_notices("gateway-app", plan, files.__getitem__)
-        self.assertEqual(name, "notices/gateway-app.linked.json")
+        notice = idf_link_notice(plan, json.loads(files["platform.lock"]), link_map, elf)
+        boot = idf_link_notice(plan, json.loads(files["platform.lock"]), link_map, elf, boot=True)
+        self.assertEqual(boot["inputs"]["esp-idf/main/libmain.a"]["source"],
+                         "components/bootloader/subproject/main")
         self.assertEqual(notice["public_distribution"], "BLOCKED")
+        # Without matching binaries the archived product cannot issue a notice.
+        files["app.bin"] = b""
+        with self.assertRaisesRegex(ValueError, "missing app image header"):
+            list(linked_notices("gateway-app", plan, files.__getitem__))
         selected = notice["inputs"]
         self.assertEqual(len(selected), 4)
         self.assertEqual(set(selected["esp-idf/newlib/libnewlib.a"]["members"]), {"locks.o"})
@@ -63,6 +69,14 @@ class InternalCandidateTests(unittest.TestCase):
         self.assertEqual(runtime["terms"], ["share/licenses/newlib/COPYING.NEWLIB"])
         self.assertEqual(runtime["runtime"], "no-rtti/libc.a")
         archive_members(tc, runtime["members"])
+        contribution = runtime["members"]["environ.o"]
+        line = "\n .rodata.fixture.str1.1\n    " + contribution["address"] + " 0xfffe "
+        suffix = "\n" + contribution["section"] + line + "/XPLAT_TOOLCHAIN/no-rtti/libc.a(environ.o)\n"
+        self.assertEqual(linked_inputs(link_map + suffix, elf), linked_inputs(link_map, elf))
+        with self.assertRaisesRegex(ValueError, "pooled string"):
+            linked_inputs(link_map + suffix.replace("environ.o", "discard.o"), elf)
+        with self.assertRaisesRegex(ValueError, "outside allocated"):
+            linked_inputs(link_map + suffix.replace(".str1.1", ".data"), elf)
         with self.assertRaisesRegex(ValueError, "unknown linked members"):
             archive_members(tc, ["wrong.o"])
         with self.assertRaisesRegex(ValueError, "no retained"):
@@ -70,7 +84,7 @@ class InternalCandidateTests(unittest.TestCase):
         del tools["compiler_runtime_files"]["no-rtti/libc.a"]
         files["platform.lock"] = json.dumps(dict(tools=tools)).encode()
         with self.assertRaisesRegex(ValueError, "unlocked compiler runtime"):
-            list(linked_notices("gateway-app", plan, files.__getitem__))
+            idf_link_notice(plan, json.loads(files["platform.lock"]), link_map, elf)
 
     def test_runtime_and_distribution_records_reject_missing_or_changed_terms(self):
         path = self.root / "toolchain.tar"

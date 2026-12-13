@@ -47,6 +47,16 @@ def command(name):
     return Path(selected)
 
 
+def header_search():
+    """The GNU input lock uses the actual search index, including empty system roots."""
+    process = subprocess.run(["gcc", "-E", "-v", "-x", "c", "-"], input="", text=True,
+                             check=True, capture_output=True)
+    paths = process.stderr.partition("#include <...> search starts here:")[2].partition("End of search list.")[0]
+    result = [line.strip() for line in paths.splitlines() if line.strip()]
+    require(result and all(Path(p).is_dir() for p in result), "unknown host header search path")
+    return result
+
+
 def environment(src, inputs, interpreter):
     """No workspace paths, build times, home directories or private keys in the candidate."""
     for name, value in CONTEXT.items():
@@ -67,8 +77,15 @@ def environment(src, inputs, interpreter):
     caches["packaging"] = wheels
     roots = {"gnu-arm": arm, "cpython": Path(sys.base_prefix), "python-environment": Path(sys.prefix),
              "renode": command("renode").parent, "support-libraries": inputs / "dev-tools/usr-local/usr/lib/x86_64-linux-gnu",
-             "station-tools": inputs / "tools/usr", "pandoc-data": noble / "usr/share/pandoc"}
+             "station-tools": inputs / "tools/usr", "pandoc-data": noble / "usr/share/pandoc",
+             "doc-fonts": noble / "usr/share/fonts", "fontconfig": noble / "usr/share/fontconfig"}
     index = {name: inventory(root) for name, root in roots.items()}
+    # Resolve absolute symlink *names* inside the documentation root, never on the Host.
+    config = noble / "etc/fonts"
+    index["doc-font-config"] = {file.relative_to(config).as_posix():
+                                 "link:" + os.readlink(file) if file.is_symlink() else file_hash(file)
+                                 for file in sorted(config.rglob("*")) if file.is_symlink() or file.is_file()}
+    require("fonts.conf" in index["doc-font-config"], "missing documentation font configuration")
     # Renode's serial sinks can leave rotating captures next to the executable.
     index["renode"] = {name: value for name, value in index["renode"].items()
                        if not re.fullmatch(r"(serial|uart)\.bin(\.\d+)?", name)}
@@ -77,7 +94,8 @@ def environment(src, inputs, interpreter):
              "ubuntu-noble-oci-amd64-root.tar.gz", "noble/usr/bin/pandoc", "noble/usr/bin/python3")}
     return dict(format="xplat-internal-environment-v1", revision=src.commit,
                 source_date_epoch=src.epoch, environment=CONTEXT, commands=tools,
-                host=package_versions(HOST_PACKAGES), documentation=package_versions(DOC_PACKAGES, noble),
+                host=package_versions(HOST_PACKAGES), header_search=header_search(),
+                documentation=package_versions(DOC_PACKAGES, noble),
                 python=sys.version, zlib=zlib.ZLIB_RUNTIME_VERSION, inputs=fixed, caches=caches,
                 files=index, trees=components, arm_install=arm.name, public_distribution="BLOCKED")
 

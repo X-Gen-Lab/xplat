@@ -102,6 +102,8 @@ def build(plan, stage, prepared, tools, env):
         map_file = build_dir / "xplat_native.map"
         bootloader = build_dir / "bootloader"
         audit_linker_inputs(bootloader / "bootloader.map", bootloader, stage, tools)
+        shutil.copyfile(bootloader / "bootloader.elf", image / "bootloader.elf")
+        copy_link_map(bootloader / "bootloader.map", image / "bootloader.map", stage, tools)
     else:
         if "zephyr_board" in tools:
             zephyr.board_images(build_dir, image, tools, native)

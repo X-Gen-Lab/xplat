@@ -186,6 +186,9 @@ def idf_records(src, plan, tools, notice, inputs, terms):
                 source = entry["source"]
                 record.update(location=release["source"], version=sdk_commit, source=source,
                               archive_sha256=release["sha256"])
+                if source == "components/bootloader/subproject/main":
+                    record["source_sha256"] = sha(sdk_bytes(source + "/bootloader_start.c"))
+                    require("bootloader_start.c.obj" in members, "missing bootloader entry object")
                 if source.endswith(".a"):
                     record["digest"] = sha(sdk_bytes(source))
                     archive_members(sdk / source, members)
@@ -209,8 +212,13 @@ def idf_records(src, plan, tools, notice, inputs, terms):
                 record.update(version=src.commit, location=src.location, source=entry["component"])
                 record["sources"] = {sources[m]: source_record(src, plan, sources[m]) for m in members}
             records[path] = record
-    require(tc_inputs, "no compiler runtime evidence")
-    compiler_archive(distribution, tc_inputs)
+    if tc_inputs:
+        compiler_archive(distribution, tc_inputs)
+    else:
+        # Some SDK bootloaders link only SDK objects. Never inherit libc from the application.
+        require(notice["role"] == "bootloader" and any(
+            item["source"] == "components/bootloader/subproject/main" for item in records.values()),
+            "no compiler runtime evidence")
     return records
 
 
@@ -257,12 +265,27 @@ def image_inventory(src, inv, product, image, files, inputs, terms):
         if isinstance(item, dict) and isinstance(item.get("sha256"), str):
             tool = inv.pkg("Tool", name + item["sha256"], name, item.get("version", UNKNOWN), digest=item["sha256"])
             inv.relations.add((tool, "BUILD_TOOL_OF", holder))
+    details = {}
     if "sdk_toolchain" in tools:
-        describe_lock(inv, holder, lock)
-        record = json_data(files[f"notices/{image}.linked.json"])
-        require(record["elf_sha256"] == sha(elf) and record["map_sha256"] == sha(link_map),
-                f"unbound linked inputs: {image}")
-        records = idf_records(src, plan, tools, record, inputs, terms)
+        def payload(key, role, map_name, package):
+            describe_lock(inv, package, lock)
+            record = json_data(files[f"notices/{key}.linked.json"])
+            actual = dict(elf_sha256=sha(files[prefix + role + ".elf"]),
+                          binary_sha256=sha(files[prefix + role + ".bin"]),
+                          map_sha256=sha(files[prefix + map_name]))
+            require(record["role"] == role and all(record[k] == v for k, v in actual.items()),
+                    f"unbound linked inputs: {key}")
+            actual["inputs"] = idf_records(src, plan, tools, record, inputs, terms)
+            return actual
+
+        details = payload(image, "app", "link.map", holder)
+        records = details["inputs"]
+        key = image + ".bootloader"
+        boot = inv.pkg("Image", key, key, src.layout.version, digest=sha(files[prefix + "bootloader.elf"]),
+                       details=prefix + "bootloader.elf")
+        inv.relations.add((product, "CONTAINS", boot))
+        details["bootloader"] = payload(key, "bootloader", "bootloader.map", boot)
+        attach_inputs(inv, key, boot, details["bootloader"]["inputs"], terms)
     else:
         records = gnu_records(src, plan, tools, elf, link_map.decode(), terms)
     used = {v["digest"] for v in records.values() if "digest" in v}
@@ -272,4 +295,4 @@ def image_inventory(src, inv, product, image, files, inputs, terms):
                                  details="Locked compiler input, no allocated contribution observed.")
             inv.relations.add((dependency, "BUILD_DEPENDENCY_OF", holder))
     attach_inputs(inv, image, holder, records, terms)
-    return dict(elf_sha256=sha(elf), map_sha256=sha(link_map), inputs=records)
+    return details or dict(elf_sha256=sha(elf), map_sha256=sha(link_map), inputs=records)
