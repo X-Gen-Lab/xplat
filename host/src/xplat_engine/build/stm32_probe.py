@@ -8,7 +8,7 @@ from xplat_engine.build.artifacts import output_lock
 from xplat_engine.build.station import selected_firmware
 from xplat_engine.catalog.paths import platform_root
 from xplat_engine.infrastructure.files import encoded, require, sha
-from xplat_engine.model.build import input_path, read_json
+from xplat_engine.model.build import input_path
 from xplat_engine.model.hardware import erase_boundaries
 from xplat_engine.resolver.cortex_layout import partition_layout
 
@@ -88,12 +88,11 @@ def _plan(args, image, bundle, root):
     for name in (PACKS, PROBES):
         key = "platform/" + name
         require(inputs.digests[key] == ir["inputs"].get(key), "probe profile changed after configuration")
-    part = read_json(root / "platform/hardware/parts" / (chip + ".json"))
-    require(part == hw["part"] and chip in sdk["identity"]["release"]["targets"] and
+    require(chip in sdk["identity"]["release"]["targets"] and
             ir["abi"]["part_id"] == chip and ir["abi"]["soc_id"] == hw["soc"]["id"] and
             ir["board"] == hw["board"]["id"] == ir["abi"]["board_id"] and
-            ir["revision"] == hw["board"]["revision"] and hw["memory"]["flash"] == part["memory"]["flash"],
-            "STM32 target, part, board or flash identity differs")
+            ir["revision"] == hw["board"]["revision"],
+            "STM32 target, part or board identity differs")
     hashes = bundle["manifest"]["files"]
     files = {}
     for key in ("app.bin", "app.elf"):

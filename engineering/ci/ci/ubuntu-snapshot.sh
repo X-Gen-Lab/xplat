@@ -23,7 +23,8 @@ case "$profile" in
       libslirp0 libsdl2-2.0-0
     )
     if [[ "$profile" == native-zephyr ]]; then
-      packages+=(gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev device-tree-compiler)
+        packages+=(gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev device-tree-compiler
+                   libicu74 libglib2.0-0t64 libfontconfig1)
     fi
     ;;
   *) printf 'unknown Ubuntu toolchain profile %s\n' "$profile" >&2; exit 2 ;;

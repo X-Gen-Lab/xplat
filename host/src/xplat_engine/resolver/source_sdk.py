@@ -87,6 +87,8 @@ def _cube(target, project, hw, inputs, files, search, support, packages, root, i
                f"device/Source/Templates/system_{family}.c"]
     selected = _cube_selection(spec, requests)
     sources += _cube_modules(selected, root, family, generated)
+    generated["generated/xplat_cube.h"] += "".join(
+        f"#define XPLAT_{clock.upper()}_HZ {hz}U\n" for clock, hz in sorted(hardware["clocks"].items()))
     require(len(set(sources)) == len(sources), "duplicate SDK translation unit")
     for folder in ("core/CMSIS/Core/Include", "device/Include", "hal/Inc"):
         search.add("sdk/" + folder)

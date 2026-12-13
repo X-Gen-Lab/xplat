@@ -55,6 +55,8 @@ tar --exclude='*/python-archives' --exclude='*/__pycache__' -cf - -C / usr etc/l
 BOOTSTRAP
 
 if [[ "$framework" == zephyr ]]; then
+    # Install the same pinned model runner inside the offline tool mount.
+    RUNNER_TEMP="$runtime/opt" GITHUB_PATH=/dev/null bash "$(dirname "$0")/renode.sh" "$runtime/renode.tar.gz"
     # Use the same SDK catalog for local and hosted provisioning. Only archives enter the offline runner.
     PYTHONPATH="$(realpath "$(dirname "$0")/../../../host/src")" python3 - "$runtime/opt/xplat-zephyr-modules" <<'PYTHON'
 from pathlib import Path

@@ -15,7 +15,7 @@ static void release(void) {
 
 int xp_can_open(xp_can_mode mode) {
     if (opened || (mode != XP_CAN_NORMAL && mode != XP_CAN_LOOPBACK) ||
-        !xp_cube_poll_ready() || HAL_RCC_GetPCLK1Freq() != 16000000 ||
+        !xp_cube_poll_ready() || HAL_RCC_GetPCLK1Freq() != XPLAT_APB1_HZ ||
         __HAL_RCC_CAN1_IS_CLK_ENABLED() || __HAL_RCC_CAN2_IS_CLK_ENABLED())
         return -1;
     __HAL_RCC_CAN1_CLK_ENABLE();

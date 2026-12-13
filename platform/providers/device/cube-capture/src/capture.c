@@ -15,7 +15,7 @@ static int release(void) {
 }
 
 int xp_capture_open(void) {
-    if (opened || __get_IPSR() || HAL_RCC_GetPCLK1Freq() != 16000000 ||
+    if (opened || __get_IPSR() || HAL_RCC_GetPCLK1Freq() != XPLAT_APB1_HZ ||
         (RCC->CFGR & RCC_CFGR_PPRE1))
         return -1;
     __HAL_RCC_GPIOB_CLK_ENABLE();

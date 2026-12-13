@@ -14,7 +14,7 @@ static int release(void) {
 }
 
 int xp_spi_open(void) {
-    if (opened || __get_IPSR() || HAL_RCC_GetPCLK2Freq() != 16000000)
+    if (opened || __get_IPSR() || HAL_RCC_GetPCLK2Freq() != XPLAT_APB2_HZ)
         return -1;
     __HAL_RCC_GPIOA_CLK_ENABLE();
     __HAL_RCC_SPI1_CLK_ENABLE();

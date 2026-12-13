@@ -162,10 +162,6 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
 
     policy = _read_profile(inputs, profile)
     abi, hardware = _hardware(project, desc, inputs)
-    if hardware and (target_spec.get("source_sdk", {}).get("adapter") == "stm32cube" or
-                     target_spec["backend"] == "native" and "cmsis_device" in abi):
-        from xplat_engine.catalog.stm32 import check_package
-        check_package(hardware, inputs)
     catalog = module_catalog(project_doc, desc, inputs)
     order, bindings, graph = select_modules(project, catalog, set(policy["allows"]), profile, target_spec, abi)
     modules = [catalog[name] for name in order]
@@ -186,6 +182,11 @@ def resolve(project_path, platform_root, *, target=None, profile=None):
         product_hardware = resolve_hardware(project.get("hardware", {}), target_spec,
                                             {m.data["id"]: m.data for m in modules}, inputs, model=hardware,
                                             fixture=fixture, providers=bindings)
+        if (target_spec.get("source_sdk", {}).get("adapter") == "stm32cube" or
+                hardware.get("part", {}).get("id", "").startswith("stm32") or
+                target_spec["backend"] == "native" and "cmsis_device" in abi):
+            from xplat_engine.catalog.stm32 import check_package
+            check_package(hardware, inputs)
     elif fixture or target_spec.get("hardware_claims") or any(
             m.data.get("device_requires") or m.data.get("hardware_claims") for m in modules):
         raise ProjectError(f"{project_doc.key}: device requirements and resource claims need a hardware package")

@@ -6,6 +6,7 @@
   "memory": {},
   "clocks": {
     "cpu": {
+      "reset_hz": 8000000,
       "max_hz": 72000000
     }
   },

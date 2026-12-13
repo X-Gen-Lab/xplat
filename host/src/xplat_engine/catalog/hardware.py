@@ -42,6 +42,8 @@ def memory_map(soc, board, arch, where, part=None):
             require("alias_of" not in primary and primary["size"] == region["size"] and
                     "usage" in region and primary.get("usage") == region["usage"],
                     f"{where}: memory alias {key} needs an equally sized primary bank of the same usage")
+    for region in regions.values():
+        region.setdefault("usage", "other")
     return regions
 
 
@@ -71,8 +73,10 @@ def check_soc(soc, board, where, die_pins, die_peripherals):
     clocks = obj(soc["clocks"], where + " clocks")
     for clock, limits in clocks.items():
         name(clock, where)
-        fields(limits, ("max_hz",), (), where + " " + clock)
+        fields(limits, ("max_hz",), ("reset_hz",), where + " " + clock)
         integer(limits["max_hz"], 1, 2**32 - 1, where + " " + clock)
+        if "reset_hz" in limits:
+            integer(limits["reset_hz"], 1, limits["max_hz"], where + " " + clock + " reset_hz")
     for clock, hz in obj(board["clocks"], where + " board clocks").items():
         require(clock in clocks, f"{where}: unknown clock {clock}")
         integer(hz, 1, clocks[clock]["max_hz"], where + " " + clock)

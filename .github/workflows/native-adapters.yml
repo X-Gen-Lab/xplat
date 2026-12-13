@@ -47,6 +47,14 @@ jobs:
           bash engineering/ci/ci/run-native-offline.sh "$RUNNER_TEMP/runtime" "$source_dir" "$RUNNER_TEMP/results" \
             bash engineering/ci/ci/replay-native.sh "$FRAMEWORK" "$BUILDER"
           cat "$RUNNER_TEMP/results/native-receipt/test-result.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the separate Zephyr G474 model observation
+        if: matrix.framework == 'zephyr'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: zephyr-stm32-model-${{ inputs.builder || 'standalone' }}
+          path: ${{ runner.temp }}/results/zephyr-stm32-model.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Preserve the revision-bound native model receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

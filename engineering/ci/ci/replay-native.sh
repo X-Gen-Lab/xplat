@@ -31,6 +31,20 @@ if [[ "$1" == zephyr ]]; then
         python3 xplat.py configure "${args[@]}"
         python3 xplat.py build --locked "${args[@]}"
         python3 xplat.py verify "${args[@]}"
+        runner=(/opt/renode_*-portable/renode)
+        [[ "${#runner[@]}" == 1 && -x "${runner[0]}" ]]
+        export PATH="${runner[0]%/*}:$PATH"
+        python3 engineering/ci/ci/replay-zephyr-stm32.py "$work/board/current" > /out/zephyr-stm32-model.json
+
+        # Preserve the console transcript but make main fail in a separate consumer.
+        cp -R examples/native/zephyr-stm32 "$work/failing"
+        sed -i 's/    return 0;/    return 23;/' "$work/failing/application.c"
+        args=(--project "$work/failing/project.json" --out-dir "$work/failure")
+        python3 xplat.py build "${args[@]}"
+        if python3 engineering/ci/ci/replay-zephyr-stm32.py "$work/failure/current" > "$work/status.log" 2>&1; then
+            exit 1
+        fi
+        grep -F 'expected one successful Zephyr main return, observed [23]' "$work/status.log"
     )
     cp -R examples/native/zephyr "$work/negative"
     touch "$work/foreign.h"

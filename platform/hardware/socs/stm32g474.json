@@ -6,12 +6,15 @@
   "memory": {},
   "clocks": {
     "cpu": {
+      "reset_hz": 16000000,
       "max_hz": 170000000
     },
     "apb1": {
+      "reset_hz": 16000000,
       "max_hz": 170000000
     },
     "apb2": {
+      "reset_hz": 16000000,
       "max_hz": 170000000
     }
   },

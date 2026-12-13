@@ -173,7 +173,7 @@ static void release_resources(void) {
 
 int xp_motor_open(void) {
     if (opened || __get_IPSR() || __get_PRIMASK() ||
-        SystemCoreClock != 16000000u ||
+        SystemCoreClock != XPLAT_CPU_HZ ||
         (RCC->CFGR & (RCC_CFGR_PPRE1 | RCC_CFGR_PPRE2)))
         return -1;
     __HAL_RCC_GPIOA_CLK_ENABLE();
